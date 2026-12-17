@@ -1,11 +1,12 @@
 {
   "target_match": {
-    "team_1": "",
-    "team_2": "",
-    "date": "",
-    "venue": "",
-    "competition": "",
-    "format": ""
+    "team_1": "MI Emirates",
+    "team_2": "Dubai Capitals",
+    "date": "2026-12-17",
+    "time": "20:00 IST",
+    "venue": "Dubai International Cricket Stadium, Dubai, UAE",
+    "competition": "DP World ILT20 Season 5 — Eliminator",
+    "format": "T20"
   },
   "venue_last_10_matches": [],
   "teams": [
