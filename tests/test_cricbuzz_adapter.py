@@ -25,6 +25,7 @@ class CricbuzzAdapterTests(unittest.TestCase):
                         "2": {"batName": "Batter B", "outDesc": ""},
                         "3": {"batName": "Batter C", "outDesc": "not out"},
                         "4": {"batName": "Batter D", "outDesc": "retired hurt"},
+                        "5": {"batName": "Batter E", "outDesc": "retired hurt", "isOut": True},
                     },
                 }
             }]
