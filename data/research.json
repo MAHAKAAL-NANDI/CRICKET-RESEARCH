@@ -83,6 +83,36 @@
       "competition": "ILT20 2026",
       "venue": "Dubai International Cricket Stadium, Dubai",
       "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-11-29",
+      "teams": "Desert Vipers vs Gulf Giants",
+      "score": "118/9 vs 120/6",
+      "result": "Gulf Giants won by 4 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-11-28",
+      "teams": "Gulf Giants vs Dubai Capitals",
+      "score": "176/5 vs 178/4",
+      "result": "Dubai Capitals won by 6 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-11-25",
+      "teams": "Dubai Capitals vs Desert Vipers",
+      "score": "164/7 vs 119",
+      "result": "Dubai Capitals won by 45 runs",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
     }
   ],
   "teams": [
@@ -348,5 +378,27 @@
       }
     ]
   },
-  "ground_data_note": "7 of the latest 10 ground results are verified in available venue history; 3 older entries remain unfilled pending verification."
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "ground_stats": {
+    "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium",
+    "ilt20_all_time": {
+      "matches": 73,
+      "average_first_innings": 159,
+      "average_second_innings": 148
+    },
+    "ilt20_2026": {
+      "matches": 12,
+      "average_first_innings": 149,
+      "average_second_innings": 138,
+      "chasing_wins": 8
+    },
+    "chasing_win_rate_ilt20_2026": "67%",
+    "spin_wicket_share": "37%",
+    "pace_wicket_share": "63%",
+    "t20_phase_average_runs": {
+      "powerplay": 44,
+      "middle": 65,
+      "death": 41
+    }
+  }
 }
