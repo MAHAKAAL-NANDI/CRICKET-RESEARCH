@@ -66,6 +66,7 @@ jobs:
         if: steps.match.outputs.skip != 'true'
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
+          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Poll live Cricbuzz scorecard
         id: poll
