@@ -6,9 +6,85 @@
     "time": "20:00 IST",
     "venue": "Dubai International Cricket Stadium, Dubai, UAE",
     "competition": "DP World ILT20 Season 5 — Eliminator",
-    "format": "T20"
+    "format": "T20",
+    "cricbuzz_match_id": "175463",
+    "sources": [
+      "https://www.cricbuzz.com/live-cricket-scorecard/175463/mie-vs-dcp-eliminator-ilt20-026",
+      "https://www.ilt20.ae/match-center/season5/55505/mi-emirates-vs-dubai-capitals"
+    ]
   },
-  "venue_last_10_matches": [],
+  "venue_last_10_matches": [
+    {
+      "date": "2026-12-13",
+      "teams": "Desert Vipers vs Gulf Giants",
+      "score": "173/5 vs 138/7",
+      "result": "Desert Vipers won by 35 runs",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-12-12",
+      "teams": "Desert Vipers vs Abu Dhabi Knight Riders",
+      "score": "122/9 vs 123/9",
+      "result": "Abu Dhabi Knight Riders won by 1 wicket",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-12-10",
+      "teams": "Gulf Giants vs Dubai Capitals",
+      "score": "168/8 vs 174/6",
+      "result": "Dubai Capitals won by 4 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-12-08",
+      "teams": "Dubai Capitals vs Sharjah Warriorz",
+      "score": "160/8 vs 164/6",
+      "result": "Sharjah Warriorz won by 4 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-12-06",
+      "teams": "Dubai Capitals vs Desert Vipers",
+      "score": "154/6 vs 150/8",
+      "result": "Dubai Capitals won by 4 runs",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-12-03",
+      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+      "score": "154/5 vs 156/6",
+      "result": "Abu Dhabi Knight Riders won by 4 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    },
+    {
+      "date": "2026-12-02",
+      "teams": "Dubai Capitals vs MI Emirates",
+      "score": "141 vs 144/4",
+      "result": "MI Emirates won by 6 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "source": "https://cricketviz.in/venues/dubai-international-cricket-stadium"
+    }
+  ],
   "teams": [
     {
       "name": "MI Emirates",
@@ -143,5 +219,134 @@
     "dismissed_players": [],
     "last_updated": null,
     "source": null
-  }
+  },
+  "h2h_last_5": [
+    {
+      "date": "2026-12-13",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "teams": "Dubai Capitals vs MI Emirates",
+      "score": "142/4 (17.1) vs 140/9 (20)",
+      "result": "Dubai Capitals won by 6 wickets",
+      "source": "https://cricketviz.in/head-to-head/dubai-capitals-vs-mi-emirates"
+    },
+    {
+      "date": "2026-12-02",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "teams": "Dubai Capitals vs MI Emirates",
+      "score": "141 (19.5) vs 144/4 (18.2)",
+      "result": "MI Emirates won by 6 wickets",
+      "source": "https://cricketviz.in/head-to-head/dubai-capitals-vs-mi-emirates"
+    },
+    {
+      "date": "2025-12-27",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "teams": "MI Emirates vs Dubai Capitals",
+      "score": "126/2 (16.4) vs 122/8 (20)",
+      "result": "MI Emirates won by 8 wickets",
+      "source": "https://cricketviz.in/head-to-head/dubai-capitals-vs-mi-emirates"
+    },
+    {
+      "date": "2025-12-17",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "teams": "MI Emirates vs Dubai Capitals",
+      "score": "137/8 (20) vs 130 (20)",
+      "result": "MI Emirates won by 7 runs",
+      "source": "https://cricketviz.in/head-to-head/dubai-capitals-vs-mi-emirates"
+    },
+    {
+      "date": "2025-01-13",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "teams": "MI Emirates vs Dubai Capitals",
+      "score": "187/7 (20) vs 161/6 (20)",
+      "result": "MI Emirates won by 26 runs",
+      "source": "https://cricketviz.in/head-to-head/dubai-capitals-vs-mi-emirates"
+    }
+  ],
+  "team_last_5": {
+    "MI Emirates": [
+      {
+        "date": "2026-12-13",
+        "opponent": "Dubai Capitals",
+        "score": "140/9 (20)",
+        "opponent_score": "142/4 (17.1)",
+        "result": "Lost by 6 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-11",
+        "opponent": "Sharjah Warriorz",
+        "score": "166/8 (20)",
+        "opponent_score": "167/4 (19.2)",
+        "result": "Lost by 6 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-07",
+        "opponent": "Gulf Giants",
+        "score": "152/10 (19.5)",
+        "opponent_score": "155/2 (15.1)",
+        "result": "Lost by 8 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-06",
+        "opponent": "Sharjah Warriorz",
+        "score": "169/4 (19.2)",
+        "opponent_score": "168/7 (20)",
+        "result": "Won by 6 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-02",
+        "opponent": "Dubai Capitals",
+        "score": "144/4 (18.2)",
+        "opponent_score": "141 (19.5)",
+        "result": "Won by 6 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      }
+    ],
+    "Dubai Capitals": [
+      {
+        "date": "2026-12-14",
+        "opponent": "Abu Dhabi Knight Riders",
+        "score": "194/5 (20)",
+        "opponent_score": "196/6 (19.5)",
+        "result": "Lost by 4 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-13",
+        "opponent": "MI Emirates",
+        "score": "142/4 (17.1)",
+        "opponent_score": "140/9 (20)",
+        "result": "Won by 6 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-10",
+        "opponent": "Gulf Giants",
+        "score": "174/6 (20)",
+        "opponent_score": "168/8 (20)",
+        "result": "Won by 4 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-08",
+        "opponent": "Sharjah Warriorz",
+        "score": "160/8 (20)",
+        "opponent_score": "164/6 (19.4)",
+        "result": "Lost by 4 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      },
+      {
+        "date": "2026-12-06",
+        "opponent": "Desert Vipers",
+        "score": "154/6 (20)",
+        "opponent_score": "150/8 (20)",
+        "result": "Won by 4 runs",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-mi-emirates"
+      }
+    ]
+  },
+  "ground_data_note": "7 of the latest 10 ground results are verified in available venue history; 3 older entries remain unfilled pending verification."
 }
