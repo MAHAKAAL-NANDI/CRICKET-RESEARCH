@@ -214,6 +214,7 @@ def main():
     populated = any(p.get("name") for t in teams for p in t.get("players", []))
     if not populated:
         ws["A3"] = status + " | TEMPLATE — player names, last-10 records and venue history are not populated yet."
+    DEST.parent.mkdir(parents=True, exist_ok=True)
     wb.save(DEST)
     print(f"Created {DEST}")
 
