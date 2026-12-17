@@ -3437,8 +3437,249 @@
           "name": "Tom Moores",
           "player_id": 10921,
           "role": "WK-Batter",
-          "recent_matches": [],
-          "history_last_checked_at": "2026-12-17T15:46:56.239420+00:00"
+          "recent_matches": [
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Zayed Cricket Stadium, Abu Dhabi",
+              "format": "T20",
+              "match_id": "175450",
+              "batting": {
+                "runs": 23,
+                "balls": 20,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/adkr-vs-dcp-30th-match-ilt20-026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "MI Emirates",
+              "competition": "International League T20 2026",
+              "venue": "Zayed Cricket Stadium, Abu Dhabi",
+              "format": "T20",
+              "match_id": "175440",
+              "batting": {
+                "runs": 11,
+                "balls": 9,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "Bowled Rashid Khan"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175440/mie-vs-dcp-28th-match-ilt20-026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20 2026",
+              "venue": "Dubai International Cricket Stadium, Dubai",
+              "format": "T20",
+              "match_id": "175413",
+              "batting": {
+                "runs": 31,
+                "balls": 25,
+                "fours": 2,
+                "sixes": 2,
+                "dismissal": "Not out"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175413/dcp-vs-gg-25th-match-ilt20-026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20 2026",
+              "venue": "Dubai International Cricket Stadium, Dubai",
+              "format": "T20",
+              "match_id": "175403",
+              "batting": {
+                "runs": 28,
+                "balls": 24,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "Caught Paul Walter, bowled Adil Rashid"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175403/dcp-vs-sw-23rd-match-ilt20-026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Dubai International Cricket Stadium, Dubai",
+              "format": "T20",
+              "match_id": "175240",
+              "batting": {
+                "runs": 19,
+                "balls": 20,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "Caught Andre Russell, bowled Usman Tariq"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175240/3rd-match-international-league-t20-2026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-11-20",
+              "opponent": "UAE Bulls",
+              "competition": "Abu Dhabi T10 2026",
+              "venue": "Zayed Cricket Stadium, Abu Dhabi",
+              "format": "T10",
+              "match_id": "176323",
+              "batting": {
+                "runs": 48,
+                "balls": 20,
+                "fours": 1,
+                "sixes": 6,
+                "dismissal": "Not out"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/176323/tbc-vs-tbc-final-abu-dhabi-t10-league-2026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-11-19",
+              "opponent": "Royal Desert Champions",
+              "competition": "Abu Dhabi T10 2026",
+              "venue": "Zayed Cricket Stadium, Abu Dhabi",
+              "format": "T10",
+              "match_id": "176305",
+              "batting": {
+                "runs": 8,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Caught Aayan Khan, bowled Dhruv Parashar"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/176305/yl-vs-rdc-29th-match-abu-dhabi-t10-2026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-11-18",
+              "opponent": "Emirates Eagles",
+              "competition": "Abu Dhabi T10 2026",
+              "venue": "Zayed Cricket Stadium, Abu Dhabi",
+              "format": "T10",
+              "match_id": "176294",
+              "batting": {
+                "runs": 18,
+                "balls": 11,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/176294/ee-vs-yl-27th-match-abu-dhabi-t10-2026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-11-17",
+              "opponent": "Arabian Aces",
+              "competition": "Abu Dhabi T10 2026",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T10",
+              "match_id": "176265",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Caught Sam Billings, bowled Liam Livingstone"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/176265/yl-vs-ara-24th-match-abu-dhabi-t10-2026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            },
+            {
+              "date": "2026-11-14",
+              "opponent": "UAE Bulls",
+              "competition": "Abu Dhabi T10 2026",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T10",
+              "match_id": "176224",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Caught Kieron Pollard, bowled Shadab Khan"
+              },
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/176224/ubl-vs-yl-18th-match-abu-dhabi-t10-2026",
+              "bowling": {
+                "overs": "0.0",
+                "maidens": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": null,
+                "note": "Did not bowl"
+              }
+            }
+          ],
+          "history_last_checked_at": "2026-12-17T15:54:38.521Z"
         },
         {
           "name": "Hassan Khan",
@@ -3551,7 +3792,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               }
             },
             {
@@ -3574,7 +3815,7 @@
                 "maidens": 0,
                 "runs": 2,
                 "wickets": 1,
-                "economy": 2.0
+                "economy": 2
               }
             },
             {
@@ -3625,7 +3866,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -5077,5 +5318,8 @@
     }
   },
   "cricsheet_history_checked_at": "2026-12-17T15:51:34.087761+00:00",
-  "cricsheet_archives_checked": 15
+  "cricsheet_archives_checked": 15,
+  "player_history_sources": {
+    "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
+  }
 }
