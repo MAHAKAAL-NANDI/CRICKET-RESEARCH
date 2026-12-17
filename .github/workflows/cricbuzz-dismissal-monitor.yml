@@ -174,7 +174,9 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/research.json
             git commit -m "Update official XI and live dismissal state"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
       - name: Send Telegram alert for newly dismissed players
         if: steps.match.outputs.skip != 'true' && steps.poll.outputs.newly_out != '' && steps.poll.outputs.newly_out != '[]'
