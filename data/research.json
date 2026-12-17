@@ -304,8 +304,7 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:36.265889+00:00"
+          ]
         },
         {
           "name": "Muhammad Waseem",
@@ -492,8 +491,7 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:37.308814+00:00"
+          ]
         },
         {
           "name": "Nicholas Pooran",
@@ -680,8 +678,7 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:37.508895+00:00"
+          ]
         },
         {
           "name": "Zain Ul Abidin",
@@ -938,8 +935,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:37.788352+00:00"
+          ]
         },
         {
           "name": "Kieron Pollard",
@@ -1168,8 +1164,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:38.105370+00:00"
+          ]
         },
         {
           "name": "Sherfane Rutherford",
@@ -1356,8 +1351,7 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:38.310638+00:00"
+          ]
         },
         {
           "name": "Rashid Khan",
@@ -1614,8 +1608,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:38.518363+00:00"
+          ]
         },
         {
           "name": "Romario Shepherd",
@@ -1851,8 +1844,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:38.717549+00:00"
+          ]
         },
         {
           "name": "Chris Jordan",
@@ -2102,8 +2094,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:39.011266+00:00"
+          ]
         },
         {
           "name": "AM Ghazanfar",
@@ -2360,8 +2351,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:39.227323+00:00"
+          ]
         },
         {
           "name": "Fazalhaq Farooqi",
@@ -2618,8 +2608,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:39.413241+00:00"
+          ]
         }
       ]
     },
@@ -2811,8 +2800,7 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:39.557094+00:00"
+          ]
         },
         {
           "name": "Faf du Plessis",
@@ -2999,8 +2987,7 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:40.366027+00:00"
+          ]
         },
         {
           "name": "Rehan Ahmed",
@@ -3250,8 +3237,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:40.527716+00:00"
+          ]
         },
         {
           "name": "Rovman Powell",
@@ -3445,15 +3431,14 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:40.735387+00:00"
+          ]
         },
         {
           "name": "Tom Moores",
           "player_id": 10921,
           "role": "WK-Batter",
           "recent_matches": [],
-          "history_last_checked_at": "2026-12-17T15:45:41.871775+00:00"
+          "history_last_checked_at": "2026-12-17T15:46:56.239420+00:00"
         },
         {
           "name": "Hassan Khan",
@@ -3511,7 +3496,7 @@
               }
             }
           ],
-          "history_last_checked_at": "2026-12-17T15:45:43.368764+00:00"
+          "history_last_checked_at": "2026-12-17T15:46:59.757690+00:00"
         },
         {
           "name": "Karim Janat",
@@ -3719,8 +3704,7 @@
               },
               "bowling": {}
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:43.571706+00:00"
+          ]
         },
         {
           "name": "Noor Ahmad",
@@ -3977,8 +3961,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:43.732307+00:00"
+          ]
         },
         {
           "name": "Muhammad Arfan",
@@ -4235,8 +4218,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:43.824800+00:00"
+          ]
         },
         {
           "name": "Muhammad Zuhaib",
@@ -4486,8 +4468,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:43.990212+00:00"
+          ]
         },
         {
           "name": "Mustafizur Rahman",
@@ -4730,8 +4711,7 @@
                 "figures": null
               }
             }
-          ],
-          "history_last_checked_at": "2026-12-17T15:45:44.156727+00:00"
+          ]
         }
       ]
     }
@@ -4750,9 +4730,10 @@
       "Hassan Khan",
       "Philip Salt",
       "Rehan Ahmed",
+      "Rovman Powell",
       "Tom Moores"
     ],
-    "last_updated": "2026-12-17T15:45:44.901445+00:00",
+    "last_updated": "2026-12-17T15:47:05.628134+00:00",
     "source": "Cricbuzz public match-centre scorecard 175463"
   },
   "h2h_last_5": [
@@ -4909,7 +4890,7 @@
   "official_playing_xi": {
     "status": "confirmed",
     "source": "API.SH Cricbuzz squads endpoint, match_id=175463, playing_xi arrays",
-    "announced_at": "2026-12-17T15:38:53.350Z",
+    "announced_at": "2026-12-17T15:21:12.500Z",
     "teams": {
       "MI Emirates": [
         "Srikar Bharat",
