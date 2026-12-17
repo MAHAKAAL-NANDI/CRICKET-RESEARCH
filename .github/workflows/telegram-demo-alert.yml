@@ -15,20 +15,27 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        shell: bash
         run: |
           set -euo pipefail
-          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
+          if [[ -z "${TELEGRAM_BOT_TOKEN:-}" || -z "${TELEGRAM_CHAT_ID:-}" ]]; then
             echo "Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID repository secret."
             exit 1
           fi
-          MESSAGE="🧪 NANDI CRICKET RESEARCH — DEMO ALERT
 
-This is a one-time test message.
-Telegram connection check: successful if you received this.
-No live match or player dismissal is being reported."
+          MESSAGE="$(cat <<'EOF'
+          🧪 NANDI CRICKET RESEARCH — DEMO ALERT
+
+          This is a one-time test message.
+          Telegram connection check: successful if you received this.
+          No live match or player dismissal is being reported.
+          EOF
+          )"
+
           RESPONSE="$(curl --silent --show-error --fail \
             --request POST \
             "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=${MESSAGE}")"
-          echo "$RESPONSE" | python -c 'import json,sys; d=json.load(sys.stdin); print("Telegram accepted the demo message." if d.get("ok") else "Telegram rejected the demo message."); sys.exit(0 if d.get("ok") else 1)'
+
+          python -c 'import json,sys; d=json.loads(sys.argv[1]); print("Telegram accepted the demo message." if d.get("ok") else "Telegram rejected the demo message."); sys.exit(0 if d.get("ok") else 1)' "$RESPONSE"
