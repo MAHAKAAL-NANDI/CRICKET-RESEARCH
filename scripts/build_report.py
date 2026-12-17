@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from openpyxl import Workbook
+from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
 
@@ -191,7 +192,7 @@ def main():
 
     # Compact, one-page A3 landscape print layout.
     for col in range(1, 25):
-        letter = ws.cell(1, col).column_letter
+        letter = get_column_letter(col)
         ws.column_dimensions[letter].width = 15 if col in (1, 13) else (8 if col in (2, 14) else 9)
     ws.row_dimensions[2].height = 18
     ws.freeze_panes = "C6"
