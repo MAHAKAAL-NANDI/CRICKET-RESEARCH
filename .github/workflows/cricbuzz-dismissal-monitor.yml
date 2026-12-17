@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch_player_histories.py"
+      - "scripts/fetch_cricsheet_histories.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/poll_cricbuzz_dismissals.py"
       - "scripts/update_dismissals.py"
@@ -81,6 +82,9 @@ jobs:
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: python scripts/fetch_player_histories.py
+      - name: Fill missing player histories from free Cricsheet archives
+        if: steps.match.outputs.skip != 'true'
+        run: python scripts/fetch_cricsheet_histories.py
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
