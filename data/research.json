@@ -1,0 +1,139 @@
+{
+  "target_match": {
+    "team_1": "",
+    "team_2": "",
+    "date": "",
+    "venue": "",
+    "competition": "",
+    "format": ""
+  },
+  "venue_last_10_matches": [],
+  "teams": [
+    {
+      "name": "",
+      "players": [
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        }
+      ]
+    },
+    {
+      "name": "",
+      "players": [
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        },
+        {
+          "name": "",
+          "role": "",
+          "recent_matches": []
+        }
+      ]
+    }
+  ],
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures."
+  }
+}
