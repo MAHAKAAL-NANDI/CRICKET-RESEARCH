@@ -105,13 +105,13 @@ jobs:
         if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
         run: |
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           sent = bool((data.get("report_delivery") or {}).get("sent_at"))
           print("A completed report was already delivered." if sent else "A completed report is ready for first delivery.")
-          with open("$GITHUB_OUTPUT", "a", encoding="utf-8") as out:
-              out.write("send=" + ("false" if sent else "true") + "\\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("send=" + ("false" if sent else "true") + "\n")
           PY
       - name: Send completed Excel report to Telegram
         if: steps.report_check.outputs.send == 'true'
@@ -132,17 +132,17 @@ jobs:
           if not report.is_file():
               raise SystemExit("Completed Excel report file is missing.")
           boundary = "----NandiCricketReportBoundary"
-          caption = "🏏 NANDI CRICKET RESEARCH\\nVerified official XIs + sourced player last-10 records\\nA3 landscape Excel report"
+          caption = "🏏 NANDI CRICKET RESEARCH\nVerified official XIs + sourced player last-10 records\nA3 landscape Excel report"
           body = bytearray()
           for key, value in [("chat_id", chat_id.encode()), ("caption", caption.encode())]:
-              body.extend(f"--{boundary}\\r\\n".encode())
-              body.extend(f'Content-Disposition: form-data; name="{key}"\\r\\n\\r\\n'.encode())
-              body.extend(value + b"\\r\\n")
-          body.extend(f"--{boundary}\\r\\n".encode())
-          body.extend(b'Content-Disposition: form-data; name="document"; filename="cricket_research_report.xlsx"\\r\\n')
-          body.extend(b"Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\\r\\n\\r\\n")
-          body.extend(report.read_bytes() + b"\\r\\n")
-          body.extend(f"--{boundary}--\\r\\n".encode())
+              body.extend(f"--{boundary}\r\n".encode())
+              body.extend(f'Content-Disposition: form-data; name="{key}"\r\n\r\n'.encode())
+              body.extend(value + b"\r\n")
+          body.extend(f"--{boundary}\r\n".encode())
+          body.extend(b'Content-Disposition: form-data; name="document"; filename="cricket_research_report.xlsx"\r\n')
+          body.extend(b"Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\r\n\r\n")
+          body.extend(report.read_bytes() + b"\r\n")
+          body.extend(f"--{boundary}--\r\n".encode())
           req = urllib.request.Request(
               f"https://api.telegram.org/bot{token}/sendDocument",
               data=bytes(body),
@@ -159,7 +159,7 @@ jobs:
               "sent_at": datetime.now(timezone.utc).isoformat(),
               "status": "telegram_confirmed",
           }
-          data_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+          data_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           print("Telegram confirmed delivery of the completed Excel report.")
           PY
       - name: Commit confirmed dismissal state
