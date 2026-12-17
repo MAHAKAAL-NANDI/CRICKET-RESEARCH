@@ -8,6 +8,7 @@ on:
       - "scripts/build_report.py"
       - "scripts/validate_research_ready.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
+      - "scripts/fetch_cricsheet_histories.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
       - "tests/**"
