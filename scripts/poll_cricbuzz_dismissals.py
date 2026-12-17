@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Poll Cricbuzz's public, unofficial match-centre endpoints for confirmed dismissals.
+
+This is an experimental personal-use adapter. Cricbuzz does not publish this API;
+the endpoint and payload may change or become unavailable without notice.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESEARCH = ROOT / "data" / "research.json"
+BASE = "https://www.cricbuzz.com/api/mcenter"
+
+
+def fetch_json(url):
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)",
+            "Accept": "application/json,text/plain,*/*",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status} from Cricbuzz")
+        return json.loads(response.read().decode("utf-8"))
+
+
+def dig(obj, *path):
+    for key in path:
+        if not isinstance(obj, dict):
+            return None
+        obj = obj.get(key)
+    return obj
+
+
+def extract_status(live_payload):
+    candidates = [
+        dig(live_payload, "matchHeader", "state"),
+        dig(live_payload, "matchHeader", "status"),
+        live_payload.get("status") if isinstance(live_payload, dict) else None,
+    ]
+    for value in candidates:
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return ""
+
+
+def is_live_status(status):
+    value = status.casefold()
+    terminal = ("complete", "result", "won by", "drawn", "abandoned", "no result", "stumps")
+    if any(word in value for word in terminal):
+        return False
+    return any(word in value for word in ("live", "innings", "in progress", "need ", "opt "))
+
+
+def scorecard_teams(payload):
+    """Convert Cricbuzz scoreCard innings data to normalized team/player entries."""
+    result = {}
+    scorecards = payload.get("scoreCard") or payload.get("scorecard") or []
+    if isinstance(scorecards, dict):
+        scorecards = scorecards.get("scoreCard") or scorecards.get("inningsScoreList") or []
+    if not isinstance(scorecards, list):
+        raise RuntimeError("Unexpected Cricbuzz scorecard shape: scoreCard is not a list")
+
+    for innings in scorecards:
+        batting = innings.get("batTeamDetails") or {}
+        team_name = batting.get("batTeamName") or batting.get("batTeamShortName") or ""
+        batsmen = batting.get("batsmenData") or {}
+        if isinstance(batsmen, list):
+            entries = batsmen
+        elif isinstance(batsmen, dict):
+            entries = list(batsmen.values())
+        else:
+            entries = []
+        if not team_name:
+            team_name = innings.get("batTeamName") or ""
+        if not team_name:
+            continue
+        bucket = result.setdefault(team_name, {})
+        for batter in entries:
+            if not isinstance(batter, dict):
+                continue
+            name = batter.get("batName") or batter.get("name") or batter.get("playerName")
+            out_desc = batter.get("outDesc") or batter.get("dismissal") or ""
+            is_out = batter.get("isOut")
+            # A non-empty dismissal description is the primary evidence. Do not
+            # infer a dismissal from innings wicket count or a batter leaving crease.
+            confirmed = bool(str(out_desc).strip()) and str(out_desc).strip().casefold() not in {
+                "not out", "did not bat", "dnb", "yet to bat", "retired hurt"
+            }
+            if is_out is True:
+                confirmed = True
+            if name and confirmed:
+                bucket[name] = {"name": name, "status": "out"}
+    return [{"name": team, "players": list(players.values())}
+            for team, players in result.items()]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--match-id", default=os.getenv("CRICBUZZ_MATCH_ID", "").strip())
+    args = parser.parse_args()
+    if not args.match_id or not re.fullmatch(r"\d{4,}", args.match_id):
+        raise SystemExit("Set CRICBUZZ_MATCH_ID repository variable or pass --match-id.")
+    if not RESEARCH.exists():
+        raise SystemExit("data/research.json not found")
+
+    live = fetch_json(f"{BASE}/comm/{args.match_id}")
+    status = extract_status(live)
+    if not is_live_status(status):
+        print(json.dumps({"status": "not_live_or_unrecognized", "provider_status": status}))
+        return 0
+
+    scorecard = fetch_json(f"{BASE}/scorecard/{args.match_id}")
+    teams = scorecard_teams(scorecard)
+    if not teams:
+        raise RuntimeError("Cricbuzz scorecard contained no recognizable batting innings; no changes made.")
+
+    normalized = {
+        "match_status": "live",
+        "source": f"Cricbuzz public match-centre scorecard {args.match_id}",
+        "teams": teams,
+    }
+    from scripts.update_dismissals import apply_dismissals
+
+    research = json.loads(RESEARCH.read_text(encoding="utf-8"))
+    newly_out = apply_dismissals(research, normalized)
+    if newly_out:
+        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "provider": "Cricbuzz unofficial public endpoints",
+        "match_id": args.match_id,
+        "provider_status": status,
+        "newly_confirmed_dismissals": newly_out,
+        "all_removed_players": research.get("live_state", {}).get("dismissed_players", []),
+    }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as exc:
+        print(f"Cricbuzz dismissal poll failed safely: {exc}", file=sys.stderr)
+        sys.exit(1)
