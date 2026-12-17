@@ -68,6 +68,23 @@ def main():
     incomplete=[]
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
+            existing_records=player.get("recent_matches") or []
+            if len(existing_records) >= 10:
+                total += 10
+                continue
+            last_check=player.get("history_last_checked_at")
+            if last_check:
+                try:
+                    checked=datetime.fromisoformat(last_check.replace("Z","+00:00"))
+                    if checked.tzinfo is None:
+                        checked=checked.replace(tzinfo=timezone.utc)
+                    if datetime.now(timezone.utc)-checked < timedelta(hours=6):
+                        total += len(existing_records)
+                        incomplete.append(f'{player.get("name","unknown")} ({len(existing_records)}/10; retry cooldown)')
+                        continue
+                except ValueError:
+                    pass
+            player["history_last_checked_at"]=datetime.now(timezone.utc).isoformat()
             pid=player.get("player_id")
             if not pid:
                 incomplete.append(f'{player.get("name","unknown")}: no Cricbuzz player ID')
