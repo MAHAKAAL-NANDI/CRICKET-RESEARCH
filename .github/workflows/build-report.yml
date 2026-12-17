@@ -30,10 +30,19 @@ jobs:
       - name: Test dismissal logic
         run: python -m unittest discover -s tests -v
       - name: Verify official XI and player research completeness
-        run: python scripts/validate_research_ready.py
+        id: readiness
+        run: |
+          if python scripts/validate_research_ready.py; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Report delivery is safely paused until both official XIs and all player histories are verified."
+          fi
       - name: Build Excel workbook
+        if: steps.readiness.outputs.ready == 'true'
         run: python scripts/build_report.py
       - name: Upload Excel workbook
+        if: steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-research-report
@@ -41,6 +50,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Send completed Excel report to Telegram
+        if: steps.readiness.outputs.ready == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
