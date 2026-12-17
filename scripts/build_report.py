@@ -190,6 +190,40 @@ def main():
     if row > header_row:
         style_range(ws, header_row+1, row, 1, 8)
 
+    # Recent team form and head-to-head results, with source URLs.
+    def add_result_table(title, headers, records, keys):
+        nonlocal row
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=len(headers))
+        c = ws.cell(row, 1, title)
+        c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
+        c.fill = PatternFill("solid", fgColor=NAVY)
+        row += 1
+        for j, h in enumerate(headers, 1):
+            ws.cell(row, j, h)
+        style_range(ws, row, row, 1, len(headers), header_rows=(row,))
+        hr = row
+        for record in records:
+            row += 1
+            for j, key in enumerate(keys, 1):
+                ws.cell(row, j, clean(record.get(key)))
+        if row > hr:
+            style_range(ws, hr + 1, row, 1, len(headers))
+        row += 1
+
+    for team_name in team_names:
+        add_result_table(
+            f"{team_name.upper()} — LAST 5 COMPLETED MATCHES",
+            ["Date", "Opponent", "Team score", "Opponent score", "Result", "Source"],
+            data.get("team_last_5", {}).get(team_name, []),
+            ["date", "opponent", "score", "opponent_score", "result", "source"],
+        )
+    add_result_table(
+        "HEAD-TO-HEAD — LAST 5 MEETINGS",
+        ["Date", "Teams", "Score", "Result", "Venue", "Source"],
+        data.get("h2h_last_5", []),
+        ["date", "teams", "score", "result", "venue", "source"],
+    )
+
     # Compact, one-page A3 landscape print layout.
     for col in range(1, 25):
         letter = get_column_letter(col)
