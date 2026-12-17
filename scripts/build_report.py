@@ -71,7 +71,7 @@ def main():
     ws.oddFooter.right.text = "Page &P of &N"
 
     # Two equal team blocks: player name + record type + ten match columns.
-    total_cols = 26
+    total_cols = 24
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=total_cols)
     ws.cell(1, 1, f'{team_names[0].upper()}  vs  {team_names[1].upper()}')
     ws.cell(1, 1).font = Font(name="Arial", size=16, bold=True, color=WHITE)
@@ -79,29 +79,29 @@ def main():
     ws.cell(1, 1).alignment = Alignment(horizontal="center", vertical="center")
     ws.row_dimensions[1].height = 28
 
-    ws.merge_cells("A2:Z2")
+    ws.merge_cells("A2:X2")
     ws["A2"] = f'{clean(match.get("competition"))} | {clean(match.get("date"))} | {clean(match.get("time"))} | {clean(match.get("venue"))}'
     ws["A2"].font = Font(name="Arial", size=8, italic=True, color=GREY)
     ws["A2"].alignment = Alignment(horizontal="center")
 
-    ws.merge_cells("A4:M4")
+    ws.merge_cells("A4:L4")
     ws["A4"] = team_names[0]
-    ws.merge_cells("N4:Z4")
+    ws.merge_cells("M4:X4")
     ws["N4"] = team_names[1]
     for cell in (ws["A4"], ws["N4"]):
         cell.font = Font(name="Arial", size=10, bold=True, color=WHITE)
         cell.fill = PatternFill("solid", fgColor="355F86")
         cell.alignment = Alignment(horizontal="center")
 
-    headers = ["Rank", "Player", "Record"] + [f"M{i}" for i in range(1, 11)]
+    headers = ["Player", "Record"] + [f"M{i}" for i in range(1, 11)]
     for j, h in enumerate(headers, 1):
         ws.cell(5, j, h)
-        ws.cell(5, j+13, h)
-    style_range(ws, 5, 5, 1, 26, header_rows=(5,))
+        ws.cell(5, j+12, h)
+    style_range(ws, 5, 5, 1, 24, header_rows=(5,))
 
     row = 6
     for group in ROLE_ORDER:
-        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=26)
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=24)
         c = ws.cell(row, 1, group.upper())
         c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
         c.fill = PatternFill("solid", fgColor=NAVY)
@@ -123,20 +123,19 @@ def main():
 
         for idx in range(max_players):
             for team_idx in range(2):
-                base = 1 if team_idx == 0 else 14
+                base = 1 if team_idx == 0 else 13
                 plist = grouped[team_idx]
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
                 matches = p.get("recent_matches", [])[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
-                    ws.cell(subrow, base, idx+1)
-                    ws.cell(subrow, base+1, clean(p.get("name")))
-                    ws.cell(subrow, base+2, label)
+                    ws.cell(subrow, base, clean(p.get("name")))
+                    ws.cell(subrow, base+1, label)
                     for k in range(10):
-                        ws.cell(subrow, base+3+k, match_value(matches[k], kind) if k < len(matches) else "")
+                        ws.cell(subrow, base+2+k, match_value(matches[k], kind) if k < len(matches) else "")
             row += 2
-        style_range(ws, row - max_players*2, row-1, 1, 26)
+        style_range(ws, row - max_players*2, row-1, 1, 24)
 
     # Ground history is included in the same worksheet/workbook.
     row += 1
@@ -159,12 +158,12 @@ def main():
         style_range(ws, header_row+1, row, 1, 8)
 
     # Compact, one-page A3 landscape print layout.
-    for col in range(1, 27):
+    for col in range(1, 25):
         letter = ws.cell(1, col).column_letter
-        ws.column_dimensions[letter].width = 4.2 if col in (1, 14) else (13 if col in (2, 15) else (8 if col in (3, 16) else 5.5))
+        ws.column_dimensions[letter].width = 13 if col in (1, 13) else (8 if col in (2, 14) else 5.5)
     ws.row_dimensions[2].height = 18
-    ws.freeze_panes = "D6"
-    ws.print_area = f"A1:Z{row}"
+    ws.freeze_panes = "C6"
+    ws.print_area = f"A1:X{row}"
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.print_options.horizontalCentered = True
     ws.sheet_view.zoomScale = 55
@@ -172,7 +171,7 @@ def main():
     # A clear note prevents an empty starter template being mistaken for completed research.
     populated = any(p.get("name") for t in teams for p in t.get("players", []))
     if not populated:
-        ws["A3"] = "TEMPLATE — player names, last-10 records and venue history are not populated yet."
+        ws["A3"] = "TEMPLATE — player names, last-10 records and venue history are not populated yet. Players will be listed best-to-next-best within each role; source order is the display order."
         ws["A3"].font = Font(name="Arial", size=8, bold=True, color="9C0006")
     wb.save(DEST)
     print(f"Created {DEST}")
