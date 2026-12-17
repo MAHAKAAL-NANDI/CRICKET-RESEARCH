@@ -134,7 +134,7 @@ def main():
         "source": f"Cricbuzz public match-centre scorecard {args.match_id}",
         "teams": teams,
     }
-    from scripts.update_dismissals import apply_dismissals
+    # When executed as a file, Python places scripts/ (not the repository root)\n    # on sys.path. Add the root so the shared package-style import resolves.\n    sys.path.insert(0, str(ROOT))\n    from scripts.update_dismissals import apply_dismissals
 
     research = json.loads(RESEARCH.read_text(encoding="utf-8"))
     newly_out = apply_dismissals(research, normalized)
