@@ -114,8 +114,8 @@ def main():
     ws.merge_cells("A4:L4")
     ws["A4"] = team_names[0]
     ws.merge_cells("M4:X4")
-    ws["N4"] = team_names[1]
-    for cell in (ws["A4"], ws["N4"]):
+    ws["M4"] = team_names[1]
+    for cell in (ws["A4"], ws["M4"]):
         cell.font = Font(name="Arial", size=10, bold=True, color=WHITE)
         cell.fill = PatternFill("solid", fgColor="355F86")
         cell.alignment = Alignment(horizontal="center")
@@ -147,7 +147,7 @@ def main():
 
         max_players = max((len(p) for p in grouped), default=0)
         if max_players == 0:
-            ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=26)
+            ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=24)
             ws.cell(row, 1, "Player names and verified records will appear here once researched.")
             ws.cell(row, 1).font = Font(name="Arial", size=7, italic=True, color=GREY)
             row += 1
