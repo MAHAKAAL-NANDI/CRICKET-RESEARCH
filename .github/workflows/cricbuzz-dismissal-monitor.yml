@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch_player_histories.py"
-      - "scripts/poll_cricbuzz_playing_xi.py"\n      - "scripts/poll_cricbuzz_dismissals.py"\n      - "scripts/update_dismissals.py"
+      - "scripts/poll_cricbuzz_playing_xi.py"
+      - "scripts/poll_cricbuzz_dismissals.py"
+      - "scripts/update_dismissals.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
   workflow_dispatch:
     inputs:
