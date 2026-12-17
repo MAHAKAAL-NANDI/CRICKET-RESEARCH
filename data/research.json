@@ -3446,53 +3446,209 @@
           "role": "Bowling Allrounder",
           "recent_matches": [
             {
-              "date": "2026-10-13",
-              "opponent": "NAM",
-              "competition": "ICC Cricket World Cup League Two 2023-27",
-              "venue": "Dallas",
-              "format": "ODI",
-              "source": "https://www.cricbuzz.com/live-cricket-scores/174093/usa-vs-nam-136th-match-icc-cricket-world-cup-league-two-2023-27",
-              "match_id": "174093",
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557472",
               "batting": {
-                "runs": 9,
-                "balls": 11,
-                "fours": null,
-                "sixes": null,
-                "dismissal": null,
-                "score": "9(11)"
+                "runs": 15,
+                "balls": 5,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "caught"
               },
               "bowling": {
-                "overs": null,
-                "maidens": null,
-                "runs": null,
-                "wickets": null,
-                "economy": null,
-                "figures": "1-57"
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 1,
+                "economy": 7.67
               }
             },
             {
-              "date": "2026-10-11",
-              "opponent": "UAE",
-              "competition": "ICC Cricket World Cup League Two 2023-27",
-              "venue": "Dallas",
-              "format": "ODI",
-              "source": "https://www.cricbuzz.com/live-cricket-scores/174083/usa-vs-uae-134th-match-icc-cricket-world-cup-league-two-2023-27",
-              "match_id": "174083",
+              "date": "2026-12-13",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557470",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 3,
+                "economy": 3.75
+              }
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557467",
               "batting": {
-                "runs": null,
-                "balls": null,
-                "fours": null,
-                "sixes": null,
-                "dismissal": null,
-                "score": "15*(10)"
+                "runs": 7,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
               },
               "bowling": {
-                "overs": null,
-                "maidens": null,
-                "runs": null,
-                "wickets": null,
-                "economy": null,
-                "figures": "1-48"
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 1,
+                "economy": 8.5
+              }
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557465",
+              "batting": {
+                "runs": 61,
+                "balls": 28,
+                "fours": 4,
+                "sixes": 5,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 34,
+                "wickets": 0,
+                "economy": 8.5
+              }
+            },
+            {
+              "date": "2026-12-06",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557463",
+              "batting": {
+                "runs": 34,
+                "balls": 24,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 12,
+                "wickets": 1,
+                "economy": 6.0
+              }
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557458",
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 2,
+                "wickets": 1,
+                "economy": 2.0
+              }
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557452",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 0,
+                "economy": 6.33
+              }
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557450",
+              "batting": {
+                "runs": 18,
+                "balls": 15,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557448",
+              "batting": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 2,
+                "economy": 8.0
+              }
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557445",
+              "batting": {
+                "runs": 6,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 13,
+                "wickets": 0,
+                "economy": 3.25
               }
             }
           ],
@@ -4890,7 +5046,7 @@
   "official_playing_xi": {
     "status": "confirmed",
     "source": "API.SH Cricbuzz squads endpoint, match_id=175463, playing_xi arrays",
-    "announced_at": "2026-12-17T15:47:59.970Z",
+    "announced_at": "2026-12-17T15:38:53.350Z",
     "teams": {
       "MI Emirates": [
         "Srikar Bharat",
@@ -4919,5 +5075,7 @@
         "Mustafizur Rahman"
       ]
     }
-  }
+  },
+  "cricsheet_history_checked_at": "2026-12-17T15:51:34.087761+00:00",
+  "cricsheet_archives_checked": 15
 }
