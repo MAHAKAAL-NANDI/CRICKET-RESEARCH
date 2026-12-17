@@ -26,15 +26,28 @@ def role_group(role):
 
 def match_value(match, kind):
     data = match.get(kind) or {}
+    date = clean(match.get("date"))
+    opponent = clean(match.get("opponent"))
+    venue = clean(match.get("venue"))
+    context = " | ".join(str(x) for x in (date, f"vs {opponent}" if opponent else "", venue) if x)
     if kind == "batting":
-        runs, balls = data.get("runs"), data.get("balls")
-        if runs is None and balls is None:
-            return ""
-        return f"{clean(runs)}({clean(balls)})"
-    wickets, runs = data.get("wickets"), data.get("runs")
-    if wickets is None and runs is None:
-        return ""
-    return f"{clean(wickets)}/{clean(runs)}"
+        fields = [
+            f"Runs: {clean(data.get('runs'))}" if data.get("runs") is not None else "",
+            f"Balls: {clean(data.get('balls'))}" if data.get("balls") is not None else "",
+            f"4s: {clean(data.get('fours'))}" if data.get("fours") is not None else "",
+            f"6s: {clean(data.get('sixes'))}" if data.get("sixes") is not None else "",
+            f"Dismissal: {clean(data.get('dismissal'))}" if data.get("dismissal") else "",
+        ]
+    else:
+        fields = [
+            f"Overs: {clean(data.get('overs'))}" if data.get("overs") is not None else "",
+            f"Maidens: {clean(data.get('maidens'))}" if data.get("maidens") is not None else "",
+            f"Runs: {clean(data.get('runs'))}" if data.get("runs") is not None else "",
+            f"Wickets: {clean(data.get('wickets'))}" if data.get("wickets") is not None else "",
+            f"Econ: {clean(data.get('economy'))}" if data.get("economy") is not None else "",
+        ]
+    detail = " | ".join(x for x in fields if x)
+    return "\\n".join(x for x in (context, detail) if x)
 
 def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
     for row in ws.iter_rows(min_row=min_row, max_row=max(max_row, min_row), min_col=min_col, max_col=max_col):
@@ -93,7 +106,7 @@ def main():
         cell.fill = PatternFill("solid", fgColor="355F86")
         cell.alignment = Alignment(horizontal="center")
 
-    headers = ["Player", "Record"] + [f"M{i}" for i in range(1, 11)]
+    headers = ["Player", "Record"] + [f"Recent {i}" for i in range(1, 11)]
     for j, h in enumerate(headers, 1):
         ws.cell(5, j, h)
         ws.cell(5, j+12, h)
@@ -160,13 +173,13 @@ def main():
     # Compact, one-page A3 landscape print layout.
     for col in range(1, 25):
         letter = ws.cell(1, col).column_letter
-        ws.column_dimensions[letter].width = 13 if col in (1, 13) else (8 if col in (2, 14) else 5.5)
+        ws.column_dimensions[letter].width = 15 if col in (1, 13) else (8 if col in (2, 14) else 9)
     ws.row_dimensions[2].height = 18
     ws.freeze_panes = "C6"
     ws.print_area = f"A1:X{row}"
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.print_options.horizontalCentered = True
-    ws.sheet_view.zoomScale = 55
+    ws.sheet_view.zoomScale = 45
 
     # A clear note prevents an empty starter template being mistaken for completed research.
     populated = any(p.get("name") for t in teams for p in t.get("players", []))
