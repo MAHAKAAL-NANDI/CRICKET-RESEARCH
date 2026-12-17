@@ -190,6 +190,36 @@ def main():
     if row > header_row:
         style_range(ws, header_row+1, row, 1, 9)
 
+    ground_stats = data.get("ground_stats", {})
+    if ground_stats:
+        row += 1
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=6)
+        c = ws.cell(row, 1, "GROUND PROFILE — DUBAI INTERNATIONAL CRICKET STADIUM")
+        c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
+        c.fill = PatternFill("solid", fgColor=NAVY)
+        row += 1
+        stats_rows = [
+            ("ILT20 all-time matches", ground_stats.get("ilt20_all_time", {}).get("matches")),
+            ("ILT20 all-time average 1st innings", ground_stats.get("ilt20_all_time", {}).get("average_first_innings")),
+            ("ILT20 all-time average 2nd innings", ground_stats.get("ilt20_all_time", {}).get("average_second_innings")),
+            ("ILT20 2026 matches", ground_stats.get("ilt20_2026", {}).get("matches")),
+            ("ILT20 2026 average 1st innings", ground_stats.get("ilt20_2026", {}).get("average_first_innings")),
+            ("ILT20 2026 average 2nd innings", ground_stats.get("ilt20_2026", {}).get("average_second_innings")),
+            ("ILT20 2026 chasing wins", ground_stats.get("ilt20_2026", {}).get("chasing_wins")),
+            ("ILT20 2026 chase win rate", ground_stats.get("chasing_win_rate_ilt20_2026")),
+            ("Wicket share — pace", ground_stats.get("pace_wicket_share")),
+            ("Wicket share — spin", ground_stats.get("spin_wicket_share")),
+            ("Average powerplay runs", ground_stats.get("t20_phase_average_runs", {}).get("powerplay")),
+            ("Average middle-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("middle")),
+            ("Average death-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("death")),
+        ]
+        for label, value in stats_rows:
+            ws.cell(row, 1, label)
+            ws.cell(row, 2, clean(value))
+            row += 1
+        style_range(ws, row - len(stats_rows), row - 1, 1, 2)
+        row += 1
+
     # Recent team form and head-to-head results, with source URLs.
     def add_result_table(title, headers, records, keys):
         nonlocal row
