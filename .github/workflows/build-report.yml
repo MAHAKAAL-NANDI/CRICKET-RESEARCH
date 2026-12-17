@@ -5,7 +5,9 @@ on:
   push:
     paths:
       - "data/research.json"
-      - "scripts/build_report.py"\n      - "scripts/update_dismissals.py"\n      - "tests/**"
+      - "scripts/build_report.py"
+      - "scripts/update_dismissals.py"
+      - "tests/**"
       - "requirements.txt"
       - ".github/workflows/build-report.yml"
 
@@ -22,7 +24,9 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Test dismissal logic\n        run: python -m unittest discover -s tests -v\n      - name: Build Excel workbook
+      - name: Test dismissal logic
+        run: python -m unittest discover -s tests -v
+      - name: Build Excel workbook
         run: python scripts/build_report.py
       - name: Upload Excel workbook
         uses: actions/upload-artifact@v4
