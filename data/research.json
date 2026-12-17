@@ -5321,5 +5321,11 @@
   "cricsheet_archives_checked": 15,
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
+  },
+  "report_delivery": {
+    "target_match_key": "MI Emirates|Dubai Capitals|2026-12-17",
+    "sent_at": "2026-12-17T15:54:54Z",
+    "status": "telegram_confirmed",
+    "workflow_run_id": 50094386104
   }
 }
