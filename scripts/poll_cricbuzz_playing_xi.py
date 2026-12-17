@@ -38,10 +38,16 @@ def extract_playing_xi(payload, expected_teams):
             players = list(players.values())
         if not isinstance(players, list):
             continue
-        team_name = (node.get("teamname") or node.get("teamName") or node.get("name") or "")
+        team_name = (node.get("teamname") or node.get("teamName") or node.get("team_name") or "")
         if not team_name:
-            # Team container name is commonly the nearest path key.
-            team_name = next((p for p in reversed(path[:-1]) if not str(p).isdigit()), "")
+            # Cricbuzz player rows often repeat their owning team name.
+            team_name = next((str(p.get("teamname") or p.get("teamName") or p.get("team_name"))
+                              for p in players if isinstance(p, dict)
+                              and (p.get("teamname") or p.get("teamName") or p.get("team_name"))), "")
+        if not team_name:
+            # Some payload variants name the team container one level above the category.
+            team_name = next((p for p in reversed(path[:-1])
+                              if not str(p).isdigit() and norm(p) not in {"team1", "team2", "players"}), "")
         names = []
         roles = {}
         for player in players:
