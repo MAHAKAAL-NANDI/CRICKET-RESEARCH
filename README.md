@@ -14,7 +14,7 @@ This project builds **one consolidated Excel workbook with one comparison worksh
 - The active best-to-next-best comparison list excludes players named in `live_state.dismissed_players` in `data/research.json`.
 - A dismissed player is removed from the visible list (both Batting and Bowling rows); remaining players keep their existing order.
 - The official playing XI and historical player records remain preserved in the source data.
-- The live score monitor must write confirmed dismissals to `live_state.dismissed_players` and trigger a workbook rebuild. Filtering is implemented in the report generator; the live-score feed/automatic dismissal trigger is not yet connected.
+- `scripts/update_dismissals.py` applies confirmed `status: out` entries from a normalized live-scorecard JSON payload to `live_state.dismissed_players`. It accepts only live match payloads, requires exact player-name matches after case/whitespace normalization, and refuses unknown names. The report generator then removes both rows for those players while preserving the source XI and historical records.\n- **Live-feed limitation:** this repository still has no connected scorecard provider or always-on poller that supplies that normalized payload. The dismissal filter and ingestion adapter are implemented and tested, but automatic real-time updates are not active until a live score feed is connected.
 
 ## Data integrity
 Only verified player and match data should be entered in `data/research.json`. Recent matches must be completed before the target match and newest first. Venue records must be from the exact same ground. Missing values remain blank; never estimate or fabricate figures. Players are grouped by their supplied role.
