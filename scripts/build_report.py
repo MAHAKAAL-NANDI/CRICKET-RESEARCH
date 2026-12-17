@@ -24,6 +24,14 @@ def role_group(role):
         return "Bowlers"
     return "Batsmen"
 
+def normalize_player_name(name):
+    """Normalize names for exact dismissal matching without fuzzy substitutions."""
+    return " ".join(str(name or "").casefold().split())
+
+def is_dismissed(player, dismissed_names):
+    player_name = normalize_player_name(player.get("name"))
+    return bool(player_name) and player_name in dismissed_names
+
 def match_value(match, kind):
     data = match.get(kind) or {}
     date = clean(match.get("date"))
@@ -66,6 +74,12 @@ def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
+    live_state = data.get("live_state", {})
+    dismissed_names = {
+        normalize_player_name(name)
+        for name in live_state.get("dismissed_players", [])
+        if normalize_player_name(name)
+    }
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
     while len(teams) < 2:
         teams.append({"name": f"Team {len(teams)+1}", "players": []})
@@ -123,7 +137,12 @@ def main():
 
         grouped = []
         for team in teams:
-            players = [p for p in team.get("players", []) if p.get("name") and role_group(p.get("role")) == group]
+            players = [
+                p for p in team.get("players", [])
+                if p.get("name")
+                and role_group(p.get("role")) == group
+                and not is_dismissed(p, dismissed_names)
+            ]
             grouped.append(players[:11])
 
         max_players = max((len(p) for p in grouped), default=0)
@@ -181,11 +200,19 @@ def main():
     ws.print_options.horizontalCentered = True
     ws.sheet_view.zoomScale = 45
 
-    # A clear note prevents an empty starter template being mistaken for completed research.
+    # Live dismissal filtering affects the active ranked list only; source/history data is preserved.
+    ws.merge_cells("A3:X3")
+    if dismissed_names:
+        removed = ", ".join(sorted(dismissed_names))
+        status = f"LIVE ACTIVE LIST — dismissed players removed: {removed}. Remaining players retain their supplied best-to-next-best order."
+    else:
+        status = "LIVE ACTIVE LIST — no dismissed players recorded. Confirmed dismissal names in live_state.dismissed_players are removed from this list; historical records remain preserved."
+    ws["A3"] = status
+    ws["A3"].font = Font(name="Arial", size=8, bold=True, color="9C0006" if dismissed_names else GREY)
+    ws["A3"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
     populated = any(p.get("name") for t in teams for p in t.get("players", []))
     if not populated:
-        ws["A3"] = "TEMPLATE — player names, last-10 records and venue history are not populated yet. Players will be listed best-to-next-best within each role; source order is the display order."
-        ws["A3"].font = Font(name="Arial", size=8, bold=True, color="9C0006")
+        ws["A3"] = status + " | TEMPLATE — player names, last-10 records and venue history are not populated yet."
     wb.save(DEST)
     print(f"Created {DEST}")
 
