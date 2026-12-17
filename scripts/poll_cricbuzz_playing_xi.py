@@ -35,7 +35,14 @@ def main():
             player_name=(item.get("name") or item.get("full_name") or "").strip()
             if not player_name: raise SystemExit("A Playing XI entry has no player name; no changes made.")
             old=prior.get(norm(player_name),{})
-            updated=old.copy()\n            updated.update({"name":player_name,"player_id":item.get("id") or item.get("player_id"),"role":item.get("role") or old.get("role","")})\n            updated.setdefault("recent_matches",[])\n            players.append(updated)
+            updated = old.copy()
+            updated.update({
+                "name": player_name,
+                "player_id": item.get("id") or item.get("player_id"),
+                "role": item.get("role") or old.get("role", ""),
+            })
+            updated.setdefault("recent_matches", [])
+            players.append(updated)
         team["players"]=players; xi_teams[name]=[p["name"] for p in players]
     data["official_playing_xi"]={"status":"confirmed","source":f"API.SH Cricbuzz squads endpoint, match_id={match_id}, playing_xi arrays","announced_at":payload.get("fetched_at") or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),"teams":xi_teams}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
