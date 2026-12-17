@@ -1,0 +1,54 @@
+import unittest
+from scripts.update_dismissals import apply_dismissals
+
+
+class DismissalTests(unittest.TestCase):
+    def setUp(self):
+        self.research = {
+            "teams": [
+                {"name": "A", "players": [{"name": "Alpha"}, {"name": "Beta"}]},
+                {"name": "B", "players": [{"name": "Gamma"}]},
+            ],
+            "live_state": {"dismissed_players": []},
+        }
+
+    def test_confirmed_dismissal_is_recorded(self):
+        scorecard = {
+            "match_status": "live", "source": "test-feed",
+            "teams": [{"name": "A", "players": [
+                {"name": " Alpha  ", "status": "out"},
+                {"name": "Beta", "status": "batting"},
+            ]}],
+        }
+        self.assertEqual(apply_dismissals(self.research, scorecard), ["Alpha"])
+        self.assertEqual(self.research["live_state"]["dismissed_players"], ["Alpha"])
+
+    def test_not_out_is_not_removed(self):
+        scorecard = {"match_status": "live", "teams": [
+            {"players": [{"name": "Alpha", "status": "batting"}]}
+        ]}
+        self.assertEqual(apply_dismissals(self.research, scorecard), [])
+        self.assertEqual(self.research["live_state"]["dismissed_players"], [])
+
+    def test_refuses_non_live_scorecard(self):
+        with self.assertRaises(ValueError):
+            apply_dismissals(self.research, {"match_status": "upcoming", "teams": []})
+
+    def test_refuses_unknown_name_without_fuzzy_match(self):
+        scorecard = {"match_status": "live", "teams": [
+            {"players": [{"name": "Alphaa", "status": "out"}]}
+        ]}
+        with self.assertRaises(ValueError):
+            apply_dismissals(self.research, scorecard)
+
+    def test_keeps_previous_dismissals(self):
+        self.research["live_state"]["dismissed_players"] = ["Beta"]
+        scorecard = {"match_status": "live", "teams": [
+            {"players": [{"name": "Alpha", "status": "out"}]}
+        ]}
+        apply_dismissals(self.research, scorecard)
+        self.assertEqual(set(self.research["live_state"]["dismissed_players"]), {"Alpha", "Beta"})
+
+
+if __name__ == "__main__":
+    unittest.main()
