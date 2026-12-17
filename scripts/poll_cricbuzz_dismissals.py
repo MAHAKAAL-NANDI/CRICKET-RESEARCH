@@ -92,11 +92,17 @@ def scorecard_teams(payload):
             is_out = batter.get("isOut")
             # A non-empty dismissal description is the primary evidence. Do not
             # infer a dismissal from innings wicket count or a batter leaving crease.
-            confirmed = bool(str(out_desc).strip()) and str(out_desc).strip().casefold() not in {
-                "not out", "did not bat", "dnb", "yet to bat", "retired hurt"
-            }
-            if is_out is True:
-                confirmed = True
+            description = str(out_desc).strip().casefold()
+            # Retired hurt is not a dismissal, even if the provider's boolean
+            # flag is inconsistent. An explicit dismissal description wins.
+            if "retired hurt" in description:
+                confirmed = False
+            else:
+                confirmed = bool(description) and description not in {
+                    "not out", "did not bat", "dnb", "yet to bat"
+                }
+                if is_out is True:
+                    confirmed = True
             if name and confirmed:
                 bucket[name] = {"name": name, "status": "out"}
     return [{"name": team, "players": list(players.values())}
@@ -134,6 +140,10 @@ def main():
     newly_out = apply_dismissals(research, normalized)
     if newly_out:
         RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    output_path = os.getenv("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as output:
+            output.write("newly_out=" + json.dumps(newly_out, ensure_ascii=False) + "\n")
     print(json.dumps({
         "provider": "Cricbuzz unofficial public endpoints",
         "match_id": args.match_id,
