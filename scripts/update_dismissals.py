@@ -66,7 +66,7 @@ def main():
     scorecard = json.loads(Path(args.scorecard).read_text(encoding="utf-8"))
     research = json.loads(RESEARCH.read_text(encoding="utf-8"))
     newly_confirmed = apply_dismissals(research, scorecard)
-    RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"newly_confirmed_dismissals": newly_confirmed,
                       "active_list_excludes": research["live_state"]["dismissed_players"]}, ensure_ascii=False))
 
