@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create an A4-printable cricket research workbook from verified JSON data."""
+"""Build one consolidated, side-by-side cricket research Excel sheet."""
 import json
 from pathlib import Path
 from openpyxl import Workbook
@@ -11,124 +11,169 @@ SOURCE = ROOT / "data" / "research.json"
 DEST = ROOT / "output" / "cricket_research_report.xlsx"
 NAVY, PALE, WHITE, GREY = "17365D", "EAF1F8", "FFFFFF", "666666"
 EDGE = Side(style="thin", color="B7C9D6")
+ROLE_ORDER = ("Batsmen", "All-rounders", "Bowlers")
 
-def val(x):
+def clean(x):
     return "" if x is None else x
 
-def prepare(ws, landscape=True):
-    ws.sheet_view.showGridLines = False
-    ws.page_setup.paperSize = ws.PAPERSIZE_A4
-    ws.page_setup.orientation = "landscape" if landscape else "portrait"
-    ws.page_setup.fitToWidth = 1
-    ws.page_setup.fitToHeight = 0
-    ws.sheet_properties.pageSetUpPr.fitToPage = True
-    ws.page_margins = PageMargins(left=.25, right=.25, top=.45, bottom=.45, header=.2, footer=.2)
-    ws.oddFooter.right.text = "Page &P of &N"
+def role_group(role):
+    r = (role or "").strip().lower().replace("-", " ")
+    if any(k in r for k in ("all round", "allround")):
+        return "All-rounders"
+    if any(k in r for k in ("bowl", "spinner", "pace", "fast")):
+        return "Bowlers"
+    return "Batsmen"
 
-def heading(ws, text, columns):
-    ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=columns)
-    c = ws.cell(1, 1, text)
-    c.font = Font(name="Arial", size=15, bold=True, color=WHITE)
-    c.fill = PatternFill("solid", fgColor=NAVY)
-    c.alignment = Alignment(horizontal="center", vertical="center")
-    ws.row_dimensions[1].height = 28
+def match_value(match, kind):
+    data = match.get(kind) or {}
+    if kind == "batting":
+        runs, balls = data.get("runs"), data.get("balls")
+        if runs is None and balls is None:
+            return ""
+        return f"{clean(runs)}({clean(balls)})"
+    wickets, runs = data.get("wickets"), data.get("runs")
+    if wickets is None and runs is None:
+        return ""
+    return f"{clean(wickets)}/{clean(runs)}"
 
-def table_style(ws, header, last, columns):
-    for row in ws.iter_rows(min_row=header, max_row=max(header, last), max_col=columns):
+def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
+    for row in ws.iter_rows(min_row=min_row, max_row=max(max_row, min_row), min_col=min_col, max_col=max_col):
         for c in row:
             c.border = Border(left=EDGE, right=EDGE, top=EDGE, bottom=EDGE)
-            c.alignment = Alignment(vertical="center", wrap_text=True)
-            if c.row == header:
-                c.font = Font(name="Arial", size=8, bold=True, color=WHITE)
+            c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+            if c.row in header_rows:
+                c.font = Font(name="Arial", size=7, bold=True, color=WHITE)
                 c.fill = PatternFill("solid", fgColor=NAVY)
-                c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
             else:
-                c.font = Font(name="Arial", size=8, color="222222")
+                c.font = Font(name="Arial", size=7, color="222222")
                 if c.row % 2 == 0:
                     c.fill = PatternFill("solid", fgColor=PALE)
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     match = data.get("target_match", {})
-    DEST.parent.mkdir(parents=True, exist_ok=True)
+    teams = data.get("teams", [])[:2]
+    team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
+    while len(teams) < 2:
+        teams.append({"name": f"Team {len(teams)+1}", "players": []})
+        team_names.append(teams[-1]["name"])
+
     wb = Workbook()
     ws = wb.active
-    ws.title = "Match Overview"
-    prepare(ws, False)
-    heading(ws, "CRICKET MATCH RESEARCH", 4)
-    details = [
-        ("Target match", f'{val(match.get("team_1"))} v {val(match.get("team_2"))}'),
-        ("Date", val(match.get("date"))),
-        ("Competition", val(match.get("competition"))),
-        ("Format", val(match.get("format"))),
-        ("Venue", val(match.get("venue"))),
-        ("Player research", "Latest 10 completed matches before target match; batting and bowling shown separately."),
-        ("Ground research", "Latest 10 completed matches at this venue before target match."),
-        ("Data policy", "Blank = unavailable/not entered. No estimated or invented statistics.")
-    ]
-    for r, (label, value) in enumerate(details, 3):
-        ws.cell(r, 1, label).font = Font(bold=True, color=NAVY)
-        ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=4)
-        ws.cell(r, 2, value)
-    ws.column_dimensions["A"].width = 22
-    for col in "BCD": ws.column_dimensions[col].width = 25
+    ws.title = "Complete Comparison"
+    ws.sheet_view.showGridLines = False
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.paperSize = ws.PAPERSIZE_A3
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 1
+    ws.page_margins = PageMargins(left=.18, right=.18, top=.25, bottom=.25, header=.1, footer=.1)
+    ws.oddFooter.right.text = "Page &P of &N"
 
-    ground = wb.create_sheet("Ground Last 10")
-    prepare(ground)
-    heading(ground, f'GROUND LAST 10 — {val(match.get("venue"))}', 7)
-    gh = ["No.", "Date", "Teams", "Competition", "Result", "Format", "Source"]
-    for j, h in enumerate(gh, 1): ground.cell(3, j, h)
-    records = data.get("venue_last_10_matches", [])[:10]
-    for i, item in enumerate(records, 1):
-        vals = [i, item.get("date"), item.get("teams"), item.get("competition"), item.get("result"), item.get("format"), item.get("source")]
-        for j, x in enumerate(vals, 1): ground.cell(i+3, j, val(x))
-    table_style(ground, 3, 3+len(records), 7)
-    for col, width in zip("ABCDEFG", [6, 13, 28, 22, 24, 12, 30]): ground.column_dimensions[col].width = width
-    ground.freeze_panes = "A4"
+    # Two equal team blocks: player name + record type + ten match columns.
+    total_cols = 26
+    ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=total_cols)
+    ws.cell(1, 1, f'{team_names[0].upper()}  vs  {team_names[1].upper()}')
+    ws.cell(1, 1).font = Font(name="Arial", size=16, bold=True, color=WHITE)
+    ws.cell(1, 1).fill = PatternFill("solid", fgColor=NAVY)
+    ws.cell(1, 1).alignment = Alignment(horizontal="center", vertical="center")
+    ws.row_dimensions[1].height = 28
 
-    used_names = set()
-    for n, team in enumerate(data.get("teams", [])[:2], 1):
-        base = (team.get("name") or f"Team {n}")[:31]
-        name, suffix = base, 2
-        while name in used_names or name in wb.sheetnames:
-            name = f"{base[:27]}_{suffix}"; suffix += 1
-        used_names.add(name)
-        sh = wb.create_sheet(name)
-        prepare(sh)
-        heading(sh, f'TEAM {n}: {val(team.get("name"))} — PLAYER LAST 10', 13)
-        headers = ["Player", "Role", "Record"] + [f"Match {k}" for k in range(1, 11)]
-        for j, h in enumerate(headers, 1): sh.cell(3, j, h)
-        row = 4
-        for player in team.get("players", [])[:11]:
-            matches = player.get("recent_matches", [])[:10]
-            bat, bowl = [], []
-            for m in matches:
-                b, bw = m.get("batting") or {}, m.get("bowling") or {}
-                bat.append(f'{val(b.get("runs"))} ({val(b.get("balls"))})')
-                bowl.append(f'{val(bw.get("wickets"))}/{val(bw.get("runs"))} ({val(bw.get("overs"))} ov)')
-            for label, values in (("Batting", bat), ("Bowling", bowl)):
-                sh.cell(row, 1, val(player.get("name")))
-                sh.cell(row, 2, val(player.get("role")))
-                sh.cell(row, 3, label)
-                for k in range(10): sh.cell(row, 4+k, values[k] if k < len(values) else "")
-                row += 1
-        table_style(sh, 3, row-1, 13)
-        sh.column_dimensions["A"].width = 21
-        sh.column_dimensions["B"].width = 12
-        sh.column_dimensions["C"].width = 11
-        for col in range(4, 14): sh.column_dimensions[chr(64+col)].width = 12
-        sh.freeze_panes = "D4"
-        sh.auto_filter.ref = f"A3:M{max(3,row-1)}"
-        sh.print_title_rows = "1:3"
+    ws.merge_cells("A2:Z2")
+    ws["A2"] = f'{clean(match.get("competition"))} | {clean(match.get("date"))} | {clean(match.get("time"))} | {clean(match.get("venue"))}'
+    ws["A2"].font = Font(name="Arial", size=8, italic=True, color=GREY)
+    ws["A2"].alignment = Alignment(horizontal="center")
 
-    # Clear warning in an unpopulated starter template.
-    populated = any(p.get("name") for t in data.get("teams", []) for p in t.get("players", []))
+    ws.merge_cells("A4:M4")
+    ws["A4"] = team_names[0]
+    ws.merge_cells("N4:Z4")
+    ws["N4"] = team_names[1]
+    for cell in (ws["A4"], ws["N4"]):
+        cell.font = Font(name="Arial", size=10, bold=True, color=WHITE)
+        cell.fill = PatternFill("solid", fgColor="355F86")
+        cell.alignment = Alignment(horizontal="center")
+
+    headers = ["Rank", "Player", "Record"] + [f"M{i}" for i in range(1, 11)]
+    for j, h in enumerate(headers, 1):
+        ws.cell(5, j, h)
+        ws.cell(5, j+13, h)
+    style_range(ws, 5, 5, 1, 26, header_rows=(5,))
+
+    row = 6
+    for group in ROLE_ORDER:
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=26)
+        c = ws.cell(row, 1, group.upper())
+        c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
+        c.fill = PatternFill("solid", fgColor=NAVY)
+        c.alignment = Alignment(horizontal="left")
+        row += 1
+
+        grouped = []
+        for team in teams:
+            players = [p for p in team.get("players", []) if p.get("name") and role_group(p.get("role")) == group]
+            grouped.append(players[:11])
+
+        max_players = max((len(p) for p in grouped), default=0)
+        if max_players == 0:
+            ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=26)
+            ws.cell(row, 1, "Player names and verified records will appear here once researched.")
+            ws.cell(row, 1).font = Font(name="Arial", size=7, italic=True, color=GREY)
+            row += 1
+            continue
+
+        for idx in range(max_players):
+            for team_idx in range(2):
+                base = 1 if team_idx == 0 else 14
+                plist = grouped[team_idx]
+                if idx >= len(plist):
+                    continue
+                p = plist[idx]
+                matches = p.get("recent_matches", [])[:10]
+                for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
+                    ws.cell(subrow, base, idx+1)
+                    ws.cell(subrow, base+1, clean(p.get("name")))
+                    ws.cell(subrow, base+2, label)
+                    for k in range(10):
+                        ws.cell(subrow, base+3+k, match_value(matches[k], kind) if k < len(matches) else "")
+            row += 2
+        style_range(ws, row - max_players*2, row-1, 1, 26)
+
+    # Ground history is included in the same worksheet/workbook.
+    row += 1
+    ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=8)
+    c = ws.cell(row, 1, f'GROUND — LAST 10 COMPLETED MATCHES | {clean(match.get("venue"))}')
+    c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
+    c.fill = PatternFill("solid", fgColor=NAVY)
+    row += 1
+    ground_headers = ["No.", "Date", "Teams", "Competition", "Result", "Format", "Source", "Venue"]
+    for j, h in enumerate(ground_headers, 1):
+        ws.cell(row, j, h)
+    style_range(ws, row, row, 1, 8, header_rows=(row,))
+    header_row = row
+    for i, item in enumerate(data.get("venue_last_10_matches", [])[:10], 1):
+        row += 1
+        vals = [i, item.get("date"), item.get("teams"), item.get("competition"), item.get("result"), item.get("format"), item.get("source"), item.get("venue")]
+        for j, v in enumerate(vals, 1):
+            ws.cell(row, j, clean(v))
+    if row > header_row:
+        style_range(ws, header_row+1, row, 1, 8)
+
+    # Compact, one-page A3 landscape print layout.
+    for col in range(1, 27):
+        letter = ws.cell(1, col).column_letter
+        ws.column_dimensions[letter].width = 4.2 if col in (1, 14) else (13 if col in (2, 15) else (8 if col in (3, 16) else 5.5))
+    ws.row_dimensions[2].height = 18
+    ws.freeze_panes = "D6"
+    ws.print_area = f"A1:Z{row}"
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_options.horizontalCentered = True
+    ws.sheet_view.zoomScale = 55
+
+    # A clear note prevents an empty starter template being mistaken for completed research.
+    populated = any(p.get("name") for t in teams for p in t.get("players", []))
     if not populated:
-        ws["A13"] = "STATUS"
-        ws["A13"].font = Font(bold=True, color="9C0006")
-        ws.merge_cells("B13:D13")
-        ws["B13"] = "TEMPLATE ONLY — enter match details, XIs and verified records in data/research.json."
-        ws["B13"].font = Font(bold=True, color="9C0006")
+        ws["A3"] = "TEMPLATE — player names, last-10 records and venue history are not populated yet."
+        ws["A3"].font = Font(name="Arial", size=8, bold=True, color="9C0006")
     wb.save(DEST)
     print(f"Created {DEST}")
 
