@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - "data/research.json"
-      - "scripts/build_report.py"
+      - "scripts/build_report.py"\n      - "scripts/update_dismissals.py"\n      - "tests/**"
       - "requirements.txt"
       - ".github/workflows/build-report.yml"
 
