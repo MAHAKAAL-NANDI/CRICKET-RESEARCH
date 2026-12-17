@@ -56,7 +56,7 @@ def match_value(match, kind):
             f"Econ: {clean(data.get('economy'))}" if data.get("economy") is not None else "",
         ]
     detail = " | ".join(x for x in fields if x)
-    return "\\n".join(x for x in (context, detail) if x)
+    return "\n".join(x for x in (context, detail) if x)
 
 def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
     for row in ws.iter_rows(min_row=min_row, max_row=max(max_row, min_row), min_col=min_col, max_col=max_col):
@@ -177,18 +177,18 @@ def main():
     c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
     c.fill = PatternFill("solid", fgColor=NAVY)
     row += 1
-    ground_headers = ["No.", "Date", "Teams", "Competition", "Result", "Format", "Source", "Venue"]
+    ground_headers = ["No.", "Date", "Teams", "Score", "Competition", "Result", "Format", "Source", "Venue"]
     for j, h in enumerate(ground_headers, 1):
         ws.cell(row, j, h)
     style_range(ws, row, row, 1, 8, header_rows=(row,))
     header_row = row
     for i, item in enumerate(data.get("venue_last_10_matches", [])[:10], 1):
         row += 1
-        vals = [i, item.get("date"), item.get("teams"), item.get("competition"), item.get("result"), item.get("format"), item.get("source"), item.get("venue")]
+        vals = [i, item.get("date"), item.get("teams"), item.get("score"), item.get("competition"), item.get("result"), item.get("format"), item.get("source"), item.get("venue")]
         for j, v in enumerate(vals, 1):
             ws.cell(row, j, clean(v))
     if row > header_row:
-        style_range(ws, header_row+1, row, 1, 8)
+        style_range(ws, header_row+1, row, 1, 9)
 
     # Recent team form and head-to-head results, with source URLs.
     def add_result_table(title, headers, records, keys):
