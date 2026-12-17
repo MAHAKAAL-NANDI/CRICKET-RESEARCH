@@ -22,6 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Verify this is the NANDI research repository
+        env:
+          REPOSITORY_ID: ${{ github.repository_id }}
+          REPOSITORY_NAME: ${{ github.repository }}
+        run: |
+          if [ "$REPOSITORY_ID" != "1500439345" ]; then
+            echo "Wrong repository: $REPOSITORY_NAME (ID $REPOSITORY_ID). Refusing to run."
+            exit 1
+          fi
+          echo "Verified NANDI research repository: $REPOSITORY_NAME (ID $REPOSITORY_ID)."
+
       - name: Check out research repository
         uses: actions/checkout@v4
       - name: Set up Python
