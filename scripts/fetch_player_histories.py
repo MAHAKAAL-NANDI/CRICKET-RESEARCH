@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch sourced player match logs; fall back to profile recent form when logs are unavailable."""
 import json, os, re, sys, urllib.parse, urllib.request, urllib.error
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
