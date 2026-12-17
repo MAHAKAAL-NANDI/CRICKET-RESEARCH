@@ -112,10 +112,13 @@ jobs:
           import json, os
           from pathlib import Path
           data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
-          sent = bool((data.get("report_delivery") or {}).get("sent_at"))
-          print("A completed report was already delivered." if sent else "A completed report is ready for first delivery.")
+          match = data.get("target_match") or {}
+          key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+          sent = data.get("report_delivery") or {}
+          already_sent = bool(sent.get("sent_at")) and sent.get("target_match_key") == key
+          print("A completed report was already delivered for this match." if already_sent else "A completed report is ready for first delivery.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write("send=" + ("false" if sent else "true") + "\n")
+              out.write("send=" + ("false" if already_sent else "true") + "\n")
           PY
       - name: Send completed Excel report to Telegram
         if: steps.report_check.outputs.send == 'true'
@@ -159,7 +162,10 @@ jobs:
               raise SystemExit("Telegram did not confirm the Excel document delivery.")
           data_path = Path("data/research.json")
           data = json.loads(data_path.read_text(encoding="utf-8"))
+          match = data.get("target_match") or {}
+          key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           data["report_delivery"] = {
+              "target_match_key": key,
               "sent_at": datetime.now(timezone.utc).isoformat(),
               "status": "telegram_confirmed",
           }
