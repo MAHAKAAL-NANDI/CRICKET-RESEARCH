@@ -19,6 +19,17 @@ This project builds **one consolidated Excel workbook with one comparison worksh
 ## Data integrity
 Only verified player and match data should be entered in `data/research.json`. Recent matches must be completed before the target match and newest first. Venue records must be from the exact same ground. Missing values remain blank; never estimate or fabricate figures. Players are grouped by their supplied role.
 
+
+## Free live dismissal monitor (experimental)
+- A separate GitHub Actions workflow polls Cricbuzz's public, unofficial match-centre endpoints every 5 minutes.
+- It requires the numeric match ID in the repository Actions variable `CRICBUZZ_MATCH_ID`, or a match ID supplied when manually running the workflow.
+- Only explicit dismissal descriptions in a live scorecard are considered; wicket-count changes alone never remove a player.
+- Exact player-name matching is enforced. Unknown names fail safely.
+- The monitor updates `live_state.dismissed_players`, rebuilds the Excel report, and commits confirmed changes.
+- Setup and limitations: see [Cricbuzz dismissal monitor](docs/CRICBUZZ_DISMISSAL_MONITOR.md).
+
+**Important:** Cricbuzz does not provide a supported public developer API. This free integration uses undocumented public website endpoints, which may change or block automated access. The monitor is experimental and is not considered operational until a live match test succeeds. The current template has blank XI names, so populate the verified playing XI before expecting dismissal updates.
+
 ## Build
 ```bash
 python -m pip install -r requirements.txt
