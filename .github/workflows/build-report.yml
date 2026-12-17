@@ -1,0 +1,33 @@
+name: Build Cricket Research Excel
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/research.json"
+      - "scripts/build_report.py"
+      - "requirements.txt"
+      - ".github/workflows/build-report.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build Excel workbook
+        run: python scripts/build_report.py
+      - name: Upload Excel workbook
+        uses: actions/upload-artifact@v4
+        with:
+          name: cricket-research-report
+          path: output/cricket_research_report.xlsx
+          if-no-files-found: error
+          retention-days: 14
