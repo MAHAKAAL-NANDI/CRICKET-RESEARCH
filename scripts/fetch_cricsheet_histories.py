@@ -46,7 +46,7 @@ NON_BOWLER_WICKETS = {
 
 
 def norm(value):
-    value = re.sub(r"\\s*\\([^)]*\\)\\s*$", "", str(value or ""))
+    value = re.sub(r"\s*\([^)]*\)\s*$", "", str(value or ""))
     return " ".join(value.casefold().split())
 
 
