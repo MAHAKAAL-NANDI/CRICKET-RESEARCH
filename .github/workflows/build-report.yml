@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Build Excel workbook
+      - name: Test dismissal logic\n        run: python -m unittest discover -s tests -v\n      - name: Build Excel workbook
         run: python scripts/build_report.py
       - name: Upload Excel workbook
         uses: actions/upload-artifact@v4
