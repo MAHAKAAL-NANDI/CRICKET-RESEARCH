@@ -1,0 +1,44 @@
+import unittest
+from scripts.poll_cricbuzz_dismissals import extract_status, is_live_status, scorecard_teams
+
+
+class CricbuzzAdapterTests(unittest.TestCase):
+    def test_live_status_is_required(self):
+        self.assertTrue(is_live_status("In Progress"))
+        self.assertTrue(is_live_status("Live"))
+        self.assertFalse(is_live_status("Complete"))
+        self.assertFalse(is_live_status(""))
+
+    def test_extracts_status_from_match_header(self):
+        self.assertEqual(
+            extract_status({"matchHeader": {"state": "In Progress"}}),
+            "In Progress",
+        )
+
+    def test_only_explicit_dismissal_descriptions_are_out(self):
+        payload = {
+            "scoreCard": [{
+                "batTeamDetails": {
+                    "batTeamName": "Example XI",
+                    "batsmenData": {
+                        "1": {"batName": "Batter A", "outDesc": "c Keeper b Bowler"},
+                        "2": {"batName": "Batter B", "outDesc": ""},
+                        "3": {"batName": "Batter C", "outDesc": "not out"},
+                        "4": {"batName": "Batter D", "outDesc": "retired hurt"},
+                    },
+                }
+            }]
+        }
+        teams = scorecard_teams(payload)
+        self.assertEqual(teams, [{
+            "name": "Example XI",
+            "players": [{"name": "Batter A", "status": "out"}],
+        }])
+
+    def test_unexpected_scorecard_shape_fails_closed(self):
+        with self.assertRaises(RuntimeError):
+            scorecard_teams({"scoreCard": "unexpected"})
+
+
+if __name__ == "__main__":
+    unittest.main()
