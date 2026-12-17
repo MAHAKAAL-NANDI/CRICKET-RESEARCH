@@ -8,6 +8,7 @@ player-name matches are accepted; missing records remain missing, never guessed.
 import io
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -19,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
     ("International League T20", "ilt_json.zip"),
+    ("The Hundred", "hnd_json.zip"),
+    ("County Championship", "cch_json.zip"),
+    ("One-Day Cup", "rlc_json.zip"),
     ("T20 Blast", "ntb_json.zip"),
     ("Pakistan Super League", "psl_json.zip"),
     ("Big Bash League", "bbl_json.zip"),
@@ -42,7 +46,8 @@ NON_BOWLER_WICKETS = {
 
 
 def norm(value):
-    return " ".join(str(value or "").casefold().split())
+    value = re.sub(r"\\s*\\([^)]*\\)\\s*$", "", str(value or ""))
+    return " ".join(value.casefold().split())
 
 
 def overs_text(legal_balls):
@@ -61,7 +66,10 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     participants = {}
     for team_name, names in player_map.items():
         for name in names or []:
-            participants[norm(name)] = (name, team_name)
+            key = norm(name)
+            participants[key] = (name, team_name)
+            if key in {"t moores", "thomas moores"}:
+                participants["tom moores"] = (name, team_name)
 
     innings = payload.get("innings") or []
     # Fall back to players visible in deliveries only if the archive omitted XI metadata.
