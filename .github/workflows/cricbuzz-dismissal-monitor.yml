@@ -59,6 +59,14 @@ jobs:
             echo "match_id=$MATCH_ID" >> "$GITHUB_OUTPUT"
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Install Python dependencies
+        if: steps.match.outputs.skip != 'true'
+        run: python -m pip install -r requirements.txt
+      - name: Detect explicitly confirmed official playing XIs
+        if: steps.match.outputs.skip != 'true'
+        env:
+          CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
+        run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
