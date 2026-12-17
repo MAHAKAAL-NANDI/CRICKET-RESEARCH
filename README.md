@@ -1,16 +1,17 @@
 # NANDI Research — Cricket Match Preparation
 
-This repository creates an A4-printable Excel workbook for an upcoming cricket match.
+This project builds **one consolidated Excel workbook with one comparison worksheet** for the complete match research setup.
 
-## Report format
-- Two teams, with 11 players per team.
-- Each player's 10 most recent completed matches before the target match.
-- Exactly two rows per player: Batting and Bowling.
-- Separate venue sheet listing the 10 most recent completed matches at that ground before the target match.
-- No predictions or unrelated statistics.
+## Single-sheet report
+- Both team names appear at the top.
+- All 11 players from each team are grouped and compared side by side in this order: best batsmen, best all-rounders, best bowlers.
+- Every player's 10 most recent completed matches before the target match are shown alongside their name.
+- Each player has exactly two record rows: Batting and Bowling.
+- The last 10 completed matches at the target venue appear at the bottom of the same worksheet.
+- The worksheet is configured for one-page A3 landscape printing.
 
 ## Data integrity
-The generator never invents statistics. Populate `data/research.json` with verified records and source references. Player match records must be completed matches before the target match, newest first. Venue records must be from the same ground. Missing values stay blank, not zero.
+Only verified player and match data should be entered in `data/research.json`. Recent matches must be completed before the target match and newest first. Venue records must be from the exact same ground. Missing values remain blank; never estimate or fabricate figures. Players are grouped by their supplied role.
 
 ## Build
 ```bash
@@ -19,7 +20,7 @@ python scripts/build_report.py
 ```
 Output: `output/cricket_research_report.xlsx`.
 
-The GitHub Actions workflow can also build the workbook on demand from the Actions tab or automatically when the input JSON/script changes.
+GitHub Actions builds the workbook when the input data or report generator changes and stores the Excel file as a workflow artifact.
 
-## Current status
-The repository contains a structured input template and report generator. Actual team/player/venue data must be supplied for the selected match before a populated research report can be produced.
+## Current data status
+The workbook layout and automation are prepared. The current match template still needs verified playing XI names, each player's recent-match records, and the venue's recent-match history before it becomes a completed research report.
