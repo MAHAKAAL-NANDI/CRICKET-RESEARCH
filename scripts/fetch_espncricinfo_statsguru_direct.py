@@ -55,7 +55,7 @@ def parse_date(value):
         except ValueError: pass
     return ""
 
-def get_rows(html):
+def get_rows(html,source_url):
     parser=StatsTables(); parser.feed(html)
     for table in parser.tables:
         if not table: continue
@@ -75,7 +75,7 @@ def get_rows(html):
                 rows.append({"date":date,"opponent":opposition,"venue":ground,
                     "batting":{"runs":val("runs"),"balls":val("balls"),"fours":val("4s","fours"),"sixes":val("6s","sixes")},
                     "bowling":{"overs":val("overs"),"maidens":val("maidens"),"runs":val("runs conceded","runs"),"wickets":val("wickets"),"economy":val("economy")},
-                    "format":"T20","source":"https://stats.espncricinfo.com/ci/engine/","competition":"T20 all competitions"})
+                    "format":"T20","source":source_url,"competition":"T20 all competitions"})
             return rows
     raise RuntimeError("Statsguru innings table not found in direct ESPNcricinfo HTML.")
 
@@ -84,13 +84,15 @@ def load_player(player):
     pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
     if not pid:
         raise RuntimeError("No verified ESPNcricinfo player ID mapping.")
-    batting=get_rows(fetch(stats_url(pid,"batting")))
-    bowling=get_rows(fetch(stats_url(pid,"bowling")))
+    batting_url=stats_url(pid,"batting")
+    bowling_url=stats_url(pid,"bowling")
+    batting=get_rows(fetch(batting_url),batting_url)
+    bowling=get_rows(fetch(bowling_url),bowling_url)
     merged={}
     for row in batting+bowling:
         key="|".join((row["date"],row["opponent"],row["venue"]))
         rec=merged.setdefault(key,{"date":row["date"],"opponent":row["opponent"],"venue":row["venue"],
-            "format":"T20","competition":"T20 all competitions","source":"https://stats.espncricinfo.com/ci/engine/",
+            "format":"T20","competition":"T20 all competitions","source":row.get("source") or stats_url(pid,"batting"),
             "match_id":"espn:"+key,"batting":{},"bowling":{}})
         if any(v for v in row["batting"].values()): rec["batting"].update({k:v for k,v in row["batting"].items() if v})
         if any(v for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v})
@@ -111,8 +113,21 @@ def main():
             try:
                 name,pid,rows=future.result()
                 player["espncricinfo_id"]=pid
-                player["recent_matches"]=rows
-                player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs"
+                existing={}
+                for item in player.get("recent_matches") or []:
+                    key="|".join((str(item.get("date") or ""),str(item.get("opponent") or ""),str(item.get("venue") or "")))
+                    existing[key]=item
+                for item in rows:
+                    key="|".join((str(item.get("date") or ""),str(item.get("opponent") or ""),str(item.get("venue") or "")))
+                    prior=existing.get(key,{})
+                    for field in ("date","opponent","venue","format","competition","source","match_id"):
+                        if item.get(field): prior[field]=item[field]
+                    prior.setdefault("batting",{}).update(item.get("batting") or {})
+                    prior.setdefault("bowling",{}).update(item.get("bowling") or {})
+                    existing[key]=prior
+                player["recent_matches"]=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
+                if rows:
+                    player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + Cricsheet"
                 player["history_required_records"]=10
                 successes+=1
                 print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)}/10 T20 innings records.")
