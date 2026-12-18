@@ -14,7 +14,7 @@ on:
       - "scripts/validate_research_ready.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
-      - "scripts/fetch_match_sections.py"
+      - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
@@ -42,7 +42,7 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test dismissal logic
         run: python -m unittest discover -s tests -v
-      - name: Refresh official playing XI from Cricbuzz source
+      - name: Verify saved official XI provenance (no external API)
         id: playing_xi
         env:
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
@@ -69,11 +69,9 @@ jobs:
           except ValueError:
               checked=datetime.min.replace(tzinfo=timezone.utc)
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
-          espn_checked=data.get("espncricinfo_history_checked_at")
-          espn_version=data.get("espncricinfo_history_version")
           force=os.getenv("FORCE_REFRESH","").casefold()=="true"
           fenstats_checked=data.get("fenstats_venue_checked_at")
-          refresh=force or (not fresh) or (not espn_checked) or (espn_version != 3) or (not fenstats_checked)
+          refresh=force or (not fresh) or (not fenstats_checked)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\\n")
           print("Free-source refresh required." if refresh else "Research refresh is recent; skipping repeated archive calls.")
