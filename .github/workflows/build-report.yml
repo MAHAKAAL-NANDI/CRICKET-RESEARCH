@@ -108,7 +108,8 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Report delivery is safely paused until both official XIs and all player histories are verified."
+            echo "::error::Research validation failed. Report rendering and Telegram delivery are blocked; inspect the specific missing records above."
+            exit 1
           fi
       - name: Check if this match report has already been delivered
         id: delivery
