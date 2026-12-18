@@ -203,7 +203,7 @@
       ]
     }
   },
-  "cricsheet_archives_checked": 12,
+  "cricsheet_archives_checked": 0,
   "fenstats_venue_status": "success",
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
@@ -362,7 +362,7 @@
       "match_id": "fenstats:2026-10-27:AFG Afghanistan vs ZIM Zimbabwe"
     }
   ],
-  "espncricinfo_direct_checked_at": "2026-12-18T20:16:32.543254+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-18T20:17:41.377706+00:00",
   "target_match": {
     "team_1": "Gulf Giants",
     "team_2": "Dubai Capitals",
@@ -378,7 +378,7 @@
     ],
     "cricbuzz_series_id": 12037
   },
-  "cricsheet_history_checked_at": "2026-12-18T20:16:30.349492+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T20:17:37.559167+00:00",
   "report_delivery": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
     "sent_at": "2026-12-18T18:17:40.109129+00:00",
@@ -10136,7 +10136,7 @@
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
   },
-  "fenstats_venue_checked_at": "2026-12-18T20:16:35.333673+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T20:17:44.124706+00:00",
   "prematch_alert": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
     "sent_at": "2026-12-18T14:22:27.833338+00:00",
@@ -10144,7 +10144,7 @@
   },
   "research_refresh": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T20:16:35.397856+00:00"
+    "refreshed_at": "2026-12-18T20:17:44.193015+00:00"
   },
   "sources": {
     "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
