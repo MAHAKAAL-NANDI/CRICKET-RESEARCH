@@ -49,7 +49,9 @@ def main():
             expectation = "exactly 11" if cutoff_reached else "at least 11 squad members"
             raise SystemExit(f"Report blocked: {name} has {len(players)} named players; {expectation} required.")
         names=[str(p["name"]).strip().casefold() for p in players]
-        distinct_count=len(set(names))\n        expected_distinct=11 if cutoff_reached else len(players)\n        if distinct_count!=expected_distinct: raise SystemExit(f"Report blocked: {name} has duplicate player names ({distinct_count} distinct of {len(players)} named entries).")
+        distinct_count=len(set(names))
+        expected_distinct=11 if cutoff_reached else len(players)
+        if distinct_count!=expected_distinct: raise SystemExit(f"Report blocked: {name} has duplicate player names ({distinct_count} distinct of {len(players)} named entries).")
         if cutoff_reached:
             declared=[str(n).strip().casefold() for n in xi_teams.get(name,[])]
             if len(declared)!=11 or set(declared)!=set(names):
