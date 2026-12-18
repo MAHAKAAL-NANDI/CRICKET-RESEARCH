@@ -225,6 +225,7 @@ def main():
         print("No mapped player history gaps for direct Statsguru; skipped.")
         return
     successes=0
+    failures={}
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures={pool.submit(load_player,p):p for p in players}
         for future in as_completed(futures):
@@ -262,9 +263,13 @@ def main():
                 successes+=1
                 print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)}/10 T20 innings records.")
             except Exception as exc:
-                print(f"Direct Statsguru unavailable for {player.get('name')}: {exc}",file=sys.stderr)
+                player_name=str(player.get("name") or "")
+                failures[player_name]=str(exc)
+                print(f"Direct Statsguru unavailable for {player_name}: {exc}",file=sys.stderr)
+    data["espncricinfo_direct_failures"]=failures
+    data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=6
+    data["espncricinfo_direct_version"]=7
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
