@@ -99,7 +99,7 @@ def main():
     def score_signature(item):
         nums=[]
         for part in str(item.get("score") or "").split(" vs "):
-            match=re.match(r"\\s*(\\d+)",part)
+            match=re.match(r"\s*(\d+)",part)
             if match: nums.append(int(match.group(1)))
         if len(nums)!=2: return None
         return tuple(sorted(nums))
