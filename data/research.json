@@ -4270,11 +4270,12 @@
   },
   "live_state": {
     "dismissed_players": [
+      "Azmatullah Omarzai",
       "Ibrahim Zadran",
       "Rahmanullah Gurbaz",
       "Sagar Kalyan"
     ],
-    "last_updated": "2026-12-18T14:50:42.029577+00:00",
+    "last_updated": "2026-12-18T15:07:34.957095+00:00",
     "source": "Cricbuzz public match-centre scorecard 175473"
   },
   "h2h_last_5": [
@@ -4419,7 +4420,7 @@
   "official_playing_xi": {
     "status": "confirmed",
     "source": "API.SH Cricbuzz squads endpoint, match_id=175473, playing_xi arrays",
-    "announced_at": "2026-12-18T14:21:01.133Z",
+    "announced_at": "2026-12-18T15:07:33.867Z",
     "teams": {
       "Gulf Giants": [
         "Rahmanullah Gurbaz",
