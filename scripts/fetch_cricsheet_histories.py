@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
     ("International League T20", "ilt_json.zip"),
+    ("T20 Internationals", "t20i_json.zip"),
     ("T20 Blast", "ntb_json.zip"),
     ("Pakistan Super League", "psl_json.zip"),
     ("Big Bash League", "bbl_json.zip"),
