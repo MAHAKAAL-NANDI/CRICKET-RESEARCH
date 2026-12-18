@@ -155,13 +155,13 @@ jobs:
               out.write("send=" + ("true" if should_send else "false") + "\n")
           PY
       - name: Render exact reference-layout PNG
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: steps.readiness.outputs.ready == 'true'
         run: python scripts/render_template_image.py
       - name: Validate rendered reference-format image
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: steps.readiness.outputs.ready == 'true'
         run: python scripts/validate_rendered_report.py
       - name: Upload exact-format report image
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-match-analysis-image
