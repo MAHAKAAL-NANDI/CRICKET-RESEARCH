@@ -22,7 +22,7 @@ DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
     # Cricsheet's all-match archive is comprehensive; parsers filter to T20/T20I
     # so the player's recent-history panel never mixes formats.
-    ("All Cricsheet matches (T20 filtered)", "all_json.zip"),
+    ("All Cricsheet matches (T20 filtered)", "all_male_json.zip"),
 ]
 BASE_URL = "https://cricsheet.org/downloads/"
 BOWLER_CREDITED = {
