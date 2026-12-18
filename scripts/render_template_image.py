@@ -136,8 +136,8 @@ for i,(label,val) in enumerate(metrics):
     x=LX+i*(LW//4); w=LW//4
     cell(x,244,w,36,f"{val}\\n{label}",True,PALE,"center",8)
 # Chase / defend and venue sample count
-chasing_wins=sum(1 for _pair,record in pairs if "won by wicket" in str(record.get("result") or "").casefold())
-defended_wins=sum(1 for _pair,record in pairs if "won by run" in str(record.get("result") or "").casefold())
+chasing_wins=sum(1 for _pair,record in pairs if re.search(r"won by\s+\d+\s+wickets?",str(record.get("result") or "").casefold()))
+defended_wins=sum(1 for _pair,record in pairs if re.search(r"won by\s+\d+\s+runs?",str(record.get("result") or "").casefold()))
 unknown_results=len(pairs)-chasing_wins-defended_wins
 cell(LX,280,LW//3,25,f"{len(pairs)}\\nUNIQUE VENUE SAMPLE",True,WHITE,"center",7)
 cell(LX+LW//3,280,LW//3,25,f"CHASE WINS: {chasing_wins}\\nDEFENDED: {defended_wins}",True,WHITE,"center",6)
