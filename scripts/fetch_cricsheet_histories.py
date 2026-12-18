@@ -223,6 +223,46 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     }
 
 
+def parse_h2h_match(payload, filename, target_date, target_teams):
+    """Return a verified target-team head-to-head result from Cricsheet."""
+    info=payload.get("info") or {}
+    dates=info.get("dates") or []
+    date=str(dates[0]) if dates else ""
+    if not date or date>=target_date: return None
+    teams=info.get("teams") or []
+    if len(teams)!=2 or sorted(norm(t) for t in teams)!=sorted(norm(t) for t in target_teams):
+        return None
+    scores={}
+    for innings in payload.get("innings") or []:
+        team=innings.get("team") or ""
+        runs=0; wickets=0; legal_balls=0
+        for over in innings.get("overs") or []:
+            for delivery in over.get("deliveries") or []:
+                runs+=int((delivery.get("runs") or {}).get("total") or 0)
+                wickets+=len(delivery.get("wickets") or [])
+                extras=delivery.get("extras") or {}
+                if "wides" not in extras and "noballs" not in extras: legal_balls+=1
+        scores[team]=f"{runs}/{wickets} ({legal_balls//6}.{legal_balls%6})"
+    if not all(scores.get(team) for team in teams): return None
+    outcome=info.get("outcome") or {}
+    winner=str(outcome.get("winner") or "")
+    by=outcome.get("by") or {}
+    if winner:
+        margin=(f" by {by['runs']} runs" if by.get("runs") is not None else
+                f" by {by['wickets']} wickets" if by.get("wickets") is not None else "")
+        result=winner+" won"+margin
+    else:
+        result=str(outcome.get("result") or "No result")
+    return {
+        "date":date,"teams":teams[0]+" vs "+teams[1],
+        "score":scores[teams[0]]+" vs "+scores[teams[1]],
+        "result":result,"venue":str(info.get("venue") or ""),
+        "format":str(info.get("match_type") or "T20"),
+        "competition":(info.get("event") or {}).get("name") or "International League T20",
+        "source":BASE_URL+"ilt_json.zip","match_id":Path(filename).stem,
+    }
+
+
 def fetch_archive(slug):
     url = BASE_URL + slug
     request = urllib.request.Request(url, headers={
@@ -294,6 +334,8 @@ def main():
 
     found = {key: [] for key in wanted}
     ground_found = []
+    h2h_found = []
+    target_teams=[str((data.get("target_match") or {}).get("team_1") or ""),str((data.get("target_match") or {}).get("team_2") or "")]
     target_venue = str((data.get("target_match") or {}).get("venue") or "").split(",")[0].strip()
     archive_successes = 0
     # Download independent public archives concurrently to reduce wall-clock time.
@@ -318,6 +360,9 @@ def main():
                         ground_record = parse_ground_match(payload, filename, archive_name, target_date, target_venue)
                         if ground_record:
                             ground_found.append(ground_record)
+                        h2h_record = parse_h2h_match(payload, filename, target_date, target_teams)
+                        if h2h_record:
+                            h2h_found.append(h2h_record)
                 archive_successes += 1
                 print("Read Cricsheet archive: " + archive_name)
             except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError) as exc:
@@ -327,6 +372,24 @@ def main():
         combined = merge_records(player.get("recent_matches") or [], found.get(key) or [])
         player["recent_matches"] = combined
         print(player.get("name", key) + ": " + str(len(combined)) + "/10 sourced records after Cricsheet.")
+
+    # Replace duplicate provider H2H rows with unique exact-fixture Cricsheet matches.
+    def h2h_key(item):
+        score_nums=[]
+        for part in str(item.get("score") or "").split(" vs "):
+            match=re.match(r"\\s*(\\d+)",part)
+            if match: score_nums.append(int(match.group(1)))
+        teams_norm=tuple(sorted(norm(side) for side in str(item.get("teams") or "").split(" vs ")))
+        if len(score_nums)!=2 or len(teams_norm)!=2 or not item.get("date"): return None
+        return str(item.get("date")),teams_norm,tuple(sorted(score_nums))
+    h2h_unique={}
+    for item in sorted((data.get("h2h_last_5") or [])+h2h_found,key=lambda x:0 if "cricsheet.org" in str(x.get("source") or "").casefold() else 1):
+        key=h2h_key(item)
+        if key: h2h_unique.setdefault(key,item)
+    h2h_ordered=sorted(h2h_unique.values(),key=lambda x:x.get("date") or "",reverse=True)
+    if len(h2h_ordered)>=5:
+        data["h2h_last_5"]=h2h_ordered[:5]
+    print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
 
     # Fill the exact-ground last-ten sample from sourced ball-by-ball archives.
     old_venue = data.get("venue_last_10_matches") or []
