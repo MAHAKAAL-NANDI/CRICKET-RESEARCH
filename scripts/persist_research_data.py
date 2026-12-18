@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Persist research.json with a recursive three-way merge against origin/main."""
-import json, os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -40,7 +40,17 @@ def main():
         return
     base=json.loads(base_text)
     local=json.loads(local_text)
-    git("fetch","origin","main")
+    # GitHub-hosted runners can briefly lose outbound connectivity to
+    # github.com; retry the remote refresh before abandoning sourced data.
+    for attempt in range(1,5):
+        try:
+            git("fetch","origin","main")
+            break
+        except subprocess.CalledProcessError:
+            if attempt==4: raise
+            delay=attempt*8
+            print(f"Git fetch failed (attempt {attempt}/4); retrying in {delay}s.")
+            time.sleep(delay)
     git("reset","--hard","origin/main")
     remote=json.loads(DATA.read_text(encoding="utf-8"))
     merged=merge(base,local,remote)
