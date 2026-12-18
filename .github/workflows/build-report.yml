@@ -80,7 +80,18 @@ jobs:
           # readiness gate still has known data gaps.
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
           history_incomplete=any(len(p.get("recent_matches") or []) < int(p.get("history_required_records",10)) for p in players)
-          venue_incomplete=len(data.get("venue_last_10_matches") or []) < 10
+          venue_rows=data.get("venue_last_10_matches") or []
+          def venue_key(row):
+              scores=[]
+              for part in str(row.get("score") or "").split(" vs "):
+                  import re
+                  m=re.match(r"\\s*(\\d+)",part)
+                  if m: scores.append(int(m.group(1)))
+              if len(scores)!=2 or not row.get("date"): return None
+              venue=re.sub(r"[^a-z0-9]+"," ",str(row.get("venue") or "").casefold()).strip()
+              return (str(row.get("date")),venue,tuple(sorted(scores)))
+          venue_keys=[venue_key(row) for row in venue_rows]
+          venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != len(venue_keys)
           same_ground_incomplete=not (data.get("same_ground_last_5") or {}).get("verified") or len((data.get("same_ground_last_5") or {}).get("matches") or []) < 5
           h2h_incomplete=len(data.get("h2h_last_5") or []) < 5
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete
