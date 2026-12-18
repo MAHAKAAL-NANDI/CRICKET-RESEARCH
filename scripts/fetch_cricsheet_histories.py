@@ -377,7 +377,7 @@ def main():
     def h2h_key(item):
         score_nums=[]
         for part in str(item.get("score") or "").split(" vs "):
-            match=re.match(r"\\s*(\\d+)",part)
+            match=re.match(r"\s*(\d+)",part)
             if match: score_nums.append(int(match.group(1)))
         teams_norm=tuple(sorted(norm(side) for side in str(item.get("teams") or "").split(" vs ")))
         if len(score_nums)!=2 or len(teams_norm)!=2 or not item.get("date"): return None
