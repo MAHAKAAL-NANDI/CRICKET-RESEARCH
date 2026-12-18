@@ -15,6 +15,7 @@ on:
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_fenstats_venue.py"
+      - "scripts/persist_research_data.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
@@ -73,7 +74,7 @@ jobs:
           fenstats_version=data.get("fenstats_venue_version")
           refresh=force or (not fresh) or (not fenstats_checked) or (fenstats_version != 3)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-              out.write("refresh="+("true" if refresh else "false")+"\\n")
+              out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Free-source refresh required." if refresh else "Research refresh is recent; skipping repeated archive calls.")
           PY
       - name: Fill player histories from Cricsheet archives
@@ -90,49 +91,7 @@ jobs:
       - name: Persist refreshed research data
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
-        run: |
-          python -c 'import json,os; from datetime import datetime, timezone; from pathlib import Path; p=Path("data/research.json"); d=json.loads(p.read_text(encoding="utf-8")); m=d.get("target_match") or {}; k="|".join(str(m.get(x) or "") for x in ("team_1","team_2","date")); d["research_refresh"]={"target_match_key":k,"refreshed_at":datetime.now(timezone.utc).isoformat()} if os.getenv("REFRESH_NEEDED")=="true" else None; p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+chr(10),encoding="utf-8") if os.getenv("REFRESH_NEEDED")=="true" else None
-          if git diff --quiet -- data/research.json; then
-            echo "No research-data changes to persist."
-            exit 0
-          fi
-          git show HEAD:data/research.json > /tmp/research-base.json
-          cp data/research.json /tmp/research-local.json
-          git fetch origin main
-          git reset --hard origin/main
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          base=json.loads(Path("/tmp/research-base.json").read_text(encoding="utf-8"))
-          local=json.loads(Path("/tmp/research-local.json").read_text(encoding="utf-8"))
-          remote=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
-          def merge(b,l,r):
-              if l==b: return r
-              if r==b: return l
-              if isinstance(l,dict) and isinstance(r,dict):
-                  b=b if isinstance(b,dict) else {}
-                  out={}
-                  for key in set(b)|set(l)|set(r):
-                      if key not in l:
-                          if key in r: out[key]=r[key]
-                      elif key not in r:
-                          out[key]=l[key]
-                      else:
-                          out[key]=merge(b.get(key),l[key],r[key])
-                  return out
-              return l
-          merged=merge(base,local,remote)
-          Path("data/research.json").write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-          PY
-          git add data/research.json
-          if git diff --cached --quiet; then
-            echo "No merged research-data changes to commit."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Persist sourced cricket research refresh [skip ci]"
-          git push origin HEAD:main
+        run: python scripts/persist_research_data.py
       - name: Verify official XI and player research completeness
         id: readiness
         run: |
