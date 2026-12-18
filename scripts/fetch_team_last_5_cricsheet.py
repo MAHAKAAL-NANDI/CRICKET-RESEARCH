@@ -61,8 +61,8 @@ def main():
     })
     with urllib.request.urlopen(req,timeout=90) as response: raw=response.read()
     collected={team:[] for team in targets}
-    if not raw.startswith(b"PK\\x03\\x04"):
-        preview=raw[:160].decode("utf-8","replace").replace("\\n"," ")
+    if not raw.startswith(b"PK\x03\x04"):
+        preview=raw[:160].decode("utf-8","replace").replace("\n"," ")
         raise SystemExit("Cricsheet archive response was not a ZIP (endpoint/proxy issue): "+preview)
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         for filename in archive.namelist():
