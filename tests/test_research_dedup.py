@@ -23,8 +23,8 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertEqual(result[0]["bowling"]["wickets"],1)
 
     def test_statsguru_batting_and_bowling_tables_are_not_cross_contaminated(self):
-        batting_html="""<table><tr><th>Start Date</th><th>Opposition</th><th>Ground</th><th>Runs</th><th>Balls Faced</th></tr>
-        <tr><td>10 Dec 2026</td><td>v Dubai Capitals</td><td>Dubai</td><td>18</td><td>12</td></tr></table>"""
+        batting_html="""<table><tr><td><table><tr><th>Start Date</th><th>Opposition</th><th>Ground</th><th>Runs</th><th>Balls Faced</th></tr>
+        <tr><td>10 Dec 2026</td><td>v Dubai Capitals</td><td>Dubai</td><td>18</td><td>12</td></tr></table></td></tr></table>"""
         rows=get_rows(batting_html,"https://espn.example/batting","batting")
         self.assertEqual(rows[0]["batting"]["runs"],"18")
         self.assertEqual(rows[0]["batting"]["balls"],"12")
