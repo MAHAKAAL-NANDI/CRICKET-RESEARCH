@@ -75,6 +75,18 @@ def main():
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
+    h2h_keys=[]
+    for record in h2h[:5]:
+        score_nums=[]
+        for part in str(record.get("score") or "").split(" vs "):
+            match=re.match(r"\\s*(\\d+)",part)
+            if match: score_nums.append(int(match.group(1)))
+        sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(record.get("teams") or "").split(" vs ")))
+        if len(score_nums)!=2 or len(sides)!=2 or not record.get("date"):
+            raise SystemExit("Report blocked: H2H record score or team labels are unparseable.")
+        h2h_keys.append((str(record.get("date")),sides,tuple(sorted(score_nums))))
+    if len(set(h2h_keys))<5:
+        raise SystemExit("Report blocked: H2H last-five panel contains duplicate fixtures; five unique sourced meetings are required.")
 
     # Every left-column section must have its full sample before rendering.
     for team in teams:
