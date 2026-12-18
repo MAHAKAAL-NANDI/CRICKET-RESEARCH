@@ -9928,7 +9928,7 @@
   "research_source_map": {
     "official_playing_xi": "Cricbuzz match squads API; only confirm after both playing_xi arrays contain exactly 11 distinct names.",
     "player_career_and_recent_form": "Cricbuzz player profile API (/player, player_id) for career totals and recent innings.",
-    "player_match_history": "Cricbuzz full scorecards (/scorecard) for target-team fixtures in parallel; Cricsheet ball-by-ball archives supplement records outside the current series.",
+    "player_match_history": "ESPNcricinfo Statsguru all-T20 match logs for all-league career coverage; Cricbuzz full scorecards for target-series fixtures; Cricsheet ball-by-ball archives as the final gap-fill.",
     "overall_team_form": "Cricbuzz team fixtures/results API (/team-matches, type=results), filtered to completed T20 matches.",
     "head_to_head": "Intersection of both Cricbuzz team-results feeds by exact match_id; only completed T20 meetings.",
     "venue_last_10": "Cricbuzz venue API (/venue) recent matches and T20 records, merged with series scorecards for the exact ground.",
