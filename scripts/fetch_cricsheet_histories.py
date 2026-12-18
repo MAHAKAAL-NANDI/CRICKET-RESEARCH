@@ -175,6 +175,57 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     return output
 
 
+def parse_ground_match(payload, filename, archive_name, target_date, target_venue):
+    """Build a sourced venue result from Cricsheet deliveries, never a guessed score."""
+    info = payload.get("info") or {}
+    dates = info.get("dates") or []
+    date = str(dates[0]) if dates else ""
+    if not date or date >= target_date:
+        return None
+    venue = str(info.get("venue") or "")
+    if not target_venue or norm(target_venue) not in norm(venue):
+        return None
+    if norm(info.get("match_type") or "T20") not in {"t20", "t20i"}:
+        return None
+    teams = info.get("teams") or []
+    if len(teams) != 2:
+        return None
+    scores = {}
+    for innings in payload.get("innings") or []:
+        team = innings.get("team") or ""
+        runs = 0
+        wickets = 0
+        legal_balls = 0
+        for over in innings.get("overs") or []:
+            for delivery in over.get("deliveries") or []:
+                runs += int((delivery.get("runs") or {}).get("total") or 0)
+                wickets += len(delivery.get("wickets") or [])
+                extras = delivery.get("extras") or {}
+                if "wides" not in extras and "noballs" not in extras:
+                    legal_balls += 1
+        overs = str(legal_balls // 6) + "." + str(legal_balls % 6)
+        scores[team] = f"{runs}/{wickets} ({overs})"
+    if not scores.get(teams[0]) or not scores.get(teams[1]):
+        return None
+    outcome = info.get("outcome") or {}
+    winner = str(outcome.get("winner") or "")
+    by = outcome.get("by") or {}
+    if winner:
+        margin = (f" by {by['runs']} runs" if by.get("runs") is not None else
+                  f" by {by['wickets']} wickets" if by.get("wickets") is not None else "")
+        result = winner + " won" + margin
+    else:
+        result = str(outcome.get("result") or "No result")
+    slug = next((slug for label, slug in ARCHIVES if label == archive_name), "")
+    return {
+        "date": date, "teams": teams[0] + " vs " + teams[1],
+        "score": scores[teams[0]] + " vs " + scores[teams[1]],
+        "result": result, "format": str(info.get("match_type") or "T20"),
+        "competition": (info.get("event") or {}).get("name") or archive_name,
+        "venue": venue, "source": BASE_URL + slug, "match_id": Path(filename).stem,
+    }
+
+
 def fetch_archive(slug):
     url = BASE_URL + slug
     request = urllib.request.Request(url, headers={"User-Agent": "NandiCricketResearch/1.0"})
@@ -234,6 +285,8 @@ def main():
             pass
 
     found = {key: [] for key in wanted}
+    ground_found = []
+    target_venue = str((data.get("target_match") or {}).get("venue") or "").split(",")[0].strip()
     archive_successes = 0
     # Download independent public archives concurrently to reduce wall-clock time.
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -254,6 +307,9 @@ def main():
                         matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
                         for key, record in matches.items():
                             found[key].append(record)
+                        ground_record = parse_ground_match(payload, filename, archive_name, target_date, target_venue)
+                        if ground_record:
+                            ground_found.append(ground_record)
                 archive_successes += 1
                 print("Read Cricsheet archive: " + archive_name)
             except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError) as exc:
@@ -264,6 +320,39 @@ def main():
         player["recent_matches"] = combined
         print(player.get("name", key) + ": " + str(len(combined)) + "/10 sourced records after Cricsheet.")
 
+    # Fill the exact-ground last-ten sample from sourced ball-by-ball archives.
+    old_venue = data.get("venue_last_10_matches") or []
+    venue_map = {(str(x.get("match_id") or ""), str(x.get("date") or ""), str(x.get("teams") or "")): x for x in old_venue}
+    for item in ground_found:
+        key = (str(item.get("match_id") or ""), str(item.get("date") or ""), str(item.get("teams") or ""))
+        venue_map[key] = item
+    merged_venue = sorted(venue_map.values(), key=lambda x: x.get("date") or "", reverse=True)
+    if len(merged_venue) >= 10:
+        data["venue_last_10_matches"] = merged_venue[:10]
+    if len(ground_found) >= 5:
+        teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
+        by_team = {}
+        for team in teams:
+            rows = []
+            for item in sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True):
+                sides = str(item.get("teams") or "").split(" vs ")
+                if len(sides) != 2 or team.casefold() not in [s.casefold() for s in sides]:
+                    continue
+                opponent = sides[1] if sides[0].casefold() == team.casefold() else sides[0]
+                winner = str(item.get("result") or "").split(" won")[0]
+                result = "Won" if winner and team.casefold() in winner.casefold() else ("Lost" if winner else item.get("result"))
+                scores = str(item.get("score") or "").split(" vs ")
+                own = scores[0] if sides[0].casefold() == team.casefold() and scores else (scores[1] if len(scores) > 1 else "")
+                opp = scores[1] if sides[0].casefold() == team.casefold() and len(scores) > 1 else (scores[0] if scores else "")
+                rows.append({"date": item.get("date"), "opponent": opponent, "score": own,
+                             "opponent_score": opp, "result": result, "source": item.get("source")})
+                if len(rows) == 5:
+                    break
+            by_team[team] = rows
+        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+                                      "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
+                                      "by_team": by_team}
+    print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
