@@ -2,6 +2,11 @@ name: Build and Deliver Exact-Format Cricket Report Image
 
 on:
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Force full source refresh even if recent research exists"
+        required: false
+        type: boolean
   push:
     paths:
       - "data/research.json"
@@ -48,7 +53,33 @@ jobs:
             exit 0
           fi
           python scripts/poll_cricbuzz_playing_xi.py
+      - name: Check whether full research refresh is due
+        id: refresh
+        if: steps.playing_xi.outputs.confirmed == 'true'
+        env:
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          match=data.get("target_match") or {}
+          key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+          prior=data.get("research_refresh") or {}
+          try:
+              checked=datetime.fromisoformat(str(prior.get("refreshed_at") or "").replace("Z","+00:00"))
+              if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
+          except ValueError:
+              checked=datetime.min.replace(tzinfo=timezone.utc)
+          fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
+          refresh=(os.getenv("FORCE_REFRESH","").casefold()!="true") is False or not fresh
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("refresh="+("true" if refresh else "false")+"\\n")
+          print("Full source refresh required." if refresh else "Research refresh is recent; skipping repeated API/archive calls.")
+          PY
       - name: Fill player histories from Cricbuzz match-by-match logs
+        if: steps.refresh.outputs.refresh == 'true'
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: |
@@ -56,6 +87,7 @@ jobs:
             echo "::warning::Cricbuzz history fallback incomplete; continuing to Cricsheet archive fallback."
           fi
       - name: Refresh form, head-to-head and venue panels from one Cricbuzz series call
+        if: steps.refresh.outputs.refresh == 'true'
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
           CRICBUZZ_SERIES_ID: ${{ vars.CRICBUZZ_SERIES_ID }}
@@ -64,11 +96,24 @@ jobs:
             echo "::warning::Section refresh incomplete; retaining previously sourced records and keeping readiness checks strict."
           fi
       - name: Fill player histories from Cricsheet archives
+        if: steps.refresh.outputs.refresh == 'true'
         env:
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
       - name: Persist refreshed research data
+        if: steps.refresh.outputs.refresh == 'true'
         run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          path=Path("data/research.json")
+          data=json.loads(path.read_text(encoding="utf-8"))
+          match=data.get("target_match") or {}
+          key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+          data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
+          path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+          PY
           if git diff --quiet -- data/research.json; then
             echo "No research-data changes to persist."
             exit 0
@@ -89,17 +134,6 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Report delivery is safely paused until both official XIs and all player histories are verified."
           fi
-      - name: Render exact reference-layout PNG
-        if: steps.readiness.outputs.ready == 'true'
-        run: python scripts/render_template_image.py
-      - name: Upload exact-format report image
-        if: steps.readiness.outputs.ready == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: cricket-match-analysis-image
-          path: output/cricket_match_analysis.png
-          if-no-files-found: error
-          retention-days: 14
       - name: Check if this match report has already been delivered
         id: delivery
         if: steps.readiness.outputs.ready == 'true'
@@ -116,6 +150,17 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
           PY
+      - name: Render exact reference-layout PNG
+        if: steps.readiness.outputs.ready == 'true'
+        run: python scripts/render_template_image.py
+      - name: Upload exact-format report image
+        if: steps.readiness.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cricket-match-analysis-image
+          path: output/cricket_match_analysis.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Send exact-format report image to Telegram
         if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         env:
