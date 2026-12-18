@@ -1,0 +1,52 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+
+from build_report import unique_recent_matches
+from fetch_cricsheet_histories import parse_h2h_match
+
+
+class ResearchDedupTests(unittest.TestCase):
+    def test_player_history_collapses_same_date_opponent_and_merges_missing_stats(self):
+        records=[
+            {"date":"2026-12-10","opponent":"Dubai Capitals","batting":{"runs":18,"balls":12},"bowling":{},"source":"scorecard-a"},
+            {"date":"2026-12-10","opponent":" DUBAI   CAPITALS ","batting":{},"bowling":{"wickets":1,"runs":20},"source":"scorecard-b"},
+            {"date":"2026-12-08","opponent":"Sharjah Warriorz","batting":{"runs":4,"balls":5},"bowling":{},"source":"scorecard-c"},
+        ]
+        result=unique_recent_matches(records)
+        self.assertEqual(len(result),2)
+        self.assertEqual(result[0]["batting"]["runs"],18)
+        self.assertEqual(result[0]["bowling"]["wickets"],1)
+
+    def test_h2h_collector_returns_exact_target_pair_and_sourced_score(self):
+        payload={
+            "info":{
+                "dates":["2026-12-10"],
+                "teams":["Gulf Giants","Dubai Capitals"],
+                "match_type":"T20",
+                "venue":"Dubai International Cricket Stadium",
+                "event":{"name":"International League T20"},
+                "outcome":{"winner":"Dubai Capitals","by":{"wickets":4}},
+            },
+            "innings":[
+                {"team":"Gulf Giants","overs":[{"over":0,"deliveries":[{"runs":{"total":10},"extras":{},"wickets":[]} for _ in range(6)]}]},
+                {"team":"Dubai Capitals","overs":[{"over":0,"deliveries":[{"runs":{"total":2},"extras":{},"wickets":[]} for _ in range(6)]}]},
+            ],
+        }
+        result=parse_h2h_match(payload,"sample.json","2026-12-18",["Gulf Giants","Dubai Capitals"])
+        self.assertIsNotNone(result)
+        self.assertEqual(result["date"],"2026-12-10")
+        self.assertEqual(result["result"],"Dubai Capitals won by 4 wickets")
+        self.assertIn("Gulf Giants vs Dubai Capitals",result["teams"])
+
+    def test_h2h_collector_rejects_non_target_fixture(self):
+        payload={"info":{"dates":["2026-12-10"],"teams":["Gulf Giants","MI Emirates"]},"innings":[]}
+        result=parse_h2h_match(payload,"sample.json","2026-12-18",["Gulf Giants","Dubai Capitals"])
+        self.assertIsNone(result)
+
+
+if __name__=="__main__":
+    unittest.main()
