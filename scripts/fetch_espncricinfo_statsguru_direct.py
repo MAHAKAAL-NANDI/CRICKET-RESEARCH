@@ -175,7 +175,9 @@ def parse_date(value):
         except ValueError: pass
     return ""
 
-def get_rows(html,source_url):
+def get_rows(html,source_url,kind):
+    if "no records available to match this query" in str(html).casefold():
+        return []
     parser=StatsTables(); parser.feed(html)
     for table in parser.tables:
         if not table: continue
@@ -192,12 +194,16 @@ def get_rows(html,source_url):
                 if not date or not opposition: continue
                 def val(*terms):
                     return next((v for k,v in row.items() if any(t in k for t in terms)),"")
+                batting={"runs":val("runs"),"balls":val("balls"),"fours":val("4s","fours"),"sixes":val("6s","sixes")} if kind=="batting" else {}
+                bowling={"overs":val("overs"),"maidens":val("maidens"),"runs":val("runs conceded","runs"),"wickets":val("wickets"),"economy":val("economy")} if kind=="bowling" else {}
                 rows.append({"date":date,"opponent":opposition,"venue":ground,
-                    "batting":{"runs":val("runs"),"balls":val("balls"),"fours":val("4s","fours"),"sixes":val("6s","sixes")},
-                    "bowling":{"overs":val("overs"),"maidens":val("maidens"),"runs":val("runs conceded","runs"),"wickets":val("wickets"),"economy":val("economy")},
-                    "format":"T20","source":source_url,"competition":"T20 all competitions"})
+                    "batting":batting,"bowling":bowling,"format":"T20","source":source_url,
+                    "sources":[source_url],"competition":"T20 all competitions"})
             return rows
-    raise RuntimeError("Statsguru innings table not found in direct ESPNcricinfo HTML.")
+    if kind=="bowling":
+        # Many batters have no recorded T20 bowling innings; this is a valid zero-sample panel.
+        return []
+    raise RuntimeError("Statsguru batting innings table not found in direct ESPNcricinfo HTML.")
 
 def load_player(player):
     name=player.get("name") or ""
@@ -206,16 +212,21 @@ def load_player(player):
         pid=resolve_player_id(name)
     batting_url=stats_url(pid,"batting")
     bowling_url=stats_url(pid,"bowling")
-    batting=get_rows(fetch(batting_url),batting_url)
-    bowling=get_rows(fetch(bowling_url),bowling_url)
+    batting=get_rows(fetch(batting_url),batting_url,"batting")
+    bowling=get_rows(fetch(bowling_url),bowling_url,"bowling")
+    if not batting and not bowling:
+        raise RuntimeError("Statsguru returned no T20 batting or bowling appearances.")
     merged={}
     for row in batting+bowling:
-        key="|".join((row["date"],row["opponent"],row["venue"]))
-        rec=merged.setdefault(key,{"date":row["date"],"opponent":row["opponent"],"venue":row["venue"],
-            "format":"T20","competition":"T20 all competitions","source":row.get("source") or stats_url(pid,"batting"),
-            "match_id":"espn:"+key,"batting":{},"bowling":{}})
-        if any(v for v in row["batting"].values()): rec["batting"].update({k:v for k,v in row["batting"].items() if v})
-        if any(v for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v})
+        key="|".join((row["date"]," ".join(str(row["opponent"] or "").casefold().split())))
+        rec=merged.setdefault(key,{"date":row["date"],"opponent":row["opponent"],"venue":row.get("venue") or "",
+            "format":"T20","competition":"T20 all competitions","source":row.get("source") or (batting_url if batting else bowling_url),
+            "sources":[],"match_id":"espn:"+key,"batting":{},"bowling":{}})
+        if row.get("venue") and not rec.get("venue"): rec["venue"]=row["venue"]
+        for source in row.get("sources") or [row.get("source")]:
+            if source and source not in rec["sources"]: rec["sources"].append(source)
+        if any(v not in (None,"") for v in row["batting"].values()): rec["batting"].update({k:v for k,v in row["batting"].items() if v not in (None,"")})
+        if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
 def main():
