@@ -66,7 +66,11 @@ def player_summary(p):
     runs=sum(int(v.get("runs",0) or 0) for v in inns)
     outs=sum(1 for v in inns if str(v.get("dismissal","")).casefold() not in ("","not out","retired hurt","absent"))
     avg=f"{runs/outs:.1f}" if outs else ("—" if not inns else f"{runs:.1f}*")
-    wkts=sum(int(v.get("wickets",0) or 0) for v in bowl)
+    def wicket_value(value):
+        if isinstance(value,(int,float)): return int(value)
+        match=re.match(r"\\s*(\\d+)",str(value or ""))
+        return int(match.group(1)) if match else 0
+    wkts=sum(wicket_value(v.get("wickets",0)) for v in bowl)
     balls=sum(int(float(v.get("overs",0) or 0)*6) for v in bowl)
     conceded=sum(int(v.get("runs",0) or 0) for v in bowl)
     # Use recorded economy values where available; aggregate economy is runs/overs.
