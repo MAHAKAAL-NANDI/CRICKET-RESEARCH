@@ -41,7 +41,7 @@ class PlayerSearchParser(HTMLParser):
     def handle_starttag(self,tag,attrs):
         if tag=="a":
             href=dict(attrs).get("href") or ""
-            match=re.search(r"/ci/engine/player/(\\d+)",href)
+            match=re.search(r"/ci/engine/player/(\d+)",href)
             if match: self.current={"id":match.group(1),"name":[]}
     def handle_data(self,data):
         if self.current is not None: self.current["name"].append(data)
