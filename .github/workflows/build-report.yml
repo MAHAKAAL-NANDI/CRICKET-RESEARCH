@@ -139,13 +139,21 @@ jobs:
         if: steps.readiness.outputs.ready == 'true'
         run: |
           python - <<'PY'
-          import json, os
+          import json, os, re
+          from datetime import datetime
           from pathlib import Path
+          from zoneinfo import ZoneInfo
           data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           sent = data.get("report_delivery") or {}
           should_send = not sent.get("sent_at") or sent.get("target_match_key") != key
+          time_match = re.match(r"^\\s*(\\d{1,2}:\\d{2})", str(match.get("time") or ""))
+          if should_send and match.get("date") and time_match:
+              start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+              if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
+                  should_send = False
+                  print("Match start time has passed; withholding this pre-match image delivery.")
           print("Report already delivered for this match." if not should_send else "First delivery required for this match.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
