@@ -269,8 +269,7 @@ def main():
                 player_by_key[key] = player
 
     if not wanted:
-        print("Cricsheet fallback not needed: every player already has ten sourced records.")
-        return 0
+        print("Player histories already complete; Cricsheet will still refresh exact-ground venue history.")
 
     last_check = data.get("cricsheet_history_checked_at")
     if last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
