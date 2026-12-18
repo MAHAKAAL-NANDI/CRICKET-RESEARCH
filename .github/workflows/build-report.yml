@@ -54,6 +54,30 @@ jobs:
             echo "::notice::APISH_API_KEY is not configured; official XI remains pending."
             exit 0
           fi
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          blocked=data.get("apish_quota_blocked_at")
+          try:
+              stamp=datetime.fromisoformat(str(blocked).replace("Z","+00:00"))
+              if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
+          except ValueError:
+              stamp=datetime.min.replace(tzinfo=timezone.utc)
+          if datetime.now(timezone.utc)-stamp < timedelta(hours=12):
+              match=data.get("target_match") or {}
+              key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+              xi=data.get("official_playing_xi") or {}
+              teams=xi.get("teams") or {}
+              names=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
+              valid=(str(xi.get("status","")).casefold()=="confirmed" and xi.get("target_match_key")==key
+                     and all(len(teams.get(n,[]))==11 and len(set(teams.get(n,[])))==11 for n in names))
+              with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+                  out.write("confirmed="+("true" if valid else "false")+"\\n")
+              print("API.SH quota backoff active; reusing only the exact-fixture verified XI.")
+              raise SystemExit(0)
+          PY
           python scripts/poll_cricbuzz_playing_xi.py
       - name: Check whether full research refresh is due
         id: refresh
@@ -77,10 +101,17 @@ jobs:
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
           espn_checked=data.get("espncricinfo_history_checked_at")
           espn_version=data.get("espncricinfo_history_version")
-          refresh=(os.getenv("FORCE_REFRESH","").casefold()=="true") or (not fresh) or (not espn_checked) or (espn_version != 3)
+          quota_blocked=data.get("apish_quota_blocked_at")
+          try:
+              quota_stamp=datetime.fromisoformat(str(quota_blocked).replace("Z","+00:00"))
+              if quota_stamp.tzinfo is None: quota_stamp=quota_stamp.replace(tzinfo=timezone.utc)
+          except ValueError:
+              quota_stamp=datetime.min.replace(tzinfo=timezone.utc)
+          quota_backoff=datetime.now(timezone.utc)-quota_stamp<timedelta(hours=12)
+          refresh=(not quota_backoff) and ((os.getenv("FORCE_REFRESH","").casefold()=="true") or (not fresh) or (not espn_checked) or (espn_version != 3))
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
-          print("Full source refresh required." if refresh else "Research refresh is recent; skipping repeated API/archive calls.")
+          print("Full source refresh required." if refresh else ("API.SH quota backoff active; skipping repeated paid calls." if quota_backoff else "Research refresh is recent; skipping repeated API/archive calls."))
           PY
       - name: Fill player histories from Cricbuzz match-by-match logs
         if: steps.refresh.outputs.refresh == 'true'
