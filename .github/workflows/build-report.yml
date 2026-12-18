@@ -30,6 +30,19 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test dismissal logic
         run: python -m unittest discover -s tests -v
+      - name: Refresh official playing XI from Cricbuzz source
+        id: playing_xi
+        env:
+          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
+          CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
+        run: |
+          if [ -z "$APISH_API_KEY" ]; then
+            echo "::notice::APISH_API_KEY is not configured; official XI remains pending."
+            exit 0
+          fi
+          python scripts/poll_cricbuzz_playing_xi.py
+      - name: Fill player histories from Cricsheet archives
+        run: python scripts/fetch_cricsheet_histories.py
       - name: Verify official XI and player research completeness
         id: readiness
         run: |
@@ -108,7 +121,7 @@ jobs:
           with urllib.request.urlopen(req, timeout=45) as response:
               result = json.loads(response.read().decode("utf-8"))
           if not result.get("ok"):
-              raise SystemExit("Telegram did not confirm the Excel document delivery.")
+              raise SystemExit("Telegram did not confirm the report photo delivery.")
           print("Telegram confirmed delivery of the exact-format report image.")
           PY
       - name: Record confirmed Telegram report delivery
