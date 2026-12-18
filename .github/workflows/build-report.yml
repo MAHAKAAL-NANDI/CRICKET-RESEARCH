@@ -15,6 +15,7 @@ on:
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_fenstats_venue.py"
+      - "scripts/fetch_espncricinfo_statsguru_direct.py"
       - "scripts/persist_research_data.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
@@ -72,7 +73,9 @@ jobs:
           force=os.getenv("FORCE_REFRESH","").casefold()=="true"
           fenstats_checked=data.get("fenstats_venue_checked_at")
           fenstats_version=data.get("fenstats_venue_version")
-          refresh=force or (not fresh) or (not fenstats_checked) or (fenstats_version != 3)
+          direct_checked=data.get("espncricinfo_direct_checked_at")
+          direct_version=data.get("espncricinfo_direct_version")
+          refresh=force or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (not direct_checked) or (direct_version != 1)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Free-source refresh required." if refresh else "Research refresh is recent; skipping repeated archive calls.")
@@ -82,6 +85,12 @@ jobs:
         env:
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Fill remaining player histories from direct ESPNcricinfo Statsguru
+        if: steps.refresh.outputs.refresh == 'true'
+        run: |
+          if ! python scripts/fetch_espncricinfo_statsguru_direct.py; then
+            echo "::warning::Direct Statsguru unavailable; keeping only verified player records."
+          fi
       - name: Supplement exact-ground last ten from FenStats
         if: steps.refresh.outputs.refresh == 'true'
         run: |
