@@ -33,6 +33,11 @@ ARCHIVES = [
     ("Major League Cricket", "mlc_json.zip"),
     ("SA20", "sat_json.zip"),
     ("Nepal Premier League", "npl_json.zip"),
+    ("Mzansi Super League", "msl_json.zip"),
+    ("Super Smash", "ssm_json.zip"),
+    ("Non-official T20 Internationals", "it20s_json.zip"),
+    ("Ireland Inter-Provincial T20", "ipt_json.zip"),
+    ("Major Clubs T20 Tournament", "mct_json.zip"),
 ]
 BASE_URL = "https://cricsheet.org/downloads/"
 BOWLER_CREDITED = {
