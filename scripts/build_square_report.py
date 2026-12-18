@@ -94,7 +94,7 @@ def main():
     same = [r for r in data.get("venue_last_10_matches",[]) if venue in str(r.get("venue","")).casefold()]
     y = rows(c,right,y,colw,["Date","Teams","Score","Result"],same,["date","teams","score","result"],5,5.1)
     for team in teams:
-        y = section(c,right,y,f"Team XI — {team.get('name','')} | batting & bowling recent records")
+        y = section(c,right,y,colw,f"Team XI — {team.get('name','')} | batting & bowling recent records")
         players = [player_stats(p) for p in team.get("players",[]) if p.get("name")]
         y = rows(c,right,y,colw,["Player (role)","Batting recent scores","Bowling figures"],[{"name":f'{p["name"]} ({p["role"]})',"bat":p["bat"],"bowl":p["bowl"]} for p in players],["name","bat","bowl"],11,4.6)
     c.setStrokeColor(colors.HexColor("#B7C9D6"))
