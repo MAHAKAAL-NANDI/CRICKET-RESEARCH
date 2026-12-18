@@ -4586,9 +4586,9 @@
     "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium"
   },
   "official_playing_xi": {
-    "status": "unverified",
+    "status": "confirmed",
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "source": "",
+    "source": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
     "announced_at": "2026-12-18T14:21:01.133Z",
     "teams": {
       "Gulf Giants": [
@@ -4618,7 +4618,7 @@
         "Mustafizur Rahman"
       ]
     },
-    "verification_note": "Previous provider provenance retired; re-confirm only from first-party Cricbuzz, ESPNcricinfo, ILT20, or official team announcement."
+    "retrieval_provider": "API.SH Cricbuzz squads endpoint; official Cricbuzz playing_xi arrays"
   },
   "cricsheet_history_checked_at": "2026-12-18T15:25:08.317359+00:00",
   "cricsheet_archives_checked": 0,
