@@ -162,6 +162,22 @@
               "bowling": {}
             },
             {
+              "date": "2026-12-03",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Dubai International Cricket Stadium Dubai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175360/x",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "c Andre Russell b Jason Holder"
+              },
+              "bowling": {}
+            },
+            {
               "date": "2026-12-01",
               "opponent": "Sharjah Warriorz",
               "competition": "International League T20",
@@ -243,22 +259,6 @@
                 "dismissal": "caught"
               },
               "bowling": {}
-            },
-            {
-              "date": "2026-11-22",
-              "opponent": "Sharjah Warriorz",
-              "competition": "International League T20 2026",
-              "venue": "Sharjah Cricket Stadium Sharjah",
-              "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175237/x",
-              "batting": {
-                "runs": 3,
-                "balls": 7,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "c Richard Gleeson b Adam Milne"
-              },
-              "bowling": {}
             }
           ],
           "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
@@ -302,6 +302,22 @@
               "bowling": {}
             },
             {
+              "date": "2026-12-16",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175460/x",
+              "batting": {
+                "runs": 10,
+                "balls": 6,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "c Andre Fletcher b Tahir Zaman"
+              },
+              "bowling": {}
+            },
+            {
               "date": "2026-12-13",
               "opponent": "Desert Vipers",
               "competition": "International League T20",
@@ -315,22 +331,6 @@
                 "fours": 2,
                 "sixes": 0,
                 "dismissal": "caught"
-              },
-              "bowling": {}
-            },
-            {
-              "date": "2026-12-13",
-              "opponent": "Desert Vipers",
-              "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
-              "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175443/x",
-              "batting": {
-                "runs": 11,
-                "balls": 7,
-                "fours": 2,
-                "sixes": 0,
-                "dismissal": "c Hasan Nawaz b Tom Curran"
               },
               "bowling": {}
             },
@@ -458,18 +458,18 @@
               "bowling": {}
             },
             {
-              "date": "2026-12-13",
-              "opponent": "Desert Vipers",
+              "date": "2026-12-16",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175443/x",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175460/x",
               "batting": {
-                "runs": 16,
-                "balls": 11,
+                "runs": 10,
+                "balls": 8,
                 "fours": 1,
                 "sixes": 1,
-                "dismissal": "c Hasan Nawaz b Mujeeb Ur Rahman"
+                "dismissal": "c Ibrar Ahmad b Andre Russell"
               },
               "bowling": {}
             },
@@ -628,18 +628,18 @@
               "bowling": {}
             },
             {
-              "date": "2026-12-13",
-              "opponent": "Desert Vipers",
+              "date": "2026-12-16",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175443/x",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175460/x",
               "batting": {
-                "runs": 5,
-                "balls": 14,
+                "runs": 6,
+                "balls": 8,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "c Hasan Nawaz b Shadab Khan"
+                "dismissal": "c Gulbadin Naib b Tahir Zaman"
               },
               "bowling": {}
             },
@@ -797,18 +797,18 @@
               "bowling": {}
             },
             {
-              "date": "2026-12-13",
-              "opponent": "Desert Vipers",
+              "date": "2026-12-16",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175443/x",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175460/x",
               "batting": {
-                "runs": 64,
-                "balls": 45,
-                "fours": 2,
-                "sixes": 6,
-                "dismissal": "c Hasan Nawaz b Faheem Ashraf"
+                "runs": 30,
+                "balls": 21,
+                "fours": 1,
+                "sixes": 2,
+                "dismissal": "c Andre Fletcher b Sunil Narine"
               },
               "bowling": {}
             },
@@ -1215,6 +1215,28 @@
               }
             },
             {
+              "date": "2026-12-03",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Dubai International Cricket Stadium Dubai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175360/x",
+              "batting": {
+                "runs": 2,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": 2,
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 0,
+                "economy": 10.5
+              }
+            },
+            {
               "date": "2026-12-01",
               "opponent": "Sharjah Warriorz",
               "competition": "International League T20 2026",
@@ -1300,28 +1322,6 @@
                 "runs": 19,
                 "wickets": 3,
                 "economy": 4.8
-              }
-            },
-            {
-              "date": "2026-11-22",
-              "opponent": "Sharjah Warriorz",
-              "competition": "International League T20 2026",
-              "venue": "Sharjah Cricket Stadium Sharjah",
-              "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175237/x",
-              "batting": {
-                "runs": 8,
-                "balls": 9,
-                "fours": 0,
-                "sixes": 1,
-                "dismissal": "c Brandon McMullen b Richard Gleeson"
-              },
-              "bowling": {
-                "overs": 4,
-                "maidens": 0,
-                "runs": 16,
-                "wickets": 2,
-                "economy": 4
               }
             },
             {
@@ -2141,18 +2141,18 @@
               "bowling": {}
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
               "batting": {
-                "runs": 0,
-                "balls": 3,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "c Srikar Bharat b AM Ghazanfar"
+                "runs": 100,
+                "balls": 53,
+                "fours": 12,
+                "sixes": 3,
+                "dismissal": "c Gulbadin Naib b Tahir Zaman"
               },
               "bowling": {}
             },
@@ -2310,18 +2310,18 @@
               "bowling": {}
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
               "batting": {
-                "runs": 22,
-                "balls": 16,
-                "fours": 4,
+                "runs": 4,
+                "balls": 3,
+                "fours": 1,
                 "sixes": 0,
-                "dismissal": "c Zain Ul Abidin b AM Ghazanfar"
+                "dismissal": "c Ibrar Ahmad b Jason Holder"
               },
               "bowling": {}
             },
@@ -2502,22 +2502,6 @@
               "bowling": {}
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
-              "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
-              "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
-              "batting": {
-                "runs": 54,
-                "balls": 45,
-                "fours": 6,
-                "sixes": 1,
-                "dismissal": "c Romario Shepherd b Zain Ul Abidin"
-              },
-              "bowling": {}
-            },
-            {
               "date": "2026-12-14",
               "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20",
@@ -2534,6 +2518,28 @@
               },
               "bowling": {
                 "overs": "2.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 0,
+                "economy": 14.5
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
+              "batting": {
+                "runs": 11,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "c and b Jason Holder"
+              },
+              "bowling": {
+                "overs": 2,
                 "maidens": 0,
                 "runs": 29,
                 "wickets": 0,
@@ -2835,28 +2841,6 @@
               }
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
-              "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
-              "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
-              "batting": {
-                "runs": 47,
-                "balls": 27,
-                "fours": 3,
-                "sixes": 3,
-                "dismissal": "run out (Muhammad Waseem/Srikar Bharat)"
-              },
-              "bowling": {
-                "overs": 3,
-                "maidens": 0,
-                "runs": 14,
-                "wickets": 1,
-                "economy": 4.7
-              }
-            },
-            {
               "date": "2026-12-14",
               "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20",
@@ -2877,6 +2861,28 @@
                 "runs": 23,
                 "wickets": 1,
                 "economy": 7.67
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
+              "batting": {
+                "runs": 15,
+                "balls": 5,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "c Moeen Ali b Andre Russell"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 1,
+                "economy": 7.7
               }
             },
             {
@@ -3062,28 +3068,6 @@
               }
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
-              "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
-              "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
-              "batting": {
-                "runs": 3,
-                "balls": 3,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "c Nicholas Pooran b Chris Jordan"
-              },
-              "bowling": {
-                "overs": 2,
-                "maidens": 0,
-                "runs": 23,
-                "wickets": 0,
-                "economy": 11.5
-              }
-            },
-            {
               "date": "2026-12-14",
               "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20",
@@ -3104,6 +3088,28 @@
                 "runs": 50,
                 "wickets": 0,
                 "economy": 13.04
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
+              "batting": {
+                "runs": 7,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": 3.5,
+                "maidens": 0,
+                "runs": 50,
+                "wickets": 0,
+                "economy": 13
               }
             },
             {
@@ -3289,28 +3295,6 @@
               }
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
-              "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
-              "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
-              "batting": {
-                "runs": 1,
-                "balls": 1,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "not out"
-              },
-              "bowling": {
-                "overs": 4,
-                "maidens": 0,
-                "runs": 46,
-                "wickets": 1,
-                "economy": 11.5
-              }
-            },
-            {
               "date": "2026-12-14",
               "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20",
@@ -3325,6 +3309,28 @@
                 "runs": 25,
                 "wickets": 3,
                 "economy": 6.25
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20 2026",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": ""
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 3,
+                "economy": 6.2
               }
             },
             {
@@ -3475,25 +3481,25 @@
               }
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
               "batting": {
-                "runs": 7,
-                "balls": 2,
+                "runs": 0,
+                "balls": 0,
                 "fours": 0,
-                "sixes": 1,
-                "dismissal": "not out"
+                "sixes": 0,
+                "dismissal": ""
               },
               "bowling": {
-                "overs": 3,
+                "overs": 4,
                 "maidens": 0,
-                "runs": 34,
-                "wickets": 1,
-                "economy": 11.3
+                "runs": 36,
+                "wickets": 2,
+                "economy": 9
               }
             },
             {
@@ -3698,19 +3704,25 @@
               }
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
-              "batting": {},
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": ""
+              },
               "bowling": {
-                "overs": 4,
+                "overs": 2,
                 "maidens": 0,
-                "runs": 8,
-                "wickets": 3,
-                "economy": 2
+                "runs": 15,
+                "wickets": 0,
+                "economy": 7.5
               }
             },
             {
@@ -3919,12 +3931,12 @@
               "bowling": {}
             },
             {
-              "date": "2026-12-17",
-              "opponent": "MI Emirates",
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
               "competition": "International League T20 2026",
-              "venue": "Dubai International Cricket Stadium Dubai",
+              "venue": "Zayed Cricket Stadium Abu Dhabi",
               "format": "T20",
-              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175463/x",
+              "source": "https://www.cricbuzz.com/live-cricket-scorecard/175450/x",
               "batting": {
                 "runs": 0,
                 "balls": 0,
@@ -4574,7 +4586,7 @@
       ]
     }
   },
-  "cricsheet_history_checked_at": "2026-12-18T15:19:33.127269+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T15:21:05.332696+00:00",
   "cricsheet_archives_checked": 0,
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
@@ -9913,7 +9925,7 @@
     "venue_last_10": "Cricbuzz venue API (/venue) recent matches and T20 records, merged with series scorecards for the exact ground.",
     "same_ground_last_5": "Cricbuzz venue API recent completed T20 matches and full scorecards; only exact ground matches count."
   },
-  "cricbuzz_player_history_checked_at": "2026-12-18T15:19:16.374899+00:00",
+  "cricbuzz_player_history_checked_at": "2026-12-18T15:20:51.222701+00:00",
   "same_ground_last_5": {
     "verified": true,
     "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium",
@@ -10005,11 +10017,12 @@
       ]
     }
   },
-  "sections_refreshed_at": "2026-12-18T15:19:22.016606+00:00",
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "research_refresh": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T15:19:33.189691+00:00"
+    "refreshed_at": "2026-12-18T15:21:05.386506+00:00"
   },
-  "espncricinfo_history_checked_at": "2026-12-18T15:19:31.299685+00:00"
+  "espncricinfo_history_checked_at": "2026-12-18T15:21:03.824207+00:00",
+  "espncricinfo_history_version": 2
 }
