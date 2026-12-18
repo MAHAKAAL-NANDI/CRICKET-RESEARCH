@@ -18,6 +18,7 @@ on:
       - "scripts/fetch_espncricinfo_statsguru_direct.py"
       - "scripts/persist_research_data.py"
       - "scripts/render_template_image.py"
+      - "scripts/validate_rendered_report.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
       - "tests/**"
@@ -146,6 +147,9 @@ jobs:
       - name: Render exact reference-layout PNG
         if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         run: python scripts/render_template_image.py
+      - name: Validate rendered reference-format image
+        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        run: python scripts/validate_rendered_report.py
       - name: Upload exact-format report image
         if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         uses: actions/upload-artifact@v4
@@ -172,7 +176,7 @@ jobs:
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
           boundary = "----NandiCricketReportBoundary"
-          caption = "🏏 NANDI CRICKET RESEARCH\nVerified official XIs + sourced player last-10 records\nA3 landscape Excel report"
+          caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full six-section reference-format report"
           fields = [
               ("chat_id", chat_id.encode()),
               ("caption", caption.encode()),
