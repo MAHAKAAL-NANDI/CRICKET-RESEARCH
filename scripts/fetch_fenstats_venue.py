@@ -92,13 +92,37 @@ def main():
     if not records:
         raise RuntimeError("FenStats venue page did not expose a parseable recent T20 scorecard table.")
     old=data.get("venue_last_10_matches") or []
-    merged={(str(x.get("date") or ""),str(x.get("teams") or "")):x for x in old}
-    for row in records:
-        merged[(row["date"],row["teams"])]=row
-    ordered=sorted(merged.values(),key=lambda x:x.get("date") or "",reverse=True)
+    # Merge sources, then collapse duplicate scorecards even when team labels,
+    # innings order, or provider match IDs differ. Prefer Cricbuzz/Cricsheet
+    # scorecards over FenStats when the underlying match is the same.
+    merged=list(old)+records
+    def score_signature(item):
+        nums=[]
+        for part in str(item.get("score") or "").split(" vs "):
+            match=re.match(r"\\s*(\\d+)",part)
+            if match: nums.append(int(match.group(1)))
+        if len(nums)!=2: return None
+        return tuple(sorted(nums))
+    def duplicate_key(item):
+        signature=score_signature(item)
+        date=str(item.get("date") or "")
+        if not date or signature is None: return None
+        venue_key=re.sub(r"[^a-z0-9]+"," ",str(item.get("venue") or venue).casefold()).strip()
+        return (date,venue_key,signature)
+    def source_rank(item):
+        src=str(item.get("source") or "").casefold()
+        return 0 if "cricbuzz" in src or "cricsheet" in src else 1
+    unique={}
+    for item in sorted(merged,key=source_rank):
+        key=duplicate_key(item)
+        if key is None:
+            # Invalid score rows are not eligible to fill the verified sample.
+            continue
+        unique.setdefault(key,item)
+    ordered=sorted(unique.values(),key=lambda x:x.get("date") or "",reverse=True)
     if len(ordered)>=10:
         data["venue_last_10_matches"]=ordered[:10]
-        data["venue_last_10_source"]="Cricbuzz current-series scorecards + FenStats historical ground scorecards"
+        data["venue_last_10_source"]="Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed"
     data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["fenstats_venue_status"]="success" if len(ordered)>=10 else "partial"
     data["fenstats_venue_version"]=3
