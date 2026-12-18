@@ -49,6 +49,13 @@ def main():
             for record in records[:10]:
                 if not record.get("date") or not record.get("opponent") or not record.get("source"):
                     raise SystemExit(f"Report blocked: incomplete match metadata for {player['name']}.")
+            history_keys={
+                (str(record.get("date") or ""), " ".join(str(record.get("opponent") or "").casefold().split()))
+                for record in records[:10]
+            }
+            history_keys.discard(("", ""))
+            if len(history_keys)<required:
+                raise SystemExit(f"Report blocked: {player['name']} has only {len(history_keys)} unique date/opponent appearances; {required} are required.")
     venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
