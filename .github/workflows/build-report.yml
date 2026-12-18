@@ -46,7 +46,6 @@ jobs:
       - name: Fill player histories from Cricbuzz match-by-match logs
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
-        run: python scripts/fetch_cricbuzz_player_histories.py
         run: |
           if ! python scripts/fetch_cricbuzz_player_histories.py; then
             echo "::warning::Cricbuzz history fallback incomplete; continuing to Cricsheet archive fallback."
