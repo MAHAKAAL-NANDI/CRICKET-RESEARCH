@@ -39,7 +39,11 @@ def norm(value):
     return " ".join(value.casefold().split())
 
 def is_t20_match(info):
-    match_type=norm((info or {}).get("match_type") or "")
+    info=info or {}
+    match_type=norm(info.get("match_type") or "")
+    gender=norm(info.get("gender") or "")
+    if gender and gender not in {"male","m"}:
+        return False
     return match_type in {"t20","t20i"} or "t20" in match_type
 
 
@@ -426,15 +430,18 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 6
+    data["cricsheet_history_version"] = 7
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    incomplete = [
-        str(player.get("name") or "")
-        for player in player_by_key.values()
-        if len(player.get("recent_matches") or []) < 10
-    ]
+    incomplete = []
+    for player in player_by_key.values():
+        records=player.get("recent_matches") or []
+        keys={(str(record.get("date") or ""),norm(record.get("opponent"))) for record in records}
+        keys.discard(("", ""))
+        required=int(player.get("history_required_records",10))
+        if len(keys)<required:
+            incomplete.append(str(player.get("name") or "")+" ("+str(len(keys))+"/"+str(required)+" unique appearances)")
     if incomplete:
         print("Still incomplete after Cricsheet: " + ", ".join(incomplete))
     else:
