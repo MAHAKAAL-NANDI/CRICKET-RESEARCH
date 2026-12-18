@@ -97,7 +97,17 @@ jobs:
           venue_keys=[venue_key(row) for row in venue_rows]
           venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != len(venue_keys)
           same_ground_incomplete=not (data.get("same_ground_last_5") or {}).get("verified") or len((data.get("same_ground_last_5") or {}).get("matches") or []) < 5
-          h2h_incomplete=len(data.get("h2h_last_5") or []) < 5
+          h2h_rows=data.get("h2h_last_5") or []
+          def h2h_key(row):
+              scores=[]
+              for part in str(row.get("score") or "").split(" vs "):
+                  m=re.match(r"\\s*(\\d+)",part)
+                  if m: scores.append(int(m.group(1)))
+              sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(row.get("teams") or "").split(" vs ")))
+              if len(scores)!=2 or len(sides)!=2 or not row.get("date"): return None
+              return (str(row.get("date")),sides,tuple(sorted(scores)))
+          h2h_keys=[h2h_key(row) for row in h2h_rows[:5]]
+          h2h_incomplete=len(h2h_rows) < 5 or None in h2h_keys or len(set(h2h_keys)) < 5
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete
           refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (not direct_checked) or (direct_version != 3)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
