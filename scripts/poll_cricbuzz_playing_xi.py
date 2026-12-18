@@ -113,5 +113,22 @@ if __name__=="__main__":
     try:
         main()
     except Exception as exc:
-        print("Official XI polling failed: "+str(exc),file=sys.stderr)
-        raise
+        print("Official XI source unavailable: "+str(exc),file=sys.stderr)
+        # API.SH can return 402 when its monthly credits are exhausted. Preserve
+        # only an already confirmed XI tied to this exact fixture; never invent one.
+        try:
+            data=json.loads(DATA.read_text(encoding="utf-8"))
+            match=data.get("target_match") or {}
+            key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+            prior=data.get("official_playing_xi") or {}
+            teams=prior.get("teams") or {}
+            expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
+            valid=(str(prior.get("status","")).casefold()=="confirmed"
+                   and prior.get("target_match_key")==key
+                   and all(len(teams.get(team,[]))==11 and len(set(norm(x) for x in teams.get(team,[])))==11
+                           for team in expected))
+            set_output("confirmed","true" if valid else "false")
+            print("Using previously verified XI for this fixture." if valid else "No current XI confirmation available; report remains blocked.")
+        except Exception:
+            set_output("confirmed","false")
+            print("Could not validate previously stored XI; report remains blocked.")
