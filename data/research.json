@@ -13,7 +13,78 @@
       "https://www.ilt20.ae/"
     ]
   },
-  "venue_last_10_matches": [],
+  "venue_last_10_matches": [
+    {
+      "date": "2026-12-11",
+      "teams": "MI Emirates vs Sharjah Warriorz",
+      "score": "166/8 (20) vs 167/4 (19.2)",
+      "result": "Sharjah Warriorz won by 6 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    },
+    {
+      "date": "2026-12-09",
+      "teams": "Sharjah Warriorz vs Abu Dhabi Knight Riders",
+      "score": "183/5 (20) vs 158/5 (20)",
+      "result": "Sharjah Warriorz won by 25 runs",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    },
+    {
+      "date": "2026-12-04",
+      "teams": "Desert Vipers vs Sharjah Warriorz",
+      "score": "164/7 (20) vs 150/7 (20)",
+      "result": "Desert Vipers won by 14 runs",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    },
+    {
+      "date": "2026-12-01",
+      "teams": "Gulf Giants vs Sharjah Warriorz",
+      "score": "203/6 (20) vs 153/9 (20)",
+      "result": "Gulf Giants won by 50 runs",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    },
+    {
+      "date": "2026-11-27",
+      "teams": "Sharjah Warriorz vs Dubai Capitals",
+      "score": "130/3 (13) vs 126 (19.4)",
+      "result": "Sharjah Warriorz won by 7 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    },
+    {
+      "date": "2026-11-23",
+      "teams": "Sharjah Warriorz vs Desert Vipers",
+      "score": "166 (20) vs 167/4 (17.3)",
+      "result": "Desert Vipers won by 6 wickets",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    },
+    {
+      "date": "2026-11-22",
+      "teams": "Gulf Giants vs Sharjah Warriorz",
+      "score": "168/8 (20) vs 161/7 (20)",
+      "result": "Gulf Giants won by 7 runs",
+      "format": "T20",
+      "competition": "ILT20 2026",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    }
+  ],
   "teams": [
     {
       "name": "Gulf Giants",
@@ -37,12 +108,144 @@
     "last_updated": null,
     "source": null
   },
-  "h2h_last_5": [],
-  "team_last_5": {},
+  "h2h_last_5": [
+    {
+      "date": "2026-12-10",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "teams": "Dubai Capitals vs Gulf Giants",
+      "score": "174/6 (20) vs 168/8 (20)",
+      "result": "Dubai Capitals won by 4 wickets",
+      "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+    },
+    {
+      "date": "2026-11-28",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "teams": "Dubai Capitals vs Gulf Giants",
+      "score": "178/4 (18.4) vs 176/5 (20)",
+      "result": "Dubai Capitals won by 6 wickets",
+      "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+    },
+    {
+      "date": "2025-12-21",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "teams": "Gulf Giants vs Dubai Capitals",
+      "score": "156 (19.5) vs 162/4 (19.2)",
+      "result": "Dubai Capitals won by 6 wickets",
+      "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+    },
+    {
+      "date": "2025-12-06",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "teams": "Dubai Capitals vs Gulf Giants",
+      "score": "160/6 (20) vs 161/6 (18.5)",
+      "result": "Gulf Giants won by 4 wickets",
+      "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+    },
+    {
+      "date": "2025-01-23",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "teams": "Dubai Capitals vs Gulf Giants",
+      "score": "154/5 (18.4) vs 153/5 (20)",
+      "result": "Dubai Capitals won by 5 wickets",
+      "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+    }
+  ],
+  "team_last_5": {
+    "Gulf Giants": [
+      {
+        "date": "2026-12-16",
+        "opponent": "Abu Dhabi Knight Riders",
+        "score": "182/5 (20)",
+        "opponent_score": "220/6 (20)",
+        "result": "Lost by 38 runs",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-13",
+        "opponent": "Desert Vipers",
+        "score": "138/7 (20)",
+        "opponent_score": "173/5 (20)",
+        "result": "Lost by 35 runs",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-10",
+        "opponent": "Dubai Capitals",
+        "score": "168/8 (20)",
+        "opponent_score": "174/6 (20)",
+        "result": "Lost by 4 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-07",
+        "opponent": "MI Emirates",
+        "score": "155/2 (15.1)",
+        "opponent_score": "152 (19.5)",
+        "result": "Won by 8 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-05",
+        "opponent": "Abu Dhabi Knight Riders",
+        "score": "178/4 (19.1)",
+        "opponent_score": "177/8 (20)",
+        "result": "Won by 6 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      }
+    ],
+    "Dubai Capitals": [
+      {
+        "date": "2026-12-17",
+        "opponent": "MI Emirates",
+        "score": "168/7 (20)",
+        "opponent_score": "163 (19.5)",
+        "result": "Won by 5 runs",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-14",
+        "opponent": "Abu Dhabi Knight Riders",
+        "score": "194/5 (20)",
+        "opponent_score": "196/6 (19.5)",
+        "result": "Lost by 4 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-13",
+        "opponent": "MI Emirates",
+        "score": "142/4 (17.1)",
+        "opponent_score": "140/9 (20)",
+        "result": "Won by 6 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-10",
+        "opponent": "Gulf Giants",
+        "score": "174/6 (20)",
+        "opponent_score": "168/8 (20)",
+        "result": "Won by 4 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      },
+      {
+        "date": "2026-12-08",
+        "opponent": "Sharjah Warriorz",
+        "score": "160/8 (20)",
+        "opponent_score": "164/6 (19.4)",
+        "result": "Lost by 4 wickets",
+        "source": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants"
+      }
+    ]
+  },
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "ground_stats": {
-    "source": "https://www.cricbuzz.com/live-cricket-scorecard/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "status": "pending_verified_same_venue_sample"
+    "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "sample_matches": 7,
+    "average_first_innings": 166,
+    "highest_first_innings": 203,
+    "lowest_first_innings": 126,
+    "chasing_wins": 4,
+    "batting_first_wins": 3,
+    "note": "Seven completed ILT20 Season 5 matches at Sharjah identified before this fixture; one was shortened to 13 overs. Sample is not represented as a full all-time ground record."
   },
   "official_playing_xi": {
     "status": "pending",
@@ -5365,5 +5568,14 @@
       "status": "telegram_confirmed",
       "workflow_run_id": 50094386104
     }
+  },
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   }
 }
