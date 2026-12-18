@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 VENUE_SLUGS={
-    "sharjah cricket stadium":"sharjah-cricket-association-stadium",
+    "sharjah cricket stadium":"sharjah-cricket-stadium",
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "zayed cricket stadium":"zayed-cricket-stadium-abu-dhabi",
