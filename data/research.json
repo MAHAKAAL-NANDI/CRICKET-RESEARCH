@@ -1946,7 +1946,7 @@
                 "maidens": 0,
                 "runs": 27,
                 "wickets": 1,
-                "economy": 9.0
+                "economy": 9
               }
             },
             {
@@ -1963,13 +1963,14 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               }
             }
           ],
           "history_last_checked_at": "2026-12-18T14:21:52.473136+00:00",
           "history_coverage_source": "https://www.cricbuzz.com/profiles/53167/wahidullah-zadran",
-          "history_source": "ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet"
+          "history_source": "ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet",
+          "espncricinfo_id": "1411737"
         },
         {
           "name": "Tabraiz Shamsi",
@@ -2865,7 +2866,8 @@
           ],
           "history_last_checked_at": "2026-12-18T14:22:10.729246+00:00",
           "history_coverage_source": "https://www.cricbuzz.com/profiles/10921/tom-moores",
-          "history_source": "ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet"
+          "history_source": "ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet",
+          "espncricinfo_id": "788101"
         },
         {
           "name": "Hassan Khan",
@@ -9997,7 +9999,7 @@
   "research_source_map": {
     "official_playing_xi": "Official ILT20/team announcements first; cross-check the Cricbuzz or ESPNcricinfo match centre. Require an explicit announced Playing XI for both teams.",
     "player_career_and_recent_form": "Cricsheet T20 ball-by-ball archive plus verified Cricbuzz/ESPNcricinfo scorecards and player statistics pages.",
-    "player_match_history": "Cricsheet T20 ball-by-ball archives; supplement with public Cricbuzz and ESPNcricinfo full scorecards for competitions not covered by Cricsheet. Keep source URL per match.",
+    "player_match_history": "Cricbuzz full scorecards + Cricsheet T20 ball-by-ball archives + direct ESPNcricinfo Statsguru class=6 (all T20) innings logs.",
     "overall_team_form": "Completed T20 fixtures from Cricbuzz and ESPNcricinfo team results/scorecards; reconcile match IDs and dates before counting.",
     "head_to_head": "Intersection of completed T20 results for both teams from Cricbuzz/ESPNcricinfo; match IDs and scorecards must agree.",
     "venue_last_10": "Cricbuzz and ESPNcricinfo ground/series scorecards, supplemented by FenStats historical T20 venue records; exact-ground/date filter and last-ten ordering.",
