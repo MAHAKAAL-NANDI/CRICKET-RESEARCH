@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Fill missing recent T20 player logs from API.SH's Cricbuzz player endpoints.
+"""Fill Cricsheet gaps from API.SH Cricbuzz player profiles and match logs.
 
-Cricsheet remains the primary ball-by-ball source. This adapter fills archive
-coverage gaps using Cricbuzz's match-by-match batting/bowling logs and profile
-career totals. It never fabricates a score or a bowling figure.
+Cricbuzz profile responses expose recent_batting/recent_bowling directly;
+player-matches is used as a secondary source. Unknown or unavailable records
+are never invented and failed lookups never mark a player complete.
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -17,81 +17,99 @@ def get(path, params):
     key=os.getenv("APISH_API_KEY","").strip()
     if not key:
         raise RuntimeError("APISH_API_KEY is not configured.")
-    query=urllib.parse.urlencode(params)
-    req=urllib.request.Request(BASE+path+"?"+query, headers={"x-api-key":key,"Accept":"application/json","User-Agent":"NandiCricketResearch/1.0"})
+    req=urllib.request.Request(BASE+path+"?"+urllib.parse.urlencode(params),
+        headers={"x-api-key":key,"Accept":"application/json","User-Agent":"NandiCricketResearch/1.0"})
     with urllib.request.urlopen(req,timeout=90) as response:
         payload=json.loads(response.read().decode("utf-8"))
     if payload.get("success") is False:
         raise RuntimeError(str(payload.get("error") or "Cricbuzz API request failed"))
-    return payload
+    return payload.get("data") if isinstance(payload.get("data"),dict) else payload
 
 def parse_batting(score):
     m=re.search(r"(\d+)\s*\*?\s*\((\d+)\)",str(score or ""))
     return {"runs":int(m.group(1)),"balls":int(m.group(2))} if m else {}
 
 def parse_bowling(score):
-    s=str(score or "").strip()
-    m=re.search(r"(\d+)\s*[-/]\s*(\d+)",s)
-    if not m: return {}
-    return {"wickets":int(m.group(1)),"runs":int(m.group(2))}
+    m=re.search(r"(\d+)\s*[-/]\s*(\d+)",str(score or ""))
+    return {"wickets":int(m.group(1)),"runs":int(m.group(2))} if m else {}
+
+def parse_date(value):
+    for fmt in ("%d %b %y","%Y-%m-%d","%d %b %Y"):
+        try: return datetime.strptime(str(value),fmt).date()
+        except ValueError: pass
+    return None
+
+def record_from_item(item, discipline, profile_url=""):
+    fmt=str(item.get("format") or "T20").upper()
+    if fmt not in ("T20","T20I","IPL","ILT20","BBL","CPL","PSL","SA20","HUNDRED"):
+        return None
+    date=parse_date(item.get("date"))
+    mid=str(item.get("match_id") or "")
+    if not date or not mid: return None
+    value=parse_batting(item.get("score")) if discipline=="batting" else parse_bowling(item.get("figures") or item.get("score"))
+    rec={"date":date.isoformat(),"opponent":item.get("opponent") or "",
+         "competition":item.get("series_name") or item.get("tournament") or "T20",
+         "venue":item.get("venue") or "","format":fmt,
+         "source":item.get("url") or profile_url,"match_id":mid,
+         "batting":{},"bowling":{}}
+    if value: rec[discipline]=value
+    return rec
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
-    target_date=str((data.get("target_match") or {}).get("date") or "")
+    target=parse_date((data.get("target_match") or {}).get("date"))
     changed=0
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
-            if len(player.get("recent_matches") or [])>=10: continue
+            existing=player.get("recent_matches") or []
+            if len(existing)>=10: continue
             pid=player.get("player_id")
-            if not pid:
-                print("Skip player without Cricbuzz player_id: "+str(player.get("name")))
-                continue
+            if not pid: continue
             try:
-                profile=get("/player",{"player_id":pid})
-                batting_totals=(profile.get("batting") or {}).get("t20") or {}
-                bowling_totals=(profile.get("bowling") or {}).get("t20") or {}
-                career_matches=max(int(batting_totals.get("matches") or 0),int(bowling_totals.get("matches") or 0))
-                if career_matches>0:
-                    player["history_required_records"]=min(10,career_matches)
-                    player["history_coverage_source"]=profile.get("url") or "https://www.cricbuzz.com/profiles/"+str(pid)
-                bat=get("/player-matches",{"player_id":pid,"type":"batting","raw":"0"})
-                bowl=get("/player-matches",{"player_id":pid,"type":"bowling","raw":"0"})
+                # The API's current profile contract uses player_id. If a
+                # provider alias is returned by squad data, retry the canonical URL form.
+                try:
+                    profile=get("/player",{"player_id":pid})
+                except urllib.error.HTTPError as err:
+                    if err.code != 404: raise
+                    slug=urllib.parse.quote(str(player.get("name","")).lower().replace(" ","-"))
+                    profile=get("/player",{"player_id":f"https://www.cricbuzz.com/profiles/{pid}/{slug}"})
+                profile_url=profile.get("url") or f"https://www.cricbuzz.com/profiles/{pid}"
+                bat_stats=(profile.get("batting") or {}).get("t20") or {}
+                bowl_stats=(profile.get("bowling") or {}).get("t20") or {}
+                career=max(int(bat_stats.get("matches") or 0),int(bowl_stats.get("matches") or 0))
+                # A verified zero is meaningful: do not demand ten appearances from a
+                # player whose profile says they have no T20 career matches.
+                player["history_required_records"]=min(10,career)
+                player["history_coverage_source"]=profile_url
                 by_id={}
-                for discipline,payload in (("batting",bat),("bowling",bowl)):
-                    for item in payload.get("items") or []:
-                        mid=str(item.get("match_id") or "")
-                        date=str(item.get("date") or "")
-                        if not mid or not date: continue
-                        rec=by_id.setdefault(mid,{
-                            "date":date,"opponent":item.get("opponent") or "",
-                            "competition":item.get("series_name") or "T20",
-                            "venue":item.get("venue") or "","format":item.get("format") or "T20",
-                            "source":item.get("url") or profile.get("url") or "",
-                            "match_id":mid,"batting":{},"bowling":{}
-                        })
-                        if not rec.get("opponent") and item.get("opponent"): rec["opponent"]=item["opponent"]
-                        if not rec.get("venue") and item.get("venue"): rec["venue"]=item["venue"]
-                        value=parse_batting(item.get("score")) if discipline=="batting" else parse_bowling(item.get("score"))
-                        if value: rec[discipline]=value
-                # Cricbuzz log dates are display dates; sort using parsed date where possible.
-                incoming=[]
-                for rec in by_id.values():
+                for discipline,items_key in (("batting","recent_batting"),("bowling","recent_bowling")):
+                    for item in profile.get(items_key) or []:
+                        rec=record_from_item(item,discipline,profile_url)
+                        if rec and (not target or parse_date(rec["date"])<target):
+                            by_id.setdefault(rec["match_id"],{"batting":{},"bowling":{},**rec})
+                # Match-log endpoint can provide older rows than profile recent-form arrays.
+                for discipline in ("batting","bowling"):
                     try:
-                        rec["_sort"]=datetime.strptime(rec["date"],"%d %b %y")
-                    except ValueError:
-                        rec["_sort"]=datetime.min
-                    if target_date and rec["_sort"].date().isoformat()>=target_date: continue
-                    rec["date"]=rec["_sort"].date().isoformat() if rec["_sort"]!=datetime.min else rec["date"]
-                    rec.pop("_sort",None)
-                    if rec.get("source") and rec.get("opponent"): incoming.append(rec)
-                merged={str(r.get("match_id") or r.get("date")):r for r in (player.get("recent_matches") or [])}
-                for rec in incoming:
-                    merged.setdefault(str(rec.get("match_id") or rec.get("date")),rec)
-                records=sorted(merged.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
+                        logs=get("/player-matches",{"player_id":pid,"type":discipline,"format":"t20","raw":"0"})
+                    except urllib.error.HTTPError as err:
+                        if err.code==404: continue
+                        raise
+                    items=logs.get("items") or logs.get("matches") or logs.get("results") or []
+                    for item in items:
+                        rec=record_from_item(item,discipline,profile_url)
+                        if not rec or (target and parse_date(rec["date"])>=target): continue
+                        old=by_id.setdefault(rec["match_id"],rec)
+                        if rec.get(discipline): old[discipline]=rec[discipline]
+                        for k in ("opponent","venue","source","competition","format"):
+                            if not old.get(k) and rec.get(k): old[k]=rec[k]
+                merged={str(r.get("match_id") or r.get("date")):r for r in existing}
+                for mid,rec in by_id.items(): merged.setdefault(mid,rec)
+                records=sorted(merged.values(),key=lambda r:parse_date(r.get("date")) or datetime.min.date(),reverse=True)[:10]
                 player["recent_matches"]=records
-                player["history_source"]="Cricsheet + Cricbuzz player match logs"
+                player["history_source"]="Cricsheet + Cricbuzz profile recent form + player match logs"
                 changed+=1
-                print(f'{player.get("name")}: {len(records)}/10 records; documented T20 career matches={career_matches or "unknown"}')
+                print(f'{player.get("name")}: {len(records)} sourced rows; required={player["history_required_records"]}; profile T20 matches={career}')
             except Exception as exc:
                 print(f'Player history fallback failed for {player.get("name")}: {exc}',file=sys.stderr)
     if changed:
