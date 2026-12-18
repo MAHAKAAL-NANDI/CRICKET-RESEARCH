@@ -265,6 +265,10 @@ def main():
                     prior=existing.setdefault(key,{})
                     for field in ("date","opponent","venue","format","competition","source","match_id"):
                         if item.get(field) and not prior.get(field): prior[field]=item[field]
+                    prior.setdefault("sources",[])
+                    for source in [item.get("source")]+list(item.get("sources") or []):
+                        if source and source not in prior["sources"]: prior["sources"].append(source)
+                    if prior.get("source") and prior["source"] not in prior["sources"]: prior["sources"].append(prior["source"])
                     prior.setdefault("batting",{}); prior.setdefault("bowling",{})
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
@@ -289,7 +293,7 @@ def main():
     data["espncricinfo_direct_failures"]=failures
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=10
+    data["espncricinfo_direct_version"]=11
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
