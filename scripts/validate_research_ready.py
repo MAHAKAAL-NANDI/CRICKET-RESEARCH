@@ -79,7 +79,7 @@ def main():
     for record in h2h[:5]:
         score_nums=[]
         for part in str(record.get("score") or "").split(" vs "):
-            match=re.match(r"\\s*(\\d+)",part)
+            match=re.match(r"\s*(\d+)",part)
             if match: score_nums.append(int(match.group(1)))
         sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(record.get("teams") or "").split(" vs ")))
         if len(score_nums)!=2 or len(sides)!=2 or not record.get("date"):
