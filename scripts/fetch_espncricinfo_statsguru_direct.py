@@ -59,29 +59,31 @@ def load_player_meta_rows():
         return PLAYER_META_ROWS
 
 class StatsTables(HTMLParser):
+    """Collect rows from every HTML table, including nested Statsguru layouts."""
     def __init__(self):
-        super().__init__(); self.depth=0; self.tables=[]; self.table=None; self.row=None; self.cell=None; self.attrs={}
+        super().__init__(); self.tables=[]; self.table_stack=[]; self.row_stack=[]; self.cell_stack=[]
     def handle_starttag(self,tag,attrs):
-        a=dict(attrs)
         if tag=="table":
-            self.depth+=1
-            if self.depth==1: self.table=[]
-        elif self.depth==1 and tag=="tr":
-            self.row=[]
-        elif self.depth==1 and tag in ("th","td"):
-            self.cell=[]; self.attrs=a
+            self.table_stack.append([]); self.row_stack.append(None); self.cell_stack.append(None)
+        elif self.table_stack and tag=="tr":
+            self.row_stack[-1]=[]
+        elif self.table_stack and tag in ("th","td"):
+            self.cell_stack[-1]=[]
     def handle_data(self,data):
-        if self.depth==1 and self.cell is not None: self.cell.append(data)
+        if self.cell_stack and self.cell_stack[-1] is not None:
+            self.cell_stack[-1].append(data)
     def handle_endtag(self,tag):
-        if self.depth==1 and tag in ("th","td") and self.cell is not None:
-            self.row.append(" ".join(" ".join(self.cell).split())); self.cell=None
-        elif self.depth==1 and tag=="tr" and self.row is not None:
-            if self.row: self.table.append(self.row)
-            self.row=None
-        elif tag=="table" and self.depth:
-            self.depth-=1
-            if self.depth==0 and self.table is not None:
-                self.tables.append(self.table); self.table=None
+        if self.table_stack and tag in ("th","td") and self.cell_stack[-1] is not None:
+            row=self.row_stack[-1]
+            if row is not None: row.append(" ".join(" ".join(self.cell_stack[-1]).split()))
+            self.cell_stack[-1]=None
+        elif self.table_stack and tag=="tr" and self.row_stack[-1] is not None:
+            row=self.row_stack[-1]
+            if row: self.table_stack[-1].append(row)
+            self.row_stack[-1]=None
+        elif tag=="table" and self.table_stack:
+            table=self.table_stack.pop(); self.row_stack.pop(); self.cell_stack.pop()
+            if table: self.tables.append(table)
 
 class PlayerSearchParser(HTMLParser):
     def __init__(self):
@@ -203,7 +205,8 @@ def get_rows(html,source_url,kind):
     if kind=="bowling":
         # Many batters have no recorded T20 bowling innings; this is a valid zero-sample panel.
         return []
-    raise RuntimeError("Statsguru batting innings table not found in direct ESPNcricinfo HTML.")
+    header_samples=[table[0] for table in parser.tables if table][:8]
+    raise RuntimeError("Statsguru batting innings table not found; parsed table headers="+repr(header_samples)+".")
 
 def load_player(player):
     name=player.get("name") or ""
