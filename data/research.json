@@ -17,11 +17,213 @@
   "teams": [
     {
       "name": "Sydney Thunder",
-      "players": []
+      "players": [
+        {
+          "name": "David Warner",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Tom Andrews",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Cameron Bancroft",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "James Bazley",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Sam Billings",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Trent Boult",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Hugo Burdon",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Lockie Ferguson",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Matthew Gilkes",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Chris Green",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Sam Konstas",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Nic Maddinson",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Daniel Sams",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Tanveer Sangha",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        }
+      ],
+      "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "squad_checked_at": "2026-12-18T21:43:07.599197+00:00"
     },
     {
       "name": "Sydney Sixers",
-      "players": []
+      "players": [
+        {
+          "name": "Jack Edwards",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Sean Abbott",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Jafer Chohan",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Joel Davies",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Ollie Davies",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Ben Dwarshuis",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Hayden Kerr",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Bryce Jackson",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Fergus O'Neill",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Josh Philippe",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Jake Scott",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Tim Seifert",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Lachy Shaw",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        },
+        {
+          "name": "Jordan Silk",
+          "role": "Batsmen",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+        }
+      ],
+      "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "squad_checked_at": "2026-12-18T21:43:07.599221+00:00"
     }
   ],
   "live_state": {
@@ -36,7 +238,7 @@
     "last_updated": "2026-12-18T15:57:40.458716+00:00",
     "source": "Cricbuzz public match-centre scorecard 175473"
   },
-  "cricsheet_history_checked_at": "2026-12-18T20:50:33.433979+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T21:43:34.746600+00:00",
   "archive_previous_target": {
     "target_match": {
       "team_1": "MI Emirates",
@@ -5566,7 +5768,7 @@
   },
   "research_refresh": {
     "target_match_key": "Sydney Thunder|Sydney Sixers|2026-12-19",
-    "refreshed_at": "2026-12-18T20:50:34.765143+00:00"
+    "refreshed_at": "2026-12-18T21:44:11.222592+00:00"
   },
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "fenstats_venue_version": 3,
@@ -5683,7 +5885,122 @@
     }
   ],
   "cricsheet_history_version": 7,
-  "team_last_5": [],
+  "team_last_5": {
+    "Sydney Thunder": [
+      {
+        "date": "2026-12-16",
+        "opponent": "Adelaide Strikers",
+        "score": "205/8 (20.0)",
+        "opponent_score": "223/3 (20.0)",
+        "result": "Lost",
+        "venue": "Manuka Oval, Canberra",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545500"
+      },
+      {
+        "date": "2026-01-16",
+        "opponent": "Sydney Sixers",
+        "score": "189/6 (20.0)",
+        "opponent_score": "191/5 (17.2)",
+        "result": "Lost",
+        "venue": "Sydney Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493274"
+      },
+      {
+        "date": "2026-01-12",
+        "opponent": "Melbourne Renegades",
+        "score": "140/6 (15.2)",
+        "opponent_score": "170/8 (20.0)",
+        "result": "Won",
+        "venue": "ENGIE Stadium, Sydney",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493270"
+      },
+      {
+        "date": "2026-01-10",
+        "opponent": "Brisbane Heat",
+        "score": "180/6 (20.0)",
+        "opponent_score": "183/3 (16.2)",
+        "result": "Lost",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493266"
+      },
+      {
+        "date": "2026-01-06",
+        "opponent": "Adelaide Strikers",
+        "score": "159/7 (20.0)",
+        "opponent_score": "165/8 (20.0)",
+        "result": "Lost",
+        "venue": "Adelaide Oval",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493262"
+      }
+    ],
+    "Sydney Sixers": [
+      {
+        "date": "2026-12-15",
+        "opponent": "Brisbane Heat",
+        "score": "225/4 (20.0)",
+        "opponent_score": "169/10 (18.4)",
+        "result": "Won",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545499"
+      },
+      {
+        "date": "2026-01-25",
+        "opponent": "Perth Scorchers",
+        "score": "132/10 (20.0)",
+        "opponent_score": "133/4 (17.3)",
+        "result": "Lost",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493281"
+      },
+      {
+        "date": "2026-01-23",
+        "opponent": "Hobart Hurricanes",
+        "score": "198/8 (20.0)",
+        "opponent_score": "141/10 (17.2)",
+        "result": "Won",
+        "venue": "Sydney Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493280"
+      },
+      {
+        "date": "2026-01-20",
+        "opponent": "Perth Scorchers",
+        "score": "99/10 (15.0)",
+        "opponent_score": "147/9 (20.0)",
+        "result": "Lost",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493278"
+      },
+      {
+        "date": "2026-01-18",
+        "opponent": "Brisbane Heat",
+        "score": "177/5 (18.4)",
+        "opponent_score": "171/9 (20.0)",
+        "result": "Won",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493277"
+      }
+    ]
+  },
   "espncricinfo_direct_version": 12,
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "sources": {
@@ -5696,16 +6013,34 @@
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
   "espncricinfo_direct_failures": {
-    "David Wiese": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/221140.html?\" on this server.<p>\\nReference #18.710f3417.1797625985.1950697a\\n</p><p>https://errors.edgesuite.net/18.710f3417.1797625985.1950697a</p>\\n</body>\\n</html>'.",
-    "Sagar Kalyan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1414159.html?\" on this server.<p>\\nReference #18.77c84d17.1797625985.98cadce\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797625985.98cadce</p>\\n</body>\\n</html>'.",
-    "Heinrich Klaasen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/436757.html?\" on this server.<p>\\nReference #18.710f3417.1797625985.1950691c\\n</p><p>https://errors.edgesuite.net/18.710f3417.1797625985.1950691c</p>\\n</body>\\n</html>'.",
-    "David Miller": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/321777.html?\" on this server.<p>\\nReference #18.640f3417.1797625985.2328dae5\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625985.2328dae5</p>\\n</body>\\n</html>'.",
-    "Tabraiz Shamsi": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/379145.html?\" on this server.<p>\\nReference #18.640f3417.1797625986.2328ebdc\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625986.2328ebdc</p>\\n</body>\\n</html>'.",
-    "Akeal Hosein": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/530812.html?\" on this server.<p>\\nReference #18.640f3417.1797625986.2328ec12\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625986.2328ec12</p>\\n</body>\\n</html>'.",
-    "Faf du Plessis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/44828.html?\" on this server.<p>\\nReference #18.cdab3717.1797625986.eff9237\\n</p><p>https://errors.edgesuite.net/18.cdab3717.1797625986.eff9237</p>\\n</body>\\n</html>'.",
-    "Philip Salt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/669365.html?\" on this server.<p>\\nReference #18.640f3417.1797625986.2328edb3\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625986.2328edb3</p>\\n</body>\\n</html>'.",
-    "Muhammad Zuhaib": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1241253.html?\" on this server.<p>\\nReference #18.77c84d17.1797625987.98cb3f2\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797625987.98cb3f2</p>\\n</body>\\n</html>'.",
-    "Luke Wood": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/573170.html?\" on this server.<p>\\nReference #18.710f3417.1797625987.19508bc5\\n</p><p>https://errors.edgesuite.net/18.710f3417.1797625987.19508bc5</p>\\n</body>\\n</html>'."
+    "David Warner": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/219889.html?\" on this server.<p>\\nReference #18.a651c317.1797630243.32e10a70\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797630243.32e10a70</p>\\n</body>\\n</html>'.",
+    "Cameron Bancroft": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/501011.html?\" on this server.<p>\\nReference #18.a651c317.1797630243.32e109d3\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797630243.32e109d3</p>\\n</body>\\n</html>'.",
+    "James Bazley": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/709675.html?\" on this server.<p>\\nReference #18.a651c317.1797630243.32e10aed\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797630243.32e10aed</p>\\n</body>\\n</html>'.",
+    "Tom Andrews": "Statsguru player search did not return one unambiguous name/initials ID for Tom Andrews.",
+    "Trent Boult": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/277912.html?\" on this server.<p>\\nReference #18.a651c317.1797630244.32e11b87\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797630244.32e11b87</p>\\n</body>\\n</html>'.",
+    "Sam Billings": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/297628.html?\" on this server.<p>\\nReference #18.a551c317.1797630244.7e760c20\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797630244.7e760c20</p>\\n</body>\\n</html>'.",
+    "Lockie Ferguson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/493773.html?\" on this server.<p>\\nReference #18.901c2117.1797630244.155dc782\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797630244.155dc782</p>\\n</body>\\n</html>'.",
+    "Hugo Burdon": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292752.html?\" on this server.<p>\\nReference #18.4ea4c017.1797630244.19b21abf\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797630244.19b21abf</p>\\n</body>\\n\\n</html>'.",
+    "Chris Green": "Statsguru player search did not return one unambiguous name/initials ID for Chris Green.",
+    "Matthew Gilkes": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1081730.html?\" on this server.<p>\\nReference #18.a651c317.1797630245.32e12d06\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797630245.32e12d06</p>\\n</body>\\n</html>'.",
+    "Nic Maddinson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/333780.html?\" on this server.<p>\\nReference #18.a551c317.1797630245.7e761c58\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797630245.7e761c58</p>\\n</body>\\n</html>'.",
+    "Daniel Sams": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/826901.html?\" on this server.<p>\\nReference #18.901c2117.1797630246.155dd965\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797630246.155dd965</p>\\n</body>\\n</html>'.",
+    "Tanveer Sangha": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1170471.html?\" on this server.<p>\\nReference #18.901c2117.1797630246.155dd9c6\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797630246.155dd9c6</p>\\n</body>\\n</html>'.",
+    "Jack Edwards": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1088610.html?\" on this server.<p>\\nReference #18.901c2117.1797630246.155ddace\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797630246.155ddace</p>\\n</body>\\n</html>'.",
+    "Sam Konstas": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1393951.html?\" on this server.<p>\\nReference #18.8d1c2117.1797630247.e8b6817\\n</p><p>https://errors.edgesuite.net/18.8d1c2117.1797630247.e8b6817</p>\\n</body>\\n</html>'.",
+    "Jafer Chohan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1152986.html?\" on this server.<p>\\nReference #18.a651c317.1797630247.32e1456d\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797630247.32e1456d</p>\\n</body>\\n</html>'.",
+    "Sean Abbott": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/398666.html?\" on this server.<p>\\nReference #18.a551c317.1797630247.7e76378d\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797630247.7e76378d</p>\\n</body>\\n</html>'.",
+    "Joel Davies": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1295851.html?\" on this server.<p>\\nReference #18.901c2117.1797630247.155de414\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797630247.155de414</p>\\n</body>\\n</html>'.",
+    "Ollie Davies": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1076377.html?\" on this server.<p>\\nReference #18.901c2117.1797630247.155de6a3\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797630247.155de6a3</p>\\n</body>\\n</html>'.",
+    "Fergus O'Neill": "HTTP Error 429: Too Many Requests",
+    "Ben Dwarshuis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/679567.html?\" on this server.<p>\\nReference #18.a651c317.1797630248.32e15575\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797630248.32e15575</p>\\n</body>\\n</html>'.",
+    "Hayden Kerr": "HTTP Error 429: Too Many Requests",
+    "Bryce Jackson": "Statsguru player search did not return one unambiguous name/initials ID for Bryce Jackson.",
+    "Jake Scott": "HTTP Error 429: Too Many Requests",
+    "Lachy Shaw": "HTTP Error 429: Too Many Requests",
+    "Tim Seifert": "HTTP Error 429: Too Many Requests",
+    "Josh Philippe": "HTTP Error 429: Too Many Requests",
+    "Jordan Silk": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/437669.html?\" on this server.<p>\\nReference #18.901c2117.1797630249.155dfd9d\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797630249.155dfd9d</p>\\n</body>\\n</html>'."
   },
   "target_match": {
     "team_1": "Sydney Thunder",
@@ -5722,7 +6057,7 @@
     ],
     "cricbuzz_series_id": 12048
   },
-  "fenstats_venue_checked_at": "2026-12-18T20:50:34.698959+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T21:44:11.160403+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
@@ -5732,7 +6067,7 @@
     "status": "blocked",
     "reason": "Awaiting official XIs and fully validated fixture-specific research."
   },
-  "espncricinfo_direct_checked_at": "2026-12-18T20:33:07.545724+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-18T21:44:09.869188+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
   "venue_last_10_dedup_note": {
     "removed_duplicate_rows": 3,
@@ -5758,5 +6093,14 @@
     ],
     "needs_refresh_to_replenish": true
   },
-  "fenstats_venue_status": "unavailable"
+  "fenstats_venue_status": "unavailable",
+  "squad_source": {
+    "source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "status": "published_squad",
+    "fixture_key": "Sydney Thunder|Sydney Sixers|2026-12-19",
+    "checked_at": "2026-12-18T21:43:07.599225+00:00",
+    "note": "These are full squads from the Cricket Australia match preview, not official playing XIs."
+  },
+  "team_last_5_source": "Cricsheet all_json.zip male T20/T20I archives",
+  "team_last_5_checked_at": "2026-12-18T21:44:01.814792+00:00"
 }
