@@ -31,7 +31,7 @@ def panel(x,y,w,h,title,color=NAVY):
     d.rounded_rectangle((x,y,x+w,y+h),radius=10,fill=WHITE,outline=EDGE,width=1)
     d.rounded_rectangle((x+1,y+1,x+w-1,y+34),radius=9,fill=color)
     d.rectangle((x+1,y+23,x+w-1,y+34),fill=color)
-    txt(x+w/2,y+7,title,17,True,WHITE,"ma")
+    size=17\n    while size>9 and d.textbbox((0,0),title,font=font(size,True))[2]>w-18: size-=1\n    txt(x+w/2,y+7,title,size,True,WHITE,"ma")
 def badge(x,y,code):
     color={"W":"#0d9d86","L":"#df5757","D":"#8293a1"}.get(code,"#a0aab2")
     d.rounded_rectangle((x,y,x+18,y+18),radius=4,fill=color)
