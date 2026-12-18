@@ -71,14 +71,8 @@ def main():
             pid=player.get("player_id")
             if not pid: continue
             try:
-                # The API's current profile contract uses player_id. If a
-                # provider alias is returned by squad data, retry the canonical URL form.
-                try:
-                    profile=get("/player",{"player_id_or_url":pid})
-                except urllib.error.HTTPError as err:
-                    if err.code != 404: raise
-                    slug=urllib.parse.quote(str(player.get("name","")).lower().replace(" ","-"))
-                    profile=get("/player",{"player_id_or_url":f"https://www.cricbuzz.com/profiles/{pid}/{slug}"})
+                # API.SH documents player_id (integer) for /player.
+                profile=get("/player",{"player_id":int(pid)})
                 profile_url=profile.get("url") or f"https://www.cricbuzz.com/profiles/{pid}"
                 bat_stats=(profile.get("batting") or {}).get("t20") or {}
                 bowl_stats=(profile.get("bowling") or {}).get("t20") or {}
@@ -96,11 +90,15 @@ def main():
                 # Match-log endpoint can provide older rows than profile recent-form arrays.
                 for discipline in ("batting","bowling"):
                     try:
-                        logs=get("/player-matches",{"player_id":pid,"type":discipline,"format":"t20","raw":"0"})
+                        # Use only documented parameters. The format filter is not "t20";
+                        # fetch the available log rows, then filter T20 records locally.
+                        logs=get("/player-matches",{"player_id":int(pid),"type":discipline})
                     except urllib.error.HTTPError as err:
                         if err.code==404: continue
                         raise
                     items=logs.get("items") or logs.get("matches") or logs.get("results") or []
+                    if not isinstance(items,list):
+                        raise RuntimeError(f"Unexpected /player-matches response for {player.get('name')}")
                     for item in items:
                         rec=record_from_item(item,discipline,profile_url)
                         if not rec or (target and parse_date(rec["date"])>=target): continue
