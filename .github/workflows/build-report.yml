@@ -18,6 +18,7 @@ on:
       - "scripts/fetch_match_squads.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_espncricinfo_statsguru_direct.py"
+      - "scripts/check_opencricket_api.py"
       - "scripts/persist_research_data.py"
       - "scripts/render_template_image.py"
       - "scripts/validate_rendered_report.py"
@@ -46,6 +47,10 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test dismissal logic
         run: python -m unittest discover -s tests -v
+      - name: Verify OpenCricket API key and quota
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+        run: python scripts/check_opencricket_api.py
       - name: Verify saved official XI provenance (no external API)
         id: playing_xi
         env:
