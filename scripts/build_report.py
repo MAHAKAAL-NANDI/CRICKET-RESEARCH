@@ -235,7 +235,7 @@ def main():
     if ground_stats:
         row += 1
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=6)
-        c = ws.cell(row, 1, "GROUND PROFILE — DUBAI INTERNATIONAL CRICKET STADIUM")
+        c = ws.cell(row, 1, f"GROUND PROFILE — {clean(match.get(\"venue\"))}")
         c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
         c.fill = PatternFill("solid", fgColor=NAVY)
         row += 1
