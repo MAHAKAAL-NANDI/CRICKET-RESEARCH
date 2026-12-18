@@ -4684,7 +4684,7 @@
     "last_updated": "2026-12-18T15:57:40.458716+00:00",
     "source": "Cricbuzz public match-centre scorecard 175473"
   },
-  "cricsheet_history_checked_at": "2026-12-18T20:29:36.910307+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T20:33:03.428253+00:00",
   "archive_previous_target": {
     "target_match": {
       "team_1": "MI Emirates",
@@ -9990,7 +9990,7 @@
       "workflow_run_id": 50094386104
     }
   },
-  "cricsheet_archives_checked": 0,
+  "cricsheet_archives_checked": 1,
   "same_ground_last_5": {
     "verified": true,
     "source": "Cricsheet exact-ground T20 ball-by-ball archives",
@@ -10003,7 +10003,7 @@
         "format": "T20",
         "competition": "International League T20",
         "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1557468"
       },
       {
@@ -10014,7 +10014,7 @@
         "format": "T20",
         "competition": "International League T20",
         "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1557466"
       },
       {
@@ -10025,7 +10025,7 @@
         "format": "T20",
         "competition": "International League T20",
         "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1557460"
       },
       {
@@ -10036,7 +10036,7 @@
         "format": "T20",
         "competition": "International League T20",
         "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1557456"
       },
       {
@@ -10047,7 +10047,7 @@
         "format": "T20",
         "competition": "International League T20",
         "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1557450"
       }
     ],
@@ -10059,7 +10059,7 @@
           "score": "203/6 (20.0)",
           "opponent_score": "153/9 (20.0)",
           "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2026-11-22",
@@ -10067,7 +10067,7 @@
           "score": "168/8 (20.0)",
           "opponent_score": "161/7 (20.0)",
           "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2025-12-15",
@@ -10075,7 +10075,7 @@
           "score": "163/9 (20.0)",
           "opponent_score": "174/6 (20.0)",
           "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2025-01-26",
@@ -10083,7 +10083,7 @@
           "score": "172/4 (19.3)",
           "opponent_score": "171/6 (20.0)",
           "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2025-01-18",
@@ -10091,7 +10091,7 @@
           "score": "168/4 (18.1)",
           "opponent_score": "165/7 (20.0)",
           "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         }
       ],
       "Dubai Capitals": [
@@ -10101,7 +10101,7 @@
           "score": "126/10 (19.4)",
           "opponent_score": "130/3 (13.0)",
           "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2025-02-03",
@@ -10109,7 +10109,7 @@
           "score": "138/1 (17.1)",
           "opponent_score": "137/10 (19.4)",
           "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2025-01-18",
@@ -10117,7 +10117,7 @@
           "score": "165/7 (20.0)",
           "opponent_score": "168/4 (18.1)",
           "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2025-01-17",
@@ -10125,7 +10125,7 @@
           "score": "201/5 (20.0)",
           "opponent_score": "202/5 (18.1)",
           "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2024-02-15",
@@ -10133,7 +10133,7 @@
           "score": "139/1 (15.5)",
           "opponent_score": "138/6 (20.0)",
           "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip"
         }
       ]
     }
@@ -10214,7 +10214,7 @@
   },
   "research_refresh": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T20:29:42.914008+00:00"
+    "refreshed_at": "2026-12-18T20:33:10.488599+00:00"
   },
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "fenstats_venue_version": 3,
@@ -10227,7 +10227,7 @@
       "format": "T20",
       "competition": "International League T20",
       "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1557468"
     },
     {
@@ -10238,7 +10238,7 @@
       "format": "T20",
       "competition": "International League T20",
       "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1557466"
     },
     {
@@ -10249,7 +10249,7 @@
       "format": "T20",
       "competition": "International League T20",
       "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1557460"
     },
     {
@@ -10260,7 +10260,7 @@
       "format": "T20",
       "competition": "International League T20",
       "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1557456"
     },
     {
@@ -10281,7 +10281,7 @@
       "format": "T20",
       "competition": "International League T20",
       "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1557446"
     },
     {
@@ -10292,7 +10292,7 @@
       "format": "T20",
       "competition": "International League T20",
       "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1557444"
     },
     {
@@ -10329,7 +10329,7 @@
       "match_id": "fenstats:2026-10-27:AFG Afghanistan vs ZIM Zimbabwe"
     }
   ],
-  "cricsheet_history_version": 5,
+  "cricsheet_history_version": 7,
   "team_last_5": {
     "Gulf Giants": [
       {
@@ -10428,16 +10428,16 @@
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
   "espncricinfo_direct_failures": {
-    "David Miller": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/321777.html?\" on this server.<p>\\nReference #18.c60e2017.1797625778.9d951451\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625778.9d951451</p>\\n</body>\\n</html>'.",
-    "David Wiese": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/221140.html?\" on this server.<p>\\nReference #18.c60e2017.1797625778.9d95152f\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625778.9d95152f</p>\\n</body>\\n</html>'.",
-    "Sagar Kalyan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1414159.html?\" on this server.<p>\\nReference #18.c60e2017.1797625778.9d951504\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625778.9d951504</p>\\n</body>\\n</html>'.",
-    "Heinrich Klaasen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/436757.html?\" on this server.<p>\\nReference #18.c60e2017.1797625778.9d951473\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625778.9d951473</p>\\n</body>\\n</html>'.",
-    "Akeal Hosein": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/530812.html?\" on this server.<p>\\nReference #18.c60e2017.1797625779.9d952eb2\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625779.9d952eb2</p>\\n</body>\\n</html>'.",
-    "Philip Salt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/669365.html?\" on this server.<p>\\nReference #18.cd0e2017.1797625779.dabeb0f0\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797625779.dabeb0f0</p>\\n</body>\\n</html>'.",
-    "Faf du Plessis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/44828.html?\" on this server.<p>\\nReference #18.c60e2017.1797625779.9d95368d\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625779.9d95368d</p>\\n</body>\\n</html>'.",
-    "Tabraiz Shamsi": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/379145.html?\" on this server.<p>\\nReference #18.c60e2017.1797625779.9d953031\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625779.9d953031</p>\\n</body>\\n</html>'.",
-    "Luke Wood": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/573170.html?\" on this server.<p>\\nReference #18.cd0e2017.1797625780.dabebc2b\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797625780.dabebc2b</p>\\n</body>\\n</html>'.",
-    "Muhammad Zuhaib": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1241253.html?\" on this server.<p>\\nReference #18.cd0e2017.1797625780.dabebc9a\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797625780.dabebc9a</p>\\n</body>\\n</html>'."
+    "David Wiese": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/221140.html?\" on this server.<p>\\nReference #18.710f3417.1797625985.1950697a\\n</p><p>https://errors.edgesuite.net/18.710f3417.1797625985.1950697a</p>\\n</body>\\n</html>'.",
+    "Sagar Kalyan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1414159.html?\" on this server.<p>\\nReference #18.77c84d17.1797625985.98cadce\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797625985.98cadce</p>\\n</body>\\n</html>'.",
+    "Heinrich Klaasen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/436757.html?\" on this server.<p>\\nReference #18.710f3417.1797625985.1950691c\\n</p><p>https://errors.edgesuite.net/18.710f3417.1797625985.1950691c</p>\\n</body>\\n</html>'.",
+    "David Miller": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/321777.html?\" on this server.<p>\\nReference #18.640f3417.1797625985.2328dae5\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625985.2328dae5</p>\\n</body>\\n</html>'.",
+    "Tabraiz Shamsi": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/379145.html?\" on this server.<p>\\nReference #18.640f3417.1797625986.2328ebdc\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625986.2328ebdc</p>\\n</body>\\n</html>'.",
+    "Akeal Hosein": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/530812.html?\" on this server.<p>\\nReference #18.640f3417.1797625986.2328ec12\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625986.2328ec12</p>\\n</body>\\n</html>'.",
+    "Faf du Plessis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/44828.html?\" on this server.<p>\\nReference #18.cdab3717.1797625986.eff9237\\n</p><p>https://errors.edgesuite.net/18.cdab3717.1797625986.eff9237</p>\\n</body>\\n</html>'.",
+    "Philip Salt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/669365.html?\" on this server.<p>\\nReference #18.640f3417.1797625986.2328edb3\\n</p><p>https://errors.edgesuite.net/18.640f3417.1797625986.2328edb3</p>\\n</body>\\n</html>'.",
+    "Muhammad Zuhaib": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1241253.html?\" on this server.<p>\\nReference #18.77c84d17.1797625987.98cb3f2\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797625987.98cb3f2</p>\\n</body>\\n</html>'.",
+    "Luke Wood": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/573170.html?\" on this server.<p>\\nReference #18.710f3417.1797625987.19508bc5\\n</p><p>https://errors.edgesuite.net/18.710f3417.1797625987.19508bc5</p>\\n</body>\\n</html>'."
   },
   "target_match": {
     "team_1": "Gulf Giants",
@@ -10454,7 +10454,7 @@
     ],
     "cricbuzz_series_id": 12037
   },
-  "fenstats_venue_checked_at": "2026-12-18T20:29:42.859267+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T20:33:10.414198+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
@@ -10465,7 +10465,7 @@
     "sent_at": "2026-12-18T14:22:27.833338+00:00",
     "status": "telegram_confirmed"
   },
-  "espncricinfo_direct_checked_at": "2026-12-18T20:29:40.107528+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-18T20:33:07.545724+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
   "venue_last_10_dedup_note": {
     "removed_duplicate_rows": 3,
