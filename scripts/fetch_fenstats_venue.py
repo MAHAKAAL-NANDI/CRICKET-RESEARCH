@@ -86,6 +86,9 @@ def main():
             records.append({"date":date,"teams":teams,"score":first+" vs "+second,"result":result,
                 "venue":venue,"format":"T20","competition":"T20 matches at venue",
                 "source":url,"match_id":"fenstats:"+date+":"+teams})
+        # The venue page has separate T20I/ODI/Test tables with the same
+        # columns. The first matching table is the explicitly labelled T20s table.
+        break
     if not records:
         raise RuntimeError("FenStats venue page did not expose a parseable recent T20 scorecard table.")
     old=data.get("venue_last_10_matches") or []
