@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nandi-cricbuzz-dismissal-monitor
+  group: nandi-cricket-research-main
   cancel-in-progress: false
 
 jobs:
