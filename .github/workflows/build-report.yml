@@ -53,7 +53,6 @@ jobs:
           python scripts/poll_cricbuzz_playing_xi.py
       - name: Check whether full research refresh is due
         id: refresh
-        if: steps.playing_xi.outputs.confirmed == 'true'
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
         run: |
