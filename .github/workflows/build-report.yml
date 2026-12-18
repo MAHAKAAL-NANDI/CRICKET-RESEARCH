@@ -15,6 +15,7 @@ on:
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
+      - "scripts/fetch_match_squads.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_espncricinfo_statsguru_direct.py"
       - "scripts/persist_research_data.py"
@@ -52,6 +53,8 @@ jobs:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
         run: |
           python scripts/poll_cricbuzz_playing_xi.py
+      - name: Populate full published squads (not XI)
+        run: python scripts/fetch_match_squads.py
       - name: Check whether full research refresh is due
         id: refresh
         env:
