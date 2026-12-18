@@ -51,10 +51,6 @@ jobs:
           if ! python scripts/fetch_cricbuzz_player_histories.py; then
             echo "::warning::Cricbuzz history fallback incomplete; continuing to Cricsheet archive fallback."
           fi
-      - name: Fill player histories from Cricsheet archives
-        env:
-          FORCE_HISTORY_REFRESH: "1"
-        run: python scripts/fetch_cricsheet_histories.py
       - name: Refresh form, head-to-head and venue panels from one Cricbuzz series call
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
@@ -63,6 +59,10 @@ jobs:
           if ! python scripts/fetch_match_sections.py; then
             echo "::warning::Section refresh incomplete; retaining previously sourced records and keeping readiness checks strict."
           fi
+      - name: Fill player histories from Cricsheet archives
+        env:
+          FORCE_HISTORY_REFRESH: "1"
+        run: python scripts/fetch_cricsheet_histories.py
       - name: Verify official XI and player research completeness
         id: readiness
         run: |
