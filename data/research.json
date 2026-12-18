@@ -4269,9 +4269,13 @@
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
   "live_state": {
-    "dismissed_players": [],
-    "last_updated": null,
-    "source": null
+    "dismissed_players": [
+      "Ibrahim Zadran",
+      "Rahmanullah Gurbaz",
+      "Sagar Kalyan"
+    ],
+    "last_updated": "2026-12-18T14:50:42.029577+00:00",
+    "source": "Cricbuzz public match-centre scorecard 175473"
   },
   "h2h_last_5": [
     {
