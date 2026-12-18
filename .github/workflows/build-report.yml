@@ -1,4 +1,4 @@
-name: Build and Deliver Cricket Research Excel
+name: Build and Deliver Exact-Format Cricket Report Image
 
 on:
   workflow_dispatch:
@@ -39,15 +39,15 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Report delivery is safely paused until both official XIs and all player histories are verified."
           fi
-      - name: Build Excel workbook
+      - name: Render exact reference-layout PNG
         if: steps.readiness.outputs.ready == 'true'
-        run: python scripts/build_report.py
-      - name: Upload Excel workbook
+        run: python scripts/render_template_image.py
+      - name: Upload exact-format report image
         if: steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: cricket-research-report
-          path: output/cricket_research_report.xlsx
+          name: cricket-match-analysis-image
+          path: output/cricket_match_analysis.png
           if-no-files-found: error
           retention-days: 14
       - name: Check if this match report has already been delivered
@@ -66,7 +66,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
           PY
-      - name: Send completed Excel report to Telegram
+      - name: Send exact-format report image to Telegram
         if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -78,11 +78,11 @@ jobs:
 
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-          report = Path("output/cricket_research_report.xlsx")
+          report = Path("output/cricket_match_analysis.png")
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
-              raise SystemExit("Completed Excel report file is missing.")
+              raise SystemExit("Rendered report image is missing.")
           boundary = "----NandiCricketReportBoundary"
           caption = "🏏 NANDI CRICKET RESEARCH\nVerified official XIs + sourced player last-10 records\nA3 landscape Excel report"
           fields = [
@@ -95,12 +95,12 @@ jobs:
               body.extend(f'Content-Disposition: form-data; name="{key}"\r\n\r\n'.encode())
               body.extend(value + b"\r\n")
           body.extend(f"--{boundary}\r\n".encode())
-          body.extend(b'Content-Disposition: form-data; name="document"; filename="cricket_research_report.xlsx"\r\n')
-          body.extend(b"Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\r\n\r\n")
+          body.extend(b'Content-Disposition: form-data; name="photo"; filename="cricket_match_analysis.png"\r\n')
+          body.extend(b"Content-Type: image/png\r\n\r\n")
           body.extend(report.read_bytes() + b"\r\n")
           body.extend(f"--{boundary}--\r\n".encode())
           req = urllib.request.Request(
-              f"https://api.telegram.org/bot{token}/sendDocument",
+              f"https://api.telegram.org/bot{token}/sendPhoto",
               data=bytes(body),
               headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
               method="POST",
@@ -109,7 +109,7 @@ jobs:
               result = json.loads(response.read().decode("utf-8"))
           if not result.get("ok"):
               raise SystemExit("Telegram did not confirm the Excel document delivery.")
-          print("Telegram confirmed delivery of the completed Excel report.")
+          print("Telegram confirmed delivery of the exact-format report image.")
           PY
       - name: Record confirmed Telegram report delivery
         if: steps.delivery.outputs.send == 'true'
