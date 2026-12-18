@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build one consolidated, side-by-side cricket research Excel sheet."""
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from openpyxl import Workbook
@@ -97,17 +97,29 @@ def main():
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
     live_state = data.get("live_state", {})
-    # Historical/pre-match builds must not inherit a stale dismissal snapshot.
+    # Only apply dismissals from a fresh scorecard snapshot for the exact live fixture.
+    # A past match's stale dismissal list must never strip names from the official XI report.
     match_started = False
+    snapshot_is_fresh = False
     try:
+        local_now = datetime.now(ZoneInfo("Asia/Kolkata"))
         time_text = str(match.get("time") or "00:00").strip().split()[0]
         start = datetime.strptime(str(match.get("date") or "") + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
-        match_started = datetime.now(ZoneInfo("Asia/Kolkata")) >= start
+        match_started = local_now >= start
+        updated_text = str(live_state.get("last_updated") or "")
+        updated_at = datetime.fromisoformat(updated_text.replace("Z","+00:00"))
+        if updated_at.tzinfo is None:
+            updated_at = updated_at.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        match_id = str(match.get("cricbuzz_match_id") or "")
+        source_text = str(live_state.get("source") or "")
+        snapshot_is_fresh = (local_now-updated_at.astimezone(ZoneInfo("Asia/Kolkata"))) <= timedelta(minutes=15) and bool(match_id) and match_id in source_text
     except (ValueError, IndexError):
         match_started = False
+        snapshot_is_fresh = False
+    apply_dismissals = match_started and snapshot_is_fresh
     dismissed_names = {
         normalize_player_name(name)
-        for name in (live_state.get("dismissed_players", []) if match_started else [])
+        for name in (live_state.get("dismissed_players", []) if apply_dismissals else [])
         if normalize_player_name(name)
     }
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
