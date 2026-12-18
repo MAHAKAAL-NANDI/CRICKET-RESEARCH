@@ -24,6 +24,10 @@ def get(path, params):
             payload=json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as err:
         detail=err.read().decode("utf-8","replace")[:1200]
+        # API.SH returns 404 when a player has no match-log rows in its
+        # supported competitions. Profile recent-form rows remain usable.
+        if err.code == 404 and path == "/player-matches":
+            return {"items":[]}
         raise RuntimeError(f"API.SH {err.code} for {path}: {detail}") from None
     if payload.get("success") is False:
         raise RuntimeError(str(payload.get("error") or "Cricbuzz API request failed"))
