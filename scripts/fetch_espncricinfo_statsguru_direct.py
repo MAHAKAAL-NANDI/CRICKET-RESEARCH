@@ -289,7 +289,7 @@ def main():
     data["espncricinfo_direct_failures"]=failures
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=9
+    data["espncricinfo_direct_version"]=10
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
