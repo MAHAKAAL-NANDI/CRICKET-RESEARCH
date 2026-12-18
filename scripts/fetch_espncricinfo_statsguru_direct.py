@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch all-T20 innings logs directly from public ESPNcricinfo Statsguru pages."""
-import json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, tempfile, threading, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -9,6 +9,45 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
+PLAYER_META_URL="https://raw.githubusercontent.com/robjhyndman/cricketdata/master/data/player_meta.rda"
+PLAYER_META_ROWS=None
+PLAYER_META_LOCK=threading.Lock()
+
+def name_key(value):
+    return " ".join(re.sub(r"[^a-z0-9]+"," ",str(value or "").casefold()).split())
+
+def find_id_in_meta(name, rows):
+    wanted=name_key(name)
+    ids=set()
+    for row in rows or []:
+        if not hasattr(row,"get"): continue
+        candidates=[row.get("full_name"),row.get("name"),row.get("unique_name")]
+        if any(name_key(candidate)==wanted for candidate in candidates):
+            value=row.get("cricinfo_id") or row.get("ID") or row.get("id")
+            if value not in (None,"") and str(value).casefold()!="nan":
+                ids.add(str(int(value)) if str(value).replace(".","",1).isdigit() else str(value))
+    return next(iter(ids)) if len(ids)==1 else None
+
+def load_player_meta_rows():
+    global PLAYER_META_ROWS
+    if PLAYER_META_ROWS is not None: return PLAYER_META_ROWS
+    with PLAYER_META_LOCK:
+        if PLAYER_META_ROWS is not None: return PLAYER_META_ROWS
+        request=urllib.request.Request(PLAYER_META_URL,headers={"User-Agent":"Mozilla/5.0"})
+        with urllib.request.urlopen(request,timeout=90) as response:
+            raw=response.read()
+        import pyreadr
+        with tempfile.NamedTemporaryFile(suffix=".rda",delete=False) as handle:
+            handle.write(raw); path=handle.name
+        try:
+            objects=pyreadr.read_r(path)
+            frame=next(iter(objects.values()))
+            PLAYER_META_ROWS=frame.to_dict("records")
+        finally:
+            try: os.unlink(path)
+            except OSError: pass
+        print("Loaded ESPNcricinfo player ID metadata rows: "+str(len(PLAYER_META_ROWS)))
+        return PLAYER_META_ROWS
 
 class StatsTables(HTMLParser):
     def __init__(self):
@@ -77,7 +116,12 @@ def fetch(url):
         return body
 
 def resolve_player_id(name):
-    """Resolve a missing ESPN ID from the public Statsguru player search; exact names only."""
+    """Resolve an ESPN ID from the public player metadata registry, exact names only."""
+    meta_id=find_id_in_meta(name,load_player_meta_rows())
+    if meta_id:
+        print("Resolved ESPNcricinfo ID from public metadata registry: "+str(name)+" -> "+meta_id)
+        return meta_id
+    print("No exact ESPN metadata name match; attempting public Statsguru search for "+str(name))
     query=urllib.parse.quote(str(name or "").strip())
     url="https://stats.espncricinfo.com/ci/engine/stats/analysis.html?search="+query+";template=analysis"
     html=fetch(url)
