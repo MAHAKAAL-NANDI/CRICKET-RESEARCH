@@ -11,7 +11,8 @@
     "sources": [
       "https://www.cricbuzz.com/live-cricket-scorecard/175473/gg-vs-dcp-qualifier-2-ilt20-026",
       "https://www.ilt20.ae/"
-    ]
+    ],
+    "cricbuzz_series_id": 12037
   },
   "venue_last_10_matches": [
     {
@@ -1027,7 +1028,7 @@
                 "maidens": 0,
                 "runs": 21,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               }
             },
             {
@@ -1653,7 +1654,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -1720,7 +1721,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               }
             },
             {
@@ -1765,7 +1766,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -2504,7 +2505,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               }
             },
             {
@@ -2805,7 +2806,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               }
             },
             {
@@ -2828,7 +2829,7 @@
                 "maidens": 0,
                 "runs": 2,
                 "wickets": 1,
-                "economy": 2.0
+                "economy": 2
               }
             },
             {
@@ -2879,7 +2880,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               }
             }
           ]
@@ -2972,7 +2973,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -2995,7 +2996,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               }
             },
             {
@@ -3058,7 +3059,7 @@
                 "maidens": 0,
                 "runs": 21,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               }
             },
             {
@@ -3081,7 +3082,7 @@
                 "maidens": 0,
                 "runs": 8,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -3104,7 +3105,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 24.0
+                "economy": 24
               }
             }
           ]
@@ -3305,7 +3306,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 4,
-                "economy": 5.0
+                "economy": 5
               }
             }
           ]
@@ -4155,7 +4156,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -4195,7 +4196,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 1,
-                "economy": 5.0
+                "economy": 5
               }
             },
             {
@@ -4235,7 +4236,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 2,
-                "economy": 5.0
+                "economy": 5
               }
             },
             {
@@ -9779,5 +9780,14 @@
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
     "sent_at": "2026-12-18T14:22:27.833338+00:00",
     "status": "telegram_confirmed"
+  },
+  "research_source_map": {
+    "official_playing_xi": "Cricbuzz match squads API; require both playing_xi arrays of exactly 11 before confirming.",
+    "player_career_and_recent_form": "Cricbuzz player profile API (/player, player_id).",
+    "player_match_logs": "Cricbuzz player match-by-match API (/player-matches, player_id + type); Cricsheet ball-by-ball archives supplement franchise T20 records.",
+    "overall_team_form": "Cricbuzz series fixtures/results API (/series, series_id); one request supplies all fixtures and results in the tournament.",
+    "head_to_head": "Cricbuzz series fixtures/results API, exact team-name match; retain only completed T20 meetings.",
+    "venue_last_10": "Cricbuzz series fixtures/results API filtered by exact ground; supplement with verified historical venue records where available.",
+    "same_ground_last_5": "Cricsheet ball-by-ball archives filtered by exact venue; never infer from a city-only match location."
   }
 }
