@@ -88,11 +88,4176 @@
   "teams": [
     {
       "name": "Gulf Giants",
-      "players": []
+      "players": [
+        {
+          "name": "Rahmanullah Gurbaz",
+          "player_id": 13213,
+          "role": "WK-Batter",
+          "recent_matches": [
+            {
+              "date": "2026-12-05",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557461",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-03",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557459",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-01",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557456",
+              "batting": {
+                "runs": 11,
+                "balls": 12,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557454",
+              "batting": {
+                "runs": 16,
+                "balls": 10,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557452",
+              "batting": {
+                "runs": 63,
+                "balls": 49,
+                "fours": 6,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557447",
+              "batting": {
+                "runs": 0,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557444",
+              "batting": {
+                "runs": 3,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-09-08",
+              "opponent": "Antigua and Barbuda Falcons",
+              "competition": "Caribbean Premier League",
+              "venue": "Providence Stadium, Guyana",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/cpl_json.zip",
+              "match_id": "1534208",
+              "batting": {
+                "runs": 18,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 3,
+                "dismissal": "bowled"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-09-06",
+              "opponent": "St Kitts and Nevis Patriots",
+              "competition": "Caribbean Premier League",
+              "venue": "Providence Stadium, Guyana",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/cpl_json.zip",
+              "match_id": "1534206",
+              "batting": {
+                "runs": 39,
+                "balls": 25,
+                "fours": 5,
+                "sixes": 2,
+                "dismissal": "bowled"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-09-04",
+              "opponent": "Jamaica Kingsmen",
+              "competition": "Caribbean Premier League",
+              "venue": "Providence Stadium, Guyana",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/cpl_json.zip",
+              "match_id": "1534204",
+              "batting": {
+                "runs": 54,
+                "balls": 35,
+                "fours": 5,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            }
+          ]
+        },
+        {
+          "name": "Ibrahim Zadran",
+          "player_id": 12173,
+          "role": "Batter",
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557473",
+              "batting": {
+                "runs": 10,
+                "balls": 6,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557471",
+              "batting": {
+                "runs": 11,
+                "balls": 7,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557467",
+              "batting": {
+                "runs": 15,
+                "balls": 15,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-07",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557464",
+              "batting": {
+                "runs": 8,
+                "balls": 5,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-05",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557461",
+              "batting": {
+                "runs": 33,
+                "balls": 14,
+                "fours": 5,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-03",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557459",
+              "batting": {
+                "runs": 26,
+                "balls": 24,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-01",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557456",
+              "batting": {
+                "runs": 35,
+                "balls": 18,
+                "fours": 3,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557454",
+              "batting": {
+                "runs": 19,
+                "balls": 22,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557452",
+              "batting": {
+                "runs": 2,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557447",
+              "batting": {
+                "runs": 50,
+                "balls": 35,
+                "fours": 5,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "bowling": {}
+            }
+          ]
+        },
+        {
+          "name": "Sagar Kalyan",
+          "player_id": 55109,
+          "role": "Batter",
+          "recent_matches": [
+            {
+              "date": "2025-05-12",
+              "opponent": "NED",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Kampong, Utrecht",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/117605/uae-vs-ned-65th-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "117605",
+              "batting": {
+                "runs": 21,
+                "balls": 50,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "21(50)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-05-08",
+              "opponent": "SCO",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Amstelveen",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/117593/sco-vs-uae-63rd-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "117593",
+              "batting": {
+                "runs": 19,
+                "balls": 38,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "19(38)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-05-06",
+              "opponent": "NED",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Amstelveen",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/117584/ned-vs-uae-62nd-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "117584",
+              "batting": {
+                "runs": 4,
+                "balls": 11,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "4(11)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-05-04",
+              "opponent": "SCO",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Amstelveen",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/117575/uae-vs-sco-61st-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "117575",
+              "batting": {
+                "runs": 11,
+                "balls": 23,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "11(23)"
+              },
+              "bowling": {}
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:21:33.561261+00:00"
+        },
+        {
+          "name": "Heinrich Klaasen",
+          "player_id": 10209,
+          "role": "WK-Batter",
+          "recent_matches": [
+            {
+              "date": "2026-05-27",
+              "opponent": "RR",
+              "competition": "Indian Premier League 2026",
+              "venue": "New Chandigarh",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/155387/srh-vs-rr-eliminator-indian-premier-league-2026",
+              "match_id": "155387",
+              "batting": {
+                "runs": 18,
+                "balls": 10,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "18(10)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-22",
+              "opponent": "RCB",
+              "competition": "Indian Premier League 2026",
+              "venue": "Hyderabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152240/srh-vs-rcb-67th-match-indian-premier-league-2026",
+              "match_id": "152240",
+              "batting": {
+                "runs": 51,
+                "balls": 24,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "51(24)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-18",
+              "opponent": "CSK",
+              "competition": "Indian Premier League 2026",
+              "venue": "Chennai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152196/csk-vs-srh-63rd-match-indian-premier-league-2026",
+              "match_id": "152196",
+              "batting": {
+                "runs": 47,
+                "balls": 26,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "47(26)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-12",
+              "opponent": "GT",
+              "competition": "Indian Premier League 2026",
+              "venue": "Ahmedabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152119/gt-vs-srh-56th-match-indian-premier-league-2026",
+              "match_id": "152119",
+              "batting": {
+                "runs": 14,
+                "balls": 16,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "14(16)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-06",
+              "opponent": "PBKS",
+              "competition": "Indian Premier League 2026",
+              "venue": "Hyderabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152042/srh-vs-pbks-49th-match-indian-premier-league-2026",
+              "match_id": "152042",
+              "batting": {
+                "runs": 69,
+                "balls": 43,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "69(43)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-03",
+              "opponent": "KKR",
+              "competition": "Indian Premier League 2026",
+              "venue": "Hyderabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151998/srh-vs-kkr-45th-match-indian-premier-league-2026",
+              "match_id": "151998",
+              "batting": {
+                "runs": 11,
+                "balls": 8,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "11(8)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-29",
+              "opponent": "MI",
+              "competition": "Indian Premier League 2026",
+              "venue": "Mumbai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151954/mi-vs-srh-41st-match-indian-premier-league-2026",
+              "match_id": "151954",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 7,
+                "sixes": 4,
+                "dismissal": null,
+                "score": "65*(30)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-25",
+              "opponent": "RR",
+              "competition": "Indian Premier League 2026",
+              "venue": "Jaipur",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151902/rr-vs-srh-36th-match-indian-premier-league-2026",
+              "match_id": "151902",
+              "batting": {
+                "runs": 29,
+                "balls": 24,
+                "fours": 3,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "29(24)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-21",
+              "opponent": "DC",
+              "competition": "Indian Premier League 2026",
+              "venue": "Hyderabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151856/srh-vs-dc-31st-match-indian-premier-league-2026",
+              "match_id": "151856",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 3,
+                "sixes": 3,
+                "dismissal": null,
+                "score": "37*(13)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-18",
+              "opponent": "CSK",
+              "competition": "Indian Premier League 2026",
+              "venue": "Hyderabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151818/srh-vs-csk-27th-match-indian-premier-league-2026",
+              "match_id": "151818",
+              "batting": {
+                "runs": 59,
+                "balls": 39,
+                "fours": 6,
+                "sixes": 2,
+                "dismissal": null,
+                "score": "59(39)"
+              },
+              "bowling": {}
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:21:37.708904+00:00"
+        },
+        {
+          "name": "David Miller",
+          "player_id": 6349,
+          "role": "Batter",
+          "recent_matches": [
+            {
+              "date": "2026-09-27",
+              "opponent": "AUS",
+              "competition": "Australia tour of South Africa, 2026",
+              "venue": "Johannesburg",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/147898/rsa-vs-aus-2nd-odi-australia-tour-of-south-africa-2026",
+              "match_id": "147898",
+              "batting": {
+                "runs": 142,
+                "balls": 93,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "142(93)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-09-24",
+              "opponent": "AUS",
+              "competition": "Australia tour of South Africa, 2026",
+              "venue": "Durban",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/147895/rsa-vs-aus-1st-odi-australia-tour-of-south-africa-2026",
+              "match_id": "147895",
+              "batting": {
+                "runs": 9,
+                "balls": 25,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "9(25)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-24",
+              "opponent": "KKR",
+              "competition": "Indian Premier League 2026",
+              "venue": "Kolkata",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152263/kkr-vs-dc-70th-match-indian-premier-league-2026",
+              "match_id": "152263",
+              "batting": {
+                "runs": 28,
+                "balls": 19,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "28(19)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-17",
+              "opponent": "RR",
+              "competition": "Indian Premier League 2026",
+              "venue": "Delhi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152185/dc-vs-rr-62nd-match-indian-premier-league-2026",
+              "match_id": "152185",
+              "batting": {
+                "runs": 9,
+                "balls": 6,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "9(6)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-11",
+              "opponent": "PBKS",
+              "competition": "Indian Premier League 2026",
+              "venue": "Dharamsala",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152108/pbks-vs-dc-55th-match-indian-premier-league-2026",
+              "match_id": "152108",
+              "batting": {
+                "runs": 51,
+                "balls": 28,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "51(28)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-27",
+              "opponent": "RCB",
+              "competition": "Indian Premier League 2026",
+              "venue": "Delhi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151935/dc-vs-rcb-39th-match-indian-premier-league-2026",
+              "match_id": "151935",
+              "batting": {
+                "runs": 19,
+                "balls": 18,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "19(18)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-25",
+              "opponent": "PBKS",
+              "competition": "Indian Premier League 2026",
+              "venue": "Delhi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151891/dc-vs-pbks-35th-match-indian-premier-league-2026",
+              "match_id": "151891",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "3*(3)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-21",
+              "opponent": "SRH",
+              "competition": "Indian Premier League 2026",
+              "venue": "Hyderabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151856/srh-vs-dc-31st-match-indian-premier-league-2026",
+              "match_id": "151856",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "0(1)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-18",
+              "opponent": "RCB",
+              "competition": "Indian Premier League 2026",
+              "venue": "Bengaluru",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151807/rcb-vs-dc-26th-match-indian-premier-league-2026",
+              "match_id": "151807",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 1,
+                "sixes": 2,
+                "dismissal": null,
+                "score": "22*(10)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-11",
+              "opponent": "CSK",
+              "competition": "Indian Premier League 2026",
+              "venue": "Chennai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/149790/csk-vs-dc-18th-match-indian-premier-league-2026",
+              "match_id": "149790",
+              "batting": {
+                "runs": 17,
+                "balls": 14,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "17(14)"
+              },
+              "bowling": {}
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:21:41.350999+00:00"
+        },
+        {
+          "name": "Azmatullah Omarzai",
+          "player_id": 13214,
+          "role": "Bowling Allrounder",
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557473",
+              "batting": {
+                "runs": 84,
+                "balls": 48,
+                "fours": 9,
+                "sixes": 4,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 55,
+                "wickets": 1,
+                "economy": 13.75
+              }
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557467",
+              "batting": {
+                "runs": 5,
+                "balls": 4,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 42,
+                "wickets": 1,
+                "economy": 10.5
+              }
+            },
+            {
+              "date": "2026-12-07",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557464",
+              "batting": {},
+              "bowling": {
+                "overs": "3.5",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 1,
+                "economy": 9.91
+              }
+            },
+            {
+              "date": "2026-12-05",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557461",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 3,
+                "economy": 9.25
+              }
+            },
+            {
+              "date": "2026-12-01",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557456",
+              "batting": {
+                "runs": 26,
+                "balls": 15,
+                "fours": 0,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 1,
+                "economy": 7.67
+              }
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557454",
+              "batting": {
+                "runs": 20,
+                "balls": 25,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 0,
+                "economy": 7.0
+              }
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557452",
+              "batting": {
+                "runs": 11,
+                "balls": 12,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.4",
+                "maidens": 0,
+                "runs": 35,
+                "wickets": 2,
+                "economy": 9.55
+              }
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557447",
+              "batting": {
+                "runs": 6,
+                "balls": 11,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 4.75
+              }
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557444",
+              "batting": {
+                "runs": 17,
+                "balls": 10,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 34,
+                "wickets": 1,
+                "economy": 8.5
+              }
+            },
+            {
+              "date": "2026-05-23",
+              "opponent": "Lucknow Super Giants",
+              "competition": "Indian Premier League",
+              "venue": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ipl_json.zip",
+              "match_id": "1529311",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 1,
+                "economy": 9.67
+              }
+            }
+          ]
+        },
+        {
+          "name": "David Wiese",
+          "player_id": 8589,
+          "role": "Batting Allrounder",
+          "recent_matches": [
+            {
+              "date": "2024-06-15",
+              "opponent": "ENG",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "North Sound, Antigua",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87731/nam-vs-eng-34th-match-group-b-icc-mens-t20-world-cup-2024",
+              "match_id": "87731",
+              "batting": {
+                "runs": 27,
+                "balls": 12,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "27(12)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-6"
+              }
+            },
+            {
+              "date": "2024-06-11",
+              "opponent": "AUS",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "North Sound, Antigua",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87661/aus-vs-nam-24th-match-group-b-icc-mens-t20-world-cup-2024",
+              "match_id": "87661",
+              "batting": {
+                "runs": 1,
+                "balls": 7,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "1(7)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-15"
+              }
+            },
+            {
+              "date": "2024-06-06",
+              "opponent": "SCO",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "Bridgetown, Barbados",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87577/nam-vs-sco-12th-match-group-b-icc-mens-t20-world-cup-2024",
+              "match_id": "87577",
+              "batting": {
+                "runs": 14,
+                "balls": 13,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "14(13)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-30"
+              }
+            },
+            {
+              "date": "2024-06-02",
+              "opponent": "OMAN",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "Bridgetown, Barbados",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87514/nam-vs-oman-3rd-match-group-b-icc-mens-t20-world-cup-2024",
+              "match_id": "87514",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "9*(8)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "3-28"
+              }
+            },
+            {
+              "date": "2024-04-07",
+              "opponent": "OMAN",
+              "competition": "Namibia tour of Oman, 2024",
+              "venue": "Al Amerat",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/91346/oman-vs-nam-5th-t20i-namibia-tour-of-oman-2024",
+              "match_id": "91346",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "29*(17)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-22"
+              }
+            },
+            {
+              "date": "2024-04-05",
+              "opponent": "OMAN",
+              "competition": "Namibia tour of Oman, 2024",
+              "venue": "Al Amerat",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/91337/oman-vs-nam-4th-t20i-namibia-tour-of-oman-2024",
+              "match_id": "91337",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 1,
+                "sixes": 4,
+                "dismissal": null,
+                "score": "51*(32)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 1,
+                "runs": null,
+                "wickets": "3-26",
+                "economy": "6.5",
+                "figures": null
+              }
+            },
+            {
+              "date": "2024-04-04",
+              "opponent": "OMAN",
+              "competition": "Namibia tour of Oman, 2024",
+              "venue": "Al Amerat",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/91328/oman-vs-nam-3rd-t20i-namibia-tour-of-oman-2024",
+              "match_id": "91328",
+              "batting": {
+                "runs": 2,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "2(7)"
+              },
+              "bowling": {
+                "overs": 2,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-24",
+                "economy": "12",
+                "figures": null
+              }
+            },
+            {
+              "date": "2024-04-02",
+              "opponent": "OMAN",
+              "competition": "Namibia tour of Oman, 2024",
+              "venue": "Al Amerat",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/91319/oman-vs-nam-2nd-t20i-namibia-tour-of-oman-2024",
+              "match_id": "91319",
+              "batting": {
+                "runs": 14,
+                "balls": 13,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "14(13)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-34",
+                "economy": "8.5",
+                "figures": null
+              }
+            },
+            {
+              "date": "2024-04-01",
+              "opponent": "OMAN",
+              "competition": "Namibia tour of Oman, 2024",
+              "venue": "Al Amerat",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/91310/oman-vs-nam-1st-t20i-namibia-tour-of-oman-2024",
+              "match_id": "91310",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "23*(16)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-23",
+                "economy": "5.7",
+                "figures": null
+              }
+            },
+            {
+              "date": "2023-11-30",
+              "opponent": "NGA",
+              "competition": "ICC Mens T20 World Cup Africa Region Qualifier 2023",
+              "venue": "Windhoek",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/83197/nam-vs-nga-21st-match-icc-mens-t20-world-cup-africa-region-qualifier-2023",
+              "match_id": "83197",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 1,
+                "runs": null,
+                "wickets": "2-10",
+                "economy": "2.5",
+                "figures": null
+              }
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:21:45.307205+00:00"
+        },
+        {
+          "name": "Akeal Hosein",
+          "player_id": 8435,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2026-10-09",
+              "opponent": "IND",
+              "competition": "West Indies tour of India, 2026",
+              "venue": "Ranchi",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151576/ind-vs-wi-2nd-t20i-west-indies-tour-of-india-2026",
+              "match_id": "151576",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-46"
+              }
+            },
+            {
+              "date": "2026-10-06",
+              "opponent": "IND",
+              "competition": "West Indies tour of India, 2026",
+              "venue": "Lucknow",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151565/ind-vs-wi-1st-t20i-west-indies-tour-of-india-2026",
+              "match_id": "151565",
+              "batting": {
+                "runs": 15,
+                "balls": 9,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "15(9)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-37"
+              }
+            },
+            {
+              "date": "2026-06-14",
+              "opponent": "SL",
+              "competition": "Sri Lanka tour of West Indies 2026",
+              "venue": "Kingston, Jamaica",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152394/wi-vs-sl-3rd-t20i-sri-lanka-tour-of-west-indies-2026",
+              "match_id": "152394",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-31"
+              }
+            },
+            {
+              "date": "2026-06-13",
+              "opponent": "SL",
+              "competition": "Sri Lanka tour of West Indies 2026",
+              "venue": "Kingston, Jamaica",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152386/wi-vs-sl-2nd-t20i-sri-lanka-tour-of-west-indies-2026",
+              "match_id": "152386",
+              "batting": {
+                "runs": 14,
+                "balls": 6,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "14(6)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-11"
+              }
+            },
+            {
+              "date": "2026-06-11",
+              "opponent": "SL",
+              "competition": "Sri Lanka tour of West Indies 2026",
+              "venue": "Kingston, Jamaica",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152375/wi-vs-sl-1st-t20i-sri-lanka-tour-of-west-indies-2026",
+              "match_id": "152375",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-28"
+              }
+            },
+            {
+              "date": "2026-05-18",
+              "opponent": "SRH",
+              "competition": "Indian Premier League 2026",
+              "venue": "Chennai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152196/csk-vs-srh-63rd-match-indian-premier-league-2026",
+              "match_id": "152196",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "3*(1)"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-21",
+                "economy": "7",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-05-10",
+              "opponent": "LSG",
+              "competition": "Indian Premier League 2026",
+              "venue": "Chennai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152086/csk-vs-lsg-53rd-match-indian-premier-league-2026",
+              "match_id": "152086",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-49",
+                "economy": "12.2",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-05-05",
+              "opponent": "DC",
+              "competition": "Indian Premier League 2026",
+              "venue": "Delhi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/152031/dc-vs-csk-48th-match-indian-premier-league-2026",
+              "match_id": "152031",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-19",
+                "economy": "4.7",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-04-26",
+              "opponent": "GT",
+              "competition": "Indian Premier League 2026",
+              "venue": "Chennai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151913/csk-vs-gt-37th-match-indian-premier-league-2026",
+              "match_id": "151913",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 3.4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-46",
+                "economy": "13.5",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-04-23",
+              "opponent": "MI",
+              "competition": "Indian Premier League 2026",
+              "venue": "Mumbai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151878/mi-vs-csk-33rd-match-indian-premier-league-2026",
+              "match_id": "151878",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "2*(2)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 1,
+                "runs": null,
+                "wickets": "4-17",
+                "economy": "4.2",
+                "figures": null
+              }
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:21:48.805512+00:00"
+        },
+        {
+          "name": "Matiullah Khan",
+          "player_id": 35297,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2026-12-05",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557461",
+              "batting": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 0,
+                "economy": 8.0
+              }
+            },
+            {
+              "date": "2025-12-21",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1501341",
+              "batting": {},
+              "bowling": {
+                "overs": "2.3",
+                "maidens": 0,
+                "runs": 18,
+                "wickets": 2,
+                "economy": 7.2
+              }
+            },
+            {
+              "date": "2025-12-05",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1501321",
+              "batting": {},
+              "bowling": {}
+            },
+            {
+              "date": "2024-01-28",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1406900",
+              "batting": {},
+              "bowling": {}
+            },
+            {
+              "date": "2024-01-27",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1406898",
+              "batting": {},
+              "bowling": {}
+            },
+            {
+              "date": "2024-01-25",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1406896",
+              "batting": {},
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 18,
+                "wickets": 0,
+                "economy": 18.0
+              }
+            },
+            {
+              "date": "2024-01-23",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1406894",
+              "batting": {},
+              "bowling": {
+                "overs": "1.1",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 1,
+                "economy": 14.57
+              }
+            },
+            {
+              "date": "2024-01-21",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1406891",
+              "batting": {},
+              "bowling": {}
+            },
+            {
+              "date": "2023-02-04",
+              "opponent": "Sharjah Warriors",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1346943",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 2,
+                "economy": 8.0
+              }
+            },
+            {
+              "date": "2023-02-03",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1346941",
+              "batting": {
+                "runs": 2,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 0,
+                "economy": 9.67
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wahidullah Zadran",
+          "player_id": 53167,
+          "role": "Bowler",
+          "recent_matches": [],
+          "history_last_checked_at": "2026-12-18T14:21:52.473136+00:00"
+        },
+        {
+          "name": "Tabraiz Shamsi",
+          "player_id": 10173,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2025-02-12",
+              "opponent": "PAK",
+              "competition": "Pakistan ODI Tri-Series, 2025",
+              "venue": "Karachi",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/101074/pak-vs-rsa-3rd-odi-match-pakistan-odi-tri-series-2025",
+              "match_id": "101074",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-53"
+              }
+            },
+            {
+              "date": "2025-02-10",
+              "opponent": "NZ",
+              "competition": "Pakistan ODI Tri-Series, 2025",
+              "venue": "Lahore",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/101065/nz-vs-rsa-2nd-odi-match-pakistan-odi-tri-series-2025",
+              "match_id": "101065",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-62"
+              }
+            },
+            {
+              "date": "2024-12-19",
+              "opponent": "PAK",
+              "competition": "Pakistan tour of South Africa, 2024 -25",
+              "venue": "Cape Town",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/94354/rsa-vs-pak-2nd-odi-pakistan-tour-of-south-africa-2024-25",
+              "match_id": "94354",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "1*(2)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-57"
+              }
+            },
+            {
+              "date": "2024-12-17",
+              "opponent": "PAK",
+              "competition": "Pakistan tour of South Africa, 2024 -25",
+              "venue": "Paarl",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/94345/rsa-vs-pak-1st-odi-pakistan-tour-of-south-africa-2024-25",
+              "match_id": "94345",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-54"
+              }
+            },
+            {
+              "date": "2024-06-29",
+              "opponent": "IND",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "Bridgetown, Barbados",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87878/rsa-vs-ind-final-icc-mens-t20-world-cup-2024",
+              "match_id": "87878",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-26"
+              }
+            },
+            {
+              "date": "2024-06-26",
+              "opponent": "AFG",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "Tarouba, Trinidad",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87864/rsa-vs-afg-semi-final-1-icc-mens-t20-world-cup-2024",
+              "match_id": "87864",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 1.5,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "3-6",
+                "economy": "4",
+                "figures": null
+              }
+            },
+            {
+              "date": "2024-06-23",
+              "opponent": "WI",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "North Sound, Antigua",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87843/wi-vs-rsa-50th-match-super-8-group-2-icc-mens-t20-world-cup-2024",
+              "match_id": "87843",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "3-27",
+                "economy": "6.7",
+                "figures": null
+              }
+            },
+            {
+              "date": "2024-06-19",
+              "opponent": "USA",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "North Sound, Antigua",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87780/usa-vs-rsa-41st-match-super-8-group-2-icc-mens-t20-world-cup-2024",
+              "match_id": "87780",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-50",
+                "economy": "12.5",
+                "figures": null
+              }
+            },
+            {
+              "date": "2024-06-14",
+              "opponent": "NEP",
+              "competition": "ICC Mens T20 World Cup 2024",
+              "venue": "Kingstown, St Vincent",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/87710/rsa-vs-nep-31st-match-group-d-icc-mens-t20-world-cup-2024",
+              "match_id": "87710",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "4-19",
+                "economy": "4.7",
+                "figures": null
+              }
+            },
+            {
+              "date": "2023-12-17",
+              "opponent": "IND",
+              "competition": "India tour of South Africa, 2023-24",
+              "venue": "Johannesburg",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/77873/rsa-vs-ind-1st-odi-india-tour-of-south-africa-2023-24",
+              "match_id": "77873",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "11*(8)"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-22",
+                "economy": "7.3",
+                "figures": null
+              }
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:21:55.745116+00:00"
+        }
+      ]
     },
     {
       "name": "Dubai Capitals",
-      "players": []
+      "players": [
+        {
+          "name": "Faf du Plessis",
+          "player_id": 7825,
+          "role": "Batter",
+          "recent_matches": [
+            {
+              "date": "2025-05-24",
+              "opponent": "PBKS",
+              "competition": "Indian Premier League 2025",
+              "venue": "Jaipur",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/118874/pbks-vs-dc-66th-match-indian-premier-league-2025",
+              "match_id": "118874",
+              "batting": {
+                "runs": 23,
+                "balls": 15,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "23(15)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-05-21",
+              "opponent": "MI",
+              "competition": "Indian Premier League 2025",
+              "venue": "Mumbai",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/118853/mi-vs-dc-63rd-match-indian-premier-league-2025",
+              "match_id": "118853",
+              "batting": {
+                "runs": 6,
+                "balls": 7,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "6(7)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-05-18",
+              "opponent": "GT",
+              "competition": "Indian Premier League 2025",
+              "venue": "Delhi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
+              "match_id": "118829",
+              "batting": {
+                "runs": 5,
+                "balls": 10,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "5(10)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-05-05",
+              "opponent": "SRH",
+              "competition": "Indian Premier League 2025",
+              "venue": "Hyderabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/115327/srh-vs-dc-55th-match-indian-premier-league-2025",
+              "match_id": "115327",
+              "batting": {
+                "runs": 3,
+                "balls": 8,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "3(8)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-04-29",
+              "opponent": "KKR",
+              "competition": "Indian Premier League 2025",
+              "venue": "Delhi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/115275/dc-vs-kkr-48th-match-indian-premier-league-2025",
+              "match_id": "115275",
+              "batting": {
+                "runs": 62,
+                "balls": 45,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "62(45)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-04-27",
+              "opponent": "RCB",
+              "competition": "Indian Premier League 2025",
+              "venue": "Delhi",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/115257/dc-vs-rcb-46th-match-indian-premier-league-2025",
+              "match_id": "115257",
+              "batting": {
+                "runs": 22,
+                "balls": 26,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "22(26)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-04-10",
+              "opponent": "RCB",
+              "competition": "Indian Premier League 2025",
+              "venue": "Bengaluru",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/115111/rcb-vs-dc-24th-match-indian-premier-league-2025",
+              "match_id": "115111",
+              "batting": {
+                "runs": 2,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "2(7)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-03-30",
+              "opponent": "SRH",
+              "competition": "Indian Premier League 2025",
+              "venue": "Visakhapatnam",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/115021/dc-vs-srh-10th-match-indian-premier-league-2025",
+              "match_id": "115021",
+              "batting": {
+                "runs": 50,
+                "balls": 27,
+                "fours": 3,
+                "sixes": 3,
+                "dismissal": null,
+                "score": "50(27)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-03-24",
+              "opponent": "LSG",
+              "competition": "Indian Premier League 2025",
+              "venue": "Visakhapatnam",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/114985/dc-vs-lsg-4th-match-indian-premier-league-2025",
+              "match_id": "114985",
+              "batting": {
+                "runs": 29,
+                "balls": 18,
+                "fours": 3,
+                "sixes": 2,
+                "dismissal": null,
+                "score": "29(18)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2024-05-22",
+              "opponent": "RR",
+              "competition": "Indian Premier League 2024",
+              "venue": "Ahmedabad",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/91731/rr-vs-rcb-eliminator-indian-premier-league-2024",
+              "match_id": "91731",
+              "batting": {
+                "runs": 17,
+                "balls": 14,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "17(14)"
+              },
+              "bowling": {}
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:22:02.815258+00:00"
+        },
+        {
+          "name": "Philip Salt",
+          "player_id": 10479,
+          "role": "WK-Batter",
+          "recent_matches": [
+            {
+              "date": "2026-12-02",
+              "opponent": "AUS",
+              "competition": "England tour of Australia, 2026",
+              "venue": "Canberra",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151374/aus-vs-eng-5th-t20i-england-tour-of-australia-2026",
+              "match_id": "151374",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "1(2)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "AUS",
+              "competition": "England tour of Australia, 2026",
+              "venue": "Sydney",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151363/aus-vs-eng-4th-t20i-england-tour-of-australia-2026",
+              "match_id": "151363",
+              "batting": {
+                "runs": 7,
+                "balls": 8,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "7(8)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "AUS",
+              "competition": "England tour of Australia, 2026",
+              "venue": "Brisbane",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151352/aus-vs-eng-3rd-t20i-england-tour-of-australia-2026",
+              "match_id": "151352",
+              "batting": {
+                "runs": 5,
+                "balls": 7,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "5(7)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "AUS",
+              "competition": "England tour of Australia, 2026",
+              "venue": "Queensland",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151349/aus-vs-eng-2nd-t20i-england-tour-of-australia-2026",
+              "match_id": "151349",
+              "batting": {
+                "runs": 58,
+                "balls": 30,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "58(30)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "AUS",
+              "competition": "England tour of Australia, 2026",
+              "venue": "Melbourne",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151338/aus-vs-eng-1st-t20i-england-tour-of-australia-2026",
+              "match_id": "151338",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "0(1)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "IND",
+              "competition": "India tour of England, 2026",
+              "venue": "Southampton",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/129453/eng-vs-ind-5th-t20i-india-tour-of-england-2026",
+              "match_id": "129453",
+              "batting": {
+                "runs": 6,
+                "balls": 9,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "6(9)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-07-09",
+              "opponent": "IND",
+              "competition": "India tour of England, 2026",
+              "venue": "Bristol",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/129447/eng-vs-ind-4th-t20i-india-tour-of-england-2026",
+              "match_id": "129447",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 9,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "59*(42)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-07-07",
+              "opponent": "IND",
+              "competition": "India tour of England, 2026",
+              "venue": "Nottingham",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/129442/eng-vs-ind-3rd-t20i-india-tour-of-england-2026",
+              "match_id": "129442",
+              "batting": {
+                "runs": 70,
+                "balls": 44,
+                "fours": 7,
+                "sixes": 3,
+                "dismissal": null,
+                "score": "70(44)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "IND",
+              "competition": "India tour of England, 2026",
+              "venue": "Manchester",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/129420/eng-vs-ind-2nd-t20i-india-tour-of-england-2026",
+              "match_id": "129420",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "0(1)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-04-18",
+              "opponent": "DC",
+              "competition": "Indian Premier League 2026",
+              "venue": "Bengaluru",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/151807/rcb-vs-dc-26th-match-indian-premier-league-2026",
+              "match_id": "151807",
+              "batting": {
+                "runs": 63,
+                "balls": 38,
+                "fours": 4,
+                "sixes": 3,
+                "dismissal": null,
+                "score": "63(38)"
+              },
+              "bowling": {}
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:22:07.055328+00:00"
+        },
+        {
+          "name": "Rehan Ahmed",
+          "player_id": 19767,
+          "role": "Bowling Allrounder",
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557474",
+              "batting": {
+                "runs": 54,
+                "balls": 45,
+                "fours": 6,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557472",
+              "batting": {
+                "runs": 11,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught and bowled"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 0,
+                "economy": 14.5
+              }
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557470",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 0,
+                "economy": 10.0
+              }
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557467",
+              "batting": {
+                "runs": 19,
+                "balls": 14,
+                "fours": 4,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 35,
+                "wickets": 1,
+                "economy": 8.75
+              }
+            },
+            {
+              "date": "2026-09-20",
+              "opponent": "Middlesex",
+              "competition": "One-Day Cup",
+              "venue": "Trent Bridge",
+              "format": "ODM",
+              "source": "https://cricsheet.org/downloads/rlc_json.zip",
+              "match_id": "1513528",
+              "batting": {
+                "runs": 9,
+                "balls": 25,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {
+                "overs": "9.5",
+                "maidens": 1,
+                "runs": 55,
+                "wickets": 3,
+                "economy": 5.59
+              }
+            },
+            {
+              "date": "2026-09-15",
+              "opponent": "Hampshire",
+              "competition": "County Championship",
+              "venue": "Grace Road, Leicester",
+              "format": "MDM",
+              "source": "https://cricsheet.org/downloads/cch_json.zip",
+              "match_id": "1513387",
+              "batting": {
+                "runs": 63,
+                "balls": 97,
+                "fours": 9,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "11.0",
+                "maidens": 0,
+                "runs": 53,
+                "wickets": 1,
+                "economy": 4.82
+              }
+            },
+            {
+              "date": "2026-09-08",
+              "opponent": "Somerset",
+              "competition": "County Championship",
+              "venue": "Grace Road, Leicester",
+              "format": "MDM",
+              "source": "https://cricsheet.org/downloads/cch_json.zip",
+              "match_id": "1513385",
+              "batting": {
+                "runs": 29,
+                "balls": 58,
+                "fours": 5,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "31.0",
+                "maidens": 4,
+                "runs": 120,
+                "wickets": 3,
+                "economy": 3.87
+              }
+            },
+            {
+              "date": "2026-09-02",
+              "opponent": "Nottinghamshire",
+              "competition": "County Championship",
+              "venue": "Trent Bridge",
+              "format": "MDM",
+              "source": "https://cricsheet.org/downloads/cch_json.zip",
+              "match_id": "1513378",
+              "batting": {
+                "runs": 54,
+                "balls": 93,
+                "fours": 7,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "27.0",
+                "maidens": 0,
+                "runs": 127,
+                "wickets": 1,
+                "economy": 4.7
+              }
+            },
+            {
+              "date": "2026-08-27",
+              "opponent": "Yorkshire",
+              "competition": "County Championship",
+              "venue": "North Marine Road Ground, Scarborough",
+              "format": "MDM",
+              "source": "https://cricsheet.org/downloads/cch_json.zip",
+              "match_id": "1513373",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 1,
+                "economy": 5.33
+              }
+            },
+            {
+              "date": "2026-08-20",
+              "opponent": "Glamorgan",
+              "competition": "County Championship",
+              "venue": "Grace Road, Leicester",
+              "format": "MDM",
+              "source": "https://cricsheet.org/downloads/cch_json.zip",
+              "match_id": "1513368",
+              "batting": {
+                "runs": 18,
+                "balls": 27,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "12.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 1,
+                "economy": 2.42
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tom Moores",
+          "player_id": 10921,
+          "role": "WK-Batter",
+          "recent_matches": [],
+          "history_last_checked_at": "2026-12-18T14:22:10.729246+00:00"
+        },
+        {
+          "name": "Hassan Khan",
+          "player_id": 11189,
+          "role": "Bowling Allrounder",
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557474",
+              "batting": {
+                "runs": 47,
+                "balls": 27,
+                "fours": 3,
+                "sixes": 3,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 1,
+                "economy": 4.67
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557472",
+              "batting": {
+                "runs": 15,
+                "balls": 5,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 1,
+                "economy": 7.67
+              }
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557470",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 3,
+                "economy": 3.75
+              }
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557467",
+              "batting": {
+                "runs": 7,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 1,
+                "economy": 8.5
+              }
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557465",
+              "batting": {
+                "runs": 61,
+                "balls": 28,
+                "fours": 4,
+                "sixes": 5,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 34,
+                "wickets": 0,
+                "economy": 8.5
+              }
+            },
+            {
+              "date": "2026-12-06",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557463",
+              "batting": {
+                "runs": 34,
+                "balls": 24,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 12,
+                "wickets": 1,
+                "economy": 6.0
+              }
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557458",
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 2,
+                "wickets": 1,
+                "economy": 2.0
+              }
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557452",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 0,
+                "economy": 6.33
+              }
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557450",
+              "batting": {
+                "runs": 18,
+                "balls": 15,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557448",
+              "batting": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 2,
+                "economy": 8.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "Karim Janat",
+          "player_id": 11077,
+          "role": "Bowling Allrounder",
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557474",
+              "batting": {
+                "runs": 3,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 0,
+                "economy": 11.5
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557472",
+              "batting": {
+                "runs": 7,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.5",
+                "maidens": 0,
+                "runs": 50,
+                "wickets": 0,
+                "economy": 13.04
+              }
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557470",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 6.33
+              }
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557467",
+              "batting": {
+                "runs": 40,
+                "balls": 18,
+                "fours": 3,
+                "sixes": 3,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 1,
+                "economy": 8.0
+              }
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557458",
+              "batting": {
+                "runs": 19,
+                "balls": 15,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 10,
+                "wickets": 0,
+                "economy": 10.0
+              }
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557452",
+              "batting": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 0,
+                "economy": 13.5
+              }
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557450",
+              "batting": {
+                "runs": 30,
+                "balls": 18,
+                "fours": 3,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 0,
+                "economy": 9.5
+              }
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557448",
+              "batting": {
+                "runs": 6,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 0,
+                "economy": 7.0
+              }
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557445",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 8,
+                "wickets": 2,
+                "economy": 8.0
+              }
+            },
+            {
+              "date": "2026-01-12",
+              "opponent": "Pretoria Capitals",
+              "competition": "SA20",
+              "venue": "SuperSport Park, Centurion",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/sat_json.zip",
+              "match_id": "1494274",
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 1,
+                "economy": 24.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "Noor Ahmad",
+          "player_id": 15452,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557474",
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 46,
+                "wickets": 1,
+                "economy": 11.5
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557472",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 3,
+                "economy": 6.25
+              }
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557470",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 2,
+                "economy": 7.5
+              }
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557467",
+              "batting": {},
+              "bowling": {
+                "overs": "3.4",
+                "maidens": 0,
+                "runs": 31,
+                "wickets": 0,
+                "economy": 8.45
+              }
+            },
+            {
+              "date": "2026-12-08",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557465",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 0,
+                "economy": 6.25
+              }
+            },
+            {
+              "date": "2026-12-06",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557463",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 35,
+                "wickets": 1,
+                "economy": 8.75
+              }
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557458",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 35,
+                "wickets": 0,
+                "economy": 8.75
+              }
+            },
+            {
+              "date": "2026-11-28",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557452",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 1,
+                "economy": 6.25
+              }
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557450",
+              "batting": {
+                "runs": 2,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 2,
+                "economy": 8.25
+              }
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557448",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 4,
+                "economy": 5.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "Muhammad Arfan",
+          "player_id": 1448301,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2026-10-31",
+              "opponent": "NED",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Dubai",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/176353/uae-vs-ned-143rd-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "176353",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-60"
+              }
+            },
+            {
+              "date": "2026-10-29",
+              "opponent": "OMAN",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Dubai",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/176349/uae-vs-oman-142nd-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "176349",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-18"
+              }
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "USA",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Dallas",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/174083/usa-vs-uae-134th-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "174083",
+              "batting": {
+                "runs": 1,
+                "balls": 5,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "1(5)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "3-38"
+              }
+            },
+            {
+              "date": "2026-08-11",
+              "opponent": "CAN",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Dundee",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/162209/uae-vs-can-126th-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "162209",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "2-24"
+              }
+            },
+            {
+              "date": "2026-08-09",
+              "opponent": "SCO",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Dundee",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/162198/sco-vs-uae-125th-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "162198",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "9*(3)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "2-50"
+              }
+            },
+            {
+              "date": "2026-04-21",
+              "opponent": "NEP",
+              "competition": "United Arab Emirates tour of Nepal 2026",
+              "venue": "Kirtipur",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/153803/nep-vs-uae-2nd-t20i-united-arab-emirates-tour-of-nepal-2026",
+              "match_id": "153803",
+              "batting": {
+                "runs": 32,
+                "balls": 36,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "32(36)"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-19",
+                "economy": "6.3",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-04-20",
+              "opponent": "NEP",
+              "competition": "United Arab Emirates tour of Nepal 2026",
+              "venue": "Kirtipur",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/153794/nep-vs-uae-1st-t20i-united-arab-emirates-tour-of-nepal-2026",
+              "match_id": "153794",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-20",
+                "economy": "5",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-02-18",
+              "opponent": "RSA",
+              "competition": "ICC Men's T20 World Cup 2026",
+              "venue": "Delhi",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/139285/rsa-vs-uae-34th-match-group-d-icc-men's-t20-world-cup-2026",
+              "match_id": "139285",
+              "batting": {
+                "runs": 11,
+                "balls": 18,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "11(18)"
+              },
+              "bowling": {
+                "overs": 2,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-16",
+                "economy": "8",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-02-16",
+              "opponent": "AFG",
+              "competition": "ICC Men's T20 World Cup 2026",
+              "venue": "Delhi",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/139227/afg-vs-uae-28th-match-group-d-icc-men's-t20-world-cup-2026",
+              "match_id": "139227",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "0(2)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "2-30",
+                "economy": "7.5",
+                "figures": null
+              }
+            },
+            {
+              "date": "2026-02-13",
+              "opponent": "CAN",
+              "competition": "ICC Men's T20 World Cup 2026",
+              "venue": "Delhi",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/139142/can-vs-uae-20th-match-group-d-icc-men's-t20-world-cup-2026",
+              "match_id": "139142",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "1*(1)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-33",
+                "economy": "8.2",
+                "figures": null
+              }
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:22:14.328467+00:00"
+        },
+        {
+          "name": "Luke Wood",
+          "player_id": 9821,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2026-07-01",
+              "opponent": "IND",
+              "competition": "India tour of England, 2026",
+              "venue": "Chester-le-Street",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/129392/eng-vs-ind-1st-t20i-india-tour-of-england-2026",
+              "match_id": "129392",
+              "batting": {},
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-35"
+              }
+            },
+            {
+              "date": "2026-02-08",
+              "opponent": "NEP",
+              "competition": "ICC Men's T20 World Cup 2026",
+              "venue": "Mumbai",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/138996/eng-vs-nep-5th-match-group-c-icc-men's-t20-world-cup-2026",
+              "match_id": "138996",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-31"
+              }
+            },
+            {
+              "date": "2026-02-03",
+              "opponent": "SL",
+              "competition": "England tour of Sri Lanka 2026",
+              "venue": "Pallekele",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/133050/sl-vs-eng-3rd-t20i-england-tour-of-sri-lanka-2026",
+              "match_id": "133050",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "1*(1)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-13"
+              }
+            },
+            {
+              "date": "2025-10-26",
+              "opponent": "NZ",
+              "competition": "England tour of New Zealand, 2025",
+              "venue": "Mount Maunganui",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/122566/nz-vs-eng-1st-odi-england-tour-of-new-zealand-2025",
+              "match_id": "122566",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "5*(4)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "1-54"
+              }
+            },
+            {
+              "date": "2025-10-23",
+              "opponent": "NZ",
+              "competition": "England tour of New Zealand, 2025",
+              "venue": "Auckland",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/122555/nz-vs-eng-3rd-t20i-england-tour-of-new-zealand-2025",
+              "match_id": "122555",
+              "batting": {},
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-13"
+              }
+            },
+            {
+              "date": "2025-10-20",
+              "opponent": "NZ",
+              "competition": "England tour of New Zealand, 2025",
+              "venue": "Christchurch",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/122544/nz-vs-eng-2nd-t20i-england-tour-of-new-zealand-2025",
+              "match_id": "122544",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "2-36",
+                "economy": "9",
+                "figures": null
+              }
+            },
+            {
+              "date": "2025-10-18",
+              "opponent": "NZ",
+              "competition": "England tour of New Zealand, 2025",
+              "venue": "Christchurch",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/122533/nz-vs-eng-1st-t20i-england-tour-of-new-zealand-2025",
+              "match_id": "122533",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-09-21",
+              "opponent": "IRE",
+              "competition": "England tour of Ireland, 2025",
+              "venue": "Dublin",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/105858/ire-vs-eng-3rd-t20i-england-tour-of-ireland-2025",
+              "match_id": "105858",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-20",
+                "economy": "6.6",
+                "figures": null
+              }
+            },
+            {
+              "date": "2025-09-17",
+              "opponent": "IRE",
+              "competition": "England tour of Ireland, 2025",
+              "venue": "Dublin",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/105844/ire-vs-eng-1st-t20i-england-tour-of-ireland-2025",
+              "match_id": "105844",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-24",
+                "economy": "8",
+                "figures": null
+              }
+            },
+            {
+              "date": "2025-09-12",
+              "opponent": "RSA",
+              "competition": "South Africa tour of England, 2025",
+              "venue": "Manchester",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/105804/eng-vs-rsa-2nd-t20i-south-africa-tour-of-england-2025",
+              "match_id": "105804",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "0-38",
+                "economy": "12.6",
+                "figures": null
+              }
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:22:18.064368+00:00"
+        },
+        {
+          "name": "Muhammad Zuhaib",
+          "player_id": 51658,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2026-05-01",
+              "opponent": "NEP",
+              "competition": "ICC Cricket World Cup League Two 2023-27",
+              "venue": "Kirtipur",
+              "format": "ODI",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/153186/nep-vs-uae-101st-match-icc-cricket-world-cup-league-two-2023-27",
+              "match_id": "153186",
+              "batting": {
+                "runs": 1,
+                "balls": 10,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "1(10)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-55"
+              }
+            },
+            {
+              "date": "2026-04-21",
+              "opponent": "NEP",
+              "competition": "United Arab Emirates tour of Nepal 2026",
+              "venue": "Kirtipur",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/153803/nep-vs-uae-2nd-t20i-united-arab-emirates-tour-of-nepal-2026",
+              "match_id": "153803",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "8*(5)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-24"
+              }
+            },
+            {
+              "date": "2026-04-20",
+              "opponent": "NEP",
+              "competition": "United Arab Emirates tour of Nepal 2026",
+              "venue": "Kirtipur",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/153794/nep-vs-uae-1st-t20i-united-arab-emirates-tour-of-nepal-2026",
+              "match_id": "153794",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "3-29"
+              }
+            },
+            {
+              "date": "2025-07-27",
+              "opponent": "UGA",
+              "competition": "Pearl of Africa T20I Series 2025",
+              "venue": "Entebbe",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/127120/uga-vs-uae-12th-match-pearl-of-africa-t20i-series-2025",
+              "match_id": "127120",
+              "batting": {
+                "runs": 4,
+                "balls": 8,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "4(8)"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "0-27"
+              }
+            },
+            {
+              "date": "2025-07-26",
+              "opponent": "NGA",
+              "competition": "Pearl of Africa T20I Series 2025",
+              "venue": "Entebbe",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/127104/nga-vs-uae-10th-match-pearl-of-africa-t20i-series-2025",
+              "match_id": "127104",
+              "batting": {
+                "runs": 50,
+                "balls": 48,
+                "fours": null,
+                "sixes": null,
+                "dismissal": null,
+                "score": "50(48)"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2025-07-23",
+              "opponent": "KEN",
+              "competition": "Pearl of Africa T20I Series 2025",
+              "venue": "Entebbe",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/127087/ken-vs-uae-8th-match-pearl-of-africa-t20i-series-2025",
+              "match_id": "127087",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": null,
+                "maidens": null,
+                "runs": null,
+                "wickets": null,
+                "economy": null,
+                "figures": "2-13"
+              }
+            },
+            {
+              "date": "2025-07-21",
+              "opponent": "NGA",
+              "competition": "Pearl of Africa T20I Series 2025",
+              "venue": "Entebbe",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/127065/nga-vs-uae-5th-match-pearl-of-africa-t20i-series-2025",
+              "match_id": "127065",
+              "batting": {
+                "runs": null,
+                "balls": null,
+                "fours": "DNB",
+                "sixes": "DNB",
+                "dismissal": null,
+                "score": "DNB"
+              },
+              "bowling": {
+                "overs": 3.3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "5-21",
+                "economy": "6.3",
+                "figures": null
+              }
+            },
+            {
+              "date": "2025-07-19",
+              "opponent": "UGA",
+              "competition": "Pearl of Africa T20I Series 2025",
+              "venue": "Entebbe",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/127054/uga-vs-uae-4th-match-pearl-of-africa-t20i-series-2025",
+              "match_id": "127054",
+              "batting": {
+                "runs": 15,
+                "balls": 6,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": null,
+                "score": "15(6)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "2-15",
+                "economy": "3.7",
+                "figures": null
+              }
+            },
+            {
+              "date": "2025-07-18",
+              "opponent": "KEN",
+              "competition": "Pearl of Africa T20I Series 2025",
+              "venue": "Entebbe",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/127043/ken-vs-uae-3rd-match-pearl-of-africa-t20i-series-2025",
+              "match_id": "127043",
+              "batting": {
+                "runs": 2,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "2(2)"
+              },
+              "bowling": {
+                "overs": 4,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "2-19",
+                "economy": "4.7",
+                "figures": null
+              }
+            },
+            {
+              "date": "2025-05-17",
+              "opponent": "BAN",
+              "competition": "Bangladesh tour of UAE, 2025",
+              "venue": "Sharjah",
+              "format": "T20I",
+              "source": "https://www.cricbuzz.com/live-cricket-scores/118541/uae-vs-ban-1st-t20i-bangladesh-tour-of-uae-2025",
+              "match_id": "118541",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": null,
+                "score": "0(2)"
+              },
+              "bowling": {
+                "overs": 3,
+                "maidens": 0,
+                "runs": null,
+                "wickets": "1-36",
+                "economy": "12",
+                "figures": null
+              }
+            }
+          ],
+          "history_last_checked_at": "2026-12-18T14:22:21.948839+00:00"
+        },
+        {
+          "name": "Mustafizur Rahman",
+          "player_id": 9863,
+          "role": "Bowler",
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557474",
+              "batting": {},
+              "bowling": {
+                "overs": "3.5",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 3,
+                "economy": 9.65
+              }
+            },
+            {
+              "date": "2026-11-25",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557448",
+              "batting": {},
+              "bowling": {
+                "overs": "2.5",
+                "maidens": 0,
+                "runs": 12,
+                "wickets": 2,
+                "economy": 4.24
+              }
+            },
+            {
+              "date": "2026-11-22",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1557445",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 0,
+                "economy": 9.25
+              }
+            },
+            {
+              "date": "2026-04-11",
+              "opponent": "Peshawar Zalmi",
+              "competition": "Pakistan Super League",
+              "venue": "National Bank Cricket Arena, Karachi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/psl_json.zip",
+              "match_id": "1527570",
+              "batting": {
+                "runs": 4,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 2,
+                "economy": 7.5
+              }
+            },
+            {
+              "date": "2026-04-09",
+              "opponent": "Islamabad United",
+              "competition": "Pakistan Super League",
+              "venue": "National Bank Cricket Arena, Karachi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/psl_json.zip",
+              "match_id": "1527567",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 0,
+                "economy": 8.0
+              }
+            },
+            {
+              "date": "2026-04-03",
+              "opponent": "Multan Sultans",
+              "competition": "Pakistan Super League",
+              "venue": "Gaddafi Stadium, Lahore",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/psl_json.zip",
+              "match_id": "1527562",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 2,
+                "economy": 12.33
+              }
+            },
+            {
+              "date": "2026-03-29",
+              "opponent": "Karachi Kings",
+              "competition": "Pakistan Super League",
+              "venue": "Gaddafi Stadium, Lahore",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/psl_json.zip",
+              "match_id": "1527557",
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 1,
+                "economy": 5.0
+              }
+            },
+            {
+              "date": "2026-03-26",
+              "opponent": "Hyderabad Kingsmen",
+              "competition": "Pakistan Super League",
+              "venue": "Gaddafi Stadium, Lahore",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/psl_json.zip",
+              "match_id": "1527552",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 4.75
+              }
+            },
+            {
+              "date": "2026-01-20",
+              "opponent": "Sylhet Titans",
+              "competition": "Bangladesh Premier League",
+              "venue": "Shere Bangla National Stadium, Mirpur",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/bpl_json.zip",
+              "match_id": "1516567",
+              "batting": {
+                "runs": 1,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 2,
+                "economy": 5.0
+              }
+            },
+            {
+              "date": "2026-01-17",
+              "opponent": "Dhaka Capitals",
+              "competition": "Bangladesh Premier League",
+              "venue": "Shere Bangla National Stadium, Mirpur",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/bpl_json.zip",
+              "match_id": "1516563",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 1,
+                "economy": 7.5
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "instructions": {
@@ -248,12 +4413,39 @@
     "note": "Seven completed ILT20 Season 5 matches at Sharjah identified before this fixture; one was shortened to 13 overs. Sample is not represented as a full all-time ground record."
   },
   "official_playing_xi": {
-    "status": "pending",
-    "source": "https://www.cricbuzz.com/live-cricket-scorecard/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "announced_at": null,
-    "teams": {}
+    "status": "confirmed",
+    "source": "API.SH Cricbuzz squads endpoint, match_id=175473, playing_xi arrays",
+    "announced_at": "2026-12-18T14:21:01.133Z",
+    "teams": {
+      "Gulf Giants": [
+        "Rahmanullah Gurbaz",
+        "Ibrahim Zadran",
+        "Sagar Kalyan",
+        "Heinrich Klaasen",
+        "David Miller",
+        "Azmatullah Omarzai",
+        "David Wiese",
+        "Akeal Hosein",
+        "Matiullah Khan",
+        "Wahidullah Zadran",
+        "Tabraiz Shamsi"
+      ],
+      "Dubai Capitals": [
+        "Faf du Plessis",
+        "Philip Salt",
+        "Rehan Ahmed",
+        "Tom Moores",
+        "Hassan Khan",
+        "Karim Janat",
+        "Noor Ahmad",
+        "Muhammad Arfan",
+        "Luke Wood",
+        "Muhammad Zuhaib",
+        "Mustafizur Rahman"
+      ]
+    }
   },
-  "cricsheet_history_checked_at": "2026-12-17T15:51:34.087761+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T14:21:33.483707+00:00",
   "cricsheet_archives_checked": 15,
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
@@ -5577,5 +9769,10 @@
     "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
     "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+  },
+  "prematch_alert": {
+    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
+    "sent_at": "2026-12-18T14:22:27.833338+00:00",
+    "status": "telegram_confirmed"
   }
-}
+}\n
