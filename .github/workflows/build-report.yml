@@ -76,7 +76,7 @@ jobs:
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
           espn_checked=data.get("espncricinfo_history_checked_at")
           espn_version=data.get("espncricinfo_history_version")
-          refresh=(os.getenv("FORCE_REFRESH","").casefold()=="true") or (not fresh) or (not espn_checked) or (espn_version != 2)
+          refresh=(os.getenv("FORCE_REFRESH","").casefold()=="true") or (not fresh) or (not espn_checked) or (espn_version != 3)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Full source refresh required." if refresh else "Research refresh is recent; skipping repeated API/archive calls.")
