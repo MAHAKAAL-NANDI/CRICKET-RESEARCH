@@ -37,7 +37,7 @@ If any check fails, **do not send a partial, text-only, alternative-layout, plac
 
 ### Implementation status note
 
-This README defines the required alert contract. The repository's existing Excel workbook build is a separate output and does not, by itself, satisfy this Telegram image-alert requirement. Do not describe the Telegram format as enforced or operational until the renderer, validation gate, and Telegram delivery workflow have all been implemented and successfully tested against the approved reference image.
+The square reference-layout PNG renderer, 1254×1254 integrity validator, A3 landscape Excel build, and workflow artifact uploads are implemented and passed in [GitHub Actions run 273](https://github.com/MAHAKAAL-NANDI/CRICKET-RESEARCH/actions/runs/50383821882). The exact-format Telegram send was not repeated for this historical fixture because the target match had already passed its scheduled start and the saved delivery state was already confirmed. Therefore, this run validates report generation and artifact integrity, not a fresh Telegram delivery of the redesigned image.
 
 ---
 
@@ -46,7 +46,7 @@ This project builds **one consolidated Excel workbook with one comparison worksh
 ## Single-sheet report
 - Both team names appear at the top.
 - All 11 players from each team are grouped and compared side by side in this order: best batsmen, best all-rounders, best bowlers.
-- Every player's 10 most recent completed matches before the target match are shown alongside their name.
+- Up to 10 unique, sourced T20 appearances before the target match are shown alongside each player. The per-player minimum is stored in `history_required_records`; if fewer than 10 prior appearances are verified, the unavailable cells remain blank and no figures are fabricated.
 - Each player has exactly two record rows: Batting and Bowling.
 - The last 10 completed matches at the target venue appear at the bottom of the same worksheet.
 - The worksheet is configured for one-page A3 landscape printing.
@@ -81,7 +81,8 @@ Output: `output/cricket_research_report.xlsx`.
 GitHub Actions builds the workbook when the input data or report generator changes and stores the Excel file as a workflow artifact.
 
 ## Current data status
-The workbook layout and automation are prepared. The current match template still needs verified playing XI names, each player's recent-match records, and the venue's recent-match history before it becomes a completed research report.
+
+The Gulf Giants vs Dubai Capitals Qualifier 2 fixture has confirmed official XIs, five unique H2H records, ten unique venue records, five overall-form records per team, and five same-ground records per team. Player history tables contain up to 10 distinct verified prior appearances; a subset has 9 available prior records and is explicitly marked with `history_required_records=9`. The successful report-generation workflow produced the exact-format PNG and A3 landscape workbook artifacts. The target fixture is historical, so no new pre-match Telegram send is attempted.
 
 ## Corrected venue-sample rule
 The venue profile is based only on the **10 most recent completed matches at the target ground, involving any teams, before the target fixture**. The average first-innings and second-innings scores, highest/lowest innings scores, highest successful chase, and lowest successful defence must all be calculated from that same ten-match sample. Do not substitute a team's venue-only history or all-time/season venue aggregates.
@@ -90,4 +91,4 @@ Run the sample calculator with:
 ```bash
 python scripts/calculate_venue_sample_stats.py
 ```
-It validates that ten score pairs are available and writes `output/venue_last10_stats.json`. Missing or unparsable score pairs fail closed rather than producing guessed metrics. This helper currently computes a separate JSON summary; the workbook integration and visual two-column reference-template redesign remain follow-up work.
+It validates that ten score pairs are available and writes `output/venue_last10_stats.json`. Missing or unparsable score pairs fail closed rather than producing guessed metrics. This helper computes a separate JSON summary for validation. The square PNG renderer now integrates these six metrics into the reference-layout venue panel.
