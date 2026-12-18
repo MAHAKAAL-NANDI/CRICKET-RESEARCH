@@ -317,7 +317,8 @@ def main():
             records=player.get("recent_matches") or []
             unique_keys={(str(r.get("date") or ""),norm(r.get("opponent"))) for r in records}
             unique_keys.discard(("", ""))
-            if name and len(unique_keys) < 10:
+            required=int(player.get("history_required_records",10))
+            if name and len(unique_keys) < required:
                 key = norm(name)
                 wanted[key] = name
                 player_by_key[key] = player
