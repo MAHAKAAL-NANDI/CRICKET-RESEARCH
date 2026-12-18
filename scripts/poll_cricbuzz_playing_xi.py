@@ -52,6 +52,14 @@ def main():
             # Before the toss Cricbuzz publishes squads but not the confirmed XI.
             # This is a normal pending state; let the five-minute poll retry.
             print(f"Official XI pending for {name}; waiting for toss confirmation.")
+            # Never let a stale XI from an earlier run pass the readiness gate.
+            data["official_playing_xi"]={
+                "status":"pending",
+                "source":f"API.SH Cricbuzz squads endpoint, match_id={match_id}",
+                "checked_at":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+                "teams":{},
+            }
+            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
             set_output("confirmed","false")
             return
         xi[name]=found[0][1]
