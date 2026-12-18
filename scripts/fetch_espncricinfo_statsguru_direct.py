@@ -57,7 +57,9 @@ def fetch(url):
             "Accept":"text/html",
         })
         with urllib.request.urlopen(proxy_req,timeout=90) as response:
-            return response.read().decode("utf-8","replace")
+            body=response.read().decode("utf-8","replace")
+        print("Jina Statsguru response preview: "+body[:700].replace("\\n"," "))
+        return body
 
 def stats_url(pid,kind):
     query=urllib.parse.urlencode({"class":"6","template":"results","type":kind,"view":"innings","size":"200"})
@@ -148,7 +150,7 @@ def main():
             except Exception as exc:
                 print(f"Direct Statsguru unavailable for {player.get('name')}: {exc}",file=sys.stderr)
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=2
+    data["espncricinfo_direct_version"]=3
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
