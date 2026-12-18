@@ -49,6 +49,7 @@ jobs:
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
         run: |
           if [ -z "$APISH_API_KEY" ]; then
             echo "::notice::APISH_API_KEY is not configured; official XI remains pending."
@@ -65,7 +66,7 @@ jobs:
               if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
           except ValueError:
               stamp=datetime.min.replace(tzinfo=timezone.utc)
-          if datetime.now(timezone.utc)-stamp < timedelta(hours=12):
+          if datetime.now(timezone.utc)-stamp < timedelta(hours=6) and os.getenv("FORCE_REFRESH","").casefold()!="true":
               match=data.get("target_match") or {}
               key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
               xi=data.get("official_playing_xi") or {}
