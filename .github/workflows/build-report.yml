@@ -148,7 +148,7 @@ jobs:
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           sent = data.get("report_delivery") or {}
           should_send = not sent.get("sent_at") or sent.get("target_match_key") != key
-          time_match = re.match(r"^\\s*(\\d{1,2}:\\d{2})", str(match.get("time") or ""))
+          time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
           if should_send and match.get("date") and time_match:
               start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
