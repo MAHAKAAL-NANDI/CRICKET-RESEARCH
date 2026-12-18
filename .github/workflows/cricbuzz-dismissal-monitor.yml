@@ -76,7 +76,6 @@ jobs:
         if: steps.match.outputs.skip != 'true'
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
-          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Send one-time verified pre-match research alert
         id: prematch
@@ -188,11 +187,6 @@ jobs:
       - name: Fetch primary T20 player histories from Cricsheet archives
         if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
         run: python scripts/fetch_cricsheet_histories.py
-      - name: Fill remaining player-history gaps from API.SH secondary source
-        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
-        env:
-          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
-        run: python scripts/fetch_player_histories.py
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
