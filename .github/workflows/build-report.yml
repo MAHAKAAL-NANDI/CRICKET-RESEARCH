@@ -108,7 +108,7 @@ jobs:
           except ValueError:
               checked=datetime.min.replace(tzinfo=timezone.utc)
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
-          espn_checked=data.get("espncricbuzz_history_checked_at") or data.get("espncricinfo_history_checked_at")
+          espn_checked=data.get("espncricinfo_history_checked_at")
           espn_version=data.get("espncricinfo_history_version")
           force=os.getenv("FORCE_REFRESH","").casefold()=="true"
           quota_blocked=data.get("apish_quota_blocked_at")
