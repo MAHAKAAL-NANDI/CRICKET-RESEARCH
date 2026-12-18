@@ -42,7 +42,10 @@ def load_player_meta_rows():
         try:
             objects=pyreadr.read_r(path)
             frame=next(iter(objects.values()))
-            PLAYER_META_ROWS=frame.to_dict("records")
+            if hasattr(frame,"to_dicts"):
+                PLAYER_META_ROWS=frame.to_dicts()
+            else:
+                PLAYER_META_ROWS=frame.to_dict("records")
         finally:
             try: os.unlink(path)
             except OSError: pass
