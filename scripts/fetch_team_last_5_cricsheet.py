@@ -89,7 +89,7 @@ def main():
         print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed T20 matches')
     data["team_last_5_source"]="Cricsheet all_json.zip male T20/T20I archives"
     data["team_last_5_checked_at"]=datetime.now(timezone.utc).isoformat()
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     if any(len(data["team_last_5"][team])<5 for team in targets):
         print("Warning: sample incomplete; report readiness remains fail-closed.")
 
