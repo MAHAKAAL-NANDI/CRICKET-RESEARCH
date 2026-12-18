@@ -81,11 +81,16 @@ def main():
         unique={}
         for record in sorted(collected[team],key=lambda x:x["date"],reverse=True):
             unique.setdefault((record["date"],norm(record["opponent"])),record)
-        team_last_5 = data.get("team_last_5")\n        if not isinstance(team_last_5, dict):\n            team_last_5 = {}\n            data["team_last_5"] = team_last_5\n        team_last_5[team]=list(unique.values())[:5]
+        team_last_5 = data.get("team_last_5")
+        if not isinstance(team_last_5, dict):
+            team_last_5 = {}
+            data["team_last_5"] = team_last_5
+        team_last_5[team]=list(unique.values())[:5]
         print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed T20 matches')
     data["team_last_5_source"]="Cricsheet all_json.zip male T20/T20I archives"
     data["team_last_5_checked_at"]=datetime.now(timezone.utc).isoformat()
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"
+",encoding="utf-8")
     if any(len(data["team_last_5"][team])<5 for team in targets):
         print("Warning: sample incomplete; report readiness remains fail-closed.")
 
