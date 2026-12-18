@@ -15,7 +15,6 @@ on:
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_fenstats_venue.py"
-      - "scripts/fetch_fenstats_venue.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
@@ -81,43 +80,11 @@ jobs:
         env:
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
-      - name: Supplement exact-ground last ten from FenStats (free source)
-        if: steps.playing_xi.outputs.confirmed == 'true'
+      - name: Supplement exact-ground last ten from FenStats
+        if: steps.refresh.outputs.refresh == 'true'
         run: |
-          if python - <<'PY'
-          import json, sys
-          from datetime import datetime, timezone, timedelta
-          from pathlib import Path
-          data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
-          checked=data.get("fenstats_venue_checked_at")
-          try:
-              stamp=datetime.fromisoformat(str(checked).replace("Z","+00:00"))
-              if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
-          except ValueError:
-              stamp=datetime.min.replace(tzinfo=timezone.utc)
-          fresh=datetime.now(timezone.utc)-stamp<timedelta(hours=12)
-          enough=len(data.get("venue_last_10_matches") or [])>=10
-          if enough or fresh:
-              print("FenStats venue sample already complete/recent; skipping.")
-              sys.exit(0)
-          print("FenStats free venue refresh required.")
-          sys.exit(1)
-          PY
-          then
-            echo "No FenStats refresh needed."
-          else
-            if ! python scripts/fetch_fenstats_venue.py; then
-              echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
-            fi
-            if ! git diff --quiet -- data/research.json; then
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git add data/research.json
-              git commit -m "Persist free FenStats venue refresh [skip ci]"
-              git fetch origin main
-              git rebase origin/main
-              git push origin HEAD:main
-            fi
+          if ! python scripts/fetch_fenstats_venue.py; then
+            echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
           fi
       - name: Persist refreshed research data
         env:
