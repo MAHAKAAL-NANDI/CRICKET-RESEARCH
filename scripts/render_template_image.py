@@ -232,7 +232,7 @@ def draw_same_ground():
     section_bar(x+3,y+3,w-6,34,"LAST 5 MATCHES ON SAME GROUND",NAVY,18)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+38,half,25,A["name"],fill=NAVY,size=13,bold=True,color=WHITE)
-    cell(x2,y+38,half,B["name"],fill=TEAL,size=13,bold=True,color=WHITE)
+    cell(x2,y+38,half,25,B["name"],fill=TEAL,size=13,bold=True,color=WHITE)
     by_team=(DATA.get("same_ground_last_5") or {}).get("by_team") or {}
     for team,xx in ((A["name"],x1),(B["name"],x2)):
         rows=(by_team.get(team) or [])[:5]
