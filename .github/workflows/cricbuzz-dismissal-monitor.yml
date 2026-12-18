@@ -95,14 +95,14 @@ jobs:
           data = json.loads(path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          time_match = re.match(r"^\\s*(\\d{1,2}:\\d{2})", str(match.get("time") or ""))
+          time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
           if not match.get("date") or not time_match:
               raise SystemExit("Cannot verify fixture start time; withholding pre-match alert.")
           start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
           if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
               print("Match start time has passed; no pre-match alert will be sent.")
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-                  out.write("sent=false\\n")
+                  out.write("sent=false\n")
               raise SystemExit(0)
           prior = data.get("prematch_alert") or {}
           if prior.get("target_match_key") == key and prior.get("sent_at"):
