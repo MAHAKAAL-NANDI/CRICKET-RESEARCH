@@ -38,7 +38,7 @@ def main():
                 if not record.get("date") or not record.get("opponent") or not record.get("source"):
                     raise SystemExit(f"Report blocked: incomplete match metadata for {player['name']}.")
     venue=data.get("venue_last_10_matches") or []
-    if len(venue)<10:
+    if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
     for match in venue[:10]:
         if not all(match.get(k) for k in ("date","teams","score","result","venue","source")):
@@ -49,5 +49,25 @@ def main():
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
+
+    # Every left-column section must have its full sample before rendering.
+    for team in teams:
+        records=(data.get("team_last_5") or {}).get(team.get("name"),[]) or []
+        if len(records)<5:
+            raise SystemExit(f"Report blocked: {team.get('name')} overall-form panel has {len(records)}/5 matches.")
+        for record in records[:5]:
+            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
+                raise SystemExit(f"Report blocked: incomplete overall-form record for {team.get('name')}.")
+    same_by_team=same.get("by_team") or {}
+    for team in teams:
+        records=same_by_team.get(team.get("name"),[]) or []
+        if len(records)<5:
+            raise SystemExit(f"Report blocked: {team.get('name')} same-ground panel has {len(records)}/5 matches.")
+        for record in records[:5]:
+            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
+                raise SystemExit(f"Report blocked: incomplete same-ground record for {team.get('name')}.")
+    for record in h2h[:5]:
+        if not all(record.get(k) for k in ("date","teams","score","result","source")):
+            raise SystemExit("Report blocked: incomplete head-to-head record.")
     print("Research readiness confirmed: official XIs, player histories, venue last 10, same-ground last 5 and head-to-head last 5.")
 if __name__=="__main__": main()
