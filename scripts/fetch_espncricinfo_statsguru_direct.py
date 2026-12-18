@@ -35,6 +35,21 @@ class StatsTables(HTMLParser):
             if self.depth==0 and self.table is not None:
                 self.tables.append(self.table); self.table=None
 
+class PlayerSearchParser(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.current=None; self.anchors=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            href=dict(attrs).get("href") or ""
+            match=re.search(r"/ci/engine/player/(\\d+)",href)
+            if match: self.current={"id":match.group(1),"name":[]}
+    def handle_data(self,data):
+        if self.current is not None: self.current["name"].append(data)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.current is not None:
+            self.current["name"]=" ".join(" ".join(self.current["name"]).split())
+            self.anchors.append(self.current); self.current=None
+
 def fetch(url):
     req=urllib.request.Request(url,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -60,6 +75,21 @@ def fetch(url):
             body=response.read().decode("utf-8","replace")
         print("Jina Statsguru response preview: "+body[:700].replace("\\n"," "))
         return body
+
+def resolve_player_id(name):
+    """Resolve a missing ESPN ID from the public Statsguru player search; exact names only."""
+    query=urllib.parse.quote(str(name or "").strip())
+    url="https://stats.espncricinfo.com/ci/engine/stats/analysis.html?search="+query+";template=analysis"
+    html=fetch(url)
+    parser=PlayerSearchParser(); parser.feed(html)
+    wanted=" ".join(str(name or "").casefold().split())
+    exact=[row for row in parser.anchors if " ".join(str(row.get("name") or "").casefold().split())==wanted]
+    ids={row["id"] for row in exact}
+    if len(ids)==1:
+        resolved=next(iter(ids))
+        print("Resolved ESPNcricinfo ID by exact Statsguru search: "+str(name)+" -> "+resolved)
+        return resolved
+    raise RuntimeError("Statsguru player search did not return one exact-name ID for "+str(name)+".")
 
 def stats_url(pid,kind):
     query=urllib.parse.urlencode({"class":"6","template":"results","type":kind,"view":"innings","size":"200"})
@@ -99,7 +129,7 @@ def load_player(player):
     name=player.get("name") or ""
     pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
     if not pid:
-        raise RuntimeError("No verified ESPNcricinfo player ID mapping.")
+        pid=resolve_player_id(name)
     batting_url=stats_url(pid,"batting")
     bowling_url=stats_url(pid,"bowling")
     batting=get_rows(fetch(batting_url),batting_url)
@@ -116,8 +146,13 @@ def load_player(player):
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
+    def unique_history_count(player):
+        keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split()))
+              for r in (player.get("recent_matches") or [])}
+        keys.discard(("", ""))
+        return len(keys)
     players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])
-             if len(p.get("recent_matches") or [])<10 and (p.get("name") in PLAYER_IDS or p.get("espncricinfo_id"))]
+             if unique_history_count(p)<int(p.get("history_required_records",10))]
     if not players:
         print("No mapped player history gaps for direct Statsguru; skipped.")
         return
