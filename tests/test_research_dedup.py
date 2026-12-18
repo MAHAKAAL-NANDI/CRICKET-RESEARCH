@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match
+from fetch_cricsheet_histories import parse_h2h_match, is_t20_match
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
 
