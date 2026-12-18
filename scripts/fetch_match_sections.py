@@ -218,23 +218,37 @@ def main():
     except Exception as exc:
         print("Venue detail lookup unavailable; using series sample: "+str(exc),file=sys.stderr)
 
+    # Exact-ground filter is shared by both venue panels. Never mix in old records
+    # from another ground or mark a partial sample as a verified last-five.
+    venue_ground=norm(str(target.get("venue") or "").split(",")[0])
     venue_rows=[]
-    venue_ground=str(target.get("venue") or "").split(",")[0].strip().casefold()
+    def exact_ground(record):
+        actual=norm(record.get("venue") or "")
+        expected=venue_ground
+        return bool(expected and actual and (actual==expected or actual.startswith(expected+" ")))
     for r in records:
-        if venue_ground and venue_ground in r["venue"].casefold() and r["score"] and r["result"]:
+        if exact_ground(r) and is_t20(r) and r["score"] and r["result"]:
             venue_rows.append({k:r[k] for k in ("date","teams","score","result","venue","format","competition","source","match_id")})
     for m in venue_payload.get("matches") or []:
         if not is_t20(m) or not is_complete(m): continue
         r=to_record(m)
-        if r and r["score"] and r["result"]:
+        if r and exact_ground(r) and r["score"] and r["result"]:
             venue_rows.append({k:r[k] for k in ("date","teams","score","result","venue","format","competition","source","match_id")})
-    vmap={(x.get("date"),x.get("teams")):x for x in (data.get("venue_last_10_matches") or [])}
+    # Retain only previously sourced records for this exact ground and valid completed T20 rows.
+    prior_venue=[]
+    for x in data.get("venue_last_10_matches") or []:
+        if exact_ground(x) and str(x.get("format") or "T20").casefold() in {"t20","t20i"} and x.get("score") and x.get("result"):
+            prior_venue.append(x)
+    vmap={(x.get("date"),x.get("teams")):x for x in prior_venue}
     for x in venue_rows: vmap[(x.get("date"),x.get("teams"))]=x
     merged_venue=sorted(vmap.values(),key=lambda x:x.get("date") or "",reverse=True)
     if len(merged_venue)>=10: data["venue_last_10_matches"]=merged_venue[:10]
+    else: print(f"Venue last-10 remains incomplete: {len(merged_venue)}/10 exact-ground completed T20 results.")
 
-    # Same-ground last-five is only marked verified when five exact-ground completed T20 scorecards exist.
-    if len(venue_rows)>=5:
+    # Same-ground last-five is verified only with five unique exact-ground matches.
+    unique_venue={(x.get("date"),x.get("teams")):x for x in venue_rows}
+    exact_venue_rows=sorted(unique_venue.values(),key=lambda x:x.get("date") or "",reverse=True)
+    if len(exact_venue_rows)>=5:
         by_team={}
         for team in team_names:
             rows=[]
@@ -252,11 +266,11 @@ def main():
                 if len(rows)==5: break
             by_team[team]=rows
         data["same_ground_last_5"]={"verified":True,"source":str(venue_payload.get("url") or payload.get("url") or "Cricbuzz verified series scorecards"),
-                                    "matches":sorted(venue_rows,key=lambda x:x.get("date") or "",reverse=True)[:5],"by_team":by_team}
+                                    "matches":exact_venue_rows[:5],"by_team":by_team}
     data["sections_refreshed_at"]=datetime.now(timezone.utc).isoformat()
     data["sections_refresh_source"]=str(payload.get("url") or "API.SH Cricbuzz /series")
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(f"Section refresh: {len(records)} series results; {sum(len(v) for v in team_form.values())} team-form rows; H2H from team results; {len(venue_rows)} venue results; venue sample total={len(merged_venue)}.")
+    print(f"Section refresh: {len(records)} series results; {sum(len(v) for v in team_form.values())} team-form rows; H2H from team results; {len(exact_venue_rows)} exact-ground venue results; venue sample total={len(merged_venue)}.")
 
 if __name__=="__main__":
     try: main()
