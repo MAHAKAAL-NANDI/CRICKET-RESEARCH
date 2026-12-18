@@ -108,22 +108,26 @@ jobs:
           except ValueError:
               checked=datetime.min.replace(tzinfo=timezone.utc)
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
-          espn_checked=data.get("espncricinfo_history_checked_at")
+          espn_checked=data.get("espncricbuzz_history_checked_at") or data.get("espncricinfo_history_checked_at")
           espn_version=data.get("espncricinfo_history_version")
+          force=os.getenv("FORCE_REFRESH","").casefold()=="true"
           quota_blocked=data.get("apish_quota_blocked_at")
           try:
-              quota_stamp=datetime.fromisoformat(str(quota_blocked).replace("Z","+00:00"))
+              quota_stamp=datetime.fromisoformat(str(quota_blocked).replace("Z","+00:00")) if quota_blocked else datetime.min.replace(tzinfo=timezone.utc)
               if quota_stamp.tzinfo is None: quota_stamp=quota_stamp.replace(tzinfo=timezone.utc)
           except ValueError:
               quota_stamp=datetime.min.replace(tzinfo=timezone.utc)
-          quota_backoff=datetime.now(timezone.utc)-quota_stamp<timedelta(hours=12)
-          refresh=(not quota_backoff) and ((os.getenv("FORCE_REFRESH","").casefold()=="true") or (not fresh) or (not espn_checked) or (espn_version != 3))
+          quota_backoff=datetime.now(timezone.utc)-quota_stamp<timedelta(hours=6)
+          fenstats_checked=data.get("fenstats_venue_checked_at")
+          refresh=force or (not fresh) or (not espn_checked) or (espn_version != 3) or (not fenstats_checked)
+          apish=force or not quota_backoff
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-              out.write("refresh="+("true" if refresh else "false")+"\n")
+              out.write("refresh="+("true" if refresh else "false")+"\\n")
+              out.write("apish="+("true" if apish else "false")+"\\n")
           print("Full source refresh required." if refresh else ("API.SH quota backoff active; skipping repeated paid calls." if quota_backoff else "Research refresh is recent; skipping repeated API/archive calls."))
           PY
       - name: Fill player histories from Cricbuzz match-by-match logs
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.apish == 'true'
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: |
@@ -131,7 +135,7 @@ jobs:
             echo "::warning::Cricbuzz history fallback incomplete; continuing to Cricsheet archive fallback."
           fi
       - name: Refresh form, head-to-head and venue panels from one Cricbuzz series call
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.apish == 'true'
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
           CRICBUZZ_SERIES_ID: ${{ vars.CRICBUZZ_SERIES_ID }}
@@ -140,7 +144,7 @@ jobs:
             echo "::warning::Section refresh incomplete; retaining previously sourced records and keeping readiness checks strict."
           fi
       - name: Fill remaining all-T20 player histories from ESPNcricinfo Statsguru
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.apish == 'true'
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: |
