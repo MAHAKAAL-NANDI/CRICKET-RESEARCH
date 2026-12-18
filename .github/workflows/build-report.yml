@@ -27,8 +27,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: cricket-research-build-${{ github.ref }}
-  cancel-in-progress: true
+  group: nandi-cricket-research-main
+  cancel-in-progress: false
 
 jobs:
   build:
