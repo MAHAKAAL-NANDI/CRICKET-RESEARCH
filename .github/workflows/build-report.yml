@@ -74,7 +74,7 @@ jobs:
               valid=(str(xi.get("status","")).casefold()=="confirmed" and xi.get("target_match_key")==key
                      and all(len(teams.get(n,[]))==11 and len(set(teams.get(n,[])))==11 for n in names))
               with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-                  out.write("confirmed="+("true" if valid else "false")+"\\n")
+                  out.write("confirmed="+("true" if valid else "false")+"\n")
               print("API.SH quota backoff active; reusing only the exact-fixture verified XI.")
               raise SystemExit(0)
           PY
