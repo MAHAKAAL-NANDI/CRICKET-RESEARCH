@@ -19,8 +19,12 @@ def get(path, params):
         raise RuntimeError("APISH_API_KEY is not configured.")
     req=urllib.request.Request(BASE+path+"?"+urllib.parse.urlencode(params),
         headers={"x-api-key":key,"Accept":"application/json","User-Agent":"NandiCricketResearch/1.0"})
-    with urllib.request.urlopen(req,timeout=90) as response:
-        payload=json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req,timeout=90) as response:
+            payload=json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        detail=err.read().decode("utf-8","replace")[:1200]
+        raise RuntimeError(f"API.SH {err.code} for {path}: {detail}") from None
     if payload.get("success") is False:
         raise RuntimeError(str(payload.get("error") or "Cricbuzz API request failed"))
     return payload.get("data") if isinstance(payload.get("data"),dict) else payload
@@ -59,6 +63,7 @@ def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=parse_date((data.get("target_match") or {}).get("date"))
     changed=0
+    failures=[]
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
             existing=player.get("recent_matches") or []
@@ -69,11 +74,11 @@ def main():
                 # The API's current profile contract uses player_id. If a
                 # provider alias is returned by squad data, retry the canonical URL form.
                 try:
-                    profile=get("/player",{"player_id":pid})
+                    profile=get("/player",{"player_id_or_url":pid})
                 except urllib.error.HTTPError as err:
                     if err.code != 404: raise
                     slug=urllib.parse.quote(str(player.get("name","")).lower().replace(" ","-"))
-                    profile=get("/player",{"player_id":f"https://www.cricbuzz.com/profiles/{pid}/{slug}"})
+                    profile=get("/player",{"player_id_or_url":f"https://www.cricbuzz.com/profiles/{pid}/{slug}"})
                 profile_url=profile.get("url") or f"https://www.cricbuzz.com/profiles/{pid}"
                 bat_stats=(profile.get("batting") or {}).get("t20") or {}
                 bowl_stats=(profile.get("bowling") or {}).get("t20") or {}
@@ -111,10 +116,14 @@ def main():
                 changed+=1
                 print(f'{player.get("name")}: {len(records)} sourced rows; required={player["history_required_records"]}; profile T20 matches={career}')
             except Exception as exc:
-                print(f'Player history fallback failed for {player.get("name")}: {exc}',file=sys.stderr)
+                message=f'Player history fallback failed for {player.get("name")}: {exc}'
+                failures.append(message)
+                print(message,file=sys.stderr)
     if changed:
         data["cricbuzz_player_history_checked_at"]=datetime.now().astimezone().isoformat()
         DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    if failures:
+        raise RuntimeError(f"{len(failures)} player history lookups failed; refusing a green fallback step.")
     return 0
 
 if __name__=="__main__":
