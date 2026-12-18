@@ -59,7 +59,7 @@ def main():
                 "checked_at":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
                 "teams":{},
             }
-            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
             set_output("confirmed","false")
             return
         xi[name]=found[0][1]
