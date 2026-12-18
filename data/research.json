@@ -10264,28 +10264,6 @@
       "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
     },
     {
-      "date": "2026-11-27",
-      "teams": "DBC DBC vs WAR Warriorz",
-      "score": "126 (19.4) vs 130/3 (13.0)",
-      "result": "Warriorz won by 7 wickets",
-      "venue": "Sharjah Cricket Stadium, Sharjah, UAE",
-      "format": "T20",
-      "competition": "T20 matches at venue",
-      "source": "https://fenstats.in/venue/sharjah-cricket-stadium",
-      "match_id": "fenstats:2026-11-27:DBC DBC vs WAR Warriorz"
-    },
-    {
-      "date": "2026-11-27",
-      "teams": "Dubai Capitals vs Sharjah Warriorz",
-      "score": "126/10 (19.4) vs 130/3 (13.0)",
-      "result": "Sharjah Warriorz won by 7 wickets",
-      "format": "T20",
-      "competition": "International League T20",
-      "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
-      "match_id": "1557450"
-    },
-    {
       "date": "2026-11-23",
       "teams": "WAR Warriorz vs VIP Vipers",
       "score": "166 (20.0) vs 167/4 (17.3)",
@@ -10295,17 +10273,6 @@
       "competition": "T20 matches at venue",
       "source": "https://fenstats.in/venue/sharjah-cricket-stadium",
       "match_id": "fenstats:2026-11-23:WAR Warriorz vs VIP Vipers"
-    },
-    {
-      "date": "2026-11-23",
-      "teams": "Sharjah Warriorz vs Desert Vipers",
-      "score": "166/10 (20.0) vs 167/4 (17.3)",
-      "result": "Desert Vipers won by 6 wickets",
-      "format": "T20",
-      "competition": "International League T20",
-      "venue": "Sharjah Cricket Stadium",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
-      "match_id": "1557446"
     },
     {
       "date": "2026-11-22",
@@ -10319,5 +10286,29 @@
       "match_id": "fenstats:2026-11-22:GG Gulf Giants vs WAR Warriorz"
     }
   ],
-  "espncricinfo_direct_version": 3
+  "espncricinfo_direct_version": 3,
+  "venue_last_10_dedup_note": {
+    "removed_duplicate_rows": 3,
+    "removed_rows": [
+      {
+        "date": "2026-11-27",
+        "teams": "DBC DBC vs WAR Warriorz",
+        "score": "126 (19.4) vs 130/3 (13.0)",
+        "source": "https://fenstats.in/venue/sharjah-cricket-stadium"
+      },
+      {
+        "date": "2026-11-27",
+        "teams": "Dubai Capitals vs Sharjah Warriorz",
+        "score": "126/10 (19.4) vs 130/3 (13.0)",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip"
+      },
+      {
+        "date": "2026-11-23",
+        "teams": "Sharjah Warriorz vs Desert Vipers",
+        "score": "166/10 (20.0) vs 167/4 (17.3)",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip"
+      }
+    ],
+    "needs_refresh_to_replenish": true
+  }
 }
