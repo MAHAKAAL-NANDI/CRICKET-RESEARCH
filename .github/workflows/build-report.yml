@@ -88,8 +88,7 @@ jobs:
                   m=re.match(r"\s*(\d+)",part)
                   if m: scores.append(int(m.group(1)))
               if len(scores)!=2 or not row.get("date"): return None
-              venue=re.sub(r"[^a-z0-9]+"," ",str(row.get("venue") or "").casefold()).strip()
-              return (str(row.get("date")),venue,tuple(sorted(scores)))
+              return (str(row.get("date")),tuple(sorted(scores)))
           venue_keys=[venue_key(row) for row in venue_rows]
           venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != len(venue_keys)
           same_ground_incomplete=not (data.get("same_ground_last_5") or {}).get("verified") or len((data.get("same_ground_last_5") or {}).get("matches") or []) < 5
