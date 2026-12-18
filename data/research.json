@@ -5472,9 +5472,8 @@
   },
   "report_delivery": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "sent_at": null,
-    "status": "pending_new_match_report",
-    "workflow_run_id": null
+    "sent_at": "2026-12-18T18:17:40.109129+00:00",
+    "status": "telegram_confirmed"
   },
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
