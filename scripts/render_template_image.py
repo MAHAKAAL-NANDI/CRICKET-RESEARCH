@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render the square 1248x1248 cricket report in the saved two-column template layout."""
 import json
+import re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -83,15 +84,22 @@ g.rounded_rectangle((320,506,608,543),8,fill=TEAL)
 text(169,512,nameA,19,True,WHITE,"ma",True)
 text(464,512,nameB,19,True,WHITE,"ma",True)
 forms=D.get("team_last_5",{})
+h2h=D.get("h2h_last_5",[])
+def result_for_team(rec,team):
+    result=str(rec.get("result") or "").casefold()
+    if " won" in result:
+        winner=result.split(" won")[0]
+        return "W" if team.casefold() in winner else "L"
+    return result_code(result)
 for col,team_name,x0 in [(0,nameA,32),(1,nameB,326)]:
-    records=(forms.get(team_name) or [])[:5]
+    records=h2h[:5]
     for i in range(5):
         yy=547+i*30
         if i%2==0: g.rounded_rectangle((x0,yy,x0+278,yy+27),5,fill="#f3f8fc")
         rec=records[i] if i<len(records) else {}
-        line=f"{rec.get('score','—')} vs {rec.get('opponent','—')}"
-        fit_text(x0+8,yy+5,line,220,14,False,INK)
-        code=result_code(rec.get("result"))
+        line=f"{rec.get('date','—')}  {rec.get('score','') or rec.get('teams','')}"
+        fit_text(x0+8,yy+5,line,220,13,False,INK)
+        code=result_for_team(rec,team_name) if rec else "—"
         c={"W":"#079b56","L":"#e34242","D":"#718096"}.get(code,"#718096")
         g.rounded_rectangle((x0+245,yy+2,x0+271,yy+25),5,fill=c)
         text(x0+258,yy+4,code,14,True,WHITE,"ma")
@@ -108,16 +116,31 @@ for x0,team in [(28,nameA),(324,nameB)]:
 panel(18,897,598,143,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE")
 rounded((28,942,606,1028),8,"#f7fbfe",EDGE,1)
 venue=D.get("venue_last_10_matches",[])
-text(317,951,f"{len(venue)} MATCHES AVAILABLE • 10 REQUIRED",17,True,NAVY,"ma")
-text(317,982,"Average / highest / lowest: PENDING FULL SAMPLE",14,False,INK,"ma")
-text(317,1006,"Chase / defence record: PENDING VERIFICATION",14,False,INK,"ma")
+first_innings=[]
+for item in venue[:10]:
+    scores=re.findall(r"(\\d+)(?:/\\d+)?\\s*\\(\\d+(?:\\.\\d+)?\\)",str(item.get("score") or ""))
+    if scores: first_innings.append(int(scores[0]))
+avg=round(sum(first_innings)/len(first_innings),1) if first_innings else None
+chase=defend=0
+for item in venue[:10]:
+    result=str(item.get("result") or "").casefold()
+    winner=result.split(" won")[0] if " won" in result else ""
+    sides=str(item.get("teams") or "").split(" vs ")
+    if winner and len(sides)==2:
+        if winner in sides[1].casefold(): chase+=1
+        elif winner in sides[0].casefold(): defend+=1
+text(317,951,f"{len(venue)}/10 MATCHES • AVG 1ST INNINGS {avg if avg is not None else '—'}",16,True,NAVY,"ma")
+text(317,982,f"HIGHEST {max(first_innings) if first_innings else '—'} • LOWEST {min(first_innings) if first_innings else '—'}",14,False,INK,"ma")
+text(317,1006,f"CHASE WINS {chase} • DEFENCE WINS {defend}",14,False,INK,"ma")
 # same ground panel
 panel(18,1058,598,154,"LAST 5 MATCHES ON SAME GROUND")
 for x0,team in [(28,nameA),(324,nameB)]:
     rounded((x0,1103,x0+282,1200),8,"#f7fbfe",EDGE,1)
     g.rounded_rectangle((x0,1103,x0+282,1135),6,fill=NAVY if team==nameA else TEAL)
     text(x0+141,1108,team,18,True,WHITE,"ma",True)
-    text(x0+141,1152,"NOT VERIFIED",20,True,INK,"mm")
+    same=(D.get("same_ground_last_5") or {}).get("by_team",{}).get(team,[])
+    vals=" / ".join(result_code(r.get("result")) for r in same[:5]) or "NOT VERIFIED"
+    text(x0+141,1152,vals,17,True,INK,"mm")
 
 # Player history grids
 def player_grid(x,y,w,h,title,color,team):
