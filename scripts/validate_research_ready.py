@@ -1,9 +1,22 @@
 #!/usr/bin/env python3
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
+import re
 from pathlib import Path
 
 DATA=Path("data/research.json")
+
+def venue_match_key(record):
+    """Stable fixture key across provider labels, IDs, and innings order."""
+    date=str(record.get("date") or "")
+    scores=[]
+    for part in str(record.get("score") or "").split(" vs "):
+        match=re.match(r"\s*(\d+)",part)
+        if match: scores.append(int(match.group(1)))
+    if not date or len(scores)!=2: return None
+    venue=re.sub(r"[^a-z0-9]+"," ",str(record.get("venue") or "").casefold()).strip()
+    return date,venue,tuple(sorted(scores))
+
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
@@ -40,9 +53,16 @@ def main():
     venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
-    for match in venue[:10]:
-        if not all(match.get(k) for k in ("date","teams","score","result","venue","source")):
+    venue_keys=[]
+    for record in venue[:10]:
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")):
             raise SystemExit("Report blocked: venue match record is missing a required sourced field.")
+        key=venue_match_key(record)
+        if key is None:
+            raise SystemExit("Report blocked: venue scoreline cannot be parsed into two innings totals.")
+        venue_keys.append(key)
+    if len(set(venue_keys))!=10:
+        raise SystemExit("Report blocked: venue last-ten sample contains duplicate fixtures; deduplicate source scorecards before rendering.")
     same=data.get("same_ground_last_5") or {}
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
