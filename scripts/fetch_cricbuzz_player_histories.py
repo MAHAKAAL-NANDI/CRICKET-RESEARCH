@@ -80,10 +80,16 @@ def main():
                 profile_url=profile.get("url") or f"https://www.cricbuzz.com/profiles/{pid}"
                 bat_stats=(profile.get("batting") or {}).get("t20") or {}
                 bowl_stats=(profile.get("bowling") or {}).get("t20") or {}
-                career=max(int(bat_stats.get("matches") or 0),int(bowl_stats.get("matches") or 0))
-                # A verified zero is meaningful: do not demand ten appearances from a
-                # player whose profile says they have no T20 career matches.
-                player["history_required_records"]=min(10,career)
+                # Missing T20 career fields are unknown, not a verified zero.
+                # Only lower the 10-record requirement when the profile explicitly
+                # publishes a T20 match count (including an explicit zero).
+                career_values=[x.get("matches") for x in (bat_stats,bowl_stats) if x.get("matches") is not None]
+                if career_values:
+                    career=max(int(x) for x in career_values)
+                    player["history_required_records"]=min(10,career)
+                    print(f'{player.get("name")}: profile confirms {career} T20 career matches.')
+                else:
+                    print(f'{player.get("name")}: no T20 career count published; keeping 10-record requirement.')
                 player["history_coverage_source"]=profile_url
                 by_id={}
                 for discipline,items_key in (("batting","recent_batting"),("bowling","recent_bowling")):
