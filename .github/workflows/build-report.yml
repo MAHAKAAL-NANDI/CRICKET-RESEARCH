@@ -53,42 +53,10 @@ jobs:
         run: |
           if [ -z "$APISH_API_KEY" ]; then
             echo "::notice::APISH_API_KEY is not configured; official XI remains pending."
+            echo "confirmed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python - <<'PY'
-          import json, os
-          from datetime import datetime, timezone, timedelta
-          from pathlib import Path
-          data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
-          blocked=data.get("apish_quota_blocked_at")
-          try:
-              stamp=datetime.fromisoformat(str(blocked).replace("Z","+00:00"))
-              if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
-          except ValueError:
-              stamp=datetime.min.replace(tzinfo=timezone.utc)
-          if datetime.now(timezone.utc)-stamp < timedelta(hours=6) and os.getenv("FORCE_REFRESH","").casefold()!="true":
-              match=data.get("target_match") or {}
-              key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-              xi=data.get("official_playing_xi") or {}
-              teams=xi.get("teams") or {}
-              names=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
-              valid=(str(xi.get("status","")).casefold()=="confirmed" and xi.get("target_match_key")==key
-                     and all(len(teams.get(n,[]))==11 and len(set(teams.get(n,[])))==11 for n in names))
-              with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-                  out.write("confirmed="+("true" if valid else "false")+"\n")
-              print("API.SH quota backoff active; reusing only the exact-fixture verified XI.")
-              raise SystemExit(0)
-          PY
           python scripts/poll_cricbuzz_playing_xi.py
-          if ! git diff --quiet -- data/research.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/research.json
-            git commit -m "Record XI source quota status [skip ci]"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
-          fi
       - name: Check whether full research refresh is due
         id: refresh
         if: steps.playing_xi.outputs.confirmed == 'true'
@@ -196,29 +164,62 @@ jobs:
             fi
           fi
       - name: Persist refreshed research data
-        if: steps.refresh.outputs.refresh == 'true'
+        env:
+          REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
         run: |
-          python - <<'PY'
-          import json, os
-          from datetime import datetime, timezone
-          from pathlib import Path
-          path=Path("data/research.json")
-          data=json.loads(path.read_text(encoding="utf-8"))
-          match=data.get("target_match") or {}
-          key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-          data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
-          path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-          PY
+          if [ "$REFRESH_NEEDED" = "true" ]; then
+            python - <<'PY'
+            import json
+            from datetime import datetime, timezone
+            from pathlib import Path
+            path=Path("data/research.json")
+            data=json.loads(path.read_text(encoding="utf-8"))
+            match=data.get("target_match") or {}
+            key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+            data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
+            path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+            PY
+          fi
           if git diff --quiet -- data/research.json; then
             echo "No research-data changes to persist."
             exit 0
           fi
+          git show HEAD:data/research.json > /tmp/research-base.json
+          cp data/research.json /tmp/research-local.json
+          git fetch origin main
+          git reset --hard origin/main
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          base=json.loads(Path("/tmp/research-base.json").read_text(encoding="utf-8"))
+          local=json.loads(Path("/tmp/research-local.json").read_text(encoding="utf-8"))
+          remote=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          def merge(b,l,r):
+              if l==b: return r
+              if r==b: return l
+              if isinstance(l,dict) and isinstance(r,dict):
+                  b=b if isinstance(b,dict) else {}
+                  out={}
+                  for key in set(b)|set(l)|set(r):
+                      if key not in l:
+                          if key in r: out[key]=r[key]
+                      elif key not in r:
+                          out[key]=l[key]
+                      else:
+                          out[key]=merge(b.get(key),l[key],r[key])
+                  return out
+              return l
+          merged=merge(base,local,remote)
+          Path("data/research.json").write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+          PY
+          git add data/research.json
+          if git diff --cached --quiet; then
+            echo "No merged research-data changes to commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.json
           git commit -m "Persist sourced cricket research refresh [skip ci]"
-          git fetch origin main
-          git rebase origin/main
           git push origin HEAD:main
       - name: Verify official XI and player research completeness
         id: readiness
