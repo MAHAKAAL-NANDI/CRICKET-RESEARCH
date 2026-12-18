@@ -143,10 +143,12 @@ def main():
         item=results.get(id(player))
         if not item: continue
         career,rows,url=item
-        if career is not None:
+        if career is not None and int(career)>0:
             player["history_required_records"]=min(10,int(career))
             player["career_t20_matches_verified"]=int(career)
             player["career_t20_source"]=url
+        elif career == 0:
+            print(f"{player.get('name')}: Statsguru returned zero T20 matches; keeping the ten-record gate because existing sourced rows contradict zero.")
         existing={str(x.get("match_id") or (x.get("date","")+"|"+x.get("opponent",""))):x
                   for x in (player.get("recent_matches") or [])}
         for row in rows:
