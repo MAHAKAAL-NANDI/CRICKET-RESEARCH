@@ -9959,7 +9959,6 @@
     "venue_last_10": "Cricbuzz and ESPNcricinfo ground/series scorecards, supplemented by FenStats historical T20 venue records; exact-ground/date filter and last-ten ordering.",
     "same_ground_last_5": "Cricbuzz/ESPNcricinfo scorecards plus FenStats historical T20 venue records; only completed matches at the exact ground count."
   },
-  "cricbuzz_player_history_checked_at": "2026-12-18T15:20:51.222701+00:00",
   "same_ground_last_5": {
     "verified": true,
     "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium",
@@ -10057,8 +10056,6 @@
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
     "refreshed_at": "2026-12-18T15:25:08.368700+00:00"
   },
-  "espncricinfo_history_checked_at": "2026-12-18T15:25:05.946339+00:00",
-  "espncricinfo_history_version": 3,
   "venue_last_10_source": "Cricbuzz current-series scorecards + FenStats historical ground scorecards",
   "fenstats_venue_checked_at": "2026-12-18T15:31:52.761928+00:00",
   "fenstats_venue_status": "success"
