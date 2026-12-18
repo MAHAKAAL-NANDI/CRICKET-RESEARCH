@@ -18,42 +18,46 @@
     {
       "date": "2026-12-11",
       "teams": "MI Emirates vs Sharjah Warriorz",
-      "score": "166/8 (20) vs 167/4 (19.2)",
+      "score": "166/8 (20.0) vs 167/4 (19.2)",
       "result": "Sharjah Warriorz won by 6 wickets",
       "format": "T20",
-      "competition": "ILT20 2026",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+      "competition": "International League T20",
+      "venue": "Sharjah Cricket Stadium",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1557468"
     },
     {
       "date": "2026-12-09",
       "teams": "Sharjah Warriorz vs Abu Dhabi Knight Riders",
-      "score": "183/5 (20) vs 158/5 (20)",
+      "score": "183/5 (20.0) vs 158/5 (20.0)",
       "result": "Sharjah Warriorz won by 25 runs",
       "format": "T20",
-      "competition": "ILT20 2026",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+      "competition": "International League T20",
+      "venue": "Sharjah Cricket Stadium",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1557466"
     },
     {
       "date": "2026-12-04",
       "teams": "Desert Vipers vs Sharjah Warriorz",
-      "score": "164/7 (20) vs 150/7 (20)",
+      "score": "164/7 (20.0) vs 150/7 (20.0)",
       "result": "Desert Vipers won by 14 runs",
       "format": "T20",
-      "competition": "ILT20 2026",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+      "competition": "International League T20",
+      "venue": "Sharjah Cricket Stadium",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1557460"
     },
     {
       "date": "2026-12-01",
       "teams": "Gulf Giants vs Sharjah Warriorz",
-      "score": "203/6 (20) vs 153/9 (20)",
+      "score": "203/6 (20.0) vs 153/9 (20.0)",
       "result": "Gulf Giants won by 50 runs",
       "format": "T20",
-      "competition": "ILT20 2026",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+      "competition": "International League T20",
+      "venue": "Sharjah Cricket Stadium",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1557456"
     },
     {
       "date": "2026-11-27",
@@ -78,16 +82,6 @@
     },
     {
       "date": "2026-11-23",
-      "teams": "Sharjah Warriorz vs Desert Vipers",
-      "score": "166 (20) vs 167/4 (17.3)",
-      "result": "Desert Vipers won by 6 wickets",
-      "format": "T20",
-      "competition": "ILT20 2026",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
-    },
-    {
-      "date": "2026-11-23",
       "teams": "WAR Warriorz vs VIP Vipers",
       "score": "166 (20.0) vs 167/4 (17.3)",
       "result": "Vipers won by 6 wickets",
@@ -99,16 +93,6 @@
     },
     {
       "date": "2026-11-22",
-      "teams": "Gulf Giants vs Sharjah Warriorz",
-      "score": "168/8 (20) vs 161/7 (20)",
-      "result": "Gulf Giants won by 7 runs",
-      "format": "T20",
-      "competition": "ILT20 2026",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
-    },
-    {
-      "date": "2026-11-22",
       "teams": "GG Gulf Giants vs WAR Warriorz",
       "score": "168/8 (20.0) vs 161/7 (20.0)",
       "result": "Gulf Giants won by 7 runs",
@@ -117,6 +101,28 @@
       "competition": "T20 matches at venue",
       "source": "https://fenstats.in/venue/sharjah-cricket-stadium",
       "match_id": "fenstats:2026-11-22:GG Gulf Giants vs WAR Warriorz"
+    },
+    {
+      "date": "2026-11-01",
+      "teams": "ZIM Zimbabwe vs AFG Afghanistan",
+      "score": "79 (14.3) vs 81/3 (8.1)",
+      "result": "Afghanistan won by 7 wickets",
+      "venue": "Sharjah Cricket Stadium, Sharjah, UAE",
+      "format": "T20",
+      "competition": "T20 matches at venue",
+      "source": "https://fenstats.in/venue/sharjah-cricket-stadium",
+      "match_id": "fenstats:2026-11-01:ZIM Zimbabwe vs AFG Afghanistan"
+    },
+    {
+      "date": "2026-10-29",
+      "teams": "AFG Afghanistan vs ZIM Zimbabwe",
+      "score": "221/7 (20.0) vs 202/5 (20.0)",
+      "result": "Afghanistan won by 19 runs",
+      "venue": "Sharjah Cricket Stadium, Sharjah, UAE",
+      "format": "T20",
+      "competition": "T20 matches at venue",
+      "source": "https://fenstats.in/venue/sharjah-cricket-stadium",
+      "match_id": "fenstats:2026-10-29:AFG Afghanistan vs ZIM Zimbabwe"
     }
   ],
   "teams": [
@@ -1854,7 +1860,8 @@
                 "runs": 21,
                 "wickets": 4,
                 "economy": 5.2
-              }
+              },
+              "match_id": "1557473"
             },
             {
               "date": "2026-12-13",
@@ -1876,7 +1883,8 @@
                 "runs": 20,
                 "wickets": 0,
                 "economy": 5
-              }
+              },
+              "match_id": "1557471"
             },
             {
               "date": "2026-12-10",
@@ -1898,7 +1906,8 @@
                 "runs": 37,
                 "wickets": 0,
                 "economy": 9.2
-              }
+              },
+              "match_id": "1557467"
             },
             {
               "date": "2026-12-07",
@@ -1920,6 +1929,41 @@
                 "runs": 17,
                 "wickets": 3,
                 "economy": 4.2
+              },
+              "match_id": "1557464"
+            },
+            {
+              "date": "2025-01-19",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1462184",
+              "batting": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 1,
+                "economy": 9.0
+              }
+            },
+            {
+              "date": "2025-01-18",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/ilt_json.zip",
+              "match_id": "1462182",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 1,
+                "economy": 8.0
               }
             }
           ],
@@ -4620,8 +4664,8 @@
     },
     "retrieval_provider": "API.SH Cricbuzz squads endpoint; official Cricbuzz playing_xi arrays"
   },
-  "cricsheet_history_checked_at": "2026-12-18T15:25:08.317359+00:00",
-  "cricsheet_archives_checked": 0,
+  "cricsheet_history_checked_at": "2026-12-18T15:37:57.941784+00:00",
+  "cricsheet_archives_checked": 12,
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
   },
@@ -9961,62 +10005,62 @@
   },
   "same_ground_last_5": {
     "verified": true,
-    "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium",
+    "source": "Cricsheet exact-ground T20 ball-by-ball archives",
     "matches": [
       {
         "date": "2026-12-11",
         "teams": "MI Emirates vs Sharjah Warriorz",
-        "score": "166/8 (20) vs 167/4 (19.2)",
-        "result": "Sharjah Warriorz won by 6 wkts",
-        "venue": "Sharjah Cricket Stadium Sharjah",
+        "score": "166/8 (20.0) vs 167/4 (19.2)",
+        "result": "Sharjah Warriorz won by 6 wickets",
         "format": "T20",
-        "competition": "International League T20 2026",
-        "source": "https://www.cricbuzz.com/live-cricket-scores/175420/mie-vs-sw-26th-match-international-league-t20-2026",
-        "match_id": "175420"
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557468"
       },
       {
         "date": "2026-12-09",
         "teams": "Sharjah Warriorz vs Abu Dhabi Knight Riders",
-        "score": "183/5 (20) vs 158/5 (20)",
+        "score": "183/5 (20.0) vs 158/5 (20.0)",
         "result": "Sharjah Warriorz won by 25 runs",
-        "venue": "Sharjah Cricket Stadium Sharjah",
         "format": "T20",
-        "competition": "International League T20 2026",
-        "source": "https://www.cricbuzz.com/live-cricket-scores/175410/sw-vs-adkr-24th-match-international-league-t20-2026",
-        "match_id": "175410"
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557466"
       },
       {
         "date": "2026-12-04",
         "teams": "Desert Vipers vs Sharjah Warriorz",
-        "score": "164/7 (20) vs 150/7 (20)",
+        "score": "164/7 (20.0) vs 150/7 (20.0)",
         "result": "Desert Vipers won by 14 runs",
-        "venue": "Sharjah Cricket Stadium Sharjah",
         "format": "T20",
-        "competition": "International League T20 2026",
-        "source": "https://www.cricbuzz.com/live-cricket-scores/175370/dv-vs-sw-18th-match-international-league-t20-2026",
-        "match_id": "175370"
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557460"
       },
       {
         "date": "2026-12-01",
         "teams": "Gulf Giants vs Sharjah Warriorz",
-        "score": "203/6 (20) vs 153/9 (20)",
+        "score": "203/6 (20.0) vs 153/9 (20.0)",
         "result": "Gulf Giants won by 50 runs",
-        "venue": "Sharjah Cricket Stadium Sharjah",
         "format": "T20",
-        "competition": "International League T20 2026",
-        "source": "https://www.cricbuzz.com/live-cricket-scores/175330/gg-vs-sw-14th-match-international-league-t20-2026",
-        "match_id": "175330"
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557456"
       },
       {
         "date": "2026-11-27",
         "teams": "Dubai Capitals vs Sharjah Warriorz",
-        "score": "126/10 (19.4) vs 130/3 (13)",
-        "result": "Sharjah Warriorz won by 7 wkts",
-        "venue": "Sharjah Cricket Stadium Sharjah",
+        "score": "126/10 (19.4) vs 130/3 (13.0)",
+        "result": "Sharjah Warriorz won by 7 wickets",
         "format": "T20",
-        "competition": "International League T20 2026",
-        "source": "https://www.cricbuzz.com/live-cricket-scores/175283/dcp-vs-sw-8th-match-international-league-t20-2026",
-        "match_id": "175283"
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557450"
       }
     ],
     "by_team": {
@@ -10024,18 +10068,42 @@
         {
           "date": "2026-12-01",
           "opponent": "Sharjah Warriorz",
-          "score": "203/6 (20)",
-          "opponent_score": "153/9 (20)",
+          "score": "203/6 (20.0)",
+          "opponent_score": "153/9 (20.0)",
           "result": "Won",
-          "source": "https://www.cricbuzz.com/live-cricket-scores/175330/gg-vs-sw-14th-match-international-league-t20-2026"
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
         },
         {
           "date": "2026-11-22",
           "opponent": "Sharjah Warriorz",
-          "score": "168/8 (20)",
-          "opponent_score": "161/7 (20)",
+          "score": "168/8 (20.0)",
+          "opponent_score": "161/7 (20.0)",
           "result": "Won",
-          "source": "https://www.cricbuzz.com/live-cricket-scores/175237/gg-vs-sw-2nd-match-international-league-t20-2026"
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-12-15",
+          "opponent": "Sharjah Warriorz",
+          "score": "163/9 (20.0)",
+          "opponent_score": "174/6 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-26",
+          "opponent": "Sharjah Warriorz",
+          "score": "172/4 (19.3)",
+          "opponent_score": "171/6 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-18",
+          "opponent": "Dubai Capitals",
+          "score": "168/4 (18.1)",
+          "opponent_score": "165/7 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
         }
       ],
       "Dubai Capitals": [
@@ -10043,9 +10111,41 @@
           "date": "2026-11-27",
           "opponent": "Sharjah Warriorz",
           "score": "126/10 (19.4)",
-          "opponent_score": "130/3 (13)",
+          "opponent_score": "130/3 (13.0)",
           "result": "Lost",
-          "source": "https://www.cricbuzz.com/live-cricket-scores/175283/dcp-vs-sw-8th-match-international-league-t20-2026"
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-02-03",
+          "opponent": "Desert Vipers",
+          "score": "138/1 (17.1)",
+          "opponent_score": "137/10 (19.4)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-18",
+          "opponent": "Gulf Giants",
+          "score": "165/7 (20.0)",
+          "opponent_score": "168/4 (18.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-17",
+          "opponent": "Sharjah Warriorz",
+          "score": "201/5 (20.0)",
+          "opponent_score": "202/5 (18.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2024-02-15",
+          "opponent": "Gulf Giants",
+          "score": "139/1 (15.5)",
+          "opponent_score": "138/6 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
         }
       ]
     }
@@ -10054,9 +10154,10 @@
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "research_refresh": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T15:25:08.368700+00:00"
+    "refreshed_at": "2026-12-18T15:38:00.918032+00:00"
   },
   "venue_last_10_source": "Cricbuzz current-series scorecards + FenStats historical ground scorecards",
-  "fenstats_venue_checked_at": "2026-12-18T15:31:52.761928+00:00",
-  "fenstats_venue_status": "success"
+  "fenstats_venue_checked_at": "2026-12-18T15:38:00.846780+00:00",
+  "fenstats_venue_status": "success",
+  "fenstats_venue_version": 3
 }
