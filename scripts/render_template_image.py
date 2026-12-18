@@ -116,25 +116,28 @@ seen_scores=set()
 for r in venue:
     p=str(r.get("score","")).split(" vs ")
     if len(p)!=2: continue
-    key=(r.get("date"),r.get("teams"),r.get("score"))
-    if key in seen_scores: continue
-    seen_scores.add(key)
     nums=[]
     for part in p:
         m=re.match(r"\\s*(\\d+)",part)
         if m: nums.append(int(m.group(1)))
-    if len(nums)==2:pairs.append(nums)
-all_scores=[n for p in pairs for n in p]
-avg1=round(sum(p[0] for p in pairs)/len(pairs)) if pairs else "—"
-avg2=round(sum(p[1] for p in pairs)/len(pairs)) if pairs else "—"
+    venue_key=(str(r.get("date") or ""),tuple(sorted(nums))) if len(nums)==2 else None
+    if venue_key is None or venue_key in seen_scores: continue
+    seen_scores.add(venue_key)
+    if len(nums)==2:pairs.append((nums,r))
+all_scores=[n for score_pair,_record in pairs for n in score_pair]
+avg1=round(sum(pair[0] for pair,_record in pairs)/len(pairs)) if pairs else "—"
+avg2=round(sum(pair[1] for pair,_record in pairs)/len(pairs)) if pairs else "—"
 metrics=[("AVG 1ST INNINGS",avg1),("AVG 2ND INNINGS",avg2),("HIGHEST",max(all_scores) if all_scores else "—"),("LOWEST",min(all_scores) if all_scores else "—")]
 for i,(label,val) in enumerate(metrics):
     x=LX+i*(LW//4); w=LW//4
     cell(x,244,w,36,f"{val}\\n{label}",True,PALE,"center",8)
 # Chase / defend and venue sample count
-cell(LX,280,LW//3,25,f"{len(pairs)}\\nVENUE SAMPLE",True,WHITE,"center",7)
-cell(LX+LW//3,280,LW//3,25,"Source-verified\\nCHASING / DEFENDING",True,WHITE,"center",6)
-cell(LX+2*(LW//3),280,LW-2*(LW//3),25,"See match logs\\nCHASE / DEFENCE",True,WHITE,"center",6)
+chasing_wins=sum(1 for _pair,record in pairs if "won by wicket" in str(record.get("result") or "").casefold())
+defended_wins=sum(1 for _pair,record in pairs if "won by run" in str(record.get("result") or "").casefold())
+unknown_results=len(pairs)-chasing_wins-defended_wins
+cell(LX,280,LW//3,25,f"{len(pairs)}\\nUNIQUE VENUE SAMPLE",True,WHITE,"center",7)
+cell(LX+LW//3,280,LW//3,25,f"CHASE WINS: {chasing_wins}\\nDEFENDED: {defended_wins}",True,WHITE,"center",6)
+cell(LX+2*(LW//3),280,LW-2*(LW//3),25,f"OTHER / NR: {unknown_results}\\nRESULTS SOURCE-CHECKED",True,WHITE,"center",6)
 
 panel_title(LX,310,LW,"LAST 5 SAME-GROUND MATCHES")
 cell(LX,326,44,15,"MATCH",True,NAVY,"center",6,WHITE)
