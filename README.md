@@ -1,5 +1,46 @@
 # NANDI Research — Cricket Match Preparation
 
+## Mandatory Telegram alert format — non-negotiable
+
+**Every match alert sent by this repository MUST use the exact square “CRICKET MATCH ANALYSIS & PRE-MATCH STATS” visual template supplied by the repository owner. This is a mandatory output contract, not a style suggestion. No other alert format is permitted.**
+
+The generated Telegram alert image must preserve the reference template's two-column composition, header/subtitle, panel order, colours, borders, typography hierarchy, spacing, and compact table structure. Only match-specific content may change.
+
+### Required sections — all must appear in every report
+
+1. **LAST 5 HEAD TO HEAD** — Team A and Team B displayed side by side, with score and W/L result indicators.
+2. **LAST 5 MATCHES (OVERALL FORM)** — Team A vs Other and Team B vs Other, side by side, with score and W/L indicators.
+3. **LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE** — both teams' venue sample panels, including average first-innings score, average second-innings score, highest score, lowest score, highest successful chase, and lowest successful defence. These metrics must be calculated from the same ten most recent completed matches at the exact target ground before the fixture.
+4. **LAST 5 MATCHES ON SAME GROUND** — both teams displayed side by side.
+5. **TEAM A (PLAYERS) (11) - ACCORDING (BEST TO NEXT)** — exactly the official 11 players, in the required best-to-next order.
+6. **TEAM B (PLAYERS) (11) - ACCORDING (BEST TO NEXT)** — exactly the official 11 players, in the required best-to-next order.
+
+### Mandatory player-table structure
+
+- Each team table must contain exactly 11 player entries — no extra names and no missing players.
+- Preserve the numbered columns **1 through 11**.
+- Every player must occupy exactly two subrows: **BAT** and **BALL**.
+- Preserve the **PLAYER** and **TYPE** columns and the reference table's alignment and compact grid.
+- Use the official, verified playing XI only. Do not fill a table with probable, placeholder, bench, substitute, or unconfirmed players.
+
+### Fail-closed Telegram delivery gate
+
+The Telegram send step MUST be blocked unless all of the following checks pass:
+
+- The target fixture, date, venue, and teams are verified and the match has not passed its scheduled start time.
+- Both official playing XIs are confirmed and contain exactly 11 unique players each.
+- All six report sections above are present and populated from verified source data. Unknown values must be marked unavailable/left blank as appropriate; never estimate or fabricate statistics.
+- The rendered image matches the approved square reference layout and includes both complete 11-player tables.
+- The report belongs to the current target fixture; stale reports and previously generated images for another fixture must never be sent.
+
+If any check fails, **do not send a partial, text-only, alternative-layout, placeholder, or stale Telegram alert**. Report the failure in the workflow logs and wait for corrected/verified data. A successful workflow run by itself does not prove that Telegram delivery succeeded; delivery must be confirmed by the Telegram send step.
+
+### Implementation status note
+
+This README defines the required alert contract. The repository's existing Excel workbook build is a separate output and does not, by itself, satisfy this Telegram image-alert requirement. Do not describe the Telegram format as enforced or operational until the renderer, validation gate, and Telegram delivery workflow have all been implemented and successfully tested against the approved reference image.
+
+---
+
 This project builds **one consolidated Excel workbook with one comparison worksheet** for the complete match research setup.
 
 ## Single-sheet report
