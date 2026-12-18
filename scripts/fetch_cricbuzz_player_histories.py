@@ -49,7 +49,7 @@ def parse_date(value):
 
 def record_from_item(item, discipline, profile_url=""):
     fmt=str(item.get("format") or "T20").upper()
-    if fmt not in ("T20","T20I","IPL","ILT20","BBL","CPL","PSL","SA20","HUNDRED"):
+    if fmt not in ("T20","T20I","IPL","ILT20","BBL","CPL","PSL","SA20","HUNDRED","WPL"):
         return None
     date=parse_date(item.get("date"))
     mid=str(item.get("match_id") or "")
