@@ -49,9 +49,15 @@ def main():
         prior=data.get("official_playing_xi") or {}
         prior_teams=prior.get("teams") or {}
         target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-        valid=(str(prior.get("status","")).casefold()=="confirmed" and prior.get("target_match_key")==target_key
-               and all(len(prior_teams.get(team,[]))==11 and len(set(norm(x) for x in prior_teams.get(team,[])))==11
-                       for team in (match.get("team_1"),match.get("team_2"))))
+        valid = (
+            str(prior.get("status","")).casefold()=="confirmed"
+            and prior.get("target_match_key")==target_key
+            and all(
+                len(prior_teams.get(team,[]))==11
+                and len(set(norm(x) for x in prior_teams.get(team,[])))==11
+                for team in (match.get("team_1"),match.get("team_2"))
+            )
+        )
         print("API.SH quota backoff active; skipping paid XI request.")
         set_output("confirmed","true" if valid else "false")
         return
