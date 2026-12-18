@@ -11,6 +11,11 @@ from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_m
 
 
 class ResearchDedupTests(unittest.TestCase):
+    def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self):
+        self.assertTrue(is_t20_match({"match_type":"T20","gender":"male"}))
+        self.assertFalse(is_t20_match({"match_type":"ODI","gender":"male"}))
+        self.assertFalse(is_t20_match({"match_type":"T20","gender":"female"}))
+
     def test_player_history_collapses_same_date_opponent_and_merges_missing_stats(self):
         records=[
             {"date":"2026-12-10","opponent":"Dubai Capitals","batting":{"runs":18,"balls":12},"bowling":{},"source":"scorecard-a"},
