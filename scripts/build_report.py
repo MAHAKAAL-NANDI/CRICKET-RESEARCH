@@ -122,6 +122,35 @@ def main():
         for name in (live_state.get("dismissed_players", []) if apply_dismissals else [])
         if normalize_player_name(name)
     }
+
+    # Keep the full researched squad visible until ten minutes before kickoff.
+    # At cutoff, narrow to the exact saved official XI for this fixture; never
+    # substitute predicted lineups or an XI belonging to another match.
+    xi = data.get("official_playing_xi") or {}
+    match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+    cutoff_reached = False
+    try:
+        cutoff_reached = local_now >= start - timedelta(minutes=10)
+    except NameError:
+        cutoff_reached = False
+    xi_is_verified = (
+        str(xi.get("status", "")).casefold() == "confirmed"
+        and xi.get("target_match_key") == match_key
+        and all(len(xi.get("teams", {}).get(str(t.get("name") or ""), [])) == 11
+                for t in teams[:2])
+    )
+    if cutoff_reached and xi_is_verified:
+        xi_names = {
+            str(t.get("name") or ""): {normalize_player_name(n) for n in xi.get("teams", {}).get(str(t.get("name") or ""), [])}
+            for t in teams[:2]
+        }
+        for team in teams[:2]:
+            team_name = str(team.get("name") or "")
+            team["players"] = [p for p in team.get("players", [])
+                               if normalize_player_name(p.get("name")) in xi_names.get(team_name, set())]
+    elif cutoff_reached:
+        print("10-minute cutoff reached but official XI is not verified; retaining squad and withholding XI-only status.")
+
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
     while len(teams) < 2:
         teams.append({"name": f"Team {len(teams)+1}", "players": []})
