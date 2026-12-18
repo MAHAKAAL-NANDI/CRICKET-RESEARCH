@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
 from fetch_cricsheet_histories import parse_h2h_match
+from fetch_espncricinfo_statsguru_direct import PlayerSearchParser
 
 
 class ResearchDedupTests(unittest.TestCase):
@@ -20,6 +21,11 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertEqual(len(result),2)
         self.assertEqual(result[0]["batting"]["runs"],18)
         self.assertEqual(result[0]["bowling"]["wickets"],1)
+
+    def test_statsguru_player_search_parser_extracts_exact_profile_id(self):
+        parser=PlayerSearchParser()
+        parser.feed('<a href="/ci/engine/player/123456.html">Ibrahim Zadran</a>')
+        self.assertEqual(parser.anchors,[{"id":"123456","name":"Ibrahim Zadran"}])
 
     def test_h2h_collector_returns_exact_target_pair_and_sourced_score(self):
         payload={
