@@ -36,7 +36,7 @@
     "last_updated": "2026-12-18T15:57:40.458716+00:00",
     "source": "Cricbuzz public match-centre scorecard 175473"
   },
-  "cricsheet_history_checked_at": "2026-12-18T20:33:03.428253+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T20:50:33.433979+00:00",
   "archive_previous_target": {
     "target_match": {
       "team_1": "MI Emirates",
@@ -5344,10 +5344,209 @@
   },
   "cricsheet_archives_checked": 1,
   "same_ground_last_5": {
-    "verified": false,
-    "matches": []
+    "verified": true,
+    "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+    "matches": [
+      {
+        "date": "2024-01-08",
+        "teams": "Sydney Thunder vs Perth Scorchers",
+        "score": "137/8 (20.0) vs 140/3 (19.1)",
+        "result": "Perth Scorchers won by 7 wickets",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Sydney Showground Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1386123"
+      },
+      {
+        "date": "2023-12-30",
+        "teams": "Sydney Thunder vs Sydney Sixers",
+        "score": "151/7 (20.0) vs 34/1 (4.0)",
+        "result": "no result",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Sydney Showground Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1386112"
+      },
+      {
+        "date": "2023-01-27",
+        "teams": "Brisbane Heat vs Sydney Thunder",
+        "score": "203/5 (20.0) vs 52/1 (6.5)",
+        "result": "Brisbane Heat won by 8 runs",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Sydney Showground Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1324680"
+      },
+      {
+        "date": "2023-01-13",
+        "teams": "Sydney Thunder vs Perth Scorchers",
+        "score": "111/10 (19.0) vs 112/1 (12.5)",
+        "result": "Perth Scorchers won by 9 wickets",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Sydney Showground Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1324662"
+      },
+      {
+        "date": "2023-01-08",
+        "teams": "Sydney Thunder vs Sydney Sixers",
+        "score": "133/8 (20.0) vs 134/3 (16.2)",
+        "result": "Sydney Sixers won by 7 wickets",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Sydney Showground Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1324657"
+      }
+    ],
+    "by_team": {
+      "Sydney Thunder": [
+        {
+          "date": "2024-01-08",
+          "opponent": "Perth Scorchers",
+          "score": "137/8 (20.0)",
+          "opponent_score": "140/3 (19.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2023-12-30",
+          "opponent": "Sydney Sixers",
+          "score": "151/7 (20.0)",
+          "opponent_score": "34/1 (4.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2023-01-27",
+          "opponent": "Brisbane Heat",
+          "score": "52/1 (6.5)",
+          "opponent_score": "203/5 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2023-01-13",
+          "opponent": "Perth Scorchers",
+          "score": "111/10 (19.0)",
+          "opponent_score": "112/1 (12.5)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2023-01-08",
+          "opponent": "Sydney Sixers",
+          "score": "133/8 (20.0)",
+          "opponent_score": "134/3 (16.2)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        }
+      ],
+      "Sydney Sixers": [
+        {
+          "date": "2023-12-30",
+          "opponent": "Sydney Thunder",
+          "score": "34/1 (4.0)",
+          "opponent_score": "151/7 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2023-01-08",
+          "opponent": "Sydney Thunder",
+          "score": "134/3 (16.2)",
+          "opponent_score": "133/8 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2021-12-26",
+          "opponent": "Sydney Thunder",
+          "score": "168/4 (16.0)",
+          "opponent_score": "142/10 (15.1)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2020-01-18",
+          "opponent": "Sydney Thunder",
+          "score": "76/10 (15.5)",
+          "opponent_score": "28/2 (5.3)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2018-12-24",
+          "opponent": "Sydney Thunder",
+          "score": "148/9 (20.0)",
+          "opponent_score": "169/9 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        }
+      ]
+    }
   },
-  "h2h_last_5": [],
+  "h2h_last_5": [
+    {
+      "date": "2026-01-16",
+      "teams": "Sydney Thunder vs Sydney Sixers",
+      "score": "189/6 (20.0) vs 191/5 (17.2)",
+      "result": "Sydney Sixers won by 5 wickets",
+      "venue": "Sydney Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493274"
+    },
+    {
+      "date": "2025-12-20",
+      "teams": "Sydney Sixers vs Sydney Thunder",
+      "score": "198/5 (20.0) vs 151/10 (19.1)",
+      "result": "Sydney Sixers won by 47 runs",
+      "venue": "ENGIE Stadium, Sydney",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493244"
+    },
+    {
+      "date": "2025-01-24",
+      "teams": "Sydney Sixers vs Sydney Thunder",
+      "score": "151/7 (20.0) vs 157/6 (18.5)",
+      "result": "Sydney Thunder won by 4 wickets",
+      "venue": "Sydney Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443099"
+    },
+    {
+      "date": "2024-12-21",
+      "teams": "Sydney Thunder vs Sydney Sixers",
+      "score": "163/5 (20.0) vs 164/5 (20.0)",
+      "result": "Sydney Sixers won by 5 wickets",
+      "venue": "ENGIE Stadium, Sydney",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443064"
+    },
+    {
+      "date": "2024-01-12",
+      "teams": "Sydney Sixers vs Sydney Thunder",
+      "score": "151/7 (20.0) vs 132/10 (19.5)",
+      "result": "Sydney Sixers won by 19 runs",
+      "venue": "Sydney Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1386127"
+    }
+  ],
   "research_source_map": {
     "official_playing_xi": "Official ILT20/team announcements first; cross-check the Cricbuzz or ESPNcricinfo match centre. Require an explicit announced Playing XI for both teams.",
     "player_career_and_recent_form": "Cricsheet T20 ball-by-ball archive plus verified Cricbuzz/ESPNcricinfo scorecards and player statistics pages.",
@@ -5367,11 +5566,122 @@
   },
   "research_refresh": {
     "target_match_key": "Sydney Thunder|Sydney Sixers|2026-12-19",
-    "refreshed_at": ""
+    "refreshed_at": "2026-12-18T20:50:34.765143+00:00"
   },
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "fenstats_venue_version": 3,
-  "venue_last_10_matches": [],
+  "venue_last_10_matches": [
+    {
+      "date": "2024-01-08",
+      "teams": "Sydney Thunder vs Perth Scorchers",
+      "score": "137/8 (20.0) vs 140/3 (19.1)",
+      "result": "Perth Scorchers won by 7 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1386123"
+    },
+    {
+      "date": "2023-12-30",
+      "teams": "Sydney Thunder vs Sydney Sixers",
+      "score": "151/7 (20.0) vs 34/1 (4.0)",
+      "result": "no result",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1386112"
+    },
+    {
+      "date": "2023-01-27",
+      "teams": "Brisbane Heat vs Sydney Thunder",
+      "score": "203/5 (20.0) vs 52/1 (6.5)",
+      "result": "Brisbane Heat won by 8 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324680"
+    },
+    {
+      "date": "2023-01-13",
+      "teams": "Sydney Thunder vs Perth Scorchers",
+      "score": "111/10 (19.0) vs 112/1 (12.5)",
+      "result": "Perth Scorchers won by 9 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324662"
+    },
+    {
+      "date": "2023-01-08",
+      "teams": "Sydney Thunder vs Sydney Sixers",
+      "score": "133/8 (20.0) vs 134/3 (16.2)",
+      "result": "Sydney Sixers won by 7 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324657"
+    },
+    {
+      "date": "2022-12-27",
+      "teams": "Brisbane Heat vs Sydney Thunder",
+      "score": "121/6 (20.0) vs 124/0 (11.4)",
+      "result": "Sydney Thunder won by 10 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324640"
+    },
+    {
+      "date": "2022-12-16",
+      "teams": "Adelaide Strikers vs Sydney Thunder",
+      "score": "139/9 (20.0) vs 15/10 (5.5)",
+      "result": "Adelaide Strikers won by 124 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324628"
+    },
+    {
+      "date": "2022-01-02",
+      "teams": "Sydney Thunder vs Adelaide Strikers",
+      "score": "172/7 (20.0) vs 144/10 (19.1)",
+      "result": "Sydney Thunder won by 28 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1269669"
+    },
+    {
+      "date": "2021-12-26",
+      "teams": "Sydney Sixers vs Sydney Thunder",
+      "score": "168/4 (16.0) vs 142/10 (15.1)",
+      "result": "Sydney Sixers won by 30 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1269657"
+    },
+    {
+      "date": "2021-12-12",
+      "teams": "Sydney Thunder vs Melbourne Stars",
+      "score": "151/5 (20.0) vs 155/4 (17.1)",
+      "result": "Melbourne Stars won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Showground Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1269647"
+    }
+  ],
   "cricsheet_history_version": 7,
   "team_last_5": [],
   "espncricinfo_direct_version": 12,
@@ -5412,7 +5722,7 @@
     ],
     "cricbuzz_series_id": 12048
   },
-  "fenstats_venue_checked_at": "2026-12-18T20:33:10.414198+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T20:50:34.698959+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
@@ -5448,5 +5758,5 @@
     ],
     "needs_refresh_to_replenish": true
   },
-  "fenstats_venue_status": "success"
+  "fenstats_venue_status": "unavailable"
 }
