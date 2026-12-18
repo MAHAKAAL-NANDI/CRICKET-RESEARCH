@@ -221,7 +221,7 @@ def main():
         return 0
 
     last_check = data.get("cricsheet_history_checked_at")
-    if last_check:
+    if last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
