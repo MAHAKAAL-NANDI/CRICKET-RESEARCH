@@ -173,6 +173,7 @@ def main():
         player["history_source"]="ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet"
         added+=len(rows)
     data["espncricinfo_history_checked_at"]=datetime.now().astimezone().isoformat()
+    data["espncricinfo_history_version"]=2
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"ESPNcricinfo fallback merged {added} match rows across {len(results)} players.")
 
