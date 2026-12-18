@@ -2,7 +2,7 @@
 """Fetch official Playing XI from API.SH's documented Cricbuzz squads endpoint."""
 import json, os, re, sys, urllib.parse, urllib.request
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
@@ -39,6 +39,22 @@ def main():
     match_id=os.getenv("CRICBUZZ_MATCH_ID","").strip() or str(match.get("cricbuzz_match_id","")).strip()
     if not re.fullmatch(r"\d{4,}",match_id):
         raise SystemExit("Invalid/missing Cricbuzz match ID.")
+    blocked=data.get("apish_quota_blocked_at")
+    try:
+        blocked_at=datetime.fromisoformat(str(blocked).replace("Z","+00:00")) if blocked else None
+        if blocked_at and blocked_at.tzinfo is None: blocked_at=blocked_at.replace(tzinfo=timezone.utc)
+    except ValueError:
+        blocked_at=None
+    if blocked_at and datetime.now(timezone.utc)-blocked_at<timedelta(hours=6) and os.getenv("FORCE_REFRESH","").casefold()!="true":
+        prior=data.get("official_playing_xi") or {}
+        prior_teams=prior.get("teams") or {}
+        target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+        valid=(str(prior.get("status","")).casefold()=="confirmed" and prior.get("target_match_key")==target_key
+               and all(len(prior_teams.get(team,[]))==11 and len(set(norm(x) for x in prior_teams.get(team,[])))==11
+                       for team in (match.get("team_1"),match.get("team_2")))
+        print("API.SH quota backoff active; skipping paid XI request.")
+        set_output("confirmed","true" if valid else "false")
+        return
     payload=api_get({"match_id":match_id})
     api_teams=payload.get("teams") or []
     xi={}
