@@ -5455,7 +5455,7 @@
   "fenstats_venue_version": 3,
   "research_refresh": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T15:41:50.129970+00:00"
+    "refreshed_at": "2026-12-18T15:42:56.339088+00:00"
   },
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "live_state": {
@@ -5483,8 +5483,8 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "espncricinfo_direct_checked_at": "2026-12-18T15:41:47.556377+00:00",
-  "fenstats_venue_checked_at": "2026-12-18T15:41:50.068692+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-18T15:42:53.702579+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T15:42:56.286156+00:00",
   "sources": {
     "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
     "official_league_results": "https://www.ilt20.ae/match-center/",
@@ -9984,7 +9984,7 @@
     "venue_id": 140,
     "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium"
   },
-  "cricsheet_history_checked_at": "2026-12-18T15:41:47.066728+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T15:42:53.151253+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "official_playing_xi": {
     "status": "confirmed",
@@ -10163,5 +10163,5 @@
       "match_id": "fenstats:2026-11-22:GG Gulf Giants vs WAR Warriorz"
     }
   ],
-  "espncricinfo_direct_version": 2
+  "espncricinfo_direct_version": 3
 }
