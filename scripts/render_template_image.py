@@ -122,14 +122,32 @@ def innings_scores(records):
             if m: vals.append(int(m.group(1)))
     return vals
 scores=innings_scores(venue)
-first=[]
+first=[]; second=[]
 for r in venue:
-    m=re.match(r"\s*(\d+)",str(r.get("score","")))
-    if m:first.append(int(m.group(1)))
+    pair=str(r.get("score","")).split(" vs ")
+    nums=[]
+    for part in pair:
+        m=re.match(r"\s*(\d+)",part)
+        if m: nums.append(int(m.group(1)))
+    if len(nums)==2: first.append(nums[0]); second.append(nums[1])
 avg1=round(sum(first)/len(first),1) if first else "—"
-txt(48,615,f"AVG 1ST: {avg1}   AVG 2ND: {round(sum(scores[len(first):])/max(1,len(scores)-len(first)),1) if len(scores)>len(first) else '—'}",11,True,NAVY)
+avg2=round(sum(second)/len(second),1) if second else "—"
+high_chase=[]; low_defence=[]
+for r in venue:
+    result=str(r.get("result","")).casefold()
+    pair=str(r.get("score","")).split(" vs ")
+    nums=[]
+    for part in pair:
+        m=re.match(r"\s*(\d+)",part)
+        if m: nums.append(int(m.group(1)))
+    if len(nums)==2 and "won by" in result:
+        if "wicket" in result:
+            high_chase.append(max(nums))
+        elif "run" in result:
+            low_defence.append(min(nums))
+txt(48,615,f"AVG 1ST: {avg1}   AVG 2ND: {avg2}",11,True,NAVY)
 txt(48,635,f"HIGHEST: {max(scores) if scores else '—'}   LOWEST: {min(scores) if scores else '—'}",11,True,NAVY)
-txt(48,654,f"VENUE SAMPLE: {len(venue)}/10   •   CHASE / DEFENCE: SEE SCORES & RESULTS",10,False,MUTED)
+txt(48,654,f"H. CHASE: {max(high_chase) if high_chase else '—'}   L. DEFENCE: {min(low_defence) if low_defence else '—'}",10,True,NAVY)
 # 4. Same ground
 panel(LX,690,LW,148,"LAST 5 MATCHES ON SAME GROUND")
 subhead(x1,736,cw,f'{A["name"]} vs OTHER',NAVY); subhead(x2,736,cw,f'{B["name"]} vs OTHER',BLUE)
