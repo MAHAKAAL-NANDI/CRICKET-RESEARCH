@@ -109,7 +109,7 @@ jobs:
           h2h_keys=[h2h_key(row) for row in h2h_rows[:5]]
           h2h_incomplete=len(h2h_rows) < 5 or None in h2h_keys or len(set(h2h_keys)) < 5
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete
-          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (not direct_checked) or (direct_version != 5)
+          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (not direct_checked) or (direct_version != 6)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
