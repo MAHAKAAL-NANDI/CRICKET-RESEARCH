@@ -162,6 +162,7 @@ def main():
         player["recent_matches"]=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
         player["history_source"]="ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet"
         added+=len(rows)
+    data["espncricinfo_history_checked_at"]=datetime.now().astimezone().isoformat()
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"ESPNcricinfo fallback merged {added} match rows across {len(results)} players.")
 
