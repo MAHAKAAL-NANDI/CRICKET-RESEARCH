@@ -118,6 +118,10 @@ if __name__=="__main__":
         # only an already confirmed XI tied to this exact fixture; never invent one.
         try:
             data=json.loads(DATA.read_text(encoding="utf-8"))
+            if "402" in str(exc) or "Payment Required" in str(exc):
+                data["apish_quota_blocked_at"]=datetime.now(timezone.utc).isoformat()
+                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+                print("API.SH returned 402; recording quota backoff to avoid repeated paid calls.")
             match=data.get("target_match") or {}
             key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
             prior=data.get("official_playing_xi") or {}
