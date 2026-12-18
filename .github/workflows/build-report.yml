@@ -14,9 +14,7 @@ on:
       - "scripts/validate_research_ready.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
-      - "scripts/fetch_cricbuzz_player_histories.py"
       - "scripts/fetch_match_sections.py"
-      - "scripts/fetch_espncricinfo_player_histories.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
@@ -47,15 +45,9 @@ jobs:
       - name: Refresh official playing XI from Cricbuzz source
         id: playing_xi
         env:
-          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
         run: |
-          if [ -z "$APISH_API_KEY" ]; then
-            echo "::notice::APISH_API_KEY is not configured; official XI remains pending."
-            echo "confirmed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           python scripts/poll_cricbuzz_playing_xi.py
       - name: Check whether full research refresh is due
         id: refresh
@@ -80,46 +72,12 @@ jobs:
           espn_checked=data.get("espncricinfo_history_checked_at")
           espn_version=data.get("espncricinfo_history_version")
           force=os.getenv("FORCE_REFRESH","").casefold()=="true"
-          quota_blocked=data.get("apish_quota_blocked_at")
-          try:
-              quota_stamp=datetime.fromisoformat(str(quota_blocked).replace("Z","+00:00")) if quota_blocked else datetime.min.replace(tzinfo=timezone.utc)
-              if quota_stamp.tzinfo is None: quota_stamp=quota_stamp.replace(tzinfo=timezone.utc)
-          except ValueError:
-              quota_stamp=datetime.min.replace(tzinfo=timezone.utc)
-          quota_backoff=datetime.now(timezone.utc)-quota_stamp<timedelta(hours=6)
           fenstats_checked=data.get("fenstats_venue_checked_at")
           refresh=force or (not fresh) or (not espn_checked) or (espn_version != 3) or (not fenstats_checked)
-          apish=force or not quota_backoff
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\\n")
-              out.write("apish="+("true" if apish else "false")+"\\n")
-          print("Full source refresh required." if refresh else ("API.SH quota backoff active; skipping repeated paid calls." if quota_backoff else "Research refresh is recent; skipping repeated API/archive calls."))
+          print("Free-source refresh required." if refresh else "Research refresh is recent; skipping repeated archive calls.")
           PY
-      - name: Fill player histories from Cricbuzz match-by-match logs
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.apish == 'true'
-        env:
-          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
-        run: |
-          if ! python scripts/fetch_cricbuzz_player_histories.py; then
-            echo "::warning::Cricbuzz history fallback incomplete; continuing to Cricsheet archive fallback."
-          fi
-      - name: Refresh form, head-to-head and venue panels from one Cricbuzz series call
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.apish == 'true'
-        env:
-          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
-          CRICBUZZ_SERIES_ID: ${{ vars.CRICBUZZ_SERIES_ID }}
-        run: |
-          if ! python scripts/fetch_match_sections.py; then
-            echo "::warning::Section refresh incomplete; retaining previously sourced records and keeping readiness checks strict."
-          fi
-      - name: Fill remaining all-T20 player histories from ESPNcricinfo Statsguru
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.apish == 'true'
-        env:
-          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
-        run: |
-          if ! python scripts/fetch_espncricinfo_player_histories.py; then
-            echo "::warning::ESPNcricinfo fallback could not resolve every player; keeping only verified rows."
-          fi
       - name: Fill player histories from Cricsheet archives
         if: steps.refresh.outputs.refresh == 'true'
         env:
