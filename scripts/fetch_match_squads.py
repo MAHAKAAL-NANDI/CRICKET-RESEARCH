@@ -61,7 +61,7 @@ def main():
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "note": "These are full squads from the Cricket Australia match preview, not official playing XIs."
     }
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Saved full published squads: " + ", ".join(f"{name} {len(SQUADS[name])}" for name in expected))
 if __name__ == "__main__":
     main()
