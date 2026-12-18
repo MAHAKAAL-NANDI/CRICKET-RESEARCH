@@ -4422,7 +4422,7 @@
   "official_playing_xi": {
     "status": "pending",
     "source": "API.SH Cricbuzz squads endpoint, match_id=175473",
-    "checked_at": "2026-12-18T15:13:27.534177+00:00",
+    "checked_at": "2026-12-18T15:15:37.252750+00:00",
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
     "teams": {}
   },
