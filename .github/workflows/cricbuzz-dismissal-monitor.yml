@@ -80,20 +80,30 @@ jobs:
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Send one-time verified pre-match research alert
         id: prematch
-        if: steps.match.outputs.skip != 'true'
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request
+          import json, os, re, urllib.request
           from datetime import datetime, timezone
           from pathlib import Path
+          from zoneinfo import ZoneInfo
 
           path = Path("data/research.json")
           data = json.loads(path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+          time_match = re.match(r"^\\s*(\\d{1,2}:\\d{2})", str(match.get("time") or ""))
+          if not match.get("date") or not time_match:
+              raise SystemExit("Cannot verify fixture start time; withholding pre-match alert.")
+          start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+          if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
+              print("Match start time has passed; no pre-match alert will be sent.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("sent=false\\n")
+              raise SystemExit(0)
           prior = data.get("prematch_alert") or {}
           if prior.get("target_match_key") == key and prior.get("sent_at"):
               print("Pre-match research alert already delivered for this fixture.")
@@ -119,8 +129,14 @@ jobs:
           dc_wins = sum("dubai capitals won" in str(x.get("result") or "").casefold() for x in h2h)
           gg_wins = sum("gulf giants won" in str(x.get("result") or "").casefold() for x in h2h)
           ground = data.get("ground_stats") or {}
+          ground_t20 = ground.get("t20") or {}
+          venue_sample = data.get("venue_last_10_matches") or []
+          high_rows = ground_t20.get("highest_total") or []
+          low_rows = ground_t20.get("lowest_total") or []
+          high_total = high_rows[0].get("runs", "N/A") if high_rows else "N/A"
+          low_total = low_rows[0].get("runs", "N/A") if low_rows else "N/A"
           xi = data.get("official_playing_xi") or {}
-          xi_status = "CONFIRMED" if str(xi.get("status", "")).casefold() == "confirmed" else "NOT ANNOUNCED — waiting for toss"
+          xi_status = "CONFIRMED" if str(xi.get("status", "")).casefold() == "confirmed" and xi.get("target_match_key") == key else "NOT CONFIRMED"
 
           message = (
               "🏏 NANDI CRICKET RESEARCH — PRE-MATCH ALERT\n"
@@ -131,12 +147,11 @@ jobs:
               f"Gulf Giants: {form_line('Gulf Giants')}\n"
               f"Dubai Capitals: {form_line('Dubai Capitals')}\n\n"
               f"LAST 5 H2H: Gulf Giants {gg_wins} wins | Dubai Capitals {dc_wins} wins\n"
-              f"SHARJAH SAMPLE: {ground.get('sample_matches', 0)} matches | "
-              f"1st inns avg {ground.get('average_first_innings', 'N/A')} | "
-              f"high {ground.get('highest_first_innings', 'N/A')} | "
-              f"low {ground.get('lowest_first_innings', 'N/A')}\n"
-              f"Chasing wins {ground.get('chasing_wins', 'N/A')} | "
-              f"Batting-first wins {ground.get('batting_first_wins', 'N/A')}\n\n"
+              f"VENUE SAMPLE: {min(10, len(venue_sample))}/10 recent matches | "
+              f"T20 all-time avg 1st inns {ground_t20.get('avg_first_inns_score', 'N/A')} | "
+              f"high {high_total} | low {low_total}\\n"
+              f"Chasing wins {ground_t20.get('bowl_first_won', 'N/A')} | "
+              f"Batting-first wins {ground_t20.get('bat_first_won', 'N/A')}\\n\\n"
               f"OFFICIAL PLAYING XI: {xi_status}.\n"
               "This is the verified pre-match research snapshot, not the final XI workbook. "
               "The full player-by-player report will follow after both official XIs and sourced histories are verified."
