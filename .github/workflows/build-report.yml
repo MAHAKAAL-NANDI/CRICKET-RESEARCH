@@ -6,6 +6,7 @@ on:
     paths:
       - "data/research.json"
       - "scripts/build_report.py"
+      - "scripts/build_square_report.py"
       - "scripts/validate_research_ready.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
@@ -42,6 +43,17 @@ jobs:
       - name: Build Excel workbook
         if: steps.readiness.outputs.ready == 'true'
         run: python scripts/build_report.py
+      - name: Build two-column square PDF report
+        if: steps.readiness.outputs.ready == 'true'
+        run: python scripts/build_square_report.py
+      - name: Upload square PDF report
+        if: steps.readiness.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cricket-match-analysis-square-pdf
+          path: output/cricket_match_analysis_pre_match_stats.pdf
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload Excel workbook
         if: steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
