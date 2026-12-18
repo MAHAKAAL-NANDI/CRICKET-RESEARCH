@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build one consolidated, side-by-side cricket research Excel sheet."""
 import json
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
@@ -32,6 +34,25 @@ def normalize_player_name(name):
 def is_dismissed(player, dismissed_names):
     player_name = normalize_player_name(player.get("name"))
     return bool(player_name) and player_name in dismissed_names
+
+def unique_recent_matches(records):
+    """Collapse provider duplicates by one player appearance per date/opponent."""
+    unique = {}
+    for match in records or []:
+        date = str(match.get("date") or "")
+        opponent = normalize_player_name(match.get("opponent"))
+        if not date or not opponent:
+            continue
+        key = (date, opponent)
+        prior = unique.setdefault(key, match)
+        if prior is match:
+            continue
+        for field in ("batting", "bowling"):
+            target = prior.setdefault(field, {})
+            for stat, value in (match.get(field) or {}).items():
+                if value not in (None, "") and target.get(stat) in (None, ""):
+                    target[stat] = value
+    return sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True)
 
 def match_value(match, kind):
     data = match.get(kind) or {}
@@ -76,9 +97,17 @@ def main():
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
     live_state = data.get("live_state", {})
+    # Historical/pre-match builds must not inherit a stale dismissal snapshot.
+    match_started = False
+    try:
+        time_text = str(match.get("time") or "00:00").strip().split()[0]
+        start = datetime.strptime(str(match.get("date") or "") + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        match_started = datetime.now(ZoneInfo("Asia/Kolkata")) >= start
+    except (ValueError, IndexError):
+        match_started = False
     dismissed_names = {
         normalize_player_name(name)
-        for name in live_state.get("dismissed_players", [])
+        for name in (live_state.get("dismissed_players", []) if match_started else [])
         if normalize_player_name(name)
     }
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
@@ -161,7 +190,7 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                matches = p.get("recent_matches", [])[:10]
+                matches = unique_recent_matches(p.get("recent_matches", []))[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
                     ws.cell(subrow, base+1, label)
