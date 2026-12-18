@@ -109,7 +109,7 @@ if __name__=="__main__":
             data=json.loads(DATA.read_text(encoding="utf-8"))
             data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
             data["fenstats_venue_status"]="unavailable"
-            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         except Exception:
             pass
         sys.exit(1)
