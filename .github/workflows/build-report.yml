@@ -10,6 +10,7 @@ on:
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_cricbuzz_player_histories.py"
+      - "scripts/fetch_match_sections.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
@@ -54,6 +55,14 @@ jobs:
         env:
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Refresh form, head-to-head and venue panels from one Cricbuzz series call
+        env:
+          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
+          CRICBUZZ_SERIES_ID: ${{ vars.CRICBUZZ_SERIES_ID }}
+        run: |
+          if ! python scripts/fetch_match_sections.py; then
+            echo "::warning::Section refresh incomplete; retaining previously sourced records and keeping readiness checks strict."
+          fi
       - name: Verify official XI and player research completeness
         id: readiness
         run: |
