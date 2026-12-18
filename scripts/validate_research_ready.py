@@ -45,7 +45,9 @@ def main():
     for team in teams:
         name=team.get("name","")
         players=[p for p in team.get("players",[]) if str(p.get("name","")).strip()]
-        if len(players)!=11: raise SystemExit(f"Report blocked: {name} has {len(players)} named players; exactly 11 required.")
+        if (cutoff_reached and len(players)!=11) or (not cutoff_reached and len(players)<11):
+            expectation = "exactly 11" if cutoff_reached else "at least 11 squad members"
+            raise SystemExit(f"Report blocked: {name} has {len(players)} named players; {expectation} required.")
         names=[str(p["name"]).strip().casefold() for p in players]
         if len(set(names))!=11: raise SystemExit(f"Report blocked: duplicate player names in {name}.")
         if cutoff_reached:
