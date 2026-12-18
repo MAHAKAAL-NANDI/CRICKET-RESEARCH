@@ -4420,37 +4420,11 @@
     "note": "Seven completed ILT20 Season 5 matches at Sharjah identified before this fixture; one was shortened to 13 overs. Sample is not represented as a full all-time ground record."
   },
   "official_playing_xi": {
-    "status": "confirmed",
-    "source": "API.SH Cricbuzz squads endpoint, match_id=175473, playing_xi arrays",
-    "announced_at": "2026-12-18T14:21:01.133Z",
-    "teams": {
-      "Gulf Giants": [
-        "Rahmanullah Gurbaz",
-        "Ibrahim Zadran",
-        "Sagar Kalyan",
-        "Heinrich Klaasen",
-        "David Miller",
-        "Azmatullah Omarzai",
-        "David Wiese",
-        "Akeal Hosein",
-        "Matiullah Khan",
-        "Wahidullah Zadran",
-        "Tabraiz Shamsi"
-      ],
-      "Dubai Capitals": [
-        "Faf du Plessis",
-        "Philip Salt",
-        "Rehan Ahmed",
-        "Tom Moores",
-        "Hassan Khan",
-        "Karim Janat",
-        "Noor Ahmad",
-        "Muhammad Arfan",
-        "Luke Wood",
-        "Muhammad Zuhaib",
-        "Mustafizur Rahman"
-      ]
-    }
+    "status": "pending",
+    "source": "API.SH Cricbuzz squads endpoint, match_id=175473",
+    "checked_at": "2026-12-18T15:12:55.708031+00:00",
+    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
+    "teams": {}
   },
   "cricsheet_history_checked_at": "2026-12-18T14:21:33.483707+00:00",
   "cricsheet_archives_checked": 15,
