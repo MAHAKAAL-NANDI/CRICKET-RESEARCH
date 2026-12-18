@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
 from fetch_cricsheet_histories import parse_h2h_match
-from fetch_espncricinfo_statsguru_direct import PlayerSearchParser
+from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta
 
 
 class ResearchDedupTests(unittest.TestCase):
@@ -21,6 +21,14 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertEqual(len(result),2)
         self.assertEqual(result[0]["batting"]["runs"],18)
         self.assertEqual(result[0]["bowling"]["wickets"],1)
+
+    def test_public_metadata_registry_maps_exact_player_name(self):
+        rows=[
+            {"full_name":"Ibrahim Zadran","name":"Ibrahim Zadran","unique_name":"Ibrahim Zadran","cricinfo_id":121234},
+            {"full_name":"Other Player","name":"Other Player","unique_name":"Other Player","cricinfo_id":555},
+        ]
+        self.assertEqual(find_id_in_meta("ibrahim zadran",rows),"121234")
+        self.assertIsNone(find_id_in_meta("Unknown Player",rows))
 
     def test_statsguru_player_search_parser_extracts_exact_profile_id(self):
         parser=PlayerSearchParser()
