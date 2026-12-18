@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Supplement current Cricbuzz ground results with FenStats historical T20 scorecards."""
 import json, re, sys, urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -96,6 +96,8 @@ def main():
     if len(ordered)>=10:
         data["venue_last_10_matches"]=ordered[:10]
         data["venue_last_10_source"]="Cricbuzz current-series scorecards + FenStats historical ground scorecards"
+    data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
+    data["fenstats_venue_status"]="success" if len(ordered)>=10 else "partial"
     print(f"FenStats supplied {len(records)} historical T20 scorecards; merged exact-ground sample={len(ordered)}; saved={len(ordered)>=10}.")
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
@@ -103,4 +105,11 @@ if __name__=="__main__":
     try: main()
     except Exception as exc:
         print("FenStats venue fallback unavailable; retaining existing sourced ground rows: "+str(exc),file=sys.stderr)
+        try:
+            data=json.loads(DATA.read_text(encoding="utf-8"))
+            data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
+            data["fenstats_venue_status"]="unavailable"
+            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+        except Exception:
+            pass
         sys.exit(1)
