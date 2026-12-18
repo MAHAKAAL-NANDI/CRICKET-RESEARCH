@@ -17,6 +17,7 @@ on:
       - "scripts/fetch_cricbuzz_player_histories.py"
       - "scripts/fetch_match_sections.py"
       - "scripts/fetch_espncricinfo_player_histories.py"
+      - "scripts/fetch_fenstats_venue.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
@@ -111,6 +112,12 @@ jobs:
         env:
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Supplement exact-ground last ten from FenStats
+        if: steps.refresh.outputs.refresh == 'true'
+        run: |
+          if ! python scripts/fetch_fenstats_venue.py; then
+            echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
+          fi
       - name: Persist refreshed research data
         if: steps.refresh.outputs.refresh == 'true'
         run: |
