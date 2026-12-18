@@ -110,6 +110,27 @@ def main():
     for x in venue_rows: vmap[(x.get("date"),x.get("teams"))]=x
     merged_venue=sorted(vmap.values(),key=lambda x:x.get("date") or "",reverse=True)
     if len(merged_venue)>=10: data["venue_last_10_matches"]=merged_venue[:10]
+    # A same-ground sample is verified only when five completed T20 scorecards exist.
+    if len(venue_rows)>=5:
+        by_team={}
+        for team in team_names:
+            rows=[]
+            for r in records:
+                if ground not in r["venue"].casefold() or not r["score"] or not r["result"]:
+                    continue
+                if team.casefold() not in (r["_team1"].casefold(),r["_team2"].casefold()):
+                    continue
+                own=r["_score1"] if r["_team1"].casefold()==team.casefold() else r["_score2"]
+                opp=r["_score2"] if r["_team1"].casefold()==team.casefold() else r["_score1"]
+                opponent=r["_team2"] if r["_team1"].casefold()==team.casefold() else r["_team1"]
+                won=team.casefold() in r["result"].casefold().split(" won")[0] if " won" in r["result"].casefold() else False
+                rows.append({"date":r["date"],"opponent":opponent,"score":own,"opponent_score":opp,
+                             "result":"Won" if won else ("Lost" if " won" in r["result"].casefold() else r["result"]),
+                             "source":r["source"]})
+                if len(rows)==5: break
+            by_team[team]=rows
+        data["same_ground_last_5"]={"verified":True,"source":str(payload.get("url") or "API.SH Cricbuzz /series"),
+                                    "matches":venue_rows[:5],"by_team":by_team}
     data["sections_refreshed_at"]=datetime.now(timezone.utc).isoformat()
     data["sections_refresh_source"]=str(payload.get("url") or "API.SH Cricbuzz /series")
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
