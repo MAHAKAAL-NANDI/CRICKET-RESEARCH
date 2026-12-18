@@ -134,14 +134,14 @@ avg2=round(sum(pair[1] for pair,_record in pairs)/len(pairs)) if pairs else "—
 metrics=[("AVG 1ST INNINGS",avg1),("AVG 2ND INNINGS",avg2),("HIGHEST",max(all_scores) if all_scores else "—"),("LOWEST",min(all_scores) if all_scores else "—")]
 for i,(label,val) in enumerate(metrics):
     x=LX+i*(LW//4); w=LW//4
-    cell(x,244,w,36,f"{val}\\n{label}",True,PALE,"center",8)
+    cell(x,244,w,36,f"{val}\n{label}",True,PALE,"center",8)
 # Chase / defend and venue sample count
 chasing_wins=sum(1 for _pair,record in pairs if re.search(r"won by\s+\d+\s+wickets?",str(record.get("result") or "").casefold()))
 defended_wins=sum(1 for _pair,record in pairs if re.search(r"won by\s+\d+\s+runs?",str(record.get("result") or "").casefold()))
 unknown_results=len(pairs)-chasing_wins-defended_wins
-cell(LX,280,LW//3,25,f"{len(pairs)}\\nUNIQUE VENUE SAMPLE",True,WHITE,"center",7)
-cell(LX+LW//3,280,LW//3,25,f"CHASE WINS: {chasing_wins}\\nDEFENDED: {defended_wins}",True,WHITE,"center",6)
-cell(LX+2*(LW//3),280,LW-2*(LW//3),25,f"OTHER / NR: {unknown_results}\\nRESULTS SOURCE-CHECKED",True,WHITE,"center",6)
+cell(LX,280,LW//3,25,f"{len(pairs)}\nUNIQUE VENUE SAMPLE",True,WHITE,"center",7)
+cell(LX+LW//3,280,LW//3,25,f"CHASE WINS: {chasing_wins}\nDEFENDED: {defended_wins}",True,WHITE,"center",6)
+cell(LX+2*(LW//3),280,LW-2*(LW//3),25,f"OTHER / NR: {unknown_results}\nRESULTS SOURCE-CHECKED",True,WHITE,"center",6)
 
 panel_title(LX,310,LW,"LAST 5 SAME-GROUND MATCHES")
 cell(LX,326,44,15,"MATCH",True,NAVY,"center",6,WHITE)
