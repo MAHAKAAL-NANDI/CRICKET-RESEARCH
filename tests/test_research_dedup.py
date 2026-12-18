@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
 from fetch_cricsheet_histories import parse_h2h_match
-from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta
+from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match
 
 
 class ResearchDedupTests(unittest.TestCase):
@@ -21,6 +21,12 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertEqual(len(result),2)
         self.assertEqual(result[0]["batting"]["runs"],18)
         self.assertEqual(result[0]["bowling"]["wickets"],1)
+
+    def test_statsguru_abbreviated_names_match_only_surname_and_initials(self):
+        self.assertTrue(stats_guru_name_match("David Wiese","D Wiese"))
+        self.assertTrue(stats_guru_name_match("Faf du Plessis","F du Plessis"))
+        self.assertTrue(stats_guru_name_match("Akeal Hosein","AJ Hosein"))
+        self.assertFalse(stats_guru_name_match("David Wiese","D Miller"))
 
     def test_public_metadata_registry_maps_exact_player_name(self):
         rows=[
