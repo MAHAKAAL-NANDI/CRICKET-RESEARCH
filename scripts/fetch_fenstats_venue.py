@@ -101,6 +101,7 @@ def main():
         data["venue_last_10_source"]="Cricbuzz current-series scorecards + FenStats historical ground scorecards"
     data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["fenstats_venue_status"]="success" if len(ordered)>=10 else "partial"
+    data["fenstats_venue_version"]=2
     print(f"FenStats supplied {len(records)} historical T20 scorecards; merged exact-ground sample={len(ordered)}; saved={len(ordered)>=10}.")
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
@@ -112,6 +113,7 @@ if __name__=="__main__":
             data=json.loads(DATA.read_text(encoding="utf-8"))
             data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
             data["fenstats_venue_status"]="unavailable"
+            data["fenstats_venue_version"]=2
             DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         except Exception:
             pass
