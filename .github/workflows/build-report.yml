@@ -70,7 +70,8 @@ jobs:
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
           force=os.getenv("FORCE_REFRESH","").casefold()=="true"
           fenstats_checked=data.get("fenstats_venue_checked_at")
-          refresh=force or (not fresh) or (not fenstats_checked)
+          fenstats_version=data.get("fenstats_venue_version")
+          refresh=force or (not fresh) or (not fenstats_checked) or (fenstats_version != 2)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\\n")
           print("Free-source refresh required." if refresh else "Research refresh is recent; skipping repeated archive calls.")
