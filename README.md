@@ -41,3 +41,12 @@ GitHub Actions builds the workbook when the input data or report generator chang
 
 ## Current data status
 The workbook layout and automation are prepared. The current match template still needs verified playing XI names, each player's recent-match records, and the venue's recent-match history before it becomes a completed research report.
+
+## Corrected venue-sample rule
+The venue profile is based only on the **10 most recent completed matches at the target ground, involving any teams, before the target fixture**. The average first-innings and second-innings scores, highest/lowest innings scores, highest successful chase, and lowest successful defence must all be calculated from that same ten-match sample. Do not substitute a team's venue-only history or all-time/season venue aggregates.
+
+Run the sample calculator with:
+```bash
+python scripts/calculate_venue_sample_stats.py
+```
+It validates that ten score pairs are available and writes `output/venue_last10_stats.json`. Missing or unparsable score pairs fail closed rather than producing guessed metrics. This helper currently computes a separate JSON summary; the workbook integration and visual two-column reference-template redesign remain follow-up work.
