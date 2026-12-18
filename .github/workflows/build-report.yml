@@ -79,6 +79,15 @@ jobs:
               raise SystemExit(0)
           PY
           python scripts/poll_cricbuzz_playing_xi.py
+          if ! git diff --quiet -- data/research.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/research.json
+            git commit -m "Record XI source quota status [skip ci]"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
       - name: Check whether full research refresh is due
         id: refresh
         if: steps.playing_xi.outputs.confirmed == 'true'
