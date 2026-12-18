@@ -118,7 +118,7 @@ for r in venue:
     if len(p)!=2: continue
     nums=[]
     for part in p:
-        m=re.match(r"\\s*(\\d+)",part)
+        m=re.match(r"\s*(\d+)",part)
         if m: nums.append(int(m.group(1)))
     venue_key=(str(r.get("date") or ""),tuple(sorted(nums))) if len(nums)==2 else None
     if venue_key is None or venue_key in seen_scores: continue
