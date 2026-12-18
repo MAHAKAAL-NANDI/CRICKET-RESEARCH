@@ -45,6 +45,10 @@ jobs:
         env:
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Fill player histories from Cricbuzz match-by-match logs
+        env:
+          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
+        run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Verify official XI and player research completeness
         id: readiness
         run: |
