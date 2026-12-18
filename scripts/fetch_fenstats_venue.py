@@ -107,8 +107,7 @@ def main():
         signature=score_signature(item)
         date=str(item.get("date") or "")
         if not date or signature is None: return None
-        venue_key=re.sub(r"[^a-z0-9]+"," ",str(item.get("venue") or venue).casefold()).strip()
-        return (date,venue_key,signature)
+        return (date,signature)
     def source_rank(item):
         src=str(item.get("source") or "").casefold()
         return 0 if "cricbuzz" in src or "cricsheet" in src else 1
