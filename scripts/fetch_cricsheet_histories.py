@@ -13,6 +13,7 @@ import sys
 import urllib.error
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -234,24 +235,29 @@ def main():
 
     found = {key: [] for key in wanted}
     archive_successes = 0
-    for archive_name, slug in ARCHIVES:
-        try:
-            raw = fetch_archive(slug)
-            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-                for filename in archive.namelist():
-                    if not filename.lower().endswith(".json"):
-                        continue
-                    try:
-                        payload = json.loads(archive.read(filename).decode("utf-8"))
-                    except (UnicodeDecodeError, json.JSONDecodeError):
-                        continue
-                    matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
-                    for key, record in matches.items():
-                        found[key].append(record)
-            archive_successes += 1
-            print("Read Cricsheet archive: " + archive_name)
-        except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError) as exc:
-            print("Cricsheet archive unavailable (" + archive_name + "): " + str(exc), file=sys.stderr)
+    # Download independent public archives concurrently to reduce wall-clock time.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(fetch_archive, slug): (archive_name, slug)
+                   for archive_name, slug in ARCHIVES}
+        for future in as_completed(futures):
+            archive_name, slug = futures[future]
+            try:
+                raw = future.result()
+                with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                    for filename in archive.namelist():
+                        if not filename.lower().endswith(".json"):
+                            continue
+                        try:
+                            payload = json.loads(archive.read(filename).decode("utf-8"))
+                        except (UnicodeDecodeError, json.JSONDecodeError):
+                            continue
+                        matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
+                        for key, record in matches.items():
+                            found[key].append(record)
+                archive_successes += 1
+                print("Read Cricsheet archive: " + archive_name)
+            except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError) as exc:
+                print("Cricsheet archive unavailable (" + archive_name + "): " + str(exc), file=sys.stderr)
 
     for key, player in player_by_key.items():
         combined = merge_records(player.get("recent_matches") or [], found.get(key) or [])
