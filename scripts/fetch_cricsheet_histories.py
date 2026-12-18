@@ -228,9 +228,18 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
 
 def fetch_archive(slug):
     url = BASE_URL + slug
-    request = urllib.request.Request(url, headers={"User-Agent": "NandiCricketResearch/1.0"})
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/zip,application/octet-stream,*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://cricsheet.org/downloads/",
+    })
     with urllib.request.urlopen(request, timeout=180) as response:
-        return response.read()
+        raw = response.read()
+    if not raw.startswith(b"PK\\x03\\x04"):
+        preview = raw[:140].decode("utf-8", "replace").replace("\\n", " ")
+        raise RuntimeError("Cricsheet returned a non-ZIP response (likely edge protection): " + preview)
+    return raw
 
 
 def merge_records(existing, incoming):
@@ -288,7 +297,7 @@ def main():
     target_venue = str((data.get("target_match") or {}).get("venue") or "").split(",")[0].strip()
     archive_successes = 0
     # Download independent public archives concurrently to reduce wall-clock time.
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         futures = {pool.submit(fetch_archive, slug): (archive_name, slug)
                    for archive_name, slug in ARCHIVES}
         for future in as_completed(futures):
@@ -311,7 +320,7 @@ def main():
                             ground_found.append(ground_record)
                 archive_successes += 1
                 print("Read Cricsheet archive: " + archive_name)
-            except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError) as exc:
+            except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError) as exc:
                 print("Cricsheet archive unavailable (" + archive_name + "): " + str(exc), file=sys.stderr)
 
     for key, player in player_by_key.items():
