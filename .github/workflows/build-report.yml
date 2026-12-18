@@ -85,7 +85,7 @@ jobs:
               scores=[]
               for part in str(row.get("score") or "").split(" vs "):
                   import re
-                  m=re.match(r"\\s*(\\d+)",part)
+                  m=re.match(r"\s*(\d+)",part)
                   if m: scores.append(int(m.group(1)))
               if len(scores)!=2 or not row.get("date"): return None
               venue=re.sub(r"[^a-z0-9]+"," ",str(row.get("venue") or "").casefold()).strip()
