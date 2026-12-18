@@ -115,6 +115,24 @@ def fetch(url):
         print("Jina Statsguru response preview: "+body[:700].replace("\\n"," "))
         return body
 
+def stats_guru_name_match(query_name,candidate_name):
+    """Match ESPN's abbreviated initials only when the surname and initials align."""
+    target=name_key(query_name).split()
+    candidate=name_key(candidate_name).split()
+    if len(target)<2 or len(candidate)<2 or target[-1]!=candidate[-1]:
+        return False
+    target_first=target[0]
+    candidate_first=candidate[0]
+    if not candidate_first or candidate_first[0]!=target_first[0]:
+        return False
+    target_middle=target[1:-1]
+    candidate_middle=candidate[1:-1]
+    if not target_middle:
+        return all(token and token[0].isalpha() for token in candidate_middle)
+    if len(target_middle)!=len(candidate_middle):
+        return False
+    return all(t==c or (c and c[0]==t[0]) for t,c in zip(target_middle,candidate_middle))
+
 def resolve_player_id(name):
     """Resolve an ESPN ID from the public player metadata registry, exact names only."""
     meta_id=find_id_in_meta(name,load_player_meta_rows())
@@ -128,12 +146,15 @@ def resolve_player_id(name):
     parser=PlayerSearchParser(); parser.feed(html)
     wanted=" ".join(str(name or "").casefold().split())
     exact=[row for row in parser.anchors if " ".join(str(row.get("name") or "").casefold().split())==wanted]
-    ids={row["id"] for row in exact}
+    candidates=exact or [row for row in parser.anchors if stats_guru_name_match(name,row.get("name"))]
+    ids={row["id"] for row in candidates}
     if len(ids)==1:
         resolved=next(iter(ids))
-        print("Resolved ESPNcricinfo ID by exact Statsguru search: "+str(name)+" -> "+resolved)
+        matched_name=next((str(row.get("name") or "") for row in candidates if row["id"]==resolved),"")
+        print("Resolved ESPNcricinfo ID by Statsguru name match: "+str(name)+" ["+matched_name+"] -> "+resolved)
         return resolved
-    raise RuntimeError("Statsguru player search did not return one exact-name ID for "+str(name)+".")
+    print("Statsguru player search candidates for "+str(name)+": "+repr(parser.anchors[:12]))
+    raise RuntimeError("Statsguru player search did not return one unambiguous name/initials ID for "+str(name)+".")
 
 def stats_url(pid,kind):
     query=urllib.parse.urlencode({"class":"6","template":"results","type":kind,"view":"innings","size":"200"})
