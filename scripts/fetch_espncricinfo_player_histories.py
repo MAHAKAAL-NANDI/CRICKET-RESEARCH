@@ -38,13 +38,37 @@ def exact_player_id(name):
     if not pid.isdigit(): raise RuntimeError(f"No numeric ESPNcricinfo player ID for {name}.")
     return pid,str(item.get("url") or "")
 
+def table_rows(payload):
+    tables=payload.get("tables") if isinstance(payload,dict) else None
+    if isinstance(tables,dict): tables=list(tables.values())
+    if not isinstance(tables,list): return []
+    output=[]
+    for table in tables:
+        if not isinstance(table,dict): continue
+        columns=table.get("columns") or []
+        keys=[]
+        for col in columns:
+            if isinstance(col,dict): keys.append(str(col.get("key") or col.get("label") or "").casefold().replace(" ","_"))
+            else: keys.append(str(col).casefold().replace(" ","_"))
+        for row in table.get("rows") or []:
+            if isinstance(row,dict):
+                output.append({str(k).casefold().replace(" ","_"):v for k,v in row.items()})
+            elif isinstance(row,(list,tuple)) and keys:
+                output.append({key:value for key,value in zip(keys,row) if key})
+    return output
+
 def find_match_count(payload):
-    # Accept only an explicit integer match count from the Statsguru summary.
+    # Statsguru returns summary tables; read the explicit Mat/Matches cell.
+    for row in table_rows(payload):
+        for key in ("matches","matches_played","mat","m"):
+            value=row.get(key)
+            if isinstance(value,int): return value
+            if isinstance(value,str) and value.strip().isdigit(): return int(value.strip())
     if isinstance(payload,dict):
-        for key in ("matches","matches_played","mat"):
+        for key in ("matches","matches_played","mat","m"):
             value=payload.get(key)
             if isinstance(value,int): return value
-            if isinstance(value,str) and value.isdigit(): return int(value)
+            if isinstance(value,str) and value.strip().isdigit(): return int(value.strip())
         for key in ("summary","career","stats","batting","overall"):
             value=payload.get(key)
             found=find_match_count(value)
@@ -61,18 +85,27 @@ def find_match_count(payload):
 
 def row_candidates(payload):
     found=[]
+    def accept(obj):
+        date=obj.get("date") or obj.get("start_date") or obj.get("match_date")
+        keys={str(k).casefold() for k in obj}
+        if date and keys.intersection({"runs","wickets","score","overs","balls","balls_faced","opposition","opponent"}):
+            found.append({str(k).casefold().replace(" ","_"):v for k,v in obj.items()})
+    for row in table_rows(payload):
+        accept(row)
     def walk(obj):
         if isinstance(obj,dict):
-            date=obj.get("date") or obj.get("start_date") or obj.get("match_date")
-            keys={str(k).casefold() for k in obj}
-            if date and keys.intersection({"runs","wickets","score","overs","balls","balls_faced","opposition","opponent"}):
-                found.append({str(k).casefold().replace(" ","_"):v for k,v in obj.items()})
+            accept(obj)
             for value in obj.values():
                 if isinstance(value,(dict,list)): walk(value)
         elif isinstance(obj,list):
-            for value in obj: walk(value)
+            for value in obj:
+                if isinstance(value,(dict,list)): walk(value)
     walk(payload)
-    return found
+    unique={}
+    for row in found:
+        key=str(row.get("match_id") or row.get("date"))+"|"+str(row.get("opposition") or row.get("opponent") or "")
+        unique[key]=row
+    return list(unique.values())
 
 def first(row,*keys):
     for key in keys:
@@ -173,7 +206,7 @@ def main():
         player["history_source"]="ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet"
         added+=len(rows)
     data["espncricinfo_history_checked_at"]=datetime.now().astimezone().isoformat()
-    data["espncricinfo_history_version"]=2
+    data["espncricinfo_history_version"]=3
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"ESPNcricinfo fallback merged {added} match rows across {len(results)} players.")
 
