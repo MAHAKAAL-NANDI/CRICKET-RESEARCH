@@ -245,7 +245,11 @@ def draw_same_ground():
 
 def draw_player_table(team, x,y,w,h,color,row_h):
     panel(x,y,w,h,WHITE,"#c2d5e5",16)
-    section_bar(x+3,y+3,w-6,50,f'🏏 {team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',color,15)
+    section_bar(x+3,y+3,w-6,50,f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',color,15)
+    # Small bat/ball mark at the left edge of each team title strip.
+    d.ellipse((x+18,y+16,x+34,y+32),fill=WHITE)
+    d.line((x+30,y+31,x+45,y+13),fill=WHITE,width=5)
+    d.line((x+33,y+32,x+48,y+14),fill=color,width=2)
     header_y=y+53
     name_w=120; type_w=48; match_w=(w-8-name_w-type_w)/11
     cell(x+4,header_y,name_w,32,"PLAYER",fill=NAVY,size=13,bold=True,color=WHITE)
