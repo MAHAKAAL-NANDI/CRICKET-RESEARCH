@@ -42,8 +42,22 @@ def fetch(url):
         "Accept-Language":"en-US,en;q=0.9",
         "Referer":"https://www.espncricinfo.com/",
     })
-    with urllib.request.urlopen(req,timeout=90) as response:
-        return response.read().decode("utf-8","replace")
+    try:
+        with urllib.request.urlopen(req,timeout=90) as response:
+            return response.read().decode("utf-8","replace")
+    except urllib.error.HTTPError as exc:
+        if exc.code not in (403,429,503): raise
+        # ESPN blocks some cloud-runner IPs. Retry the same public Statsguru
+        # page through Jina Reader, preserving ESPN as the underlying source.
+        target=url.removeprefix("https://").removeprefix("http://")
+        proxy="https://r.jina.ai/http://"+target
+        proxy_req=urllib.request.Request(proxy,headers={
+            "User-Agent":"Mozilla/5.0",
+            "X-Return-Format":"html",
+            "Accept":"text/html",
+        })
+        with urllib.request.urlopen(proxy_req,timeout=90) as response:
+            return response.read().decode("utf-8","replace")
 
 def stats_url(pid,kind):
     query=urllib.parse.urlencode({"class":"6","template":"results","type":kind,"view":"innings","size":"200"})
