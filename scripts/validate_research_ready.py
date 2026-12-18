@@ -22,9 +22,23 @@ def main():
     xi=data.get("official_playing_xi") or {}
     match=data.get("target_match") or {}
     expected_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-    if (str(xi.get("status","")).casefold()!="confirmed" or not xi.get("source")
-            or not xi.get("announced_at") or xi.get("target_match_key")!=expected_key):
-        raise SystemExit("Report blocked: confirmed official XI for this exact fixture, with source and announcement time, is required.")
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    try:
+        now = datetime.now(ZoneInfo("Asia/Kolkata"))
+        kickoff_text = str(match.get("time") or "").strip().split()[0]
+        kickoff = datetime.strptime(str(match.get("date") or "") + " " + kickoff_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        cutoff_reached = now >= kickoff - timedelta(minutes=10)
+    except (ValueError, IndexError):
+        raise SystemExit("Report blocked: fixture date/time cannot be verified.")
+    xi_verified = (str(xi.get("status","")).casefold()=="confirmed" and bool(xi.get("source"))
+                   and bool(xi.get("announced_at")) and xi.get("target_match_key")==expected_key)
+    if cutoff_reached and not xi_verified:
+        raise SystemExit("Report blocked: at the ten-minute cutoff, official XI for this exact fixture with source and announcement time is required.")
+    if not cutoff_reached:
+        squad_meta = data.get("squad_source") or {}
+        if squad_meta.get("status") != "published_squad" or squad_meta.get("fixture_key") != expected_key:
+            raise SystemExit("Report blocked: sourced full squads for this exact fixture are required before the ten-minute cutoff.")
     teams=data.get("teams",[])
     if len(teams)!=2: raise SystemExit("Report blocked: exactly two teams are required.")
     xi_teams=xi.get("teams") or {}
@@ -34,9 +48,10 @@ def main():
         if len(players)!=11: raise SystemExit(f"Report blocked: {name} has {len(players)} named players; exactly 11 required.")
         names=[str(p["name"]).strip().casefold() for p in players]
         if len(set(names))!=11: raise SystemExit(f"Report blocked: duplicate player names in {name}.")
-        declared=[str(n).strip().casefold() for n in xi_teams.get(name,[])]
-        if len(declared)!=11 or set(declared)!=set(names):
-            raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
+        if cutoff_reached:
+            declared=[str(n).strip().casefold() for n in xi_teams.get(name,[])]
+            if len(declared)!=11 or set(declared)!=set(names):
+                raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
         for player in players:
             records=player.get("recent_matches") or []
             # Preserve a verified zero; do not coerce it to the default of ten.
