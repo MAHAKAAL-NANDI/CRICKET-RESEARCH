@@ -264,7 +264,7 @@ def main():
             except Exception as exc:
                 print(f"Direct Statsguru unavailable for {player.get('name')}: {exc}",file=sys.stderr)
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=5
+    data["espncricinfo_direct_version"]=6
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
