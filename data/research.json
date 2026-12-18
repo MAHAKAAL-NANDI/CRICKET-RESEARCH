@@ -1,89 +1,169 @@
 {
-  "target_match": {
-    "team_1": "Gulf Giants",
-    "team_2": "Dubai Capitals",
-    "date": "2026-12-18",
-    "time": "20:00 IST",
-    "venue": "Sharjah Cricket Stadium, Sharjah, UAE",
-    "competition": "DP World ILT20 Season 5 — Qualifier 2",
-    "format": "T20",
-    "cricbuzz_match_id": "175473",
-    "sources": [
-      "https://www.cricbuzz.com/live-cricket-scorecard/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-      "https://www.ilt20.ae/"
+  "research_refresh": {
+    "refreshed_at": "2026-12-18T20:26:48.511944+00:00",
+    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18"
+  },
+  "espncricinfo_direct_failures": {
+    "Sagar Kalyan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1414159.html?\" on this server.<p>\\nReference #18.8d1c2117.1797625603.e04beea\\n</p><p>https://errors.edgesuite.net/18.8d1c2117.1797625603.e04beea</p>\\n</body>\\n</html>'.",
+    "David Miller": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/321777.html?\" on this server.<p>\\nReference #18.4ca4c017.1797625603.1d0b9ae2\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797625603.1d0b9ae2</p>\\n</body>\\n\\n</html>'.",
+    "Luke Wood": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/573170.html?\" on this server.<p>\\nReference #18.a551c317.1797625605.7d73b038\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797625605.7d73b038</p>\\n</body>\\n</html>'.",
+    "David Wiese": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/221140.html?\" on this server.<p>\\nReference #18.a651c317.1797625603.31dd7935\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797625603.31dd7935</p>\\n</body>\\n</html>'.",
+    "Muhammad Arfan": "Statsguru player search did not return one unambiguous name/initials ID for Muhammad Arfan.",
+    "Faf du Plessis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/44828.html?\" on this server.<p>\\nReference #18.901c2117.1797625604.14980fcf\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797625604.14980fcf</p>\\n</body>\\n</html>'.",
+    "Heinrich Klaasen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/436757.html?\" on this server.<p>\\nReference #18.a551c317.1797625603.7d7395bc\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797625603.7d7395bc</p>\\n</body>\\n</html>'.",
+    "Philip Salt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/669365.html?\" on this server.<p>\\nReference #18.a551c317.1797625604.7d73a4e4\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797625604.7d73a4e4</p>\\n</body>\\n</html>'.",
+    "Tabraiz Shamsi": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/379145.html?\" on this server.<p>\\nReference #18.8d1c2117.1797625604.e04c6bb\\n</p><p>https://errors.edgesuite.net/18.8d1c2117.1797625604.e04c6bb</p>\\n</body>\\n</html>'.",
+    "Muhammad Zuhaib": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1241253.html?\" on this server.<p>\\nReference #18.a551c317.1797625605.7d73b12b\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797625605.7d73b12b</p>\\n</body>\\n</html>'.",
+    "Akeal Hosein": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/530812.html?\" on this server.<p>\\nReference #18.a651c317.1797625605.31dd946c\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797625605.31dd946c</p>\\n</body>\\n</html>'."
+  },
+  "same_ground_last_5": {
+    "verified": true,
+    "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+    "matches": [
+      {
+        "date": "2026-12-11",
+        "teams": "MI Emirates vs Sharjah Warriorz",
+        "score": "166/8 (20.0) vs 167/4 (19.2)",
+        "result": "Sharjah Warriorz won by 6 wickets",
+        "format": "T20",
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557468"
+      },
+      {
+        "date": "2026-12-09",
+        "teams": "Sharjah Warriorz vs Abu Dhabi Knight Riders",
+        "score": "183/5 (20.0) vs 158/5 (20.0)",
+        "result": "Sharjah Warriorz won by 25 runs",
+        "format": "T20",
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557466"
+      },
+      {
+        "date": "2026-12-04",
+        "teams": "Desert Vipers vs Sharjah Warriorz",
+        "score": "164/7 (20.0) vs 150/7 (20.0)",
+        "result": "Desert Vipers won by 14 runs",
+        "format": "T20",
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557460"
+      },
+      {
+        "date": "2026-12-01",
+        "teams": "Gulf Giants vs Sharjah Warriorz",
+        "score": "203/6 (20.0) vs 153/9 (20.0)",
+        "result": "Gulf Giants won by 50 runs",
+        "format": "T20",
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557456"
+      },
+      {
+        "date": "2026-11-27",
+        "teams": "Dubai Capitals vs Sharjah Warriorz",
+        "score": "126/10 (19.4) vs 130/3 (13.0)",
+        "result": "Sharjah Warriorz won by 7 wickets",
+        "format": "T20",
+        "competition": "International League T20",
+        "venue": "Sharjah Cricket Stadium",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip",
+        "match_id": "1557450"
+      }
     ],
-    "cricbuzz_series_id": 12037
-  },
-  "prematch_alert": {
-    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "sent_at": "2026-12-18T14:22:27.833338+00:00",
-    "status": "telegram_confirmed"
-  },
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
-  },
-  "official_playing_xi": {
-    "status": "confirmed",
-    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "source": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "announced_at": "2026-12-18T14:21:01.133Z",
-    "teams": {
+    "by_team": {
       "Gulf Giants": [
-        "Rahmanullah Gurbaz",
-        "Ibrahim Zadran",
-        "Sagar Kalyan",
-        "Heinrich Klaasen",
-        "David Miller",
-        "Azmatullah Omarzai",
-        "David Wiese",
-        "Akeal Hosein",
-        "Matiullah Khan",
-        "Wahidullah Zadran",
-        "Tabraiz Shamsi"
+        {
+          "date": "2026-12-01",
+          "opponent": "Sharjah Warriorz",
+          "score": "203/6 (20.0)",
+          "opponent_score": "153/9 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Sharjah Warriorz",
+          "score": "168/8 (20.0)",
+          "opponent_score": "161/7 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-12-15",
+          "opponent": "Sharjah Warriorz",
+          "score": "163/9 (20.0)",
+          "opponent_score": "174/6 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-26",
+          "opponent": "Sharjah Warriorz",
+          "score": "172/4 (19.3)",
+          "opponent_score": "171/6 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-18",
+          "opponent": "Dubai Capitals",
+          "score": "168/4 (18.1)",
+          "opponent_score": "165/7 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        }
       ],
       "Dubai Capitals": [
-        "Faf du Plessis",
-        "Philip Salt",
-        "Rehan Ahmed",
-        "Tom Moores",
-        "Hassan Khan",
-        "Karim Janat",
-        "Noor Ahmad",
-        "Muhammad Arfan",
-        "Luke Wood",
-        "Muhammad Zuhaib",
-        "Mustafizur Rahman"
+        {
+          "date": "2026-11-27",
+          "opponent": "Sharjah Warriorz",
+          "score": "126/10 (19.4)",
+          "opponent_score": "130/3 (13.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-02-03",
+          "opponent": "Desert Vipers",
+          "score": "138/1 (17.1)",
+          "opponent_score": "137/10 (19.4)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-18",
+          "opponent": "Gulf Giants",
+          "score": "165/7 (20.0)",
+          "opponent_score": "168/4 (18.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2025-01-17",
+          "opponent": "Sharjah Warriorz",
+          "score": "201/5 (20.0)",
+          "opponent_score": "202/5 (18.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        },
+        {
+          "date": "2024-02-15",
+          "opponent": "Gulf Giants",
+          "score": "139/1 (15.5)",
+          "opponent_score": "138/6 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/ilt_json.zip"
+        }
       ]
-    },
-    "retrieval_provider": "API.SH Cricbuzz squads endpoint; official Cricbuzz playing_xi arrays"
+    }
   },
-  "live_state": {
-    "dismissed_players": [
-      "Azmatullah Omarzai",
-      "David Miller",
-      "Heinrich Klaasen",
-      "Ibrahim Zadran",
-      "Rahmanullah Gurbaz",
-      "Sagar Kalyan"
-    ],
-    "last_updated": "2026-12-18T15:57:40.458716+00:00",
-    "source": "Cricbuzz public match-centre scorecard 175473"
-  },
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
+  "cricsheet_archives_checked": 12,
   "archive_previous_target": {
     "target_match": {
       "team_1": "MI Emirates",
@@ -5389,39 +5469,70 @@
       "workflow_run_id": 50094386104
     }
   },
-  "research_source_map": {
-    "official_playing_xi": "Official ILT20/team announcements first; cross-check the Cricbuzz or ESPNcricinfo match centre. Require an explicit announced Playing XI for both teams.",
-    "player_career_and_recent_form": "Cricsheet T20 ball-by-ball archive plus verified Cricbuzz/ESPNcricinfo scorecards and player statistics pages.",
-    "player_match_history": "Cricbuzz full scorecards + Cricsheet T20 ball-by-ball archives + direct ESPNcricinfo Statsguru class=6 (all T20) innings logs.",
-    "overall_team_form": "Completed T20 fixtures from Cricbuzz and ESPNcricinfo team results/scorecards; reconcile match IDs and dates before counting.",
-    "head_to_head": "Intersection of completed T20 results for both teams from Cricbuzz/ESPNcricinfo; match IDs and scorecards must agree.",
-    "venue_last_10": "Cricbuzz and ESPNcricinfo ground/series scorecards, supplemented by FenStats historical T20 venue records; exact-ground/date filter and last-ten ordering.",
-    "same_ground_last_5": "Cricbuzz/ESPNcricinfo scorecards plus FenStats historical T20 venue records; only completed matches at the exact ground count."
-  },
-  "cricsheet_history_checked_at": "2026-12-18T20:26:02.279753+00:00",
-  "report_delivery": {
-    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "sent_at": "2026-12-18T18:17:40.109129+00:00",
-    "status": "telegram_confirmed"
-  },
-  "research_refresh": {
-    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T20:26:09.091212+00:00"
-  },
-  "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-  "espncricinfo_direct_version": 12,
-  "espncricinfo_direct_failures": {
-    "Heinrich Klaasen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/436757.html?\" on this server.<p>\\nReference #18.cd0e2017.1797625564.daa7371e\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797625564.daa7371e</p>\\n</body>\\n</html>'.",
-    "David Wiese": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/221140.html?\" on this server.<p>\\nReference #18.cd0e2017.1797625564.daa737a7\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797625564.daa737a7</p>\\n</body>\\n</html>'.",
-    "David Miller": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/321777.html?\" on this server.<p>\\nReference #18.c60e2017.1797625564.9d7a8e5d\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625564.9d7a8e5d</p>\\n</body>\\n</html>'.",
-    "Sagar Kalyan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1414159.html?\" on this server.<p>\\nReference #18.c60e2017.1797625564.9d7a8eea\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625564.9d7a8eea</p>\\n</body>\\n</html>'.",
-    "Akeal Hosein": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/530812.html?\" on this server.<p>\\nReference #18.c60e2017.1797625565.9d7aa85d\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625565.9d7aa85d</p>\\n</body>\\n</html>'.",
-    "Faf du Plessis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/44828.html?\" on this server.<p>\\nReference #18.c60e2017.1797625565.9d7aab27\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625565.9d7aab27</p>\\n</body>\\n</html>'.",
-    "Tabraiz Shamsi": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/379145.html?\" on this server.<p>\\nReference #18.c60e2017.1797625565.9d7aae10\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625565.9d7aae10</p>\\n</body>\\n</html>'.",
-    "Philip Salt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/669365.html?\" on this server.<p>\\nReference #18.c60e2017.1797625565.9d7ab273\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625565.9d7ab273</p>\\n</body>\\n</html>'.",
-    "Muhammad Arfan": "Statsguru player search did not return one unambiguous name/initials ID for Muhammad Arfan.",
-    "Luke Wood": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/573170.html?\" on this server.<p>\\nReference #18.cd0e2017.1797625566.daa77003\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797625566.daa77003</p>\\n</body>\\n</html>'.",
-    "Muhammad Zuhaib": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1241253.html?\" on this server.<p>\\nReference #18.c60e2017.1797625566.9d7ac38a\\n</p><p>https://errors.edgesuite.net/18.c60e2017.1797625566.9d7ac38a</p>\\n</body>\\n</html>'."
+  "ground_stats": {
+    "t20": {
+      "highest_total": [
+        {
+          "team": "Afghanistan",
+          "team_id": 96,
+          "opponent": "Zimbabwe",
+          "opponent_id": 12,
+          "runs": 221,
+          "wickets": 7,
+          "overs": 20,
+          "match_id": 172710,
+          "date": "2026-10-29"
+        }
+      ],
+      "lowest_total": [
+        {
+          "team": "Hong Kong, China",
+          "team_id": 8,
+          "opponent": "Pakistan",
+          "opponent_id": 3,
+          "runs": 38,
+          "wickets": 10,
+          "overs": 10.4,
+          "match_id": 51229,
+          "date": "2022-09-02"
+        }
+      ],
+      "highest_chased": [
+        {
+          "team": "United Arab Emirates",
+          "team_id": 7,
+          "opponent": "Bangladesh",
+          "opponent_id": 6,
+          "runs": 206,
+          "wickets": 8,
+          "overs": 19.5,
+          "match_id": 118550,
+          "date": "2025-05-19"
+        }
+      ],
+      "lowest_defended": [
+        {
+          "team": "Bangladesh Women",
+          "team_id": 329,
+          "opponent": "Scotland Women",
+          "opponent_id": 389,
+          "runs": 119,
+          "wickets": 7,
+          "overs": 20,
+          "match_id": 94541,
+          "date": "2024-10-03"
+        }
+      ],
+      "total_matches": 78,
+      "bat_first_won": 46,
+      "bowl_first_won": 32,
+      "avg_first_inns_score": 146,
+      "avg_second_inns_score": 124,
+      "avg_third_inns_score": "",
+      "avg_fourth_inns_score": ""
+    },
+    "venue_id": 140,
+    "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium"
   },
   "team_last_5": {
     "Gulf Giants": [
@@ -5509,6 +5620,101 @@
       }
     ]
   },
+  "player_history_sources": {
+    "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
+  },
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+  },
+  "venue_last_10_dedup_note": {
+    "removed_duplicate_rows": 3,
+    "removed_rows": [
+      {
+        "date": "2026-11-27",
+        "teams": "DBC DBC vs WAR Warriorz",
+        "score": "126 (19.4) vs 130/3 (13.0)",
+        "source": "https://fenstats.in/venue/sharjah-cricket-stadium"
+      },
+      {
+        "date": "2026-11-27",
+        "teams": "Dubai Capitals vs Sharjah Warriorz",
+        "score": "126/10 (19.4) vs 130/3 (13.0)",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip"
+      },
+      {
+        "date": "2026-11-23",
+        "teams": "Sharjah Warriorz vs Desert Vipers",
+        "score": "166/10 (20.0) vs 167/4 (17.3)",
+        "source": "https://cricsheet.org/downloads/ilt_json.zip"
+      }
+    ],
+    "needs_refresh_to_replenish": true
+  },
+  "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
+  "fenstats_venue_version": 3,
+  "h2h_last_5": [
+    {
+      "date": "2026-12-10",
+      "teams": "Gulf Giants vs Dubai Capitals",
+      "score": "168/8 (20.0) vs 174/6 (20.0)",
+      "result": "Dubai Capitals won by 4 wickets",
+      "venue": "Dubai International Cricket Stadium",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1557467"
+    },
+    {
+      "date": "2026-11-28",
+      "teams": "Gulf Giants vs Dubai Capitals",
+      "score": "176/5 (20.0) vs 178/4 (18.4)",
+      "result": "Dubai Capitals won by 6 wickets",
+      "venue": "Dubai International Cricket Stadium",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1557452"
+    },
+    {
+      "date": "2025-12-21",
+      "teams": "Gulf Giants vs Dubai Capitals",
+      "score": "156/10 (19.5) vs 162/4 (19.2)",
+      "result": "Dubai Capitals won by 6 wickets",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1501340"
+    },
+    {
+      "date": "2025-12-06",
+      "teams": "Dubai Capitals vs Gulf Giants",
+      "score": "160/6 (20.0) vs 161/6 (18.5)",
+      "result": "Gulf Giants won by 4 wickets",
+      "venue": "Dubai International Cricket Stadium",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1501322"
+    },
+    {
+      "date": "2025-01-23",
+      "teams": "Gulf Giants vs Dubai Capitals",
+      "score": "153/5 (20.0) vs 154/5 (18.4)",
+      "result": "Dubai Capitals won by 5 wickets",
+      "venue": "Dubai International Cricket Stadium",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/ilt_json.zip",
+      "match_id": "1462188"
+    }
+  ],
   "teams": [
     {
       "name": "Gulf Giants",
@@ -10051,33 +10257,6 @@
       ]
     }
   ],
-  "cricsheet_archives_checked": 12,
-  "espncricinfo_direct_checked_at": "2026-12-18T20:26:06.218181+00:00",
-  "venue_last_10_dedup_note": {
-    "removed_duplicate_rows": 3,
-    "removed_rows": [
-      {
-        "date": "2026-11-27",
-        "teams": "DBC DBC vs WAR Warriorz",
-        "score": "126 (19.4) vs 130/3 (13.0)",
-        "source": "https://fenstats.in/venue/sharjah-cricket-stadium"
-      },
-      {
-        "date": "2026-11-27",
-        "teams": "Dubai Capitals vs Sharjah Warriorz",
-        "score": "126/10 (19.4) vs 130/3 (13.0)",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip"
-      },
-      {
-        "date": "2026-11-23",
-        "teams": "Sharjah Warriorz vs Desert Vipers",
-        "score": "166/10 (20.0) vs 167/4 (17.3)",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip"
-      }
-    ],
-    "needs_refresh_to_replenish": true
-  },
-  "fenstats_venue_checked_at": "2026-12-18T20:26:09.022797+00:00",
   "venue_last_10_matches": [
     {
       "date": "2026-12-11",
@@ -10189,282 +10368,103 @@
       "match_id": "fenstats:2026-10-27:AFG Afghanistan vs ZIM Zimbabwe"
     }
   ],
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
-  "fenstats_venue_version": 3,
-  "same_ground_last_5": {
-    "verified": true,
-    "source": "Cricsheet exact-ground T20 ball-by-ball archives",
-    "matches": [
-      {
-        "date": "2026-12-11",
-        "teams": "MI Emirates vs Sharjah Warriorz",
-        "score": "166/8 (20.0) vs 167/4 (19.2)",
-        "result": "Sharjah Warriorz won by 6 wickets",
-        "format": "T20",
-        "competition": "International League T20",
-        "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
-        "match_id": "1557468"
-      },
-      {
-        "date": "2026-12-09",
-        "teams": "Sharjah Warriorz vs Abu Dhabi Knight Riders",
-        "score": "183/5 (20.0) vs 158/5 (20.0)",
-        "result": "Sharjah Warriorz won by 25 runs",
-        "format": "T20",
-        "competition": "International League T20",
-        "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
-        "match_id": "1557466"
-      },
-      {
-        "date": "2026-12-04",
-        "teams": "Desert Vipers vs Sharjah Warriorz",
-        "score": "164/7 (20.0) vs 150/7 (20.0)",
-        "result": "Desert Vipers won by 14 runs",
-        "format": "T20",
-        "competition": "International League T20",
-        "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
-        "match_id": "1557460"
-      },
-      {
-        "date": "2026-12-01",
-        "teams": "Gulf Giants vs Sharjah Warriorz",
-        "score": "203/6 (20.0) vs 153/9 (20.0)",
-        "result": "Gulf Giants won by 50 runs",
-        "format": "T20",
-        "competition": "International League T20",
-        "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
-        "match_id": "1557456"
-      },
-      {
-        "date": "2026-11-27",
-        "teams": "Dubai Capitals vs Sharjah Warriorz",
-        "score": "126/10 (19.4) vs 130/3 (13.0)",
-        "result": "Sharjah Warriorz won by 7 wickets",
-        "format": "T20",
-        "competition": "International League T20",
-        "venue": "Sharjah Cricket Stadium",
-        "source": "https://cricsheet.org/downloads/ilt_json.zip",
-        "match_id": "1557450"
-      }
+  "prematch_alert": {
+    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
+    "sent_at": "2026-12-18T14:22:27.833338+00:00",
+    "status": "telegram_confirmed"
+  },
+  "target_match": {
+    "team_1": "Gulf Giants",
+    "team_2": "Dubai Capitals",
+    "date": "2026-12-18",
+    "time": "20:00 IST",
+    "venue": "Sharjah Cricket Stadium, Sharjah, UAE",
+    "competition": "DP World ILT20 Season 5 — Qualifier 2",
+    "format": "T20",
+    "cricbuzz_match_id": "175473",
+    "sources": [
+      "https://www.cricbuzz.com/live-cricket-scorecard/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+      "https://www.ilt20.ae/"
     ],
-    "by_team": {
+    "cricbuzz_series_id": 12037
+  },
+  "official_playing_xi": {
+    "status": "confirmed",
+    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
+    "source": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "announced_at": "2026-12-18T14:21:01.133Z",
+    "teams": {
       "Gulf Giants": [
-        {
-          "date": "2026-12-01",
-          "opponent": "Sharjah Warriorz",
-          "score": "203/6 (20.0)",
-          "opponent_score": "153/9 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2026-11-22",
-          "opponent": "Sharjah Warriorz",
-          "score": "168/8 (20.0)",
-          "opponent_score": "161/7 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2025-12-15",
-          "opponent": "Sharjah Warriorz",
-          "score": "163/9 (20.0)",
-          "opponent_score": "174/6 (20.0)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2025-01-26",
-          "opponent": "Sharjah Warriorz",
-          "score": "172/4 (19.3)",
-          "opponent_score": "171/6 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2025-01-18",
-          "opponent": "Dubai Capitals",
-          "score": "168/4 (18.1)",
-          "opponent_score": "165/7 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        }
+        "Rahmanullah Gurbaz",
+        "Ibrahim Zadran",
+        "Sagar Kalyan",
+        "Heinrich Klaasen",
+        "David Miller",
+        "Azmatullah Omarzai",
+        "David Wiese",
+        "Akeal Hosein",
+        "Matiullah Khan",
+        "Wahidullah Zadran",
+        "Tabraiz Shamsi"
       ],
       "Dubai Capitals": [
-        {
-          "date": "2026-11-27",
-          "opponent": "Sharjah Warriorz",
-          "score": "126/10 (19.4)",
-          "opponent_score": "130/3 (13.0)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2025-02-03",
-          "opponent": "Desert Vipers",
-          "score": "138/1 (17.1)",
-          "opponent_score": "137/10 (19.4)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2025-01-18",
-          "opponent": "Gulf Giants",
-          "score": "165/7 (20.0)",
-          "opponent_score": "168/4 (18.1)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2025-01-17",
-          "opponent": "Sharjah Warriorz",
-          "score": "201/5 (20.0)",
-          "opponent_score": "202/5 (18.1)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        },
-        {
-          "date": "2024-02-15",
-          "opponent": "Gulf Giants",
-          "score": "139/1 (15.5)",
-          "opponent_score": "138/6 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/ilt_json.zip"
-        }
+        "Faf du Plessis",
+        "Philip Salt",
+        "Rehan Ahmed",
+        "Tom Moores",
+        "Hassan Khan",
+        "Karim Janat",
+        "Noor Ahmad",
+        "Muhammad Arfan",
+        "Luke Wood",
+        "Muhammad Zuhaib",
+        "Mustafizur Rahman"
       ]
-    }
+    },
+    "retrieval_provider": "API.SH Cricbuzz squads endpoint; official Cricbuzz playing_xi arrays"
   },
-  "player_history_sources": {
-    "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
-  "ground_stats": {
-    "t20": {
-      "highest_total": [
-        {
-          "team": "Afghanistan",
-          "team_id": 96,
-          "opponent": "Zimbabwe",
-          "opponent_id": 12,
-          "runs": 221,
-          "wickets": 7,
-          "overs": 20,
-          "match_id": 172710,
-          "date": "2026-10-29"
-        }
-      ],
-      "lowest_total": [
-        {
-          "team": "Hong Kong, China",
-          "team_id": 8,
-          "opponent": "Pakistan",
-          "opponent_id": 3,
-          "runs": 38,
-          "wickets": 10,
-          "overs": 10.4,
-          "match_id": 51229,
-          "date": "2022-09-02"
-        }
-      ],
-      "highest_chased": [
-        {
-          "team": "United Arab Emirates",
-          "team_id": 7,
-          "opponent": "Bangladesh",
-          "opponent_id": 6,
-          "runs": 206,
-          "wickets": 8,
-          "overs": 19.5,
-          "match_id": 118550,
-          "date": "2025-05-19"
-        }
-      ],
-      "lowest_defended": [
-        {
-          "team": "Bangladesh Women",
-          "team_id": 329,
-          "opponent": "Scotland Women",
-          "opponent_id": 389,
-          "runs": 119,
-          "wickets": 7,
-          "overs": 20,
-          "match_id": 94541,
-          "date": "2024-10-03"
-        }
-      ],
-      "total_matches": 78,
-      "bat_first_won": 46,
-      "bowl_first_won": 32,
-      "avg_first_inns_score": 146,
-      "avg_second_inns_score": 124,
-      "avg_third_inns_score": "",
-      "avg_fourth_inns_score": ""
-    },
-    "venue_id": 140,
-    "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium"
-  },
-  "espncricinfo_direct_success_count": 0,
-  "h2h_last_5": [
-    {
-      "date": "2026-12-10",
-      "teams": "Gulf Giants vs Dubai Capitals",
-      "score": "168/8 (20.0) vs 174/6 (20.0)",
-      "result": "Dubai Capitals won by 4 wickets",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
-      "match_id": "1557467"
-    },
-    {
-      "date": "2026-11-28",
-      "teams": "Gulf Giants vs Dubai Capitals",
-      "score": "176/5 (20.0) vs 178/4 (18.4)",
-      "result": "Dubai Capitals won by 6 wickets",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
-      "match_id": "1557452"
-    },
-    {
-      "date": "2025-12-21",
-      "teams": "Gulf Giants vs Dubai Capitals",
-      "score": "156/10 (19.5) vs 162/4 (19.2)",
-      "result": "Dubai Capitals won by 6 wickets",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
-      "match_id": "1501340"
-    },
-    {
-      "date": "2025-12-06",
-      "teams": "Dubai Capitals vs Gulf Giants",
-      "score": "160/6 (20.0) vs 161/6 (18.5)",
-      "result": "Gulf Giants won by 4 wickets",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
-      "match_id": "1501322"
-    },
-    {
-      "date": "2025-01-23",
-      "teams": "Gulf Giants vs Dubai Capitals",
-      "score": "153/5 (20.0) vs 154/5 (18.4)",
-      "result": "Dubai Capitals won by 5 wickets",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/ilt_json.zip",
-      "match_id": "1462188"
-    }
-  ],
   "fenstats_venue_status": "success",
-  "cricsheet_history_version": 3
+  "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "cricsheet_history_version": 3,
+  "fenstats_venue_checked_at": "2026-12-18T20:26:48.450142+00:00",
+  "live_state": {
+    "dismissed_players": [
+      "Azmatullah Omarzai",
+      "David Miller",
+      "Heinrich Klaasen",
+      "Ibrahim Zadran",
+      "Rahmanullah Gurbaz",
+      "Sagar Kalyan"
+    ],
+    "last_updated": "2026-12-18T15:57:40.458716+00:00",
+    "source": "Cricbuzz public match-centre scorecard 175473"
+  },
+  "cricsheet_history_checked_at": "2026-12-18T20:26:41.678290+00:00",
+  "espncricinfo_direct_success_count": 0,
+  "espncricinfo_direct_checked_at": "2026-12-18T20:26:45.295711+00:00",
+  "espncricinfo_direct_version": 12,
+  "report_delivery": {
+    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
+    "sent_at": "2026-12-18T18:17:40.109129+00:00",
+    "status": "telegram_confirmed"
+  },
+  "research_source_map": {
+    "official_playing_xi": "Official ILT20/team announcements first; cross-check the Cricbuzz or ESPNcricinfo match centre. Require an explicit announced Playing XI for both teams.",
+    "player_career_and_recent_form": "Cricsheet T20 ball-by-ball archive plus verified Cricbuzz/ESPNcricinfo scorecards and player statistics pages.",
+    "player_match_history": "Cricbuzz full scorecards + Cricsheet T20 ball-by-ball archives + direct ESPNcricinfo Statsguru class=6 (all T20) innings logs.",
+    "overall_team_form": "Completed T20 fixtures from Cricbuzz and ESPNcricinfo team results/scorecards; reconcile match IDs and dates before counting.",
+    "head_to_head": "Intersection of completed T20 results for both teams from Cricbuzz/ESPNcricinfo; match IDs and scorecards must agree.",
+    "venue_last_10": "Cricbuzz and ESPNcricinfo ground/series scorecards, supplemented by FenStats historical T20 venue records; exact-ground/date filter and last-ten ordering.",
+    "same_ground_last_5": "Cricbuzz/ESPNcricinfo scorecards plus FenStats historical T20 venue records; only completed matches at the exact ground count."
+  }
 }
