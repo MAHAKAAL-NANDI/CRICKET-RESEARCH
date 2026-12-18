@@ -220,7 +220,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     }
 
 
-def parse_h2h_match(payload, filename, target_date, target_teams):
+def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
     """Return a verified target-team head-to-head result from Cricsheet."""
     info=payload.get("info") or {}
     dates=info.get("dates") or []
@@ -361,7 +361,7 @@ def main():
                         ground_record = parse_ground_match(payload, filename, archive_name, target_date, target_venue)
                         if ground_record:
                             ground_found.append(ground_record)
-                        h2h_record = parse_h2h_match(payload, filename, target_date, target_teams)
+                        h2h_record = parse_h2h_match(payload, filename, archive_name, target_date, target_teams)
                         if h2h_record:
                             h2h_found.append(h2h_record)
                 archive_successes += 1
