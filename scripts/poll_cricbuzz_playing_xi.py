@@ -29,7 +29,11 @@ def set_output(name,value):
             out.write(f"{name}={value}\n")
 
 def main():
-    data=json.loads(DATA.read_text(encoding="utf-8"))
+    raw=DATA.read_text(encoding="utf-8").strip()
+    # Tolerate the accidental literal backslash-n suffix found in older committed data.
+    if raw.endswith("\\\\n"):
+        raw=raw[:-2].rstrip()
+    data=json.loads(raw)
     match=data.get("target_match",{})
     match_id=os.getenv("CRICBUZZ_MATCH_ID",match.get("cricbuzz_match_id","")).strip()
     if not re.fullmatch(r"\d{4,}",match_id):
