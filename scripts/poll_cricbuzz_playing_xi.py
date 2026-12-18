@@ -49,14 +49,24 @@ def main():
             if norm(team.get("name"))==norm(name) and len(players)==11 and len({norm(p.get("name")) for p in players})==11:
                 found.append((team,players))
         if len(found)!=1:
-            # Before the toss Cricbuzz publishes squads but not the confirmed XI.
-            # This is a normal pending state; let the five-minute poll retry.
             print(f"Official XI pending for {name}; waiting for toss confirmation.")
-            # Never let a stale XI from an earlier run pass the readiness gate.
+            prior=data.get("official_playing_xi") or {}
+            target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+            prior_teams=prior.get("teams") or {}
+            prior_valid=(str(prior.get("status","")).casefold()=="confirmed"
+                and prior.get("target_match_key")==target_key
+                and all(len(prior_teams.get(team,[]))==11 and len(set(norm(x) for x in prior_teams.get(team,[])))==11
+                        for team in expected))
+            if prior_valid:
+                print("Retaining previously source-confirmed XI for this exact fixture; no newer XI payload was returned.")
+                set_output("confirmed","true")
+                return
+            # A confirmation without a matching fixture key is stale and must be invalidated.
             data["official_playing_xi"]={
                 "status":"pending",
                 "source":f"API.SH Cricbuzz squads endpoint, match_id={match_id}",
                 "checked_at":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+                "target_match_key":target_key,
                 "teams":{},
             }
             DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -81,8 +91,10 @@ def main():
             updated.setdefault("recent_matches",[])
             players.append(updated)
         team["players"]=players
+    target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
     data["official_playing_xi"]={
         "status":"confirmed",
+        "target_match_key":target_key,
         "source":f"API.SH Cricbuzz squads endpoint, match_id={match_id}, playing_xi arrays",
         "announced_at":payload.get("fetched_at") or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
         "teams":{t["name"]:[p["name"] for p in t["players"]] for t in data["teams"][:2]},
