@@ -91,17 +91,7 @@ jobs:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
         run: |
           if [ "$REFRESH_NEEDED" = "true" ]; then
-            python - <<'PY'
-            import json
-            from datetime import datetime, timezone
-            from pathlib import Path
-            path=Path("data/research.json")
-            data=json.loads(path.read_text(encoding="utf-8"))
-            match=data.get("target_match") or {}
-            key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-            data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
-            path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-            PY
+            python -c 'import json; from datetime import datetime, timezone; from pathlib import Path; p=Path("data/research.json"); d=json.loads(p.read_text(encoding="utf-8")); m=d.get("target_match") or {}; k="|".join(str(m.get(x) or "") for x in ("team_1","team_2","date")); d["research_refresh"]={"target_match_key":k,"refreshed_at":datetime.now(timezone.utc).isoformat()}; p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")'
           fi
           if git diff --quiet -- data/research.json; then
             echo "No research-data changes to persist."
