@@ -203,7 +203,8 @@ def main():
             old.setdefault("bowling",{}).update(row.get("bowling") or {})
             existing[key]=old
         player["recent_matches"]=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
-        player["history_source"]="ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet"
+        if rows:
+            player["history_source"]="ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet"
         added+=len(rows)
     data["espncricinfo_history_checked_at"]=datetime.now().astimezone().isoformat()
     data["espncricinfo_history_version"]=3
