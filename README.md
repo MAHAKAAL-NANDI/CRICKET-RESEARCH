@@ -2,9 +2,9 @@
 
 ## Mandatory Telegram alert format — non-negotiable
 
-**Every match alert sent by this repository MUST use the exact square “CRICKET MATCH ANALYSIS & PRE-MATCH STATS” visual template supplied by the repository owner. This is a mandatory output contract, not a style suggestion. No other alert format is permitted.**
+**Every match alert sent by this repository MUST use the exact 4:3 “CRICKET MATCH ANALYSIS & PRE-MATCH STATS” visual template supplied by the repository owner. This is a mandatory output contract, not a style suggestion. No other alert format is permitted.**
 
-The generated Telegram alert image must preserve the reference template's two-column composition, header/subtitle, panel order, colours, borders, typography hierarchy, spacing, and compact table structure. Only match-specific content may change.
+The generated Telegram alert image must preserve the reference image's 4:3 aspect ratio and the reference template's two-column composition, header/subtitle, panel order, colours, borders, typography hierarchy, spacing, and compact table structure. Only match-specific content may change.
 
 ### Required sections — all must appear in every report
 
