@@ -35,7 +35,7 @@ def main():
         raw=raw[:-2].rstrip()
     data=json.loads(raw)
     match=data.get("target_match",{})
-    match_id=os.getenv("CRICBUZZ_MATCH_ID",match.get("cricbuzz_match_id","")).strip()
+    match_id=os.getenv("CRICBUZZ_MATCH_ID","").strip() or str(match.get("cricbuzz_match_id","")).strip()
     if not re.fullmatch(r"\d{4,}",match_id):
         raise SystemExit("Invalid/missing Cricbuzz match ID.")
     payload=api_get({"match_id":match_id})
