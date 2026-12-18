@@ -14,6 +14,7 @@ on:
       - "scripts/validate_research_ready.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
+      - "scripts/fetch_team_last_5_cricsheet.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_espncricinfo_statsguru_direct.py"
       - "scripts/persist_research_data.py"
@@ -119,6 +120,9 @@ jobs:
         env:
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Fill both teams' last-five overall form from Cricsheet
+        if: steps.refresh.outputs.refresh == 'true'
+        run: python scripts/fetch_team_last_5_cricsheet.py
       - name: Fill remaining player histories from direct ESPNcricinfo Statsguru
         if: steps.refresh.outputs.refresh == 'true'
         run: |
