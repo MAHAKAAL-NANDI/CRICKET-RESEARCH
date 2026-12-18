@@ -79,7 +79,12 @@ jobs:
           # Never let the six-hour freshness cache suppress collectors while the
           # readiness gate still has known data gaps.
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
-          history_incomplete=any(len(p.get("recent_matches") or []) < int(p.get("history_required_records",10)) for p in players)
+          def unique_history_count(player):
+              records=player.get("recent_matches") or []
+              keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
+              keys.discard(("", ""))
+              return len(keys)
+          history_incomplete=any(unique_history_count(p) < int(p.get("history_required_records",10)) for p in players)
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
               scores=[]
