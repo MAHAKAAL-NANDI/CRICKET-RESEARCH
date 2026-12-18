@@ -211,10 +211,10 @@
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
   "fenstats_venue_version": 3,
-  "fenstats_venue_checked_at": "2026-12-18T20:06:46.003746+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T20:09:44.449363+00:00",
   "research_refresh": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T20:06:46.059946+00:00"
+    "refreshed_at": "2026-12-18T20:09:44.501570+00:00"
   },
   "teams": [
     {
@@ -9243,7 +9243,7 @@
     },
     "retrieval_provider": "API.SH Cricbuzz squads endpoint; official Cricbuzz playing_xi arrays"
   },
-  "cricsheet_history_checked_at": "2026-12-18T20:06:43.270596+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T20:09:41.467914+00:00",
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "prematch_alert": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
