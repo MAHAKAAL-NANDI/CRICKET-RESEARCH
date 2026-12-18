@@ -206,7 +206,8 @@ def get_rows(html,source_url,kind):
         # Many batters have no recorded T20 bowling innings; this is a valid zero-sample panel.
         return []
     header_samples=[table[0] for table in parser.tables if table][:8]
-    raise RuntimeError("Statsguru batting innings table not found; parsed table headers="+repr(header_samples)+".")
+    html_preview=re.sub(r"\\s+"," ",str(html)[:700])
+    raise RuntimeError("Statsguru batting innings table not found; parsed table headers="+repr(header_samples)+"; HTML preview="+repr(html_preview)+".")
 
 def load_player(player):
     name=player.get("name") or ""
