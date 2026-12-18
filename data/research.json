@@ -4375,7 +4375,7 @@
     "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
-  "espncricinfo_direct_checked_at": "2026-12-18T20:18:44.245877+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-18T20:19:43.695906+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
   "fenstats_venue_version": 3,
   "archive_previous_target": {
@@ -9860,7 +9860,7 @@
       "match_id": "1462188"
     }
   ],
-  "espncricinfo_direct_version": 6,
+  "espncricinfo_direct_version": 7,
   "target_match": {
     "team_1": "Gulf Giants",
     "team_2": "Dubai Capitals",
@@ -10110,10 +10110,10 @@
     "sent_at": "2026-12-18T18:17:40.109129+00:00",
     "status": "telegram_confirmed"
   },
-  "cricsheet_history_checked_at": "2026-12-18T20:18:42.112199+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T20:19:41.177354+00:00",
   "research_refresh": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "refreshed_at": "2026-12-18T20:18:46.823457+00:00"
+    "refreshed_at": "2026-12-18T20:19:46.502474+00:00"
   },
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "live_state": {
@@ -10130,7 +10130,7 @@
   },
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "fenstats_venue_status": "success",
-  "fenstats_venue_checked_at": "2026-12-18T20:18:46.762116+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T20:19:46.445648+00:00",
   "venue_last_10_dedup_note": {
     "removed_duplicate_rows": 3,
     "removed_rows": [
@@ -10154,5 +10154,19 @@
       }
     ],
     "needs_refresh_to_replenish": true
-  }
+  },
+  "espncricinfo_direct_failures": {
+    "Heinrich Klaasen": "Statsguru innings table not found in direct ESPNcricinfo HTML.",
+    "David Miller": "Statsguru player search did not return one unambiguous name/initials ID for David Miller.",
+    "Sagar Kalyan": "Statsguru innings table not found in direct ESPNcricinfo HTML.",
+    "David Wiese": "Statsguru innings table not found in direct ESPNcricinfo HTML.",
+    "Akeal Hosein": "Statsguru player search did not return one unambiguous name/initials ID for Akeal Hosein.",
+    "Faf du Plessis": "Statsguru player search did not return one unambiguous name/initials ID for Faf du Plessis.",
+    "Tabraiz Shamsi": "Statsguru innings table not found in direct ESPNcricinfo HTML.",
+    "Philip Salt": "Statsguru player search did not return one unambiguous name/initials ID for Philip Salt.",
+    "Muhammad Arfan": "Statsguru player search did not return one unambiguous name/initials ID for Muhammad Arfan.",
+    "Muhammad Zuhaib": "Statsguru innings table not found in direct ESPNcricinfo HTML.",
+    "Luke Wood": "Statsguru innings table not found in direct ESPNcricinfo HTML."
+  },
+  "espncricinfo_direct_success_count": 0
 }
