@@ -130,17 +130,28 @@ def main():
                 name,pid,rows=future.result()
                 player["espncricinfo_id"]=pid
                 existing={}
+                def history_key(item):
+                    return "|".join((str(item.get("date") or ""), " ".join(str(item.get("opponent") or "").casefold().split())))
+                def merge_stat(target, incoming):
+                    for key,value in (incoming or {}).items():
+                        if value not in (None,"") and target.get(key) in (None,""):
+                            target[key]=value
                 for item in player.get("recent_matches") or []:
-                    key="|".join((str(item.get("date") or ""),str(item.get("opponent") or ""),str(item.get("venue") or "")))
-                    existing[key]=item
-                for item in rows:
-                    key="|".join((str(item.get("date") or ""),str(item.get("opponent") or ""),str(item.get("venue") or "")))
-                    prior=existing.get(key,{})
+                    key=history_key(item)
+                    prior=existing.setdefault(key,{})
                     for field in ("date","opponent","venue","format","competition","source","match_id"):
-                        if item.get(field): prior[field]=item[field]
-                    prior.setdefault("batting",{}).update(item.get("batting") or {})
-                    prior.setdefault("bowling",{}).update(item.get("bowling") or {})
-                    existing[key]=prior
+                        if item.get(field) and not prior.get(field): prior[field]=item[field]
+                    prior.setdefault("batting",{}); prior.setdefault("bowling",{})
+                    merge_stat(prior["batting"],item.get("batting"))
+                    merge_stat(prior["bowling"],item.get("bowling"))
+                for item in rows:
+                    key=history_key(item)
+                    prior=existing.setdefault(key,{})
+                    for field in ("date","opponent","venue","format","competition","source","match_id"):
+                        if item.get(field) and not prior.get(field): prior[field]=item[field]
+                    prior.setdefault("batting",{}); prior.setdefault("bowling",{})
+                    merge_stat(prior["batting"],item.get("batting"))
+                    merge_stat(prior["bowling"],item.get("bowling"))
                 player["recent_matches"]=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
                 if rows:
                     player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + Cricsheet"
