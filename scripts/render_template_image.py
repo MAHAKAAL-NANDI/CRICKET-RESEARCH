@@ -143,7 +143,7 @@ def draw_fixture_card():
     d.rounded_rectangle((x+w-240,y+153,x+w-12,y+194),radius=13,fill=NAVY)
     fit(x+126,y+174,A["name"],220,18,True,WHITE,"mm",9)
     fit(x+w-126,y+174,B["name"],220,18,True,WHITE,"mm",9)
-    text(x+w/2,y+222,f'{MATCH.get("competition","")} • {MATCH.get("format","T20")}',25,True,NAVY,"mm")
+    fit(x+w/2,y+222,MATCH.get("competition",""),w-40,20,True,NAVY,"mm",10)
     text(x+w/2,y+256,f'{MATCH.get("date","")} • {MATCH.get("time","")}',21,False,INK,"mm")
     fit(x+w/2,y+284,MATCH.get("venue",""),w-40,20,False,INK,"mm",9)
 
