@@ -44,6 +44,7 @@ def find_match_count(payload):
         for key in ("matches","matches_played","mat"):
             value=payload.get(key)
             if isinstance(value,int): return value
+            if isinstance(value,str) and value.isdigit(): return int(value)
         for key in ("summary","career","stats","batting","overall"):
             value=payload.get(key)
             found=find_match_count(value)
@@ -115,9 +116,18 @@ def refresh_player(player):
     pid,profile_url=exact_player_id(name)
     summary=api_get("/espncricinfo/v1/player/stats",{"id":pid,"format":"t20","type":"batting","view":"summary"})
     career=find_match_count(summary)
-    batting=api_get("/espncricinfo/v1/player/stats",{"id":pid,"format":"t20","type":"batting","view":"match"})
-    bowling=api_get("/espncricinfo/v1/player/stats",{"id":pid,"format":"t20","type":"bowling","view":"match"})
+    batting=api_get("/espncricinfo/v1/player/stats",{"id":pid,"format":"t20","type":"batting","view":"innings"})
+    bowling=api_get("/espncricinfo/v1/player/stats",{"id":pid,"format":"t20","type":"bowling","view":"innings"})
     rows=convert_rows(batting,bowling,player,profile_url)
+    def sample_keys(obj):
+        if isinstance(obj,dict):
+            for value in obj.values():
+                if isinstance(value,list) and value and isinstance(value[0],dict):
+                    return list(value[0].keys())[:20]
+            return list(obj.keys())[:20]
+        if isinstance(obj,list) and obj and isinstance(obj[0],dict): return list(obj[0].keys())[:20]
+        return []
+    print(f"ESPNcricinfo debug {name}: id={pid}; profile={profile_url}; summary_keys={list(summary.keys())[:20]}; batting_keys={sample_keys(batting)}; bowling_keys={sample_keys(bowling)}; parsed_rows={len(rows)}.")
     return name,career,rows,profile_url
 
 def main():
