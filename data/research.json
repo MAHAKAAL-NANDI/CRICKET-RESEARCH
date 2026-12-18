@@ -10024,5 +10024,6 @@
     "refreshed_at": "2026-12-18T15:25:08.368700+00:00"
   },
   "espncricinfo_history_checked_at": "2026-12-18T15:25:05.946339+00:00",
-  "espncricinfo_history_version": 3
+  "espncricinfo_history_version": 3,
+  "apish_quota_blocked_at": "2026-12-18T15:30:07.568619+00:00"
 }
