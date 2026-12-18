@@ -16,7 +16,7 @@ class ApiFailure(Exception):
 def api_get(endpoint, params):
     key=os.getenv("APISH_API_KEY","").strip()
     if not key:
-        raise RuntimeError("APISH_API_KEY secret is missing.")
+        raise RuntimeError("APISH_API_KEY is not configured; Cricsheet is the primary source and this API is optional.")
     req=urllib.request.Request(BASE+endpoint+"?"+urllib.parse.urlencode(params),
         headers={"x-api-key":key,"Accept":"application/json"})
     try:
@@ -58,6 +58,9 @@ def add_bowling(rec,item):
     rec["bowling"]["figures"]=item.get("figures") or item.get("score")
 
 def main():
+    if not os.getenv("APISH_API_KEY","").strip():
+        print("API.SH secondary source skipped: no API key configured. Cricsheet remains the primary player-history source.")
+        return 0
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=parse_date(data.get("target_match",{}).get("date"))
     if not target: raise SystemExit("Target match date is invalid.")
