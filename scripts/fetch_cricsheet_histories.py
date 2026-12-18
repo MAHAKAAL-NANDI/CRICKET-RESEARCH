@@ -295,6 +295,10 @@ def merge_records(existing, incoming):
                     current[field] = record[field]
         else:
             by_date[key] = record
+    for item in by_date.values():
+        item.setdefault("sources",[])
+        if item.get("source") and item["source"] not in item["sources"]:
+            item["sources"].append(item["source"])
     return sorted(by_date.values(), key=lambda item: item.get("date") or "", reverse=True)[:10]
 
 
