@@ -252,7 +252,7 @@ def main():
         by_team={}
         for team in team_names:
             rows=[]
-            for r in sorted(venue_rows,key=lambda x:x.get("date") or "",reverse=True):
+            for r in exact_venue_rows:
                 sides=str(r.get("teams") or "").split(" vs ")
                 if len(sides)!=2 or team.casefold() not in [s.casefold() for s in sides]: continue
                 opponent=sides[1] if sides[0].casefold()==team.casefold() else sides[0]
