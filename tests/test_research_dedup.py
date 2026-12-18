@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
 from fetch_cricsheet_histories import parse_h2h_match
-from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match
+from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
 
 class ResearchDedupTests(unittest.TestCase):
@@ -21,6 +21,16 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertEqual(len(result),2)
         self.assertEqual(result[0]["batting"]["runs"],18)
         self.assertEqual(result[0]["bowling"]["wickets"],1)
+
+    def test_statsguru_batting_and_bowling_tables_are_not_cross_contaminated(self):
+        batting_html="""<table><tr><th>Start Date</th><th>Opposition</th><th>Ground</th><th>Runs</th><th>Balls Faced</th></tr>
+        <tr><td>10 Dec 2026</td><td>v Dubai Capitals</td><td>Dubai</td><td>18</td><td>12</td></tr></table>"""
+        rows=get_rows(batting_html,"https://espn.example/batting","batting")
+        self.assertEqual(rows[0]["batting"]["runs"],"18")
+        self.assertEqual(rows[0]["batting"]["balls"],"12")
+        self.assertEqual(rows[0]["bowling"],{})
+        no_bowling=get_rows("No records available to match this query","https://espn.example/bowling","bowling")
+        self.assertEqual(no_bowling,[])
 
     def test_statsguru_abbreviated_names_match_only_surname_and_initials(self):
         self.assertTrue(stats_guru_name_match("David Wiese","D Wiese"))
