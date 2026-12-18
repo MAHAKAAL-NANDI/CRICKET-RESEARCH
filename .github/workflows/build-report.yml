@@ -75,7 +75,7 @@ jobs:
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
           refresh=(os.getenv("FORCE_REFRESH","").casefold()!="true") is False or not fresh
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-              out.write("refresh="+("true" if refresh else "false")+"\\n")
+              out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Full source refresh required." if refresh else "Research refresh is recent; skipping repeated API/archive calls.")
           PY
       - name: Fill player histories from Cricbuzz match-by-match logs
@@ -112,7 +112,7 @@ jobs:
           match=data.get("target_match") or {}
           key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
           data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
-          path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+          path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           PY
           if git diff --quiet -- data/research.json; then
             echo "No research-data changes to persist."
@@ -151,10 +151,10 @@ jobs:
               out.write("send=" + ("true" if should_send else "false") + "\n")
           PY
       - name: Render exact reference-layout PNG
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         run: python scripts/render_template_image.py
       - name: Upload exact-format report image
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-match-analysis-image
@@ -207,7 +207,7 @@ jobs:
           print("Telegram confirmed delivery of the exact-format report image.")
           PY
       - name: Record confirmed Telegram report delivery
-        if: steps.delivery.outputs.send == 'true'
+        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         run: |
           python - <<'PY'
           import json, os
