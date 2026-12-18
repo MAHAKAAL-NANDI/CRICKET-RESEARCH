@@ -35,6 +35,8 @@ class ResearchDedupTests(unittest.TestCase):
         ]
         self.assertEqual(find_id_in_meta("ibrahim zadran",rows),"121234")
         self.assertIsNone(find_id_in_meta("Unknown Player",rows))
+        alias_rows=[{"full_name":"David Andrew Wiese","name":"D Wiese","unique_name":"D Wiese","cricinfo_id":222}]
+        self.assertEqual(find_id_in_meta("David Wiese",alias_rows),"222")
 
     def test_statsguru_player_search_parser_extracts_exact_profile_id(self):
         parser=PlayerSearchParser()
