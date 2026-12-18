@@ -65,7 +65,7 @@ def row_candidates(payload):
             date=obj.get("date") or obj.get("start_date") or obj.get("match_date")
             keys={str(k).casefold() for k in obj}
             if date and keys.intersection({"runs","wickets","score","overs","balls","balls_faced","opposition","opponent"}):
-                found.append(obj)
+                found.append({str(k).casefold().replace(" ","_"):v for k,v in obj.items()})
             for value in obj.values():
                 if isinstance(value,(dict,list)): walk(value)
         elif isinstance(obj,list):
