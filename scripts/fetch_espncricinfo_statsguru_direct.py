@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Fetch all-T20 innings logs directly from public ESPNcricinfo Statsguru pages."""
+import json, os, re, sys, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/"data"/"research.json"
+PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
+
+class StatsTables(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.depth=0; self.tables=[]; self.table=None; self.row=None; self.cell=None; self.attrs={}
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="table":
+            self.depth+=1
+            if self.depth==1: self.table=[]
+        elif self.depth==1 and tag=="tr":
+            self.row=[]
+        elif self.depth==1 and tag in ("th","td"):
+            self.cell=[]; self.attrs=a
+    def handle_data(self,data):
+        if self.depth==1 and self.cell is not None: self.cell.append(data)
+    def handle_endtag(self,tag):
+        if self.depth==1 and tag in ("th","td") and self.cell is not None:
+            self.row.append(" ".join(" ".join(self.cell).split())); self.cell=None
+        elif self.depth==1 and tag=="tr" and self.row is not None:
+            if self.row: self.table.append(self.row)
+            self.row=None
+        elif tag=="table" and self.depth:
+            self.depth-=1
+            if self.depth==0 and self.table is not None:
+                self.tables.append(self.table); self.table=None
+
+def fetch(url):
+    req=urllib.request.Request(url,headers={
+        "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept":"text/html,application/xhtml+xml",
+        "Accept-Language":"en-US,en;q=0.9",
+        "Referer":"https://www.espncricinfo.com/",
+    })
+    with urllib.request.urlopen(req,timeout=90) as response:
+        return response.read().decode("utf-8","replace")
+
+def stats_url(pid,kind):
+    query=urllib.parse.urlencode({"class":"6","template":"results","type":kind,"view":"innings","size":"200"})
+    return f"https://stats.espncricinfo.com/ci/engine/player/{pid}.html?{query}"
+
+def parse_date(value):
+    for fmt in ("%d %b %Y","%d %B %Y","%Y-%m-%d"):
+        try: return datetime.strptime(value.strip(),fmt).date().isoformat()
+        except ValueError: pass
+    return ""
+
+def get_rows(html):
+    parser=StatsTables(); parser.feed(html)
+    for table in parser.tables:
+        if not table: continue
+        header=[re.sub(r"[^a-z0-9]+"," ",x.casefold()).strip() for x in table[0]]
+        if any("start date" in x or x=="date" for x in header) and any("opposition" in x for x in header):
+            rows=[]
+            for cells in table[1:]:
+                if len(cells)<len(header): continue
+                row=dict(zip(header,cells))
+                date_value=next((v for k,v in row.items() if "start date" in k or k=="date"),"")
+                date=parse_date(date_value)
+                opposition=next((v for k,v in row.items() if "opposition" in k),"")
+                ground=next((v for k,v in row.items() if "ground" in k),"")
+                if not date or not opposition: continue
+                def val(*terms):
+                    return next((v for k,v in row.items() if any(t in k for t in terms)),"")
+                rows.append({"date":date,"opponent":opposition,"venue":ground,
+                    "batting":{"runs":val("runs"),"balls":val("balls"),"fours":val("4s","fours"),"sixes":val("6s","sixes")},
+                    "bowling":{"overs":val("overs"),"maidens":val("maidens"),"runs":val("runs conceded","runs"),"wickets":val("wickets"),"economy":val("economy")},
+                    "format":"T20","source":"https://stats.espncricinfo.com/ci/engine/","competition":"T20 all competitions"})
+            return rows
+    raise RuntimeError("Statsguru innings table not found in direct ESPNcricinfo HTML.")
+
+def load_player(player):
+    name=player.get("name") or ""
+    pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
+    if not pid:
+        raise RuntimeError("No verified ESPNcricinfo player ID mapping.")
+    batting=get_rows(fetch(stats_url(pid,"batting")))
+    bowling=get_rows(fetch(stats_url(pid,"bowling")))
+    merged={}
+    for row in batting+bowling:
+        key="|".join((row["date"],row["opponent"],row["venue"]))
+        rec=merged.setdefault(key,{"date":row["date"],"opponent":row["opponent"],"venue":row["venue"],
+            "format":"T20","competition":"T20 all competitions","source":"https://stats.espncricinfo.com/ci/engine/",
+            "match_id":"espn:"+key,"batting":{},"bowling":{}})
+        if any(v for v in row["batting"].values()): rec["batting"].update({k:v for k,v in row["batting"].items() if v})
+        if any(v for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v})
+    return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
+
+def main():
+    data=json.loads(DATA.read_text(encoding="utf-8"))
+    players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])
+             if len(p.get("recent_matches") or [])<10 and (p.get("name") in PLAYER_IDS or p.get("espncricinfo_id"))]
+    if not players:
+        print("No mapped player history gaps for direct Statsguru; skipped.")
+        return
+    successes=0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures={pool.submit(load_player,p):p for p in players}
+        for future in as_completed(futures):
+            player=futures[future]
+            try:
+                name,pid,rows=future.result()
+                player["espncricinfo_id"]=pid
+                player["recent_matches"]=rows
+                player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs"
+                player["history_required_records"]=10
+                successes+=1
+                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)}/10 T20 innings records.")
+            except Exception as exc:
+                print(f"Direct Statsguru unavailable for {player.get('name')}: {exc}",file=sys.stderr)
+    data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
+    data["espncricinfo_direct_version"]=1
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
+
+if __name__=="__main__":
+    try: main()
+    except Exception as exc:
+        print("Direct Statsguru fallback failed safely: "+str(exc),file=sys.stderr)
+        sys.exit(1)
