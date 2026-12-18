@@ -269,7 +269,10 @@ def main():
     for team in data.get("teams", [])[:2]:
         for player in team.get("players", []):
             name = str(player.get("name") or "").strip()
-            if name and len(player.get("recent_matches") or []) < 10:
+            records=player.get("recent_matches") or []
+            unique_keys={(str(r.get("date") or ""),norm(r.get("opponent"))) for r in records}
+            unique_keys.discard(("", ""))
+            if name and len(unique_keys) < 10:
                 key = norm(name)
                 wanted[key] = name
                 player_by_key[key] = player
