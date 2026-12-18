@@ -2,6 +2,7 @@
 """Fetch official Playing XI from API.SH's documented Cricbuzz squads endpoint."""
 import json, os, re, sys, urllib.parse, urllib.request
 from pathlib import Path
+from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
@@ -120,7 +121,7 @@ if __name__=="__main__":
             data=json.loads(DATA.read_text(encoding="utf-8"))
             if "402" in str(exc) or "Payment Required" in str(exc):
                 data["apish_quota_blocked_at"]=datetime.now(timezone.utc).isoformat()
-                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
                 print("API.SH returned 402; recording quota backoff to avoid repeated paid calls.")
             match=data.get("target_match") or {}
             key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
