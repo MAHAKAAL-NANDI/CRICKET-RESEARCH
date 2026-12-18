@@ -9,6 +9,8 @@ on:
       - "scripts/validate_research_ready.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
+      - "scripts/fetch_cricbuzz_player_histories.py"
+      - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
       - "tests/**"
