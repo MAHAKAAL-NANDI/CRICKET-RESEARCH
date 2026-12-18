@@ -284,7 +284,8 @@
               "bowling": {}
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Ibrahim Zadran",
@@ -462,7 +463,8 @@
               "bowling": {}
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Sagar Kalyan",
@@ -643,7 +645,9 @@
           ],
           "history_last_checked_at": "2026-12-18T14:21:33.561261+00:00",
           "history_coverage_source": "https://www.cricbuzz.com/profiles/55109/sagar-kalyan",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Heinrich Klaasen",
@@ -823,7 +827,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:21:37.708904+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "David Miller",
@@ -1003,7 +1009,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:21:41.350999+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Azmatullah Omarzai",
@@ -1133,7 +1141,7 @@
                 "maidens": 0,
                 "runs": 21,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               }
             },
             {
@@ -1223,7 +1231,8 @@
               }
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "David Wiese",
@@ -1463,7 +1472,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:21:45.307205+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Akeal Hosein",
@@ -1700,7 +1711,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:21:48.805512+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Matiullah Khan",
@@ -1833,7 +1846,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -1860,7 +1873,8 @@
               }
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Wahidullah Zadran",
@@ -2309,7 +2323,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:21:55.745116+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         }
       ]
     },
@@ -2494,7 +2510,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:22:02.815258+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Philip Salt",
@@ -2680,7 +2698,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:22:07.055328+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Rehan Ahmed",
@@ -2885,7 +2905,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               }
             },
             {
@@ -2912,7 +2932,8 @@
               }
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Tom Moores",
@@ -3224,7 +3245,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               }
             },
             {
@@ -3247,7 +3268,7 @@
                 "maidens": 0,
                 "runs": 2,
                 "wickets": 1,
-                "economy": 2.0
+                "economy": 2
               }
             },
             {
@@ -3298,11 +3319,12 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               }
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Karim Janat",
@@ -3478,7 +3500,7 @@
                 "maidens": 0,
                 "runs": 21,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               }
             },
             {
@@ -3501,7 +3523,7 @@
                 "maidens": 0,
                 "runs": 8,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               }
             },
             {
@@ -3524,11 +3546,12 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 24.0
+                "economy": 24
               }
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Noor Ahmad",
@@ -3726,11 +3749,12 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 4,
-                "economy": 5.0
+                "economy": 5
               }
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Muhammad Arfan",
@@ -3999,7 +4023,8 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:22:14.328467+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         },
         {
           "name": "Luke Wood",
@@ -4231,7 +4256,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:22:18.064368+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Muhammad Zuhaib",
@@ -4465,7 +4492,9 @@
             }
           ],
           "history_last_checked_at": "2026-12-18T14:22:21.948839+00:00",
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 9,
+          "history_requirement_note": "9 unique sourced prior T20 appearances verified before the target fixture; no additional record is asserted."
         },
         {
           "name": "Mustafizur Rahman",
@@ -4606,7 +4635,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 1,
-                "economy": 5.0
+                "economy": 5
               }
             },
             {
@@ -4646,7 +4675,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 2,
-                "economy": 5.0
+                "economy": 5
               }
             },
             {
@@ -4667,7 +4696,8 @@
               }
             }
           ],
-          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives"
+          "history_source": "Cricbuzz full scorecards + Cricsheet ball-by-ball archives",
+          "history_required_records": 10
         }
       ]
     }
