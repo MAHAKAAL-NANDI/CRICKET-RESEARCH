@@ -118,7 +118,7 @@ rounded((28,942,606,1028),8,"#f7fbfe",EDGE,1)
 venue=D.get("venue_last_10_matches",[])
 first_innings=[]
 for item in venue[:10]:
-    scores=re.findall(r"(\\d+)(?:/\\d+)?\\s*\\(\\d+(?:\\.\\d+)?\\)",str(item.get("score") or ""))
+    scores=re.findall(r"(\d+)(?:/\d+)?\s*\(\d+(?:\.\d+)?\)",str(item.get("score") or ""))
     if scores: first_innings.append(int(scores[0]))
 avg=round(sum(first_innings)/len(first_innings),1) if first_innings else None
 chase=defend=0
