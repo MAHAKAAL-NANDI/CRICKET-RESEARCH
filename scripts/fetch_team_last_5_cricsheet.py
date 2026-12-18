@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
-ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
+ARCHIVE_URL="https://cricsheet.org/downloads/all_male_json.zip"
 
 def norm(value):
     return " ".join(re.sub(r"[^a-z0-9]+"," ",str(value or "").casefold()).split())
@@ -55,6 +55,9 @@ def main():
     req=urllib.request.Request(ARCHIVE_URL,headers={"User-Agent":"NandiCricketResearch/1.0"})
     with urllib.request.urlopen(req,timeout=90) as response: raw=response.read()
     collected={team:[] for team in targets}
+    if not raw.startswith(b"PK\\x03\\x04"):
+        preview=raw[:160].decode("utf-8","replace").replace("\\n"," ")
+        raise SystemExit("Cricsheet archive response was not a ZIP (endpoint/proxy issue): "+preview)
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         for filename in archive.namelist():
             if not filename.lower().endswith(".json"): continue
