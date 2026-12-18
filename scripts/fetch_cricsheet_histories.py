@@ -20,24 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
-    ("International League T20", "ilt_json.zip"),
-    ("T20 Internationals", "t20s_json.zip"),
-    ("T20 Blast", "ntb_json.zip"),
-    ("Pakistan Super League", "psl_json.zip"),
-    ("Big Bash League", "bbl_json.zip"),
-    ("Bangladesh Premier League", "bpl_json.zip"),
-    ("Caribbean Premier League", "cpl_json.zip"),
-    ("CSA T20 Challenge", "ctc_json.zip"),
-    ("Indian Premier League", "ipl_json.zip"),
-    ("Lanka Premier League", "lpl_json.zip"),
-    ("Major League Cricket", "mlc_json.zip"),
-    ("SA20", "sat_json.zip"),
-    ("Nepal Premier League", "npl_json.zip"),
-    ("Mzansi Super League", "msl_json.zip"),
-    ("Super Smash", "ssm_json.zip"),
-    ("Non-official T20 Internationals", "it20s_json.zip"),
-    ("Ireland Inter-Provincial T20", "ipt_json.zip"),
-    ("Major Clubs T20 Tournament", "mct_json.zip"),
+    # Cricsheet's all-match archive is comprehensive; parsers filter to T20/T20I
+    # so the player's recent-history panel never mixes formats.
+    ("All Cricsheet matches (T20 filtered)", "all_json.zip"),
 ]
 BASE_URL = "https://cricsheet.org/downloads/"
 BOWLER_CREDITED = {
@@ -53,6 +38,10 @@ def norm(value):
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(value or ""))
     return " ".join(value.casefold().split())
 
+def is_t20_match(info):
+    match_type=norm((info or {}).get("match_type") or "")
+    return match_type in {"t20","t20i"} or "t20" in match_type
+
 
 def overs_text(legal_balls):
     return str(legal_balls // 6) + "." + str(legal_balls % 6)
@@ -62,7 +51,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
-    if not date or date >= target_date:
+    if not is_t20_match(info) or not date or date >= target_date:
         return {}
 
     teams = info.get("teams") or []
@@ -186,9 +175,11 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     if not date or date >= target_date:
         return None
     venue = str(info.get("venue") or "")
-    if not target_venue or norm(target_venue) not in norm(venue):
+    target_venue_key=norm(target_venue)
+    venue_key=norm(venue)
+    if not target_venue_key or (target_venue_key not in venue_key and venue_key not in target_venue_key):
         return None
-    if norm(info.get("match_type") or "T20") not in {"t20", "t20i"}:
+    if not is_t20_match(info):
         return None
     teams = info.get("teams") or []
     if len(teams) != 2:
@@ -234,7 +225,7 @@ def parse_h2h_match(payload, filename, target_date, target_teams):
     info=payload.get("info") or {}
     dates=info.get("dates") or []
     date=str(dates[0]) if dates else ""
-    if not date or date>=target_date: return None
+    if not is_t20_match(info) or not date or date>=target_date: return None
     teams=info.get("teams") or []
     if len(teams)!=2 or sorted(norm(t) for t in teams)!=sorted(norm(t) for t in target_teams):
         return None
@@ -265,7 +256,7 @@ def parse_h2h_match(payload, filename, target_date, target_teams):
         "result":result,"venue":str(info.get("venue") or ""),
         "format":str(info.get("match_type") or "T20"),
         "competition":(info.get("event") or {}).get("name") or "International League T20",
-        "source":BASE_URL+"ilt_json.zip","match_id":Path(filename).stem,
+        "source":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),"match_id":Path(filename).stem,
     }
 
 
@@ -435,7 +426,7 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 5
+    data["cricsheet_history_version"] = 6
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
