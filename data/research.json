@@ -7392,44 +7392,131 @@
               "match_id": "1557464"
             },
             {
-              "date": "2025-01-19",
-              "opponent": "Abu Dhabi Knight Riders",
-              "competition": "International League T20",
-              "venue": "Dubai International Cricket Stadium",
+              "date": "2026-07-14",
+              "opponent": "Speen Ghar Tigers",
+              "competition": "Shpageeza Cricket League 2026",
+              "venue": "Khost",
               "format": "T20",
-              "source": "https://cricsheet.org/downloads/ilt_json.zip",
-              "match_id": "1462184",
-              "batting": {},
+              "source": "https://fairsplays.in/cricket/players/wahidullah-zadran-52538/",
+              "match_id": "fairplay-wz-20260714",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "not out"
+              },
               "bowling": {
-                "overs": "3.0",
+                "overs": "4.0",
                 "maidens": 0,
-                "runs": 27,
+                "runs": 42,
                 "wickets": 1,
-                "economy": 9
+                "economy": 10.5
               }
             },
             {
-              "date": "2025-01-18",
-              "opponent": "Dubai Capitals",
-              "competition": "International League T20",
-              "venue": "Sharjah Cricket Stadium",
+              "date": "2026-07-04",
+              "opponent": "Speen Ghar Tigers",
+              "competition": "Shpageeza Cricket League 2026",
+              "venue": "Khost",
               "format": "T20",
-              "source": "https://cricsheet.org/downloads/ilt_json.zip",
-              "match_id": "1462182",
+              "source": "https://fairsplays.in/cricket/players/wahidullah-zadran-52538/",
+              "match_id": "fairplay-wz-20260704",
+              "batting": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 0,
+                "economy": 16.5
+              }
+            },
+            {
+              "date": "2026-05-05",
+              "opponent": "Speen Ghar Region",
+              "competition": "Afghanistan National T20 Cup 2026",
+              "venue": "Kunduz Cricket Stadium",
+              "format": "T20",
+              "source": "https://www.crictracker.com/live-scores/sg-vs-mak-match-8-t20-afghanistan-national-t20-cup-05-may-2026/full-scorecard/",
+              "match_id": "afg-nt20-20260505-match8",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 41,
+                "wickets": 0,
+                "economy": 10.25
+              }
+            },
+            {
+              "date": "2026-05-04",
+              "opponent": "Band-e-Amir Region",
+              "competition": "Afghanistan National T20 Cup 2026",
+              "venue": "Kunduz Cricket Ground",
+              "format": "T20",
+              "source": "https://cricketarchive.com/Archive/Scorecards/1452/1452465.html",
+              "match_id": "cricketarchive-1452465",
+              "batting": {
+                "runs": 5,
+                "balls": 4,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 2,
+                "economy": 6.25
+              }
+            },
+            {
+              "date": "2026-05-03",
+              "opponent": "Boost Region",
+              "competition": "Afghanistan National T20 Cup 2026",
+              "venue": "Kunduz Cricket Stadium",
+              "format": "T20",
+              "source": "https://livescore.sportzwiki.com/matches/boost-region-vs-mis-ainak-region-96718/scorecard/",
+              "match_id": "afg-nt20-20260503-match3",
               "batting": {},
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
-                "runs": 32,
+                "runs": 13,
                 "wickets": 1,
-                "economy": 8
+                "economy": 3.25
+              }
+            },
+            {
+              "date": "2026-05-02",
+              "opponent": "Amo Region",
+              "competition": "Afghanistan National T20 Cup 2026",
+              "venue": "Kunduz Cricket Stadium",
+              "format": "T20",
+              "source": "https://www.crictracker.com/live-scores/mak-vs-am-match-2-t20-afghanistan-national-t20-cup-02-may-2026/full-scorecard/",
+              "match_id": "afg-nt20-20260502-match2",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 31,
+                "wickets": 1,
+                "economy": 7.75
               }
             }
           ],
           "history_last_checked_at": "2026-12-18T14:21:52.473136+00:00",
           "history_coverage_source": "https://www.cricbuzz.com/profiles/53167/wahidullah-zadran",
-          "history_source": "ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet",
-          "espncricinfo_id": "1411737"
+          "history_source": "Cricsheet + verified independent scorecards (Cricbuzz, CricketArchive, CricTracker, FairPlay, Sportzwiki)",
+          "espncricinfo_id": "1411737",
+          "history_required_records": 10
         },
         {
           "name": "Tabraiz Shamsi",
@@ -8321,12 +8408,81 @@
                 "dismissal": "c Andre Russell b Usman Tariq"
               },
               "bowling": {}
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Durham",
+              "competition": "T20 Blast 2026",
+              "venue": "Riverside Ground, Chester-le-Street",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/player-match-performance/match/159313/player/10921/batting",
+              "match_id": "159313",
+              "batting": {
+                "runs": 12,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "c Kasey Aldridge b Parkinson"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Leicestershire",
+              "competition": "T20 Blast 2026",
+              "venue": "Grace Road, Leicester",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/player-match-performance/match/159100/player/10921/batting",
+              "match_id": "159100",
+              "batting": {
+                "runs": 21,
+                "balls": 20,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "c Ashton Turner b Alex Green"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-06-05",
+              "opponent": "Warwickshire",
+              "competition": "T20 Blast 2026",
+              "venue": "Trent Bridge, Nottingham",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/player-match-performance/match/158675/player/10921/batting",
+              "match_id": "158675",
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "b Yates"
+              },
+              "bowling": {}
+            },
+            {
+              "date": "2026-05-22",
+              "opponent": "Yorkshire",
+              "competition": "T20 Blast 2026",
+              "venue": "Trent Bridge, Nottingham",
+              "format": "T20",
+              "source": "https://www.cricbuzz.com/player-match-performance/match/145795/player/10921/batting",
+              "match_id": "145795",
+              "batting": {
+                "runs": 28,
+                "balls": 19,
+                "fours": 3,
+                "sixes": 1,
+                "dismissal": "c Matthew Revis b Moeen Ali"
+              },
+              "bowling": {}
             }
           ],
           "history_last_checked_at": "2026-12-18T14:22:10.729246+00:00",
           "history_coverage_source": "https://www.cricbuzz.com/profiles/10921/tom-moores",
-          "history_source": "ESPNcricinfo Statsguru + Cricbuzz scorecards + Cricsheet",
-          "espncricinfo_id": "788101"
+          "history_source": "Cricsheet + verified independent scorecards (Cricbuzz, CricketArchive, CricTracker, FairPlay, Sportzwiki)",
+          "espncricinfo_id": "788101",
+          "history_required_records": 10
         },
         {
           "name": "Hassan Khan",
