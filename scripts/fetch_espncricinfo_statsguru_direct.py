@@ -18,15 +18,21 @@ def name_key(value):
 
 def find_id_in_meta(name, rows):
     wanted=name_key(name)
-    ids=set()
+    exact_ids=set()
+    alias_ids=set()
     for row in rows or []:
         if not hasattr(row,"get"): continue
         candidates=[row.get("full_name"),row.get("name"),row.get("unique_name")]
-        if any(name_key(candidate)==wanted for candidate in candidates):
-            value=row.get("cricinfo_id") or row.get("ID") or row.get("id")
-            if value not in (None,"") and str(value).casefold()!="nan":
-                ids.add(str(int(value)) if str(value).replace(".","",1).isdigit() else str(value))
-    return next(iter(ids)) if len(ids)==1 else None
+        exact=any(name_key(candidate)==wanted for candidate in candidates)
+        alias=not exact and any(stats_guru_name_match(name,candidate) for candidate in candidates if candidate not in (None,""))
+        if not exact and not alias: continue
+        value=row.get("cricinfo_id") or row.get("ID") or row.get("id")
+        if value in (None,"") or str(value).casefold()=="nan": continue
+        player_id=str(int(value)) if str(value).replace(".","",1).isdigit() else str(value)
+        (exact_ids if exact else alias_ids).add(player_id)
+    if len(exact_ids)==1: return next(iter(exact_ids))
+    if exact_ids: return None
+    return next(iter(alias_ids)) if len(alias_ids)==1 else None
 
 def load_player_meta_rows():
     global PLAYER_META_ROWS
