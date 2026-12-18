@@ -58,7 +58,7 @@ jobs:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
         run: |
           python - <<'PY'
-          import json, os
+          import json, os, re
           from datetime import datetime, timezone, timedelta
           from pathlib import Path
           data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
