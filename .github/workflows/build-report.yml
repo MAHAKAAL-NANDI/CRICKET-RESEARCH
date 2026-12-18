@@ -101,7 +101,7 @@ jobs:
           def h2h_key(row):
               scores=[]
               for part in str(row.get("score") or "").split(" vs "):
-                  m=re.match(r"\\s*(\\d+)",part)
+                  m=re.match(r"\s*(\d+)",part)
                   if m: scores.append(int(m.group(1)))
               sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(row.get("teams") or "").split(" vs ")))
               if len(scores)!=2 or len(sides)!=2 or not row.get("date"): return None
