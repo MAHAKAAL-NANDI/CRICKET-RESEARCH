@@ -8,8 +8,11 @@ DATA=Path("data/research.json")
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     xi=data.get("official_playing_xi") or {}
-    if str(xi.get("status","")).casefold()!="confirmed" or not xi.get("source") or not xi.get("announced_at"):
-        raise SystemExit("Report blocked: confirmed official XI with source and announcement time is required.")
+    match=data.get("target_match") or {}
+    expected_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+    if (str(xi.get("status","")).casefold()!="confirmed" or not xi.get("source")
+            or not xi.get("announced_at") or xi.get("target_match_key")!=expected_key):
+        raise SystemExit("Report blocked: confirmed official XI for this exact fixture, with source and announcement time, is required.")
     teams=data.get("teams",[])
     if len(teams)!=2: raise SystemExit("Report blocked: exactly two teams are required.")
     xi_teams=xi.get("teams") or {}
