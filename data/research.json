@@ -5398,30 +5398,30 @@
     "venue_last_10": "Cricbuzz and ESPNcricinfo ground/series scorecards, supplemented by FenStats historical T20 venue records; exact-ground/date filter and last-ten ordering.",
     "same_ground_last_5": "Cricbuzz/ESPNcricinfo scorecards plus FenStats historical T20 venue records; only completed matches at the exact ground count."
   },
-  "cricsheet_history_checked_at": "2026-12-18T20:23:42.164683+00:00",
+  "cricsheet_history_checked_at": "2026-12-18T20:24:27.636346+00:00",
   "report_delivery": {
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
     "sent_at": "2026-12-18T18:17:40.109129+00:00",
     "status": "telegram_confirmed"
   },
   "research_refresh": {
-    "refreshed_at": "2026-12-18T20:23:48.064172+00:00",
-    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18"
+    "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
+    "refreshed_at": "2026-12-18T20:24:33.978679+00:00"
   },
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "espncricinfo_direct_version": 12,
   "espncricinfo_direct_failures": {
-    "David Wiese": "Statsguru batting innings table not found; parsed table headers=[].",
+    "Sagar Kalyan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1414159.html?\" on this server.<p>\\nReference #18.8d1c2117.1797625469.e0102c7\\n</p><p>https://errors.edgesuite.net/18.8d1c2117.1797625469.e0102c7</p>\\n</body>\\n</html>'.",
+    "David Miller": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/321777.html?\" on this server.<p>\\nReference #18.a551c317.1797625469.7d6c0e93\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797625469.7d6c0e93</p>\\n</body>\\n</html>'.",
+    "David Wiese": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/221140.html?\" on this server.<p>\\nReference #18.4ea4c017.1797625469.1920fcb8\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797625469.1920fcb8</p>\\n</body>\\n\\n</html>'.",
+    "Heinrich Klaasen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/436757.html?\" on this server.<p>\\nReference #18.a551c317.1797625469.7d6c0fdf\\n</p><p>https://errors.edgesuite.net/18.a551c317.1797625469.7d6c0fdf</p>\\n</body>\\n</html>'.",
+    "Faf du Plessis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/44828.html?\" on this server.<p>\\nReference #18.a651c317.1797625470.31d664bc\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797625470.31d664bc</p>\\n</body>\\n</html>'.",
+    "Philip Salt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/669365.html?\" on this server.<p>\\nReference #18.901c2117.1797625470.14928a37\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797625470.14928a37</p>\\n</body>\\n</html>'.",
+    "Akeal Hosein": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/530812.html?\" on this server.<p>\\nReference #18.a651c317.1797625470.31d66516\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797625470.31d66516</p>\\n</body>\\n</html>'.",
+    "Tabraiz Shamsi": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/379145.html?\" on this server.<p>\\nReference #18.a651c317.1797625470.31d66860\\n</p><p>https://errors.edgesuite.net/18.a651c317.1797625470.31d66860</p>\\n</body>\\n</html>'.",
     "Muhammad Arfan": "Statsguru player search did not return one unambiguous name/initials ID for Muhammad Arfan.",
-    "Tabraiz Shamsi": "Statsguru batting innings table not found; parsed table headers=[].",
-    "Muhammad Zuhaib": "Statsguru batting innings table not found; parsed table headers=[].",
-    "David Miller": "Statsguru batting innings table not found; parsed table headers=[].",
-    "Luke Wood": "Statsguru batting innings table not found; parsed table headers=[].",
-    "Faf du Plessis": "Statsguru batting innings table not found; parsed table headers=[].",
-    "Philip Salt": "Statsguru batting innings table not found; parsed table headers=[].",
-    "Sagar Kalyan": "Statsguru batting innings table not found; parsed table headers=[].",
-    "Akeal Hosein": "Statsguru batting innings table not found; parsed table headers=[].",
-    "Heinrich Klaasen": "Statsguru batting innings table not found; parsed table headers=[]."
+    "Muhammad Zuhaib": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1241253.html?\" on this server.<p>\\nReference #18.8d1c2117.1797625470.e010e2a\\n</p><p>https://errors.edgesuite.net/18.8d1c2117.1797625470.e010e2a</p>\\n</body>\\n</html>'.",
+    "Luke Wood": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/573170.html?\" on this server.<p>\\nReference #18.901c2117.1797625470.149290b0\\n</p><p>https://errors.edgesuite.net/18.901c2117.1797625470.149290b0</p>\\n</body>\\n</html>'."
   },
   "team_last_5": {
     "Gulf Giants": [
@@ -10052,7 +10052,7 @@
     }
   ],
   "cricsheet_archives_checked": 12,
-  "espncricinfo_direct_checked_at": "2026-12-18T20:23:45.384974+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-18T20:24:31.212829+00:00",
   "venue_last_10_dedup_note": {
     "removed_duplicate_rows": 3,
     "removed_rows": [
@@ -10077,7 +10077,7 @@
     ],
     "needs_refresh_to_replenish": true
   },
-  "fenstats_venue_checked_at": "2026-12-18T20:23:48.006167+00:00",
+  "fenstats_venue_checked_at": "2026-12-18T20:24:33.917720+00:00",
   "venue_last_10_matches": [
     {
       "date": "2026-12-11",
