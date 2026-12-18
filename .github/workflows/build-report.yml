@@ -75,7 +75,7 @@ jobs:
           fenstats_version=data.get("fenstats_venue_version")
           direct_checked=data.get("espncricinfo_direct_checked_at")
           direct_version=data.get("espncricinfo_direct_version")
-          refresh=force or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (not direct_checked) or (direct_version != 1)
+          refresh=force or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (not direct_checked) or (direct_version != 2)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Free-source refresh required." if refresh else "Research refresh is recent; skipping repeated archive calls.")
