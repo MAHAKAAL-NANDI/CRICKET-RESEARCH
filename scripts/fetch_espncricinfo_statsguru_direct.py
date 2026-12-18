@@ -277,6 +277,10 @@ def main():
                     prior=existing.setdefault(key,{})
                     for field in ("date","opponent","venue","format","competition","source","match_id"):
                         if item.get(field) and not prior.get(field): prior[field]=item[field]
+                    prior.setdefault("sources",[])
+                    for source in [item.get("source")]+list(item.get("sources") or []):
+                        if source and source not in prior["sources"]: prior["sources"].append(source)
+                    if prior.get("source") and prior["source"] not in prior["sources"]: prior["sources"].append(prior["source"])
                     prior.setdefault("batting",{}); prior.setdefault("bowling",{})
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
