@@ -240,7 +240,7 @@
   "ground_stats": {
     "source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
     "sample_matches": 7,
-    "average_first_innings": 166,
+    "average_first_innings": 168,
     "highest_first_innings": 203,
     "lowest_first_innings": 126,
     "chasing_wins": 4,
