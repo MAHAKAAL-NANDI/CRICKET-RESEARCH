@@ -78,14 +78,14 @@ jobs:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: python scripts/poll_cricbuzz_playing_xi.py
-      - name: Fetch sourced player batting and bowling histories
+      - name: Fetch primary T20 player histories from Cricsheet archives
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        run: python scripts/fetch_cricsheet_histories.py
+      - name: Fill remaining player-history gaps from API.SH secondary source
         if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
         env:
           APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
         run: python scripts/fetch_player_histories.py
-      - name: Fill missing player histories from free Cricsheet archives
-        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
-        run: python scripts/fetch_cricsheet_histories.py
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
