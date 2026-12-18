@@ -68,7 +68,7 @@ class ResearchDedupTests(unittest.TestCase):
                 {"team":"Dubai Capitals","overs":[{"over":0,"deliveries":[{"runs":{"total":2},"extras":{},"wickets":[]} for _ in range(6)]}]},
             ],
         }
-        result=parse_h2h_match(payload,"sample.json","2026-12-18",["Gulf Giants","Dubai Capitals"])
+        result=parse_h2h_match(payload,"sample.json","All Cricsheet matches (T20 filtered)","2026-12-18",["Gulf Giants","Dubai Capitals"])
         self.assertIsNotNone(result)
         self.assertEqual(result["date"],"2026-12-10")
         self.assertEqual(result["result"],"Dubai Capitals won by 4 wickets")
@@ -76,7 +76,7 @@ class ResearchDedupTests(unittest.TestCase):
 
     def test_h2h_collector_rejects_non_target_fixture(self):
         payload={"info":{"dates":["2026-12-10"],"teams":["Gulf Giants","MI Emirates"]},"innings":[]}
-        result=parse_h2h_match(payload,"sample.json","2026-12-18",["Gulf Giants","Dubai Capitals"])
+        result=parse_h2h_match(payload,"sample.json","All Cricsheet matches (T20 filtered)","2026-12-18",["Gulf Giants","Dubai Capitals"])
         self.assertIsNone(result)
 
 
