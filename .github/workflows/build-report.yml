@@ -16,6 +16,7 @@ on:
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_cricbuzz_player_histories.py"
       - "scripts/fetch_match_sections.py"
+      - "scripts/fetch_espncricinfo_player_histories.py"
       - "scripts/render_template_image.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/update_dismissals.py"
@@ -94,6 +95,14 @@ jobs:
         run: |
           if ! python scripts/fetch_match_sections.py; then
             echo "::warning::Section refresh incomplete; retaining previously sourced records and keeping readiness checks strict."
+          fi
+      - name: Fill remaining all-T20 player histories from ESPNcricinfo Statsguru
+        if: steps.refresh.outputs.refresh == 'true'
+        env:
+          APISH_API_KEY: ${{ secrets.APISH_API_KEY }}
+        run: |
+          if ! python scripts/fetch_espncricinfo_player_histories.py; then
+            echo "::warning::ESPNcricinfo fallback could not resolve every player; keeping only verified rows."
           fi
       - name: Fill player histories from Cricsheet archives
         if: steps.refresh.outputs.refresh == 'true'
