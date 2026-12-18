@@ -132,7 +132,7 @@ jobs:
           first_scores = []
           chase_wins = defence_wins = 0
           for row in venue_sample[:10]:
-              scores = re.findall(r"(\\d+)(?:/\\d+)?\\s*\\(\\d+(?:\\.\\d+)?\\)", str(row.get("score") or ""))
+              scores = re.findall(r"(\d+)(?:/\d+)?\s*\(\d+(?:\.\d+)?\)", str(row.get("score") or ""))
               if scores:
                   first_scores.append(int(scores[0]))
               sides = str(row.get("teams") or "").split(" vs ")
