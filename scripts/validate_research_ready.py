@@ -14,8 +14,7 @@ def venue_match_key(record):
         match=re.match(r"\s*(\d+)",part)
         if match: scores.append(int(match.group(1)))
     if not date or len(scores)!=2: return None
-    venue=re.sub(r"[^a-z0-9]+"," ",str(record.get("venue") or "").casefold()).strip()
-    return date,venue,tuple(sorted(scores))
+    return date,tuple(sorted(scores))
 
 
 def main():
