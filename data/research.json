@@ -4586,9 +4586,9 @@
     "source": "https://www.cricbuzz.com/cricket-series/6732/x/venues/140/sharjah-cricket-stadium"
   },
   "official_playing_xi": {
-    "status": "confirmed",
+    "status": "unverified",
     "target_match_key": "Gulf Giants|Dubai Capitals|2026-12-18",
-    "source": "API.SH Cricbuzz squads endpoint, match_id=175473, playing_xi arrays",
+    "source": "",
     "announced_at": "2026-12-18T14:21:01.133Z",
     "teams": {
       "Gulf Giants": [
@@ -4617,7 +4617,8 @@
         "Muhammad Zuhaib",
         "Mustafizur Rahman"
       ]
-    }
+    },
+    "verification_note": "Previous provider provenance retired; re-confirm only from first-party Cricbuzz, ESPNcricinfo, ILT20, or official team announcement."
   },
   "cricsheet_history_checked_at": "2026-12-18T15:25:08.317359+00:00",
   "cricsheet_archives_checked": 0,
@@ -4646,8 +4647,8 @@
       ]
     },
     "official_playing_xi": {
-      "status": "confirmed",
-      "source": "API.SH Cricbuzz squads endpoint, match_id=175463, playing_xi arrays",
+      "status": "unverified",
+      "source": "",
       "announced_at": "2026-12-18T01:32:17.266Z",
       "teams": {
         "MI Emirates": [
@@ -9950,13 +9951,13 @@
     "status": "telegram_confirmed"
   },
   "research_source_map": {
-    "official_playing_xi": "Cricbuzz match squads API; only confirm after both playing_xi arrays contain exactly 11 distinct names.",
-    "player_career_and_recent_form": "Cricbuzz player profile API (/player, player_id) for career totals and recent innings.",
-    "player_match_history": "ESPNcricinfo Statsguru all-T20 match logs for all-league career coverage; Cricbuzz full scorecards for target-series fixtures; Cricsheet ball-by-ball archives as the final gap-fill.",
-    "overall_team_form": "Cricbuzz team fixtures/results API (/team-matches, type=results), filtered to completed T20 matches.",
-    "head_to_head": "Intersection of both Cricbuzz team-results feeds by exact match_id; only completed T20 meetings.",
-    "venue_last_10": "Cricbuzz current-series scorecards merged with FenStats recent T20 scorecards for the same ground; exact-ground/date filter and last-ten ordering.",
-    "same_ground_last_5": "Cricbuzz venue/series scorecards plus FenStats historical T20 ground scorecards; only completed matches at the exact ground count."
+    "official_playing_xi": "Official ILT20/team announcements first; cross-check the Cricbuzz or ESPNcricinfo match centre. Require an explicit announced Playing XI for both teams.",
+    "player_career_and_recent_form": "Cricsheet T20 ball-by-ball archive plus verified Cricbuzz/ESPNcricinfo scorecards and player statistics pages.",
+    "player_match_history": "Cricsheet T20 ball-by-ball archives; supplement with public Cricbuzz and ESPNcricinfo full scorecards for competitions not covered by Cricsheet. Keep source URL per match.",
+    "overall_team_form": "Completed T20 fixtures from Cricbuzz and ESPNcricinfo team results/scorecards; reconcile match IDs and dates before counting.",
+    "head_to_head": "Intersection of completed T20 results for both teams from Cricbuzz/ESPNcricinfo; match IDs and scorecards must agree.",
+    "venue_last_10": "Cricbuzz and ESPNcricinfo ground/series scorecards, supplemented by FenStats historical T20 venue records; exact-ground/date filter and last-ten ordering.",
+    "same_ground_last_5": "Cricbuzz/ESPNcricinfo scorecards plus FenStats historical T20 venue records; only completed matches at the exact ground count."
   },
   "cricbuzz_player_history_checked_at": "2026-12-18T15:20:51.222701+00:00",
   "same_ground_last_5": {
@@ -10058,7 +10059,6 @@
   },
   "espncricinfo_history_checked_at": "2026-12-18T15:25:05.946339+00:00",
   "espncricinfo_history_version": 3,
-  "apish_quota_blocked_at": "2026-12-18T15:30:07.568619+00:00",
   "venue_last_10_source": "Cricbuzz current-series scorecards + FenStats historical ground scorecards",
   "fenstats_venue_checked_at": "2026-12-18T15:31:52.761928+00:00",
   "fenstats_venue_status": "success"
