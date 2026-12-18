@@ -92,12 +92,18 @@ def main():
             players.append(updated)
         team["players"]=players
     target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+    confirmed_teams={t["name"]:[p["name"] for p in t["players"]] for t in data["teams"][:2]}
+    prior_xi=data.get("official_playing_xi") or {}
+    same_fixture=(prior_xi.get("target_match_key")==target_key
+                  and str(prior_xi.get("status","")).casefold()=="confirmed"
+                  and prior_xi.get("teams")==confirmed_teams)
+    announced_at=(prior_xi.get("announced_at") if same_fixture else None) or payload.get("fetched_at") or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
     data["official_playing_xi"]={
         "status":"confirmed",
         "target_match_key":target_key,
         "source":f"API.SH Cricbuzz squads endpoint, match_id={match_id}, playing_xi arrays",
-        "announced_at":payload.get("fetched_at") or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
-        "teams":{t["name"]:[p["name"] for p in t["players"]] for t in data["teams"][:2]},
+        "announced_at":announced_at,
+        "teams":confirmed_teams,
     }
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     set_output("confirmed","true")
