@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch all-T20 innings logs directly from public ESPNcricinfo Statsguru pages."""
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html.parser import HTMLParser
