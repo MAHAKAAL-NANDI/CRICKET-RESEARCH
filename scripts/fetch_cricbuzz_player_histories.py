@@ -91,8 +91,13 @@ def main():
                         rec=record_from_item(item,discipline,profile_url)
                         if rec and (not target or parse_date(rec["date"])<target):
                             by_id.setdefault(rec["match_id"],{"batting":{},"bowling":{},**rec})
-                # Match-log endpoint can provide older rows than profile recent-form arrays.
+                # API.SH's match-log endpoint covers internationals, IPL and WPL,
+                # not domestic franchise leagues such as ILT20/BBL/PSL. Avoid guaranteed
+                # empty 404 calls for players whose profile shows none of those formats.
+                supported_logs=any(str(item.get("format") or "").upper() in {"T20I","IPL","WPL"}
+                    for key in ("recent_batting","recent_bowling") for item in (profile.get(key) or []))
                 for discipline in ("batting","bowling"):
+                    if not supported_logs: continue
                     try:
                         # Use only documented parameters. The format filter is not "t20";
                         # fetch the available log rows, then filter T20 records locally.
