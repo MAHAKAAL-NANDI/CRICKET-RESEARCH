@@ -80,9 +80,9 @@ def player_summary(p):
 
 # Header
 d.rectangle((13,9,1011,52),fill=NAVY)
-text(512,17,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",19,True,WHITE,"ma")
+text(512,12,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",16,True,WHITE,"ma")
 subtitle=f'{M.get("team_1",A["name"])} vs {M.get("team_2",B["name"])} | {M.get("competition","")} | {M.get("date","")}'
-fit(512,39,subtitle,970,8,False,"#d9e5ee","ms")
+fit(512,35,subtitle,970,7,False,"#d9e5ee","ma")
 
 # Left column: match records
 LX=20; LW=468; RX=495; RW=509
@@ -164,7 +164,7 @@ fit(LX,414,f"Venue: {M.get('venue','')} | Sample: {len(venue)} matches | Unverif
 # Right: player-wise 10 match summary in the exact reference table structure.
 def player_table(y,team):
     bar(RX,y,RW,f'{team["name"].upper()} — PLAYER-WISE LAST 10 MATCHES',TEAL,18)
-    headers=[("#",25),("PLAYER",176),("BAT R",76),("AVG",64),("WKTS",68),("BOWL AVG",100)]
+    headers=[("#",25),("PLAYER",176),("BAT R",76),("AVG",64),("WKTS",68),("BOWL ECON",100)]
     x=RX
     for label,w in headers:
         cell(x,y+18,w,16,label,True,NAVY,"center",7,WHITE); x+=w
@@ -179,7 +179,7 @@ def player_table(y,team):
 end_a=player_table(57,A)
 end_b=player_table(end_a+8,B)
 # Bottom status strip, like source reference
-bar(RX,end_b+5,RW,"PLAYER STATUS                         BATTING                     BOWLING                     FORM",NAVY,15)
+bar(RX,end_b+5,RW,"PLAYER STATUS                         BATTING                     BOWL ECON                     FORM",NAVY,15)
 fit(RX+4,end_b+22,"Official XI: 11 each | Last 10 sourced appearances; duplicate match rows removed. Blank stats mean no recorded figure.",RW-8,6,False,MUTED)
 fit(LX,496,"DEMO / PRE-MATCH DATA • Sources retained in research.json • Report blocked if fixture or XI is stale.",LW,6,False,MUTED)
 out=ROOT/"output"/"cricket_match_analysis.png"
