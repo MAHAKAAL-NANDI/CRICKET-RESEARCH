@@ -102,6 +102,89 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "Official XI/player research is incomplete; withholding workbook delivery."
           fi
+      - name: Send one-time verified pre-match research alert
+        id: prematch
+        if: steps.match.outputs.skip != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path = Path("data/research.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          match = data.get("target_match") or {}
+          key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+          prior = data.get("prematch_alert") or {}
+          if prior.get("target_match_key") == key and prior.get("sent_at"):
+              print("Pre-match research alert already delivered for this fixture.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("sent=false\\n")
+              raise SystemExit(0)
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not token or not chat_id:
+              raise SystemExit("Telegram bot token/chat ID secrets are missing.")
+
+          def form_line(team):
+              rows = (data.get("team_last_5") or {}).get(team, [])
+              bits = []
+              for row in rows[:5]:
+                  result = str(row.get("result") or "").casefold()
+                  bits.append("W" if "won" in result else ("L" if "lost" in result else "?"))
+              return " ".join(bits) if bits else "Data unavailable"
+
+          h2h = data.get("h2h_last_5") or []
+          wins = sum("won" in str(x.get("result") or "").casefold() for x in h2h)
+          dc_wins = sum("dubai capitals won" in str(x.get("result") or "").casefold() for x in h2h)
+          gg_wins = sum("gulf giants won" in str(x.get("result") or "").casefold() for x in h2h)
+          ground = data.get("ground_stats") or {}
+          xi = data.get("official_playing_xi") or {}
+          xi_status = "CONFIRMED" if str(xi.get("status", "")).casefold() == "confirmed" else "NOT ANNOUNCED — waiting for toss"
+
+          message = (
+              "🏏 NANDI CRICKET RESEARCH — PRE-MATCH ALERT\\n"
+              f"{match.get('team_1', 'Team 1')} vs {match.get('team_2', 'Team 2')}\\n"
+              f"{match.get('date', '')} | {match.get('time', '')}\\n"
+              f"Venue: {match.get('venue', '')}\\n\\n"
+              f"LAST 5 FORM\\n"
+              f"Gulf Giants: {form_line('Gulf Giants')}\\n"
+              f"Dubai Capitals: {form_line('Dubai Capitals')}\\n\\n"
+              f"LAST 5 H2H: Gulf Giants {gg_wins} wins | Dubai Capitals {dc_wins} wins\\n"
+              f"SHARJAH SAMPLE: {ground.get('sample_matches', 0)} matches | "
+              f"1st inns avg {ground.get('average_first_innings', 'N/A')} | "
+              f"high {ground.get('highest_first_innings', 'N/A')} | "
+              f"low {ground.get('lowest_first_innings', 'N/A')}\\n"
+              f"Chasing wins {ground.get('chasing_wins', 'N/A')} | "
+              f"Batting-first wins {ground.get('batting_first_wins', 'N/A')}\\n\\n"
+              f"OFFICIAL PLAYING XI: {xi_status}.\\n"
+              "This is the verified pre-match research snapshot, not the final XI workbook. "
+              "The full player-by-player report will follow after both official XIs and sourced histories are verified."
+          )
+          request = urllib.request.Request(
+              "https://api.telegram.org/bot" + token + "/sendMessage",
+              data=json.dumps({"chat_id": chat_id, "text": message}).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              result = json.loads(response.read().decode("utf-8"))
+          if not result.get("ok"):
+              raise SystemExit("Telegram did not confirm the pre-match alert.")
+          data["prematch_alert"] = {
+              "target_match_key": key,
+              "sent_at": datetime.now(timezone.utc).isoformat(),
+              "status": "telegram_confirmed",
+          }
+          path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("sent=true\\n")
+          print("Telegram confirmed the pre-match research alert.")
+          PY
       - name: Rebuild comparison workbook
         if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
         run: python scripts/build_report.py
