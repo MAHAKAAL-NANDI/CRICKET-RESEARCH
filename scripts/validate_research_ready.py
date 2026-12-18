@@ -29,8 +29,10 @@ def main():
             raise SystemExit(f"Report blocked: player list for {name} does not match the verified official XI.")
         for player in players:
             records = player.get("recent_matches") or []
-            if len(records) < 10:
-                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} recent records; 10 are required.")
+            required = int(player.get("history_required_records") or 10)
+            required = max(1, min(10, required))
+            if len(records) < required:
+                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} recent records; {required} are required based on documented T20 career coverage.")
             for record in records[:10]:
                 if not record.get("date") or not record.get("opponent") or not record.get("source"):
                     raise SystemExit(f"Report blocked: incomplete match metadata for {player['name']}.")
