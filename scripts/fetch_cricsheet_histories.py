@@ -236,8 +236,8 @@ def fetch_archive(slug):
     })
     with urllib.request.urlopen(request, timeout=180) as response:
         raw = response.read()
-    if not raw.startswith(b"PK\\x03\\x04"):
-        preview = raw[:140].decode("utf-8", "replace").replace("\\n", " ")
+    if not raw.startswith(b"PK\x03\x04"):
+        preview = raw[:140].decode("utf-8", "replace").replace("\n", " ")
         raise RuntimeError("Cricsheet returned a non-ZIP response (likely edge protection): " + preview)
     return raw
 
