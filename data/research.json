@@ -376,7 +376,7 @@
   ],
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T17:59:25.919608+00:00"
+    "refreshed_at": "2026-12-19T18:04:10.680449+00:00"
   },
   "report_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -544,7 +544,7 @@
   "cricket_australia_player_history_target_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
   "espncricinfo_direct_version": 12,
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "fenstats_venue_checked_at": "2026-12-19T17:59:25.873936+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T18:04:10.626965+00:00",
   "ground_stats": {},
   "venue_last_10_matches": [
     {
@@ -3592,7 +3592,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T17:59:02.570336+00:00"
+      "squad_checked_at": "2026-12-19T18:04:07.986718+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -6785,7 +6785,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T17:59:02.570336+00:00"
+      "squad_checked_at": "2026-12-19T18:04:07.986718+00:00"
     }
   ],
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
@@ -6799,11 +6799,11 @@
     "workflow_run_id": "50520424178"
   },
   "squad_source": {
-    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T17:59:02.570336+00:00",
+    "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
-    "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence.",
-    "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "checked_at": "2026-12-19T18:04:07.986718+00:00",
+    "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "espncricinfo_direct_failures": {
     "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
