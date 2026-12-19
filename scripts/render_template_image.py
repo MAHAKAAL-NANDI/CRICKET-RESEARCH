@@ -115,12 +115,54 @@ def form():
 def venue():
     x,y,w,h=LX,428,LW,190; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     rows=(DATA.get("venue_last_10_matches") or [])[:10]
-    if not rows:
-        fit(x+w/2,y+112,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
-    for i in range(10):
-        r=rows[i] if i<len(rows) else {}; yy=y+31+i*15
-        bg=PALE if i%2==0 else WHITE
-        cell(x+4,yy,w-8,15,f'{r.get("date","—")} | {r.get("teams","—")} | {r.get("score","—")} | {r.get("result","—")}',bg,7,False,INK,"left")
+    parsed=[]
+    for r in rows:
+        scores=[]
+        for part in str(r.get("score") or "").split(" vs "):
+            m=re.match(r"\\s*(\\d+)",part)
+            if m: scores.append(int(m.group(1)))
+        if len(scores)==2:
+            first_team=str(r.get("teams") or "").split(" vs ")[0]
+            result=str(r.get("result") or "")
+            winner=result.split(" won",1)[0] if " won" in result else ""
+            first_won=bool(winner and norm(winner)==norm(first_team))
+            second_won=bool(winner and not first_won)
+            parsed.append({"date":r.get("date",""),"first":scores[0],"second":scores[1],
+                           "first_result":"W" if first_won else ("L" if second_won else "—"),
+                           "second_result":"W" if second_won else ("L" if first_won else "—"),
+                           "result":result})
+    first_rows=parsed[:5]; second_rows=parsed[5:10]
+    half=(w-10)//2; x1=x+4; x2=x+5+half
+    cell(x1,y+31,half,18,"BATTED 1ST",NAVY,8,True,WHITE)
+    cell(x2,y+31,half,18,"BATTED 2ND",TEAL,8,True,WHITE)
+    first_scores=[p["first"] for p in parsed]; second_scores=[p["second"] for p in parsed]
+    avg1=round(sum(first_scores)/len(first_scores),1) if first_scores else "—"
+    avg2=round(sum(second_scores)/len(second_scores),1) if second_scores else "—"
+    all_scores=first_scores+second_scores
+    highest=max(all_scores) if all_scores else "—"
+    lowest=min(all_scores) if all_scores else "—"
+    successful_chases=[p["second"] for p in parsed if p["second_result"]=="W"]
+    defended=[p["first"] for p in parsed if p["first_result"]=="W"]
+    stats=[("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",highest),("LOWEST",lowest),
+           ("H. CHASE",max(successful_chases) if successful_chases else "—"),
+           ("L. DEFENCE",min(defended) if defended else "—")]
+    statw=78; scorew=half-statw
+    for i,(label,value) in enumerate(stats):
+        yy=y+49+i*17
+        cell(x1,yy,statw,17,label,LIGHT,6,True,INK,"left")
+        cell(x1+statw,yy,scorew,17,value,PALE if i%2==0 else WHITE,7,True,INK)
+    for i in range(5):
+        yy=y+49+i*17
+        if i<len(first_rows):
+            p=first_rows[i]
+            cell(x1+statw,yy,scorew,17,str(p["first"]),PALE if i%2==0 else WHITE,7,True,INK)
+            pill(x1+half-27,yy+1,22,14,p["first_result"])
+        if i<len(second_rows):
+            p=second_rows[i]
+            cell(x2,yy,half-30,17,str(p["second"]),PALE if i%2==0 else WHITE,7,True,INK,"left")
+            pill(x2+half-27,yy+1,22,14,p["second_result"])
+    if not parsed:
+        fit(x+w/2,y+115,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,9,True,"#b54708")
 def ground():
     x,y,w,h=LX,626,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     half=(w-10)//2;x1=x+4;x2=x+5+half
