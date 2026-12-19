@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the user-approved 4:3 landscape cricket stats alert template."""
+"""Render the user-approved square two-column cricket stats alert template."""
 import json, re
 from datetime import datetime
 from pathlib import Path
@@ -107,17 +107,17 @@ def hist(player):
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip
-panel(20,16,1112,82)
+panel(20,160,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
-txt(W/2,34,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
-txt(W/2,79,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   N/R = NO VERIFIED RECORD   •   PLAYER LABEL = VERIFIED / 10",6,True,"#53677d")
-fit(W/2,62,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
+txt(W/2,178,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
+txt(W/2,223,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   N/R = NO VERIFIED RECORD   •   PLAYER LABEL = VERIFIED / 10",6,True,"#53677d")
+fit(W/2,206,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
 if partial_squad_report:
-    fit(W/2,84,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
+    fit(W/2,228,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
 # Main column cards on left
 LX, LW=34,520
 def h2h():
-    x,y,w,h=LX,112,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
+    x,y,w,h=LX,256,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,20,"TEAM A",NAVY,10,True,WHITE); cell(x2,y+31,half,20,"TEAM B",TEAL,10,True,WHITE)
     rows=(DATA.get("h2h_last_5") or [])[:5]
@@ -128,7 +128,7 @@ def h2h():
             cell(xx,yy,half-30,19,f"{own} • {op}",PALE if i%2==0 else WHITE,8,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(rec.get("result"),team))
 def form():
-    x,y,w,h=LX,270,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
+    x,y,w,h=LX,414,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
     half=(w-10)//2; x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -140,7 +140,7 @@ def form():
 def venue():
     # Show all ten actual fixtures (date, teams, full innings scores and result),
     # then a compact six-metric ground summary derived from those same scorecards.
-    x,y,w,h=LX,428,LW,190
+    x,y,w,h=LX,572,LW,190
     panel(x,y,w,h)
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     rows=(DATA.get("venue_last_10_matches") or [])[:10]
@@ -210,7 +210,7 @@ def venue():
     if len(parsed)!=10:
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
-    x,y,w,h=LX,626,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
+    x,y,w,h=LX,770,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     half=(w-10)//2;x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     by=(DATA.get("same_ground_last_5") or {}).get("by_team") or {}
@@ -272,8 +272,8 @@ def players(team,x,y,h,headcolor):
     # blank bottom whitespace keeps panels balanced and visual reference-like.
 # draw panels
 h2h();form();venue();ground()
-players(A,RX,112,350,NAVY)
-players(B,RX,478,346,"#159c8b")
+players(A,RX,256,350,NAVY)
+players(B,RX,622,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 im.save(out,optimize=True)
 print(f"Rendered reference-layout PNG {out} ({W*SCALE}x{H*SCALE}, 2x).")
