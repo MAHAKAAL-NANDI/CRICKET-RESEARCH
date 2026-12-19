@@ -145,7 +145,7 @@
   ],
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T13:56:09.027273+00:00"
+    "refreshed_at": "2026-12-19T14:01:10.853475+00:00"
   },
   "image_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -396,12 +396,12 @@
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "cricsheet_archives_checked": 1,
   "espncricinfo_direct_failures": {
-    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.b3560e17.1797688567.8ad7c303\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688567.8ad7c303</p>\\n</body>\\n</html>'.",
-    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.b3560e17.1797688567.8ad7c2eb\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688567.8ad7c2eb</p>\\n</body>\\n</html>'.",
-    "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
+    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.b3560e17.1797688868.8ae7ffc4\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688868.8ae7ffc4</p>\\n</body>\\n</html>'.",
+    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.b3560e17.1797688868.8ae7ffdf\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688868.8ae7ffdf</p>\\n</body>\\n</html>'.",
     "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
-    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.aa560e17.1797688567.7a6677e\\n</p><p>https://errors.edgesuite.net/18.aa560e17.1797688567.7a6677e</p>\\n</body>\\n</html>'.",
-    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.b3560e17.1797688567.8ad7cbe9\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688567.8ad7cbe9</p>\\n</body>\\n</html>'."
+    "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
+    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.aa560e17.1797688869.7b9f73b\\n</p><p>https://errors.edgesuite.net/18.aa560e17.1797688869.7b9f73b</p>\\n</body>\\n</html>'.",
+    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.b3560e17.1797688869.8ae80884\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688869.8ae80884</p>\\n</body>\\n</html>'."
   },
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
@@ -414,7 +414,7 @@
   "cricsheet_history_version": 7,
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "tigzig_odi_records_added": 0,
-  "cricsheet_history_checked_at": "2026-12-19T13:55:42.298614+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T14:00:40.650565+00:00",
   "teams": [
     {
       "name": "Perth Scorchers",
@@ -1185,7 +1185,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493260",
-              "batting": {},
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1658,7 +1664,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "runs": 31,
+                "balls": 21,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2114,7 +2126,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T13:55:06.515785+00:00"
+      "squad_checked_at": "2026-12-19T14:00:09.900495+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -2279,8 +2291,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443096",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 45,
+                "wickets": 1,
+                "economy": 11.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2294,7 +2318,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443092",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 1,
+                "economy": 8.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3396,8 +3426,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493280",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 19,
+                "balls": 13,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 0,
+                "economy": 14.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3425,7 +3467,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493258",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 2,
+                "economy": 9.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3438,8 +3486,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443075",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 4,
+                "balls": 10,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.1",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 0,
+                "economy": 7.89
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3452,8 +3512,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443065",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 2,
+                "economy": 8.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3467,7 +3539,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443060",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 13,
+                "wickets": 0,
+                "economy": 13.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3480,8 +3558,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1269683",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 34,
+                "wickets": 2,
+                "economy": 8.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3494,8 +3584,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1269678",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 21,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 2,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 2,
+                "economy": 11.1
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3508,8 +3610,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1269674",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 2,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 0,
+                "economy": 11.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4112,11 +4226,11 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T13:55:06.515785+00:00"
+      "squad_checked_at": "2026-12-19T14:00:09.900495+00:00"
     }
   ],
-  "fenstats_venue_checked_at": "2026-12-19T13:56:08.978826+00:00",
-  "espncricinfo_direct_checked_at": "2026-12-19T13:56:07.806776+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T14:01:10.797450+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T14:01:09.618093+00:00",
   "espncricinfo_direct_version": 12,
   "team_last_5": {
     "South Africa Women": [
@@ -4371,8 +4485,8 @@
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T13:55:06.515785+00:00",
+    "checked_at": "2026-12-19T14:00:09.900495+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
-  "team_last_5_checked_at": "2026-12-19T13:56:05.564232+00:00"
+  "team_last_5_checked_at": "2026-12-19T14:01:07.059773+00:00"
 }
