@@ -2,6 +2,12 @@ name: Build and Deliver Exact-Format Cricket Report Image
 
 on:
   workflow_call:
+    inputs:
+      live_refresh:
+        description: "Allow an in-place refresh after kickoff only when this fixture already has a Telegram page"
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -165,6 +171,8 @@ jobs:
         run: python scripts/persist_research_data.py
       - name: Verify official XI and player research completeness
         id: readiness
+        env:
+          ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh }}
         run: |
           if python scripts/validate_research_ready.py; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -204,6 +212,7 @@ jobs:
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          LIVE_REFRESH: ${{ inputs.live_refresh }}
         run: |
           python - <<'PY'
           import json, os, re
@@ -216,6 +225,10 @@ jobs:
           final_ready = os.environ.get("FINAL_READY") == "true"
           delivery_key = "image_delivery" if final_ready else "image_preview_delivery"
           sent = data.get(delivery_key) or {}
+          if final_ready and not sent.get("telegram_message_id"):
+              # Upgrade the already-posted squad preview in place when the XI
+              # becomes verified; do not create a second Telegram page.
+              sent = data.get("image_preview_delivery") or sent
           expected_stage = "final_xi" if final_ready else "squad_preview"
           expected_status = "telegram_confirmed" if final_ready else "telegram_preview_confirmed"
           message_id = sent.get("telegram_message_id")
@@ -302,7 +315,10 @@ jobs:
               caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full reference-format report"
           else:
               caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published 14-player squads • NOT the official playing XI • Will be updated after official XIs are announced"
-          prior = data.get("image_delivery" if os.environ.get("FINAL_READY") == "true" else "image_preview_delivery") or {}
+          if os.environ.get("FINAL_READY") == "true":
+              prior = data.get("image_delivery") or data.get("image_preview_delivery") or {}
+          else:
+              prior = data.get("image_preview_delivery") or {}
           prior_message_id = prior.get("telegram_message_id")
           same_fixture = prior.get("target_match_key") == "|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
           edit_existing = same_fixture and isinstance(prior_message_id, int) and prior_message_id > 0
