@@ -95,7 +95,14 @@ jobs:
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
               keys.discard(("", ""))
               return len(keys)
-          history_incomplete=any(unique_history_count(p) < int(p.get("history_required_records",10)) for p in players)
+          history_incomplete=any(
+              unique_history_count(p) < int(p.get("history_required_records",10))
+              or not any(
+                  bool(record.get("batting")) or bool(record.get("bowling"))
+                  for record in (p.get("recent_matches") or [])[:10]
+              )
+              for p in players
+          )
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
               scores=[]
