@@ -1,6 +1,7 @@
 name: Build and Deliver Exact-Format Cricket Report Image
 
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -34,7 +35,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nandi-cricket-research-main
+  group: nandi-cricket-report-builder
   cancel-in-progress: false
 
 jobs:
@@ -42,6 +43,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: fix/fail-closed-xi-delivery
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
