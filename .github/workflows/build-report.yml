@@ -189,6 +189,8 @@ jobs:
       - name: Check if this match report has already been delivered
         id: delivery
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
           python - <<'PY'
           import json, os, re
@@ -287,7 +289,7 @@ jobs:
           print("Telegram confirmed delivery of the exact-format report image.")
           PY
       - name: Record confirmed Telegram report delivery
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
