@@ -72,6 +72,16 @@ def parse(f,card,wanted,target_date):
         if tid is not None and nm: names[str(tid)]=str(nm)
     player_names={str(p.get("id")):str(p.get("displayName") or p.get("name") or "") for p in (card.get("players") or []) if p.get("id") is not None}
     found={}
+    # The official players[] roster identifies every match participant. Mark
+    # DNB/no-bowling explicitly, then replace either status if the scorecard
+    # contains actual figures for that player.
+    for roster_player in card.get("players") or []:
+        if roster_player.get("isTwelthMan"):
+            continue
+        roster_name=player_names.get(str(roster_player.get("id") or ""),"")
+        roster_key=norm(roster_name)
+        if roster_key in wanted:
+            found[roster_key]={"batting":{"status":"did_not_bat"},"bowling":{"status":"did_not_bowl"},"team_id":str(roster_player.get("teamId") or "")}
     for inn in innings:
         bt=str(inn.get("battingTeamId") or ""); bw=str(inn.get("bowlingTeamId") or "")
         for raw in inn.get("batsmen") or inn.get("batting") or []:
