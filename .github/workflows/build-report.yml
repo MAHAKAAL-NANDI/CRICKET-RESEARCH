@@ -11,7 +11,7 @@ on:
     paths:
       - "data/research.json"
       - "scripts/build_report.py"
-      - "scripts/validate_research_ready.py"
+      - "scripts/validate_research_ready.py"\n      - "scripts/validate_squad_preview.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
@@ -164,12 +164,21 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::error::Research validation failed. Report rendering and Telegram delivery are blocked; inspect the specific missing records above."
-            exit 1
+            echo "::warning::Official-XI report is not ready. A separately validated full-squad preview may still be rendered; Telegram delivery remains blocked."
+          fi
+      - name: Verify full-squad preview readiness
+        id: squad_preview
+        if: steps.readiness.outputs.ready != 'true'
+        run: |
+          if python scripts/validate_squad_preview.py; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Squad preview is not ready; no image will be rendered."
           fi
       - name: Check if this match report has already been delivered
         id: delivery
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         run: |
           python - <<'PY'
           import json, os, re
