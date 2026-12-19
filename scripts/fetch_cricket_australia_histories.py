@@ -2,7 +2,7 @@
 """Supplement T20 player histories from Cricket Australia's official scorecards (no key)."""
 import json,re,urllib.parse,urllib.request
 from concurrent.futures import ThreadPoolExecutor,as_completed
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
