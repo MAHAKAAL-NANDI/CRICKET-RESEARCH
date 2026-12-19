@@ -31,10 +31,121 @@
   "venue_last_10_source": null,
   "fenstats_venue_status": "unavailable",
   "research_source_map": {},
-  "venue_last_10_matches": [],
+  "venue_last_10_matches": [
+    {
+      "date": "2026-01-25",
+      "teams": "Sydney Sixers vs Perth Scorchers",
+      "score": "132/10 (20.0) vs 133/4 (17.3)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493281"
+    },
+    {
+      "date": "2026-01-20",
+      "teams": "Perth Scorchers vs Sydney Sixers",
+      "score": "147/9 (20.0) vs 99/10 (15.0)",
+      "result": "Perth Scorchers won by 48 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493278"
+    },
+    {
+      "date": "2026-01-17",
+      "teams": "Melbourne Stars vs Perth Scorchers",
+      "score": "130/10 (18.2) vs 134/4 (16.5)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493276"
+    },
+    {
+      "date": "2026-01-07",
+      "teams": "Perth Scorchers vs Melbourne Renegades",
+      "score": "127/10 (19.2) vs 130/6 (20.0)",
+      "result": "Melbourne Renegades won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493263"
+    },
+    {
+      "date": "2026-01-04",
+      "teams": "Perth Scorchers vs Adelaide Strikers",
+      "score": "153/8 (20.0) vs 120/10 (18.1)",
+      "result": "Perth Scorchers won by 33 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493260"
+    },
+    {
+      "date": "2025-12-26",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "150/8 (20.0) vs 153/7 (19.3)",
+      "result": "Hobart Hurricanes won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493249"
+    },
+    {
+      "date": "2025-12-14",
+      "teams": "Sydney Sixers vs Perth Scorchers",
+      "score": "113/5 (11.0) vs 117/5 (10.1)",
+      "result": "Perth Scorchers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493238"
+    },
+    {
+      "date": "2025-01-18",
+      "teams": "Adelaide Strikers vs Perth Scorchers",
+      "score": "161/10 (19.1) vs 163/5 (16.2)",
+      "result": "Perth Scorchers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443095"
+    },
+    {
+      "date": "2025-01-07",
+      "teams": "Perth Scorchers vs Melbourne Renegades",
+      "score": "147/8 (20.0) vs 150/6 (19.4)",
+      "result": "Melbourne Renegades won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443082"
+    },
+    {
+      "date": "2025-01-03",
+      "teams": "Perth Scorchers vs Sydney Thunder",
+      "score": "177/4 (20.0) vs 179/6 (20.0)",
+      "result": "Sydney Thunder won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443078"
+    }
+  ],
   "research_refresh": {
-    "refreshed_at": "2026-12-19T13:45:38.093125+00:00",
-    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20"
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "refreshed_at": "2026-12-19T13:48:56.528482+00:00"
   },
   "image_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -49,7 +160,63 @@
     "retrieval_provider": null
   },
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "h2h_last_5": [],
+  "h2h_last_5": [
+    {
+      "date": "2026-01-01",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "229/3 (20.0) vs 189/9 (20.0)",
+      "result": "Perth Scorchers won by 40 runs",
+      "venue": "Bellerive Oval, Hobart",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493256"
+    },
+    {
+      "date": "2025-12-26",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "150/8 (20.0) vs 153/7 (19.3)",
+      "result": "Hobart Hurricanes won by 4 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493249"
+    },
+    {
+      "date": "2024-12-21",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "155/6 (20.0) vs 156/2 (19.2)",
+      "result": "Hobart Hurricanes won by 8 wickets",
+      "venue": "Bellerive Oval, Hobart",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443063"
+    },
+    {
+      "date": "2023-12-20",
+      "teams": "Hobart Hurricanes vs Perth Scorchers",
+      "score": "172/8 (20.0) vs 173/1 (16.1)",
+      "result": "Perth Scorchers won by 9 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1386102"
+    },
+    {
+      "date": "2023-01-18",
+      "teams": "Hobart Hurricanes vs Perth Scorchers",
+      "score": "146/9 (20.0) vs 147/3 (17.3)",
+      "result": "Perth Scorchers won by 7 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324669"
+    }
+  ],
   "target_match": {
     "team_1": "Perth Scorchers",
     "team_2": "Hobart Hurricanes",
@@ -77,74 +244,184 @@
   },
   "tigzig_odi_version": 1,
   "same_ground_last_5": {
-    "verified": false,
-    "matches": [],
+    "verified": true,
+    "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+    "matches": [
+      {
+        "date": "2026-01-25",
+        "teams": "Sydney Sixers vs Perth Scorchers",
+        "score": "132/10 (20.0) vs 133/4 (17.3)",
+        "result": "Perth Scorchers won by 6 wickets",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Perth Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493281"
+      },
+      {
+        "date": "2026-01-20",
+        "teams": "Perth Scorchers vs Sydney Sixers",
+        "score": "147/9 (20.0) vs 99/10 (15.0)",
+        "result": "Perth Scorchers won by 48 runs",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Perth Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493278"
+      },
+      {
+        "date": "2026-01-17",
+        "teams": "Melbourne Stars vs Perth Scorchers",
+        "score": "130/10 (18.2) vs 134/4 (16.5)",
+        "result": "Perth Scorchers won by 6 wickets",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Perth Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493276"
+      },
+      {
+        "date": "2026-01-07",
+        "teams": "Perth Scorchers vs Melbourne Renegades",
+        "score": "127/10 (19.2) vs 130/6 (20.0)",
+        "result": "Melbourne Renegades won by 4 wickets",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Perth Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493263"
+      },
+      {
+        "date": "2026-01-04",
+        "teams": "Perth Scorchers vs Adelaide Strikers",
+        "score": "153/8 (20.0) vs 120/10 (18.1)",
+        "result": "Perth Scorchers won by 33 runs",
+        "format": "T20",
+        "competition": "Big Bash League",
+        "venue": "Perth Stadium",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493260"
+      }
+    ],
     "by_team": {
-      "South Africa Women": [],
-      "India Women": []
+      "Perth Scorchers": [
+        {
+          "date": "2026-01-25",
+          "opponent": "Sydney Sixers",
+          "score": "133/4 (17.3)",
+          "opponent_score": "132/10 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-01-20",
+          "opponent": "Sydney Sixers",
+          "score": "147/9 (20.0)",
+          "opponent_score": "99/10 (15.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-01-17",
+          "opponent": "Melbourne Stars",
+          "score": "134/4 (16.5)",
+          "opponent_score": "130/10 (18.2)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-01-07",
+          "opponent": "Melbourne Renegades",
+          "score": "127/10 (19.2)",
+          "opponent_score": "130/6 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-01-04",
+          "opponent": "Adelaide Strikers",
+          "score": "153/8 (20.0)",
+          "opponent_score": "120/10 (18.1)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        }
+      ],
+      "Hobart Hurricanes": [
+        {
+          "date": "2025-12-26",
+          "opponent": "Perth Scorchers",
+          "score": "153/7 (19.3)",
+          "opponent_score": "150/8 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2023-12-20",
+          "opponent": "Perth Scorchers",
+          "score": "172/8 (20.0)",
+          "opponent_score": "173/1 (16.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2023-01-18",
+          "opponent": "Perth Scorchers",
+          "score": "146/9 (20.0)",
+          "opponent_score": "147/3 (17.3)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2021-01-12",
+          "opponent": "Perth Scorchers",
+          "score": "139/5 (20.0)",
+          "opponent_score": "140/1 (16.2)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2021-01-07",
+          "opponent": "Sydney Thunder",
+          "score": "128/8 (20.0)",
+          "opponent_score": "167/5 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        }
+      ]
     }
   },
   "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
   "espncricinfo_direct_success_count": 0,
   "sections_refresh_source": {},
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "cricsheet_archives_checked": 2,
+  "cricsheet_archives_checked": 1,
   "espncricinfo_direct_failures": {
-    "Tim David": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/892749.html?\" on this server.<p>\\nReference #18.8ef23517.1797687935.7ca0090e\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687935.7ca0090e</p>\\n</body>\\n</html>'.",
-    "Adam Zampa": "HTTP Error 429: Too Many Requests",
-    "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
-    "Ben McDermott": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/603410.html?\" on this server.<p>\\nReference #18.8ff23517.1797687934.51a97d20\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797687934.51a97d20</p>\\n</body>\\n</html>'.",
-    "Yastika Bhatia": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960715.html?\" on this server.<p>\\nReference #18.63dd717.1797685091.7f05f76\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685091.7f05f76</p>\\n</body>\\n</html>'.",
-    "Richa Ghosh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1212830.html?\" on this server.<p>\\nReference #18.63dd717.1797685089.7f05dd9\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685089.7f05dd9</p>\\n</body>\\n</html>'.",
-    "Sree Charani": "HTTP Error 429: Too Many Requests",
-    "Sinalo Jafta": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/499254.html?\" on this server.<p>\\nReference #18.63dd717.1797685088.7f05b3b\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685088.7f05b3b</p>\\n</body>\\n</html>'.",
-    "Harmanpreet Kaur": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/372317.html?\" on this server.<p>\\nReference #18.63dd717.1797685090.7f05ded\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685090.7f05ded</p>\\n</body>\\n</html>'.",
-    "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
-    "Beau Webster": "HTTP Error 429: Too Many Requests",
-    "Caitlin Wyngaard": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1344015.html?\" on this server.<p>\\nReference #18.63dd717.1797685089.7f05cbf\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685089.7f05cbf</p>\\n</body>\\n</html>'.",
-    "Nikhil Chaudhary": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1079380.html?\" on this server.<p>\\nReference #18.8ef23517.1797687935.7ca009e2\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687935.7ca009e2</p>\\n</body>\\n</html>'.",
-    "Nandni Sharma": "HTTP Error 429: Too Many Requests",
-    "Mitch Marsh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/272450.html?\" on this server.<p>\\nReference #18.8ef23517.1797687933.7c9fe93e\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687933.7c9fe93e</p>\\n</body>\\n</html>'.",
-    "Kranti Gaud": "Statsguru player search did not return one unambiguous name/initials ID for Kranti Gaud.",
-    "Mahli Beardman": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1393948.html?\" on this server.<p>\\nReference #18.8ff23517.1797687931.51a94c7b\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797687931.51a94c7b</p>\\n</body>\\n</html>'.",
-    "Shai Hope": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/581379.html?\" on this server.<p>\\nReference #18.8ef23517.1797687935.7ca016ef\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687935.7ca016ef</p>\\n</body>\\n</html>'.",
-    "Tim Ward": "HTTP Error 429: Too Many Requests",
-    "Jemimah Rodrigues": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/883405.html?\" on this server.<p>\\nReference #18.65c84d17.1797685090.415dd6d\\n</p><p>https://errors.edgesuite.net/18.65c84d17.1797685090.415dd6d</p>\\n</body>\\n</html>'.",
-    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.8ef23517.1797687935.7ca008e5\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687935.7ca008e5</p>\\n</body>\\n</html>'.",
-    "Nadine de Klerk": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939249.html?\" on this server.<p>\\nReference #18.63dd717.1797685087.7f05a32\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685087.7f05a32</p>\\n</body>\\n</html>'.",
-    "Lance Morris": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1125317.html?\" on this server.<p>\\nReference #18.8ff23517.1797687934.51a97bda\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797687934.51a97bda</p>\\n</body>\\n</html>'.",
-    "Nonkululeko Mlaba": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/971203.html?\" on this server.<p>\\nReference #18.63dd717.1797685088.7f05b34\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685088.7f05b34</p>\\n</body>\\n</html>'.",
+    "Mahli Beardman": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1393948.html?\" on this server.<p>\\nReference #18.93dd717.1797688128.d3110ba\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688128.d3110ba</p>\\n</body>\\n</html>'.",
+    "Cooper Connolly": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1210488.html?\" on this server.<p>\\nReference #18.93dd717.1797688128.d3110bc\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688128.d3110bc</p>\\n</body>\\n</html>'.",
     "Ashton Turner": "Statsguru player search did not return one unambiguous name/initials ID for Ashton Turner.",
-    "Harleen Deol": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960845.html?\" on this server.<p>\\nReference #18.63dd717.1797685090.7f05df0\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685090.7f05df0</p>\\n</body>\\n</html>'.",
-    "Tumi Sekhukhune": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939229.html?\" on this server.<p>\\nReference #18.63dd717.1797685089.7f05cac\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685089.7f05cac</p>\\n</body>\\n</html>'.",
-    "Alexandra Candler": "Statsguru player search did not return one unambiguous name/initials ID for Alexandra Candler.",
-    "Zak Crawley": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/665053.html?\" on this server.<p>\\nReference #18.8ef23517.1797687932.7c9fdc2f\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687932.7c9fdc2f</p>\\n</body>\\n</html>'.",
-    "Anneke Bosch": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/482506.html?\" on this server.<p>\\nReference #18.93dd717.1797685087.d2a32fd\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797685087.d2a32fd</p>\\n</body>\\n</html>'.",
-    "Jhye Richardson": "Statsguru player search did not return one unambiguous name/initials ID for Jhye Richardson.",
-    "Ashton Agar": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/505120.html?\" on this server.<p>\\nReference #18.8ef23517.1797687931.7c9fc9f1\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687931.7c9fc9f1</p>\\n</body>\\n</html>'.",
-    "Prema Rawat": "HTTP Error 429: Too Many Requests",
-    "Nondumiso Shangase": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/941933.html?\" on this server.<p>\\nReference #18.93dd717.1797685089.d2a344d\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797685089.d2a344d</p>\\n</body>\\n</html>'.",
-    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.8ef23517.1797687932.7c9fd8d7\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687932.7c9fd8d7</p>\\n</body>\\n</html>'.",
+    "Ashton Agar": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/505120.html?\" on this server.<p>\\nReference #18.93dd717.1797688128.d3110bd\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688128.d3110bd</p>\\n</body>\\n</html>'.",
+    "Zak Crawley": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/665053.html?\" on this server.<p>\\nReference #18.93dd717.1797688129.d31114f\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688129.d31114f</p>\\n</body>\\n</html>'.",
     "Aneurin Donald": "Statsguru player search did not return one unambiguous name/initials ID for Aneurin Donald.",
-    "Will Prestwidge": "HTTP Error 429: Too Many Requests",
-    "Marizanne Kapp": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/351836.html?\" on this server.<p>\\nReference #18.93dd717.1797685087.d2a330d\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797685087.d2a330d</p>\\n</body>\\n</html>'.",
-    "Ayabonga Khaka": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/387261.html?\" on this server.<p>\\nReference #18.63dd717.1797685088.7f05b2e\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685088.7f05b2e</p>\\n</body>\\n</html>'.",
-    "Billy Stanlake": "HTTP Error 429: Too Many Requests",
-    "Laura Wolvaardt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/922481.html?\" on this server.<p>\\nReference #18.74c84d17.1797685086.fa810ff\\n</p><p>https://errors.edgesuite.net/18.74c84d17.1797685086.fa810ff</p>\\n</body>\\n</html>'.",
-    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.8ef23517.1797687934.7c9ffc5d\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687934.7c9ffc5d</p>\\n</body>\\n</html>'.",
-    "Annerie Dercksen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1163087.html?\" on this server.<p>\\nReference #18.93dd717.1797685087.d2a3315\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797685087.d2a3315</p>\\n</body>\\n</html>'.",
-    "Deepti Sharma": "HTTP Error 429: Too Many Requests",
-    "Jintimani Kalita": "HTTP Error 429: Too Many Requests",
-    "Karabo Meso": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1340108.html?\" on this server.<p>\\nReference #18.93dd717.1797685088.d2a3391\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797685088.d2a3391</p>\\n</body>\\n</html>'.",
+    "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
+    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.63dd717.1797688129.8011992\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797688129.8011992</p>\\n</body>\\n</html>'.",
+    "Aaron Hardie": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1124283.html?\" on this server.<p>\\nReference #18.93dd717.1797688131.d3111e5\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688131.d3111e5</p>\\n</body>\\n</html>'.",
+    "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
     "Calvin Harrison": "Statsguru player search did not return one unambiguous name/initials ID for Calvin Harrison.",
-    "Cameron Gannon": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/326635.html?\" on this server.<p>\\nReference #18.8ff23517.1797687935.51a98c8f\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797687935.51a98c8f</p>\\n</body>\\n</html>'.",
-    "Sayali Satghare": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1255540.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685003.24706b31\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685003.24706b31</p>\\n</body>\\n\\n</html>'.",
-    "Tazmin Brits": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/600731.html?\" on this server.<p>\\nReference #18.93dd717.1797685086.d2a32cd\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797685086.d2a32cd</p>\\n</body>\\n</html>'.",
-    "Cooper Connolly": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1210488.html?\" on this server.<p>\\nReference #18.8ff23517.1797687931.51a94ca8\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797687931.51a94ca8</p>\\n</body>\\n</html>'.",
-    "Aaron Hardie": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1124283.html?\" on this server.<p>\\nReference #18.8ef23517.1797687933.7c9fe97f\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797687933.7c9fe97f</p>\\n</body>\\n</html>'.",
-    "Smriti Mandhana": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/597806.html?\" on this server.<p>\\nReference #18.63dd717.1797685089.7f05cb0\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797685089.7f05cb0</p>\\n</body>\\n</html>'.",
-    "Rishad Hossain": "HTTP Error 429: Too Many Requests",
-    "Nick Hobson": "HTTP Error 429: Too Many Requests"
+    "Mitch Marsh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/272450.html?\" on this server.<p>\\nReference #18.63dd717.1797688131.8011b5a\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797688131.8011b5a</p>\\n</body>\\n</html>'.",
+    "Lance Morris": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1125317.html?\" on this server.<p>\\nReference #18.93dd717.1797688132.d3112b9\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688132.d3112b9</p>\\n</body>\\n</html>'.",
+    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.93dd717.1797688132.d3112c2\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688132.d3112c2</p>\\n</body>\\n</html>'.",
+    "Ben McDermott": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/603410.html?\" on this server.<p>\\nReference #18.93dd717.1797688132.d3112cc\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688132.d3112cc</p>\\n</body>\\n</html>'.",
+    "Jhye Richardson": "Statsguru player search did not return one unambiguous name/initials ID for Jhye Richardson.",
+    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.93dd717.1797688133.d3113c4\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688133.d3113c4</p>\\n</body>\\n</html>'.",
+    "Tim David": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/892749.html?\" on this server.<p>\\nReference #18.93dd717.1797688133.d3113d9\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688133.d3113d9</p>\\n</body>\\n</html>'.",
+    "Cameron Gannon": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/326635.html?\" on this server.<p>\\nReference #18.93dd717.1797688133.d3113d8\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688133.d3113d8</p>\\n</body>\\n</html>'.",
+    "Nick Hobson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/779929.html?\" on this server.<p>\\nReference #18.63dd717.1797688133.8011f60\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797688133.8011f60</p>\\n</body>\\n</html>'.",
+    "Tim Ward": "HTTP Error 429: Too Many Requests",
+    "Billy Stanlake": "HTTP Error 429: Too Many Requests",
+    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.93dd717.1797688134.d31149c\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688134.d31149c</p>\\n</body>\\n</html>'.",
+    "Shai Hope": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/581379.html?\" on this server.<p>\\nReference #18.93dd717.1797688134.d3114aa\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688134.d3114aa</p>\\n</body>\\n</html>'.",
+    "Beau Webster": "HTTP Error 429: Too Many Requests",
+    "Adam Zampa": "HTTP Error 429: Too Many Requests"
   },
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
@@ -157,7 +434,7 @@
   "cricsheet_history_version": 7,
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "tigzig_odi_records_added": 0,
-  "cricsheet_history_checked_at": "2026-12-19T13:45:28.786137+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T13:48:15.481230+00:00",
   "teams": [
     {
       "name": "Perth Scorchers",
@@ -262,7 +539,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T13:45:27.858203+00:00"
+      "squad_checked_at": "2026-12-19T13:47:44.087311+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -291,7 +568,256 @@
         {
           "name": "Nikhil Chaudhary",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1545501",
+              "batting": {
+                "runs": 18,
+                "balls": 12,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 0,
+                "economy": 6.75
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Manuka Oval, Canberra",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528710",
+              "batting": {
+                "runs": 3,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 0,
+                "economy": 7.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528709",
+              "batting": {
+                "runs": 12,
+                "balls": 10,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 4,
+                "wickets": 1,
+                "economy": 4.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528708",
+              "batting": {
+                "runs": 19,
+                "balls": 22,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "People First Stadium, Carrara",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528707",
+              "batting": {
+                "runs": 45,
+                "balls": 35,
+                "fours": 4,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.1",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 0,
+                "economy": 27.43
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528706",
+              "batting": {
+                "runs": 66,
+                "balls": 38,
+                "fours": 6,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 2,
+                "economy": 5.25
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-08-20",
+              "opponent": "Antigua and Barbuda Falcons",
+              "competition": "Caribbean Premier League",
+              "venue": "Sir Vivian Richards Stadium, North Sound, Antigua",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1534190",
+              "batting": {
+                "runs": 15,
+                "balls": 15,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-08-18",
+              "opponent": "Jamaica Kingsmen",
+              "competition": "Caribbean Premier League",
+              "venue": "Sabina Park",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1534188",
+              "batting": {
+                "runs": 18,
+                "balls": 13,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "lbw"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 0,
+                "economy": 7.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-08-10",
+              "opponent": "Trent Rockets",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1521259",
+              "batting": {
+                "runs": 3,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.3",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 1,
+                "economy": 8.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-08-08",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "The Rose Bowl, Southampton",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1521256",
+              "batting": {
+                "runs": 19,
+                "balls": 10,
+                "fours": 4,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "1.4",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 1,
+                "economy": 8.4
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
@@ -326,7 +852,226 @@
         {
           "name": "Rishad Hossain",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1545501",
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 1,
+                "economy": 7.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-12-13",
+              "opponent": "South Africa",
+              "competition": "Bangladesh tour of South Africa",
+              "venue": "SuperSport Park, Centurion",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1525669",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "South Africa",
+              "competition": "Bangladesh tour of South Africa",
+              "venue": "Willowmoore Park, Benoni",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1525668",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 0,
+                "economy": 6.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-12-10",
+              "opponent": "South Africa",
+              "competition": "Bangladesh tour of South Africa",
+              "venue": "Diamond Oval, Kimberley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1525667",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 53,
+                "wickets": 0,
+                "economy": 13.25
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-10-03",
+              "opponent": "Sri Lanka",
+              "competition": "Asian Games Men's Cricket Competition",
+              "venue": "Korogi Sports Park",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1552778",
+              "batting": {
+                "runs": 10,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught and bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 46,
+                "wickets": 1,
+                "economy": 11.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-10-01",
+              "opponent": "Pakistan",
+              "competition": "Asian Games Men's Cricket Competition",
+              "venue": "Korogi Sports Park",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1552776",
+              "batting": {
+                "runs": 2,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "2.3",
+                "maidens": 0,
+                "runs": 12,
+                "wickets": 1,
+                "economy": 4.8
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-07-19",
+              "opponent": "Zimbabwe",
+              "competition": "Bangladesh tour of Zimbabwe",
+              "venue": "Queens Sports Club, Bulawayo",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1538303",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 1,
+                "economy": 7.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-07-17",
+              "opponent": "Zimbabwe",
+              "competition": "Bangladesh tour of Zimbabwe",
+              "venue": "Queens Sports Club, Bulawayo",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1538302",
+              "batting": {},
+              "bowling": {
+                "overs": "3.4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 4,
+                "economy": 7.09
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Australia",
+              "competition": "Australia tour of Bangladesh",
+              "venue": "Bir Sreshtho Flight Lieutenant Matiur Rahman Stadium, Chattogram",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1532485",
+              "batting": {
+                "runs": 16,
+                "balls": 14,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught and bowled"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 1,
+                "economy": 11.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-06-19",
+              "opponent": "Australia",
+              "competition": "Australia tour of Bangladesh",
+              "venue": "Bir Sreshtho Flight Lieutenant Matiur Rahman Stadium, Chattogram",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1532484",
+              "batting": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 46,
+                "wickets": 0,
+                "economy": 11.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
@@ -367,11 +1112,11 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T13:45:27.858203+00:00"
+      "squad_checked_at": "2026-12-19T13:47:44.087311+00:00"
     }
   ],
-  "fenstats_venue_checked_at": "2026-12-19T13:45:38.039467+00:00",
-  "espncricinfo_direct_checked_at": "2026-12-19T13:45:36.858440+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T13:48:56.468340+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T13:48:55.383591+00:00",
   "espncricinfo_direct_version": 12,
   "team_last_5": {
     "South Africa Women": [
@@ -487,6 +1232,120 @@
         "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1478917"
       }
+    ],
+    "Perth Scorchers": [
+      {
+        "date": "2026-12-12",
+        "opponent": "Melbourne Renegades",
+        "score": "164/6 (17.3)",
+        "opponent_score": "163/6 (20.0)",
+        "result": "Won",
+        "venue": "MA Chidambaram Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545498"
+      },
+      {
+        "date": "2026-01-25",
+        "opponent": "Sydney Sixers",
+        "score": "133/4 (17.3)",
+        "opponent_score": "132/10 (20.0)",
+        "result": "Won",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493281"
+      },
+      {
+        "date": "2026-01-20",
+        "opponent": "Sydney Sixers",
+        "score": "147/9 (20.0)",
+        "opponent_score": "99/10 (15.0)",
+        "result": "Won",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493278"
+      },
+      {
+        "date": "2026-01-17",
+        "opponent": "Melbourne Stars",
+        "score": "134/4 (16.5)",
+        "opponent_score": "130/10 (18.2)",
+        "result": "Won",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493276"
+      },
+      {
+        "date": "2026-01-15",
+        "opponent": "Melbourne Renegades",
+        "score": "219/7 (20.0)",
+        "opponent_score": "169/8 (20.0)",
+        "result": "Won",
+        "venue": "Marvel Stadium, Melbourne",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493273"
+      }
+    ],
+    "Hobart Hurricanes": [
+      {
+        "date": "2026-12-17",
+        "opponent": "Brisbane Heat",
+        "score": "157/9 (20.0)",
+        "opponent_score": "158/5 (19.2)",
+        "result": "Lost",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545501"
+      },
+      {
+        "date": "2026-01-23",
+        "opponent": "Sydney Sixers",
+        "score": "141/10 (17.2)",
+        "opponent_score": "198/8 (20.0)",
+        "result": "Lost",
+        "venue": "Sydney Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493280"
+      },
+      {
+        "date": "2026-01-21",
+        "opponent": "Melbourne Stars",
+        "score": "114/5 (10.0)",
+        "opponent_score": "81/4 (7.0)",
+        "result": "Won",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493279"
+      },
+      {
+        "date": "2026-01-14",
+        "opponent": "Brisbane Heat",
+        "score": "157/8 (20.0)",
+        "opponent_score": "160/8 (20.0)",
+        "result": "Lost",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493272"
+      },
+      {
+        "date": "2026-01-09",
+        "opponent": "Adelaide Strikers",
+        "score": "178/6 (20.0)",
+        "opponent_score": "141/9 (20.0)",
+        "result": "Won",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493265"
+      }
     ]
   },
   "archive_previous_target": {
@@ -510,10 +1369,10 @@
   "same_ground_last_5_source": null,
   "squad_source": {
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T13:45:27.858203+00:00",
     "status": "published_match_squads",
+    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "checked_at": "2026-12-19T13:47:44.087311+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
-  "team_last_5_checked_at": "2026-12-19T12:58:03.188009+00:00"
+  "team_last_5_checked_at": "2026-12-19T13:48:46.425919+00:00"
 }
