@@ -184,6 +184,23 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Squad preview is not ready; no image will be rendered."
           fi
+      - name: Publish explicit report stage
+        if: always()
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
+        run: |
+          if [ "$FINAL_READY" = "true" ]; then
+            echo "STAGE=final_xi" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "FINAL_XI_READY=true" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$PREVIEW_READY" = "true" ]; then
+            echo "STAGE=squad_preview" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "STAGE=blocked" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check if this match report has already been delivered
         id: delivery
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
