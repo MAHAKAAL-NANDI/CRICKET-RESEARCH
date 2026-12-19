@@ -56,6 +56,22 @@ def is_t20_match(info):
 def overs_text(legal_balls):
     return str(legal_balls // 6) + "." + str(legal_balls % 6)
 
+def player_name_alias_match(wanted_name, archive_name):
+    """Match archive initials only when surname and every available initial agree."""
+    wanted = norm(wanted_name).split()
+    actual = norm(archive_name).split()
+    if len(wanted) < 2 or len(actual) < 2 or wanted[-1] != actual[-1]:
+        return False
+    if not actual[0] or actual[0][0] != wanted[0][0]:
+        return False
+    wanted_middle = wanted[1:-1]
+    actual_middle = actual[1:-1]
+    if not actual_middle:
+        return True
+    if len(wanted_middle) != len(actual_middle):
+        return False
+    return all(a == w or (len(a) == 1 and w.startswith(a)) for w, a in zip(wanted_middle, actual_middle))
+
 
 def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
@@ -73,6 +89,20 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             participants[key] = (name, team_name)
             if key in {"t moores", "thomas moores"}:
                 participants["tom moores"] = (name, team_name)
+
+    # Some Cricsheet player registries store abbreviated initials (for example,
+    # "A Turner") rather than the full squad spelling ("Ashton Turner").
+    # Resolve an alias only when it maps to exactly one requested player.
+    for archive_name, team_name in [
+        value for key, value in list(participants.items())
+        if key == norm(value[0])
+    ]:
+        candidates = [
+            wanted_key for wanted_key, wanted_name in wanted.items()
+            if player_name_alias_match(wanted_name, archive_name)
+        ]
+        if len(candidates) == 1:
+            participants[candidates[0]] = (archive_name, team_name)
 
     innings = payload.get("innings") or []
     # Fall back to players visible in deliveries only if the archive omitted XI metadata.
