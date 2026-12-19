@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DATA=Path(__file__).resolve().parents[1]/"data"/"research.json"
-API="https://db-mcp.tigzig.com/v1/query/duckdb"
+API="https://db-mcp.tigzig.com/v1/query/postgres"
 SOURCE="https://db-mcp.tigzig.com/docs (Cricsheet-derived; ODC-BY 1.0)"
 
 def norm(v): return " ".join(re.sub(r"\s*\([^)]*\)\s*$","",str(v or "")).casefold().split())
@@ -18,7 +18,10 @@ def query(sql):
     if not isinstance(result,dict) or result.get("truncated") or result.get("format")!="json" or result.get("error"):
         raise RuntimeError("TigZig SQL returned invalid, truncated, or failed data.")
     return result
-def cols(table): return [str(row[0]) for row in query("DESCRIBE "+qi(table)).get("rows",[]) if row]
+def cols(table):
+    # ODI tables are served from TigZig PostgreSQL, where DuckDB DESCRIBE is invalid.
+    # A zero-row SELECT returns the column names without scanning match data.
+    return [str(name) for name in query("SELECT * FROM "+qi(table)+" LIMIT 0").get("columns",[]) if name]
 def pick(candidates, available, required=True):
     bylow={x.casefold():x for x in available}
     for x in candidates:
