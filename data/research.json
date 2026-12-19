@@ -4488,5 +4488,11 @@
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "sent_at": null,
     "status": "pending"
+  },
+  "image_preview_delivery": {
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "sent_at": "2026-12-19T14:23:11.556851+00:00",
+    "status": "telegram_preview_confirmed",
+    "workflow_run_id": "50498279791"
   }
 }
