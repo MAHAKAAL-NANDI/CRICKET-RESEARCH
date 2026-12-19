@@ -100,7 +100,7 @@ def main():
             if player.get("name") and len(keys)<int(player.get("history_required_records",10)):
                 tasks.append((str(player["name"]),str(team.get("name") or ""),player))
     added=0
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures={pool.submit(player_query,n,bc,mc,date):(n,t,p) for n,t,p in tasks}
         for future in as_completed(futures):
             n,t,p=futures[future]
