@@ -14,7 +14,7 @@ class DismissalTests(unittest.TestCase):
 
     def test_confirmed_dismissal_is_recorded(self):
         scorecard = {
-            "match_status": "live", "source": "test-feed",
+            "match_status": "live", "match_id": "167471", "source": "test-feed",
             "teams": [{"name": "A", "players": [
                 {"name": " Alpha  ", "status": "out"},
                 {"name": "Beta", "status": "batting"},
@@ -48,6 +48,17 @@ class DismissalTests(unittest.TestCase):
         ]}
         apply_dismissals(self.research, scorecard)
         self.assertEqual(set(self.research["live_state"]["dismissed_players"]), {"Alpha", "Beta"})
+
+    def test_refreshes_exact_fixture_metadata_when_no_new_dismissal(self):
+        self.research["live_state"]["dismissed_players"] = ["Alpha"]
+        scorecard = {
+            "match_status": "live", "match_id": "167471", "source": "test-feed",
+            "teams": [{"name": "A", "players": [{"name": "Alpha", "status": "out"}]}],
+        }
+        self.assertEqual(apply_dismissals(self.research, scorecard), [])
+        self.assertEqual(self.research["live_state"]["match_id"], "167471")
+        self.assertTrue(self.research["live_state"]["last_updated"])
+        self.assertEqual(self.research["live_state"]["dismissed_players"], ["Alpha"])
 
 
 if __name__ == "__main__":
