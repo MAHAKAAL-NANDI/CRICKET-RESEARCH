@@ -123,23 +123,13 @@ def main():
         if normalize_player_name(name)
     }
 
-    # Keep the full researched squad visible until ten minutes before kickoff.
-    # At cutoff, narrow to the exact saved official XI for this fixture; never
-    # substitute predicted lineups or an XI belonging to another match.
+    # Show the full published squad before the toss. Once a fixture-matched,
+    # source-and-time-verified official XI is announced (normally at the toss),
+    # immediately remove the non-XI squad members from the report.
     xi = data.get("official_playing_xi") or {}
-    match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-    cutoff_reached = False
-    try:
-        cutoff_reached = local_now >= start - timedelta(minutes=10)
-    except NameError:
-        cutoff_reached = False
-    xi_is_verified = (
-        str(xi.get("status", "")).casefold() == "confirmed"
-        and xi.get("target_match_key") == match_key
-        and all(len(xi.get("teams", {}).get(str(t.get("name") or ""), [])) == 11
-                for t in teams[:2])
-    )
-    if cutoff_reached and xi_is_verified:
+    from xi_validation import validate_official_xi
+    xi_is_verified, xi_reason = validate_official_xi(data)
+    if xi_is_verified:
         xi_names = {
             str(t.get("name") or ""): {normalize_player_name(n) for n in xi.get("teams", {}).get(str(t.get("name") or ""), [])}
             for t in teams[:2]
@@ -148,8 +138,9 @@ def main():
             team_name = str(team.get("name") or "")
             team["players"] = [p for p in team.get("players", [])
                                if normalize_player_name(p.get("name")) in xi_names.get(team_name, set())]
-    elif cutoff_reached:
-        print("10-minute cutoff reached but official XI is not verified; retaining squad and withholding XI-only status.")
+        print("Verified official XI announced: removed extra squad names; report now contains only the XI.")
+    else:
+        print("Official XI not yet verified; retaining the full published squad preview. " + xi_reason)
 
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
     while len(teams) < 2:
