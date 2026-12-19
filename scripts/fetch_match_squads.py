@@ -52,7 +52,7 @@ def main():
   teams.append({"name":name,"players":players,"squad_source":SOURCE,"squad_checked_at":datetime.now(timezone.utc).isoformat()})
  key="|".join(expected+[str(match.get("date") or "")])
  data["teams"]=teams
- data["squad_source"]={"source":SOURCE,"status":"published_squad","fixture_key":key,"checked_at":datetime.now(timezone.utc).isoformat(),"note":"Published tournament squads; not official playing XI. XI confirmation remains separately gated."}
+ data["squad_source"]={"source":SOURCE,"status":"published_match_squads","fixture_key":key,"checked_at":datetime.now(timezone.utc).isoformat(),"note":"Published tournament squads; not official playing XI. XI confirmation remains separately gated."}
  DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print("Stored published squads, 14 SA-W and 15 IND-W. These are not XI confirmations.")
 if __name__=="__main__": main()
