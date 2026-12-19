@@ -9,6 +9,9 @@ ALLOWED_HOSTS = (
     "ilt20.ae",
     "gulfgiants.com",
     "dubaicapitals.com",
+    "cricket.com.au",
+    "perthscorchers.com.au",
+    "hobarthurricanes.com.au",
 )
 
 def normalized_name(value):
