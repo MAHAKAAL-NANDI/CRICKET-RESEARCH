@@ -185,8 +185,8 @@ def main():
     ws.merge_cells("A4:M4")
     ws["A4"] = team_names[0]
     ws.merge_cells("N4:Z4")
-    ws["M4"] = team_names[1]
-    for cell in (ws["A4"], ws["M4"]):
+    ws["N4"] = team_names[1]
+    for cell in (ws["A4"], ws["N4"]):
         cell.font = Font(name="Arial", size=10, bold=True, color=WHITE)
         cell.fill = PatternFill("solid", fgColor="355F86")
         cell.alignment = Alignment(horizontal="center")
@@ -195,7 +195,7 @@ def main():
     for j, h in enumerate(headers, 1):
         ws.cell(5, j, h)
         ws.cell(5, j+13, h)
-    style_range(ws, 5, 5, 1, 24, header_rows=(5,))
+    style_range(ws, 5, 5, 1, 26, header_rows=(5,))
 
     row = 6
     for group in ROLE_ORDER:
@@ -238,7 +238,7 @@ def main():
                     for k in range(11):
                         ws.cell(subrow, base+2+k, match_value(matches[k], kind) if k < len(matches) else "")
             row += 2
-        style_range(ws, row - max_players*2, row-1, 1, 24)
+        style_range(ws, row - max_players*2, row-1, 1, 26)
 
     # Ground history is included in the same worksheet/workbook.
     row += 1
