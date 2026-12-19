@@ -62,7 +62,7 @@ def main():
     if not all(targets): raise SystemExit("Target team names are missing.")
     req=urllib.request.Request(ARCHIVE_URL,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "*/*",
+        "Accept": "application/zip, application/octet-stream",
         })
     with urllib.request.urlopen(req,timeout=90) as response: raw=response.read()
     collected={team:[] for team in targets}
