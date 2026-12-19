@@ -6790,13 +6790,13 @@
   ],
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
   "image_preview_delivery": {
-    "telegram_message_id": 72,
-    "status": "telegram_preview_confirmed",
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "payload_sha256": "6874f7ccedb65debed3b54bd0b28e8098078424f6be1d747fc5c39f1f7d0e284",
-    "workflow_run_id": "50520403467",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-19T17:58:41.218891+00:00"
+    "sent_at": "2026-12-19T17:59:32.722278+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 73,
+    "payload_sha256": "6874f7ccedb65debed3b54bd0b28e8098078424f6be1d747fc5c39f1f7d0e284",
+    "workflow_run_id": "50520424178"
   },
   "squad_source": {
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
