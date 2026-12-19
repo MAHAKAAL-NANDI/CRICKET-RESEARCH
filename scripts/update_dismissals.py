@@ -52,11 +52,10 @@ def apply_dismissals(research, scorecard):
     state = research.setdefault("live_state", {})
     existing = {norm(x): x for x in state.get("dismissed_players", []) if norm(x)}
     newly_confirmed = confirmed - set(existing)
-    if not newly_confirmed:
-        return []
     for key in newly_confirmed:
         existing[key] = registered[key]
     state["dismissed_players"] = sorted(existing.values(), key=lambda x: norm(x))
+    state["match_id"] = str(scorecard.get("match_id") or "")
     state["last_updated"] = datetime.now(timezone.utc).isoformat()
     state["source"] = scorecard.get("source") or "normalized live scorecard"
     return sorted(registered[k] for k in newly_confirmed)
