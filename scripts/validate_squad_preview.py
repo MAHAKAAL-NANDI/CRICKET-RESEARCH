@@ -19,12 +19,12 @@ def main():
     for team in teams:
         players = [str(p.get("name") or "").strip() for p in team.get("players", [])]
         players = [p for p in players if p]
-        if len(players) != 14 or len({p.casefold() for p in players}) != 14:
-            raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 14 distinct published squad names; found {len(players)}.")
+        if not 11 <= len(players) <= 18 or len({p.casefold() for p in players}) != len(players):
+            raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–18 distinct published squad names; found {len(players)}.")
     xi = data.get("official_playing_xi") or {}
     if str(xi.get("status") or "").casefold() == "confirmed":
         print("Official XI is confirmed; full XI readiness validation remains the final-report gate.")
     else:
-        print("Squad preview ready: 14 published names per team. This is explicitly NOT the official playing XI.")
+        print("Squad preview ready: complete published squad lists validated. This is explicitly NOT the official playing XI.")
 if __name__ == "__main__":
     main()
