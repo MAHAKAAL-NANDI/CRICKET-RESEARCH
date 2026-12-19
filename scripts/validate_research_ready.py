@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
+import os
 import re
 from pathlib import Path
 
@@ -30,7 +31,19 @@ def main():
     except (ValueError, IndexError):
         raise SystemExit("Report blocked: fixture date/time cannot be verified.")
     if now >= kickoff:
-        raise SystemExit("Report blocked: the scheduled match start has passed; no pre-match report may be rendered or delivered.")
+        live_refresh = os.getenv("ALLOW_LIVE_REFRESH", "").casefold() == "true"
+        key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+        receipts = [data.get("image_delivery") or {}, data.get("image_preview_delivery") or {}]
+        existing_page = any(
+            receipt.get("target_match_key") == key
+            and bool(receipt.get("sent_at"))
+            and isinstance(receipt.get("telegram_message_id"), int)
+            and not isinstance(receipt.get("telegram_message_id"), bool)
+            and receipt.get("telegram_message_id") > 0
+            for receipt in receipts
+        )
+        if not live_refresh or not existing_page:
+            raise SystemExit("Report blocked: kickoff has passed; live refresh requires an existing Telegram page for this exact fixture.")
     xi_verified, xi_reason = validate_official_xi(data)
     if not xi_verified:
         raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
