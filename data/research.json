@@ -38,7 +38,7 @@
       "https://www.cricbuzz.com/cricket-series/12731/sun-20-dec-2026/matches"
     ]
   },
-  "team_last_5_checked_at": "2026-12-19T18:16:05.597960+00:00",
+  "team_last_5_checked_at": "2026-12-19T18:23:01.643828+00:00",
   "cricsheet_history_version": 8,
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_checked_at": "2026-12-19T16:38:53.438778+00:00",
@@ -46,7 +46,7 @@
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T18:15:37.089569+00:00",
+    "checked_at": "2026-12-19T18:22:28.062650+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "team_last_5": {
@@ -403,10 +403,10 @@
     "retrieval_provider": null
   },
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "fenstats_venue_checked_at": "2026-12-19T18:16:07.177797+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T18:23:02.973437+00:00",
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T18:16:07.241718+00:00"
+    "refreshed_at": "2026-12-19T18:23:03.039577+00:00"
   },
   "sources": {
     "primary_match_and_results": "https://www.cricbuzz.com/cricket-match-facts/167471/prs-vs-hbh-7th-match-big-bash-league-2026-27",
@@ -3348,7 +3348,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T18:15:37.089569+00:00"
+      "squad_checked_at": "2026-12-19T18:22:28.062650+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -6541,7 +6541,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T18:15:37.089569+00:00"
+      "squad_checked_at": "2026-12-19T18:22:28.062650+00:00"
     }
   ],
   "cricsheet_archives_checked": 1,
