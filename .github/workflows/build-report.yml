@@ -31,6 +31,7 @@ on:
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_opencricket_api.py"
       - "scripts/persist_research_data.py"
+      - "scripts/report_spec.py"
       - "scripts/render_template_image.py"
       - "scripts/validate_rendered_report.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
@@ -336,7 +337,7 @@ jobs:
           if os.environ.get("FINAL_READY") == "true":
               caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full reference-format report"
           else:
-              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published 14-player squads • NOT the official playing XI • Will be updated after official XIs are announced"
+              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published match squads • NOT the official playing XI • Will be updated after official XIs are announced"
           if os.environ.get("FINAL_READY") == "true":
               prior = data.get("image_delivery") or data.get("image_preview_delivery") or {}
           else:
