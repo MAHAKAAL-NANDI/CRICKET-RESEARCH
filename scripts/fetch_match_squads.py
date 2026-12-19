@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
-SOURCE = "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+SOURCE = "https://honeyball.com.au/2026/12/19/scorchers-canes-squads-owen-riley-done-kuhnemann-to-be-released/"
 SQUADS = {
     "Perth Scorchers": [
         "Ashton Turner", "Ashton Agar", "Mahli Beardman", "Cooper Connolly",
