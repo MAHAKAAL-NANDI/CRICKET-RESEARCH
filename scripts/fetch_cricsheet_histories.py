@@ -22,7 +22,7 @@ DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
     # Cricsheet's all-match archive is comprehensive; parsers filter to T20/T20I
     # so the player's recent-history panel never mixes formats.
-    ("All Cricsheet matches (T20 filtered)", "all_male_json.zip"),
+    ("All Cricsheet matches (T20 filtered)", "all_json.zip"),
 ]
 BASE_URL = "https://cricsheet.org/downloads/"
 BOWLER_CREDITED = {
@@ -38,12 +38,18 @@ def norm(value):
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(value or ""))
     return " ".join(value.casefold().split())
 
+TARGET_FORMAT="T20"
+TARGET_GENDER="male"
 def is_t20_match(info):
     info=info or {}
     match_type=norm(info.get("match_type") or "")
     gender=norm(info.get("gender") or "")
-    if gender and gender not in {"male","m"}:
+    if gender and gender not in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}:
         return False
+    if TARGET_FORMAT in {"ODI","WODI"}:
+        return match_type in {"odi","one day international","one day"} or "one day international" in match_type
+    if TARGET_FORMAT in {"TEST","WTEST"}:
+        return match_type in {"test","tests"} or "test" in match_type
     return match_type in {"t20","t20i"} or "t20" in match_type
 
 
@@ -305,7 +311,11 @@ def merge_records(existing, incoming):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    target_date = str((data.get("target_match") or {}).get("date") or "")
+    global TARGET_FORMAT, TARGET_GENDER
+    target = data.get("target_match") or {}
+    TARGET_FORMAT = str(target.get("format") or "T20").upper()
+    TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
+    target_date = str(target.get("date") or "")
     if not target_date:
         raise SystemExit("Target match date is missing.")
 
