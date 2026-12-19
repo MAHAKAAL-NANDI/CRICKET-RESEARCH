@@ -7,8 +7,22 @@ from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
-if len(TEAMS)!=2 or any(len(t.get("players",[]))<11 for t in TEAMS):
-    raise SystemExit("Render blocked: both teams need at least 11 researched players.")
+if len(TEAMS)!=2:
+    raise SystemExit("Render blocked: exactly two teams are required.")
+XI=DATA.get("official_playing_xi") or {}
+if str(XI.get("status","")).casefold() != "confirmed":
+    raise SystemExit("Render blocked: official playing XI is not confirmed; squad members must never be labelled as the XI.")
+xi_teams=XI.get("teams") or {}
+def player_key(value):
+    return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
+for team in TEAMS:
+    xi_names=xi_teams.get(team.get("name"),[])
+    by_name={player_key(p.get("name")):p for p in team.get("players",[]) if p.get("name")}
+    if len(xi_names)!=11 or len({player_key(n) for n in xi_names})!=11:
+        raise SystemExit(f"Render blocked: {team.get('name')} does not have exactly 11 distinct official XI names.")
+    if any(player_key(n) not in by_name for n in xi_names):
+        raise SystemExit(f"Render blocked: researched player records do not cover the complete official XI for {team.get('name')}.")
+    team["players"]=[by_name[player_key(n)] for n in xi_names]
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
 im=Image.new("RGB",(W,H),"#eef4f9"); d=ImageDraw.Draw(im)
@@ -62,7 +76,7 @@ def hist(player):
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip
 panel(20,16,1112,82)
-partial_squad_report = (str((DATA.get("official_playing_xi") or {}).get("status","")).casefold() != "confirmed" and str((DATA.get("squad_source") or {}).get("status","")) == "published_squad")
+partial_squad_report = False
 txt(W/2,34,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
 fit(W/2,62,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
 if partial_squad_report:
