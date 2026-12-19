@@ -218,8 +218,26 @@ jobs:
           final_ready = os.environ.get("FINAL_READY") == "true"
           delivery_key = "image_delivery" if final_ready else "image_preview_delivery"
           sent = data.get(delivery_key) or {}
-          should_send = not sent.get("sent_at") or sent.get("target_match_key") != key
-          time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
+          expected_stage = "final_xi" if final_ready else "squad_preview"
+          expected_status = "telegram_confirmed" if final_ready else "telegram_preview_confirmed"
+          message_id = sent.get("telegram_message_id")
+          payload_hash = sent.get("payload_sha256")
+          image_path = Path("output/cricket_match_analysis.png")
+          current_hash = __import__("hashlib").sha256(image_path.read_bytes()).hexdigest() if image_path.is_file() else None
+          verified_receipt = (
+              bool(sent.get("sent_at"))
+              and sent.get("target_match_key") == key
+              and sent.get("report_stage") == expected_stage
+              and sent.get("status") == expected_status
+              and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
+              and isinstance(payload_hash, str) and payload_hash == current_hash
+          )
+          should_send = not verified_receipt
+          if verified_receipt:
+              print("Verified Telegram receipt matches fixture, stage and exact image payload; skipping duplicate.")
+          else:
+              print("No complete matching Telegram receipt (message_id/stage/hash); delivery required.")
+          time_match = re.match(r"^\\s*(\\d{1,2}:\\d{2})", str(match.get("time") or ""))
           if should_send and match.get("date") and time_match:
               start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
