@@ -228,7 +228,7 @@ def players(team,x,y,h,headcolor):
     panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (SQUAD SAMPLE — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
     yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
-    for j in range(11):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
+    for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
     yy+=20
     selected=team["players"][:14 if partial_squad_report else 11]
     categories=("Batsman","All-Rounder","Bowler")
