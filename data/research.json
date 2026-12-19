@@ -6792,11 +6792,11 @@
   "image_preview_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-19T17:59:32.722278+00:00",
+    "sent_at": "2026-12-19T18:04:29.820880+00:00",
     "status": "telegram_preview_confirmed",
-    "telegram_message_id": 73,
+    "telegram_message_id": 74,
     "payload_sha256": "6874f7ccedb65debed3b54bd0b28e8098078424f6be1d747fc5c39f1f7d0e284",
-    "workflow_run_id": "50520424178"
+    "workflow_run_id": "50521038720"
   },
   "squad_source": {
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
