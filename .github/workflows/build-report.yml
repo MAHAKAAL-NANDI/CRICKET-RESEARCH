@@ -19,7 +19,7 @@ on:
       - "scripts/fetch_tigzig_odi_histories.py"
       - "scripts/fetch_match_squads.py"
       - "scripts/fetch_fenstats_venue.py"
-      - "scripts/fetch_espncricinfo_statsguru_direct.py"
+      - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_opencricket_api.py"
       - "scripts/persist_research_data.py"
       - "scripts/render_template_image.py"
