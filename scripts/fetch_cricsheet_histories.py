@@ -337,8 +337,11 @@ def merge_records(existing, incoming):
                 if not current.get(field) and record.get(field):
                     current[field] = record[field]
             for field in ("batting", "bowling"):
-                if not current.get(field) and record.get(field):
-                    current[field] = record[field]
+                current_stats=current.setdefault(field,{})
+                incoming_stats=record.get(field) or {}
+                for stat,value in incoming_stats.items():
+                    if value not in (None,"") and current_stats.get(stat) in (None,""):
+                        current_stats[stat]=value
         else:
             by_date[key] = record
     for item in by_date.values():
@@ -371,7 +374,16 @@ def main():
             unique_keys={(str(r.get("date") or ""),norm(r.get("opponent"))) for r in records}
             unique_keys.discard(("", ""))
             required=int(player.get("history_required_records",10))
-            if name and len(unique_keys) < required:
+            # Revisit records that have the right match count but empty or
+            # partial scorecard fields. Earlier runs could store metadata-only
+            # rows (batting={} / bowling={}); counting those as complete silently
+            # prevented the archive from ever enriching them.
+            stats_incomplete = any(
+                not isinstance(record.get("batting"), dict) or not record.get("batting")
+                or not isinstance(record.get("bowling"), dict) or not record.get("bowling")
+                for record in records
+            )
+            if name and (len(unique_keys) < required or stats_incomplete):
                 key = norm(name)
                 wanted[key] = name
                 player_by_key[key] = player
