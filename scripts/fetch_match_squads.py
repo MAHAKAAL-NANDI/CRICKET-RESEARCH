@@ -21,6 +21,19 @@ SQUADS = {
     ],
 }
 
+ROLE_BY_TEAM = {
+    "Perth Scorchers": {
+        "Batsman": ["Zak Crawley", "Joel Curtis", "Aneurin Donald", "Will Malajczuk"],
+        "All-Rounder": ["Ashton Turner", "Ashton Agar", "Cooper Connolly", "Albert Esterhuysen", "Aaron Hardie", "Mitch Marsh"],
+        "Bowler": ["Mahli Beardman", "Calvin Harrison", "Lance Morris", "Jhye Richardson"],
+    },
+    "Hobart Hurricanes": {
+        "Batsman": ["Ben McDermott", "Tim David", "Nick Hobson", "Shai Hope", "Tim Ward"],
+        "All-Rounder": ["Nikhil Chaudhary", "Will Prestwidge", "Beau Webster"],
+        "Bowler": ["Marcus Bean", "Iain Carlisle", "Cameron Gannon", "Rishad Hossain", "Billy Stanlake", "Adam Zampa"],
+    },
+}
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -53,7 +66,7 @@ def main():
             players.append({
                 **prior,
                 "name": player_name,
-                "role": prior.get("role") or "Unspecified",
+                "role": next((role for role, names_for_role in ROLE_BY_TEAM.get(name, {}).items() if player_name in names_for_role), prior.get("role") or "Unspecified"),
                 "recent_matches": prior.get("recent_matches") or [],
                 "history_required_records": int(prior.get("history_required_records", 10)),
                 "squad_source": SOURCE,
