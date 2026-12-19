@@ -81,7 +81,7 @@ def hist(player):
     for r in player.get("recent_matches") or []:
         k=(str(r.get("date") or ""),norm(r.get("opponent")))
         if all(k) and k not in seen:seen[k]=r
-    return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
+    return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:11]
 # Header strip
 panel(20,16,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
