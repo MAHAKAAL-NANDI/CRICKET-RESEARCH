@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Render the user-approved 4:3 landscape cricket stats alert template."""
 import json, re
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 ROOT=Path(__file__).resolve().parents[1]
@@ -31,6 +33,25 @@ else:
         if any(player_key(n) not in by_name for n in xi_names):
             raise SystemExit(f"Render blocked: researched player records do not cover the complete official XI for {team.get('name')}.")
         team["players"]=[by_name[player_key(n)] for n in xi_names]
+# Apply only a recent dismissal snapshot tied to this exact fixture and match ID.
+live_state=DATA.get("live_state") or {}
+try:
+    local_now=datetime.now(ZoneInfo("Asia/Kolkata"))
+    time_text=str(MATCH.get("time") or "00:00").strip().split()[0]
+    kickoff=datetime.strptime(str(MATCH.get("date") or "")+" "+time_text,"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    updated=datetime.fromisoformat(str(live_state.get("last_updated") or "").replace("Z","+00:00"))
+    if updated.tzinfo is None: updated=updated.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    match_id=str(MATCH.get("cricbuzz_match_id") or "")
+    source_text=str(live_state.get("source") or "")
+    dismissal_snapshot_fresh=(local_now>=kickoff and local_now-updated.astimezone(ZoneInfo("Asia/Kolkata"))<=timedelta(minutes=15) and bool(match_id) and match_id in source_text)
+except (ValueError,IndexError):
+    dismissal_snapshot_fresh=False
+if dismissal_snapshot_fresh:
+    dismissed={player_key(n) for n in live_state.get("dismissed_players",[]) if player_key(n)}
+    for team in TEAMS:
+        before=len(team.get("players",[]))
+        team["players"]=[p for p in team.get("players",[]) if player_key(p.get("name")) not in dismissed]
+        print(f"Live active list: removed {before-len(team['players'])} confirmed dismissed player(s) for {team.get('name')}.")
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
 # Render at 2x native resolution for crisp Telegram zoom and A3 printing.
