@@ -9,7 +9,7 @@ DATA=Path(__file__).resolve().parents[1]/"data"/"research.json"
 API="https://db-mcp.tigzig.com/v1/query/duckdb"
 SOURCE="https://db-mcp.tigzig.com/docs (Cricsheet-derived; ODC-BY 1.0)"
 
-def norm(v): return " ".join(re.sub(r"\\s*\\([^)]*\\)\\s*$","",str(v or "")).casefold().split())
+def norm(v): return " ".join(re.sub(r"\s*\([^)]*\)\s*$","",str(v or "")).casefold().split())
 def qi(v): return '"' + str(v).replace('"','""') + '"'
 def lit(v): return "'" + str(v).replace("'","''") + "'"
 def query(sql):
@@ -112,7 +112,7 @@ def main():
                 added+=len(fresh)
             except Exception as e: print(f"TigZig collector issue for {n}: {e}",file=sys.stderr)
     data["tigzig_odi_checked_at"]=datetime.now(timezone.utc).isoformat(); data["tigzig_odi_version"]=1; data["tigzig_odi_records_added"]=added
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"TigZig ODI collection complete; incoming sourced records processed: {added}.")
     return 0
 if __name__=="__main__":
