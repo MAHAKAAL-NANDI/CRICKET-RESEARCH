@@ -5897,11 +5897,11 @@
   "image_preview_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-19T16:10:57.053769+00:00",
+    "sent_at": "2026-12-19T16:22:38.382003+00:00",
     "status": "telegram_preview_confirmed",
-    "telegram_message_id": 58,
-    "payload_sha256": "5d96af973fc97e976092bdd0eeae9d23cb40e72a3f061cd251952e8581e63814",
-    "workflow_run_id": "50508972677"
+    "telegram_message_id": 59,
+    "payload_sha256": "07ec47bfe56b16328ec2673a05daa1c5addf137bfa1827b49e68f03e2f9f0fe3",
+    "workflow_run_id": "50510222440"
   },
   "fenstats_venue_checked_at": "2026-12-19T16:22:29.735313+00:00",
   "venue_last_10_dedup_note": "Exact-ground records filtered to Perth Stadium for the target BBL T20 fixture.",
