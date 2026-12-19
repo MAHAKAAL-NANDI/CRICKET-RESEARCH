@@ -154,7 +154,7 @@ def main():
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
-    if data.get("cricket_australia_player_history_version")==1 and last_key==target_key and last_check:
+    if data.get("cricket_australia_player_history_version")==2 and last_key==target_key and last_check:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
@@ -176,7 +176,8 @@ def main():
     current_ids=set()
     for f in feed.get("fixtures") or []:
         tour=str((f.get("tour") or {}).get("name") or "")
-        if "big bash" in tour.casefold() and "women" not in tour.casefold() and f.get("competitionId"):
+        game=str(f.get("gameType") or "").casefold()
+        if "t20 domestic" in game and "women" not in tour.casefold() and "hundred" not in tour.casefold() and f.get("competitionId"):
             current_ids.add(str(f["competitionId"]))
     historic_ids={2026:["3185"],2027:["4691"]}
     comp_ids=sorted(current_ids | set(historic_ids.get(int(target_date[:4]),[])))
@@ -188,7 +189,7 @@ def main():
             fid=str(f.get("id") or ""); day=date_of(f)
             tour=str((f.get("tour") or {}).get("name") or "")
             fmt=str(f.get("gameType") or "")
-            if fid and day and day<target_date and "big bash" in tour.casefold() and "women" not in tour.casefold() and "t20" in fmt.casefold():
+            if fid and day and day<target_date and "women" not in tour.casefold() and "hundred" not in tour.casefold() and "t20" in fmt.casefold():
                 fixtures[fid]=f
     if not fixtures: raise SystemExit("No completed men's Big Bash scorecards before target date.")
     found={k:[] for k in wanted}; failures=[]
@@ -205,9 +206,9 @@ def main():
         merge(p,sorted(found[k],key=lambda r:r.get("date") or "",reverse=True))
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
     checked=datetime.now(timezone.utc).isoformat()
-    data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=1; data["cricket_australia_player_history_target_key"]=target_key
+    data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=2; data["cricket_australia_player_history_target_key"]=target_key
     annotate_coverage(data,checked)
-    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":1}
+    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":2}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     for n,count in counts.items(): print(str(n)+": "+str(count)+" Cricket Australia records in retained history.")
     print("Cricket Australia scorecards checked: "+str(len(fixtures))+"; failures: "+str(len(failures))+".")
