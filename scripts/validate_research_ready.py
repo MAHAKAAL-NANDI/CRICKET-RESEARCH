@@ -33,7 +33,8 @@ def main():
         raise SystemExit("Report blocked: fixture date/time cannot be verified.")
     xi_verified = (str(xi.get("status","")).casefold()=="confirmed" and bool(xi.get("source"))
                    and bool(xi.get("announced_at")) and xi.get("target_match_key")==expected_key)
-    if cutoff_reached and not xi_verified:
+    partial_squad_report = cutoff_reached and not xi_verified and now >= kickoff
+    if cutoff_reached and not xi_verified and not partial_squad_report:
         raise SystemExit("Report blocked: at the ten-minute cutoff, official XI for this exact fixture with source and announcement time is required.")
     if not cutoff_reached:
         squad_meta = data.get("squad_source") or {}
@@ -41,6 +42,16 @@ def main():
             raise SystemExit("Report blocked: sourced full squads for this exact fixture are required before the ten-minute cutoff.")
     teams=data.get("teams",[])
     if len(teams)!=2: raise SystemExit("Report blocked: exactly two teams are required.")
+    if partial_squad_report:
+        squad_meta = data.get("squad_source") or {}
+        if squad_meta.get("status") != "published_squad" or squad_meta.get("fixture_key") != expected_key or not squad_meta.get("source"):
+            raise SystemExit("Partial report blocked: exact-fixture published squad provenance is missing.")
+        for team in teams:
+            players=[p for p in team.get("players",[]) if str(p.get("name","")).strip()]
+            if len(players)<11 or len({str(p["name"]).strip().casefold() for p in players})<11:
+                raise SystemExit("Partial report blocked: fewer than 11 distinct squad names.")
+        print("PARTIAL REPORT MODE: post-kickoff published squads only; not an official XI.")
+        return
     xi_teams=xi.get("teams") or {}
     for team in teams:
         name=team.get("name","")
