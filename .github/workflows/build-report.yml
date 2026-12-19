@@ -66,6 +66,8 @@ jobs:
         id: refresh
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
           python - <<'PY'
           import json, os, re
@@ -196,7 +198,9 @@ jobs:
           data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          sent = data.get("image_delivery") or {}
+          final_ready = os.environ.get("FINAL_READY") == "true"
+          delivery_key = "image_delivery" if final_ready else "image_preview_delivery"
+          sent = data.get(delivery_key) or {}
           should_send = not sent.get("sent_at") or sent.get("target_match_key") != key
           time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
           if should_send and match.get("date") and time_match:
@@ -234,10 +238,11 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Send exact-format report image to Telegram
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
           python - <<'PY'
           import json, os, urllib.request
@@ -251,7 +256,10 @@ jobs:
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
           boundary = "----NandiCricketReportBoundary"
-          caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full six-section reference-format report"
+          if os.environ.get("FINAL_READY") == "true":
+              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full reference-format report"
+          else:
+              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published 14-player squads • NOT the official playing XI • Will be updated after official XIs are announced"
           fields = [
               ("chat_id", chat_id.encode()),
               ("caption", caption.encode()),
@@ -280,6 +288,8 @@ jobs:
           PY
       - name: Record confirmed Telegram report delivery
         if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
           python - <<'PY'
           import json, os
@@ -289,10 +299,12 @@ jobs:
           data = json.loads(path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          data["image_delivery"] = {
+          field = "image_delivery" if os.environ.get("FINAL_READY") == "true" else "image_preview_delivery"
+          status = "telegram_confirmed" if field == "image_delivery" else "telegram_preview_confirmed"
+          data[field] = {
               "target_match_key": key,
               "sent_at": datetime.now(timezone.utc).isoformat(),
-              "status": "telegram_confirmed",
+              "status": status,
               "workflow_run_id": os.environ.get("GITHUB_RUN_ID", ""),
           }
           path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
