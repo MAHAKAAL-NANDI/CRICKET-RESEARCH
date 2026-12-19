@@ -222,8 +222,8 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("false" if already_sent else "true") + "\n")
           PY
-      - name: Send completed Excel report to Telegram
-        if: steps.report_check.outputs.send == 'true'
+      - name: Send completed Excel report to Telegram (disabled; PNG workflow owns report delivery)
+        if: false
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
