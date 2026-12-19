@@ -131,6 +131,7 @@ def main():
 
     normalized = {
         "match_status": "live",
+        "match_id": str(args.match_id),
         "source": f"Cricbuzz public match-centre scorecard {args.match_id}",
         "teams": teams,
     }
