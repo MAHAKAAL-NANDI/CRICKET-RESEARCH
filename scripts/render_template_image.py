@@ -71,10 +71,13 @@ def side(rec,team):
     i=0 if norm(team)==norm(t[0]) else 1
     return sc[i],sc[1-i],t[1-i]
 def bats(p):
-    v=(p.get("batting") or {}).get("runs"); balls=(p.get("batting") or {}).get("balls")
+    q=p.get("batting") or {}
+    if q.get("status") == "did_not_bat": return "DNB"
+    v=q.get("runs"); balls=q.get("balls")
     return "" if v is None else str(v)+(f"({balls})" if balls is not None else "")
 def bowls(p):
     q=p.get("bowling") or {}; wk=q.get("wickets"); runs=q.get("runs")
+    if q.get("status") == "did_not_bowl": return "N/B"
     if wk in (None,"") and runs in (None,""):return ""
     m=re.match(r"(\d+)\s*[-/]\s*(\d+)",str(wk or ""))
     return f"{m.group(1)}-{m.group(2)}" if m else (str(wk or 0) if runs is None else f"{wk or 0}-{runs}")
@@ -88,6 +91,7 @@ def hist(player):
 panel(20,16,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 txt(W/2,34,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
+txt(W/2,79,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   FIGURES ONLY WHEN RECORDED",7,True,"#53677d")
 fit(W/2,62,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
 if partial_squad_report:
     fit(W/2,84,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
