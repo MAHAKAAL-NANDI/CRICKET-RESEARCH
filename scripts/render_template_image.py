@@ -1,39 +1,83 @@
 #!/usr/bin/env python3
-"""Render the user-approved 4:3 landscape cricket stats alert template."""
+"""Render the user-approved square two-column cricket stats alert template."""
 import json, re
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
+from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
-if len(TEAMS)!=2 or any(len(t.get("players",[]))<11 for t in TEAMS):
-    raise SystemExit("Render blocked: both teams need at least 11 researched players.")
+if len(TEAMS)!=2:
+    raise SystemExit("Render blocked: exactly two teams are required.")
+XI=DATA.get("official_playing_xi") or {}
+partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
+xi_teams=XI.get("teams") or {}
+def player_key(value):
+    return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
+if partial_squad_report:
+    squad=DATA.get("squad_source") or {}
+    expected_key="|".join([str(MATCH.get("team_1") or ""),str(MATCH.get("team_2") or ""),str(MATCH.get("date") or "")])
+    if squad.get("fixture_key") != expected_key or squad.get("status") not in {"published_match_squads","published_squad"}:
+        raise SystemExit("Render blocked: published squads are not verified for this exact fixture.")
+    for team in TEAMS:
+        if len([p for p in team.get("players",[]) if p.get("name")]) < 11:
+            raise SystemExit(f"Render blocked: published squad for {team.get('name')} is incomplete.")
+else:
+    for team in TEAMS:
+        xi_names=xi_teams.get(team.get("name"),[])
+        by_name={player_key(p.get("name")):p for p in team.get("players",[]) if p.get("name")}
+        if len(xi_names)!=11 or len({player_key(n) for n in xi_names})!=11:
+            raise SystemExit(f"Render blocked: {team.get('name')} does not have exactly 11 distinct official XI names.")
+        if any(player_key(n) not in by_name for n in xi_names):
+            raise SystemExit(f"Render blocked: researched player records do not cover the complete official XI for {team.get('name')}.")
+        team["players"]=[by_name[player_key(n)] for n in xi_names]
+# Apply confirmed dismissals only when the snapshot is tied to this exact fixture and match ID.
+live_state=DATA.get("live_state") or {}
+try:
+    local_now=datetime.now(ZoneInfo("Asia/Kolkata"))
+    time_text=str(MATCH.get("time") or "00:00").strip().split()[0]
+    kickoff=datetime.strptime(str(MATCH.get("date") or "")+" "+time_text,"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    match_id=str(MATCH.get("cricbuzz_match_id") or "")
+    snapshot_match_id=str(live_state.get("match_id") or "")
+    dismissal_snapshot_fresh=(local_now>=kickoff and bool(match_id) and snapshot_match_id==match_id)
+except (ValueError,IndexError):
+    dismissal_snapshot_fresh=False
+if dismissal_snapshot_fresh:
+    dismissed={player_key(n) for n in live_state.get("dismissed_players",[]) if player_key(n)}
+    for team in TEAMS:
+        before=len(team.get("players",[]))
+        team["players"]=[p for p in team.get("players",[]) if player_key(p.get("name")) not in dismissed]
+        print(f"Live active list: removed {before-len(team['players'])} confirmed dismissed player(s) for {team.get('name')}.")
 A,B=TEAMS
-W,H=1152,864
-im=Image.new("RGB",(W,H),"#eef4f9"); d=ImageDraw.Draw(im)
+W,H=REPORT_WIDTH,REPORT_HEIGHT
+# Render at 2x native resolution for crisp Telegram zoom and A3 printing.
+SCALE=2
+im=Image.new("RGB",(W*SCALE,H*SCALE),"#eef4f9"); d=ImageDraw.Draw(im)
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY="#102e55"; TEAL="#1681a8"; GREEN="#16a085"; RED="#e65353"; WHITE="#ffffff"; INK="#172b43"; EDGE="#b8cbd9"; PALE="#f4f8fc"; LIGHT="#e6eef6"
 def font(n,b=False):
-    try:return ImageFont.truetype(FB if b else F,n)
+    try:return ImageFont.truetype(FB if b else F,n*SCALE)
     except:return ImageFont.load_default()
 def txt(x,y,s,n=10,b=False,c=INK,anchor="mm"):
-    d.text((x,y),str(s or ""),font=font(n,b),fill=c,anchor=anchor)
+    d.text((x*SCALE,y*SCALE),str(s or ""),font=font(n,b),fill=c,anchor=anchor)
 def fit(x,y,s,w,n=10,b=False,c=INK,anchor="mm",mn=6):
     s=str(s or "")
-    while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w:n-=1
+    while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w*SCALE:n-=1
     txt(x,y,s,n,b,c,anchor)
 def panel(x,y,w,h):
-    d.rounded_rectangle((x,y,x+w,y+h),radius=10,fill=WHITE,outline=EDGE,width=1)
+    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=10*SCALE,fill=WHITE,outline=EDGE,width=SCALE)
 def bar(x,y,w,h,s,c=NAVY,n=13):
-    d.rounded_rectangle((x,y,x+w,y+h),radius=7,fill=c)
-    d.rectangle((x,y+h//2,x+w,y+h),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,WHITE)
+    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=7*SCALE,fill=c)
+    d.rectangle((x*SCALE,(y+h//2)*SCALE,(x+w)*SCALE,(y+h)*SCALE),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,WHITE)
 def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center"):
-    d.rectangle((x,y,x+w,y+h),fill=bg,outline=EDGE,width=1)
+    d.rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),fill=bg,outline=EDGE,width=SCALE)
     anchor="mm" if align=="center" else "lm"; xx=x+w/2 if align=="center" else x+3
     fit(xx,y+h/2,s,w-5,n,b,c,anchor,5)
 def pill(x,y,w,h,s):
     col=GREEN if s=="W" else RED if s=="L" else "#778899"
-    d.rounded_rectangle((x,y,x+w,y+h),radius=5,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
+    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=5*SCALE,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
 def norm(s):return " ".join(str(s or "").casefold().split())
 def win(result,team):
     r=str(result or "")
@@ -46,10 +90,13 @@ def side(rec,team):
     i=0 if norm(team)==norm(t[0]) else 1
     return sc[i],sc[1-i],t[1-i]
 def bats(p):
-    v=(p.get("batting") or {}).get("runs"); balls=(p.get("batting") or {}).get("balls")
+    q=p.get("batting") or {}
+    if q.get("status") == "did_not_bat": return "DNB"
+    v=q.get("runs"); balls=q.get("balls")
     return "" if v is None else str(v)+(f"({balls})" if balls is not None else "")
 def bowls(p):
     q=p.get("bowling") or {}; wk=q.get("wickets"); runs=q.get("runs")
+    if q.get("status") == "did_not_bowl": return "N/B"
     if wk in (None,"") and runs in (None,""):return ""
     m=re.match(r"(\d+)\s*[-/]\s*(\d+)",str(wk or ""))
     return f"{m.group(1)}-{m.group(2)}" if m else (str(wk or 0) if runs is None else f"{wk or 0}-{runs}")
@@ -60,16 +107,17 @@ def hist(player):
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip
-panel(20,16,1112,82)
-partial_squad_report = (str((DATA.get("official_playing_xi") or {}).get("status","")).casefold() != "confirmed" and str((DATA.get("squad_source") or {}).get("status","")) == "published_squad")
-txt(W/2,34,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
-fit(W/2,62,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
+panel(20,160,1112,82)
+partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
+txt(W/2,178,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
+txt(W/2,223,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   N/R = NO VERIFIED RECORD   •   PLAYER LABEL = VERIFIED / 10",6,True,"#53677d")
+fit(W/2,206,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
 if partial_squad_report:
-    fit(W/2,84,"PARTIAL RESEARCH • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
+    fit(W/2,228,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
 # Main column cards on left
 LX, LW=34,520
 def h2h():
-    x,y,w,h=LX,112,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
+    x,y,w,h=LX,256,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,20,"TEAM A",NAVY,10,True,WHITE); cell(x2,y+31,half,20,"TEAM B",TEAL,10,True,WHITE)
     rows=(DATA.get("h2h_last_5") or [])[:5]
@@ -80,7 +128,7 @@ def h2h():
             cell(xx,yy,half-30,19,f"{own} • {op}",PALE if i%2==0 else WHITE,8,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(rec.get("result"),team))
 def form():
-    x,y,w,h=LX,270,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
+    x,y,w,h=LX,414,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
     half=(w-10)//2; x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -90,16 +138,79 @@ def form():
             cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,8,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(r.get("result"),team))
 def venue():
-    x,y,w,h=LX,428,LW,190; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
+    # Show all ten actual fixtures (date, teams, full innings scores and result),
+    # then a compact six-metric ground summary derived from those same scorecards.
+    x,y,w,h=LX,572,LW,190
+    panel(x,y,w,h)
+    bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     rows=(DATA.get("venue_last_10_matches") or [])[:10]
-    if not rows:
-        fit(x+w/2,y+112,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
-    for i in range(10):
-        r=rows[i] if i<len(rows) else {}; yy=y+31+i*15
-        bg=PALE if i%2==0 else WHITE
-        cell(x+4,yy,w-8,15,f'{r.get("date","—")} | {r.get("teams","—")} | {r.get("score","—")} | {r.get("result","—")}',bg,7,False,INK,"left")
+    parsed=[]
+    month_names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+    for r in rows:
+        teams=str(r.get("teams") or "").split(" vs ")
+        score_parts=str(r.get("score") or "").split(" vs ")
+        totals=[]
+        for part in score_parts:
+            m=re.match(r"\s*(\d+)",part)
+            if m: totals.append(int(m.group(1)))
+        if len(teams)!=2 or len(score_parts)!=2 or len(totals)!=2:
+            continue
+        result=str(r.get("result") or "")
+        winner=result.split(" won by ",1)[0].strip() if " won by " in result else ""
+        first_won=bool(winner and norm(winner)==norm(teams[0]))
+        second_won=bool(winner and norm(winner)==norm(teams[1]))
+        date=str(r.get("date") or "")
+        dm=re.match(r"(\d{4})-(\d{2})-(\d{2})",date)
+        date_label=(f"{dm.group(3)} {month_names[int(dm.group(2))-1]} {dm.group(1)}"
+                    if dm and 1<=int(dm.group(2))<=12 else date)
+        result_short=result.replace(" won by ", " W by ").replace(" lost by ", " L by ")
+        parsed.append({
+            "date":date_label,"teams":teams,"score":score_parts,"totals":totals,
+            "result":result_short,
+            "first_won":first_won,"second_won":second_won
+        })
+    half=(w-10)//2
+    x1=x+4
+    x2=x+5+half
+    cell(x1,y+31,half,16,"MATCHES 1–5",NAVY,8,True,WHITE)
+    cell(x2,y+31,half,16,"MATCHES 6–10",TEAL,8,True,WHITE)
+    for col,xx in enumerate((x1,x2)):
+        for i in range(5):
+            idx=col*5+i
+            yy=y+48+i*19
+            if idx>=len(parsed):
+                cell(xx,yy,half,18,"— NOT VERIFIED —",PALE,6,True,"#b54708","left")
+                continue
+            p=parsed[idx]
+            bg=PALE if i%2==0 else WHITE
+            line1=f'{p["date"]} • {p["teams"][0]} vs {p["teams"][1]}'
+            line2=f'{p["score"][0]} vs {p["score"][1]} • {p["result"]}'
+            cell(xx,yy,half,9,line1,bg,6,False,INK,"left")
+            cell(xx,yy+9,half,9,line2,bg,6,True,INK,"left")
+    first_scores=[p["totals"][0] for p in parsed]
+    second_scores=[p["totals"][1] for p in parsed]
+    avg1=round(sum(first_scores)/len(first_scores),1) if first_scores else "—"
+    avg2=round(sum(second_scores)/len(second_scores),1) if second_scores else "—"
+    all_scores=first_scores+second_scores
+    successful_chases=[p["totals"][1] for p in parsed if p["second_won"]]
+    defended=[p["totals"][0] for p in parsed if p["first_won"]]
+    stats=[
+        ("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",max(all_scores) if all_scores else "—"),
+        ("LOWEST",min(all_scores) if all_scores else "—"),
+        ("H. CHASE",max(successful_chases) if successful_chases else "—"),
+        ("L. DEFENCE",min(defended) if defended else "—")
+    ]
+    statw=(w-10)//3
+    for i,(label,value) in enumerate(stats):
+        row=i//3
+        col=i%3
+        xx=x+4+col*(statw+1)
+        yy=y+145+row*17
+        cell(xx,yy,statw,16,f"{label}: {value}",LIGHT if row==0 else PALE,7,True,INK,"center")
+    if len(parsed)!=10:
+        fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
-    x,y,w,h=LX,626,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
+    x,y,w,h=LX,770,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     half=(w-10)//2;x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     by=(DATA.get("same_ground_last_5") or {}).get("by_team") or {}
@@ -114,32 +225,55 @@ def ground():
 # Player table panels at right side
 RX,RW=574,544
 def players(team,x,y,h,headcolor):
-    panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (SQUAD SAMPLE — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
-    yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/11
+    panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
+    yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
-    for j in range(11):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
-    yy+=20; rh=12
-    for idx,p in enumerate(team["players"][:11]):
-        records=hist(p); bg=PALE if idx%2==0 else WHITE
-        cell(x+4,yy,namew,rh*2,p.get("name",""),bg,8,True,INK,"left")
-        for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
-            cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
-            for j in range(11):
-                value=kind(records[j]) if j<min(10,len(records)) else ""
-                cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
-        yy+=rh*2
+    for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
+    yy+=20
+    selected=team["players"] if partial_squad_report else team["players"][:11]
+    categories=("Batsman","All-Rounder","Bowler")
+    def player_strength(player, role):
+        matches=hist(player)
+        runs=sum(int((m.get("batting") or {}).get("runs") or 0) for m in matches)
+        wickets=sum(int((m.get("bowling") or {}).get("wickets") or 0) for m in matches)
+        if role=="Bowler": return (wickets, runs)
+        if role=="All-Rounder": return (runs + wickets*20, runs, wickets)
+        return (runs, wickets)
+    ordered=[]
+    for category in categories:
+        group=[p for p in selected if p.get("role")==category]
+        group.sort(key=lambda p:player_strength(p,category),reverse=True)
+        ordered.extend((category,p) for p in group)
+    unknown=[p for p in selected if p.get("role") not in categories]
+    if unknown:
+        ordered.extend(("Role unverified",p) for p in unknown)
+    nonempty_groups=sum(1 for category in categories+("Role unverified",) if any(label==category for label,_ in ordered))
+    if partial_squad_report and selected:
+        rh=max(4,min(9,(h-65-11*nonempty_groups)//(2*len(selected))))
+    else:
+        rh=9
+    stripe=0
+    for category in categories+("Role unverified",):
+        group=[p for label,p in ordered if label==category]
+        if not group: continue
+        cell(x+4,yy,RW-8,11,category.upper()+" • BEST TO NEXT",headcolor,7,True,WHITE,"left")
+        yy+=11
+        for p in group:
+            records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
+            cell(x+4,yy,namew,rh,p.get("name",""),bg,7,True,INK,"left")
+            coverage=int(p.get("history_verified_records",len(records)))
+            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,6,False,"#53677d","left")
+            for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
+                cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
+                for j in range(10):
+                    value=(kind(records[j]) or "—") if j<min(10,len(records)) else ("N/R" if j>=len(records) else "—")
+                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
+            yy+=rh*2
     # blank bottom whitespace keeps panels balanced and visual reference-like.
 # draw panels
 h2h();form();venue();ground()
-players(A,RX,112,350,NAVY)
-players(B,RX,478,346,"#159c8b")
+players(A,RX,256,350,NAVY)
+players(B,RX,622,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
-# Preserve the original 4:3 report composition, then place it proportionally on
-# the square 1254x1254 Telegram/reference canvas (no image stretching).
-REF=1254
-scaled_h=round(H*(REF/W))
-report=im.resize((REF,scaled_h),Image.Resampling.LANCZOS)
-square=Image.new("RGB",(REF,REF),"#eef4f9")
-square.paste(report,(0,(REF-scaled_h)//2))
-square.save(out,optimize=True)
-print(f"Rendered square reference-layout PNG {out} ({REF}x{REF}); report content scaled proportionally.")
+im.save(out,optimize=True)
+print(f"Rendered reference-layout PNG {out} ({W*SCALE}x{H*SCALE}, 2x).")

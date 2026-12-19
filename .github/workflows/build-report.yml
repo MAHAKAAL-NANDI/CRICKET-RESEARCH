@@ -1,6 +1,15 @@
 name: Build and Deliver Exact-Format Cricket Report Image
 
 on:
+  workflow_call:
+    inputs:
+      live_refresh:
+        description: "Allow an in-place refresh after kickoff only when this fixture already has a Telegram page"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -8,21 +17,21 @@ on:
         required: false
         type: boolean
   push:
-    branches:
-      - fix/fail-closed-xi-delivery
     paths:
       - "data/research.json"
       - "scripts/build_report.py"
       - "scripts/validate_research_ready.py"
+      - "scripts/validate_squad_preview.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
       - "scripts/fetch_tigzig_odi_histories.py"
       - "scripts/fetch_match_squads.py"
       - "scripts/fetch_fenstats_venue.py"
-      - "scripts/fetch_espncricinfo_statsguru_direct.py"
+      - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_opencricket_api.py"
       - "scripts/persist_research_data.py"
+      - "scripts/report_spec.py"
       - "scripts/render_template_image.py"
       - "scripts/validate_rendered_report.py"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
@@ -35,7 +44,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nandi-cricket-research-main
+  group: nandi-cricket-report-builder
   cancel-in-progress: false
 
 jobs:
@@ -54,15 +63,13 @@ jobs:
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
         run: python scripts/check_opencricket_api.py
-      - name: Verify saved official XI provenance (no external API)
+      - name: Populate full published squads (not XI)
+        run: python scripts/fetch_match_squads.py
+      - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
         env:
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
-          FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
-        run: |
-          python scripts/poll_cricbuzz_playing_xi.py
-      - name: Populate full published squads (not XI)
-        run: python scripts/fetch_match_squads.py
+        run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Check whether full research refresh is due
         id: refresh
         env:
@@ -85,9 +92,8 @@ jobs:
           force=os.getenv("FORCE_REFRESH","").casefold()=="true"
           fenstats_checked=data.get("fenstats_venue_checked_at")
           fenstats_version=data.get("fenstats_venue_version")
-          direct_checked=data.get("espncricinfo_direct_checked_at")
-          direct_version=data.get("espncricinfo_direct_version")
           cricsheet_version=data.get("cricsheet_history_version")
+          cricket_australia_version=data.get("cricket_australia_player_history_version")
           # Never let the six-hour freshness cache suppress collectors while the
           # readiness gate still has known data gaps.
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
@@ -96,19 +102,39 @@ jobs:
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
               keys.discard(("", ""))
               return len(keys)
-          history_incomplete=any(unique_history_count(p) < int(p.get("history_required_records",10)) for p in players)
+          def has_both_figures(record):
+              batting=record.get("batting")
+              bowling=record.get("bowling")
+              return isinstance(batting,dict) and bool(batting) and isinstance(bowling,dict) and bool(bowling)
+          history_incomplete=any(
+              unique_history_count(p) < int(p.get("history_required_records",10))
+              or len(p.get("recent_matches") or []) < int(p.get("history_required_records",10))
+              or any(
+                  not has_both_figures(record)
+                  for record in (p.get("recent_matches") or [])[:int(p.get("history_required_records",10))]
+              )
+              for p in players
+          )
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
               scores=[]
               for part in str(row.get("score") or "").split(" vs "):
-                  import re
                   m=re.match(r"\s*(\d+)",part)
                   if m: scores.append(int(m.group(1)))
-              if len(scores)!=2 or not row.get("date"): return None
+              required=("date","teams","score","result","venue","source")
+              if len(scores)!=2 or not all(row.get(k) for k in required): return None
               return (str(row.get("date")),tuple(sorted(scores)))
-          venue_keys=[venue_key(row) for row in venue_rows]
-          venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != len(venue_keys)
-          same_ground_incomplete=not (data.get("same_ground_last_5") or {}).get("verified") or len((data.get("same_ground_last_5") or {}).get("matches") or []) < 5
+          venue_keys=[venue_key(row) for row in venue_rows[:10]]
+          venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != 10
+          same=data.get("same_ground_last_5") or {}
+          same_ground_incomplete=not same.get("verified") or len(same.get("matches") or []) < 5
+          same_by_team=same.get("by_team") or {}
+          for team in data.get("teams",[])[:2]:
+              rows=same_by_team.get(team.get("name"),[]) or []
+              same_ground_incomplete = same_ground_incomplete or len(rows) < 5 or any(
+                  not all(row.get(k) for k in ("date","opponent","score","opponent_score","result","source"))
+                  for row in rows[:5]
+              )
           h2h_rows=data.get("h2h_last_5") or []
           def h2h_key(row):
               scores=[]
@@ -116,20 +142,27 @@ jobs:
                   m=re.match(r"\s*(\d+)",part)
                   if m: scores.append(int(m.group(1)))
               sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(row.get("teams") or "").split(" vs ")))
-              if len(scores)!=2 or len(sides)!=2 or not row.get("date"): return None
+              required=("date","teams","score","result","source")
+              if len(scores)!=2 or len(sides)!=2 or not all(row.get(k) for k in required): return None
               return (str(row.get("date")),sides,tuple(sorted(scores)))
           h2h_keys=[h2h_key(row) for row in h2h_rows[:5]]
-          h2h_incomplete=len(h2h_rows) < 5 or None in h2h_keys or len(set(h2h_keys)) < 5
-          research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete
-          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (not direct_checked) or (direct_version != 12) or (cricsheet_version != 7)
+          h2h_incomplete=len(h2h_rows) < 5 or None in h2h_keys or len(set(h2h_keys)) != 5
+          team_form_incomplete=any(
+              len(((data.get("team_last_5") or {}).get(team.get("name")) or [])) < 5
+              or any(
+                  not all(row.get(k) for k in ("date","opponent","score","opponent_score","result","source"))
+                  for row in (((data.get("team_last_5") or {}).get(team.get("name")) or [])[:5])
+              )
+              for team in data.get("teams",[])[:2]
+          )
+          research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
+          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (cricsheet_version != 8) or (cricket_australia_version != 2)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
       - name: Fill player histories from Cricsheet archives
         if: steps.refresh.outputs.refresh == 'true'
-        env:
-          FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
@@ -143,11 +176,11 @@ jobs:
           if ! python scripts/fetch_tigzig_odi_histories.py; then
             echo "::warning::TigZig player-history supplement unavailable; strict readiness gate remains active."
           fi
-      - name: Fill remaining player histories from direct ESPNcricinfo Statsguru
+      - name: Supplement player histories from official Cricket Australia scorecards
         if: steps.refresh.outputs.refresh == 'true'
         run: |
-          if ! python scripts/fetch_espncricinfo_statsguru_direct.py; then
-            echo "::warning::Direct Statsguru unavailable; keeping only verified player records."
+          if ! python scripts/fetch_cricket_australia_histories.py; then
+            echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
       - name: Supplement exact-ground last ten from FenStats
         if: steps.refresh.outputs.refresh == 'true'
@@ -161,17 +194,48 @@ jobs:
         run: python scripts/persist_research_data.py
       - name: Verify official XI and player research completeness
         id: readiness
+        env:
+          ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh }}
         run: |
           if python scripts/validate_research_ready.py; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::error::Research validation failed. Report rendering and Telegram delivery are blocked; inspect the specific missing records above."
-            exit 1
+            echo "::warning::Official-XI report is not ready. A separately validated and clearly labelled squad preview may be delivered; final XI delivery remains blocked."
           fi
+      - name: Verify full-squad preview readiness
+        id: squad_preview
+        if: steps.readiness.outputs.ready != 'true'
+        run: |
+          if python scripts/validate_squad_preview.py; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Squad preview is not ready; no image will be rendered."
+          fi
+      - name: Publish explicit report stage
+        if: always()
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
+        run: |
+          if [ "$FINAL_READY" = "true" ]; then
+            echo "STAGE=final_xi" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "FINAL_XI_READY=true" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$PREVIEW_READY" = "true" ]; then
+            echo "STAGE=squad_preview" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "STAGE=blocked" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check if this match report has already been delivered
         id: delivery
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          LIVE_REFRESH: ${{ inputs.live_refresh }}
         run: |
           python - <<'PY'
           import json, os, re
@@ -181,29 +245,58 @@ jobs:
           data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          sent = data.get("report_delivery") or {}
-          should_send = not sent.get("sent_at") or sent.get("target_match_key") != key
+          final_ready = os.environ.get("FINAL_READY") == "true"
+          delivery_key = "image_delivery" if final_ready else "image_preview_delivery"
+          sent = data.get(delivery_key) or {}
+          if final_ready and not sent.get("telegram_message_id"):
+              # Upgrade the already-posted squad preview in place when the XI
+              # becomes verified; do not create a second Telegram page.
+              sent = data.get("image_preview_delivery") or sent
+          expected_stage = "final_xi" if final_ready else "squad_preview"
+          expected_status = "telegram_confirmed" if final_ready else "telegram_preview_confirmed"
+          message_id = sent.get("telegram_message_id")
+          existing_page = (
+              bool(sent.get("sent_at"))
+              and sent.get("target_match_key") == key
+              and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
+          )
+          payload_hash = sent.get("payload_sha256")
+          image_path = Path("output/cricket_match_analysis.png")
+          current_hash = __import__("hashlib").sha256(image_path.read_bytes()).hexdigest() if image_path.is_file() else None
+          verified_receipt = (
+              bool(sent.get("sent_at"))
+              and sent.get("target_match_key") == key
+              and sent.get("report_stage") == expected_stage
+              and sent.get("status") == expected_status
+              and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
+              and isinstance(payload_hash, str) and payload_hash == current_hash
+          )
+          should_send = not verified_receipt
+          if verified_receipt:
+              print("Verified Telegram receipt matches fixture, stage and exact image payload; skipping duplicate.")
+          else:
+              print("No complete matching Telegram receipt (message_id/stage/hash); delivery required.")
           time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
-          if should_send and match.get("date") and time_match:
+          if should_send and not existing_page and match.get("date") and time_match:
               start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
                   should_send = False
-                  print("Match start time has passed; withholding this pre-match image delivery.")
+                  print("Match start time has passed; withholding first-time image delivery.")
           print("Report already delivered for this match." if not should_send else "First delivery required for this match.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
           PY
       - name: Build A3 landscape Excel report
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         run: python scripts/build_report.py
       - name: Render exact reference-layout PNG
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         run: python scripts/render_template_image.py
       - name: Validate rendered reference-format image
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         run: python scripts/validate_rendered_report.py
       - name: Upload exact-format report image
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-match-analysis-image
@@ -211,7 +304,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload A3 landscape Excel report
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-research-a3-landscape-excel
@@ -219,10 +312,12 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Send exact-format report image to Telegram
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        id: telegram
+        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
           python - <<'PY'
           import json, os, urllib.request
@@ -231,16 +326,35 @@ jobs:
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
           report = Path("output/cricket_match_analysis.png")
+          research_path = Path("data/research.json")
+          data = json.loads(research_path.read_text(encoding="utf-8"))
+          match = data.get("target_match") or {}
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
           boundary = "----NandiCricketReportBoundary"
-          caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full six-section reference-format report"
-          fields = [
-              ("chat_id", chat_id.encode()),
-              ("caption", caption.encode()),
-          ]
+          if os.environ.get("FINAL_READY") == "true":
+              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full reference-format report"
+          else:
+              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published match squads • NOT the official playing XI • Will be updated after official XIs are announced"
+          if os.environ.get("FINAL_READY") == "true":
+              prior = data.get("image_delivery") or data.get("image_preview_delivery") or {}
+          else:
+              prior = data.get("image_preview_delivery") or {}
+          prior_message_id = prior.get("telegram_message_id")
+          same_fixture = prior.get("target_match_key") == "|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+          edit_existing = same_fixture and isinstance(prior_message_id, int) and prior_message_id > 0
+          if edit_existing:
+              fields = [
+                  ("chat_id", chat_id.encode()),
+                  ("message_id", str(prior_message_id).encode()),
+                  ("media", json.dumps({"type":"photo","media":"attach://photo","caption":caption}).encode()),
+              ]
+              endpoint = "editMessageMedia"
+          else:
+              fields = [("chat_id", chat_id.encode()), ("caption", caption.encode())]
+              endpoint = "sendPhoto"
           body = bytearray()
           for key, value in fields:
               body.extend(f"--{boundary}\r\n".encode())
@@ -252,32 +366,77 @@ jobs:
           body.extend(report.read_bytes() + b"\r\n")
           body.extend(f"--{boundary}--\r\n".encode())
           req = urllib.request.Request(
-              f"https://api.telegram.org/bot{token}/sendPhoto",
+              f"https://api.telegram.org/bot{token}/{endpoint}",
               data=bytes(body),
               headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
               method="POST",
           )
-          with urllib.request.urlopen(req, timeout=45) as response:
-              result = json.loads(response.read().decode("utf-8"))
-          if not result.get("ok"):
-              raise SystemExit("Telegram did not confirm the report photo delivery.")
-          print("Telegram confirmed delivery of the exact-format report image.")
+          # Avoid runner-level proxy headers being forwarded to Telegram; they can
+          # trigger HTTP 431 before the Bot API receives the multipart request.
+          opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+          try:
+              with opener.open(req, timeout=45) as response:
+                  status = response.status
+                  result = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              detail = exc.read().decode("utf-8", errors="replace")[:1200]
+              # Telegram returns 400 when editMessageMedia receives an identical
+              # photo and caption. The existing message is already correct; treat
+              # this idempotent no-op as a confirmed current-page state.
+              try:
+                  error_payload = json.loads(detail)
+              except (TypeError, ValueError):
+                  error_payload = {}
+              unchanged = (
+                  edit_existing
+                  and exc.code == 400
+                  and error_payload.get("ok") is False
+                  and "message is not modified" in str(error_payload.get("description", "")).casefold()
+              )
+              if unchanged:
+                  status = 200
+                  result = {"ok": True, "result": {"message_id": prior_message_id}, "unchanged": True}
+                  print("Telegram reports the existing alert is already identical; treating it as up to date.")
+              else:
+                  raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
+          message = result.get("result") or {}
+          message_id = message.get("message_id") or (prior_message_id if edit_existing else None)
+          if status != 200 or result.get("ok") is not True or not isinstance(message_id, int) or message_id <= 0:
+              raise SystemExit("Telegram did not confirm the existing-page edit or first image delivery.")
+          print("Updated the existing Telegram match alert page." if edit_existing else "Sent the first Telegram match alert page.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("message_id=" + str(message_id) + "\n")
+          print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
           PY
       - name: Record confirmed Telegram report delivery
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
+        env:
+          MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
           python - <<'PY'
-          import json, os
+          import hashlib, json, os
           from datetime import datetime, timezone
           from pathlib import Path
           path = Path("data/research.json")
           data = json.loads(path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          data["report_delivery"] = {
+          field = "image_delivery" if os.environ.get("FINAL_READY") == "true" else "image_preview_delivery"
+          status = "telegram_confirmed" if field == "image_delivery" else "telegram_preview_confirmed"
+          message_id = int(os.environ.get("MESSAGE_ID", "0"))
+          if message_id <= 0:
+              raise SystemExit("Refusing to persist delivery without Telegram message_id.")
+          image = Path("output/cricket_match_analysis.png")
+          if not image.is_file():
+              raise SystemExit("Refusing to persist delivery without the sent report image.")
+          data[field] = {
               "target_match_key": key,
+              "report_stage": "final_xi" if field == "image_delivery" else "squad_preview",
               "sent_at": datetime.now(timezone.utc).isoformat(),
-              "status": "telegram_confirmed",
+              "status": status,
+              "telegram_message_id": message_id,
+              "payload_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
               "workflow_run_id": os.environ.get("GITHUB_RUN_ID", ""),
           }
           path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -289,6 +448,16 @@ jobs:
             exit 0
           fi
           git commit -m "Record Telegram report delivery [skip ci]"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          # Keep the delivery record on the branch that built and sent the report.
+          # Avoid rebasing unrelated repository histories or pushing into main.
+          # This reusable workflow may be called by the monitor on main;
+          # always persist to the branch actually checked out by this workflow.
+          target_branch="${GITHUB_REF_NAME:-$(git branch --show-current)}"
+          checked_out_branch="$(git branch --show-current)"
+          if [ -z "$target_branch" ] || [ "$checked_out_branch" != "$target_branch" ]; then
+            echo "::error::Refusing to persist report delivery: event branch ($target_branch) does not match checkout ($checked_out_branch)."
+            exit 1
+          fi
+          git fetch origin "$target_branch"
+          git rebase "origin/$target_branch"
+          git push origin "HEAD:refs/heads/$target_branch"

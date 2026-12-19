@@ -1,0 +1,62 @@
+"""Shared strict validation for saved official playing-XI provenance."""
+from datetime import datetime, timezone
+from urllib.parse import urlparse
+import re
+
+ALLOWED_HOSTS = (
+    "cricbuzz.com",
+    "espncricinfo.com",
+    "ilt20.ae",
+    "gulfgiants.com",
+    "dubaicapitals.com",
+    "cricket.com.au",
+    "perthscorchers.com.au",
+    "hobarthurricanes.com.au",
+)
+
+def normalized_name(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+
+def valid_source_url(value):
+    try:
+        parsed = urlparse(str(value or "").strip())
+        host = (parsed.hostname or "").casefold().rstrip(".")
+        return (
+            parsed.scheme == "https"
+            and not parsed.username
+            and not parsed.password
+            and any(host == allowed or host.endswith("." + allowed) for allowed in ALLOWED_HOSTS)
+        )
+    except ValueError:
+        return False
+
+def valid_announcement_timestamp(value, now=None):
+    try:
+        stamp = datetime.fromisoformat(str(value or "").strip().replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp.utcoffset() is None:
+            return False
+        current = now or datetime.now(timezone.utc)
+        if current.tzinfo is None or current.utcoffset() is None:
+            current = current.replace(tzinfo=timezone.utc)
+        return stamp.astimezone(timezone.utc) <= current.astimezone(timezone.utc)
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+def validate_official_xi(data, now=None):
+    match = data.get("target_match") or {}
+    xi = data.get("official_playing_xi") or {}
+    expected_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+    if str(xi.get("status", "")).casefold() != "confirmed":
+        return False, "XI status is not confirmed."
+    if xi.get("target_match_key") != expected_key or not all(match.get(k) for k in ("team_1", "team_2", "date")):
+        return False, "XI target fixture key does not match."
+    if not valid_source_url(xi.get("source")):
+        return False, "XI source must be an HTTPS URL on an approved cricket or official-team domain."
+    if not valid_announcement_timestamp(xi.get("announced_at"), now=now):
+        return False, "XI announcement time must be a valid timezone-aware timestamp and not be in the future."
+    teams = xi.get("teams") or {}
+    for team in (match.get("team_1"), match.get("team_2")):
+        names = [normalized_name(name) for name in teams.get(team, [])]
+        if len(names) != 11 or any(not name for name in names) or len(set(names)) != 11:
+            return False, f"{team} must have exactly 11 distinct named XI players."
+    return True, "Official XI provenance and both 11-player lists verified."
