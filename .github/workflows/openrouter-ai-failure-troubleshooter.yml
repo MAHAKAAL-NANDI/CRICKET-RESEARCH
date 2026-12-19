@@ -1,7 +1,7 @@
 name: OpenRouter AI Failure Troubleshooter
 on:
   workflow_run:
-    workflows: ["Build and Deliver Exact-Format Cricket Report Image"]
+    workflows: ["Build and Deliver Exact-Format Cricket Report Image", "OpenRouter Controlled Failure Test"]
     types: [completed]
   workflow_dispatch:
 permissions:
