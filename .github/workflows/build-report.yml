@@ -202,16 +202,16 @@ jobs:
               out.write("send=" + ("true" if should_send else "false") + "\n")
           PY
       - name: Build A3 landscape Excel report
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         run: python scripts/build_report.py
       - name: Render exact reference-layout PNG
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         run: python scripts/render_template_image.py
       - name: Validate rendered reference-format image
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         run: python scripts/validate_rendered_report.py
       - name: Upload exact-format report image
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-match-analysis-image
@@ -219,7 +219,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload A3 landscape Excel report
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-research-a3-landscape-excel
