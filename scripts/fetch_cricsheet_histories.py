@@ -274,10 +274,8 @@ def fetch_archive(slug):
     url = BASE_URL + slug
     request = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/zip,application/octet-stream,*/*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://cricsheet.org/downloads/",
-    })
+        "Accept": "*/*",
+        })
     with urllib.request.urlopen(request, timeout=180) as response:
         raw = response.read()
     if not raw.startswith(b"PK\x03\x04"):
