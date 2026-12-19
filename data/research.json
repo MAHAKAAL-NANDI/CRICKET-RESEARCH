@@ -169,9 +169,9 @@
   "cricsheet_archives_checked": 1,
   "squad_source": {
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "checked_at": "2026-12-19T23:32:43.456119+00:00",
-    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "status": "published_match_squads",
+    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "checked_at": "2026-12-19T23:34:02.426043+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "research_refresh": {
@@ -3288,7 +3288,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T23:32:43.456119+00:00"
+      "squad_checked_at": "2026-12-19T23:34:02.426043+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -6481,7 +6481,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T23:32:43.456119+00:00"
+      "squad_checked_at": "2026-12-19T23:34:02.426043+00:00"
     }
   ],
   "team_last_5": {
