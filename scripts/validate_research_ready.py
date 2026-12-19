@@ -62,6 +62,14 @@ def main():
                 raise SystemExit(f"Report blocked: invalid history_required_records for {player['name']}.")
             if required<0 or required>10:
                 raise SystemExit(f"Report blocked: history_required_records for {player['name']} must be between 0 and 10.")
+            history_status=str(player.get("history_status") or "")
+            if required < 10:
+                if history_status not in ("partial_verified_history","no_verified_records_in_checked_sources"):
+                    raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without an explicit coverage status.")
+                if not player.get("history_checked_at") or not player.get("history_sources_checked"):
+                    raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without recorded source checks.")
+            elif history_status and history_status != "complete_last_10":
+                raise SystemExit(f"Report blocked: {player['name']} has 10 records but an inconsistent history status.")
             records=player.get("recent_matches") or []
             if len(records)!=required:
                 raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced T20 records; {required} are required by the player-history target.")
