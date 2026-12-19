@@ -372,6 +372,27 @@ def main():
     if not target_date:
         raise SystemExit("Target match date is missing.")
 
+    # Migrate older Cricsheet rows: these records were only created for players
+    # present in the source match registry. Empty batting/bowling blocks therefore
+    # mean did-not-bat/did-not-bowl, not a failed statistics lookup.
+    migrated = 0
+    for team in data.get("teams", [])[:2]:
+        for player in team.get("players", []):
+            for record in player.get("recent_matches") or []:
+                source_urls = [record.get("source")] + list(record.get("sources") or [])
+                if not any("cricsheet.org/downloads/" in str(url or "") for url in source_urls):
+                    continue
+                if not isinstance(record.get("batting"), dict) or not record.get("batting"):
+                    record["batting"] = {"status": "did_not_bat"}
+                    migrated += 1
+                if not isinstance(record.get("bowling"), dict) or not record.get("bowling"):
+                    record["bowling"] = {"status": "did_not_bowl"}
+                    migrated += 1
+    if migrated:
+        data["cricsheet_history_version"] = 8
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        print("Migrated " + str(migrated) + " empty Cricsheet innings blocks to explicit DNB/NB statuses.")
+
     wanted = {}
     player_by_key = {}
     for team in data.get("teams", [])[:2]:
@@ -503,7 +524,7 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 7
+    data["cricsheet_history_version"] = 8
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
