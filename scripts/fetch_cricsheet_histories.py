@@ -72,6 +72,17 @@ def player_name_alias_match(wanted_name, archive_name):
         return False
     return all(a == w or (len(a) == 1 and w.startswith(a)) for w, a in zip(wanted_middle, actual_middle))
 
+def resolve_wanted_player_key(player_name, wanted):
+    """Map a delivery's abbreviated registry name to one unambiguous squad name."""
+    key = norm(player_name)
+    if key in wanted:
+        return key
+    candidates = [
+        wanted_key for wanted_key, wanted_name in wanted.items()
+        if player_name_alias_match(wanted_name, player_name)
+    ]
+    return candidates[0] if len(candidates) == 1 else key
+
 
 def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
@@ -140,7 +151,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                     batter_runs = int(runs.get("batter") or 0)
                     total_runs = int(runs.get("total") or 0)
 
-                    if norm(batter) == wanted_key:
+                    if resolve_wanted_player_key(batter, wanted) == wanted_key:
                         has_batted = True
                         batting["runs"] += batter_runs
                         if "wides" not in extras:
@@ -151,7 +162,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                             elif batter_runs == 6:
                                 batting["sixes"] += 1
 
-                    if norm(bowler) == wanted_key:
+                    if resolve_wanted_player_key(bowler, wanted) == wanted_key:
                         has_bowled = True
                         conceded = total_runs - int(extras.get("byes") or 0) - int(extras.get("legbyes") or 0) - int(extras.get("penalty") or 0)
                         bowling["runs"] += max(0, conceded)
@@ -164,10 +175,10 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                     for wicket in delivery.get("wickets") or []:
                         dismissed = wicket.get("player_out") or ""
                         kind = norm(wicket.get("kind"))
-                        if norm(dismissed) == wanted_key:
+                        if resolve_wanted_player_key(dismissed, wanted) == wanted_key:
                             has_batted = True
                             batting["dismissal"] = wicket.get("kind") or "Out"
-                        if norm(bowler) == wanted_key and kind in BOWLER_CREDITED and kind not in NON_BOWLER_WICKETS:
+                        if resolve_wanted_player_key(bowler, wanted) == wanted_key and kind in BOWLER_CREDITED and kind not in NON_BOWLER_WICKETS:
                             bowling["wickets"] += 1
 
                 if over_bowler_legal.get(wanted_key) == 6 and over_bowler_runs.get(wanted_key, 0) == 0:
