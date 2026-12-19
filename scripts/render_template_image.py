@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the user-approved 4:3 landscape cricket stats alert template."""
 import json, re
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
@@ -33,17 +33,15 @@ else:
         if any(player_key(n) not in by_name for n in xi_names):
             raise SystemExit(f"Render blocked: researched player records do not cover the complete official XI for {team.get('name')}.")
         team["players"]=[by_name[player_key(n)] for n in xi_names]
-# Apply only a recent dismissal snapshot tied to this exact fixture and match ID.
+# Apply confirmed dismissals only when the snapshot is tied to this exact fixture and match ID.
 live_state=DATA.get("live_state") or {}
 try:
     local_now=datetime.now(ZoneInfo("Asia/Kolkata"))
     time_text=str(MATCH.get("time") or "00:00").strip().split()[0]
     kickoff=datetime.strptime(str(MATCH.get("date") or "")+" "+time_text,"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
-    updated=datetime.fromisoformat(str(live_state.get("last_updated") or "").replace("Z","+00:00"))
-    if updated.tzinfo is None: updated=updated.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
     match_id=str(MATCH.get("cricbuzz_match_id") or "")
-    source_text=str(live_state.get("source") or "")
-    dismissal_snapshot_fresh=(local_now>=kickoff and local_now-updated.astimezone(ZoneInfo("Asia/Kolkata"))<=timedelta(minutes=15) and bool(match_id) and match_id in source_text)
+    snapshot_match_id=str(live_state.get("match_id") or "")
+    dismissal_snapshot_fresh=(local_now>=kickoff and bool(match_id) and snapshot_match_id==match_id)
 except (ValueError,IndexError):
     dismissal_snapshot_fresh=False
 if dismissal_snapshot_fresh:
