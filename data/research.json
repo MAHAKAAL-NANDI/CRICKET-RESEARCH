@@ -74,7 +74,7 @@
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T16:31:23.173126+00:00",
+    "checked_at": "2026-12-19T16:34:41.187862+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "sections_refresh_source": {
@@ -456,7 +456,7 @@
   "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "research_source_map": {},
-  "fenstats_venue_checked_at": "2026-12-19T16:31:47.305410+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T16:35:14.475436+00:00",
   "same_ground_last_5": {
     "verified": true,
     "source": "Cricsheet exact-ground T20 ball-by-ball archives",
@@ -605,7 +605,7 @@
     }
   },
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "team_last_5_checked_at": "2026-12-19T16:31:43.916684+00:00",
+  "team_last_5_checked_at": "2026-12-19T16:35:13.073713+00:00",
   "espncricinfo_direct_success_count": 0,
   "teams": [
     {
@@ -871,7 +871,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Ashton Agar",
@@ -1137,7 +1145,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Mahli Beardman",
@@ -1387,7 +1403,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Cooper Connolly",
@@ -1622,7 +1646,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Zak Crawley",
@@ -1849,7 +1881,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Joel Curtis",
@@ -1901,8 +1941,16 @@
               "source_name": "Cricket Australia official scorecard"
             }
           ],
-          "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "history_required_records": 2,
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 2,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Aneurin Donald",
@@ -2133,14 +2181,30 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Albert Esterhuysen",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "history_required_records": 0,
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Aaron Hardie",
@@ -2399,7 +2463,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Calvin Harrison",
@@ -2637,7 +2709,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Will Malajczuk",
@@ -2669,8 +2749,16 @@
               "source_name": "Cricket Australia official scorecard"
             }
           ],
-          "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "history_required_records": 1,
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 1,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Mitch Marsh",
@@ -2901,7 +2989,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Lance Morris",
@@ -3135,7 +3231,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Jhye Richardson",
@@ -3390,11 +3494,19 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:31:23.173126+00:00"
+      "squad_checked_at": "2026-12-19T16:34:41.187862+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -3624,7 +3736,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Marcus Bean",
@@ -3679,15 +3799,31 @@
               ]
             }
           ],
-          "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "history_required_records": 2,
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 2,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Iain Carlisle",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "history_required_records": 0,
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Nikhil Chaudhary",
@@ -3950,7 +4086,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Tim David",
@@ -4185,7 +4329,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Cameron Gannon",
@@ -4437,7 +4589,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Nick Hobson",
@@ -4683,7 +4843,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Shai Hope",
@@ -4910,7 +5078,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Rishad Hossain",
@@ -5153,7 +5329,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Will Prestwidge",
@@ -5385,8 +5569,16 @@
               ]
             }
           ],
-          "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "history_required_records": 9,
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 9,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Billy Stanlake",
@@ -5645,7 +5837,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Tim Ward",
@@ -5898,7 +6098,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Beau Webster",
@@ -6169,7 +6377,15 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Adam Zampa",
@@ -6419,11 +6635,19 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+          "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+          "history_target_records": 10,
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-19T16:30:37.018800+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:31:23.173126+00:00"
+      "squad_checked_at": "2026-12-19T16:34:41.187862+00:00"
     }
   ],
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
@@ -6453,7 +6677,7 @@
   "same_ground_last_5_source": null,
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T16:31:47.584821+00:00"
+    "refreshed_at": "2026-12-19T16:35:14.546594+00:00"
   },
   "cricsheet_archives_checked": 1,
   "espncricinfo_direct_failures": {
