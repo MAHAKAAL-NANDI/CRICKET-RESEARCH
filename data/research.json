@@ -96,13 +96,13 @@
   "fenstats_venue_status": "unavailable",
   "tigzig_odi_version": 1,
   "image_preview_delivery": {
-    "report_stage": "squad_preview",
-    "telegram_message_id": 75,
-    "workflow_run_id": "50554319044",
-    "sent_at": "2026-12-19T23:34:22.822165+00:00",
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-19T23:35:02.261683+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 75,
     "payload_sha256": "c22e127fa4379496fedb5b88d0a0396068a6268e5b431ce1e67272fe1891615a",
-    "status": "telegram_preview_confirmed"
+    "workflow_run_id": "50554350702"
   },
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
