@@ -42,39 +42,37 @@
     "status": "pending"
   },
   "official_playing_xi": {
-    "status": "unconfirmed",
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "source": "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-    "teams": {
-      "South Africa Women": [],
-      "India Women": []
-    },
-    "retrieval_provider": "Awaiting official XI announcement"
+    "status": "pending",
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "source": null,
+    "teams": {},
+    "retrieval_provider": null
   },
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "h2h_last_5": [],
   "target_match": {
-    "team_1": "South Africa Women",
-    "team_2": "India Women",
-    "date": "2026-12-19",
-    "time": "17:30 IST",
-    "venue": "YesPlay Newlands, Cape Town, South Africa",
-    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
-    "format": "ODI",
-    "cricbuzz_match_id": "169760",
+    "team_1": "Perth Scorchers",
+    "team_2": "Hobart Hurricanes",
+    "date": "2026-12-20",
+    "time": "13:45 IST",
+    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
+    "competition": "Big Bash League 2026-27 — 7th Match",
+    "format": "T20",
+    "cricbuzz_match_id": "167471",
+    "cricbuzz_series_id": "12731",
     "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
-      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
+      "https://www.cricbuzz.com/cricket-match-facts/167471/prs-vs-hbh-7th-match-big-bash-league-2026-27",
+      "https://www.hobarthurricanes.com.au/matches",
+      "https://www.cricbuzz.com/cricket-series/12731/sun-20-dec-2026/matches"
     ]
   },
   "report_delivery": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "sent_at": "2026-12-19T12:42:36.403816+00:00",
     "status": "telegram_confirmed"
   },
   "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "status": "pending"
   },
   "tigzig_odi_version": 1,
@@ -512,7 +510,7 @@
   "same_ground_last_5_source": null,
   "squad_source": {
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "fixture_key": "South Africa Women|India Women|2026-12-19",
+    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "checked_at": "2026-12-19T13:45:27.858203+00:00",
     "status": "published_match_squads",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
