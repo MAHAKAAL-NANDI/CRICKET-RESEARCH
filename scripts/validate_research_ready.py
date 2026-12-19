@@ -52,9 +52,9 @@ def main():
             raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
         for player in players:
             # Use the collector's explicit per-player target rather than demanding
-            # fabricated career totals. In this data model the target is 10 by
-            # default; lower targets must be explicitly declared by the source
-            # collector (e.g. a verified debutant/limited archive coverage).
+            # fabricated career totals. The source collector may lower the 10-match
+            # target only after recording which sources were checked and the
+            # player's verified coverage status.
             required_raw=player.get("history_required_records",10)
             try:
                 required=int(required_raw)
@@ -93,8 +93,8 @@ def main():
                     raise SystemExit(
                         f"Report blocked: {player['name']} match {match_id} lacks batting/bowling figures or an explicit did-not-bat/did-not-bowl status."
                     )
-            # A verified debutant may legitimately have no scorecard history.
-            # Empty batting/bowling innings must not be silently converted to 0.
+            # A player may have fewer than 10 verified appearances in the checked
+            # sources. Missing slots render as N/R; they are never converted to 0.
     venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
