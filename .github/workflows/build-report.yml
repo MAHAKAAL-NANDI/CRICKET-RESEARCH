@@ -11,7 +11,8 @@ on:
     paths:
       - "data/research.json"
       - "scripts/build_report.py"
-      - "scripts/validate_research_ready.py"\n      - "scripts/validate_squad_preview.py"
+      - "scripts/validate_research_ready.py"
+      - "scripts/validate_squad_preview.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
