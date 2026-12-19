@@ -42,8 +42,10 @@ jobs:
           fi
           echo "Verified NANDI research repository: $REPOSITORY_NAME (ID $REPOSITORY_ID)."
 
-      - name: Check out research repository
+      - name: Check out the active report branch
         uses: actions/checkout@v4
+        with:
+          ref: fix/fail-closed-xi-delivery
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -282,9 +284,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/research.json
             git commit -m "Update official XI and live dismissal state"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            git push origin HEAD:refs/heads/fix/fail-closed-xi-delivery
           fi
       - name: Upload current comparison workbook
         if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
