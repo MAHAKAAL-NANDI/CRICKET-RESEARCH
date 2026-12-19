@@ -169,7 +169,7 @@ def main():
     ws.oddFooter.right.text = "Page &P of &N"
 
     # Two equal team blocks: player name + record type + ten match columns.
-    total_cols = 24
+    total_cols = 26
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=total_cols)
     ws.cell(1, 1, f'{team_names[0].upper()}  vs  {team_names[1].upper()}')
     ws.cell(1, 1).font = Font(name="Arial", size=16, bold=True, color=WHITE)
@@ -177,29 +177,29 @@ def main():
     ws.cell(1, 1).alignment = Alignment(horizontal="center", vertical="center")
     ws.row_dimensions[1].height = 28
 
-    ws.merge_cells("A2:X2")
+    ws.merge_cells("A2:Z2")
     ws["A2"] = f'{clean(match.get("competition"))} | {clean(match.get("date"))} | {clean(match.get("time"))} | {clean(match.get("venue"))}'
     ws["A2"].font = Font(name="Arial", size=8, italic=True, color=GREY)
     ws["A2"].alignment = Alignment(horizontal="center")
 
-    ws.merge_cells("A4:L4")
+    ws.merge_cells("A4:M4")
     ws["A4"] = team_names[0]
-    ws.merge_cells("M4:X4")
+    ws.merge_cells("N4:Z4")
     ws["M4"] = team_names[1]
     for cell in (ws["A4"], ws["M4"]):
         cell.font = Font(name="Arial", size=10, bold=True, color=WHITE)
         cell.fill = PatternFill("solid", fgColor="355F86")
         cell.alignment = Alignment(horizontal="center")
 
-    headers = ["Player", "Record"] + [f"Recent {i}" for i in range(1, 11)]
+    headers = ["Player", "Record"] + [f"Recent {i}" for i in range(1, 12)]
     for j, h in enumerate(headers, 1):
         ws.cell(5, j, h)
-        ws.cell(5, j+12, h)
+        ws.cell(5, j+13, h)
     style_range(ws, 5, 5, 1, 24, header_rows=(5,))
 
     row = 6
     for group in ROLE_ORDER:
-        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=24)
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=26)
         c = ws.cell(row, 1, group.upper())
         c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
         c.fill = PatternFill("solid", fgColor=NAVY)
@@ -218,7 +218,7 @@ def main():
 
         max_players = max((len(p) for p in grouped), default=0)
         if max_players == 0:
-            ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=24)
+            ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=26)
             ws.cell(row, 1, "Player names and verified records will appear here once researched.")
             ws.cell(row, 1).font = Font(name="Arial", size=7, italic=True, color=GREY)
             row += 1
@@ -226,16 +226,16 @@ def main():
 
         for idx in range(max_players):
             for team_idx in range(2):
-                base = 1 if team_idx == 0 else 13
+                base = 1 if team_idx == 0 else 14
                 plist = grouped[team_idx]
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                matches = unique_recent_matches(p.get("recent_matches", []))[:10]
+                matches = unique_recent_matches(p.get("recent_matches", []))[:11]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
                     ws.cell(subrow, base+1, label)
-                    for k in range(10):
+                    for k in range(11):
                         ws.cell(subrow, base+2+k, match_value(matches[k], kind) if k < len(matches) else "")
             row += 2
         style_range(ws, row - max_players*2, row-1, 1, 24)
