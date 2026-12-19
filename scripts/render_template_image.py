@@ -141,8 +141,8 @@ def players(team,x,y,h,headcolor):
     yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/11
     cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
     for j in range(11):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
-    yy+=20; rh=12
-    for idx,p in enumerate(team["players"][:11]):
+    yy+=20; rh=10 if partial_squad_report else 12
+    for idx,p in enumerate(team["players"][:14 if partial_squad_report else 11]):
         records=hist(p); bg=PALE if idx%2==0 else WHITE
         cell(x+4,yy,namew,rh*2,p.get("name",""),bg,8,True,INK,"left")
         for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
