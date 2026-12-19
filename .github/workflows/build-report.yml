@@ -150,6 +150,12 @@ jobs:
           if ! python scripts/fetch_cricket_australia_histories.py; then
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
+      - name: Supplement remaining player histories from ESPNcricinfo Statsguru
+        if: steps.refresh.outputs.refresh == 'true'
+        run: |
+          if ! python scripts/fetch_espncricinfo_statsguru_direct.py; then
+            echo "::warning::ESPNcricinfo Statsguru fallback unavailable for some players; unresolved player records remain visible to strict readiness validation."
+          fi
       - name: Supplement exact-ground last ten from FenStats
         if: steps.refresh.outputs.refresh == 'true'
         run: |
