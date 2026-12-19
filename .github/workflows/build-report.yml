@@ -131,6 +131,12 @@ jobs:
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
         run: python scripts/fetch_team_last_5_cricsheet.py
+      - name: Fill incomplete women's ODI player histories from TigZig SQL API
+        if: steps.refresh.outputs.refresh == 'true'
+        run: |
+          if ! python scripts/fetch_tigzig_odi_histories.py; then
+            echo "::warning::TigZig player-history supplement unavailable; strict readiness gate remains active."
+          fi
       - name: Fill remaining player histories from direct ESPNcricinfo Statsguru
         if: steps.refresh.outputs.refresh == 'true'
         run: |
