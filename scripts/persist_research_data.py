@@ -90,7 +90,7 @@ def main():
             latest_remote=json.loads(remote_text)
             merged=merge(merge_base,merge_local,latest_remote)
             git("reset","--soft",f"origin/{branch}")
-            DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+            DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
             git("add","data/research.json")
             check=subprocess.run(["git","diff","--cached","--quiet"])
             if check.returncode==0:
