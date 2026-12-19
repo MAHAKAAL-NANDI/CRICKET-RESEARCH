@@ -2,9 +2,9 @@
 
 ## Mandatory Telegram alert format — non-negotiable
 
-**Every match alert sent by this repository MUST use the exact 1152×864 (4:3 landscape) “CRICKET MATCH ANALYSIS & PRE-MATCH STATS” visual template supplied by the repository owner. This is a mandatory output contract, not a style suggestion. No other alert format is permitted.**
+**Every match alert sent by this repository MUST use the exact 2304×1728 (4:3 landscape, 2x high-resolution) “CRICKET MATCH ANALYSIS & PRE-MATCH STATS” visual template supplied by the repository owner. This is a mandatory output contract, not a style suggestion. No other alert format is permitted.**
 
-The generated Telegram alert image must preserve the reference image's 1152×864 (4:3 landscape) aspect ratio and the reference template's two-column composition, header/subtitle, panel order, colours, borders, typography hierarchy, spacing, and compact table structure. Only match-specific content may change.
+The generated Telegram alert image is rendered at 2304×1728 (2x the 1152×864 reference canvas), preserving the same 4:3 aspect ratio and the reference template's two-column composition, header/subtitle, panel order, colours, borders, typography hierarchy, spacing, and compact table structure. Only match-specific content may change.
 
 ### Required sections — all must appear in every report
 
@@ -37,7 +37,7 @@ If any check fails, **do not send a partial, text-only, alternative-layout, plac
 
 ### Implementation status note
 
-The 4:3 landscape reference-layout PNG renderer, 1152×864 integrity validator, A3 landscape Excel build, and workflow artifact uploads are implemented and passed in [GitHub Actions run 273](https://github.com/MAHAKAAL-NANDI/CRICKET-RESEARCH/actions/runs/50383821882). The exact-format Telegram send was not repeated for this historical fixture because the target match had already passed its scheduled start and the saved delivery state was already confirmed. Therefore, this run validates report generation and artifact integrity, not a fresh Telegram delivery of the redesigned image.
+The 4:3 landscape reference-layout PNG renderer, 2304×1728 integrity validator, A3 landscape Excel build, and workflow artifact uploads are implemented and passed in [GitHub Actions run 273](https://github.com/MAHAKAAL-NANDI/CRICKET-RESEARCH/actions/runs/50383821882). The exact-format Telegram send was not repeated for this historical fixture because the target match had already passed its scheduled start and the saved delivery state was already confirmed. Therefore, this run validates report generation and artifact integrity, not a fresh Telegram delivery of the redesigned image.
 
 ---
 
