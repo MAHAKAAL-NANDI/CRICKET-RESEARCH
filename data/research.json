@@ -6467,11 +6467,11 @@
   "image_preview_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-19T16:28:56.814608+00:00",
+    "sent_at": "2026-12-19T16:30:45.795646+00:00",
     "status": "telegram_preview_confirmed",
-    "telegram_message_id": 62,
-    "payload_sha256": "07ec47bfe56b16328ec2673a05daa1c5addf137bfa1827b49e68f03e2f9f0fe3",
-    "workflow_run_id": "50511061005"
+    "telegram_message_id": 63,
+    "payload_sha256": "f144648b32737b4165782598a9d4f0283d48a1dacaecea337bdaa14b99331484",
+    "workflow_run_id": "50511240742"
   },
   "target_match": {
     "team_1": "Perth Scorchers",
