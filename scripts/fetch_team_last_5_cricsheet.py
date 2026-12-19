@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
-ARCHIVE_URL="https://cricsheet.org/downloads/all_male_json.zip"
+ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 
 def norm(value):
     return " ".join(re.sub(r"[^a-z0-9]+"," ",str(value or "").casefold()).split())
