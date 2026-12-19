@@ -274,7 +274,7 @@ def fetch_archive(slug):
     url = BASE_URL + slug
     request = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/zip, application/octet-stream",
+        "Accept": "*/*",
         })
     with urllib.request.urlopen(request, timeout=180) as response:
         raw = response.read()
