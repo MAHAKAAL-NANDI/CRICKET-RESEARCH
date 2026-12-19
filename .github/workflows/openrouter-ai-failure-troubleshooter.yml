@@ -5,6 +5,8 @@ on:
     types: [completed]
 permissions:
   actions: read
+  contents: write
+  pull-requests: write
 concurrency:
   group: openrouter-triage-${{ github.event.workflow_run.id }}
   cancel-in-progress: false
@@ -14,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Checkout troubleshooter scripts
+        uses: actions/checkout@v4
       - name: Download failed run logs
         env:
           GH_TOKEN: ${{ github.token }}
