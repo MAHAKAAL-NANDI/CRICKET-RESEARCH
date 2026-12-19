@@ -89,9 +89,9 @@
   },
   "research_refresh": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "refreshed_at": "2026-12-19T23:49:48.604981+00:00"
+    "refreshed_at": "2026-12-19T23:52:27.132978+00:00"
   },
-  "team_last_5_checked_at": "2026-12-19T23:49:44.583329+00:00",
+  "team_last_5_checked_at": "2026-12-19T23:52:23.985626+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-19T23:45:51.873468+00:00",
   "teams": [
     {
@@ -309,7 +309,7 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T23:49:10.232706+00:00"
+      "squad_checked_at": "2026-12-19T23:51:53.227870+00:00"
     },
     {
       "name": "India Women",
@@ -541,10 +541,10 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T23:49:10.232740+00:00"
+      "squad_checked_at": "2026-12-19T23:51:53.227891+00:00"
     }
   ],
-  "fenstats_venue_checked_at": "2026-12-19T23:49:48.540106+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T23:52:27.074948+00:00",
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "fenstats_venue_version": 3,
   "sections_refresh_source": {
@@ -739,9 +739,9 @@
   "tigzig_odi_records_added": 0,
   "squad_source": {
     "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-    "status": "published_squad",
+    "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-19",
-    "checked_at": "2026-12-19T23:49:10.232753+00:00",
+    "checked_at": "2026-12-19T23:51:53.227900+00:00",
     "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated."
   },
   "ground_stats": {},
