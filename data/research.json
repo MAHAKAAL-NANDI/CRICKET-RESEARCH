@@ -198,7 +198,7 @@
       ]
     }
   },
-  "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
+  "venue_last_10_source": "Cricsheet exact-ground T20 archive, with the 26 Dec 2025 scoreline cross-checked and corrected against the official Cricket Australia match centre.",
   "venue_last_10_matches": [
     {
       "date": "2026-01-25",
@@ -258,13 +258,14 @@
     {
       "date": "2025-12-26",
       "teams": "Perth Scorchers vs Hobart Hurricanes",
-      "score": "150/8 (20.0) vs 153/7 (19.3)",
+      "score": "150/8 (20.0) vs 153/6 (19.3)",
       "result": "Hobart Hurricanes won by 4 wickets",
       "format": "T20",
       "competition": "Big Bash League",
       "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493249"
+      "source": "https://www.cricket.com.au/matches/CA%3A23774/perth-scorchers-men-hobart-hurricanes-men-kfc-bbl-15",
+      "match_id": "CA:23774",
+      "source_note": "Corrected from official Cricket Australia scorecard; Cricsheet-derived wicket count included a retired-hurt event."
     },
     {
       "date": "2025-12-14",
@@ -698,7 +699,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -727,7 +728,7 @@
                 "maidens": 0,
                 "runs": 7,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -835,7 +836,7 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -864,7 +865,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -893,7 +894,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 1,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -1073,7 +1074,7 @@
                 "maidens": 0,
                 "runs": 48,
                 "wickets": 0,
-                "economy": 16.0
+                "economy": 16
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -1097,7 +1098,7 @@
                 "maidens": 0,
                 "runs": 26,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -1121,7 +1122,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1277,7 +1278,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -2391,7 +2392,7 @@
                 "maidens": 0,
                 "runs": 42,
                 "wickets": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -2558,7 +2559,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 2,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3056,7 +3057,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -3080,7 +3081,7 @@
                 "maidens": 0,
                 "runs": 56,
                 "wickets": 2,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3322,7 +3323,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 3,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -3829,7 +3830,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -5524,7 +5525,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 2,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -5546,7 +5547,7 @@
                 "maidens": 0,
                 "runs": 13,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -5624,7 +5625,7 @@
                 "maidens": 0,
                 "runs": 22,
                 "wickets": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -5746,7 +5747,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -5847,7 +5848,7 @@
                 "maidens": 0,
                 "runs": 5,
                 "wickets": 0,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -6253,7 +6254,7 @@
                 "maidens": 0,
                 "runs": 17,
                 "wickets": 0,
-                "economy": 17.0
+                "economy": 17
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -6311,7 +6312,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -6340,7 +6341,7 @@
                 "maidens": 0,
                 "runs": 26,
                 "wickets": 1,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -6369,7 +6370,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 1,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -6398,7 +6399,7 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 1,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -6427,7 +6428,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
@@ -6456,7 +6457,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/",
