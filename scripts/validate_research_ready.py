@@ -105,13 +105,13 @@ def main():
     chase_values=[]
     defence_values=[]
     for record in venue[:10]:
-        score_parts=re.split(r"\\s+vs\\s+",str(record.get("score") or ""),maxsplit=1,flags=re.I)
-        team_parts=re.split(r"\\s+vs\\s+",str(record.get("teams") or ""),maxsplit=1,flags=re.I)
+        score_parts=re.split(r"\s+vs\s+",str(record.get("score") or ""),maxsplit=1,flags=re.I)
+        team_parts=re.split(r"\s+vs\s+",str(record.get("teams") or ""),maxsplit=1,flags=re.I)
         if len(score_parts)!=2 or len(team_parts)!=2:
             raise SystemExit("Report blocked: venue scoreline/team labels cannot be parsed for venue metrics.")
         totals=[]
         for part in score_parts:
-            m=re.match(r"\\s*(\\d+)",part)
+            m=re.match(r"\s*(\d+)",part)
             if m: totals.append(int(m.group(1)))
         if len(totals)!=2:
             raise SystemExit("Report blocked: venue innings totals cannot be parsed for venue metrics.")
