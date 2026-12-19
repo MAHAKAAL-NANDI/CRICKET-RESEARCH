@@ -14,7 +14,7 @@
     ],
     "cricbuzz_series_id": 12048
   },
-  "espncricinfo_direct_checked_at": "2026-12-19T16:17:21.230483+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T16:22:28.651078+00:00",
   "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
   "h2h_last_5": [
     {
@@ -83,7 +83,7 @@
   },
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
   "sections_refresh_source": {},
-  "cricsheet_history_checked_at": "2026-12-19T16:16:47.190588+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T16:21:57.601022+00:00",
   "live_state": {
     "dismissed_players": [
       "Azmatullah Omarzai",
@@ -103,14 +103,14 @@
     "last_updated": "2026-12-19T13:25:32.073975+00:00",
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
-  "team_last_5_checked_at": "2026-12-19T16:17:18.198866+00:00",
+  "team_last_5_checked_at": "2026-12-19T16:22:26.175161+00:00",
   "espncricinfo_direct_failures": {
-    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.77c84d17.1797697040.c014bcf\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797697040.c014bcf</p>\\n</body>\\n</html>'.",
+    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.8ef23517.1797697347.7f3cdf27\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797697347.7f3cdf27</p>\\n</body>\\n</html>'.",
+    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.8ff23517.1797697347.5416c79c\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797697347.5416c79c</p>\\n</body>\\n</html>'.",
     "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
-    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.65c84d17.1797697040.47887f3\\n</p><p>https://errors.edgesuite.net/18.65c84d17.1797697040.47887f3</p>\\n</body>\\n</html>'.",
     "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
-    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.77c84d17.1797697041.c014ce4\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797697041.c014ce4</p>\\n</body>\\n</html>'.",
-    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.71c84d17.1797697041.9c7f682\\n</p><p>https://errors.edgesuite.net/18.71c84d17.1797697041.9c7f682</p>\\n</body>\\n</html>'."
+    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.8ff23517.1797697348.5416d269\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797697348.5416d269</p>\\n</body>\\n</html>'.",
+    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.8ef23517.1797697348.7f3cea2d\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797697348.7f3cea2d</p>\\n</body>\\n</html>'."
   },
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "report_delivery": {
@@ -141,7 +141,9 @@
                 "sixes": 4,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -239,7 +241,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -259,7 +263,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -436,7 +442,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493256",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -508,7 +516,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493243",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.0",
                 "maidens": 0,
@@ -528,7 +538,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493238",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.0",
                 "maidens": 0,
@@ -548,7 +560,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1462204",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.0",
                 "maidens": 0,
@@ -568,7 +582,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1462200",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.0",
                 "maidens": 0,
@@ -622,7 +638,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1519636",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -642,7 +660,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493281",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -662,7 +682,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493278",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.0",
                 "maidens": 0,
@@ -682,7 +704,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493276",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -702,7 +726,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493273",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -722,7 +748,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493269",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -742,7 +770,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493263",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.0",
                 "maidens": 0,
@@ -762,7 +792,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493260",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.0",
                 "maidens": 0,
@@ -782,7 +814,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493256",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.0",
                 "maidens": 0,
@@ -802,7 +836,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493253",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -863,7 +899,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -883,7 +921,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -903,7 +943,9 @@
                 "sixes": 3,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -923,7 +965,9 @@
                 "sixes": 0,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -943,7 +987,9 @@
                 "sixes": 3,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -963,7 +1009,9 @@
                 "sixes": 1,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -983,7 +1031,9 @@
                 "sixes": 2,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1003,7 +1053,9 @@
                 "sixes": 8,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1023,7 +1075,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1051,7 +1105,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1071,7 +1127,9 @@
                 "sixes": 0,
                 "dismissal": "lbw"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1091,7 +1149,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1111,7 +1171,9 @@
                 "sixes": 4,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1131,7 +1193,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1144,8 +1208,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521250",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1165,7 +1233,9 @@
                 "sixes": 1,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1185,7 +1255,9 @@
                 "sixes": 3,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1205,7 +1277,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1225,7 +1299,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1246,8 +1322,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1267,7 +1347,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1295,7 +1377,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1315,7 +1399,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1335,7 +1421,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1355,7 +1443,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1375,7 +1465,9 @@
                 "sixes": 9,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1395,7 +1487,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1415,7 +1509,9 @@
                 "sixes": 0,
                 "dismissal": "stumped"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1435,7 +1531,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1455,7 +1553,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1475,7 +1575,9 @@
                 "sixes": 2,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1536,7 +1638,9 @@
                 "sixes": 0,
                 "dismissal": "lbw"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1556,7 +1660,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1621,7 +1727,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528579",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.0",
                 "maidens": 0,
@@ -1753,7 +1861,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -1799,7 +1909,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521259",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "1.4",
                 "maidens": 0,
@@ -1819,7 +1931,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521255",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "1.4",
                 "maidens": 0,
@@ -1839,7 +1953,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521252",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.2",
                 "maidens": 0,
@@ -1859,7 +1975,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521247",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.2",
                 "maidens": 0,
@@ -1879,7 +1997,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521244",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "1.4",
                 "maidens": 0,
@@ -1899,7 +2019,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521241",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "0.5",
                 "maidens": 0,
@@ -1919,7 +2041,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521238",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.2",
                 "maidens": 0,
@@ -1980,7 +2104,9 @@
                 "sixes": 0,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2008,7 +2134,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2028,7 +2156,9 @@
                 "sixes": 9,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2048,7 +2178,9 @@
                 "sixes": 9,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2068,7 +2200,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2088,7 +2222,9 @@
                 "sixes": 2,
                 "dismissal": "caught and bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2108,7 +2244,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2128,7 +2266,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2148,7 +2288,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2168,7 +2310,9 @@
                 "sixes": 3,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2188,7 +2332,9 @@
                 "sixes": 1,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2209,7 +2355,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2229,7 +2377,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443095",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2275,7 +2425,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443082",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2295,7 +2447,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443078",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2315,7 +2469,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443073",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2335,7 +2491,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443068",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2355,7 +2513,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443063",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.2",
                 "maidens": 0,
@@ -2375,7 +2535,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443057",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2395,7 +2557,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1386135",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2423,7 +2587,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2443,7 +2609,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493281",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2489,7 +2657,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493276",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.2",
                 "maidens": 1,
@@ -2535,7 +2705,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493269",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2581,7 +2753,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493243",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2601,8 +2775,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1488330",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2622,7 +2800,9 @@
                 "sixes": 0,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2633,7 +2813,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:13:55.292519+00:00"
+      "squad_checked_at": "2026-12-19T16:19:44.633166+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -2657,7 +2837,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2677,7 +2859,9 @@
                 "sixes": 0,
                 "dismissal": "lbw"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2697,7 +2881,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2717,7 +2903,9 @@
                 "sixes": 0,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2737,7 +2925,9 @@
                 "sixes": 1,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2750,8 +2940,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547877",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2771,7 +2965,9 @@
                 "sixes": 0,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2791,7 +2987,9 @@
                 "sixes": 7,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2811,7 +3009,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2831,7 +3031,9 @@
                 "sixes": 1,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2878,7 +3080,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443092",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -2998,7 +3202,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
@@ -3070,7 +3276,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
@@ -3176,7 +3384,9 @@
                 "sixes": 2,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3196,7 +3406,9 @@
                 "sixes": 0,
                 "dismissal": "caught and bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3216,7 +3428,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3236,7 +3450,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3256,7 +3472,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3276,7 +3494,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3296,7 +3516,9 @@
                 "sixes": 0,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3316,7 +3538,9 @@
                 "sixes": 1,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3336,7 +3560,9 @@
                 "sixes": 5,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3409,7 +3635,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528581",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -3533,7 +3761,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528565",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.2",
                 "maidens": 0,
@@ -3579,7 +3809,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528559",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -3599,7 +3831,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528557",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -3634,7 +3868,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3654,7 +3890,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3674,7 +3912,9 @@
                 "sixes": 0,
                 "dismissal": "run out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3694,7 +3934,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3707,8 +3949,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493256",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3728,7 +3974,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3748,7 +3996,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3761,8 +4011,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493238",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3782,7 +4036,9 @@
                 "sixes": 1,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3802,7 +4058,9 @@
                 "sixes": 0,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3830,7 +4088,9 @@
                 "sixes": 3,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3843,8 +4103,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529234",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3864,7 +4128,9 @@
                 "sixes": 9,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3884,7 +4150,9 @@
                 "sixes": 0,
                 "dismissal": "bowled"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3904,7 +4172,9 @@
                 "sixes": 9,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3924,7 +4194,9 @@
                 "sixes": 2,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3944,7 +4216,9 @@
                 "sixes": 2,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3964,7 +4238,9 @@
                 "sixes": 0,
                 "dismissal": "lbw"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3984,7 +4260,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4004,7 +4282,9 @@
                 "sixes": 2,
                 "dismissal": "Not out"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4051,8 +4331,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/all_json.zip",
               "match_id": "1525669",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
@@ -4065,7 +4349,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/all_json.zip",
               "match_id": "1525668",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -4085,7 +4371,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/all_json.zip",
               "match_id": "1525667",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -4157,7 +4445,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/all_json.zip",
               "match_id": "1538303",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -4177,7 +4467,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/all_json.zip",
               "match_id": "1538302",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "3.4",
                 "maidens": 0,
@@ -4223,7 +4515,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/all_json.zip",
               "match_id": "1532484",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -4277,8 +4571,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493279",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4291,7 +4589,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493258",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.0",
                 "maidens": 0,
@@ -4363,7 +4663,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443060",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "1.0",
                 "maidens": 0,
@@ -4547,7 +4849,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493279",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "1.0",
                 "maidens": 0,
@@ -4567,7 +4871,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493268",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.0",
                 "maidens": 0,
@@ -4613,7 +4919,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493240",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -4633,7 +4941,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443090",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "1.0",
                 "maidens": 0,
@@ -4653,7 +4963,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443085",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -4673,7 +4985,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443080",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -4708,7 +5022,9 @@
                 "sixes": 2,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4728,7 +5044,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4748,7 +5066,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4761,8 +5081,12 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493268",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4782,7 +5106,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4802,7 +5128,9 @@
                 "sixes": 3,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4822,7 +5150,9 @@
                 "sixes": 1,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4842,7 +5172,9 @@
                 "sixes": 2,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4862,7 +5194,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -4882,7 +5216,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -5256,7 +5592,9 @@
                 "sixes": 0,
                 "dismissal": "caught"
               },
-              "bowling": {},
+              "bowling": {
+                "status": "did_not_bowl"
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -5295,7 +5633,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528706",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "4.0",
                 "maidens": 0,
@@ -5315,7 +5655,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521250",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "1.4",
                 "maidens": 0,
@@ -5361,7 +5703,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521242",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.3",
                 "maidens": 0,
@@ -5381,7 +5725,9 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521238",
-              "batting": {},
+              "batting": {
+                "status": "did_not_bat"
+              },
               "bowling": {
                 "overs": "2.3",
                 "maidens": 0,
@@ -5399,7 +5745,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:13:55.292519+00:00"
+      "squad_checked_at": "2026-12-19T16:19:44.633166+00:00"
     }
   ],
   "tigzig_odi_records_added": 0,
@@ -5557,7 +5903,7 @@
     "payload_sha256": "5d96af973fc97e976092bdd0eeae9d23cb40e72a3f061cd251952e8581e63814",
     "workflow_run_id": "50508972677"
   },
-  "fenstats_venue_checked_at": "2026-12-19T16:17:22.342295+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T16:22:29.735313+00:00",
   "venue_last_10_dedup_note": "Exact-ground records filtered to Perth Stadium for the target BBL T20 fixture.",
   "team_last_5": {
     "South Africa Women": [
@@ -5960,12 +6306,12 @@
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T16:13:55.292519+00:00",
+    "checked_at": "2026-12-19T16:19:44.633166+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T16:17:22.409027+00:00"
+    "refreshed_at": "2026-12-19T16:22:29.793382+00:00"
   }
 }
