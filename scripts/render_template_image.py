@@ -131,7 +131,7 @@ def venue():
                            "first_result":"W" if first_won else ("L" if second_won else "—"),
                            "second_result":"W" if second_won else ("L" if first_won else "—"),
                            "result":result})
-    first_rows=parsed[:5]; second_rows=parsed[5:10]
+    first_rows=parsed[:10]; second_rows=parsed[:10]
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,18,"BATTED 1ST",NAVY,8,True,WHITE)
     cell(x2,y+31,half,18,"BATTED 2ND",TEAL,8,True,WHITE)
@@ -151,16 +151,16 @@ def venue():
         yy=y+49+i*17
         cell(x1,yy,statw-34,17,label,LIGHT,6,True,INK,"left")
         cell(x1+statw-34,yy,34,17,value,PALE if i%2==0 else WHITE,6,True,INK)
-    for i in range(5):
-        yy=y+49+i*17
+    for i in range(10):
+        yy=y+49+i*13
         if i<len(first_rows):
             p=first_rows[i]
-            cell(x1+statw,yy,scorew-25,17,str(p["first"]),PALE if i%2==0 else WHITE,7,True,INK)
-            pill(x1+half-23,yy+1,19,14,p["first_result"])
+            cell(x1+statw,yy,scorew-25,13,str(p["first"]),PALE if i%2==0 else WHITE,7,True,INK)
+            pill(x1+half-23,yy,19,12,p["first_result"])
         if i<len(second_rows):
             p=second_rows[i]
-            cell(x2,yy,half-30,17,str(p["second"]),PALE if i%2==0 else WHITE,7,True,INK,"left")
-            pill(x2+half-27,yy+1,22,14,p["second_result"])
+            cell(x2,yy,half-30,13,str(p["second"]),PALE if i%2==0 else WHITE,7,True,INK,"left")
+            pill(x2+half-27,yy,22,12,p["second_result"])
     if not parsed:
         fit(x+w/2,y+115,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,9,True,"#b54708")
 def ground():
