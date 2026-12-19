@@ -310,14 +310,14 @@ jobs:
               endpoint = "sendPhoto"
           body = bytearray()
           for key, value in fields:
-              body.extend(f"--{boundary}\\r\\n".encode())
-              body.extend(f'Content-Disposition: form-data; name="{key}"\\r\\n\\r\\n'.encode())
-              body.extend(value + b"\\r\\n")
-          body.extend(f"--{boundary}\\r\\n".encode())
-          body.extend(b'Content-Disposition: form-data; name="photo"; filename="cricket_match_analysis.png"\\r\\n')
-          body.extend(b"Content-Type: image/png\\r\\n\\r\\n")
-          body.extend(report.read_bytes() + b"\\r\\n")
-          body.extend(f"--{boundary}--\\r\\n".encode())
+              body.extend(f"--{boundary}\r\n".encode())
+              body.extend(f'Content-Disposition: form-data; name="{key}"\r\n\r\n'.encode())
+              body.extend(value + b"\r\n")
+          body.extend(f"--{boundary}\r\n".encode())
+          body.extend(b'Content-Disposition: form-data; name="photo"; filename="cricket_match_analysis.png"\r\n')
+          body.extend(b"Content-Type: image/png\r\n\r\n")
+          body.extend(report.read_bytes() + b"\r\n")
+          body.extend(f"--{boundary}--\r\n".encode())
           req = urllib.request.Request(
               f"https://api.telegram.org/bot{token}/{endpoint}",
               data=bytes(body),
