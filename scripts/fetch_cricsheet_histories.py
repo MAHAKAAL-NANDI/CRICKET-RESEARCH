@@ -390,7 +390,7 @@ def main():
                     migrated += 1
     if migrated:
         data["cricsheet_history_version"] = 8
-        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("Migrated " + str(migrated) + " empty Cricsheet innings blocks to explicit DNB/NB statuses.")
 
     wanted = {}
