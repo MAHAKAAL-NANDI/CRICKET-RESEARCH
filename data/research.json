@@ -6763,12 +6763,12 @@
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "image_preview_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "workflow_run_id": "50521038720",
-    "payload_sha256": "6874f7ccedb65debed3b54bd0b28e8098078424f6be1d747fc5c39f1f7d0e284",
-    "telegram_message_id": 74,
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-19T18:04:29.820880+00:00",
-    "status": "telegram_preview_confirmed"
+    "sent_at": "2026-12-19T18:05:36.527781+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 75,
+    "payload_sha256": "6874f7ccedb65debed3b54bd0b28e8098078424f6be1d747fc5c39f1f7d0e284",
+    "workflow_run_id": "50521043486"
   },
   "player_history_sources": {},
   "tigzig_odi_version": 1,
