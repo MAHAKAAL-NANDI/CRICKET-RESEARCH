@@ -65,9 +65,10 @@ def parse(f,card,wanted,target_date):
     detail=card.get("fixture") or {}; innings=detail.get("innings") or []
     date=date_of(f); mid=str(f.get("id") or detail.get("id") or "")
     if not date or date>=target_date or not mid or not innings: return {}
+    match_fixture={**f,**detail}
     names={}
     for side in ("home","away"):
-        tid=f.get(side+"TeamId"); nm=name(f.get(side+"Team")) or f.get(side+"TeamName") or f.get(side+"TeamShortName")
+        tid=match_fixture.get(side+"TeamId"); nm=name(match_fixture.get(side+"Team")) or match_fixture.get(side+"TeamName") or match_fixture.get(side+"TeamShortName")
         if tid is not None and nm: names[str(tid)]=str(nm)
     player_names={str(p.get("id")):str(p.get("displayName") or p.get("name") or "") for p in (card.get("players") or []) if p.get("id") is not None}
     found={}
@@ -88,7 +89,7 @@ def parse(f,card,wanted,target_date):
         if not opponent: continue
         if not e["batting"]: e["batting"]={"status":"did_not_bat"}
         if not e["bowling"]: e["bowling"]={"status":"did_not_bowl"}
-        out[k]={"date":date,"opponent":opponent,"competition":str(f.get("competitionName") or f.get("competition") or "Big Bash League"),"venue":name(f.get("venueName") or f.get("venue")),"format":"T20","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
+        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
     return out
 
 def merge(player,incoming):
