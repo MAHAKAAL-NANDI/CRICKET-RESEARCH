@@ -324,9 +324,16 @@ jobs:
               headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
               method="POST",
           )
-          with urllib.request.urlopen(req, timeout=45) as response:
-              status = response.status
-              result = json.loads(response.read().decode("utf-8"))
+          # Avoid runner-level proxy headers being forwarded to Telegram; they can
+          # trigger HTTP 431 before the Bot API receives the multipart request.
+          opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+          try:
+              with opener.open(req, timeout=45) as response:
+                  status = response.status
+                  result = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              detail = exc.read().decode("utf-8", errors="replace")[:1200]
+              raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
           message = result.get("result") or {}
           message_id = message.get("message_id") or (prior_message_id if edit_existing else None)
           if status != 200 or result.get("ok") is not True or not isinstance(message_id, int) or message_id <= 0:
