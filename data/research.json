@@ -229,14 +229,17 @@
   "live_state": {
     "dismissed_players": [
       "Azmatullah Omarzai",
+      "Cameron Bancroft",
       "David Miller",
+      "David Warner",
       "Heinrich Klaasen",
       "Ibrahim Zadran",
       "Rahmanullah Gurbaz",
-      "Sagar Kalyan"
+      "Sagar Kalyan",
+      "Sam Konstas"
     ],
-    "last_updated": "2026-12-18T15:57:40.458716+00:00",
-    "source": "Cricbuzz public match-centre scorecard 175473"
+    "last_updated": "2026-12-19T09:21:18.654292+00:00",
+    "source": "Cricbuzz public match-centre scorecard 167467"
   },
   "cricsheet_history_checked_at": "2026-12-18T23:07:29.216054+00:00",
   "archive_previous_target": {
