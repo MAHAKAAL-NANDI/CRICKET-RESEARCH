@@ -51,33 +51,39 @@ def main():
         if len(declared)!=11 or set(declared)!=set(names):
             raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
         for player in players:
+            # A fixed ten-record floor is incorrect for debutants and emerging
+            # players. Require a sourced T20 career-appearance count instead.
+            career=player.get("career_appearances") or {}
+            total=career.get("count")
+            career_source=career.get("source_url")
+            verified_at=str(career.get("verified_at") or "")
+            career_format=str(career.get("format") or "").upper()
+            try:
+                total=int(total)
+            except (TypeError,ValueError):
+                raise SystemExit(f"Report blocked: {player['name']} has no verified T20 career-appearance count.")
+            if total<0 or career_format not in ("T20","T20I") or not career_source or not str(career_source).startswith("https://") or not verified_at:
+                raise SystemExit(f"Report blocked: invalid or unsourced T20 career-appearance metadata for {player['name']}.")
+            required=min(10,total)
             records=player.get("recent_matches") or []
-            # Preserve a verified zero; do not coerce it to the default of ten.
-            required=player.get("history_required_records",10)
-            try: required=int(required)
-            except (TypeError,ValueError): raise SystemExit(f"Report blocked: invalid history requirement for {player['name']}.")
-            if not 0<=required<=10: raise SystemExit(f"Report blocked: invalid history requirement for {player['name']}.")
-            if len(records)<required:
-                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced records; {required} are required.")
-            for record in records[:10]:
-                if not record.get("date") or not record.get("opponent") or not record.get("source"):
-                    raise SystemExit(f"Report blocked: incomplete match metadata for {player['name']}.")
-            history_keys={
-                (str(record.get("date") or ""), " ".join(str(record.get("opponent") or "").casefold().split()))
-                for record in records[:10]
-            }
-            history_keys.discard(("", ""))
-            if len(history_keys)<required:
-                raise SystemExit(f"Report blocked: {player['name']} has only {len(history_keys)} unique date/opponent appearances; {required} are required.")
-            # A history row with no innings data produces an empty player panel.
-            # Require at least one sourced batting or bowling scorecard across
-            # the player's recent sample before calling the final report ready.
-            usable_stats=sum(
-                bool(record.get("batting")) or bool(record.get("bowling"))
-                for record in records[:10]
-            )
-            if usable_stats == 0:
-                raise SystemExit(f"Report blocked: {player['name']} has no sourced batting or bowling statistics; the player panel would be blank.")
+            if len(records)!=required:
+                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced T20 records; {required} are expected from the verified career total.")
+            seen_ids=set()
+            for idx,record in enumerate(records):
+                match_id=str(record.get("match_id") or "").strip()
+                record_format=str(record.get("format") or "").upper()
+                source=record.get("source_url") or record.get("source")
+                if not match_id or not record.get("date") or not source or not str(source).startswith("https://"):
+                    raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
+                if record_format not in ("T20","T20I"):
+                    raise SystemExit(f"Report blocked: {player['name']} match {match_id} is not explicitly identified as T20/T20I.")
+                if match_id in seen_ids:
+                    raise SystemExit(f"Report blocked: {player['name']} has duplicate match ID {match_id}.")
+                seen_ids.add(match_id)
+                if record.get("is_estimated") or record.get("placeholder"):
+                    raise SystemExit(f"Report blocked: {player['name']} match {match_id} contains estimated or placeholder data.")
+            # A verified debutant may legitimately have no scorecard history.
+            # Empty batting/bowling innings must not be silently converted to 0.
     venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
