@@ -90,6 +90,11 @@ def main():
             latest_remote=json.loads(remote_text)
             merged=merge(merge_base,merge_local,latest_remote)
             git("reset","--soft",f"origin/{branch}")
+            # Soft reset leaves the concurrent remote commit staged. Unstage
+            # everything before staging only research.json, otherwise this
+            # bot accidentally tries to push workflow edits requiring the
+            # separate GitHub Actions workflows permission.
+            git("reset")
             DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
             git("add","data/research.json")
             check=subprocess.run(["git","diff","--cached","--quiet"])
