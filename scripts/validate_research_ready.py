@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
+import os
 import re
 from pathlib import Path
 
@@ -19,73 +20,94 @@ def venue_match_key(record):
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
-    xi=data.get("official_playing_xi") or {}
-    match=data.get("target_match") or {}
-    expected_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-    from datetime import datetime, timedelta
+    from datetime import datetime
     from zoneinfo import ZoneInfo
+    from xi_validation import validate_official_xi
+    match=data.get("target_match") or {}
     try:
         now = datetime.now(ZoneInfo("Asia/Kolkata"))
         kickoff_text = str(match.get("time") or "").strip().split()[0]
         kickoff = datetime.strptime(str(match.get("date") or "") + " " + kickoff_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
-        cutoff_reached = now >= kickoff - timedelta(minutes=10)
     except (ValueError, IndexError):
         raise SystemExit("Report blocked: fixture date/time cannot be verified.")
-    xi_verified = (str(xi.get("status","")).casefold()=="confirmed" and bool(xi.get("source"))
-                   and bool(xi.get("announced_at")) and xi.get("target_match_key")==expected_key)
-    partial_squad_report = cutoff_reached and not xi_verified and now >= kickoff
-    if cutoff_reached and not xi_verified and not partial_squad_report:
-        raise SystemExit("Report blocked: at the ten-minute cutoff, official XI for this exact fixture with source and announcement time is required.")
-    if not cutoff_reached:
-        squad_meta = data.get("squad_source") or {}
-        if squad_meta.get("status") != "published_squad" or squad_meta.get("fixture_key") != expected_key:
-            raise SystemExit("Report blocked: sourced full squads for this exact fixture are required before the ten-minute cutoff.")
+    if now >= kickoff:
+        live_refresh = os.getenv("ALLOW_LIVE_REFRESH", "").casefold() == "true"
+        key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+        receipts = [data.get("image_delivery") or {}, data.get("image_preview_delivery") or {}]
+        existing_page = any(
+            receipt.get("target_match_key") == key
+            and bool(receipt.get("sent_at"))
+            and isinstance(receipt.get("telegram_message_id"), int)
+            and not isinstance(receipt.get("telegram_message_id"), bool)
+            and receipt.get("telegram_message_id") > 0
+            for receipt in receipts
+        )
+        if not live_refresh or not existing_page:
+            raise SystemExit("Report blocked: kickoff has passed; live refresh requires an existing Telegram page for this exact fixture.")
+    xi_verified, xi_reason = validate_official_xi(data)
+    if not xi_verified:
+        raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
+    xi=data.get("official_playing_xi") or {}
+    xi_teams=xi.get("teams") or {}
     teams=data.get("teams",[])
     if len(teams)!=2: raise SystemExit("Report blocked: exactly two teams are required.")
-    if partial_squad_report:
-        squad_meta = data.get("squad_source") or {}
-        if squad_meta.get("status") != "published_squad" or squad_meta.get("fixture_key") != expected_key or not squad_meta.get("source"):
-            raise SystemExit("Partial report blocked: exact-fixture published squad provenance is missing.")
-        for team in teams:
-            players=[p for p in team.get("players",[]) if str(p.get("name","")).strip()]
-            if len(players)<11 or len({str(p["name"]).strip().casefold() for p in players})<11:
-                raise SystemExit("Partial report blocked: fewer than 11 distinct squad names.")
-        print("PARTIAL REPORT MODE: post-kickoff published squads only; not an official XI.")
-        return
     xi_teams=xi.get("teams") or {}
     for team in teams:
         name=team.get("name","")
         players=[p for p in team.get("players",[]) if str(p.get("name","")).strip()]
-        if (cutoff_reached and len(players)!=11) or (not cutoff_reached and len(players)<11):
-            expectation = "exactly 11" if cutoff_reached else "at least 11 squad members"
-            raise SystemExit(f"Report blocked: {name} has {len(players)} named players; {expectation} required.")
+        if len(players)!=11:
+            raise SystemExit(f"Report blocked: {name} has {len(players)} named players; exactly 11 official XI members are required.")
         names=[str(p["name"]).strip().casefold() for p in players]
-        distinct_count=len(set(names))
-        expected_distinct=11 if cutoff_reached else len(players)
-        if distinct_count!=expected_distinct: raise SystemExit(f"Report blocked: {name} has duplicate player names ({distinct_count} distinct of {len(players)} named entries).")
-        if cutoff_reached:
-            declared=[str(n).strip().casefold() for n in xi_teams.get(name,[])]
-            if len(declared)!=11 or set(declared)!=set(names):
-                raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
+        if len(set(names))!=11:
+            raise SystemExit(f"Report blocked: {name} has duplicate player names.")
+        declared=[str(n).strip().casefold() for n in xi_teams.get(name,[])]
+        if len(declared)!=11 or set(declared)!=set(names):
+            raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
         for player in players:
+            # Use the collector's explicit per-player target rather than demanding
+            # fabricated career totals. The source collector may lower the 10-match
+            # target only after recording which sources were checked and the
+            # player's verified coverage status.
+            required_raw=player.get("history_required_records",10)
+            try:
+                required=int(required_raw)
+            except (TypeError,ValueError):
+                raise SystemExit(f"Report blocked: invalid history_required_records for {player['name']}.")
+            if required<0 or required>10:
+                raise SystemExit(f"Report blocked: history_required_records for {player['name']} must be between 0 and 10.")
+            history_status=str(player.get("history_status") or "")
+            if required < 10:
+                if history_status not in ("partial_verified_history","no_verified_records_in_checked_sources"):
+                    raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without an explicit coverage status.")
+                if not player.get("history_checked_at") or not player.get("history_sources_checked"):
+                    raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without recorded source checks.")
+            elif history_status and history_status != "complete_last_10":
+                raise SystemExit(f"Report blocked: {player['name']} has 10 records but an inconsistent history status.")
             records=player.get("recent_matches") or []
-            # Preserve a verified zero; do not coerce it to the default of ten.
-            required=player.get("history_required_records",10)
-            try: required=int(required)
-            except (TypeError,ValueError): raise SystemExit(f"Report blocked: invalid history requirement for {player['name']}.")
-            if not 0<=required<=10: raise SystemExit(f"Report blocked: invalid history requirement for {player['name']}.")
-            if len(records)<required:
-                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced records; {required} are required.")
-            for record in records[:10]:
-                if not record.get("date") or not record.get("opponent") or not record.get("source"):
-                    raise SystemExit(f"Report blocked: incomplete match metadata for {player['name']}.")
-            history_keys={
-                (str(record.get("date") or ""), " ".join(str(record.get("opponent") or "").casefold().split()))
-                for record in records[:10]
-            }
-            history_keys.discard(("", ""))
-            if len(history_keys)<required:
-                raise SystemExit(f"Report blocked: {player['name']} has only {len(history_keys)} unique date/opponent appearances; {required} are required.")
+            if len(records)!=required:
+                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced T20 records; {required} are required by the player-history target.")
+            seen_ids=set()
+            for idx,record in enumerate(records):
+                match_id=str(record.get("match_id") or "").strip()
+                record_format=str(record.get("format") or "").upper()
+                source=record.get("source_url") or record.get("source")
+                if not match_id or not record.get("date") or not source or not str(source).startswith("https://"):
+                    raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
+                if record_format not in ("T20","T20I"):
+                    raise SystemExit(f"Report blocked: {player['name']} match {match_id} is not explicitly identified as T20/T20I.")
+                if match_id in seen_ids:
+                    raise SystemExit(f"Report blocked: {player['name']} has duplicate match ID {match_id}.")
+                seen_ids.add(match_id)
+                if record.get("is_estimated") or record.get("placeholder"):
+                    raise SystemExit(f"Report blocked: {player['name']} match {match_id} contains estimated or placeholder data.")
+                batting = record.get("batting")
+                bowling = record.get("bowling")
+                if not (isinstance(batting, dict) and batting and isinstance(bowling, dict) and bowling):
+                    raise SystemExit(
+                        f"Report blocked: {player['name']} match {match_id} lacks batting/bowling figures or an explicit did-not-bat/did-not-bowl status."
+                    )
+            # A player may have fewer than 10 verified appearances in the checked
+            # sources. Missing slots render as N/R; they are never converted to 0.
     venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
@@ -99,6 +121,31 @@ def main():
         venue_keys.append(key)
     if len(set(venue_keys))!=10:
         raise SystemExit("Report blocked: venue last-ten sample contains duplicate fixtures; deduplicate source scorecards before rendering.")
+    # Validate successful chase and defence values used in the six-metric venue panel.
+    chase_values=[]
+    defence_values=[]
+    for record in venue[:10]:
+        score_parts=re.split(r"\s+vs\s+",str(record.get("score") or ""),maxsplit=1,flags=re.I)
+        team_parts=re.split(r"\s+vs\s+",str(record.get("teams") or ""),maxsplit=1,flags=re.I)
+        if len(score_parts)!=2 or len(team_parts)!=2:
+            raise SystemExit("Report blocked: venue scoreline/team labels cannot be parsed for venue metrics.")
+        totals=[]
+        for part in score_parts:
+            m=re.match(r"\s*(\d+)",part)
+            if m: totals.append(int(m.group(1)))
+        if len(totals)!=2:
+            raise SystemExit("Report blocked: venue innings totals cannot be parsed for venue metrics.")
+        result=str(record.get("result") or "")
+        winner=result.split(" won by ",1)[0].strip().casefold()
+        winner_idx=next((i for i,t in enumerate(team_parts) if t.strip().casefold()==winner),None)
+        if winner_idx is not None and "wicket" in result.casefold():
+            chase_values.append(totals[winner_idx])
+        elif winner_idx is not None and "run" in result.casefold():
+            defence_values.append(totals[winner_idx])
+    if not chase_values:
+        raise SystemExit("Report blocked: venue last-ten sample cannot calculate highest successful chase.")
+    if not defence_values:
+        raise SystemExit("Report blocked: venue last-ten sample cannot calculate lowest successful defence.")
     same=data.get("same_ground_last_5") or {}
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
