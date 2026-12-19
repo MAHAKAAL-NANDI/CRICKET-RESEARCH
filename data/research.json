@@ -342,7 +342,7 @@
     ]
   },
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
-  "fenstats_venue_checked_at": "2026-12-19T14:17:28.020628+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T14:23:05.087900+00:00",
   "espncricinfo_direct_success_count": 0,
   "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
   "tigzig_odi_records_added": 0,
@@ -356,7 +356,7 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "espncricinfo_direct_checked_at": "2026-12-19T14:17:26.866937+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T14:23:03.865326+00:00",
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "official_playing_xi": {
     "status": "pending",
@@ -416,23 +416,23 @@
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
   "espncricinfo_direct_failures": {
-    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.8bf23517.1797689846.b1910328\\n</p><p>https://errors.edgesuite.net/18.8bf23517.1797689846.b1910328</p>\\n</body>\\n</html>'.",
-    "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
+    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.4ea4c017.1797687798.20fa4405\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797687798.20fa4405</p>\\n</body>\\n\\n</html>'.",
     "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
-    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.8bf23517.1797689846.b190f9ac\\n</p><p>https://errors.edgesuite.net/18.8bf23517.1797689846.b190f9ac</p>\\n</body>\\n</html>'.",
-    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.8bf23517.1797689846.b190f969\\n</p><p>https://errors.edgesuite.net/18.8bf23517.1797689846.b190f969</p>\\n</body>\\n</html>'.",
-    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.8bf23517.1797689846.b191034c\\n</p><p>https://errors.edgesuite.net/18.8bf23517.1797689846.b191034c</p>\\n</body>\\n</html>'."
+    "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
+    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.4ca4c017.1797687795.24c8d996\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797687795.24c8d996</p>\\n</body>\\n\\n</html>'.",
+    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.4ea4c017.1797690183.2142594c\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797690183.2142594c</p>\\n</body>\\n\\n</html>'.",
+    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.4ca4c017.1797687798.24c8f069\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797687798.24c8f069</p>\\n</body>\\n\\n</html>'."
   },
-  "cricsheet_history_checked_at": "2026-12-19T14:16:49.983507+00:00",
-  "team_last_5_checked_at": "2026-12-19T14:17:23.977546+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T14:22:26.962603+00:00",
+  "team_last_5_checked_at": "2026-12-19T14:23:00.507061+00:00",
   "player_history_sources": {},
   "fenstats_venue_version": 3,
   "squad_source": {
-    "status": "published_match_squads",
-    "checked_at": "2026-12-19T14:16:11.188644+00:00",
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence.",
-    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20"
+    "status": "published_match_squads",
+    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "checked_at": "2026-12-19T14:21:48.868588+00:00",
+    "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "research_source_map": {},
   "prematch_alert": {
@@ -442,7 +442,7 @@
   "ground_stats": {},
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T14:17:28.085253+00:00"
+    "refreshed_at": "2026-12-19T14:23:05.158179+00:00"
   },
   "report_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -2160,7 +2160,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T14:16:11.188644+00:00"
+      "squad_checked_at": "2026-12-19T14:21:48.868588+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -4260,7 +4260,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T14:16:11.188644+00:00"
+      "squad_checked_at": "2026-12-19T14:21:48.868588+00:00"
     }
   ],
   "espncricinfo_direct_version": 12,
