@@ -1,12 +1,12 @@
 {
   "image_preview_delivery": {
-    "sent_at": "2026-12-19T23:32:12.770618+00:00",
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-19T23:32:50.495049+00:00",
+    "status": "telegram_preview_confirmed",
     "telegram_message_id": 75,
     "payload_sha256": "5d1af607cdde5499b9e6317f63c6d4f81a502999f9960322a86e36004f43ca6c",
-    "workflow_run_id": "50554148511",
-    "status": "telegram_preview_confirmed",
-    "report_stage": "squad_preview",
-    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20"
+    "workflow_run_id": "50554169249"
   },
   "cricket_australia_player_history_target_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
   "same_ground_last_5": {
