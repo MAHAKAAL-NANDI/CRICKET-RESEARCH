@@ -210,18 +210,42 @@ def players(team,x,y,h,headcolor):
     yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/11
     cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
     for j in range(11):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
-    yy+=20; rh=10 if partial_squad_report else 12
-    for idx,p in enumerate(team["players"][:14 if partial_squad_report else 11]):
-        records=hist(p); bg=PALE if idx%2==0 else WHITE
-        cell(x+4,yy,namew,rh,p.get("name",""),bg,7,True,INK,"left")
-        coverage=int(p.get("history_verified_records",len(records)))
-        cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,6,False,"#53677d","left")
-        for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
-            cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
-            for j in range(11):
-                value=(kind(records[j]) or "—") if j<min(11,len(records)) else ("N/R" if j>=len(records) else "—")
-                cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
-        yy+=rh*2
+    yy+=20
+    selected=team["players"][:14 if partial_squad_report else 11]
+    categories=("Batsman","All-Rounder","Bowler")
+    def player_strength(player, role):
+        matches=hist(player)
+        runs=sum(int((m.get("batting") or {}).get("runs") or 0) for m in matches)
+        wickets=sum(int((m.get("bowling") or {}).get("wickets") or 0) for m in matches)
+        if role=="Bowler": return (wickets, runs)
+        if role=="All-Rounder": return (runs + wickets*20, runs, wickets)
+        return (runs, wickets)
+    ordered=[]
+    for category in categories:
+        group=[p for p in selected if p.get("role")==category]
+        group.sort(key=lambda p:player_strength(p,category),reverse=True)
+        ordered.extend((category,p) for p in group)
+    unknown=[p for p in selected if p.get("role") not in categories]
+    if unknown:
+        ordered.extend(("Role unverified",p) for p in unknown)
+    rh=9
+    stripe=0
+    for category in categories+("Role unverified",):
+        group=[p for label,p in ordered if label==category]
+        if not group: continue
+        cell(x+4,yy,RW-8,11,category.upper()+" • BEST TO NEXT",headcolor,7,True,WHITE,"left")
+        yy+=11
+        for p in group:
+            records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
+            cell(x+4,yy,namew,rh,p.get("name",""),bg,7,True,INK,"left")
+            coverage=int(p.get("history_verified_records",len(records)))
+            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,6,False,"#53677d","left")
+            for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
+                cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
+                for j in range(11):
+                    value=(kind(records[j]) or "—") if j<min(11,len(records)) else ("N/R" if j>=len(records) else "—")
+                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
+            yy+=rh*2
     # blank bottom whitespace keeps panels balanced and visual reference-like.
 # draw panels
 h2h();form();venue();ground()
