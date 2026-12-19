@@ -132,7 +132,7 @@ def venue():
         score_parts=str(r.get("score") or "").split(" vs ")
         totals=[]
         for part in score_parts:
-            m=re.match(r"\\s*(\\d+)",part)
+            m=re.match(r"\s*(\d+)",part)
             if m: totals.append(int(m.group(1)))
         if len(teams)!=2 or len(score_parts)!=2 or len(totals)!=2:
             continue
@@ -141,7 +141,7 @@ def venue():
         first_won=bool(winner and norm(winner)==norm(teams[0]))
         second_won=bool(winner and norm(winner)==norm(teams[1]))
         date=str(r.get("date") or "")
-        dm=re.match(r"(\\d{4})-(\\d{2})-(\\d{2})",date)
+        dm=re.match(r"(\d{4})-(\d{2})-(\d{2})",date)
         date_label=(f"{dm.group(3)} {month_names[int(dm.group(2))-1]} {dm.group(1)}"
                     if dm and 1<=int(dm.group(2))<=12 else date)
         result_short=result.replace(" won by ", " W by ").replace(" lost by ", " L by ")
