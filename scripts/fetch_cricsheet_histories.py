@@ -388,10 +388,11 @@ def main():
                 if not isinstance(record.get("bowling"), dict) or not record.get("bowling"):
                     record["bowling"] = {"status": "did_not_bowl"}
                     migrated += 1
-    if migrated:
+    if migrated or data.get("cricsheet_history_version") != 8:
         data["cricsheet_history_version"] = 8
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("Migrated " + str(migrated) + " empty Cricsheet innings blocks to explicit DNB/NB statuses.")
+        if migrated:
+            print("Migrated " + str(migrated) + " empty Cricsheet innings blocks to explicit DNB/NB statuses.")
 
     wanted = {}
     player_by_key = {}
