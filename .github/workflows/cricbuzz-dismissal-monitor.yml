@@ -23,11 +23,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: nandi-cricket-research-main
+  group: nandi-cricket-dismissal-monitor
   cancel-in-progress: false
 
 jobs:
   poll-dismissals:
+    outputs:
+      newly_out: ${{ steps.poll.outputs.newly_out }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -294,3 +296,9 @@ jobs:
           path: output/cricket_research_report.xlsx
           if-no-files-found: error
           retention-days: 7
+
+  refresh-existing-telegram-page:
+    needs: poll-dismissals
+    if: needs.poll-dismissals.outputs.newly_out != '' && needs.poll-dismissals.outputs.newly_out != '[]'
+    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@fix/fail-closed-xi-delivery
+    secrets: inherit
