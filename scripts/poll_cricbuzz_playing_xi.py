@@ -1,91 +1,160 @@
 #!/usr/bin/env python3
-"""Poll Cricbuzz match-centre XI data; accept only an exact, toss-confirmed XI."""
+"""Poll Cricbuzz v1 match-centre data; never invent XI announcement timestamps."""
 import json, os, re, sys, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
-BASE="https://www.cricbuzz.com/api/mcenter"
+BASE="https://www.cricbuzz.com/api/mcenter/v1"
 UA="Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 
 def get_json(url):
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/json,text/plain,*/*"})
     with urllib.request.urlopen(req,timeout=20) as response:
-        if response.status!=200: raise RuntimeError("HTTP "+str(response.status))
+        if response.status!=200: raise RuntimeError("HTTP "+str(response.status)+" for "+url)
         return json.loads(response.read().decode("utf-8"))
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]","",str(value or "").casefold())
 
 def walk(obj):
     if isinstance(obj,dict):
         yield obj
-        for v in obj.values(): yield from walk(v)
+        for value in obj.values():
+            yield from walk(value)
     elif isinstance(obj,list):
-        for v in obj: yield from walk(v)
+        for value in obj:
+            yield from walk(value)
 
-def text(v):
-    if isinstance(v,str): return v.strip()
-    if isinstance(v,dict):
-        for k in ("fullName","name","playerName","batName","nickName"):
-            if v.get(k): return str(v[k]).strip()
+def player_name(value):
+    if isinstance(value,str): return value.strip()
+    if isinstance(value,dict):
+        for key in ("fullName","name","playerName","batName","nickName"):
+            if value.get(key): return str(value[key]).strip()
     return ""
 
-def lineup_candidates(payload):
-    keys={"playingxi","playing11","playing11players","playingxiplayer","playingplayers"}
-    found={}
+def extract_team_xi(team):
+    """Cricbuzz teams payload groups player rows under category labels."""
+    if not isinstance(team,dict): return []
+    candidates=[]
+    for node in walk(team):
+        category=str(node.get("category") or node.get("type") or node.get("name") or "").casefold()
+        if "playing" not in category or not ("xi" in category or "11" in category):
+            continue
+        for key,value in node.items():
+            if isinstance(value,list):
+                names=[player_name(item) for item in value]
+                names=[name for name in names if name]
+                if len(names)==11 and len({norm(name) for name in names})==11:
+                    candidates.append(names)
+    # Some responses put the category label on each player row instead.
+    rows=[]
+    for node in walk(team):
+        category=str(node.get("category") or node.get("type") or "").casefold()
+        if "playing" in category and ("xi" in category or "11" in category):
+            name=player_name(node)
+            if name: rows.append(name)
+    if len(rows)==11 and len({norm(name) for name in rows})==11:
+        candidates.append(rows)
+    unique={tuple(names) for names in candidates}
+    return list(unique)[0] if len(unique)==1 else []
+
+def team_objects(payload):
+    if not isinstance(payload,dict): return []
+    for node in walk(payload):
+        found=[]
+        for key in ("team1","team2","teamOne","teamTwo"):
+            value=node.get(key)
+            if isinstance(value,dict):
+                name=value.get("teamName") or value.get("name") or value.get("team")
+                if isinstance(name,dict): name=name.get("name")
+                if name: found.append((str(name),value))
+        if len(found)==2: return found
+    return []
+
+def toss_present(payload):
     for node in walk(payload):
         for key,value in node.items():
-            if re.sub(r"[^a-z]","",key.casefold()) not in keys or not isinstance(value,list): continue
-            names=[text(x) for x in value]
-            names=[x for x in names if x]
-            if len(names)==11 and len({re.sub(r"[^a-z0-9]","",x.casefold()) for x in names})==11:
-                team=(node.get("teamName") or node.get("name") or node.get("team") or "")
-                if isinstance(team,dict): team=text(team)
-                if team: found[str(team)]=names
-    return found
-
-def toss_confirmed(payload):
-    for node in walk(payload):
-        for key in ("tossWinnerName","tossWinner","tossResults","tossDecision","toss"):
-            val=node.get(key)
-            if val not in (None,"",{},[]): return True
+            k=norm(key)
+            if ("toss" in k and value not in (None,"",{},[],False)):
+                return True
     return False
+
+def announcement_time(*payloads):
+    # Only accept explicit announcement-time fields; response refresh/observation
+    # timestamps are not the same thing and must never be relabelled.
+    keys={"xiannouncedat","playingxiannouncedat","lineupannouncedat","announcedat"}
+    for payload in payloads:
+        for node in walk(payload):
+            for key,value in node.items():
+                if norm(key) in keys and value not in (None,""):
+                    try:
+                        if isinstance(value,(int,float)):
+                            return datetime.fromtimestamp(value/1000 if value>10**12 else value,tz=timezone.utc).isoformat()
+                        stamp=datetime.fromisoformat(str(value).replace("Z","+00:00"))
+                        if stamp.tzinfo is not None: return stamp.astimezone(timezone.utc).isoformat()
+                    except (ValueError,OverflowError,OSError):
+                        pass
+    return None
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     match=data.get("target_match") or {}
     match_id=str(match.get("cricbuzz_match_id") or os.getenv("CRICBUZZ_MATCH_ID","")).strip()
-    if not re.fullmatch(r"\d{4,}",match_id): raise SystemExit("Missing valid CRICBUZZ_MATCH_ID for this fixture.")
+    if not re.fullmatch(r"\d{4,}",match_id):
+        print("No Cricbuzz match ID for this fixture; retaining full published squads.")
+        return 0
     expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
     key="|".join(expected+[str(match.get("date") or "")])
-    # Match-centre teams endpoint contains the playing XI/bench split after toss.
     teams_url=f"{BASE}/{match_id}/teams"
-    info_url=f"{BASE}/comm/{match_id}"
-    teams_payload=get_json(teams_url)
-    info_payload=get_json(info_url)
-    lineups=lineup_candidates(teams_payload)
-    if not toss_confirmed(info_payload) and not toss_confirmed(teams_payload):
-        print("Toss not yet present in match-centre payload; retaining full published squads.")
+    info_url=f"{BASE}/{match_id}"
+    try:
+        teams_payload=get_json(teams_url)
+        info_payload=get_json(info_url)
+    except Exception as exc:
+        print("Match-centre unavailable ("+str(exc)+"); retaining full published squads for preview.")
+        return 0
+    found=team_objects(teams_payload)
+    if not found:
+        print("Match-centre response has no recognized two-team structure; retaining full squads.")
         return 0
     selected={}
     for expected_team in expected:
-        hits=[names for team,names in lineups.items() if re.sub(r"[^a-z0-9]","",team.casefold())==re.sub(r"[^a-z0-9]","",expected_team.casefold())]
+        hits=[extract_team_xi(obj) for name,obj in found if norm(name)==norm(expected_team)]
+        hits=[names for names in hits if len(names)==11]
         if len(hits)!=1:
-            print("No unambiguous exact 11-player list for "+expected_team+"; retaining full squads.")
+            print("No unambiguous exact playing XI for "+expected_team+"; retaining full squads.")
             return 0
         selected[expected_team]=hits[0]
-    # Confirm exact fixture identity from the saved target; never infer a team pairing.
-    source=f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/"
-    xi={
-        "status":"confirmed","target_match_key":key,"source":source,
-        "announced_at":datetime.now(timezone.utc).isoformat(),
-        "retrieval_provider":"Cricbuzz match-centre teams endpoint; XI observed after toss",
+    if not toss_present(info_payload) and not toss_present(teams_payload):
+        print("No toss evidence in match-centre response; retaining full published squads.")
+        return 0
+    announced=announcement_time(teams_payload,info_payload)
+    if not announced:
+        data["official_playing_xi"]={
+            "status":"pending","target_match_key":key,
+            "source":f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/",
+            "teams":selected,"retrieval_provider":"Cricbuzz match-centre v1 teams endpoint",
+            "observed_at":datetime.now(timezone.utc).isoformat(),
+            "note":"XI list observed after toss, but source did not expose an announcement timestamp; not promoted to verified final XI."
+        }
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        print("XI names observed, but announcement time is absent; keeping final-XI gate closed.")
+        return 0
+    data["official_playing_xi"]={
+        "status":"confirmed","target_match_key":key,
+        "source":f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/",
+        "announced_at":announced,"observed_at":datetime.now(timezone.utc).isoformat(),
+        "retrieval_provider":"Cricbuzz match-centre v1 teams endpoint",
         "teams":selected
     }
-    data["official_playing_xi"]=xi
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print("Saved exact 11-player lists for both teams after toss; extra squad names will be removed by report builder.")
+    print("Saved exact 11-player lists with source announcement timestamp.")
+    return 0
+
 if __name__=="__main__":
-    try: main()
+    try: sys.exit(main())
     except (OSError,ValueError,KeyError,RuntimeError) as exc:
-        print("Playing-XI poll failed safely: "+str(exc),file=sys.stderr);sys.exit(1)
+        print("Playing-XI poll failed safely: "+str(exc),file=sys.stderr)
+        sys.exit(0)
