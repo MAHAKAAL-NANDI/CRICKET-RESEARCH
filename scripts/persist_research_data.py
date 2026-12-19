@@ -40,19 +40,22 @@ def main():
         return
     base=json.loads(base_text)
     local=json.loads(local_text)
-    # GitHub-hosted runners can briefly lose outbound connectivity to
-    # github.com; retry the remote refresh before abandoning sourced data.
+    branch=os.getenv("GITHUB_REF_NAME","").strip()
+    if not branch or not all(ch.isalnum() or ch in "-_./" for ch in branch):
+        raise RuntimeError("Cannot safely determine the current workflow branch for persistence.")
+    # Merge against the current workflow branch, never origin/main: main may
+    # contain a different fixture and must not overwrite this branch's target_match.
     for attempt in range(1,5):
         try:
-            git("fetch","origin","main")
+            git("fetch","origin",branch)
             break
         except subprocess.CalledProcessError:
             if attempt==4: raise
             delay=attempt*8
             print(f"Git fetch failed (attempt {attempt}/4); retrying in {delay}s.")
             time.sleep(delay)
-    # Read main data without resetting the checkout; preserve the workflow branch.
-    remote_text=git("show","origin/main:data/research.json",capture=True).stdout
+    remote_ref=f"origin/{branch}"
+    remote_text=git("show",f"{remote_ref}:data/research.json",capture=True).stdout
     remote=json.loads(remote_text)
     merged=merge(base,local,remote)
     DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -66,9 +69,6 @@ def main():
     git("config","user.name","github-actions[bot]")
     git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
     git("commit","-m","Persist sourced cricket research refresh [skip ci]")
-    branch=os.getenv("GITHUB_REF_NAME","").strip()
-    if not branch or not all(ch.isalnum() or ch in "-_./" for ch in branch):
-        raise RuntimeError("Cannot safely determine the current workflow branch for persistence.")
     git("push","origin",f"HEAD:refs/heads/{branch}")
     print(f"Persisted research updates to {branch} without changing the checked-out code.")
 
