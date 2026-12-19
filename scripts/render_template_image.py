@@ -225,12 +225,12 @@ def ground():
 # Player table panels at right side
 RX,RW=574,544
 def players(team,x,y,h,headcolor):
-    panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (SQUAD SAMPLE — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
+    panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
     yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
     for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
     yy+=20
-    selected=team["players"][:14 if partial_squad_report else 11]
+    selected=team["players"] if partial_squad_report else team["players"][:11]
     categories=("Batsman","All-Rounder","Bowler")
     def player_strength(player, role):
         matches=hist(player)
@@ -247,7 +247,11 @@ def players(team,x,y,h,headcolor):
     unknown=[p for p in selected if p.get("role") not in categories]
     if unknown:
         ordered.extend(("Role unverified",p) for p in unknown)
-    rh=9
+    nonempty_groups=sum(1 for category in categories+("Role unverified",) if any(label==category for label,_ in ordered))
+    if partial_squad_report and selected:
+        rh=max(4,min(9,(h-65-11*nonempty_groups)//(2*len(selected))))
+    else:
+        rh=9
     stripe=0
     for category in categories+("Role unverified",):
         group=[p for label,p in ordered if label==category]
@@ -272,4 +276,4 @@ players(A,RX,112,350,NAVY)
 players(B,RX,478,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 im.save(out,optimize=True)
-print(f"Rendered 4:3 landscape reference-layout PNG {out} ({W*SCALE}x{H*SCALE}, 2x).")
+print(f"Rendered reference-layout PNG {out} ({W*SCALE}x{H*SCALE}, 2x).")
