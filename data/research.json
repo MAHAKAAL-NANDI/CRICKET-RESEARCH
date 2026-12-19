@@ -145,7 +145,7 @@
   ],
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T13:48:56.528482+00:00"
+    "refreshed_at": "2026-12-19T13:56:09.027273+00:00"
   },
   "image_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -396,32 +396,12 @@
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "cricsheet_archives_checked": 1,
   "espncricinfo_direct_failures": {
-    "Mahli Beardman": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1393948.html?\" on this server.<p>\\nReference #18.93dd717.1797688128.d3110ba\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688128.d3110ba</p>\\n</body>\\n</html>'.",
-    "Cooper Connolly": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1210488.html?\" on this server.<p>\\nReference #18.93dd717.1797688128.d3110bc\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688128.d3110bc</p>\\n</body>\\n</html>'.",
-    "Ashton Turner": "Statsguru player search did not return one unambiguous name/initials ID for Ashton Turner.",
-    "Ashton Agar": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/505120.html?\" on this server.<p>\\nReference #18.93dd717.1797688128.d3110bd\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688128.d3110bd</p>\\n</body>\\n</html>'.",
-    "Zak Crawley": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/665053.html?\" on this server.<p>\\nReference #18.93dd717.1797688129.d31114f\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688129.d31114f</p>\\n</body>\\n</html>'.",
-    "Aneurin Donald": "Statsguru player search did not return one unambiguous name/initials ID for Aneurin Donald.",
+    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.b3560e17.1797688567.8ad7c303\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688567.8ad7c303</p>\\n</body>\\n</html>'.",
+    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.b3560e17.1797688567.8ad7c2eb\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688567.8ad7c2eb</p>\\n</body>\\n</html>'.",
     "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
-    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.63dd717.1797688129.8011992\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797688129.8011992</p>\\n</body>\\n</html>'.",
-    "Aaron Hardie": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1124283.html?\" on this server.<p>\\nReference #18.93dd717.1797688131.d3111e5\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688131.d3111e5</p>\\n</body>\\n</html>'.",
     "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
-    "Calvin Harrison": "Statsguru player search did not return one unambiguous name/initials ID for Calvin Harrison.",
-    "Mitch Marsh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/272450.html?\" on this server.<p>\\nReference #18.63dd717.1797688131.8011b5a\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797688131.8011b5a</p>\\n</body>\\n</html>'.",
-    "Lance Morris": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1125317.html?\" on this server.<p>\\nReference #18.93dd717.1797688132.d3112b9\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688132.d3112b9</p>\\n</body>\\n</html>'.",
-    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.93dd717.1797688132.d3112c2\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688132.d3112c2</p>\\n</body>\\n</html>'.",
-    "Ben McDermott": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/603410.html?\" on this server.<p>\\nReference #18.93dd717.1797688132.d3112cc\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688132.d3112cc</p>\\n</body>\\n</html>'.",
-    "Jhye Richardson": "Statsguru player search did not return one unambiguous name/initials ID for Jhye Richardson.",
-    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.93dd717.1797688133.d3113c4\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688133.d3113c4</p>\\n</body>\\n</html>'.",
-    "Tim David": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/892749.html?\" on this server.<p>\\nReference #18.93dd717.1797688133.d3113d9\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688133.d3113d9</p>\\n</body>\\n</html>'.",
-    "Cameron Gannon": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/326635.html?\" on this server.<p>\\nReference #18.93dd717.1797688133.d3113d8\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688133.d3113d8</p>\\n</body>\\n</html>'.",
-    "Nick Hobson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/779929.html?\" on this server.<p>\\nReference #18.63dd717.1797688133.8011f60\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797688133.8011f60</p>\\n</body>\\n</html>'.",
-    "Tim Ward": "HTTP Error 429: Too Many Requests",
-    "Billy Stanlake": "HTTP Error 429: Too Many Requests",
-    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.93dd717.1797688134.d31149c\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688134.d31149c</p>\\n</body>\\n</html>'.",
-    "Shai Hope": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/581379.html?\" on this server.<p>\\nReference #18.93dd717.1797688134.d3114aa\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797688134.d3114aa</p>\\n</body>\\n</html>'.",
-    "Beau Webster": "HTTP Error 429: Too Many Requests",
-    "Adam Zampa": "HTTP Error 429: Too Many Requests"
+    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.aa560e17.1797688567.7a6677e\\n</p><p>https://errors.edgesuite.net/18.aa560e17.1797688567.7a6677e</p>\\n</body>\\n</html>'.",
+    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.b3560e17.1797688567.8ad7cbe9\\n</p><p>https://errors.edgesuite.net/18.b3560e17.1797688567.8ad7cbe9</p>\\n</body>\\n</html>'."
   },
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
@@ -434,7 +414,7 @@
   "cricsheet_history_version": 7,
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "tigzig_odi_records_added": 0,
-  "cricsheet_history_checked_at": "2026-12-19T13:48:15.481230+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T13:55:42.298614+00:00",
   "teams": [
     {
       "name": "Perth Scorchers",
@@ -442,49 +422,924 @@
         {
           "name": "Ashton Turner",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Derbyshire",
+              "competition": "Vitality Blast Men",
+              "venue": "The County Ground, Derby",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512878",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Nottinghamshire",
+              "competition": "Vitality Blast Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512872",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-08",
+              "opponent": "Durham",
+              "competition": "Vitality Blast Men",
+              "venue": "Grace Road, Leicester",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512863",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Yorkshire",
+              "competition": "Vitality Blast Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512855",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Nottinghamshire",
+              "competition": "Vitality Blast Men",
+              "venue": "Grace Road, Leicester",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512840",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Lancashire",
+              "competition": "Vitality Blast Men",
+              "venue": "Grace Road, Leicester",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512835",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-07",
+              "opponent": "Yorkshire",
+              "competition": "Vitality Blast Men",
+              "venue": "Grace Road, Leicester",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512825",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-05",
+              "opponent": "Sussex",
+              "competition": "Vitality Blast Men",
+              "venue": "The County Ground, Hove",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512814",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-29",
+              "opponent": "Lancashire",
+              "competition": "Vitality Blast Men",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512795",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Ashton Agar",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-04",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493260",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-01",
+              "opponent": "Hobart Hurricanes",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493256",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-30",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "ENGIE Stadium, Sydney",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493253",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-26",
+              "opponent": "Hobart Hurricanes",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493249",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-19",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493243",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-14",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493238",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-02-06",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1462204",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-02-02",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1462200",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-30",
+              "opponent": "Abu Dhabi Knight Riders",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1462197",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Mahli Beardman",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-01-29",
+              "opponent": "Pakistan",
+              "competition": "Australia tour of Pakistan",
+              "venue": "Gaddafi Stadium, Lahore",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1519636",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-25",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493281",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-20",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493278",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-17",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493276",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-15",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Marvel Stadium, Melbourne",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493273",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-11",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Adelaide Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493269",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-07",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493263",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-04",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493260",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-01",
+              "opponent": "Hobart Hurricanes",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493256",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-30",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "ENGIE Stadium, Sydney",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493253",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Cooper Connolly",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Bangladesh",
+              "competition": "Australia tour of Bangladesh",
+              "venue": "Bir Sreshtho Flight Lieutenant Matiur Rahman Stadium, Chattogram",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1532485",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-19",
+              "opponent": "Bangladesh",
+              "competition": "Australia tour of Bangladesh",
+              "venue": "Bir Sreshtho Flight Lieutenant Matiur Rahman Stadium, Chattogram",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1532484",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-17",
+              "opponent": "Bangladesh",
+              "competition": "Australia tour of Bangladesh",
+              "venue": "Bir Sreshtho Flight Lieutenant Matiur Rahman Stadium, Chattogram",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1532483",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-23",
+              "opponent": "Lucknow Super Giants",
+              "competition": "Indian Premier League",
+              "venue": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529311",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-17",
+              "opponent": "Royal Challengers Bengaluru",
+              "competition": "Indian Premier League",
+              "venue": "Himachal Pradesh Cricket Association Stadium, Dharamsala",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529304",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-14",
+              "opponent": "Mumbai Indians",
+              "competition": "Indian Premier League",
+              "venue": "Himachal Pradesh Cricket Association Stadium, Dharamsala",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529301",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-11",
+              "opponent": "Delhi Capitals",
+              "competition": "Indian Premier League",
+              "venue": "Himachal Pradesh Cricket Association Stadium, Dharamsala",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529298",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-06",
+              "opponent": "Sunrisers Hyderabad",
+              "competition": "Indian Premier League",
+              "venue": "Rajiv Gandhi International Stadium, Uppal",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529292",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-03",
+              "opponent": "Gujarat Titans",
+              "competition": "Indian Premier League",
+              "venue": "Narendra Modi Stadium, Ahmedabad",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529289",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Zak Crawley",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-14",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "The Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521263",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-11",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521260",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-09",
+              "opponent": "Welsh Fire",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521257",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-07",
+              "opponent": "Birmingham Phoenix",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521254",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-04",
+              "opponent": "London Spirit",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521250",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-02",
+              "opponent": "Trent Rockets",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521247",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-28",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521240",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-25",
+              "opponent": "Southern Brave",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521235",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-21",
+              "opponent": "MI London",
+              "competition": "The Hundred Men's Competition",
+              "venue": "The Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521231",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Joel Curtis",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-04",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493260",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Aneurin Donald",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "Australia",
+              "competition": "England tour of Australia",
+              "venue": "Manuka Oval, Canberra",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528710",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "Australia",
+              "competition": "England tour of Australia",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528709",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "Australia",
+              "competition": "England tour of Australia",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528708",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "Australia",
+              "competition": "England tour of Australia",
+              "venue": "People First Stadium, Carrara",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528707",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "Australia",
+              "competition": "England tour of Australia",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528706",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "Sri Lanka",
+              "competition": "Sri Lanka tour of England",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1496587",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-17",
+              "opponent": "Sri Lanka",
+              "competition": "Sri Lanka tour of England",
+              "venue": "Sophia Gardens, Cardiff",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1496586",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-15",
+              "opponent": "Sri Lanka",
+              "competition": "Sri Lanka tour of England",
+              "venue": "The Rose Bowl, Southampton",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1496585",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-16",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Lord's",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521264",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
@@ -498,48 +1353,768 @@
         {
           "name": "Aaron Hardie",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-16",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket",
+              "venue": "Oakland Coliseum, Oakland",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528589",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket",
+              "venue": "Oakland Coliseum, Oakland",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528587",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528584",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528582",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-08",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528579",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket",
+              "venue": "Knight Riders Cricket Ground, Pomona",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528578",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket",
+              "venue": "Knight Riders Cricket Ground, Pomona",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528575",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket",
+              "venue": "Oakland Coliseum, Oakland",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528571",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket",
+              "venue": "Oakland Coliseum, Oakland",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528567",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Calvin Harrison",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-16",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Lord's",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521264",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-10",
+              "opponent": "Southern Brave",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521259",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-08",
+              "opponent": "MI London",
+              "competition": "The Hundred Men's Competition",
+              "venue": "The Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521255",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-05",
+              "opponent": "Birmingham Phoenix",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521252",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-02",
+              "opponent": "Sunrisers Leeds",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521247",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-31",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521244",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-29",
+              "opponent": "Welsh Fire",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Sophia Gardens, Cardiff",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521241",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-26",
+              "opponent": "London Spirit",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521238",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-24",
+              "opponent": "Birmingham Phoenix",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521234",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Will Malajczuk",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Mitch Marsh",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Manuka Oval, Canberra",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528710",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528709",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528708",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "People First Stadium, Carrara",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528707",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528706",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-14",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "The Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521263",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-11",
+              "opponent": "Manchester Super Giants",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521260",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-09",
+              "opponent": "Welsh Fire",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521257",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-07",
+              "opponent": "Birmingham Phoenix",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521254",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Lance Morris",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-18",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443095",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-13",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "ENGIE Stadium, Sydney",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443089",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-07",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443082",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-03",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443078",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-12-31",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Adelaide Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443073",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-12-26",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443068",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-12-21",
+              "opponent": "Hobart Hurricanes",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443063",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-12-15",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443057",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-01-20",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1386135",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Jhye Richardson",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-12",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "MA Chidambaram Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545498",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-25",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493281",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-20",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493278",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-17",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493276",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-15",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Marvel Stadium, Melbourne",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493273",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-11",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Adelaide Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493269",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-07",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493263",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-19",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493243",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-06-18",
+              "opponent": "Cayman Islands",
+              "competition": "ICC Men's T20 World Cup Americas Region Final",
+              "venue": "Maple Leaf North-West Ground, King City",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1488330",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-06-13",
+              "opponent": "Bahamas",
+              "competition": "No Frills T20I Series",
+              "venue": "Maple Leaf North-East Ground, King City",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1489584",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T13:47:44.087311+00:00"
+      "squad_checked_at": "2026-12-19T13:55:06.515785+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -547,14 +2122,184 @@
         {
           "name": "Ben McDermott",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545501",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-06",
+              "opponent": "Amsterdam Flames",
+              "competition": "European T20 Premier League",
+              "venue": "Sportpark Westvliet, The Hague",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547888",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-05",
+              "opponent": "Edinburgh Castle Rockers",
+              "competition": "European T20 Premier League",
+              "venue": "Sportpark Westvliet, The Hague",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547885",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-02",
+              "opponent": "Dublin Guardians",
+              "competition": "European T20 Premier League",
+              "venue": "Sportpark Westvliet, The Hague",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547881",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-01",
+              "opponent": "Glasgow Cosmic",
+              "competition": "European T20 Premier League",
+              "venue": "Sportpark Westvliet, The Hague",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547880",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-29",
+              "opponent": "Belfast Wolves",
+              "competition": "European T20 Premier League",
+              "venue": "Sportpark Westvliet, The Hague",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547877",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-26",
+              "opponent": "Amsterdam Flames",
+              "competition": "European T20 Premier League",
+              "venue": "Sportpark Westvliet, The Hague",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547872",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-05",
+              "opponent": "Kandy Royals",
+              "competition": "Lanka Premier League",
+              "venue": "R Premadasa Stadium, Colombo",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1537352",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-01",
+              "opponent": "Galle Gallants",
+              "competition": "Lanka Premier League",
+              "venue": "Pallekele International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1537349",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-29",
+              "opponent": "Dambulla Sixers",
+              "competition": "Lanka Premier League",
+              "venue": "Pallekele International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1537347",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Marcus Bean",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2025-01-19",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443096",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-16",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443092",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
@@ -824,28 +2569,592 @@
         {
           "name": "Tim David",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545501",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Manuka Oval, Canberra",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528710",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528709",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528708",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "People First Stadium, Carrara",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528707",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528706",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "Belfast Wolves",
+              "competition": "European T20 Premier League",
+              "venue": "Malahide Cricket Ground, Dublin",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547902",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-16",
+              "opponent": "Glasgow Cosmic",
+              "competition": "European T20 Premier League",
+              "venue": "Malahide Cricket Ground, Dublin",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547899",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-15",
+              "opponent": "Dublin Guardians",
+              "competition": "European T20 Premier League",
+              "venue": "Malahide Cricket Ground, Dublin",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547897",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "Edinburgh Castle Rockers",
+              "competition": "European T20 Premier League",
+              "venue": "Malahide Cricket Ground, Dublin",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1547895",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Cameron Gannon",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-07-11",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528584",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528581",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket",
+              "venue": "Knight Riders Cricket Ground, Pomona",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528577",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket",
+              "venue": "Knight Riders Cricket Ground, Pomona",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528573",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket",
+              "venue": "Oakland Coliseum, Oakland",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528570",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket",
+              "venue": "Oakland Coliseum, Oakland",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528567",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-25",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket",
+              "venue": "Oakland Coliseum, Oakland",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528565",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528562",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-19",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528559",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-18",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528557",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Nick Hobson",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545501",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-15",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Marvel Stadium, Melbourne",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493273",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-07",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493263",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-04",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493260",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-01",
+              "opponent": "Hobart Hurricanes",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493256",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-26",
+              "opponent": "Hobart Hurricanes",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493249",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-19",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493243",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-14",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493238",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-18",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443095",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-13",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "ENGIE Stadium, Sydney",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443089",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Shai Hope",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545501",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-17",
+              "opponent": "India",
+              "competition": "West Indies tour of India",
+              "venue": "M Chinnaswamy Stadium, Bengaluru",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529234",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-14",
+              "opponent": "India",
+              "competition": "West Indies tour of India",
+              "venue": "Rajiv Gandhi International Stadium, Uppal",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529233",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "India",
+              "competition": "West Indies tour of India",
+              "venue": "Holkar Cricket Stadium, Indore",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529232",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-09",
+              "opponent": "India",
+              "competition": "West Indies tour of India",
+              "venue": "JSCA International Stadium Complex, Ranchi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529231",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-06",
+              "opponent": "India",
+              "competition": "West Indies tour of India",
+              "venue": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1529230",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-18",
+              "opponent": "Jamaica Kingsmen",
+              "competition": "Caribbean Premier League",
+              "venue": "Kensington Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1534216",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-17",
+              "opponent": "Antigua and Barbuda Falcons",
+              "competition": "Caribbean Premier League",
+              "venue": "Kensington Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1534215",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "Barbados Tridents",
+              "competition": "Caribbean Premier League",
+              "venue": "Kensington Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1534213",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-09-11",
+              "opponent": "Trinbago Knight Riders",
+              "competition": "Caribbean Premier League",
+              "venue": "Providence Stadium, Guyana",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1534211",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
@@ -1078,45 +3387,736 @@
         {
           "name": "Will Prestwidge",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-01-23",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493280",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-21",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493279",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-03",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "ENGIE Stadium, Sydney",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493258",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-01",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443075",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-12-22",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443065",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-12-18",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443060",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2022-01-12",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1269683",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2022-01-08",
+              "opponent": "Hobart Hurricanes",
+              "competition": "Big Bash League",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1269678",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2022-01-06",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "GMHBA Stadium, South Geelong, Victoria",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1269674",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Billy Stanlake",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545501",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528708",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-23",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493280",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-21",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493279",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-11",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493268",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-18",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493242",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-16",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493240",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-14",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443090",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-10",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443085",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-01-05",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1443080",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Tim Ward",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-01-23",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493280",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-21",
+              "opponent": "Melbourne Stars",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493279",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-14",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493272",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-11",
+              "opponent": "Sydney Sixers",
+              "competition": "Big Bash League",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493268",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-09",
+              "opponent": "Adelaide Strikers",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493265",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-03",
+              "opponent": "Sydney Thunder",
+              "competition": "Big Bash League",
+              "venue": "ENGIE Stadium, Sydney",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493258",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-01-01",
+              "opponent": "Perth Scorchers",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493256",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-29",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493252",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-26",
+              "opponent": "Perth Scorchers",
+              "competition": "Big Bash League",
+              "venue": "Perth Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493249",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-12-21",
+              "opponent": "Melbourne Renegades",
+              "competition": "Big Bash League",
+              "venue": "GMHBA Stadium, South Geelong, Victoria",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1493245",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Beau Webster",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545501",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Northamptonshire",
+              "competition": "Vitality Blast Men",
+              "venue": "County Ground, Northampton",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512880",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Glamorgan",
+              "competition": "Vitality Blast Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512867",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Gloucestershire",
+              "competition": "Vitality Blast Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512854",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-03",
+              "opponent": "Glamorgan",
+              "competition": "Vitality Blast Men",
+              "venue": "Sophia Gardens, Cardiff",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512847",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-01",
+              "opponent": "Sussex",
+              "competition": "Vitality Blast Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512843",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Worcestershire",
+              "competition": "Vitality Blast Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512829",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-07",
+              "opponent": "Somerset",
+              "competition": "Vitality Blast Men",
+              "venue": "The County Ground, Taunton",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512822",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-06-05",
+              "opponent": "Nottinghamshire",
+              "competition": "Vitality Blast Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512816",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-05-31",
+              "opponent": "Northamptonshire",
+              "competition": "Vitality Blast Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1512804",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         },
         {
           "name": "Adam Zampa",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-17",
+              "opponent": "Brisbane Heat",
+              "competition": "Big Bash League",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1545501",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-12-02",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Manuka Oval, Canberra",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528710",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Sydney Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528709",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-27",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Brisbane Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528708",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-24",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "People First Stadium, Carrara",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528707",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-11-21",
+              "opponent": "England",
+              "competition": "England tour of Australia",
+              "venue": "Melbourne Cricket Ground",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1528706",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-04",
+              "opponent": "Sunrisers Leeds",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521250",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-08-01",
+              "opponent": "Southern Brave",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Lord's",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521246",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-29",
+              "opponent": "MI London",
+              "competition": "The Hundred Men's Competition",
+              "venue": "The Oval",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521242",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-07-26",
+              "opponent": "Trent Rockets",
+              "competition": "The Hundred Men's Competition",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1521238",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T13:47:44.087311+00:00"
+      "squad_checked_at": "2026-12-19T13:55:06.515785+00:00"
     }
   ],
-  "fenstats_venue_checked_at": "2026-12-19T13:48:56.468340+00:00",
-  "espncricinfo_direct_checked_at": "2026-12-19T13:48:55.383591+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T13:56:08.978826+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T13:56:07.806776+00:00",
   "espncricinfo_direct_version": 12,
   "team_last_5": {
     "South Africa Women": [
@@ -1371,8 +4371,8 @@
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T13:47:44.087311+00:00",
+    "checked_at": "2026-12-19T13:55:06.515785+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
-  "team_last_5_checked_at": "2026-12-19T13:48:46.425919+00:00"
+  "team_last_5_checked_at": "2026-12-19T13:56:05.564232+00:00"
 }
