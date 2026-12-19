@@ -6260,13 +6260,13 @@
     "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.8ff23517.1797697347.5416c79c\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797697347.5416c79c</p>\\n</body>\\n</html>'."
   },
   "image_preview_delivery": {
-    "payload_sha256": "07ec47bfe56b16328ec2673a05daa1c5addf137bfa1827b49e68f03e2f9f0fe3",
-    "workflow_run_id": "50510849567",
-    "status": "telegram_preview_confirmed",
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "sent_at": "2026-12-19T16:27:50.739730+00:00",
-    "telegram_message_id": 61,
-    "report_stage": "squad_preview"
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-19T16:28:56.814608+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 62,
+    "payload_sha256": "07ec47bfe56b16328ec2673a05daa1c5addf137bfa1827b49e68f03e2f9f0fe3",
+    "workflow_run_id": "50511061005"
   },
   "target_match": {
     "team_1": "Perth Scorchers",
