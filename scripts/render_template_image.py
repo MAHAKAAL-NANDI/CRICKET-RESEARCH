@@ -61,8 +61,11 @@ def hist(player):
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip
 panel(20,16,1112,82)
-txt(W/2,39,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",25,True,NAVY)
-fit(W/2,70,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,15,False,INK)
+partial_squad_report = (str((DATA.get("official_playing_xi") or {}).get("status","")).casefold() != "confirmed" and str((DATA.get("squad_source") or {}).get("status","")) == "published_squad")
+txt(W/2,34,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
+fit(W/2,62,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
+if partial_squad_report:
+    fit(W/2,84,"PARTIAL RESEARCH • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
 # Main column cards on left
 LX, LW=34,520
 def h2h():
@@ -89,6 +92,8 @@ def form():
 def venue():
     x,y,w,h=LX,428,LW,190; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     rows=(DATA.get("venue_last_10_matches") or [])[:10]
+    if not rows:
+        fit(x+w/2,y+112,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
     for i in range(10):
         r=rows[i] if i<len(rows) else {}; yy=y+31+i*15
         bg=PALE if i%2==0 else WHITE
@@ -98,6 +103,8 @@ def ground():
     half=(w-10)//2;x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     by=(DATA.get("same_ground_last_5") or {}).get("by_team") or {}
+    if not (DATA.get("same_ground_last_5") or {}).get("verified"):
+        fit(x+w/2,y+125,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
     for team,xx in ((A["name"],x1),(B["name"],x2)):
         rows=(by.get(team) or [])[:5]
         for i in range(5):
@@ -107,7 +114,7 @@ def ground():
 # Player table panels at right side
 RX,RW=574,544
 def players(team,x,y,h,headcolor):
-    panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
+    panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (SQUAD SAMPLE — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
     yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/11
     cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
     for j in range(11):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
