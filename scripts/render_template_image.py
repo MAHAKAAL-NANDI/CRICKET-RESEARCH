@@ -10,19 +10,27 @@ MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
 if len(TEAMS)!=2:
     raise SystemExit("Render blocked: exactly two teams are required.")
 XI=DATA.get("official_playing_xi") or {}
-if str(XI.get("status","")).casefold() != "confirmed":
-    raise SystemExit("Render blocked: official playing XI is not confirmed; squad members must never be labelled as the XI.")
+partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 xi_teams=XI.get("teams") or {}
 def player_key(value):
     return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
-for team in TEAMS:
-    xi_names=xi_teams.get(team.get("name"),[])
-    by_name={player_key(p.get("name")):p for p in team.get("players",[]) if p.get("name")}
-    if len(xi_names)!=11 or len({player_key(n) for n in xi_names})!=11:
-        raise SystemExit(f"Render blocked: {team.get('name')} does not have exactly 11 distinct official XI names.")
-    if any(player_key(n) not in by_name for n in xi_names):
-        raise SystemExit(f"Render blocked: researched player records do not cover the complete official XI for {team.get('name')}.")
-    team["players"]=[by_name[player_key(n)] for n in xi_names]
+if partial_squad_report:
+    squad=DATA.get("squad_source") or {}
+    expected_key="|".join([str(MATCH.get("team_1") or ""),str(MATCH.get("team_2") or ""),str(MATCH.get("date") or "")])
+    if squad.get("fixture_key") != expected_key or squad.get("status") not in {"published_match_squads","published_squad"}:
+        raise SystemExit("Render blocked: published squads are not verified for this exact fixture.")
+    for team in TEAMS:
+        if len([p for p in team.get("players",[]) if p.get("name")]) < 11:
+            raise SystemExit(f"Render blocked: published squad for {team.get('name')} is incomplete.")
+else:
+    for team in TEAMS:
+        xi_names=xi_teams.get(team.get("name"),[])
+        by_name={player_key(p.get("name")):p for p in team.get("players",[]) if p.get("name")}
+        if len(xi_names)!=11 or len({player_key(n) for n in xi_names})!=11:
+            raise SystemExit(f"Render blocked: {team.get('name')} does not have exactly 11 distinct official XI names.")
+        if any(player_key(n) not in by_name for n in xi_names):
+            raise SystemExit(f"Render blocked: researched player records do not cover the complete official XI for {team.get('name')}.")
+        team["players"]=[by_name[player_key(n)] for n in xi_names]
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
 im=Image.new("RGB",(W,H),"#eef4f9"); d=ImageDraw.Draw(im)
@@ -76,11 +84,11 @@ def hist(player):
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip
 panel(20,16,1112,82)
-partial_squad_report = False
+partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 txt(W/2,34,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
 fit(W/2,62,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
 if partial_squad_report:
-    fit(W/2,84,"PARTIAL RESEARCH • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
+    fit(W/2,84,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
 # Main column cards on left
 LX, LW=34,520
 def h2h():
