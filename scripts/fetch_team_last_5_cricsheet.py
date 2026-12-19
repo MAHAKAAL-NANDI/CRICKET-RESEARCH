@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Populate both target teams' last-five completed T20 results from Cricsheet."""
+"""Populate target teams' last-five completed results in target format/gender."""
 import io, json, re, urllib.request, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,10 +11,15 @@ ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 def norm(value):
     return " ".join(re.sub(r"[^a-z0-9]+"," ",str(value or "").casefold()).split())
 
+TARGET_FORMAT="T20"
+TARGET_GENDER="male"
 def is_t20(info):
     typ=norm(info.get("match_type"))
     gender=norm(info.get("gender"))
-    return ("t20" in typ and gender in ("male","m",""))
+    if gender and gender not in (TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"): return False
+    if TARGET_FORMAT in ("ODI","WODI"): return typ in ("odi","one day international","one day") or "one day international" in typ
+    if TARGET_FORMAT in ("TEST","WTEST"): return typ in ("test","tests") or "test" in typ
+    return "t20" in typ
 
 def parse_match(payload):
     info=payload.get("info") or {}
@@ -48,8 +53,11 @@ def parse_match(payload):
     return {"date":date,"teams":sides,"scores":scores,"winner":winner,"result":result,"competition":event,"venue":venue}
 
 def main():
+    global TARGET_FORMAT, TARGET_GENDER
     data=json.loads(DATA.read_text(encoding="utf-8"))
     match=data.get("target_match") or {}
+    TARGET_FORMAT=str(match.get("format") or "T20").upper()
+    TARGET_GENDER="female" if "women" in str(match.get("team_1") or "").casefold() else "male"
     targets=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
     if not all(targets): raise SystemExit("Target team names are missing.")
     req=urllib.request.Request(ARCHIVE_URL,headers={
@@ -96,7 +104,7 @@ def main():
             data["team_last_5"] = team_last_5
         team_last_5[team]=list(unique.values())[:5]
         print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed T20 matches')
-    data["team_last_5_source"]="Cricsheet all_json.zip male T20/T20I archives"
+    data["team_last_5_source"]="Cricsheet all_json.zip target format/gender archives"
     data["team_last_5_checked_at"]=datetime.now(timezone.utc).isoformat()
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     if any(len(data["team_last_5"][team])<5 for team in targets):
