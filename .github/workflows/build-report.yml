@@ -237,7 +237,7 @@ jobs:
               print("Verified Telegram receipt matches fixture, stage and exact image payload; skipping duplicate.")
           else:
               print("No complete matching Telegram receipt (message_id/stage/hash); delivery required.")
-          time_match = re.match(r"^\\s*(\\d{1,2}:\\d{2})", str(match.get("time") or ""))
+          time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
           if should_send and match.get("date") and time_match:
               start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
@@ -324,7 +324,7 @@ jobs:
           if status != 200 or result.get("ok") is not True or not isinstance(message_id, int) or message_id <= 0:
               raise SystemExit("Telegram did not return HTTP 200, ok=true and a valid message_id.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write("message_id=" + str(message_id) + "\\n")
+              out.write("message_id=" + str(message_id) + "\n")
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
           PY
       - name: Record confirmed Telegram report delivery
