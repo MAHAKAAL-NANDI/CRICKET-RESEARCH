@@ -1,7 +1,200 @@
 {
-  "fenstats_venue_status": "unavailable",
-  "research_source_map": {},
-  "same_ground_last_5_source": null,
+  "player_history_sources": {},
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "team_last_5_checked_at": "2026-12-19T23:55:54.273550+00:00",
+  "squad_source": {
+    "status": "published_match_squads",
+    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+    "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated.",
+    "fixture_key": "South Africa Women|India Women|2026-12-19",
+    "checked_at": "2026-12-19T23:55:23.605835+00:00"
+  },
+  "cricket_australia_player_history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048
+  },
+  "team_last_5": {
+    "South Africa Women": [
+      {
+        "date": "2026-12-16",
+        "opponent": "India",
+        "score": "206/10 (44.5)",
+        "opponent_score": "286/10 (48.2)",
+        "result": "Lost",
+        "venue": "Boland Park, Paarl",
+        "competition": "India Women tour of South Africa",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1543893"
+      },
+      {
+        "date": "2026-04-04",
+        "opponent": "New Zealand",
+        "score": "240/10 (46.1)",
+        "opponent_score": "306/7 (50.0)",
+        "result": "Lost",
+        "venue": "Basin Reserve, Wellington",
+        "competition": "South Africa Women tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1491712"
+      },
+      {
+        "date": "2026-04-01",
+        "opponent": "New Zealand",
+        "score": "346/6 (50.0)",
+        "opponent_score": "350/8 (49.4)",
+        "result": "Lost",
+        "venue": "Basin Reserve, Wellington",
+        "competition": "South Africa Women tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1491711"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "New Zealand",
+        "score": "269/8 (50.0)",
+        "opponent_score": "268/10 (50.0)",
+        "result": "Won",
+        "venue": "Hagley Oval, Christchurch",
+        "competition": "South Africa Women tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1491710"
+      },
+      {
+        "date": "2026-03-01",
+        "opponent": "Pakistan",
+        "score": "187/10 (36.2)",
+        "opponent_score": "306/8 (50.0)",
+        "result": "Lost",
+        "venue": "Kingsmead, Durban",
+        "competition": "Pakistan Women tour of South Africa",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1477603"
+      }
+    ],
+    "India Women": [
+      {
+        "date": "2026-12-16",
+        "opponent": "South Africa",
+        "score": "286/10 (48.2)",
+        "opponent_score": "206/10 (44.5)",
+        "result": "Won",
+        "venue": "Boland Park, Paarl",
+        "competition": "India Women tour of South Africa",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1543893"
+      },
+      {
+        "date": "2026-10-28",
+        "opponent": "Zimbabwe",
+        "score": "133/2 (17.0)",
+        "opponent_score": "131/10 (39.5)",
+        "result": "Won",
+        "venue": "Kotambi Stadium, Vadodara",
+        "competition": "Zimbabwe Women tour of India",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1535657"
+      },
+      {
+        "date": "2026-10-25",
+        "opponent": "Zimbabwe",
+        "score": "328/6 (50.0)",
+        "opponent_score": "207/10 (48.5)",
+        "result": "Won",
+        "venue": "Kotambi Stadium, Vadodara",
+        "competition": "Zimbabwe Women tour of India",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1535656"
+      },
+      {
+        "date": "2026-10-23",
+        "opponent": "Zimbabwe",
+        "score": "200/1 (27.1)",
+        "opponent_score": "197/10 (49.5)",
+        "result": "Won",
+        "venue": "Kotambi Stadium, Vadodara",
+        "competition": "Zimbabwe Women tour of India",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1535655"
+      },
+      {
+        "date": "2026-03-01",
+        "opponent": "Australia",
+        "score": "224/10 (45.1)",
+        "opponent_score": "409/7 (50.0)",
+        "result": "Lost",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "India Women tour of Australia",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1478917"
+      }
+    ]
+  },
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+  },
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-19T23:45:51.873468+00:00",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 198,
+      "scorecards_failed": 0,
+      "provider_version": 2
+    }
+  },
+  "venue_last_10_matches": [],
+  "live_state": {
+    "dismissed_players": [
+      "Anneke Bosch",
+      "Azmatullah Omarzai",
+      "Cameron Bancroft",
+      "David Miller",
+      "David Warner",
+      "Harmanpreet Kaur",
+      "Heinrich Klaasen",
+      "Ibrahim Zadran",
+      "Jemimah Rodrigues",
+      "Laura Wolvaardt",
+      "Pratika Rawal",
+      "Rahmanullah Gurbaz",
+      "Richa Ghosh",
+      "Sagar Kalyan",
+      "Sam Konstas",
+      "Shafali Verma",
+      "Smriti Mandhana",
+      "Tazmin Brits"
+    ],
+    "last_updated": "2026-12-19T16:05:32.070573+00:00",
+    "source": "Cricbuzz public match-centre scorecard 169760"
+  },
+  "espncricinfo_direct_success_count": 0,
   "same_ground_last_5": {
     "verified": false,
     "matches": [],
@@ -10,23 +203,27 @@
       "India Women": []
     }
   },
-  "target_match": {
-    "team_1": "South Africa Women",
-    "team_2": "India Women",
-    "date": "2026-12-19",
-    "time": "17:30 IST",
-    "venue": "YesPlay Newlands, Cape Town, South Africa",
-    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
-    "format": "ODI",
-    "cricbuzz_match_id": "169760",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
-      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
-    ]
+  "official_playing_xi": {
+    "status": "unconfirmed",
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "source": "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
+    "teams": {
+      "South Africa Women": [],
+      "India Women": []
+    },
+    "retrieval_provider": "Awaiting official XI announcement"
   },
-  "cricsheet_history_checked_at": "2026-12-19T21:43:50.055223+00:00",
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "cricsheet_history_version": 7,
+  "cricket_australia_player_history_version": 2,
+  "report_delivery": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "sent_at": "2026-12-19T12:42:36.403816+00:00",
+    "status": "telegram_confirmed"
+  },
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
+  "fenstats_venue_version": 3,
+  "ground_stats": {},
+  "fenstats_venue_checked_at": "2026-12-19T23:55:57.000622+00:00",
   "teams": [
     {
       "name": "South Africa Women",
@@ -243,7 +440,7 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T23:52:56.209537+00:00"
+      "squad_checked_at": "2026-12-19T23:55:23.605809+00:00"
     },
     {
       "name": "India Women",
@@ -475,59 +672,17 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T23:52:56.209558+00:00"
+      "squad_checked_at": "2026-12-19T23:55:23.605825+00:00"
     }
   ],
-  "venue_last_10_matches": [],
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  "tigzig_odi_version": 1,
+  "research_refresh": {
+    "refreshed_at": "2026-12-19T23:55:57.060670+00:00",
+    "target_match_key": "South Africa Women|India Women|2026-12-19"
   },
-  "espncricinfo_direct_success_count": 0,
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "team_last_5_checked_at": "2026-12-19T23:53:28.596169+00:00",
-  "squad_source": {
-    "status": "published_match_squads",
-    "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated.",
-    "checked_at": "2026-12-19T23:52:56.209566+00:00",
-    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-    "fixture_key": "South Africa Women|India Women|2026-12-19"
-  },
-  "live_state": {
-    "dismissed_players": [
-      "Anneke Bosch",
-      "Azmatullah Omarzai",
-      "Cameron Bancroft",
-      "David Miller",
-      "David Warner",
-      "Harmanpreet Kaur",
-      "Heinrich Klaasen",
-      "Ibrahim Zadran",
-      "Jemimah Rodrigues",
-      "Laura Wolvaardt",
-      "Pratika Rawal",
-      "Rahmanullah Gurbaz",
-      "Richa Ghosh",
-      "Sagar Kalyan",
-      "Sam Konstas",
-      "Shafali Verma",
-      "Smriti Mandhana",
-      "Tazmin Brits"
-    ],
-    "last_updated": "2026-12-19T16:05:32.070573+00:00",
-    "source": "Cricbuzz public match-centre scorecard 169760"
-  },
-  "cricket_australia_player_history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+  "research_source_map": {},
+  "venue_last_10_source": null,
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "report_delivery": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "sent_at": "2026-12-19T12:42:36.403816+00:00",
-    "status": "telegram_confirmed"
-  },
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
     "Laura Wolvaardt": "HTTP Error 403: Forbidden",
@@ -557,197 +712,42 @@
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
   },
-  "official_playing_xi": {
-    "status": "unconfirmed",
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "source": "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-    "teams": {
-      "South Africa Women": [],
-      "India Women": []
-    },
-    "retrieval_provider": "Awaiting official XI announcement"
+  "espncricinfo_direct_version": 12,
+  "cricsheet_archives_checked": 2,
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "team_last_5": {
-    "South Africa Women": [
-      {
-        "date": "2026-12-16",
-        "opponent": "India",
-        "score": "206/10 (44.5)",
-        "opponent_score": "286/10 (48.2)",
-        "result": "Lost",
-        "venue": "Boland Park, Paarl",
-        "competition": "India Women tour of South Africa",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1543893"
-      },
-      {
-        "date": "2026-04-04",
-        "opponent": "New Zealand",
-        "score": "240/10 (46.1)",
-        "opponent_score": "306/7 (50.0)",
-        "result": "Lost",
-        "venue": "Basin Reserve, Wellington",
-        "competition": "South Africa Women tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1491712"
-      },
-      {
-        "date": "2026-04-01",
-        "opponent": "New Zealand",
-        "score": "346/6 (50.0)",
-        "opponent_score": "350/8 (49.4)",
-        "result": "Lost",
-        "venue": "Basin Reserve, Wellington",
-        "competition": "South Africa Women tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1491711"
-      },
-      {
-        "date": "2026-03-29",
-        "opponent": "New Zealand",
-        "score": "269/8 (50.0)",
-        "opponent_score": "268/10 (50.0)",
-        "result": "Won",
-        "venue": "Hagley Oval, Christchurch",
-        "competition": "South Africa Women tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1491710"
-      },
-      {
-        "date": "2026-03-01",
-        "opponent": "Pakistan",
-        "score": "187/10 (36.2)",
-        "opponent_score": "306/8 (50.0)",
-        "result": "Lost",
-        "venue": "Kingsmead, Durban",
-        "competition": "Pakistan Women tour of South Africa",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1477603"
-      }
-    ],
-    "India Women": [
-      {
-        "date": "2026-12-16",
-        "opponent": "South Africa",
-        "score": "286/10 (48.2)",
-        "opponent_score": "206/10 (44.5)",
-        "result": "Won",
-        "venue": "Boland Park, Paarl",
-        "competition": "India Women tour of South Africa",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1543893"
-      },
-      {
-        "date": "2026-10-28",
-        "opponent": "Zimbabwe",
-        "score": "133/2 (17.0)",
-        "opponent_score": "131/10 (39.5)",
-        "result": "Won",
-        "venue": "Kotambi Stadium, Vadodara",
-        "competition": "Zimbabwe Women tour of India",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1535657"
-      },
-      {
-        "date": "2026-10-25",
-        "opponent": "Zimbabwe",
-        "score": "328/6 (50.0)",
-        "opponent_score": "207/10 (48.5)",
-        "result": "Won",
-        "venue": "Kotambi Stadium, Vadodara",
-        "competition": "Zimbabwe Women tour of India",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1535656"
-      },
-      {
-        "date": "2026-10-23",
-        "opponent": "Zimbabwe",
-        "score": "200/1 (27.1)",
-        "opponent_score": "197/10 (49.5)",
-        "result": "Won",
-        "venue": "Kotambi Stadium, Vadodara",
-        "competition": "Zimbabwe Women tour of India",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1535655"
-      },
-      {
-        "date": "2026-03-01",
-        "opponent": "Australia",
-        "score": "224/10 (45.1)",
-        "opponent_score": "409/7 (50.0)",
-        "result": "Lost",
-        "venue": "Bellerive Oval, Hobart",
-        "competition": "India Women tour of Australia",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1478917"
-      }
+  "target_match": {
+    "team_1": "South Africa Women",
+    "team_2": "India Women",
+    "date": "2026-12-19",
+    "time": "17:30 IST",
+    "venue": "YesPlay Newlands, Cape Town, South Africa",
+    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
+    "format": "ODI",
+    "cricbuzz_match_id": "169760",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
+      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
+      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
     ]
   },
-  "cricsheet_history_version": 7,
+  "tigzig_odi_records_added": 0,
   "h2h_last_5": [],
-  "cricsheet_archives_checked": 2,
   "prematch_alert": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
     "status": "pending"
   },
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
-  },
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "fenstats_venue_version": 3,
-  "research_refresh": {
-    "refreshed_at": "2026-12-19T23:53:31.834050+00:00",
-    "target_match_key": "South Africa Women|India Women|2026-12-19"
-  },
-  "tigzig_odi_records_added": 0,
-  "ground_stats": {},
-  "espncricinfo_direct_version": 12,
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048
-  },
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-19T23:45:51.873468+00:00",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 198,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    }
-  },
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "same_ground_last_5_source": null,
+  "cricsheet_history_checked_at": "2026-12-19T21:43:50.055223+00:00",
   "cricket_australia_player_history_target_key": "South Africa Women|India Women|2026-12-19",
-  "player_history_sources": {},
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "venue_last_10_source": null,
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
-  "cricket_australia_player_history_version": 2,
-  "fenstats_venue_checked_at": "2026-12-19T23:53:31.779413+00:00",
-  "tigzig_odi_version": 1
+  "fenstats_venue_status": "unavailable",
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data."
 }
