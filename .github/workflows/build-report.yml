@@ -172,7 +172,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Official-XI report is not ready. A separately validated full-squad preview may still be rendered; Telegram delivery remains blocked."
+            echo "::warning::Official-XI report is not ready. A separately validated and clearly labelled squad preview may be delivered; final XI delivery remains blocked."
           fi
       - name: Verify full-squad preview readiness
         id: squad_preview
