@@ -53,15 +53,13 @@ jobs:
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
         run: python scripts/check_opencricket_api.py
-      - name: Verify saved official XI provenance (no external API)
+      - name: Populate full published squads (not XI)
+        run: python scripts/fetch_match_squads.py
+      - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
         env:
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
-          FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
-        run: |
-          python scripts/poll_cricbuzz_playing_xi.py
-      - name: Populate full published squads (not XI)
-        run: python scripts/fetch_match_squads.py
+        run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Check whether full research refresh is due
         id: refresh
         env:
