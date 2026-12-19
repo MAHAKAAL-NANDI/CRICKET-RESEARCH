@@ -101,11 +101,16 @@ jobs:
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
               keys.discard(("", ""))
               return len(keys)
+          def has_both_figures(record):
+              batting=record.get("batting")
+              bowling=record.get("bowling")
+              return isinstance(batting,dict) and bool(batting) and isinstance(bowling,dict) and bool(bowling)
           history_incomplete=any(
               unique_history_count(p) < int(p.get("history_required_records",10))
-              or not any(
-                  bool(record.get("batting")) or bool(record.get("bowling"))
-                  for record in (p.get("recent_matches") or [])[:10]
+              or len(p.get("recent_matches") or []) < int(p.get("history_required_records",10))
+              or any(
+                  not has_both_figures(record)
+                  for record in (p.get("recent_matches") or [])[:int(p.get("history_required_records",10))]
               )
               for p in players
           )
@@ -113,26 +118,43 @@ jobs:
           def venue_key(row):
               scores=[]
               for part in str(row.get("score") or "").split(" vs "):
-                  import re
-                  m=re.match(r"\s*(\d+)",part)
+                  m=re.match(r"\\s*(\\d+)",part)
                   if m: scores.append(int(m.group(1)))
-              if len(scores)!=2 or not row.get("date"): return None
+              required=("date","teams","score","result","venue","source")
+              if len(scores)!=2 or not all(row.get(k) for k in required): return None
               return (str(row.get("date")),tuple(sorted(scores)))
-          venue_keys=[venue_key(row) for row in venue_rows]
-          venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != len(venue_keys)
-          same_ground_incomplete=not (data.get("same_ground_last_5") or {}).get("verified") or len((data.get("same_ground_last_5") or {}).get("matches") or []) < 5
+          venue_keys=[venue_key(row) for row in venue_rows[:10]]
+          venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != 10
+          same=data.get("same_ground_last_5") or {}
+          same_ground_incomplete=not same.get("verified") or len(same.get("matches") or []) < 5
+          same_by_team=same.get("by_team") or {}
+          for team in data.get("teams",[])[:2]:
+              rows=same_by_team.get(team.get("name"),[]) or []
+              same_ground_incomplete = same_ground_incomplete or len(rows) < 5 or any(
+                  not all(row.get(k) for k in ("date","opponent","score","opponent_score","result","source"))
+                  for row in rows[:5]
+              )
           h2h_rows=data.get("h2h_last_5") or []
           def h2h_key(row):
               scores=[]
               for part in str(row.get("score") or "").split(" vs "):
-                  m=re.match(r"\s*(\d+)",part)
+                  m=re.match(r"\\s*(\\d+)",part)
                   if m: scores.append(int(m.group(1)))
               sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(row.get("teams") or "").split(" vs ")))
-              if len(scores)!=2 or len(sides)!=2 or not row.get("date"): return None
+              required=("date","teams","score","result","source")
+              if len(scores)!=2 or len(sides)!=2 or not all(row.get(k) for k in required): return None
               return (str(row.get("date")),sides,tuple(sorted(scores)))
           h2h_keys=[h2h_key(row) for row in h2h_rows[:5]]
-          h2h_incomplete=len(h2h_rows) < 5 or None in h2h_keys or len(set(h2h_keys)) < 5
-          research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete
+          h2h_incomplete=len(h2h_rows) < 5 or None in h2h_keys or len(set(h2h_keys)) != 5
+          team_form_incomplete=any(
+              len(((data.get("team_last_5") or {}).get(team.get("name")) or [])) < 5
+              or any(
+                  not all(row.get(k) for k in ("date","opponent","score","opponent_score","result","source"))
+                  for row in (((data.get("team_last_5") or {}).get(team.get("name")) or [])[:5])
+              )
+              for team in data.get("teams",[])[:2]
+          )
+          research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
           refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (cricsheet_version != 8) or (cricket_australia_version != 2)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
