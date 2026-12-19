@@ -179,7 +179,7 @@ jobs:
           data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          sent = data.get("report_delivery") or {}
+          sent = data.get("image_delivery") or {}
           should_send = not sent.get("sent_at") or sent.get("target_match_key") != key
           time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
           if should_send and match.get("date") and time_match:
@@ -272,7 +272,7 @@ jobs:
           data = json.loads(path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          data["report_delivery"] = {
+          data["image_delivery"] = {
               "target_match_key": key,
               "sent_at": datetime.now(timezone.utc).isoformat(),
               "status": "telegram_confirmed",

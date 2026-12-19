@@ -3,13 +3,14 @@
 import json, re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
 if len(TEAMS)!=2 or any(len(t.get("players",[]))<11 for t in TEAMS):
     raise SystemExit("Render blocked: both teams need at least 11 researched players.")
 A,B=TEAMS
-W,H=1152,864
+W,H=REPORT_WIDTH,REPORT_HEIGHT
 im=Image.new("RGB",(W,H),"#eef4f9"); d=ImageDraw.Draw(im)
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY="#102e55"; TEAL="#1681a8"; GREEN="#16a085"; RED="#e65353"; WHITE="#ffffff"; INK="#172b43"; EDGE="#b8cbd9"; PALE="#f4f8fc"; LIGHT="#e6eef6"

@@ -51,8 +51,9 @@ def main():
             delay=attempt*8
             print(f"Git fetch failed (attempt {attempt}/4); retrying in {delay}s.")
             time.sleep(delay)
-    git("reset","--hard","origin/main")
-    remote=json.loads(DATA.read_text(encoding="utf-8"))
+    # Read main data without resetting the checkout; preserve the workflow branch.
+    remote_text=git("show","origin/main:data/research.json",capture=True).stdout
+    remote=json.loads(remote_text)
     merged=merge(base,local,remote)
     DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     git("add","data/research.json")
@@ -65,8 +66,11 @@ def main():
     git("config","user.name","github-actions[bot]")
     git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
     git("commit","-m","Persist sourced cricket research refresh [skip ci]")
-    git("push","origin","HEAD:main")
-    print("Persisted research updates with conflict-safe merge.")
+    branch=os.getenv("GITHUB_REF_NAME","").strip()
+    if not branch or not all(ch.isalnum() or ch in "-_./" for ch in branch):
+        raise RuntimeError("Cannot safely determine the current workflow branch for persistence.")
+    git("push","origin",f"HEAD:refs/heads/{branch}")
+    print(f"Persisted research updates to {branch} without changing the checked-out code.")
 
 if __name__=="__main__":
     try: main()
