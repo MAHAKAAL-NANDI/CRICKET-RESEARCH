@@ -15,6 +15,7 @@ on:
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
+      - "scripts/fetch_tigzig_odi_histories.py"
       - "scripts/fetch_match_squads.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_espncricinfo_statsguru_direct.py"
