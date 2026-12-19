@@ -119,56 +119,77 @@ def form():
             cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,8,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(r.get("result"),team))
 def venue():
-    x,y,w,h=LX,428,LW,190; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
+    # Show all ten actual fixtures (date, teams, full innings scores and result),
+    # then a compact six-metric ground summary derived from those same scorecards.
+    x,y,w,h=LX,428,LW,190
+    panel(x,y,w,h)
+    bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     rows=(DATA.get("venue_last_10_matches") or [])[:10]
     parsed=[]
+    month_names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
     for r in rows:
-        scores=[]
-        for part in str(r.get("score") or "").split(" vs "):
+        teams=str(r.get("teams") or "").split(" vs ")
+        score_parts=str(r.get("score") or "").split(" vs ")
+        totals=[]
+        for part in score_parts:
             m=re.match(r"\\s*(\\d+)",part)
-            if m: scores.append(int(m.group(1)))
-        if len(scores)==2:
-            first_team=str(r.get("teams") or "").split(" vs ")[0]
-            result=str(r.get("result") or "")
-            winner=result.split(" won",1)[0] if " won" in result else ""
-            first_won=bool(winner and norm(winner)==norm(first_team))
-            second_won=bool(winner and not first_won)
-            parsed.append({"date":r.get("date",""),"first":scores[0],"second":scores[1],
-                           "first_result":"W" if first_won else ("L" if second_won else "—"),
-                           "second_result":"W" if second_won else ("L" if first_won else "—"),
-                           "result":result})
-    first_rows=parsed[:10]; second_rows=parsed[:10]
-    half=(w-10)//2; x1=x+4; x2=x+5+half
-    cell(x1,y+31,half,18,"BATTED 1ST",NAVY,8,True,WHITE)
-    cell(x2,y+31,half,18,"BATTED 2ND",TEAL,8,True,WHITE)
-    first_scores=[p["first"] for p in parsed]; second_scores=[p["second"] for p in parsed]
+            if m: totals.append(int(m.group(1)))
+        if len(teams)!=2 or len(score_parts)!=2 or len(totals)!=2:
+            continue
+        result=str(r.get("result") or "")
+        winner=result.split(" won by ",1)[0].strip() if " won by " in result else ""
+        first_won=bool(winner and norm(winner)==norm(teams[0]))
+        second_won=bool(winner and norm(winner)==norm(teams[1]))
+        date=str(r.get("date") or "")
+        dm=re.match(r"(\\d{4})-(\\d{2})-(\\d{2})",date)
+        date_label=(f"{dm.group(3)} {month_names[int(dm.group(2))-1]} {dm.group(1)}"
+                    if dm and 1<=int(dm.group(2))<=12 else date)
+        result_short=result.replace(" won by ", " W by ").replace(" lost by ", " L by ")
+        parsed.append({
+            "date":date_label,"teams":teams,"score":score_parts,"totals":totals,
+            "result":result_short,
+            "first_won":first_won,"second_won":second_won
+        })
+    half=(w-10)//2
+    x1=x+4
+    x2=x+5+half
+    cell(x1,y+31,half,16,"MATCHES 1–5",NAVY,8,True,WHITE)
+    cell(x2,y+31,half,16,"MATCHES 6–10",TEAL,8,True,WHITE)
+    for col,xx in enumerate((x1,x2)):
+        for i in range(5):
+            idx=col*5+i
+            yy=y+48+i*19
+            if idx>=len(parsed):
+                cell(xx,yy,half,18,"— NOT VERIFIED —",PALE,6,True,"#b54708","left")
+                continue
+            p=parsed[idx]
+            bg=PALE if i%2==0 else WHITE
+            line1=f'{p["date"]} • {p["teams"][0]} vs {p["teams"][1]}'
+            line2=f'{p["score"][0]} vs {p["score"][1]} • {p["result"]}'
+            cell(xx,yy,half,9,line1,bg,6,False,INK,"left")
+            cell(xx,yy+9,half,9,line2,bg,6,True,INK,"left")
+    first_scores=[p["totals"][0] for p in parsed]
+    second_scores=[p["totals"][1] for p in parsed]
     avg1=round(sum(first_scores)/len(first_scores),1) if first_scores else "—"
     avg2=round(sum(second_scores)/len(second_scores),1) if second_scores else "—"
     all_scores=first_scores+second_scores
-    highest=max(all_scores) if all_scores else "—"
-    lowest=min(all_scores) if all_scores else "—"
-    successful_chases=[p["second"] for p in parsed if p["second_result"]=="W"]
-    defended=[p["first"] for p in parsed if p["first_result"]=="W"]
-    stats=[("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",highest),("LOWEST",lowest),
-           ("H. CHASE",max(successful_chases) if successful_chases else "—"),
-           ("L. DEFENCE",min(defended) if defended else "—")]
-    statw=112; scorew=half-statw
+    successful_chases=[p["totals"][1] for p in parsed if p["second_won"]]
+    defended=[p["totals"][0] for p in parsed if p["first_won"]]
+    stats=[
+        ("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",max(all_scores) if all_scores else "—"),
+        ("LOWEST",min(all_scores) if all_scores else "—"),
+        ("H. CHASE",max(successful_chases) if successful_chases else "—"),
+        ("L. DEFENCE",min(defended) if defended else "—")
+    ]
+    statw=(w-10)//3
     for i,(label,value) in enumerate(stats):
-        yy=y+49+i*17
-        cell(x1,yy,statw-34,17,label,LIGHT,6,True,INK,"left")
-        cell(x1+statw-34,yy,34,17,value,PALE if i%2==0 else WHITE,6,True,INK)
-    for i in range(10):
-        yy=y+49+i*13
-        if i<len(first_rows):
-            p=first_rows[i]
-            cell(x1+statw,yy,scorew-25,13,str(p["first"]),PALE if i%2==0 else WHITE,7,True,INK)
-            pill(x1+half-23,yy,19,12,p["first_result"])
-        if i<len(second_rows):
-            p=second_rows[i]
-            cell(x2,yy,half-30,13,str(p["second"]),PALE if i%2==0 else WHITE,7,True,INK,"left")
-            pill(x2+half-27,yy,22,12,p["second_result"])
-    if not parsed:
-        fit(x+w/2,y+115,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,9,True,"#b54708")
+        row=i//3
+        col=i%3
+        xx=x+4+col*(statw+1)
+        yy=y+145+row*17
+        cell(xx,yy,statw,16,f"{label}: {value}",LIGHT if row==0 else PALE,7,True,INK,"center")
+    if len(parsed)!=10:
+        fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
     x,y,w,h=LX,626,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     half=(w-10)//2;x1=x+4;x2=x+5+half
