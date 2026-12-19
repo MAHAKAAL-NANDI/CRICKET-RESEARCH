@@ -324,7 +324,7 @@
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T17:09:39.354522+00:00"
+    "refreshed_at": "2026-12-19T17:11:15.702989+00:00"
   },
   "image_preview_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -585,12 +585,12 @@
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "status": "pending"
   },
-  "team_last_5_checked_at": "2026-12-19T16:38:03.662131+00:00",
+  "team_last_5_checked_at": "2026-12-19T17:11:14.029168+00:00",
   "squad_source": {
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T17:09:36.630325+00:00",
+    "checked_at": "2026-12-19T17:10:45.256992+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "tigzig_odi_version": 1,
@@ -3544,7 +3544,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T17:09:36.630325+00:00"
+      "squad_checked_at": "2026-12-19T17:10:45.256992+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -6737,10 +6737,10 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T17:09:36.630325+00:00"
+      "squad_checked_at": "2026-12-19T17:10:45.256992+00:00"
     }
   ],
-  "fenstats_venue_checked_at": "2026-12-19T17:09:39.308311+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T17:11:15.647279+00:00",
   "fenstats_venue_version": 3,
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
