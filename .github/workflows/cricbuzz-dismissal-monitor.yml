@@ -234,46 +234,6 @@ jobs:
             git rebase origin/main
             git push origin HEAD:main
           fi
-      - name: Send Telegram alert for newly dismissed players
-        if: steps.match.outputs.skip != 'true' && steps.poll.outputs.newly_out != '' && steps.poll.outputs.newly_out != '[]'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          NEWLY_OUT: ${{ steps.poll.outputs.newly_out }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-          import sys
-          import urllib.request
-
-          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-          if not token or not chat_id:
-              raise SystemExit("Telegram secrets are missing in this repository.")
-          names = json.loads(os.environ["NEWLY_OUT"])
-          message = (
-              "🏏 NANDI CRICKET RESEARCH\n"
-              "CONFIRMED DISMISSAL\n"
-              + "\n".join("• " + name for name in names)
-              + "\n\nThe dismissed player(s) have been removed from the active comparison workbook."
-          )
-          body = json.dumps({"chat_id": chat_id, "text": message}).encode("utf-8")
-          request = urllib.request.Request(
-              "https://api.telegram.org/bot" + token + "/sendMessage",
-              data=body,
-              headers={"Content-Type": "application/json"},
-              method="POST",
-          )
-          try:
-              with urllib.request.urlopen(request, timeout=20) as response:
-                  result = json.loads(response.read().decode("utf-8"))
-              if not result.get("ok"):
-                  raise SystemExit("Telegram API did not confirm message delivery.")
-          except Exception:
-              raise SystemExit("Telegram send failed. Check the bot token, chat ID, and Telegram access.")
-          print("Telegram confirmed the dismissal alert.")
-          PY
       - name: Upload current comparison workbook
         if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
