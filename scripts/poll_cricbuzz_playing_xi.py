@@ -102,7 +102,7 @@ def set_confirmed_output(value):
     output_path=os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path,"a",encoding="utf-8") as output:
-            output.write("confirmed="+("true" if value else "false")+"\\n")
+            output.write("confirmed="+("true" if value else "false")+"\n")
 
 def main():
     set_confirmed_output(False)
