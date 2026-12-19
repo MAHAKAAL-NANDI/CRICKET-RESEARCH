@@ -118,7 +118,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T09:45:24.926251+00:00"
+      "squad_checked_at": "2026-12-19T09:49:15.131759+00:00"
     },
     {
       "name": "Sydney Sixers",
@@ -223,7 +223,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T09:45:24.926277+00:00"
+      "squad_checked_at": "2026-12-19T09:49:15.131783+00:00"
     }
   ],
   "live_state": {
@@ -241,7 +241,7 @@
     "last_updated": "2026-12-19T09:21:18.654292+00:00",
     "source": "Cricbuzz public match-centre scorecard 167467"
   },
-  "cricsheet_history_checked_at": "2026-12-19T09:45:49.813138+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T09:49:42.070306+00:00",
   "archive_previous_target": {
     "target_match": {
       "team_1": "MI Emirates",
@@ -5771,7 +5771,7 @@
   },
   "research_refresh": {
     "target_match_key": "Sydney Thunder|Sydney Sixers|2026-12-19",
-    "refreshed_at": "2026-12-19T09:46:28.873929+00:00"
+    "refreshed_at": "2026-12-19T09:50:23.045942+00:00"
   },
   "sections_refresh_source": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
   "fenstats_venue_version": 3,
@@ -6016,34 +6016,34 @@
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
   "espncricinfo_direct_failures": {
-    "David Warner": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/219889.html?\" on this server.<p>\\nReference #18.63dd717.1797673580.7db93ba\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673580.7db93ba</p>\\n</body>\\n</html>'.",
+    "James Bazley": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/709675.html?\" on this server.<p>\\nReference #18.93dd717.1797673815.d17f6b8\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673815.d17f6b8</p>\\n</body>\\n</html>'.",
+    "Cameron Bancroft": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/501011.html?\" on this server.<p>\\nReference #18.93dd717.1797673815.d17f6b9\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673815.d17f6b9</p>\\n</body>\\n</html>'.",
+    "David Warner": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/219889.html?\" on this server.<p>\\nReference #18.63dd717.1797673815.7dbfda4\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673815.7dbfda4</p>\\n</body>\\n</html>'.",
     "Tom Andrews": "Statsguru player search did not return one unambiguous name/initials ID for Tom Andrews.",
-    "Cameron Bancroft": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/501011.html?\" on this server.<p>\\nReference #18.63dd717.1797673580.7db93c0\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673580.7db93c0</p>\\n</body>\\n</html>'.",
-    "James Bazley": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/709675.html?\" on this server.<p>\\nReference #18.63dd717.1797673580.7db93c2\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673580.7db93c2</p>\\n</body>\\n</html>'.",
-    "Hugo Burdon": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292752.html?\" on this server.<p>\\nReference #18.93dd717.1797673581.d178dff\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673581.d178dff</p>\\n</body>\\n</html>'.",
-    "Trent Boult": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/277912.html?\" on this server.<p>\\nReference #18.93dd717.1797673581.d178e0f\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673581.d178e0f</p>\\n</body>\\n</html>'.",
-    "Lockie Ferguson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/493773.html?\" on this server.<p>\\nReference #18.71c84d17.1797673581.8f19a58\\n</p><p>https://errors.edgesuite.net/18.71c84d17.1797673581.8f19a58</p>\\n</body>\\n</html>'.",
-    "Sam Billings": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/297628.html?\" on this server.<p>\\nReference #18.93dd717.1797673581.d178e29\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673581.d178e29</p>\\n</body>\\n</html>'.",
-    "Matthew Gilkes": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1081730.html?\" on this server.<p>\\nReference #18.63dd717.1797673582.7db954e\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673582.7db954e</p>\\n</body>\\n</html>'.",
+    "Sam Billings": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/297628.html?\" on this server.<p>\\nReference #18.93dd717.1797673816.d17f6ef\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673816.d17f6ef</p>\\n</body>\\n</html>'.",
+    "Trent Boult": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/277912.html?\" on this server.<p>\\nReference #18.93dd717.1797673816.d17f6ff\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673816.d17f6ff</p>\\n</body>\\n</html>'.",
+    "Lockie Ferguson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/493773.html?\" on this server.<p>\\nReference #18.93dd717.1797673816.d17f710\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673816.d17f710</p>\\n</body>\\n</html>'.",
+    "Hugo Burdon": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292752.html?\" on this server.<p>\\nReference #18.63dd717.1797673816.7dbfe13\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673816.7dbfe13</p>\\n</body>\\n</html>'.",
+    "Matthew Gilkes": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1081730.html?\" on this server.<p>\\nReference #18.93dd717.1797673817.d17f730\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673817.d17f730</p>\\n</body>\\n</html>'.",
     "Chris Green": "Statsguru player search did not return one unambiguous name/initials ID for Chris Green.",
-    "Sam Konstas": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1393951.html?\" on this server.<p>\\nReference #18.63dd717.1797673582.7db9560\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673582.7db9560</p>\\n</body>\\n</html>'.",
-    "Nic Maddinson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/333780.html?\" on this server.<p>\\nReference #18.63dd717.1797673582.7db9571\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673582.7db9571</p>\\n</body>\\n</html>'.",
-    "Daniel Sams": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/826901.html?\" on this server.<p>\\nReference #18.93dd717.1797673583.d178f33\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673583.d178f33</p>\\n</body>\\n</html>'.",
-    "Tanveer Sangha": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1170471.html?\" on this server.<p>\\nReference #18.63dd717.1797673583.7db95d2\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673583.7db95d2</p>\\n</body>\\n</html>'.",
-    "Jack Edwards": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1088610.html?\" on this server.<p>\\nReference #18.63dd717.1797673583.7db95d4\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673583.7db95d4</p>\\n</body>\\n</html>'.",
-    "Sean Abbott": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/398666.html?\" on this server.<p>\\nReference #18.93dd717.1797673583.d178f4e\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673583.d178f4e</p>\\n</body>\\n</html>'.",
-    "Joel Davies": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1295851.html?\" on this server.<p>\\nReference #18.93dd717.1797673584.d178fe8\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673584.d178fe8</p>\\n</body>\\n</html>'.",
-    "Ollie Davies": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1076377.html?\" on this server.<p>\\nReference #18.63dd717.1797673584.7db963f\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673584.7db963f</p>\\n</body>\\n</html>'.",
-    "Ben Dwarshuis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/679567.html?\" on this server.<p>\\nReference #18.93dd717.1797673584.d178ff2\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673584.d178ff2</p>\\n</body>\\n</html>'.",
+    "Sam Konstas": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1393951.html?\" on this server.<p>\\nReference #18.63dd717.1797673817.7dbfe6b\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673817.7dbfe6b</p>\\n</body>\\n</html>'.",
+    "Nic Maddinson": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/333780.html?\" on this server.<p>\\nReference #18.93dd717.1797673817.d17f762\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673817.d17f762</p>\\n</body>\\n</html>'.",
+    "Daniel Sams": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/826901.html?\" on this server.<p>\\nReference #18.93dd717.1797673818.d17f76e\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673818.d17f76e</p>\\n</body>\\n</html>'.",
+    "Tanveer Sangha": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1170471.html?\" on this server.<p>\\nReference #18.93dd717.1797673818.d17f789\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673818.d17f789</p>\\n</body>\\n</html>'.",
+    "Jafer Chohan": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1152986.html?\" on this server.<p>\\nReference #18.63dd717.1797673818.7dbfee7\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673818.7dbfee7</p>\\n</body>\\n</html>'.",
+    "Sean Abbott": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/398666.html?\" on this server.<p>\\nReference #18.63dd717.1797673818.7dbfee9\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673818.7dbfee9</p>\\n</body>\\n</html>'.",
+    "Jack Edwards": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1088610.html?\" on this server.<p>\\nReference #18.63dd717.1797673818.7dbfeea\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673818.7dbfeea</p>\\n</body>\\n</html>'.",
+    "Joel Davies": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1295851.html?\" on this server.<p>\\nReference #18.63dd717.1797673819.7dbff83\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673819.7dbff83</p>\\n</body>\\n</html>'.",
+    "Ben Dwarshuis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/679567.html?\" on this server.<p>\\nReference #18.63dd717.1797673819.7dbff8a\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673819.7dbff8a</p>\\n</body>\\n</html>'.",
+    "Ollie Davies": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1076377.html?\" on this server.<p>\\nReference #18.63dd717.1797673819.7dbff92\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673819.7dbff92</p>\\n</body>\\n</html>'.",
+    "Fergus O'Neill": "HTTP Error 429: Too Many Requests",
     "Bryce Jackson": "HTTP Error 429: Too Many Requests",
-    "Fergus O'Neill": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1304286.html?\" on this server.<p>\\nReference #18.63dd717.1797673585.7db96c9\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673585.7db96c9</p>\\n</body>\\n</html>'.",
-    "Hayden Kerr": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1163855.html?\" on this server.<p>\\nReference #18.63dd717.1797673585.7db96d0\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797673585.7db96d0</p>\\n</body>\\n</html>'.",
-    "Jake Scott": "HTTP Error 429: Too Many Requests",
-    "Tim Seifert": "HTTP Error 429: Too Many Requests",
     "Josh Philippe": "HTTP Error 429: Too Many Requests",
+    "Hayden Kerr": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1163855.html?\" on this server.<p>\\nReference #18.93dd717.1797673820.d17f830\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673820.d17f830</p>\\n</body>\\n</html>'.",
+    "Jake Scott": "HTTP Error 429: Too Many Requests",
     "Lachy Shaw": "HTTP Error 429: Too Many Requests",
-    "Jordan Silk": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/437669.html?\" on this server.<p>\\nReference #18.93dd717.1797673586.d17919c\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673586.d17919c</p>\\n</body>\\n</html>'.",
-    "Jafer Chohan": "HTTP Error 429: Too Many Requests"
+    "Jordan Silk": "HTTP Error 429: Too Many Requests",
+    "Tim Seifert": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/625964.html?\" on this server.<p>\\nReference #18.93dd717.1797673821.d17f895\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797673821.d17f895</p>\\n</body>\\n</html>'."
   },
   "target_match": {
     "team_1": "Sydney Thunder",
@@ -6060,7 +6060,7 @@
     ],
     "cricbuzz_series_id": 12048
   },
-  "fenstats_venue_checked_at": "2026-12-19T09:46:28.807469+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T09:50:22.979003+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "player_history_sources": {
     "Tom Moores": "Cricbuzz scorecards; ten most recent completed appearances before target match date"
@@ -6070,7 +6070,7 @@
     "status": "blocked",
     "reason": "Awaiting official XIs and fully validated fixture-specific research."
   },
-  "espncricinfo_direct_checked_at": "2026-12-19T09:46:27.571723+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T09:50:21.750907+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
   "venue_last_10_dedup_note": {
     "removed_duplicate_rows": 3,
@@ -6101,9 +6101,9 @@
     "source": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_squad",
     "fixture_key": "Sydney Thunder|Sydney Sixers|2026-12-19",
-    "checked_at": "2026-12-19T09:45:24.926281+00:00",
+    "checked_at": "2026-12-19T09:49:15.131788+00:00",
     "note": "These are full squads from the Cricket Australia match preview, not official playing XIs."
   },
   "team_last_5_source": "Cricsheet all_json.zip male T20/T20I archives",
-  "team_last_5_checked_at": "2026-12-19T09:46:18.712207+00:00"
+  "team_last_5_checked_at": "2026-12-19T09:50:13.353496+00:00"
 }
