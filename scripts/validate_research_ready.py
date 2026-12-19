@@ -83,8 +83,7 @@ def main():
                 bowling = record.get("bowling")
                 if not (isinstance(batting, dict) and batting and isinstance(bowling, dict) and bowling):
                     raise SystemExit(
-                        f"Report blocked: {player['name']} match {match_id} lacks populated batting AND bowling statistics; "
-                        "empty blocks are not complete research."
+                        f"Report blocked: {player['name']} match {match_id} lacks batting/bowling figures or an explicit did-not-bat/did-not-bowl status."
                     )
             # A verified debutant may legitimately have no scorecard history.
             # Empty batting/bowling innings must not be silently converted to 0.
