@@ -69,8 +69,38 @@ def main():
     git("config","user.name","github-actions[bot]")
     git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
     git("commit","-m","Persist sourced cricket research refresh [skip ci]")
-    git("push","origin",f"HEAD:refs/heads/{branch}")
-    print(f"Persisted research updates to {branch} without changing the checked-out code.")
+
+    # A human/code commit can land after the first fetch but before this push.
+    # Retry by merging JSON against the newest remote branch, then recreate the
+    # persistence commit on top of that remote tip. This avoids losing either
+    # the collector output or concurrent fixture/code metadata changes.
+    merge_base = base
+    merge_local = json.loads(DATA.read_text(encoding="utf-8"))
+    for push_attempt in range(1, 6):
+        try:
+            git("push","origin",f"HEAD:refs/heads/{branch}")
+            print(f"Persisted sourced research updates to {branch}.")
+            return
+        except subprocess.CalledProcessError:
+            if push_attempt == 5:
+                raise
+            print(f"Research-data push raced with another branch update (attempt {push_attempt}/5); merging latest remote state.")
+            git("fetch","origin",branch)
+            remote_text=git("show",f"origin/{branch}:data/research.json",capture=True).stdout
+            latest_remote=json.loads(remote_text)
+            merged=merge(merge_base,merge_local,latest_remote)
+            git("reset","--soft",f"origin/{branch}")
+            DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+            git("add","data/research.json")
+            check=subprocess.run(["git","diff","--cached","--quiet"])
+            if check.returncode==0:
+                print("Latest remote branch already contains all merged research changes.")
+                return
+            if check.returncode not in (0,1):
+                raise RuntimeError("Could not inspect merged research changes before retrying push.")
+            git("commit","-m","Persist sourced cricket research refresh [skip ci]")
+            merge_base=latest_remote
+            merge_local=merged
 
 if __name__=="__main__":
     try: main()
