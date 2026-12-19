@@ -28,17 +28,43 @@ def main():
     if expected != ["Perth Scorchers", "Hobart Hurricanes"] or str(match.get("date") or "") != "2026-12-20" or str(match.get("format") or "").upper() != "T20":
         raise SystemExit("BBL match-squad data does not match the saved target fixture; refusing to populate.")
     now = datetime.now(timezone.utc).isoformat()
+    # Preserve research already collected for the same named players. The old
+    # implementation rebuilt every player with an empty recent_matches list,
+    # silently erasing Cricsheet/Statsguru work on every workflow run.
+    prior_teams = {
+        str(team.get("name") or ""): team
+        for team in data.get("teams", [])
+        if isinstance(team, dict)
+    }
     teams = []
     for name in expected:
         names = SQUADS.get(name)
         if not names:
             raise SystemExit("No published match squad available for " + name)
-        players = [
-            {"name": player, "role": "Unspecified", "recent_matches": [],
-             "history_required_records": 10, "squad_source": SOURCE}
-            for player in names
-        ]
-        teams.append({"name": name, "players": players, "squad_source": SOURCE, "squad_checked_at": now})
+        prior_team = prior_teams.get(name, {})
+        prior_players = {
+            " ".join(str(player.get("name") or "").casefold().split()): player
+            for player in prior_team.get("players", [])
+            if isinstance(player, dict) and player.get("name")
+        }
+        players = []
+        for player_name in names:
+            prior = prior_players.get(" ".join(player_name.casefold().split()), {})
+            players.append({
+                **prior,
+                "name": player_name,
+                "role": prior.get("role") or "Unspecified",
+                "recent_matches": prior.get("recent_matches") or [],
+                "history_required_records": int(prior.get("history_required_records", 10)),
+                "squad_source": SOURCE,
+            })
+        teams.append({
+            **prior_team,
+            "name": name,
+            "players": players,
+            "squad_source": SOURCE,
+            "squad_checked_at": now,
+        })
     key = "|".join(expected + [str(match.get("date") or "")])
     data["teams"] = teams
     data["squad_source"] = {
