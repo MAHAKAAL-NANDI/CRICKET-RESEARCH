@@ -1,62 +1,205 @@
 {
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "research_refresh": {
-    "refreshed_at": "2026-12-19T16:27:45.143996+00:00",
-    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20"
-  },
-  "target_match": {
-    "team_1": "Perth Scorchers",
-    "team_2": "Hobart Hurricanes",
-    "date": "2026-12-20",
-    "time": "13:45 IST",
-    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
-    "competition": "Big Bash League 2026-27 — 7th Match",
-    "format": "T20",
-    "cricbuzz_match_id": "167471",
-    "cricbuzz_series_id": "12731",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167471/prs-vs-hbh-7th-match-big-bash-league-2026-27",
-      "https://www.hobarthurricanes.com.au/matches",
-      "https://www.cricbuzz.com/cricket-series/12731/sun-20-dec-2026/matches"
-    ]
-  },
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
-  "espncricinfo_direct_version": 12,
+  "ground_stats": {},
   "report_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "sent_at": null,
     "status": "pending"
   },
-  "image_preview_delivery": {
+  "h2h_last_5": [
+    {
+      "date": "2026-01-01",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "229/3 (20.0) vs 189/9 (20.0)",
+      "result": "Perth Scorchers won by 40 runs",
+      "venue": "Bellerive Oval, Hobart",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493256"
+    },
+    {
+      "date": "2025-12-26",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "150/8 (20.0) vs 153/7 (19.3)",
+      "result": "Hobart Hurricanes won by 4 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493249"
+    },
+    {
+      "date": "2024-12-21",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "155/6 (20.0) vs 156/2 (19.2)",
+      "result": "Hobart Hurricanes won by 8 wickets",
+      "venue": "Bellerive Oval, Hobart",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443063"
+    },
+    {
+      "date": "2023-12-20",
+      "teams": "Hobart Hurricanes vs Perth Scorchers",
+      "score": "172/8 (20.0) vs 173/1 (16.1)",
+      "result": "Perth Scorchers won by 9 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1386102"
+    },
+    {
+      "date": "2023-01-18",
+      "teams": "Hobart Hurricanes vs Perth Scorchers",
+      "score": "146/9 (20.0) vs 147/3 (17.3)",
+      "result": "Perth Scorchers won by 7 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324669"
+    }
+  ],
+  "fenstats_venue_status": "unavailable",
+  "official_playing_xi": {
+    "status": "pending",
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "report_stage": "squad_preview",
-    "sent_at": "2026-12-19T16:27:50.739730+00:00",
-    "status": "telegram_preview_confirmed",
-    "telegram_message_id": 61,
-    "payload_sha256": "07ec47bfe56b16328ec2673a05daa1c5addf137bfa1827b49e68f03e2f9f0fe3",
-    "workflow_run_id": "50510849567"
+    "source": null,
+    "teams": {},
+    "retrieval_provider": null
   },
-  "cricsheet_history_checked_at": "2026-12-19T16:25:14.425057+00:00",
-  "espncricinfo_direct_failures": {
-    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.8ef23517.1797697347.7f3cdf27\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797697347.7f3cdf27</p>\\n</body>\\n</html>'.",
-    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.8ef23517.1797697348.7f3cea2d\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797697348.7f3cea2d</p>\\n</body>\\n</html>'.",
-    "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
-    "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
-    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.8ff23517.1797697348.5416d269\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797697348.5416d269</p>\\n</body>\\n</html>'.",
-    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.8ff23517.1797697347.5416c79c\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797697347.5416c79c</p>\\n</body>\\n</html>'."
+  "squad_source": {
+    "checked_at": "2026-12-19T16:28:14.503807+00:00",
+    "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "status": "published_match_squads",
+    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
-  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "same_ground_last_5_source": null,
   "sections_refresh_source": {},
-  "fenstats_venue_checked_at": "2026-12-19T16:27:45.094326+00:00",
-  "venue_last_10_dedup_note": "Exact-ground records filtered to Perth Stadium for the target BBL T20 fixture.",
+  "espncricinfo_direct_checked_at": "2026-12-19T16:22:28.651078+00:00",
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-match-facts/167471/prs-vs-hbh-7th-match-big-bash-league-2026-27",
+    "official_league_results": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "head_to_head_and_team_form": "https://cricsheet.org/downloads/all_json.zip",
+    "venue_cross_check": "https://cricsheet.org/downloads/all_json.zip",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/all_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "notes": "Fixture-specific BBL 2026-27 research. Cricsheet supplies historical T20 ball-by-ball records; Cricket Australia preview supplies published match squads only. Official playing XI must be separately confirmed from a first-party match announcement. No ILT20 or unrelated-fixture data is valid for this report."
+  },
+  "venue_last_10_matches": [
+    {
+      "date": "2026-01-25",
+      "teams": "Sydney Sixers vs Perth Scorchers",
+      "score": "132/10 (20.0) vs 133/4 (17.3)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493281"
+    },
+    {
+      "date": "2026-01-20",
+      "teams": "Perth Scorchers vs Sydney Sixers",
+      "score": "147/9 (20.0) vs 99/10 (15.0)",
+      "result": "Perth Scorchers won by 48 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493278"
+    },
+    {
+      "date": "2026-01-17",
+      "teams": "Melbourne Stars vs Perth Scorchers",
+      "score": "130/10 (18.2) vs 134/4 (16.5)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493276"
+    },
+    {
+      "date": "2026-01-07",
+      "teams": "Perth Scorchers vs Melbourne Renegades",
+      "score": "127/10 (19.2) vs 130/6 (20.0)",
+      "result": "Melbourne Renegades won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493263"
+    },
+    {
+      "date": "2026-01-04",
+      "teams": "Perth Scorchers vs Adelaide Strikers",
+      "score": "153/8 (20.0) vs 120/10 (18.1)",
+      "result": "Perth Scorchers won by 33 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493260"
+    },
+    {
+      "date": "2025-12-26",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "150/8 (20.0) vs 153/7 (19.3)",
+      "result": "Hobart Hurricanes won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493249"
+    },
+    {
+      "date": "2025-12-14",
+      "teams": "Sydney Sixers vs Perth Scorchers",
+      "score": "113/5 (11.0) vs 117/5 (10.1)",
+      "result": "Perth Scorchers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493238"
+    },
+    {
+      "date": "2025-01-18",
+      "teams": "Adelaide Strikers vs Perth Scorchers",
+      "score": "161/10 (19.1) vs 163/5 (16.2)",
+      "result": "Perth Scorchers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443095"
+    },
+    {
+      "date": "2025-01-07",
+      "teams": "Perth Scorchers vs Melbourne Renegades",
+      "score": "147/8 (20.0) vs 150/6 (19.4)",
+      "result": "Melbourne Renegades won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443082"
+    },
+    {
+      "date": "2025-01-03",
+      "teams": "Perth Scorchers vs Sydney Thunder",
+      "score": "177/4 (20.0) vs 179/6 (20.0)",
+      "result": "Sydney Thunder won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443078"
+    }
+  ],
   "team_last_5": {
     "South Africa Women": [
       {
@@ -287,174 +430,17 @@
       }
     ]
   },
-  "tigzig_odi_version": 1,
-  "research_source_map": {},
-  "tigzig_odi_records_added": 0,
-  "official_playing_xi": {
-    "status": "pending",
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
+  "image_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "source": null,
-    "teams": {},
-    "retrieval_provider": null
+    "sent_at": null,
+    "status": "pending"
   },
-  "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048
-  },
-  "live_state": {
-    "dismissed_players": [
-      "Azmatullah Omarzai",
-      "Cameron Bancroft",
-      "David Miller",
-      "David Warner",
-      "Harmanpreet Kaur",
-      "Heinrich Klaasen",
-      "Ibrahim Zadran",
-      "Pratika Rawal",
-      "Rahmanullah Gurbaz",
-      "Sagar Kalyan",
-      "Sam Konstas",
-      "Shafali Verma",
-      "Smriti Mandhana"
-    ],
-    "last_updated": "2026-12-19T13:25:32.073975+00:00",
-    "source": "Cricbuzz public match-centre scorecard 169760"
-  },
-  "venue_last_10_matches": [
-    {
-      "date": "2026-01-25",
-      "teams": "Sydney Sixers vs Perth Scorchers",
-      "score": "132/10 (20.0) vs 133/4 (17.3)",
-      "result": "Perth Scorchers won by 6 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493281"
-    },
-    {
-      "date": "2026-01-20",
-      "teams": "Perth Scorchers vs Sydney Sixers",
-      "score": "147/9 (20.0) vs 99/10 (15.0)",
-      "result": "Perth Scorchers won by 48 runs",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493278"
-    },
-    {
-      "date": "2026-01-17",
-      "teams": "Melbourne Stars vs Perth Scorchers",
-      "score": "130/10 (18.2) vs 134/4 (16.5)",
-      "result": "Perth Scorchers won by 6 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493276"
-    },
-    {
-      "date": "2026-01-07",
-      "teams": "Perth Scorchers vs Melbourne Renegades",
-      "score": "127/10 (19.2) vs 130/6 (20.0)",
-      "result": "Melbourne Renegades won by 4 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493263"
-    },
-    {
-      "date": "2026-01-04",
-      "teams": "Perth Scorchers vs Adelaide Strikers",
-      "score": "153/8 (20.0) vs 120/10 (18.1)",
-      "result": "Perth Scorchers won by 33 runs",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493260"
-    },
-    {
-      "date": "2025-12-26",
-      "teams": "Perth Scorchers vs Hobart Hurricanes",
-      "score": "150/8 (20.0) vs 153/7 (19.3)",
-      "result": "Hobart Hurricanes won by 4 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493249"
-    },
-    {
-      "date": "2025-12-14",
-      "teams": "Sydney Sixers vs Perth Scorchers",
-      "score": "113/5 (11.0) vs 117/5 (10.1)",
-      "result": "Perth Scorchers won by 5 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493238"
-    },
-    {
-      "date": "2025-01-18",
-      "teams": "Adelaide Strikers vs Perth Scorchers",
-      "score": "161/10 (19.1) vs 163/5 (16.2)",
-      "result": "Perth Scorchers won by 5 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1443095"
-    },
-    {
-      "date": "2025-01-07",
-      "teams": "Perth Scorchers vs Melbourne Renegades",
-      "score": "147/8 (20.0) vs 150/6 (19.4)",
-      "result": "Melbourne Renegades won by 4 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1443082"
-    },
-    {
-      "date": "2025-01-03",
-      "teams": "Perth Scorchers vs Sydney Thunder",
-      "score": "177/4 (20.0) vs 179/6 (20.0)",
-      "result": "Sydney Thunder won by 4 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Perth Stadium",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1443078"
-    }
-  ],
-  "player_history_sources": {},
-  "cricsheet_archives_checked": 1,
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-match-facts/167471/prs-vs-hbh-7th-match-big-bash-league-2026-27",
-    "official_league_results": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "head_to_head_and_team_form": "https://cricsheet.org/downloads/all_json.zip",
-    "venue_cross_check": "https://cricsheet.org/downloads/all_json.zip",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/all_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "notes": "Fixture-specific BBL 2026-27 research. Cricsheet supplies historical T20 ball-by-ball records; Cricket Australia preview supplies published match squads only. Official playing XI must be separately confirmed from a first-party match announcement. No ILT20 or unrelated-fixture data is valid for this report."
-  },
+  "tigzig_odi_version": 1,
+  "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "research_source_map": {},
+  "fenstats_venue_checked_at": "2026-12-19T16:28:50.225998+00:00",
   "same_ground_last_5": {
     "verified": true,
     "source": "Cricsheet exact-ground T20 ball-by-ball archives",
@@ -602,71 +588,9 @@
       ]
     }
   },
-  "fenstats_venue_version": 3,
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
-  "prematch_alert": {
-    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "status": "pending"
-  },
-  "h2h_last_5": [
-    {
-      "date": "2026-01-01",
-      "teams": "Perth Scorchers vs Hobart Hurricanes",
-      "score": "229/3 (20.0) vs 189/9 (20.0)",
-      "result": "Perth Scorchers won by 40 runs",
-      "venue": "Bellerive Oval, Hobart",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493256"
-    },
-    {
-      "date": "2025-12-26",
-      "teams": "Perth Scorchers vs Hobart Hurricanes",
-      "score": "150/8 (20.0) vs 153/7 (19.3)",
-      "result": "Hobart Hurricanes won by 4 wickets",
-      "venue": "Perth Stadium",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493249"
-    },
-    {
-      "date": "2024-12-21",
-      "teams": "Perth Scorchers vs Hobart Hurricanes",
-      "score": "155/6 (20.0) vs 156/2 (19.2)",
-      "result": "Hobart Hurricanes won by 8 wickets",
-      "venue": "Bellerive Oval, Hobart",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1443063"
-    },
-    {
-      "date": "2023-12-20",
-      "teams": "Hobart Hurricanes vs Perth Scorchers",
-      "score": "172/8 (20.0) vs 173/1 (16.1)",
-      "result": "Perth Scorchers won by 9 wickets",
-      "venue": "Perth Stadium",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1386102"
-    },
-    {
-      "date": "2023-01-18",
-      "teams": "Hobart Hurricanes vs Perth Scorchers",
-      "score": "146/9 (20.0) vs 147/3 (17.3)",
-      "result": "Perth Scorchers won by 7 wickets",
-      "venue": "Perth Stadium",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1324669"
-    }
-  ],
-  "ground_stats": {},
-  "team_last_5_checked_at": "2026-12-19T16:27:14.316440+00:00",
+  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
+  "team_last_5_checked_at": "2026-12-19T16:28:37.130512+00:00",
+  "espncricinfo_direct_success_count": 0,
   "teams": [
     {
       "name": "Perth Scorchers",
@@ -3362,7 +3286,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:26:53.234061+00:00"
+      "squad_checked_at": "2026-12-19T16:28:14.503807+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -6294,24 +6218,100 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:26:53.234061+00:00"
+      "squad_checked_at": "2026-12-19T16:28:14.503807+00:00"
     }
   ],
-  "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-19T16:22:28.651078+00:00",
-  "fenstats_venue_status": "unavailable",
-  "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
-  "image_delivery": {
+  "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
+  "cricsheet_history_checked_at": "2026-12-19T16:25:14.425057+00:00",
+  "tigzig_odi_records_added": 0,
+  "fenstats_venue_version": 3,
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048
+  },
+  "cricsheet_history_version": 8,
+  "prematch_alert": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "sent_at": null,
     "status": "pending"
   },
-  "squad_source": {
-    "status": "published_match_squads",
-    "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "checked_at": "2026-12-19T16:26:53.234061+00:00",
-    "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
+  "same_ground_last_5_source": null,
+  "research_refresh": {
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "refreshed_at": "2026-12-19T16:28:50.276065+00:00"
   },
-  "cricsheet_history_version": 8
+  "cricsheet_archives_checked": 1,
+  "espncricinfo_direct_failures": {
+    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.8ef23517.1797697347.7f3cdf27\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797697347.7f3cdf27</p>\\n</body>\\n</html>'.",
+    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.8ef23517.1797697348.7f3cea2d\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797697348.7f3cea2d</p>\\n</body>\\n</html>'.",
+    "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
+    "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
+    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.8ff23517.1797697348.5416d269\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797697348.5416d269</p>\\n</body>\\n</html>'.",
+    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.8ff23517.1797697347.5416c79c\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797697347.5416c79c</p>\\n</body>\\n</html>'."
+  },
+  "image_preview_delivery": {
+    "payload_sha256": "07ec47bfe56b16328ec2673a05daa1c5addf137bfa1827b49e68f03e2f9f0fe3",
+    "workflow_run_id": "50510849567",
+    "status": "telegram_preview_confirmed",
+    "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
+    "sent_at": "2026-12-19T16:27:50.739730+00:00",
+    "telegram_message_id": 61,
+    "report_stage": "squad_preview"
+  },
+  "target_match": {
+    "team_1": "Perth Scorchers",
+    "team_2": "Hobart Hurricanes",
+    "date": "2026-12-20",
+    "time": "13:45 IST",
+    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
+    "competition": "Big Bash League 2026-27 — 7th Match",
+    "format": "T20",
+    "cricbuzz_match_id": "167471",
+    "cricbuzz_series_id": "12731",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167471/prs-vs-hbh-7th-match-big-bash-league-2026-27",
+      "https://www.hobarthurricanes.com.au/matches",
+      "https://www.cricbuzz.com/cricket-series/12731/sun-20-dec-2026/matches"
+    ]
+  },
+  "venue_last_10_dedup_note": "Exact-ground records filtered to Perth Stadium for the target BBL T20 fixture.",
+  "player_history_sources": {},
+  "espncricinfo_direct_version": 12,
+  "live_state": {
+    "dismissed_players": [
+      "Azmatullah Omarzai",
+      "Cameron Bancroft",
+      "David Miller",
+      "David Warner",
+      "Harmanpreet Kaur",
+      "Heinrich Klaasen",
+      "Ibrahim Zadran",
+      "Pratika Rawal",
+      "Rahmanullah Gurbaz",
+      "Sagar Kalyan",
+      "Sam Konstas",
+      "Shafali Verma",
+      "Smriti Mandhana"
+    ],
+    "last_updated": "2026-12-19T13:25:32.073975+00:00",
+    "source": "Cricbuzz public match-centre scorecard 169760"
+  },
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  }
 }
