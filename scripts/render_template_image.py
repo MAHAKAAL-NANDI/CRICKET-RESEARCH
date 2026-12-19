@@ -33,30 +33,32 @@ else:
         team["players"]=[by_name[player_key(n)] for n in xi_names]
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
-im=Image.new("RGB",(W,H),"#eef4f9"); d=ImageDraw.Draw(im)
+# Render at 2x native resolution for crisp Telegram zoom and A3 printing.
+SCALE=2
+im=Image.new("RGB",(W*SCALE,H*SCALE),"#eef4f9"); d=ImageDraw.Draw(im)
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY="#102e55"; TEAL="#1681a8"; GREEN="#16a085"; RED="#e65353"; WHITE="#ffffff"; INK="#172b43"; EDGE="#b8cbd9"; PALE="#f4f8fc"; LIGHT="#e6eef6"
 def font(n,b=False):
-    try:return ImageFont.truetype(FB if b else F,n)
+    try:return ImageFont.truetype(FB if b else F,n*SCALE)
     except:return ImageFont.load_default()
 def txt(x,y,s,n=10,b=False,c=INK,anchor="mm"):
-    d.text((x,y),str(s or ""),font=font(n,b),fill=c,anchor=anchor)
+    d.text((x*SCALE,y*SCALE),str(s or ""),font=font(n,b),fill=c,anchor=anchor)
 def fit(x,y,s,w,n=10,b=False,c=INK,anchor="mm",mn=6):
     s=str(s or "")
-    while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w:n-=1
+    while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w*SCALE:n-=1
     txt(x,y,s,n,b,c,anchor)
 def panel(x,y,w,h):
-    d.rounded_rectangle((x,y,x+w,y+h),radius=10,fill=WHITE,outline=EDGE,width=1)
+    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=10*SCALE,fill=WHITE,outline=EDGE,width=SCALE)
 def bar(x,y,w,h,s,c=NAVY,n=13):
-    d.rounded_rectangle((x,y,x+w,y+h),radius=7,fill=c)
-    d.rectangle((x,y+h//2,x+w,y+h),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,WHITE)
+    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=7*SCALE,fill=c)
+    d.rectangle((x*SCALE,(y+h//2)*SCALE,(x+w)*SCALE,(y+h)*SCALE),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,WHITE)
 def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center"):
-    d.rectangle((x,y,x+w,y+h),fill=bg,outline=EDGE,width=1)
+    d.rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),fill=bg,outline=EDGE,width=SCALE)
     anchor="mm" if align=="center" else "lm"; xx=x+w/2 if align=="center" else x+3
     fit(xx,y+h/2,s,w-5,n,b,c,anchor,5)
 def pill(x,y,w,h,s):
     col=GREEN if s=="W" else RED if s=="L" else "#778899"
-    d.rounded_rectangle((x,y,x+w,y+h),radius=5,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
+    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=5*SCALE,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
 def norm(s):return " ".join(str(s or "").casefold().split())
 def win(result,team):
     r=str(result or "")
@@ -190,7 +192,7 @@ def players(team,x,y,h,headcolor):
         for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
             cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
             for j in range(11):
-                value=kind(records[j]) if j<min(11,len(records)) else ""
+                value=(kind(records[j]) or "—") if j<min(11,len(records)) else ("N/R" if j>=len(records) else "—")
                 cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
         yy+=rh*2
     # blank bottom whitespace keeps panels balanced and visual reference-like.
