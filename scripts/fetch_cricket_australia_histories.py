@@ -87,11 +87,11 @@ def parse(f,card,wanted,target_date):
         for raw in inn.get("batsmen") or inn.get("batting") or []:
             p,stats=batting(raw,player_names); k=norm(p)
             if k in wanted and stats:
-                e=found.setdefault(k,{"batting":{},"bowling":{},"team_id":bt}); e["team_id"]=bt or e["team_id"]; e["batting"].update({a:b for a,b in stats.items() if b not in (None,"")})
+                e=found.setdefault(k,{"batting":{},"bowling":{},"team_id":bt}); e["team_id"]=bt or e["team_id"]; e["batting"].pop("status",None); e["batting"].update({a:b for a,b in stats.items() if b not in (None,"")})
         for raw in inn.get("bowlers") or inn.get("bowling") or []:
             p,stats=bowling(raw,player_names); k=norm(p)
             if k in wanted and stats:
-                e=found.setdefault(k,{"batting":{},"bowling":{},"team_id":bw}); e["team_id"]=e["team_id"] or bw; e["bowling"].update({a:b for a,b in stats.items() if b not in (None,"")})
+                e=found.setdefault(k,{"batting":{},"bowling":{},"team_id":bw}); e["team_id"]=e["team_id"] or bw; e["bowling"].pop("status",None); e["bowling"].update({a:b for a,b in stats.items() if b not in (None,"")})
     out={}
     for k,e in found.items():
         other=[tid for tid in names if tid!=str(e.get("team_id") or "")]
