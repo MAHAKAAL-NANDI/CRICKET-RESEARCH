@@ -131,7 +131,10 @@ jobs:
         run: python scripts/fetch_cricsheet_histories.py
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
-        run: python scripts/fetch_team_last_5_cricsheet.py
+        run: |
+          if ! python scripts/fetch_team_last_5_cricsheet.py; then
+            echo "::warning::Cricsheet team-form archive unavailable; continuing to independent research collectors. Missing records remain blocked by strict readiness validation."
+          fi
       - name: Fill incomplete women's ODI player histories from TigZig SQL API
         if: steps.refresh.outputs.refresh == 'true'
         run: |
