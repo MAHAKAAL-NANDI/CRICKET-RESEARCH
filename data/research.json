@@ -326,13 +326,13 @@
     "refreshed_at": "2026-12-19T16:38:54.810002+00:00"
   },
   "image_preview_delivery": {
-    "workflow_run_id": "50511867268",
-    "payload_sha256": "d7407dec964075fbe52078db497521c23bffc617c3ffe64e65f8c5b4facee9d6",
-    "telegram_message_id": 66,
-    "sent_at": "2026-12-19T16:37:19.613682+00:00",
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "report_stage": "squad_preview",
-    "status": "telegram_preview_confirmed"
+    "sent_at": "2026-12-19T16:39:01.688103+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 67,
+    "payload_sha256": "d7407dec964075fbe52078db497521c23bffc617c3ffe64e65f8c5b4facee9d6",
+    "workflow_run_id": "50511969459"
   },
   "image_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
