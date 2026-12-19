@@ -134,6 +134,18 @@ def merge(player,incoming):
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8")); target=data.get("target_match") or {}; target_date=str(target.get("date") or "")
     if not target_date: raise SystemExit("Target fixture date missing.")
+    target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
+    last_key=str(data.get("cricket_australia_player_history_target_key") or "")
+    last_check=data.get("cricket_australia_player_history_checked_at")
+    if data.get("cricket_australia_player_history_version")==1 and last_key==target_key and last_check:
+        try:
+            checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
+            if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc)-checked < timedelta(hours=6):
+                print("Cricket Australia player scorecards are in the six-hour retry window for this fixture.")
+                return 0
+        except ValueError:
+            pass
     wanted={}; players={}
     for team in data.get("teams",[])[:2]:
         for p in team.get("players",[]):
