@@ -20,15 +20,15 @@
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
   "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-match-facts/167471/prs-vs-hbh-7th-match-big-bash-league-2026-27",
+    "official_league_results": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "head_to_head_and_team_form": "https://cricsheet.org/downloads/all_json.zip",
+    "venue_cross_check": "https://cricsheet.org/downloads/all_json.zip",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/all_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "notes": "Fixture-specific BBL 2026-27 research. Cricsheet supplies historical T20 ball-by-ball records; Cricket Australia preview supplies published match squads only. Official playing XI must be separately confirmed from a first-party match announcement. No ILT20 or unrelated-fixture data is valid for this report."
   },
-  "venue_last_10_source": null,
+  "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
   "fenstats_venue_status": "unavailable",
   "research_source_map": {},
   "venue_last_10_matches": [
@@ -159,7 +159,7 @@
     "teams": {},
     "retrieval_provider": null
   },
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
   "h2h_last_5": [
     {
       "date": "2026-01-01",
@@ -235,8 +235,8 @@
   },
   "report_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "sent_at": "2026-12-19T12:42:36.403816+00:00",
-    "status": "telegram_confirmed"
+    "sent_at": null,
+    "status": "pending"
   },
   "prematch_alert": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -390,7 +390,7 @@
       ]
     }
   },
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "venue_last_10_dedup_note": "Exact-ground records filtered to Perth Stadium for the target BBL T20 fixture.",
   "espncricinfo_direct_success_count": 0,
   "sections_refresh_source": {},
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
@@ -641,7 +641,7 @@
                 "maidens": 0,
                 "runs": 4,
                 "wickets": 1,
-                "economy": 4.0
+                "economy": 4
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -785,7 +785,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -999,7 +999,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 1,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1045,7 +1045,7 @@
                 "maidens": 0,
                 "runs": 22,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
