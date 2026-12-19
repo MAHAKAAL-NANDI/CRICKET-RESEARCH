@@ -4,12 +4,12 @@
     "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
     "status": "published_squad",
     "fixture_key": "South Africa Women|India Women|2026-12-19",
-    "checked_at": "2026-12-19T12:45:34.116742+00:00",
+    "checked_at": "2026-12-19T12:54:08.097546+00:00",
     "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated."
   },
   "research_refresh": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "refreshed_at": "2026-12-19T12:46:49.079912+00:00"
+    "refreshed_at": "2026-12-19T12:55:14.764351+00:00"
   },
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "same_ground_last_5": {
@@ -140,33 +140,33 @@
     ]
   },
   "espncricinfo_direct_failures": {
-    "Anneke Bosch": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/482506.html?\" on this server.<p>\\nReference #18.93dd717.1797684401.d28f09e\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684401.d28f09e</p>\\n</body>\\n</html>'.",
+    "Anneke Bosch": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/482506.html?\" on this server.<p>\\nReference #18.8ff23517.1797684908.50f11411\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684908.50f11411</p>\\n</body>\\n</html>'.",
     "Alexandra Candler": "Statsguru player search did not return one unambiguous name/initials ID for Alexandra Candler.",
-    "Tazmin Brits": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/600731.html?\" on this server.<p>\\nReference #18.93dd717.1797684401.d28f0a2\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684401.d28f0a2</p>\\n</body>\\n</html>'.",
-    "Laura Wolvaardt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/922481.html?\" on this server.<p>\\nReference #18.63dd717.1797684401.7edf5dd\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684401.7edf5dd</p>\\n</body>\\n</html>'.",
-    "Nadine de Klerk": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939249.html?\" on this server.<p>\\nReference #18.71c84d17.1797684402.978eee3\\n</p><p>https://errors.edgesuite.net/18.71c84d17.1797684402.978eee3</p>\\n</body>\\n</html>'.",
-    "Annerie Dercksen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1163087.html?\" on this server.<p>\\nReference #18.63dd717.1797684402.7edf645\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684402.7edf645</p>\\n</body>\\n</html>'.",
-    "Marizanne Kapp": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/351836.html?\" on this server.<p>\\nReference #18.93dd717.1797684402.d28f10d\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684402.d28f10d</p>\\n</body>\\n</html>'.",
-    "Ayabonga Khaka": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/387261.html?\" on this server.<p>\\nReference #18.63dd717.1797684402.7edf647\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684402.7edf647</p>\\n</body>\\n</html>'.",
-    "Karabo Meso": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1340108.html?\" on this server.<p>\\nReference #18.71c84d17.1797684403.978f085\\n</p><p>https://errors.edgesuite.net/18.71c84d17.1797684403.978f085</p>\\n</body>\\n</html>'.",
-    "Tumi Sekhukhune": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939229.html?\" on this server.<p>\\nReference #18.77c84d17.1797684403.ba2ca1a\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797684403.ba2ca1a</p>\\n</body>\\n</html>'.",
-    "Sinalo Jafta": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/499254.html?\" on this server.<p>\\nReference #18.71c84d17.1797684403.978f096\\n</p><p>https://errors.edgesuite.net/18.71c84d17.1797684403.978f096</p>\\n</body>\\n</html>'.",
-    "Nonkululeko Mlaba": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/971203.html?\" on this server.<p>\\nReference #18.63dd717.1797684403.7edf6bb\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684403.7edf6bb</p>\\n</body>\\n</html>'.",
-    "Caitlin Wyngaard": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1344015.html?\" on this server.<p>\\nReference #18.63dd717.1797684404.7edf743\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684404.7edf743</p>\\n</body>\\n</html>'.",
-    "Smriti Mandhana": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/597806.html?\" on this server.<p>\\nReference #18.93dd717.1797684404.d28f1f8\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684404.d28f1f8</p>\\n</body>\\n</html>'.",
-    "Nondumiso Shangase": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/941933.html?\" on this server.<p>\\nReference #18.93dd717.1797684404.d28f1fe\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684404.d28f1fe</p>\\n</body>\\n</html>'.",
-    "Harmanpreet Kaur": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/372317.html?\" on this server.<p>\\nReference #18.63dd717.1797684405.7edf773\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684405.7edf773</p>\\n</body>\\n</html>'.",
-    "Jemimah Rodrigues": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/883405.html?\" on this server.<p>\\nReference #18.63dd717.1797684405.7edf7f0\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684405.7edf7f0</p>\\n</body>\\n</html>'.",
-    "Harleen Deol": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960845.html?\" on this server.<p>\\nReference #18.93dd717.1797684405.d28f267\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684405.d28f267</p>\\n</body>\\n</html>'.",
-    "Richa Ghosh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1212830.html?\" on this server.<p>\\nReference #18.93dd717.1797684406.d28f274\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684406.d28f274</p>\\n</body>\\n</html>'.",
-    "Yastika Bhatia": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960715.html?\" on this server.<p>\\nReference #18.93dd717.1797684406.d28f276\\n</p><p>https://errors.edgesuite.net/18.93dd717.1797684406.d28f276</p>\\n</body>\\n</html>'.",
-    "Deepti Sharma": "Statsguru player search did not return one unambiguous name/initials ID for Deepti Sharma.",
-    "Sree Charani": "HTTP Error 429: Too Many Requests",
+    "Tazmin Brits": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/600731.html?\" on this server.<p>\\nReference #18.cd0e2017.1797684908.ee655788\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797684908.ee655788</p>\\n</body>\\n</html>'.",
+    "Laura Wolvaardt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/922481.html?\" on this server.<p>\\nReference #18.8ff23517.1797684908.50f11558\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684908.50f11558</p>\\n</body>\\n</html>'.",
+    "Marizanne Kapp": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/351836.html?\" on this server.<p>\\nReference #18.8ff23517.1797684909.50f125c3\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684909.50f125c3</p>\\n</body>\\n</html>'.",
+    "Annerie Dercksen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1163087.html?\" on this server.<p>\\nReference #18.8ef23517.1797684909.7be00818\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684909.7be00818</p>\\n</body>\\n</html>'.",
+    "Nadine de Klerk": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939249.html?\" on this server.<p>\\nReference #18.8ff23517.1797684909.50f125dc\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684909.50f125dc</p>\\n</body>\\n</html>'.",
+    "Ayabonga Khaka": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/387261.html?\" on this server.<p>\\nReference #18.8ff23517.1797684909.50f127ba\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684909.50f127ba</p>\\n</body>\\n</html>'.",
+    "Karabo Meso": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1340108.html?\" on this server.<p>\\nReference #18.8ef23517.1797684910.7be019aa\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684910.7be019aa</p>\\n</body>\\n</html>'.",
+    "Nonkululeko Mlaba": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/971203.html?\" on this server.<p>\\nReference #18.8ef23517.1797684910.7be019e2\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684910.7be019e2</p>\\n</body>\\n</html>'.",
+    "Sinalo Jafta": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/499254.html?\" on this server.<p>\\nReference #18.8ff23517.1797684910.50f13521\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684910.50f13521</p>\\n</body>\\n</html>'.",
+    "Tumi Sekhukhune": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939229.html?\" on this server.<p>\\nReference #18.8ff23517.1797684910.50f13d98\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684910.50f13d98</p>\\n</body>\\n</html>'.",
+    "Nondumiso Shangase": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/941933.html?\" on this server.<p>\\nReference #18.8ef23517.1797684911.7be029fb\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684911.7be029fb</p>\\n</body>\\n</html>'.",
+    "Smriti Mandhana": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/597806.html?\" on this server.<p>\\nReference #18.8ff23517.1797684911.50f143ea\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684911.50f143ea</p>\\n</body>\\n</html>'.",
+    "Caitlin Wyngaard": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1344015.html?\" on this server.<p>\\nReference #18.8ff23517.1797684911.50f143dc\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684911.50f143dc</p>\\n</body>\\n</html>'.",
+    "Harmanpreet Kaur": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/372317.html?\" on this server.<p>\\nReference #18.8ef23517.1797684911.7be02d62\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684911.7be02d62</p>\\n</body>\\n</html>'.",
+    "Richa Ghosh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1212830.html?\" on this server.<p>\\nReference #18.8ef23517.1797684912.7be03a00\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684912.7be03a00</p>\\n</body>\\n</html>'.",
+    "Jemimah Rodrigues": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/883405.html?\" on this server.<p>\\nReference #18.8ef23517.1797684912.7be03b15\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684912.7be03b15</p>\\n</body>\\n</html>'.",
+    "Harleen Deol": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960845.html?\" on this server.<p>\\nReference #18.8ef23517.1797684912.7be03ad4\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797684912.7be03ad4</p>\\n</body>\\n</html>'.",
+    "Yastika Bhatia": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960715.html?\" on this server.<p>\\nReference #18.8ff23517.1797684912.50f15379\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797684912.50f15379</p>\\n</body>\\n</html>'.",
     "Nandni Sharma": "HTTP Error 429: Too Many Requests",
     "Kranti Gaud": "HTTP Error 429: Too Many Requests",
-    "Sayali Satghare": "HTTP Error 429: Too Many Requests",
+    "Deepti Sharma": "Statsguru player search did not return one unambiguous name/initials ID for Deepti Sharma.",
+    "Sree Charani": "HTTP Error 429: Too Many Requests",
+    "Prema Rawat": "HTTP Error 429: Too Many Requests",
     "Jintimani Kalita": "HTTP Error 429: Too Many Requests",
-    "Prema Rawat": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1464463.html?\" on this server.<p>\\nReference #18.63dd717.1797684407.7edf9a0\\n</p><p>https://errors.edgesuite.net/18.63dd717.1797684407.7edf9a0</p>\\n</body>\\n</html>'."
+    "Sayali Satghare": "HTTP Error 429: Too Many Requests"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -192,7 +192,7 @@
     "target_match_key": "South Africa Women|India Women|2026-12-19",
     "status": "pending"
   },
-  "fenstats_venue_checked_at": "2026-12-19T12:46:49.016441+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T12:55:14.715691+00:00",
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
     "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
@@ -201,7 +201,7 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "cricsheet_history_checked_at": "2026-12-19T12:46:06.039249+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T12:54:36.317133+00:00",
   "cricsheet_history_version": 7,
   "same_ground_last_5_source": null,
   "sources": {
@@ -240,7 +240,7 @@
     },
     "retrieval_provider": "Awaiting official XI announcement"
   },
-  "team_last_5_checked_at": "2026-12-19T12:46:36.988923+00:00",
+  "team_last_5_checked_at": "2026-12-19T12:55:03.816596+00:00",
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "teams": [
@@ -347,7 +347,7 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T12:45:34.116716+00:00"
+      "squad_checked_at": "2026-12-19T12:54:08.097522+00:00"
     },
     {
       "name": "India Women",
@@ -903,7 +903,7 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T12:45:34.116729+00:00"
+      "squad_checked_at": "2026-12-19T12:54:08.097534+00:00"
     }
   ],
   "research_source_map": {},
@@ -928,7 +928,7 @@
     ]
   },
   "h2h_last_5": [],
-  "espncricinfo_direct_checked_at": "2026-12-19T12:46:47.748574+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T12:55:13.634577+00:00",
   "espncricinfo_direct_success_count": 0,
   "player_history_sources": {},
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
