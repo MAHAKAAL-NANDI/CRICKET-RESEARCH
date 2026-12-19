@@ -8,6 +8,8 @@ on:
         required: false
         type: boolean
   push:
+    branches:
+      - fix/fail-closed-xi-delivery
     paths:
       - "data/research.json"
       - "scripts/build_report.py"
