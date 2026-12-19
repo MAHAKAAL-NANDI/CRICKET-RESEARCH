@@ -20,9 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
-    # Cricsheet's all-match archive is comprehensive; parsers filter to T20/T20I
-    # so the player's recent-history panel never mixes formats.
-    ("All Cricsheet matches (T20 filtered)", "all_json.zip"),
+    # Keep the broad archive as a fallback; main() prepends a format-specific archive
+    # for the target match so collection does not depend on one archive composition.
+    ("All Cricsheet matches (target format filtered)", "all_json.zip"),
 ]
 BASE_URL = "https://cricsheet.org/downloads/"
 BOWLER_CREDITED = {
@@ -315,6 +315,10 @@ def main():
     target = data.get("target_match") or {}
     TARGET_FORMAT = str(target.get("format") or "T20").upper()
     TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
+    # Try the dedicated ODI archive first when the fixture is an ODI; keep the
+    # all-match archive as fallback and filter every parsed record by format/gender.
+    if TARGET_FORMAT in {"ODI", "WODI"}:
+        ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
     target_date = str(target.get("date") or "")
     if not target_date:
         raise SystemExit("Target match date is missing.")
