@@ -324,7 +324,7 @@
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T17:53:34.421896+00:00"
+    "refreshed_at": "2026-12-19T17:58:31.887505+00:00"
   },
   "image_preview_delivery": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
@@ -585,12 +585,12 @@
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
     "status": "pending"
   },
-  "team_last_5_checked_at": "2026-12-19T17:11:14.029168+00:00",
+  "team_last_5_checked_at": "2026-12-19T17:58:30.516571+00:00",
   "squad_source": {
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T17:53:31.835822+00:00",
+    "checked_at": "2026-12-19T17:58:01.397108+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "tigzig_odi_version": 1,
@@ -619,7 +619,7 @@
       "players": [
         {
           "name": "Ashton Turner",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -916,7 +916,7 @@
         },
         {
           "name": "Ashton Agar",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -1190,7 +1190,7 @@
         },
         {
           "name": "Mahli Beardman",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-01-29",
@@ -1448,7 +1448,7 @@
         },
         {
           "name": "Cooper Connolly",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -1691,7 +1691,7 @@
         },
         {
           "name": "Zak Crawley",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -1926,7 +1926,7 @@
         },
         {
           "name": "Joel Curtis",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -1987,7 +1987,7 @@
         },
         {
           "name": "Aneurin Donald",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -2226,7 +2226,7 @@
         },
         {
           "name": "Albert Esterhuysen",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [],
           "history_required_records": 0,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
@@ -2241,7 +2241,7 @@
         },
         {
           "name": "Aaron Hardie",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -2513,7 +2513,7 @@
         },
         {
           "name": "Calvin Harrison",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -2759,7 +2759,7 @@
         },
         {
           "name": "Will Malajczuk",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -2800,7 +2800,7 @@
         },
         {
           "name": "Mitch Marsh",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -3039,7 +3039,7 @@
         },
         {
           "name": "Lance Morris",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -3281,7 +3281,7 @@
         },
         {
           "name": "Jhye Richardson",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-12-12",
@@ -3544,14 +3544,14 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T17:53:31.835822+00:00"
+      "squad_checked_at": "2026-12-19T17:58:01.397108+00:00"
     },
     {
       "name": "Hobart Hurricanes",
       "players": [
         {
           "name": "Ben McDermott",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -3786,7 +3786,7 @@
         },
         {
           "name": "Marcus Bean",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2025-01-19",
@@ -3850,7 +3850,7 @@
         },
         {
           "name": "Iain Carlisle",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [],
           "history_required_records": 0,
           "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
@@ -3865,7 +3865,7 @@
         },
         {
           "name": "Nikhil Chaudhary",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -4136,7 +4136,7 @@
         },
         {
           "name": "Tim David",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -4379,7 +4379,7 @@
         },
         {
           "name": "Cameron Gannon",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-07-12",
@@ -4664,7 +4664,7 @@
         },
         {
           "name": "Nick Hobson",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -4918,7 +4918,7 @@
         },
         {
           "name": "Shai Hope",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -5153,7 +5153,7 @@
         },
         {
           "name": "Rishad Hossain",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -5404,7 +5404,7 @@
         },
         {
           "name": "Will Prestwidge",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-01-23",
@@ -5645,7 +5645,7 @@
         },
         {
           "name": "Billy Stanlake",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -5912,7 +5912,7 @@
         },
         {
           "name": "Tim Ward",
-          "role": "Unspecified",
+          "role": "Batsman",
           "recent_matches": [
             {
               "date": "2026-01-23",
@@ -6173,7 +6173,7 @@
         },
         {
           "name": "Beau Webster",
-          "role": "Unspecified",
+          "role": "All-Rounder",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -6479,7 +6479,7 @@
         },
         {
           "name": "Adam Zampa",
-          "role": "Unspecified",
+          "role": "Bowler",
           "recent_matches": [
             {
               "date": "2026-12-17",
@@ -6737,10 +6737,10 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T17:53:31.835822+00:00"
+      "squad_checked_at": "2026-12-19T17:58:01.397108+00:00"
     }
   ],
-  "fenstats_venue_checked_at": "2026-12-19T17:53:34.368372+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T17:58:31.826420+00:00",
   "fenstats_venue_version": 3,
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
