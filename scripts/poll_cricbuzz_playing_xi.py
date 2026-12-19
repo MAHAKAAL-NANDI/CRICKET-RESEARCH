@@ -98,7 +98,14 @@ def announcement_time(*payloads):
                         pass
     return None
 
+def set_confirmed_output(value):
+    output_path=os.getenv("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path,"a",encoding="utf-8") as output:
+            output.write("confirmed="+("true" if value else "false")+"\\n")
+
 def main():
+    set_confirmed_output(False)
     data=json.loads(DATA.read_text(encoding="utf-8"))
     match=data.get("target_match") or {}
     match_id=str(match.get("cricbuzz_match_id") or os.getenv("CRICBUZZ_MATCH_ID","")).strip()
@@ -132,6 +139,22 @@ def main():
         return 0
     announced=announcement_time(teams_payload,info_payload)
     if not announced:
+        # Keep a previously verified XI if the provider later omits its
+        # announcement timestamp and the observed names have not changed.
+        try:
+            from xi_validation import validate_official_xi
+            prior_ok,_=validate_official_xi(data)
+            prior_teams=(data.get("official_playing_xi") or {}).get("teams") or {}
+            same_lists=prior_ok and all(
+                {norm(n) for n in prior_teams.get(team,[])} == {norm(n) for n in selected.get(team,[])}
+                for team in expected
+            )
+        except Exception:
+            same_lists=False
+        if same_lists:
+            set_confirmed_output(True)
+            print("Retained previously verified official XI; current poll omitted its announcement timestamp.")
+            return 0
         data["official_playing_xi"]={
             "status":"pending","target_match_key":key,
             "source":f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/",
@@ -150,6 +173,7 @@ def main():
         "teams":selected
     }
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    set_confirmed_output(True)
     print("Saved exact 11-player lists with source announcement timestamp.")
     return 0
 
