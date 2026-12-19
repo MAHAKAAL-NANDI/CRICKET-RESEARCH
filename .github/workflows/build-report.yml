@@ -118,7 +118,7 @@ jobs:
           def venue_key(row):
               scores=[]
               for part in str(row.get("score") or "").split(" vs "):
-                  m=re.match(r"\\s*(\\d+)",part)
+                  m=re.match(r"\s*(\d+)",part)
                   if m: scores.append(int(m.group(1)))
               required=("date","teams","score","result","venue","source")
               if len(scores)!=2 or not all(row.get(k) for k in required): return None
@@ -138,7 +138,7 @@ jobs:
           def h2h_key(row):
               scores=[]
               for part in str(row.get("score") or "").split(" vs "):
-                  m=re.match(r"\\s*(\\d+)",part)
+                  m=re.match(r"\s*(\d+)",part)
                   if m: scores.append(int(m.group(1)))
               sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(row.get("teams") or "").split(" vs ")))
               required=("date","teams","score","result","source")
