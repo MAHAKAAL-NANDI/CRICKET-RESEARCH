@@ -316,6 +316,11 @@ jobs:
             exit 0
           fi
           git commit -m "Record Telegram report delivery [skip ci]"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          # Keep the delivery record on the branch that built and sent the report.
+          # Avoid rebasing unrelated repository histories or pushing into main.
+          target_branch="${GITHUB_REF_NAME}"
+          if [ -z "$target_branch" ]; then
+            echo "::error::Unable to determine report branch for delivery record."
+            exit 1
+          fi
+          git push origin "HEAD:refs/heads/$target_branch"
