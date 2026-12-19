@@ -291,22 +291,32 @@ jobs:
               caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full reference-format report"
           else:
               caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published 14-player squads • NOT the official playing XI • Will be updated after official XIs are announced"
-          fields = [
-              ("chat_id", chat_id.encode()),
-              ("caption", caption.encode()),
-          ]
+          prior = data.get("image_delivery" if os.environ.get("FINAL_READY") == "true" else "image_preview_delivery") or {}
+          prior_message_id = prior.get("telegram_message_id")
+          same_fixture = prior.get("target_match_key") == "|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+          edit_existing = same_fixture and isinstance(prior_message_id, int) and prior_message_id > 0
+          if edit_existing:
+              fields = [
+                  ("chat_id", chat_id.encode()),
+                  ("message_id", str(prior_message_id).encode()),
+                  ("media", json.dumps({"type":"photo","media":"attach://photo","caption":caption}).encode()),
+              ]
+              endpoint = "editMessageMedia"
+          else:
+              fields = [("chat_id", chat_id.encode()), ("caption", caption.encode())]
+              endpoint = "sendPhoto"
           body = bytearray()
           for key, value in fields:
-              body.extend(f"--{boundary}\r\n".encode())
-              body.extend(f'Content-Disposition: form-data; name="{key}"\r\n\r\n'.encode())
-              body.extend(value + b"\r\n")
-          body.extend(f"--{boundary}\r\n".encode())
-          body.extend(b'Content-Disposition: form-data; name="photo"; filename="cricket_match_analysis.png"\r\n')
-          body.extend(b"Content-Type: image/png\r\n\r\n")
-          body.extend(report.read_bytes() + b"\r\n")
-          body.extend(f"--{boundary}--\r\n".encode())
+              body.extend(f"--{boundary}\\r\\n".encode())
+              body.extend(f'Content-Disposition: form-data; name="{key}"\\r\\n\\r\\n'.encode())
+              body.extend(value + b"\\r\\n")
+          body.extend(f"--{boundary}\\r\\n".encode())
+          body.extend(b'Content-Disposition: form-data; name="photo"; filename="cricket_match_analysis.png"\\r\\n')
+          body.extend(b"Content-Type: image/png\\r\\n\\r\\n")
+          body.extend(report.read_bytes() + b"\\r\\n")
+          body.extend(f"--{boundary}--\\r\\n".encode())
           req = urllib.request.Request(
-              f"https://api.telegram.org/bot{token}/sendPhoto",
+              f"https://api.telegram.org/bot{token}/{endpoint}",
               data=bytes(body),
               headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
               method="POST",
@@ -315,9 +325,10 @@ jobs:
               status = response.status
               result = json.loads(response.read().decode("utf-8"))
           message = result.get("result") or {}
-          message_id = message.get("message_id")
+          message_id = message.get("message_id") or (prior_message_id if edit_existing else None)
           if status != 200 or result.get("ok") is not True or not isinstance(message_id, int) or message_id <= 0:
-              raise SystemExit("Telegram did not return HTTP 200, ok=true and a valid message_id.")
+              raise SystemExit("Telegram did not confirm the existing-page edit or first image delivery.")
+          print("Updated the existing Telegram match alert page." if edit_existing else "Sent the first Telegram match alert page.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("message_id=" + str(message_id) + "\n")
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
