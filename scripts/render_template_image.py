@@ -91,7 +91,7 @@ def hist(player):
 panel(20,16,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 txt(W/2,34,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
-txt(W/2,79,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   FIGURES ONLY WHEN RECORDED",7,True,"#53677d")
+txt(W/2,79,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   N/R = NO VERIFIED RECORD   •   PLAYER LABEL = VERIFIED / 10",6,True,"#53677d")
 fit(W/2,62,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
 if partial_squad_report:
     fit(W/2,84,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
@@ -192,7 +192,9 @@ def players(team,x,y,h,headcolor):
     yy+=20; rh=10 if partial_squad_report else 12
     for idx,p in enumerate(team["players"][:14 if partial_squad_report else 11]):
         records=hist(p); bg=PALE if idx%2==0 else WHITE
-        cell(x+4,yy,namew,rh*2,p.get("name",""),bg,8,True,INK,"left")
+        cell(x+4,yy,namew,rh,p.get("name",""),bg,7,True,INK,"left")
+        coverage=int(p.get("history_verified_records",len(records)))
+        cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,6,False,"#53677d","left")
         for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
             cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
             for j in range(11):
