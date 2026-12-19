@@ -185,7 +185,8 @@
   },
   "report_delivery": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "status": "pending_official_xi_and_research"
+    "sent_at": "2026-12-19T12:42:36.403816+00:00",
+    "status": "telegram_confirmed"
   },
   "prematch_alert": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
@@ -220,12 +221,14 @@
       "David Warner",
       "Heinrich Klaasen",
       "Ibrahim Zadran",
+      "Pratika Rawal",
       "Rahmanullah Gurbaz",
       "Sagar Kalyan",
-      "Sam Konstas"
+      "Sam Konstas",
+      "Smriti Mandhana"
     ],
-    "last_updated": "2026-12-19T09:21:18.654292+00:00",
-    "source": "Cricbuzz public match-centre scorecard 167467"
+    "last_updated": "2026-12-19T12:42:34.815830+00:00",
+    "source": "Cricbuzz public match-centre scorecard 169760"
   },
   "official_playing_xi": {
     "status": "unconfirmed",
