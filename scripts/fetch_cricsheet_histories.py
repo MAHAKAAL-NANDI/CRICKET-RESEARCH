@@ -193,6 +193,10 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                 "sixes": batting["sixes"],
                 "dismissal": batting["dismissal"],
             }
+        else:
+            # The Cricsheet players registry confirms match participation; an
+            # absent batting entry means did-not-bat, not missing source data.
+            batting_data = {"status": "did_not_bat"}
         bowling_data = {}
         if has_bowled:
             balls = bowling["legal_balls"]
@@ -203,6 +207,9 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                 "wickets": bowling["wickets"],
                 "economy": round(bowling["runs"] / (balls / 6), 2) if balls else None,
             }
+        else:
+            # The player is in the match registry but has no bowling figures.
+            bowling_data = {"status": "did_not_bowl"}
 
         output[wanted_key] = {
             "date": date,
