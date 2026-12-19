@@ -282,6 +282,9 @@ jobs:
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
           report = Path("output/cricket_match_analysis.png")
+          research_path = Path("data/research.json")
+          data = json.loads(research_path.read_text(encoding="utf-8"))
+          match = data.get("target_match") or {}
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
