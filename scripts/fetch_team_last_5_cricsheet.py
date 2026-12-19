@@ -9,7 +9,8 @@ DATA=ROOT/"data"/"research.json"
 ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 
 def norm(value):
-    return " ".join(re.sub(r"[^a-z0-9]+"," ",str(value or "").casefold()).split())
+    value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", str(value or "").casefold().strip())
+    return " ".join(re.sub(r"[^a-z0-9]+"," ",value).split())
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
