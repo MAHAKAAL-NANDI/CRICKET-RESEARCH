@@ -216,6 +216,11 @@ jobs:
           expected_stage = "final_xi" if final_ready else "squad_preview"
           expected_status = "telegram_confirmed" if final_ready else "telegram_preview_confirmed"
           message_id = sent.get("telegram_message_id")
+          existing_page = (
+              bool(sent.get("sent_at"))
+              and sent.get("target_match_key") == key
+              and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
+          )
           payload_hash = sent.get("payload_sha256")
           image_path = Path("output/cricket_match_analysis.png")
           current_hash = __import__("hashlib").sha256(image_path.read_bytes()).hexdigest() if image_path.is_file() else None
@@ -233,11 +238,11 @@ jobs:
           else:
               print("No complete matching Telegram receipt (message_id/stage/hash); delivery required.")
           time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
-          if should_send and match.get("date") and time_match:
+          if should_send and not existing_page and match.get("date") and time_match:
               start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
                   should_send = False
-                  print("Match start time has passed; withholding this pre-match image delivery.")
+                  print("Match start time has passed; withholding first-time image delivery.")
           print("Report already delivered for this match." if not should_send else "First delivery required for this match.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
