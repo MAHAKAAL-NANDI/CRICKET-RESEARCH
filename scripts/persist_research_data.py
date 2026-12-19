@@ -40,9 +40,12 @@ def main():
         return
     base=json.loads(base_text)
     local=json.loads(local_text)
-    branch=os.getenv("GITHUB_REF_NAME","").strip()
-    if not branch or not all(ch.isalnum() or ch in "-_./" for ch in branch):
-        raise RuntimeError("Cannot safely determine the current workflow branch for persistence.")
+    # The reusable report workflow can be called from main while explicitly
+    # checking out the active report branch. GITHUB_REF_NAME then names the
+    # caller branch, not the checked-out code branch; use the actual checkout.
+    branch=git("branch","--show-current",capture=True).stdout.strip()
+    if branch != "fix/fail-closed-xi-delivery":
+        raise RuntimeError(f"Refusing to persist research on unexpected checkout branch: {branch or 'detached HEAD'}.")
     # Merge against the current workflow branch, never origin/main: main may
     # contain a different fixture and must not overwrite this branch's target_match.
     for attempt in range(1,5):
