@@ -14,7 +14,7 @@
     ],
     "cricbuzz_series_id": 12048
   },
-  "espncricinfo_direct_checked_at": "2026-12-19T16:04:43.670185+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T16:10:49.489666+00:00",
   "venue_last_10_source": "https://cricsheet.org/downloads/all_json.zip",
   "h2h_last_5": [
     {
@@ -83,7 +83,7 @@
   },
   "ground_data_note": "Latest ten completed men's T20 matches at Perth Stadium, reconstructed from Cricsheet ball-by-ball records.",
   "sections_refresh_source": {},
-  "cricsheet_history_checked_at": "2026-12-19T16:04:41.043875+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T16:10:16.028354+00:00",
   "live_state": {
     "dismissed_players": [
       "Azmatullah Omarzai",
@@ -103,14 +103,14 @@
     "last_updated": "2026-12-19T13:25:32.073975+00:00",
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
-  "team_last_5_checked_at": "2026-12-19T15:50:12.409572+00:00",
+  "team_last_5_checked_at": "2026-12-19T16:10:46.668630+00:00",
   "espncricinfo_direct_failures": {
+    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.77c84d17.1797696648.bfe3c8c\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797696648.bfe3c8c</p>\\n</body>\\n</html>'.",
+    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.71c84d17.1797696648.9c52b63\\n</p><p>https://errors.edgesuite.net/18.71c84d17.1797696648.9c52b63</p>\\n</body>\\n</html>'.",
     "Will Malajczuk": "Statsguru player search did not return one unambiguous name/initials ID for Will Malajczuk.",
-    "Marcus Bean": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1469223.html?\" on this server.<p>\\nReference #18.8ff23517.1797696283.53c7c3de\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797696283.53c7c3de</p>\\n</body>\\n</html>'.",
-    "Joel Curtis": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1334874.html?\" on this server.<p>\\nReference #18.8ef23517.1797696283.7eeeb87c\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797696283.7eeeb87c</p>\\n</body>\\n</html>'.",
     "Albert Esterhuysen": "Statsguru player search did not return one unambiguous name/initials ID for Albert Esterhuysen.",
-    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.8ff23517.1797696283.53c7cc1d\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797696283.53c7cc1d</p>\\n</body>\\n</html>'.",
-    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.8ff23517.1797696283.53c7cc78\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797696283.53c7cc78</p>\\n</body>\\n</html>'."
+    "Iain Carlisle": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1090046.html?\" on this server.<p>\\nReference #18.77c84d17.1797696649.bfe3db9\\n</p><p>https://errors.edgesuite.net/18.77c84d17.1797696649.bfe3db9</p>\\n</body>\\n</html>'.",
+    "Will Prestwidge": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1292751.html?\" on this server.<p>\\nReference #18.71c84d17.1797696649.9c52c73\\n</p><p>https://errors.edgesuite.net/18.71c84d17.1797696649.9c52c73</p>\\n</body>\\n</html>'."
   },
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "report_delivery": {
@@ -134,7 +134,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "runs": 63,
+                "balls": 35,
+                "fours": 5,
+                "sixes": 4,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -148,8 +154,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512878",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 79,
+                "balls": 43,
+                "fours": 6,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.3",
+                "maidens": 0,
+                "runs": 13,
+                "wickets": 0,
+                "economy": 8.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -162,8 +180,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512872",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 2,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 1,
+                "economy": 6.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -176,8 +206,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512863",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 33,
+                "balls": 16,
+                "fours": 4,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 7,
+                "wickets": 0,
+                "economy": 7.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -190,7 +232,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512855",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -204,7 +252,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512840",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -218,8 +272,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512835",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 32,
+                "balls": 23,
+                "fours": 4,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 1,
+                "economy": 4.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -232,8 +298,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512825",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 0,
+                "economy": 14.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -246,8 +324,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512814",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 57,
+                "balls": 28,
+                "fours": 6,
+                "sixes": 3,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 2,
+                "economy": 6.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -260,8 +350,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512795",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 21,
+                "balls": 15,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 1,
+                "economy": 7.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -282,8 +384,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 7,
+                "balls": 8,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 2,
+                "economy": 9.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -296,8 +410,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493260",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 16,
+                "balls": 12,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 1,
+                "economy": 5.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -311,7 +437,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493256",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 3,
+                "economy": 9.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -324,8 +456,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493253",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 5,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 0,
+                "economy": 7.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -338,8 +482,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493249",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 5,
+                "balls": 11,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 0,
+                "economy": 8.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -353,7 +509,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493243",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 48,
+                "wickets": 0,
+                "economy": 16.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -367,7 +529,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493238",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 0,
+                "economy": 13.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -381,7 +549,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1462204",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 1,
+                "economy": 10.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -395,7 +569,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1462200",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 31,
+                "wickets": 0,
+                "economy": 10.33
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -408,8 +588,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1462197",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 12,
+                "balls": 10,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 1,
+                "economy": 6.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -431,7 +623,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1519636",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 2,
+                "economy": 8.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -445,7 +643,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493281",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 2,
+                "economy": 7.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -459,7 +663,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493278",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 3,
+                "economy": 6.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -473,7 +683,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493276",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 1,
+                "economy": 6.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -487,7 +703,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493273",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 2,
+                "economy": 7.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -501,7 +723,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493269",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 43,
+                "wickets": 2,
+                "economy": 10.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -515,7 +743,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493263",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 13,
+                "wickets": 0,
+                "economy": 6.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -529,7 +763,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493260",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 1,
+                "economy": 8.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -543,7 +783,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493256",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 35,
+                "wickets": 0,
+                "economy": 11.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -557,7 +803,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493253",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 1,
+                "economy": 6.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -578,8 +830,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 7,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 1,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 6.33
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -592,7 +856,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1532485",
-              "batting": {},
+              "batting": {
+                "runs": 15,
+                "balls": 13,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -606,7 +876,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1532484",
-              "batting": {},
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -620,7 +896,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1532483",
-              "batting": {},
+              "batting": {
+                "runs": 47,
+                "balls": 27,
+                "fours": 4,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -634,7 +916,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529311",
-              "batting": {},
+              "batting": {
+                "runs": 18,
+                "balls": 10,
+                "fours": 4,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -648,7 +936,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529304",
-              "batting": {},
+              "batting": {
+                "runs": 37,
+                "balls": 22,
+                "fours": 3,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -662,7 +956,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529301",
-              "batting": {},
+              "batting": {
+                "runs": 21,
+                "balls": 22,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -676,7 +976,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529298",
-              "batting": {},
+              "batting": {
+                "runs": 38,
+                "balls": 27,
+                "fours": 3,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -690,7 +996,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529292",
-              "batting": {},
+              "batting": {
+                "runs": 107,
+                "balls": 59,
+                "fours": 7,
+                "sixes": 8,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -704,7 +1016,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529289",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -726,7 +1044,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "runs": 1,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -740,7 +1064,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521263",
-              "batting": {},
+              "batting": {
+                "runs": 6,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -754,7 +1084,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521260",
-              "batting": {},
+              "batting": {
+                "runs": 31,
+                "balls": 28,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -768,7 +1104,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521257",
-              "batting": {},
+              "batting": {
+                "runs": 34,
+                "balls": 12,
+                "fours": 1,
+                "sixes": 4,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -782,7 +1124,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521254",
-              "batting": {},
+              "batting": {
+                "runs": 3,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -810,7 +1158,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521247",
-              "batting": {},
+              "batting": {
+                "runs": 26,
+                "balls": 16,
+                "fours": 4,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -824,7 +1178,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521240",
-              "batting": {},
+              "batting": {
+                "runs": 56,
+                "balls": 34,
+                "fours": 5,
+                "sixes": 3,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -838,7 +1198,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521235",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -852,7 +1218,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521231",
-              "batting": {},
+              "batting": {
+                "runs": 13,
+                "balls": 11,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -916,7 +1288,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -930,7 +1308,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528710",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -944,7 +1328,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528709",
-              "batting": {},
+              "batting": {
+                "runs": 7,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -958,7 +1348,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528708",
-              "batting": {},
+              "batting": {
+                "runs": 32,
+                "balls": 13,
+                "fours": 5,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -972,7 +1368,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528707",
-              "batting": {},
+              "batting": {
+                "runs": 85,
+                "balls": 32,
+                "fours": 4,
+                "sixes": 9,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -986,7 +1388,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528706",
-              "batting": {},
+              "batting": {
+                "runs": 10,
+                "balls": 7,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1000,7 +1408,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1496587",
-              "batting": {},
+              "batting": {
+                "runs": 13,
+                "balls": 6,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "stumped"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1014,7 +1428,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1496586",
-              "batting": {},
+              "batting": {
+                "runs": 21,
+                "balls": 13,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1028,7 +1448,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1496585",
-              "batting": {},
+              "batting": {
+                "runs": 12,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1042,7 +1468,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521264",
-              "batting": {},
+              "batting": {
+                "runs": 38,
+                "balls": 19,
+                "fours": 5,
+                "sixes": 2,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1071,8 +1503,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 33,
+                "balls": 23,
+                "fours": 4,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 0,
+                "economy": 16.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1085,7 +1529,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528589",
-              "batting": {},
+              "batting": {
+                "runs": 3,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1099,7 +1549,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528587",
-              "batting": {},
+              "batting": {
+                "runs": 6,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1113,8 +1569,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528584",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 5,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 42,
+                "wickets": 0,
+                "economy": 14.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1127,8 +1595,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528582",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught and bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 0,
+                "economy": 9.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1142,7 +1622,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528579",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 2,
+                "economy": 5.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1155,8 +1641,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528578",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 4,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 1,
+                "economy": 5.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1169,8 +1667,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528575",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 4,
+                "balls": 2,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.1",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 0,
+                "economy": 9.47
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1183,8 +1693,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528571",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 42,
+                "balls": 22,
+                "fours": 6,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 5,
+                "wickets": 0,
+                "economy": 5.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1197,8 +1719,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528567",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 28,
+                "balls": 20,
+                "fours": 1,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 45,
+                "wickets": 0,
+                "economy": 15.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1220,7 +1754,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 0,
+                "economy": 6.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1233,8 +1773,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521264",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "2.3",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 2,
+                "economy": 12.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1248,7 +1800,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521259",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "1.4",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 2,
+                "economy": 19.2
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1262,7 +1820,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521255",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "1.4",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 1,
+                "economy": 6.6
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1276,7 +1840,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521252",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 1,
+                "economy": 5.1
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1290,7 +1860,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521247",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 0,
+                "economy": 7.8
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1304,7 +1880,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521244",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "1.4",
+                "maidens": 0,
+                "runs": 18,
+                "wickets": 0,
+                "economy": 10.8
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1318,7 +1900,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521241",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "0.5",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 0,
+                "economy": 13.2
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1332,7 +1920,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521238",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 2,
+                "economy": 7.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1345,8 +1939,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521234",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 12,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 2,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 2,
+                "economy": 8.1
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1395,7 +2001,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
-              "batting": {},
+              "batting": {
+                "runs": 15,
+                "balls": 6,
+                "fours": 2,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1409,7 +2021,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528710",
-              "batting": {},
+              "batting": {
+                "runs": 105,
+                "balls": 58,
+                "fours": 7,
+                "sixes": 9,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1423,7 +2041,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528709",
-              "batting": {},
+              "batting": {
+                "runs": 119,
+                "balls": 57,
+                "fours": 9,
+                "sixes": 9,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1437,7 +2061,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528708",
-              "batting": {},
+              "batting": {
+                "runs": 11,
+                "balls": 8,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1451,7 +2081,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528707",
-              "batting": {},
+              "batting": {
+                "runs": 15,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 2,
+                "dismissal": "caught and bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1465,7 +2101,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528706",
-              "batting": {},
+              "batting": {
+                "runs": 37,
+                "balls": 32,
+                "fours": 3,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1479,7 +2121,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521263",
-              "batting": {},
+              "batting": {
+                "runs": 10,
+                "balls": 6,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1493,7 +2141,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521260",
-              "batting": {},
+              "batting": {
+                "runs": 32,
+                "balls": 23,
+                "fours": 5,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1507,7 +2161,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521257",
-              "batting": {},
+              "batting": {
+                "runs": 50,
+                "balls": 34,
+                "fours": 5,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1521,7 +2181,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521254",
-              "batting": {},
+              "batting": {
+                "runs": 34,
+                "balls": 23,
+                "fours": 5,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1544,7 +2210,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 2,
+                "economy": 6.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1558,7 +2230,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443095",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 56,
+                "wickets": 2,
+                "economy": 14.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1571,8 +2249,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443089",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 43,
+                "wickets": 3,
+                "economy": 10.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1586,7 +2276,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443082",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 2,
+                "economy": 5.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1600,7 +2296,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443078",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 3,
+                "economy": 5.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1614,7 +2316,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443073",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 2,
+                "economy": 4.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1628,7 +2336,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443068",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 1,
+                "economy": 5.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1642,7 +2356,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443063",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 39,
+                "wickets": 0,
+                "economy": 11.7
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1656,7 +2376,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443057",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 2,
+                "economy": 7.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1670,7 +2396,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1386135",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 0,
+                "economy": 8.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1692,7 +2424,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545498",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 1,
+                "economy": 8.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1706,7 +2444,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493281",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 3,
+                "economy": 8.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1719,8 +2463,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493278",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 20,
+                "balls": 18,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 1,
+                "economy": 6.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1734,7 +2490,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493276",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 1,
+                "runs": 16,
+                "wickets": 4,
+                "economy": 4.8
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1747,8 +2509,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493273",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 4,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 0,
+                "economy": 12.67
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1762,7 +2536,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493269",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 45,
+                "wickets": 1,
+                "economy": 11.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1775,8 +2555,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493263",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 10,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 1,
+                "economy": 9.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1790,7 +2582,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493243",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 49,
+                "wickets": 1,
+                "economy": 12.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -1817,7 +2615,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1489584",
-              "batting": {},
+              "batting": {
+                "runs": 3,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1829,7 +2633,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:04:39.897545+00:00"
+      "squad_checked_at": "2026-12-19T16:07:44.918346+00:00"
     },
     {
       "name": "Hobart Hurricanes",
@@ -1846,7 +2650,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545501",
-              "batting": {},
+              "batting": {
+                "runs": 12,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1860,7 +2670,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547888",
-              "batting": {},
+              "batting": {
+                "runs": 3,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1874,7 +2690,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547885",
-              "batting": {},
+              "batting": {
+                "runs": 6,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1888,7 +2710,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547881",
-              "batting": {},
+              "batting": {
+                "runs": 7,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1902,7 +2730,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547880",
-              "batting": {},
+              "batting": {
+                "runs": 37,
+                "balls": 24,
+                "fours": 3,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1930,7 +2764,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547872",
-              "batting": {},
+              "batting": {
+                "runs": 8,
+                "balls": 9,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1944,7 +2784,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1537352",
-              "batting": {},
+              "batting": {
+                "runs": 71,
+                "balls": 39,
+                "fours": 1,
+                "sixes": 7,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1958,7 +2804,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1537349",
-              "batting": {},
+              "batting": {
+                "runs": 38,
+                "balls": 28,
+                "fours": 4,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -1972,7 +2824,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1537347",
-              "batting": {},
+              "batting": {
+                "runs": 33,
+                "balls": 22,
+                "fours": 4,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2311,7 +3169,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545501",
-              "batting": {},
+              "batting": {
+                "runs": 37,
+                "balls": 32,
+                "fours": 3,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2325,7 +3189,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528710",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught and bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2339,7 +3209,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528709",
-              "batting": {},
+              "batting": {
+                "runs": 12,
+                "balls": 14,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2353,7 +3229,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528708",
-              "batting": {},
+              "batting": {
+                "runs": 6,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2367,7 +3249,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528707",
-              "batting": {},
+              "batting": {
+                "runs": 6,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2381,7 +3269,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528706",
-              "batting": {},
+              "batting": {
+                "runs": 20,
+                "balls": 13,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2395,7 +3289,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547902",
-              "batting": {},
+              "batting": {
+                "runs": 2,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2409,7 +3309,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547899",
-              "batting": {},
+              "batting": {
+                "runs": 13,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2423,7 +3329,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547897",
-              "batting": {},
+              "batting": {
+                "runs": 48,
+                "balls": 21,
+                "fours": 3,
+                "sixes": 5,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2437,8 +3349,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1547895",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 15,
+                "balls": 17,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 7,
+                "wickets": 1,
+                "economy": 3.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2459,8 +3383,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528584",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 15,
+                "balls": 14,
+                "fours": 0,
+                "sixes": 2,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 1,
+                "economy": 12.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2474,7 +3410,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528581",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 41,
+                "wickets": 0,
+                "economy": 10.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2487,8 +3429,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528577",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 20,
+                "balls": 21,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 0,
+                "economy": 5.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2501,8 +3455,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528573",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 1,
+                "economy": 7.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2515,8 +3481,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528570",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 4,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 13,
+                "wickets": 0,
+                "economy": 6.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2529,8 +3507,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528567",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 2,
+                "economy": 7.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2544,7 +3534,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528565",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.2",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 2,
+                "economy": 6.86
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2557,8 +3553,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528562",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 12,
+                "balls": 10,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 0,
+                "economy": 12.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2572,7 +3580,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528559",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 50,
+                "wickets": 0,
+                "economy": 12.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2586,7 +3600,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528557",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 55,
+                "wickets": 1,
+                "economy": 13.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -2607,7 +3627,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545501",
-              "batting": {},
+              "batting": {
+                "runs": 6,
+                "balls": 4,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2621,7 +3647,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493273",
-              "batting": {},
+              "batting": {
+                "runs": 3,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2635,7 +3667,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493263",
-              "batting": {},
+              "batting": {
+                "runs": 10,
+                "balls": 13,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2649,7 +3687,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493260",
-              "batting": {},
+              "batting": {
+                "runs": 5,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2677,7 +3721,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493249",
-              "batting": {},
+              "batting": {
+                "runs": 29,
+                "balls": 23,
+                "fours": 4,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2691,7 +3741,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493243",
-              "batting": {},
+              "batting": {
+                "runs": 26,
+                "balls": 11,
+                "fours": 3,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2719,7 +3775,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443095",
-              "batting": {},
+              "batting": {
+                "runs": 15,
+                "balls": 9,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2733,7 +3795,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443089",
-              "batting": {},
+              "batting": {
+                "runs": 10,
+                "balls": 15,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2755,7 +3823,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545501",
-              "batting": {},
+              "batting": {
+                "runs": 35,
+                "balls": 20,
+                "fours": 1,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2783,7 +3857,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529233",
-              "batting": {},
+              "batting": {
+                "runs": 102,
+                "balls": 50,
+                "fours": 4,
+                "sixes": 9,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2797,7 +3877,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529232",
-              "batting": {},
+              "batting": {
+                "runs": 5,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2811,7 +3897,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529231",
-              "batting": {},
+              "batting": {
+                "runs": 102,
+                "balls": 45,
+                "fours": 6,
+                "sixes": 9,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2825,7 +3917,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1529230",
-              "batting": {},
+              "batting": {
+                "runs": 52,
+                "balls": 37,
+                "fours": 6,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2839,7 +3937,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1534216",
-              "batting": {},
+              "batting": {
+                "runs": 40,
+                "balls": 33,
+                "fours": 2,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2853,7 +3957,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1534215",
-              "batting": {},
+              "batting": {
+                "runs": 16,
+                "balls": 15,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2867,7 +3977,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1534213",
-              "batting": {},
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -2881,7 +3997,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1534211",
-              "batting": {},
+              "batting": {
+                "runs": 42,
+                "balls": 35,
+                "fours": 1,
+                "sixes": 2,
+                "dismissal": "Not out"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3347,8 +4469,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545501",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 3,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 39,
+                "wickets": 2,
+                "economy": 9.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3361,8 +4495,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528708",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 46,
+                "wickets": 0,
+                "economy": 11.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3375,8 +4521,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493280",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 7,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 46,
+                "wickets": 2,
+                "economy": 11.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3390,7 +4548,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493279",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 10,
+                "wickets": 0,
+                "economy": 10.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3404,7 +4568,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493268",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 9,
+                "wickets": 0,
+                "economy": 4.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3417,8 +4587,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493242",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 0,
+                "economy": 6.33
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3432,7 +4614,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493240",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 34,
+                "wickets": 3,
+                "economy": 8.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3446,7 +4634,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443090",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 5,
+                "wickets": 0,
+                "economy": 5.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3460,7 +4654,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443085",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 1,
+                "economy": 6.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3474,7 +4674,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1443080",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 1,
+                "economy": 9.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3495,7 +4701,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493280",
-              "batting": {},
+              "batting": {
+                "runs": 13,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3509,7 +4721,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493279",
-              "batting": {},
+              "batting": {
+                "runs": 10,
+                "balls": 10,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3523,7 +4741,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493272",
-              "batting": {},
+              "batting": {
+                "runs": 1,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3551,7 +4775,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493265",
-              "batting": {},
+              "batting": {
+                "runs": 17,
+                "balls": 17,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3565,7 +4795,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493258",
-              "batting": {},
+              "batting": {
+                "runs": 90,
+                "balls": 49,
+                "fours": 10,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3579,7 +4815,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493256",
-              "batting": {},
+              "batting": {
+                "runs": 27,
+                "balls": 17,
+                "fours": 4,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3593,7 +4835,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493252",
-              "batting": {},
+              "batting": {
+                "runs": 30,
+                "balls": 26,
+                "fours": 1,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3607,7 +4855,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493249",
-              "batting": {},
+              "batting": {
+                "runs": 4,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3621,7 +4875,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1493245",
-              "batting": {},
+              "batting": {
+                "runs": 8,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3643,8 +4903,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545501",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 14,
+                "balls": 10,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 36,
+                "wickets": 1,
+                "economy": 10.8
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3657,8 +4929,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512880",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 3,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 3,
+                "economy": 7.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3671,8 +4955,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512867",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 23,
+                "balls": 20,
+                "fours": 3,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 0,
+                "economy": 17.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3685,8 +4981,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512854",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 78,
+                "balls": 44,
+                "fours": 9,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 1,
+                "economy": 5.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3699,8 +5007,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512847",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 47,
+                "balls": 32,
+                "fours": 3,
+                "sixes": 3,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 10,
+                "wickets": 0,
+                "economy": 10.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3713,8 +5033,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512843",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 60,
+                "balls": 42,
+                "fours": 5,
+                "sixes": 2,
+                "dismissal": "lbw"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 1,
+                "economy": 13.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3727,8 +5059,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512829",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 79,
+                "balls": 44,
+                "fours": 10,
+                "sixes": 3,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 18,
+                "wickets": 1,
+                "economy": 9.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3741,8 +5085,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512822",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 112,
+                "balls": 61,
+                "fours": 9,
+                "sixes": 7,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 1,
+                "economy": 14.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3755,8 +5111,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512816",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 23,
+                "balls": 26,
+                "fours": 1,
+                "sixes": 1,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 18,
+                "wickets": 1,
+                "economy": 6.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3769,8 +5137,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1512804",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 97,
+                "balls": 56,
+                "fours": 10,
+                "sixes": 5,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 12,
+                "wickets": 0,
+                "economy": 12.0
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3791,8 +5171,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1545501",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 0,
+                "economy": 5.25
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3805,8 +5197,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528710",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 2,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 2,
+                "economy": 6.5
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3819,8 +5223,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528709",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 1,
+                "economy": 6.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3833,7 +5249,13 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528708",
-              "batting": {},
+              "batting": {
+                "runs": 3,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
               "bowling": {},
               "sources": [
                 "https://cricsheet.org/downloads/"
@@ -3847,8 +5269,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528707",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 43,
+                "wickets": 0,
+                "economy": 14.33
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3862,7 +5296,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1528706",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 43,
+                "wickets": 1,
+                "economy": 10.75
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3876,7 +5316,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521250",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "1.4",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 0,
+                "economy": 19.8
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3889,8 +5335,20 @@
               "format": "T20",
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521246",
-              "batting": {},
-              "bowling": {},
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.2",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 1,
+                "economy": 4.2
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3904,7 +5362,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521242",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.3",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 0,
+                "economy": 10.8
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3918,7 +5382,13 @@
               "source": "https://cricsheet.org/downloads/",
               "match_id": "1521238",
               "batting": {},
-              "bowling": {},
+              "bowling": {
+                "overs": "2.3",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 0,
+                "economy": 12.8
+              },
               "sources": [
                 "https://cricsheet.org/downloads/"
               ]
@@ -3929,7 +5399,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-19T16:04:39.897545+00:00"
+      "squad_checked_at": "2026-12-19T16:07:44.918346+00:00"
     }
   ],
   "tigzig_odi_records_added": 0,
@@ -3948,7 +5418,7 @@
   },
   "cricsheet_history_version": 7,
   "fenstats_venue_status": "unavailable",
-  "cricsheet_archives_checked": 0,
+  "cricsheet_archives_checked": 1,
   "tigzig_odi_version": 1,
   "target_match": {
     "team_1": "Perth Scorchers",
@@ -4087,7 +5557,7 @@
     "payload_sha256": "290589a41ef82aefc4b08a493bcbdf87b711a8982a413e00b21774972c7536f7",
     "workflow_run_id": "50508616348"
   },
-  "fenstats_venue_checked_at": "2026-12-19T16:04:44.851999+00:00",
+  "fenstats_venue_checked_at": "2026-12-19T16:10:50.708426+00:00",
   "venue_last_10_dedup_note": "Exact-ground records filtered to Perth Stadium for the target BBL T20 fixture.",
   "team_last_5": {
     "South Africa Women": [
@@ -4490,12 +5960,12 @@
     "source": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "checked_at": "2026-12-19T16:04:39.897545+00:00",
+    "checked_at": "2026-12-19T16:07:44.918346+00:00",
     "note": "Published match squads only; these are not the official playing XIs. Final report must retain only the 11 players confirmed by first-party XI evidence."
   },
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Hobart Hurricanes|2026-12-20",
-    "refreshed_at": "2026-12-19T16:04:44.898058+00:00"
+    "refreshed_at": "2026-12-19T16:10:50.771957+00:00"
   }
 }
