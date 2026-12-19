@@ -105,7 +105,7 @@ def hist(player):
     for r in player.get("recent_matches") or []:
         k=(str(r.get("date") or ""),norm(r.get("opponent")))
         if all(k) and k not in seen:seen[k]=r
-    return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:11]
+    return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip
 panel(20,16,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
@@ -226,7 +226,7 @@ def ground():
 RX,RW=574,544
 def players(team,x,y,h,headcolor):
     panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (SQUAD SAMPLE — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
-    yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/11
+    yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
     for j in range(11):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
     yy+=20
@@ -261,8 +261,8 @@ def players(team,x,y,h,headcolor):
             cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,6,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
                 cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
-                for j in range(11):
-                    value=(kind(records[j]) or "—") if j<min(11,len(records)) else ("N/R" if j>=len(records) else "—")
+                for j in range(10):
+                    value=(kind(records[j]) or "—") if j<min(10,len(records)) else ("N/R" if j>=len(records) else "—")
                     cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
             yy+=rh*2
     # blank bottom whitespace keeps panels balanced and visual reference-like.
