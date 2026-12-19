@@ -190,7 +190,7 @@ def players(team,x,y,h,headcolor):
         for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
             cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
             for j in range(11):
-                value=kind(records[j]) if j<min(10,len(records)) else ""
+                value=kind(records[j]) if j<min(11,len(records)) else ""
                 cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
         yy+=rh*2
     # blank bottom whitespace keeps panels balanced and visual reference-like.
