@@ -111,7 +111,7 @@ def fetch(url):
         with urllib.request.urlopen(req,timeout=90) as response:
             return response.read().decode("utf-8","replace")
     except urllib.error.HTTPError as exc:
-        if exc.code not in (403,429,503): raise
+        if exc.code not in (401,403,429,503): raise
         # ESPN blocks some cloud-runner IPs. Retry the same public Statsguru
         # page through Jina Reader, preserving ESPN as the underlying source.
         target=url.removeprefix("https://").removeprefix("http://")
