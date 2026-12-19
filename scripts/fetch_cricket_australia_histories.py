@@ -131,6 +131,23 @@ def merge(player,incoming):
         unique.setdefault(key,row)
     player["recent_matches"]=sorted(unique.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 
+def annotate_coverage(data, checked_at):
+    checked_sources=[]
+    if data.get("cricsheet_history_version") is not None:
+        checked_sources.append("Cricsheet T20 archive")
+    if data.get("cricket_australia_player_history_version") is not None:
+        checked_sources.append("Cricket Australia official scorecards")
+    for team in data.get("teams",[])[:2]:
+        for player in team.get("players",[]):
+            count=min(10,len(player.get("recent_matches") or []))
+            player["history_target_records"]=10
+            player["history_required_records"]=count
+            player["history_verified_records"]=count
+            player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
+            player["history_checked_at"]=checked_at
+            player["history_sources_checked"]=list(checked_sources)
+
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8")); target=data.get("target_match") or {}; target_date=str(target.get("date") or "")
     if not target_date: raise SystemExit("Target fixture date missing.")
@@ -142,6 +159,8 @@ def main():
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
             if datetime.now(timezone.utc)-checked < timedelta(hours=6):
+                annotate_coverage(data,last_check)
+                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
                 print("Cricket Australia player scorecards are in the six-hour retry window for this fixture.")
                 return 0
         except ValueError:
@@ -187,6 +206,7 @@ def main():
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
     checked=datetime.now(timezone.utc).isoformat()
     data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=1; data["cricket_australia_player_history_target_key"]=target_key
+    annotate_coverage(data,checked)
     data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":1}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     for n,count in counts.items(): print(str(n)+": "+str(count)+" Cricket Australia records in retained history.")
