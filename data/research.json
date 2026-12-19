@@ -245,6 +245,7 @@
   },
   "live_state": {
     "dismissed_players": [
+      "Anneke Bosch",
       "Azmatullah Omarzai",
       "Cameron Bancroft",
       "David Miller",
@@ -253,15 +254,17 @@
       "Heinrich Klaasen",
       "Ibrahim Zadran",
       "Jemimah Rodrigues",
+      "Laura Wolvaardt",
       "Pratika Rawal",
       "Rahmanullah Gurbaz",
       "Richa Ghosh",
       "Sagar Kalyan",
       "Sam Konstas",
       "Shafali Verma",
-      "Smriti Mandhana"
+      "Smriti Mandhana",
+      "Tazmin Brits"
     ],
-    "last_updated": "2026-12-19T14:30:21.137262+00:00",
+    "last_updated": "2026-12-19T16:05:32.070573+00:00",
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
   "instructions": {
