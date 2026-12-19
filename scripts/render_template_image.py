@@ -146,17 +146,17 @@ def venue():
     stats=[("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",highest),("LOWEST",lowest),
            ("H. CHASE",max(successful_chases) if successful_chases else "—"),
            ("L. DEFENCE",min(defended) if defended else "—")]
-    statw=78; scorew=half-statw
+    statw=112; scorew=half-statw
     for i,(label,value) in enumerate(stats):
         yy=y+49+i*17
-        cell(x1,yy,statw,17,label,LIGHT,6,True,INK,"left")
-        cell(x1+statw,yy,scorew,17,value,PALE if i%2==0 else WHITE,7,True,INK)
+        cell(x1,yy,statw-34,17,label,LIGHT,6,True,INK,"left")
+        cell(x1+statw-34,yy,34,17,value,PALE if i%2==0 else WHITE,6,True,INK)
     for i in range(5):
         yy=y+49+i*17
         if i<len(first_rows):
             p=first_rows[i]
-            cell(x1+statw,yy,scorew,17,str(p["first"]),PALE if i%2==0 else WHITE,7,True,INK)
-            pill(x1+half-27,yy+1,22,14,p["first_result"])
+            cell(x1+statw,yy,scorew-25,17,str(p["first"]),PALE if i%2==0 else WHITE,7,True,INK)
+            pill(x1+half-23,yy+1,19,14,p["first_result"])
         if i<len(second_rows):
             p=second_rows[i]
             cell(x2,yy,half-30,17,str(p["second"]),PALE if i%2==0 else WHITE,7,True,INK,"left")
