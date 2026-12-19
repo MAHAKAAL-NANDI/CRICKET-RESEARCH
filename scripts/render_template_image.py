@@ -134,5 +134,12 @@ h2h();form();venue();ground()
 players(A,RX,112,350,NAVY)
 players(B,RX,478,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
-im.save(out,optimize=True)
-print(f"Rendered 4:3 landscape reference-layout PNG {out} ({W}x{H}).")
+# Preserve the original 4:3 report composition, then place it proportionally on
+# the square 1254x1254 Telegram/reference canvas (no image stretching).
+REF=1254
+scaled_h=round(H*(REF/W))
+report=im.resize((REF,scaled_h),Image.Resampling.LANCZOS)
+square=Image.new("RGB",(REF,REF),"#eef4f9")
+square.paste(report,(0,(REF-scaled_h)//2))
+square.save(out,optimize=True)
+print(f"Rendered square reference-layout PNG {out} ({REF}x{REF}); report content scaled proportionally.")
