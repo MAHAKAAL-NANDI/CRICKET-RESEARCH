@@ -309,7 +309,7 @@ def merge_records(existing, incoming):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    global TARGET_FORMAT, TARGET_GENDER
+    global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = str(target.get("format") or "T20").upper()
     TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
