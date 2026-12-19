@@ -301,4 +301,6 @@ jobs:
     needs: poll-dismissals
     if: needs.poll-dismissals.outputs.newly_out != '' && needs.poll-dismissals.outputs.newly_out != '[]'
     uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@fix/fail-closed-xi-delivery
+    with:
+      live_refresh: true
     secrets: inherit
