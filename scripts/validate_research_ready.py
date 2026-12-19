@@ -79,6 +79,13 @@ def main():
                 seen_ids.add(match_id)
                 if record.get("is_estimated") or record.get("placeholder"):
                     raise SystemExit(f"Report blocked: {player['name']} match {match_id} contains estimated or placeholder data.")
+                batting = record.get("batting")
+                bowling = record.get("bowling")
+                if not (isinstance(batting, dict) and batting and isinstance(bowling, dict) and bowling):
+                    raise SystemExit(
+                        f"Report blocked: {player['name']} match {match_id} lacks populated batting AND bowling statistics; "
+                        "empty blocks are not complete research."
+                    )
             # A verified debutant may legitimately have no scorecard history.
             # Empty batting/bowling innings must not be silently converted to 0.
     venue=data.get("venue_last_10_matches") or []
@@ -94,6 +101,31 @@ def main():
         venue_keys.append(key)
     if len(set(venue_keys))!=10:
         raise SystemExit("Report blocked: venue last-ten sample contains duplicate fixtures; deduplicate source scorecards before rendering.")
+    # Validate successful chase and defence values used in the six-metric venue panel.
+    chase_values=[]
+    defence_values=[]
+    for record in venue[:10]:
+        score_parts=re.split(r"\\s+vs\\s+",str(record.get("score") or ""),maxsplit=1,flags=re.I)
+        team_parts=re.split(r"\\s+vs\\s+",str(record.get("teams") or ""),maxsplit=1,flags=re.I)
+        if len(score_parts)!=2 or len(team_parts)!=2:
+            raise SystemExit("Report blocked: venue scoreline/team labels cannot be parsed for venue metrics.")
+        totals=[]
+        for part in score_parts:
+            m=re.match(r"\\s*(\\d+)",part)
+            if m: totals.append(int(m.group(1)))
+        if len(totals)!=2:
+            raise SystemExit("Report blocked: venue innings totals cannot be parsed for venue metrics.")
+        result=str(record.get("result") or "")
+        winner=result.split(" won by ",1)[0].strip().casefold()
+        winner_idx=next((i for i,t in enumerate(team_parts) if t.strip().casefold()==winner),None)
+        if winner_idx is not None and "wicket" in result.casefold():
+            chase_values.append(totals[winner_idx])
+        elif winner_idx is not None and "run" in result.casefold():
+            defence_values.append(totals[winner_idx])
+    if not chase_values:
+        raise SystemExit("Report blocked: venue last-ten sample cannot calculate highest successful chase.")
+    if not defence_values:
+        raise SystemExit("Report blocked: venue last-ten sample cannot calculate lowest successful defence.")
     same=data.get("same_ground_last_5") or {}
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
