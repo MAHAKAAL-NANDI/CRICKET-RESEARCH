@@ -69,6 +69,15 @@ def main():
             history_keys.discard(("", ""))
             if len(history_keys)<required:
                 raise SystemExit(f"Report blocked: {player['name']} has only {len(history_keys)} unique date/opponent appearances; {required} are required.")
+            # A history row with no innings data produces an empty player panel.
+            # Require at least one sourced batting or bowling scorecard across
+            # the player's recent sample before calling the final report ready.
+            usable_stats=sum(
+                bool(record.get("batting")) or bool(record.get("bowling"))
+                for record in records[:10]
+            )
+            if usable_stats == 0:
+                raise SystemExit(f"Report blocked: {player['name']} has no sourced batting or bowling statistics; the player panel would be blank.")
     venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
