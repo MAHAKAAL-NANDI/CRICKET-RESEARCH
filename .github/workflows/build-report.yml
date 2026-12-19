@@ -66,8 +66,6 @@ jobs:
         id: refresh
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
-        env:
-          FINAL_READY: ${{ steps.readiness.outputs.ready }}
         run: |
           python - <<'PY'
           import json, os, re
