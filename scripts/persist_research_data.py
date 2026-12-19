@@ -89,14 +89,16 @@ def main():
             remote_text=git("show",f"origin/{branch}:data/research.json",capture=True).stdout
             latest_remote=json.loads(remote_text)
             merged=merge(merge_base,merge_local,latest_remote)
-            git("reset","--soft",f"origin/{branch}")
-            # Soft reset leaves the concurrent remote commit staged. Unstage
-            # everything before staging only research.json, otherwise this
-            # bot accidentally tries to push workflow edits requiring the
-            # separate GitHub Actions workflows permission.
-            git("reset")
+            # Move the worktree and index cleanly to the newest remote tip.
+            # A soft reset can leave concurrent workflow-file changes staged;
+            # that makes the Actions token attempt to push .github/workflows
+            # and fail for lack of the separate workflows permission.
+            git("reset","--hard",f"origin/{branch}")
             DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
             git("add","data/research.json")
+            staged=git("diff","--cached","--name-only",capture=True).stdout.splitlines()
+            if staged != ["data/research.json"]:
+                raise RuntimeError(f"Refusing to persist unexpected staged paths: {staged}")
             check=subprocess.run(["git","diff","--cached","--quiet"])
             if check.returncode==0:
                 print("Latest remote branch already contains all merged research changes.")
