@@ -1,14 +1,85 @@
 {
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
+  "cricsheet_history_version": 7,
   "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "same_ground_last_5_source": null,
+  "tigzig_odi_version": 1,
+  "cricsheet_history_checked_at": "2026-12-19T13:30:33.611379+00:00",
   "espncricinfo_direct_success_count": 0,
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "squad_source": {
+    "checked_at": "2026-12-19T13:30:00.419770+00:00",
+    "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated.",
+    "status": "published_squad",
+    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+    "fixture_key": "South Africa Women|India Women|2026-12-19"
+  },
+  "espncricinfo_direct_failures": {
+    "Nondumiso Shangase": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/941933.html?\" on this server.<p>\\nReference #18.4ea4c017.1797685001.20a38c86\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797685001.20a38c86</p>\\n</body>\\n\\n</html>'.",
+    "Annerie Dercksen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1163087.html?\" on this server.<p>\\nReference #18.4ca4c017.1797684999.2470495a\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797684999.2470495a</p>\\n</body>\\n\\n</html>'.",
+    "Harleen Deol": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960845.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685002.24705fb0\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685002.24705fb0</p>\\n</body>\\n\\n</html>'.",
+    "Sree Charani": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1464461.html?\" on this server.<p>\\nReference #18.4ea4c017.1797687078.20e3ac56\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797687078.20e3ac56</p>\\n</body>\\n\\n</html>'.",
+    "Anneke Bosch": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/482506.html?\" on this server.<p>\\nReference #18.4ca4c017.1797684997.247041cc\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797684997.247041cc</p>\\n</body>\\n\\n</html>'.",
+    "Marizanne Kapp": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/351836.html?\" on this server.<p>\\nReference #18.4ca4c017.1797684999.2470494d\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797684999.2470494d</p>\\n</body>\\n\\n</html>'.",
+    "Tumi Sekhukhune": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939229.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685000.247050e4\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685000.247050e4</p>\\n</body>\\n\\n</html>'.",
+    "Deepti Sharma": "Statsguru player search did not return one unambiguous name/initials ID for Deepti Sharma.",
+    "Nadine de Klerk": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939249.html?\" on this server.<p>\\nReference #18.4ea4c017.1797684999.20a37d75\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797684999.20a37d75</p>\\n</body>\\n\\n</html>'.",
+    "Jemimah Rodrigues": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/883405.html?\" on this server.<p>\\nReference #18.4ea4c017.1797685002.20a392ab\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797685002.20a392ab</p>\\n</body>\\n\\n</html>'.",
+    "Karabo Meso": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1340108.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685000.2470511a\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685000.2470511a</p>\\n</body>\\n\\n</html>'.",
+    "Nonkululeko Mlaba": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/971203.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685000.247050bb\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685000.247050bb</p>\\n</body>\\n\\n</html>'.",
+    "Alexandra Candler": "Statsguru player search did not return one unambiguous name/initials ID for Alexandra Candler.",
+    "Tazmin Brits": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/600731.html?\" on this server.<p>\\nReference #18.4ca4c017.1797684997.2470411d\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797684997.2470411d</p>\\n</body>\\n\\n</html>'.",
+    "Jintimani Kalita": "HTTP Error 429: Too Many Requests",
+    "Yastika Bhatia": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960715.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685002.24705f5f\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685002.24705f5f</p>\\n</body>\\n\\n</html>'.",
+    "Sayali Satghare": "HTTP Error 429: Too Many Requests",
+    "Ayabonga Khaka": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/387261.html?\" on this server.<p>\\nReference #18.4ca4c017.1797684999.24704954\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797684999.24704954</p>\\n</body>\\n\\n</html>'.",
+    "Smriti Mandhana": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/597806.html?\" on this server.<p>\\nReference #18.4ea4c017.1797685001.20a38b67\\n</p><p>https://errors.edgesuite.net/18.4ea4c017.1797685001.20a38b67</p>\\n</body>\\n\\n</html>'.",
+    "Laura Wolvaardt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/922481.html?\" on this server.<p>\\nReference #18.4ca4c017.1797684997.2470418f\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797684997.2470418f</p>\\n</body>\\n\\n</html>'.",
+    "Prema Rawat": "HTTP Error 429: Too Many Requests",
+    "Sinalo Jafta": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/499254.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685000.24705090\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685000.24705090</p>\\n</body>\\n\\n</html>'.",
+    "Richa Ghosh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1212830.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685002.24705fe7\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685002.24705fe7</p>\\n</body>\\n\\n</html>'.",
+    "Caitlin Wyngaard": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1344015.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685001.247057aa\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685001.247057aa</p>\\n</body>\\n\\n</html>'.",
+    "Kranti Gaud": "HTTP Error 429: Too Many Requests",
+    "Harmanpreet Kaur": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/372317.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685001.247057f8\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685001.247057f8</p>\\n</body>\\n\\n</html>'.",
+    "Nandni Sharma": "HTTP Error 429: Too Many Requests"
+  },
+  "fenstats_venue_checked_at": "2026-12-19T13:31:20.642553+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T13:31:19.372482+00:00",
+  "team_last_5_checked_at": "2026-12-19T13:31:05.829001+00:00",
+  "cricsheet_archives_checked": 2,
+  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
+  "research_source_map": {},
+  "same_ground_last_5": {
+    "verified": false,
+    "matches": [],
+    "by_team": {
+      "South Africa Women": [],
+      "India Women": []
+    }
+  },
+  "prematch_alert": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "status": "pending"
+  },
+  "live_state": {
+    "dismissed_players": [
+      "Azmatullah Omarzai",
+      "Cameron Bancroft",
+      "David Miller",
+      "David Warner",
+      "Harmanpreet Kaur",
+      "Heinrich Klaasen",
+      "Ibrahim Zadran",
+      "Pratika Rawal",
+      "Rahmanullah Gurbaz",
+      "Sagar Kalyan",
+      "Sam Konstas",
+      "Shafali Verma",
+      "Smriti Mandhana"
+    ],
+    "last_updated": "2026-12-19T13:25:32.073975+00:00",
+    "source": "Cricbuzz public match-centre scorecard 169760"
+  },
+  "sections_refresh_source": {},
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
     "team_2": "Sydney Sixers",
@@ -24,29 +95,8 @@
     ],
     "cricbuzz_series_id": 12048
   },
-  "same_ground_last_5": {
-    "verified": false,
-    "matches": [],
-    "by_team": {
-      "South Africa Women": [],
-      "India Women": []
-    }
-  },
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "squad_source": {
-    "checked_at": "2026-12-19T13:01:16.725047+00:00",
-    "status": "published_squad",
-    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-    "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated.",
-    "fixture_key": "South Africa Women|India Women|2026-12-19"
-  },
-  "player_history_sources": {},
-  "venue_last_10_matches": [],
-  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "tigzig_odi_records_added": 0,
-  "cricsheet_archives_checked": 0,
-  "fenstats_venue_status": "unavailable",
-  "cricsheet_history_version": 7,
+  "venue_last_10_matches": [],
   "teams": [
     {
       "name": "South Africa Women",
@@ -151,7 +201,7 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T13:01:16.725027+00:00"
+      "squad_checked_at": "2026-12-19T13:30:00.419749+00:00"
     },
     {
       "name": "India Women",
@@ -166,14 +216,458 @@
         {
           "name": "Shafali Verma",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "South Africa",
+              "competition": "India Women tour of South Africa",
+              "venue": "Boland Park, Paarl",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1543893",
+              "batting": {
+                "runs": 31,
+                "balls": 36,
+                "fours": 6,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 1,
+                "economy": 4.67
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-28",
+              "opponent": "Zimbabwe",
+              "competition": "Zimbabwe Women tour of India",
+              "venue": "Kotambi Stadium, Vadodara",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1535657",
+              "batting": {
+                "runs": 51,
+                "balls": 26,
+                "fours": 6,
+                "sixes": 3,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 1,
+                "runs": 17,
+                "wickets": 0,
+                "economy": 4.25
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-25",
+              "opponent": "Zimbabwe",
+              "competition": "Zimbabwe Women tour of India",
+              "venue": "Kotambi Stadium, Vadodara",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1535656",
+              "batting": {
+                "runs": 8,
+                "balls": 8,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "5.0",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 0,
+                "economy": 5.6
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-23",
+              "opponent": "Zimbabwe",
+              "competition": "Zimbabwe Women tour of India",
+              "venue": "Kotambi Stadium, Vadodara",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1535655",
+              "batting": {
+                "runs": 64,
+                "balls": 33,
+                "fours": 5,
+                "sixes": 4,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "8.0",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 1,
+                "economy": 3.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-02-24",
+              "opponent": "Australia",
+              "competition": "India Women tour of Australia",
+              "venue": "Allan Border Field, Brisbane",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1478915",
+              "batting": {
+                "runs": 4,
+                "balls": 17,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught and bowled"
+              },
+              "bowling": {
+                "overs": "5.0",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 0,
+                "economy": 5.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-11-02",
+              "opponent": "South Africa",
+              "competition": "ICC Women's World Cup",
+              "venue": "Dr DY Patil Sports Academy, Navi Mumbai",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1490443",
+              "batting": {
+                "runs": 87,
+                "balls": 78,
+                "fours": 7,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "7.0",
+                "maidens": 0,
+                "runs": 36,
+                "wickets": 2,
+                "economy": 5.14
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-10-30",
+              "opponent": "Australia",
+              "competition": "ICC Women's World Cup",
+              "venue": "Dr DY Patil Sports Academy, Navi Mumbai",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1490442",
+              "batting": {
+                "runs": 10,
+                "balls": 5,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-10-29",
+              "opponent": "New Zealand",
+              "competition": "New Zealand Women tour of India",
+              "venue": "Narendra Modi Stadium, Ahmedabad",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1454393",
+              "batting": {
+                "runs": 12,
+                "balls": 11,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-10-27",
+              "opponent": "New Zealand",
+              "competition": "New Zealand Women tour of India",
+              "venue": "Narendra Modi Stadium, Ahmedabad",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1454392",
+              "batting": {
+                "runs": 11,
+                "balls": 9,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2024-10-24",
+              "opponent": "New Zealand",
+              "competition": "New Zealand Women tour of India",
+              "venue": "Narendra Modi Stadium, Ahmedabad",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1454391",
+              "batting": {
+                "runs": 33,
+                "balls": 22,
+                "fours": 5,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 10,
+                "wickets": 0,
+                "economy": 10.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings"
         },
         {
           "name": "Pratika Rawal",
           "role": "Unspecified",
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-16",
+              "opponent": "South Africa",
+              "competition": "India Women tour of South Africa",
+              "venue": "Boland Park, Paarl",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1543893",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-28",
+              "opponent": "Zimbabwe",
+              "competition": "Zimbabwe Women tour of India",
+              "venue": "Kotambi Stadium, Vadodara",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1535657",
+              "batting": {
+                "runs": 59,
+                "balls": 56,
+                "fours": 4,
+                "sixes": 3,
+                "dismissal": "Not out"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-25",
+              "opponent": "Zimbabwe",
+              "competition": "Zimbabwe Women tour of India",
+              "venue": "Kotambi Stadium, Vadodara",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1535656",
+              "batting": {
+                "runs": 61,
+                "balls": 67,
+                "fours": 4,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-10-23",
+              "opponent": "Zimbabwe",
+              "competition": "Zimbabwe Women tour of India",
+              "venue": "Kotambi Stadium, Vadodara",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1535655",
+              "batting": {
+                "runs": 100,
+                "balls": 96,
+                "fours": 15,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-03-01",
+              "opponent": "Australia",
+              "competition": "India Women tour of Australia",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1478917",
+              "batting": {
+                "runs": 27,
+                "balls": 21,
+                "fours": 6,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-02-27",
+              "opponent": "Australia",
+              "competition": "India Women tour of Australia",
+              "venue": "Bellerive Oval, Hobart",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1478916",
+              "batting": {
+                "runs": 52,
+                "balls": 81,
+                "fours": 6,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2026-02-24",
+              "opponent": "Australia",
+              "competition": "India Women tour of Australia",
+              "venue": "Allan Border Field, Brisbane",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1478915",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-10-26",
+              "opponent": "Bangladesh",
+              "competition": "ICC Women's World Cup",
+              "venue": "Dr DY Patil Sports Academy, Navi Mumbai",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1490440",
+              "batting": {},
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-10-23",
+              "opponent": "New Zealand",
+              "competition": "ICC Women's World Cup",
+              "venue": "Dr DY Patil Sports Academy, Navi Mumbai",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1490436",
+              "batting": {
+                "runs": 122,
+                "balls": 134,
+                "fours": 13,
+                "sixes": 2,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 4.75
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            },
+            {
+              "date": "2025-10-19",
+              "opponent": "England",
+              "competition": "ICC Women's World Cup",
+              "venue": "Holkar Cricket Stadium, Indore",
+              "format": "ODI",
+              "source": "https://cricsheet.org/downloads/",
+              "match_id": "1490432",
+              "batting": {
+                "runs": 6,
+                "balls": 14,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {},
+              "sources": [
+                "https://cricsheet.org/downloads/"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings"
         },
@@ -263,69 +757,48 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T13:01:16.725037+00:00"
+      "squad_checked_at": "2026-12-19T13:30:00.419763+00:00"
     }
   ],
-  "espncricinfo_direct_checked_at": "2026-12-19T13:01:26.075144+00:00",
-  "espncricinfo_direct_failures": {
-    "Ayabonga Khaka": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/387261.html?\" on this server.<p>\\nReference #18.8ef23517.1797685282.7bf97ee0\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685282.7bf97ee0</p>\\n</body>\\n</html>'.",
-    "Anneke Bosch": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/482506.html?\" on this server.<p>\\nReference #18.8ef23517.1797685281.7bf96f51\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685281.7bf96f51</p>\\n</body>\\n</html>'.",
-    "Sayali Satghare": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1255540.html?\" on this server.<p>\\nReference #18.4ca4c017.1797685003.24706b31\\n</p><p>https://errors.edgesuite.net/18.4ca4c017.1797685003.24706b31</p>\\n</body>\\n\\n</html>'.",
-    "Pratika Rawal": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1289557.html?\" on this server.<p>\\nReference #18.8ef23517.1797685284.7bf9adcb\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685284.7bf9adcb</p>\\n</body>\\n</html>'.",
-    "Sree Charani": "HTTP Error 429: Too Many Requests",
-    "Smriti Mandhana": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/597806.html?\" on this server.<p>\\nReference #18.cd0e2017.1797685283.ee83000c\\n</p><p>https://errors.edgesuite.net/18.cd0e2017.1797685283.ee83000c</p>\\n</body>\\n</html>'.",
-    "Alexandra Candler": "Statsguru player search did not return one unambiguous name/initials ID for Alexandra Candler.",
-    "Deepti Sharma": "HTTP Error 429: Too Many Requests",
-    "Caitlin Wyngaard": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1344015.html?\" on this server.<p>\\nReference #18.8ef23517.1797685283.7bf99e47\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685283.7bf99e47</p>\\n</body>\\n</html>'.",
-    "Sinalo Jafta": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/499254.html?\" on this server.<p>\\nReference #18.8ef23517.1797685282.7bf98e6b\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685282.7bf98e6b</p>\\n</body>\\n</html>'.",
-    "Laura Wolvaardt": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/922481.html?\" on this server.<p>\\nReference #18.8ff23517.1797685281.5108741a\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797685281.5108741a</p>\\n</body>\\n</html>'.",
-    "Nondumiso Shangase": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/941933.html?\" on this server.<p>\\nReference #18.8ff23517.1797685283.510893d8\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797685283.510893d8</p>\\n</body>\\n</html>'.",
-    "Tazmin Brits": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/600731.html?\" on this server.<p>\\nReference #18.8ef23517.1797685281.7bf96e91\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685281.7bf96e91</p>\\n</body>\\n</html>'.",
-    "Harmanpreet Kaur": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/372317.html?\" on this server.<p>\\nReference #18.8ff23517.1797685284.5108a12a\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797685284.5108a12a</p>\\n</body>\\n</html>'.",
-    "Harleen Deol": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/960845.html?\" on this server.<p>\\nReference #18.8ff23517.1797685284.5108a127\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797685284.5108a127</p>\\n</body>\\n</html>'.",
-    "Richa Ghosh": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1212830.html?\" on this server.<p>\\nReference #18.8ff23517.1797685285.5108ac6f\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797685285.5108ac6f</p>\\n</body>\\n</html>'.",
-    "Kranti Gaud": "Statsguru player search did not return one unambiguous name/initials ID for Kranti Gaud.",
-    "Jintimani Kalita": "HTTP Error 429: Too Many Requests",
-    "Jemimah Rodrigues": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/883405.html?\" on this server.<p>\\nReference #18.8ff23517.1797685284.5108a0f6\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797685284.5108a0f6</p>\\n</body>\\n</html>'.",
-    "Yastika Bhatia": "HTTP Error 429: Too Many Requests",
-    "Prema Rawat": "HTTP Error 429: Too Many Requests",
-    "Shafali Verma": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1182523.html?\" on this server.<p>\\nReference #18.8ef23517.1797685283.7bf99e85\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685283.7bf99e85</p>\\n</body>\\n</html>'.",
-    "Nandni Sharma": "HTTP Error 429: Too Many Requests",
-    "Nadine de Klerk": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939249.html?\" on this server.<p>\\nReference #18.8ef23517.1797685282.7bf97eba\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685282.7bf97eba</p>\\n</body>\\n</html>'.",
-    "Karabo Meso": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1340108.html?\" on this server.<p>\\nReference #18.8ef23517.1797685282.7bf98ec9\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685282.7bf98ec9</p>\\n</body>\\n</html>'.",
-    "Nonkululeko Mlaba": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/971203.html?\" on this server.<p>\\nReference #18.8ef23517.1797685282.7bf9906e\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685282.7bf9906e</p>\\n</body>\\n</html>'.",
-    "Annerie Dercksen": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/1163087.html?\" on this server.<p>\\nReference #18.8ff23517.1797685282.51087d1c\\n</p><p>https://errors.edgesuite.net/18.8ff23517.1797685282.51087d1c</p>\\n</body>\\n</html>'.",
-    "Marizanne Kapp": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/351836.html?\" on this server.<p>\\nReference #18.8ef23517.1797685282.7bf97e94\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685282.7bf97e94</p>\\n</body>\\n</html>'.",
-    "Tumi Sekhukhune": "Statsguru batting innings table not found; parsed table headers=[]; HTML preview='<html><head>\\n<title>Access Denied</title>\\n</head><body>\\n<h1>Access Denied</h1>\\n \\nYou don\\'t have permission to access \"http://stats.espncricinfo.com/ci/engine/player/939229.html?\" on this server.<p>\\nReference #18.8ef23517.1797685282.7bf98f6e\\n</p><p>https://errors.edgesuite.net/18.8ef23517.1797685282.7bf98f6e</p>\\n</body>\\n</html>'."
-  },
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
-  "sections_refresh_source": {},
-  "h2h_last_5": [],
-  "live_state": {
-    "dismissed_players": [
-      "Azmatullah Omarzai",
-      "Cameron Bancroft",
-      "David Miller",
-      "David Warner",
-      "Heinrich Klaasen",
-      "Ibrahim Zadran",
-      "Pratika Rawal",
-      "Rahmanullah Gurbaz",
-      "Sagar Kalyan",
-      "Sam Konstas",
-      "Smriti Mandhana"
-    ],
-    "last_updated": "2026-12-19T12:42:34.815830+00:00",
-    "source": "Cricbuzz public match-centre scorecard 169760"
-  },
-  "ground_stats": {},
-  "same_ground_last_5_source": null,
-  "research_source_map": {},
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "research_refresh": {
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "official_playing_xi": {
+    "status": "unconfirmed",
     "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "refreshed_at": "2026-12-19T13:01:27.319791+00:00"
+    "source": "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
+    "teams": {
+      "South Africa Women": [],
+      "India Women": []
+    },
+    "retrieval_provider": "Awaiting official XI announcement"
   },
+  "player_history_sources": {},
+  "research_refresh": {
+    "refreshed_at": "2026-12-19T13:31:20.701303+00:00",
+    "target_match_key": "South Africa Women|India Women|2026-12-19"
+  },
+  "target_match": {
+    "team_1": "South Africa Women",
+    "team_2": "India Women",
+    "date": "2026-12-19",
+    "time": "17:30 IST",
+    "venue": "YesPlay Newlands, Cape Town, South Africa",
+    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
+    "format": "ODI",
+    "cricbuzz_match_id": "169760",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
+      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
+      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
+    ]
+  },
+  "fenstats_venue_status": "unavailable",
+  "report_delivery": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "sent_at": "2026-12-19T12:42:36.403816+00:00",
+    "status": "telegram_confirmed"
+  },
+  "espncricinfo_direct_version": 12,
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "team_last_5": {
     "South Africa Women": [
       {
@@ -442,15 +915,16 @@
       }
     ]
   },
-  "official_playing_xi": {
-    "status": "unconfirmed",
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "source": "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-    "teams": {
-      "South Africa Women": [],
-      "India Women": []
-    },
-    "retrieval_provider": "Awaiting official XI announcement"
+  "h2h_last_5": [],
+  "ground_stats": {},
+  "fenstats_venue_version": 3,
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
   "sources": {
     "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
@@ -461,35 +935,5 @@
     "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
-  "target_match": {
-    "team_1": "South Africa Women",
-    "team_2": "India Women",
-    "date": "2026-12-19",
-    "time": "17:30 IST",
-    "venue": "YesPlay Newlands, Cape Town, South Africa",
-    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
-    "format": "ODI",
-    "cricbuzz_match_id": "169760",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
-      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
-    ]
-  },
-  "venue_last_10_source": null,
-  "tigzig_odi_version": 1,
-  "fenstats_venue_checked_at": "2026-12-19T13:01:27.278586+00:00",
-  "cricsheet_history_checked_at": "2026-12-19T13:01:17.407552+00:00",
-  "team_last_5_checked_at": "2026-12-19T12:58:03.188009+00:00",
-  "fenstats_venue_version": 3,
-  "report_delivery": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "sent_at": "2026-12-19T12:42:36.403816+00:00",
-    "status": "telegram_confirmed"
-  },
-  "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "status": "pending"
-  },
-  "espncricinfo_direct_version": 12
+  "venue_last_10_source": null
 }
