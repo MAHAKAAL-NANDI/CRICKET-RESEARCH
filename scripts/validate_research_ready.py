@@ -193,7 +193,10 @@ def validate(require_official_xi=True):
     for team in teams:
         team_name=str(team.get("name") or "")
         target_women=bool(re.search(r"\s+women$",team_name,flags=re.I))
-        for record in (same.get("by_team") or {}).get(team_name,[])[:5]:
+        team_ground_rows=(same.get("by_team") or {}).get(team_name,[]) or []
+        if len(team_ground_rows)<5:
+            raise SystemExit(f"Report blocked: {team_name} has {len(team_ground_rows)}/5 verified same-ground matches.")
+        for record in team_ground_rows[:5]:
             if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
                 raise SystemExit("Report blocked: same-ground team record is missing required sourced fields.")
             if not str(record.get("source") or "").startswith("https://apiv2.cricket.com.au/"):
