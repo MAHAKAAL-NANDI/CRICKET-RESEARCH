@@ -187,9 +187,9 @@ def main():
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
-    has_cached_player_records=any(
-        bool((player.get("recent_matches") or []))
-        for team in data.get("teams",[])[:2] for player in team.get("players",[])
+    cached_players=[player for team in data.get("teams",[])[:2] for player in team.get("players",[])]
+    has_cached_player_records=bool(cached_players) and all(
+        player.get("history_search_complete") is True for player in cached_players
     )
     if data.get("cricket_australia_player_history_version")==5 and last_key==target_key and last_check and has_cached_player_records:
         try:
