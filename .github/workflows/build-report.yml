@@ -187,6 +187,7 @@ jobs:
           PY
       - name: Fill player histories from Cricsheet archives
         if: steps.refresh.outputs.refresh == 'true'
+        continue-on-error: true
         run: python scripts/fetch_cricsheet_histories.py
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
