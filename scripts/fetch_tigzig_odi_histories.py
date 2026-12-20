@@ -19,7 +19,15 @@ def query(sql):
         with urllib.request.urlopen(req,timeout=45) as r: result=json.loads(r.read().decode())
     except urllib.error.HTTPError as exc:
         body=exc.read(2000).decode("utf-8","replace").replace("\n"," ")
-        raise RuntimeError(f"TigZig HTTP {exc.code}: {body}") from exc
+        if exc.code == 400 and '"hint"' in body and "DuckDB" in body:
+            fallback=urllib.request.Request(API_DUCKDB,data=json.dumps({"sql":sql,"format":"json"}).encode(),headers={"Content-Type":"application/json","User-Agent":"NandiCricketResearch/1.0"},method="POST")
+            try:
+                with urllib.request.urlopen(fallback,timeout=45) as response: result=json.loads(response.read().decode())
+            except urllib.error.HTTPError as fallback_exc:
+                detail=fallback_exc.read(2000).decode("utf-8","replace").replace("\n"," ")
+                raise RuntimeError(f"TigZig Postgres rejected query ({body}); DuckDB fallback HTTP {fallback_exc.code}: {detail}") from fallback_exc
+        else:
+            raise RuntimeError(f"TigZig HTTP {exc.code}: {body}") from exc
     if not isinstance(result,dict) or result.get("truncated") or result.get("format")!="json" or result.get("error"):
         raise RuntimeError("TigZig SQL returned invalid, truncated, or failed data.")
     return result
