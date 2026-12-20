@@ -19,6 +19,7 @@ on:
   push:
     paths:
       - "data/research.json"
+      - "fixtures/manual_target.json"
       - "scripts/build_report.py"
       - "scripts/validate_research_ready.py"
       - "scripts/validate_squad_preview.py"
