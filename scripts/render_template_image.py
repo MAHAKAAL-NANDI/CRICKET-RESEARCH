@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
-from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+from report_spec import REPORT_WIDTH, REPORT_HEIGHT, REPORT_OUTPUT_WIDTH, REPORT_OUTPUT_HEIGHT
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
@@ -280,6 +280,7 @@ h2h();form();venue();ground()
 players(A,RX,256,350,NAVY)
 players(B,RX,622,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
-# Preserve the shared report specification's exact 2x output dimensions.
-im.save(out,optimize=True)
-print(f"Rendered reference-layout PNG {out} ({im.width}x{im.height}).")
+# Downsample to the exact approved Telegram reference dimensions.
+final_image=im.resize((REPORT_OUTPUT_WIDTH,REPORT_OUTPUT_HEIGHT),Image.Resampling.LANCZOS)
+final_image.save(out,optimize=True)
+print(f"Rendered reference-layout PNG {out} ({final_image.width}x{final_image.height}).")
