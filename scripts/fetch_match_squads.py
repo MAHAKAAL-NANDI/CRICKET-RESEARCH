@@ -24,6 +24,14 @@ SQUADS = {
 }
 
 
+def valid_announcement_timestamp(value):
+    try:
+        stamp = datetime.fromisoformat(str(value or "").strip().replace("Z", "+00:00"))
+        return stamp.tzinfo is not None and stamp.utcoffset() is not None and stamp.astimezone(timezone.utc) <= datetime.now(timezone.utc)
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -41,7 +49,7 @@ def main():
         official.get("status") == "confirmed"
         and official.get("target_match_key") == key
         and source_is_official
-        and bool(official.get("announced_at"))
+        and valid_announcement_timestamp(official.get("announced_at"))
     )
     if official.get("status") == "confirmed" and not source_is_official:
         data["official_playing_xi_candidate"] = {**official, "status": "candidate_unverified", "note": "Third-party source is not accepted as first-party XI evidence."}
