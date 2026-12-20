@@ -161,6 +161,7 @@ def load_manual_target(now):
             or not str(item.get("venue") or "").strip()
             or not str(item.get("competition") or "").strip()
             or not str(item.get("match_url") or "").startswith("https://www.ilt20.ae/")
+            or not str(item.get("ilt20_squad_source_url") or "").startswith("https://www.ilt20.ae/news/")
             or len(sources) < 3 or any(not str(url).startswith("https://www.ilt20.ae/") for url in sources)
             or any(not str(url or "").startswith("https://www.ilt20.ae/team/") for url in roster_urls)
             or not (11 <= len(roster_a) <= 30 and 11 <= len(roster_b) <= 30)
@@ -177,6 +178,7 @@ def load_manual_target(now):
         "competition": item["competition"], "format": item.get("format") or "T20",
         "fixture_id": item["fixture_id"], "ilt20_match_url": item["match_url"],
         "ilt20_roster_urls": list(roster_urls), "ilt20_rosters": {teams[0]: roster_a, teams[1]: roster_b},
+        "ilt20_squad_source_url": item["ilt20_squad_source_url"],
         "roster_checked_at_utc": item["roster_checked_at_utc"],
         "sources": sources, "schedule_source": item["schedule_source"],
         "schedule_source_scope": item["schedule_source_scope"],
