@@ -121,6 +121,8 @@ def normalize_detail(fixture, detail, schedule_url):
         "venue": venue_name + (", " + str(venue.get("city") or "").strip()
                                if venue.get("city") else ""),
         "venue_id": venue.get("id") or match.get("venueId"),
+        "home_team_id": home.get("id") or match.get("homeTeamId"),
+        "away_team_id": away.get("id") or match.get("awayTeamId"),
         "competition": competition_name + ((" — " + str(match.get("name")).strip())
                                              if match.get("name") else ""),
         "format": game_type,
