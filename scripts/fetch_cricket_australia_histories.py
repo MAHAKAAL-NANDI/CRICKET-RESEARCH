@@ -87,6 +87,17 @@ def parse(f,card,wanted,target_date):
         roster_key=norm(roster_name)
         if roster_key in wanted:
             found[roster_key]={"batting":{"status":"did_not_bat"},"bowling":{"status":"did_not_bowl"},"team_id":str(roster_player.get("teamId") or "")}
+    # Assign each scorecard player to the side whose batting/bowling list contains them.
+    for inn in innings:
+        batting_team=str(inn.get("battingTeamId") or "")
+        bowling_team=str(inn.get("bowlingTeamId") or "")
+        for group, team_id in (("batsmen",batting_team),("bowlers",bowling_team)):
+            for raw in inn.get(group) or []:
+                player_name=player_names.get(str(raw.get("playerId") or ""),"")
+                player_key=norm(player_name)
+                if player_key in wanted:
+                    entry=found.setdefault(player_key,{"batting":{"status":"did_not_bat"},"bowling":{"status":"did_not_bowl"},"team_id":team_id})
+                    if not entry.get("team_id"): entry["team_id"]=team_id
     for inn in innings:
         bt=str(inn.get("battingTeamId") or ""); bw=str(inn.get("bowlingTeamId") or "")
         for raw in inn.get("batsmen") or inn.get("batting") or []:
