@@ -180,6 +180,20 @@ def validate(require_official_xi=True):
             raise SystemExit("Report blocked: same-ground match record is missing required sourced fields.")
         if norm_team(str(record.get("venue")).split(",")[0]) != norm_team(str(match.get("venue") or "").split(",")[0]):
             raise SystemExit("Report blocked: same-ground last-five panel includes a different venue.")
+    if same.get("by_team_checked") is not True or not str(same.get("by_team_source") or "").startswith("Cricket Australia"):
+        raise SystemExit("Report blocked: exact target-team same-ground coverage has not been checked against the official venue feed.")
+    for team in teams:
+        team_name=str(team.get("name") or "")
+        target_women=bool(re.search(r"\s+women$",team_name,flags=re.I))
+        for record in (same.get("by_team") or {}).get(team_name,[])[:5]:
+            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
+                raise SystemExit("Report blocked: same-ground team record is missing required sourced fields.")
+            if not str(record.get("source") or "").startswith("https://apiv2.cricket.com.au/"):
+                raise SystemExit("Report blocked: same-ground team record is not from the official scorecard publisher.")
+            opponent=str(record.get("opponent") or "")
+            opponent_women=bool(re.search(r"\s+women$",opponent,flags=re.I))
+            if re.search(r"\s+(?:men|women)$",opponent,flags=re.I) and target_women!=opponent_women:
+                raise SystemExit("Report blocked: same-ground panel mixes men's and women's competitions.")
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
