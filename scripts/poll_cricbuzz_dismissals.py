@@ -52,12 +52,20 @@ def extract_status(live_payload):
     return ""
 
 
+def is_terminal_status(status):
+    """Accept only explicit terminal provider states, never substring matches."""
+    value = re.sub(r"[^a-z0-9]+", " ", str(status or "").casefold()).strip()
+    return value in {
+        "complete", "completed", "result", "match tied", "tied",
+        "drawn", "abandoned", "no result", "cancelled", "canceled",
+    }
+
+
 def is_live_status(status):
-    value = status.casefold()
-    terminal = ("complete", "result", "won by", "drawn", "abandoned", "no result", "stumps")
-    if any(word in value for word in terminal):
+    value = re.sub(r"[^a-z0-9]+", " ", str(status or "").casefold()).strip()
+    if is_terminal_status(value):
         return False
-    return any(word in value for word in ("live", "innings", "in progress", "need ", "opt "))
+    return value in {"live", "innings break", "in progress", "stumps", "innings", "day 1", "day 2", "day 3", "day 4", "day 5"} or value.startswith(("live ", "need ", "opt "))
 
 
 def scorecard_teams(payload):
@@ -123,9 +131,7 @@ def main():
     research = json.loads(RESEARCH.read_text(encoding="utf-8"))
     match = research.get("target_match") or {}
     configured_id = str(match.get("cricbuzz_match_id") or "").strip()
-    terminal = any(token in status.casefold() for token in (
-        "complete", "result", "won by", "drawn", "abandoned", "no result", "match tied"
-    ))
+    terminal = is_terminal_status(status)
     if terminal:
         if configured_id == args.match_id:
             from datetime import datetime, timezone
@@ -133,7 +139,8 @@ def main():
                 **(research.get("live_state") or {}),
                 "match_status": "completed",
                 "provider_status": status,
-                "status_source": f"Cricbuzz match centre {BASE}/comm/{args.match_id}",
+                "cricbuzz_match_id": args.match_id,
+                "status_source": f"{BASE}/comm/{args.match_id}",
                 "status_checked_at": datetime.now(timezone.utc).isoformat(),
             }
             RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
