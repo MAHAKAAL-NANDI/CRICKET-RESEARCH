@@ -17,7 +17,12 @@ def merge(base,local,remote):
         result={}
         for key in set(base)|set(local)|set(remote):
             if key not in local:
-                if key in remote: result[key]=remote[key]
+                # A key present in base but deleted locally is an intentional
+                # deletion. Preserve a remote-only addition, but do not resurrect
+                # stale fixture data when remote still equals the base value.
+                if key in remote and key not in base: result[key]=remote[key]
+                elif key in remote and key in base and remote[key] != base[key]:
+                    result[key]=remote[key]
             elif key not in remote:
                 result[key]=local[key]
             else:
