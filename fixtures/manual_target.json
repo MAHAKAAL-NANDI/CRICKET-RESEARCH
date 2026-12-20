@@ -15,6 +15,8 @@
   "schedule_source_scope": "DP World ILT20 Season 5 final only",
   "sources": [
     "https://www.ilt20.ae/",
+    "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+    "https://www.ilt20.ae/standings/",
     "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
     "https://www.ilt20.ae/team/gulf-giants/"
   ],
@@ -70,5 +72,6 @@
       "David Wiese",
       "Sandaruwan Chinthaka"
     ]
-  }
+  },
+  "ilt20_squad_source_url": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight"
 }
