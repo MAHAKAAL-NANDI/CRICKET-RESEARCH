@@ -107,6 +107,18 @@ def build_wanted_players(players, people_rows, names_rows):
         if not name:
             continue
         matches = aliases.get(norm(name), set())
+        if not matches:
+            parts = norm(name).split()
+            if len(parts) >= 2:
+                surname, initial = parts[-1], parts[0][0]
+                candidates = set()
+                for identifier, person in people_by_id.items():
+                    for candidate_name in (person.get("name"), person.get("unique_name")):
+                        candidate_parts = norm(candidate_name).split()
+                        if candidate_parts and candidate_parts[-1] == surname and candidate_parts[0].startswith(initial):
+                            candidates.add(identifier)
+                if len(candidates) == 1:
+                    matches = candidates
         canonical = ""
         if len(matches) == 1:
             person = people_by_id.get(next(iter(matches)), {})
