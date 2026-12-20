@@ -8,12 +8,15 @@
   "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
   "competition": "DP World ILT20 Season 5 — Final",
   "format": "T20",
-  "match_url": "https://www.ilt20.ae/",
+  "match_url": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
   "team_1_roster_url": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
   "team_2_roster_url": "https://www.ilt20.ae/team/gulf-giants/",
-  "schedule_source": "Official DP World ILT20 website",
+  "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
   "schedule_source_scope": "DP World ILT20 Season 5 final only",
   "sources": [
+    "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+    "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders",
+    "https://www.ilt20.ae/schedule-fixtures-results/",
     "https://www.ilt20.ae/",
     "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
     "https://www.ilt20.ae/standings/",
@@ -76,5 +79,7 @@
       "Wahidullah Zadran"
     ]
   },
-  "ilt20_squad_source_url": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight"
+  "ilt20_squad_source_url": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+  "ilt20_match_centre_id": "55507",
+  "ilt20_opponent_confirmation_source": "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders"
 }
