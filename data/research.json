@@ -257,7 +257,7 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 1,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -378,7 +378,7 @@
                 "maidens": 0,
                 "runs": 40,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -404,7 +404,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -618,7 +618,7 @@
                 "maidens": 0,
                 "runs": 6,
                 "wickets": 0,
-                "economy": 36.0
+                "economy": 36
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -644,7 +644,7 @@
                 "maidens": 0,
                 "runs": 19,
                 "wickets": 0,
-                "economy": 19.0
+                "economy": 19
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -687,7 +687,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -739,7 +739,7 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1007,7 +1007,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 0,
-                "economy": 15.0
+                "economy": 15
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1285,7 +1285,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1311,7 +1311,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1337,7 +1337,7 @@
                 "maidens": 0,
                 "runs": 17,
                 "wickets": 0,
-                "economy": 17.0
+                "economy": 17
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1363,7 +1363,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 2,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1422,7 +1422,7 @@
                 "maidens": 0,
                 "runs": 21,
                 "wickets": 2,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1526,7 +1526,7 @@
                 "maidens": 0,
                 "runs": 21,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1663,7 +1663,7 @@
                 "maidens": 0,
                 "runs": 5,
                 "wickets": 1,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1909,21 +1909,6 @@
       "match_id": "1557452"
     }
   ],
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048
-  },
   "selected_fixture": {
     "source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "checked_at": "2026-12-20T13:22:01.302283+00:00",
@@ -2011,10 +1996,6 @@
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20"
   },
   "fenstats_venue_checked_at": "2026-12-20T13:10:53.523392+00:00",
-  "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "status": "pending"
-  },
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
     "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
@@ -2163,17 +2144,13 @@
   },
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
   "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
-  "cricket_australia_team_form_counts": {
-    "Melbourne Stars Men": 5,
-    "Brisbane Heat Men": 5
-  },
   "cricket_australia_h2h_scorecards_found": 21,
   "ground_stats": {
     "venue_last_10": {
       "sample_count": 10,
       "sample_description": "10 most recent completed matches at target venue, any teams, before target match",
       "average_first_innings": 153.4,
-      "average_second_innings": 151.0,
+      "average_second_innings": 151,
       "highest_innings_score": 178,
       "lowest_innings_score": 118,
       "highest_successful_chase": 178,
@@ -2312,12 +2289,14 @@
   "sources": {
     "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
     "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
     "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
     "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+    "notes": "Only Abu Dhabi Knight Riders and Gulf Giants are retained as tracked teams. Match-history and venue records may name other opponents where required to preserve verified results. Predicted XIs must never be labeled official."
   },
   "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
-  "cricket_australia_h2h_candidates": 22
+  "cricket_australia_h2h_candidates": 22,
+  "cricket_australia_team_form_counts": {
+    "Abu Dhabi Knight Riders": 5,
+    "Gulf Giants": 5
+  }
 }
