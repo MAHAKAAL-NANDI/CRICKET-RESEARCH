@@ -151,6 +151,12 @@ def annotate_coverage(data, checked_at):
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8")); target=data.get("target_match") or {}; target_date=str(target.get("date") or "")
     if str(target.get("format") or "").upper() in {"ODI","WODI"} and "women" in str(target.get("team_1") or "").casefold():
+        checked=datetime.now(timezone.utc).isoformat()
+        data["cricket_australia_player_history_checked_at"]=checked
+        data["cricket_australia_player_history_version"]=2
+        data["cricket_australia_player_history_target_key"]="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
+        data["cricket_australia_player_history_status"]="skipped_unsupported_format"
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
         print("Cricket Australia adapter covers men's Big Bash T20 only; skipped for Women's ODI without reducing history targets.")
         return 0
     if not target_date: raise SystemExit("Target fixture date missing.")
