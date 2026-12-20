@@ -66,8 +66,12 @@ jobs:
       - name: Populate full published squads (not XI)
         run: |
           if ! python scripts/fetch_match_squads.py; then
-            echo "::warning::Fixture-specific published squad collector did not match this target; retaining existing fixture-bound squad data. Official XI and preview validators remain strict, so no unsupported squad will be delivered."
+            echo "::error::Published squad collection failed. Do not assume existing squad data belongs to this fixture; downstream readiness must remain blocked."
+            exit 1
           fi
+          # The collector clears stale squad/XI records when its fixture-scoped
+          # source does not match. Never describe that behavior as retaining data.
+
       - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
         env:
