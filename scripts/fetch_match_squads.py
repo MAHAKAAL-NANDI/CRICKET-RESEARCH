@@ -45,13 +45,13 @@ def main():
     source_host = (parsed_source.hostname or "").casefold().rstrip(".")
     approved_hosts = ("windiescricket.com", "pcb.com.pk", "icc-cricket.com", "ilt20.ae", "gulfgiants.com", "dubaicapitals.com", "cricket.com.au", "perthscorchers.com.au", "hobarthurricanes.com.au")
     source_is_official = parsed_source.scheme == "https" and any(source_host == host or source_host.endswith("." + host) for host in approved_hosts)
-    xi_confirmed = (
-        official.get("status") == "confirmed"
-        and official.get("target_match_key") == key
+    official_provenance_valid = (
+        official.get("target_match_key") == key
         and source_is_official
         and valid_announcement_timestamp(official.get("announced_at"))
     )
-    if official.get("status") == "confirmed" and not source_is_official:
+    xi_confirmed = official.get("status") == "confirmed" and official_provenance_valid
+    if official.get("status") == "confirmed" and not official_provenance_valid:
         data["official_playing_xi_candidate"] = {**official, "status": "candidate_unverified", "note": "Third-party source is not accepted as first-party XI evidence."}
         data["official_playing_xi"] = {"status": "unconfirmed", "target_match_key": key, "source": None, "announced_at": None, "teams": {}, "note": "Waiting for official first-party XI evidence."}
     team_players = {}
