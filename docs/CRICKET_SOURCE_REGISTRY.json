@@ -98,6 +98,150 @@
         "Official sources are not a reliable substitute for ball-by-ball historical data."
       ],
       "attribution_required": false
+    },
+    {
+      "id": "cricketdata_org_api",
+      "name": "Cricket Data (CricAPI)",
+      "priority": 3,
+      "kind": "hosted_cricket_api",
+      "access": "free_tier_api_key_100_hits_per_day_personal_noncommercial",
+      "url": "https://cricketdata.org/",
+      "pricing_url": "https://cricketdata.org/pricing/",
+      "coverage": [
+        "fixtures_and_match_metadata",
+        "scores_and_scorecards",
+        "player_team_series_metadata",
+        "near_live_data"
+      ],
+      "supports_sections": [
+        "fixture_metadata",
+        "published_squads",
+        "scorecard_supplement",
+        "player_metadata"
+      ],
+      "method": "Use only within free-tier quotas; obtain the API key from the account dashboard, keep it in GitHub Actions secrets, bind returned match identifiers to exact fixture and retain provider/source URL metadata.",
+      "limits": [
+        "Free tier documented as 100 hits/day; availability and API permissions can change.",
+        "Terms restrict use to personal and non-commercial purposes; do not use fantasy endpoints as free production access.",
+        "Not a source for strict official Playing XI unless the response itself points to a verified first-party announcement."
+      ],
+      "attribution_required": true,
+      "integration_status": "registry_only_not_pipeline_enabled"
+    },
+    {
+      "id": "opencricket_api",
+      "name": "OpenCricket API",
+      "priority": 3,
+      "kind": "hosted_cricket_api",
+      "access": "free_starter_api_key_1000_requests_per_month",
+      "url": "https://opencricketapi.com/",
+      "pricing_url": "https://opencricketapi.com/pricing",
+      "coverage": [
+        "recent_matches_last_12_months",
+        "recent_scorecards",
+        "competition_tables",
+        "player_and_team_profiles"
+      ],
+      "supports_sections": [
+        "fixture_metadata",
+        "scorecard_supplement",
+        "player_metadata",
+        "published_squads_candidate"
+      ],
+      "method": "Use free Starter key only for recent coverage and quotas. Respect source and licence labels in each response; do not assume access to live scores, full archive, or delivery-level history on free tier.",
+      "limits": [
+        "Free tier limited to 1,000 monthly requests, 10 per minute, matches from prior 12 months.",
+        "Live scores/fixtures and archived ball-by-ball deliveries are paid plan features according to pricing.",
+        "Historical data partly derives from Cricsheet; it is not independent corroboration of Cricsheet records."
+      ],
+      "attribution_required": true,
+      "integration_status": "registry_only_not_pipeline_enabled"
+    },
+    {
+      "id": "api_sh_espncricinfo",
+      "name": "API.SH ESPNcricinfo wrapper",
+      "priority": 4,
+      "kind": "third_party_api_wrapper",
+      "access": "free_monthly_credits_with_api_key",
+      "url": "https://api.sh/espncricinfo-api",
+      "docs_url": "https://api.sh/docs",
+      "coverage": [
+        "public_espncricinfo_scorecards",
+        "statsguru_player_stats",
+        "records_queries",
+        "commentary_routes"
+      ],
+      "supports_sections": [
+        "h2h_last_5_supplement",
+        "team_last_5_supplement",
+        "player_recent_matches_supplement",
+        "player_career_stats_supplement",
+        "venue_stats_supplement"
+      ],
+      "method": "Treat as third-party wrapper over publicly accessible ESPNcricinfo pages; document per-request source page and match/filters; validate extracted records against fixture date, format, gender, team and venue.",
+      "limits": [
+        "ESPNcricinfo does not publish an official API; this is a third-party service and wrapper availability/terms may change.",
+        "Free monthly credits are plan-defined; check current provider terms and rate limits.",
+        "Not an official XI source; avoid sole-source use for critical facts."
+      ],
+      "attribution_required": true,
+      "integration_status": "registry_only_not_pipeline_enabled"
+    },
+    {
+      "id": "cricketdata_r_package",
+      "name": "cricketdata R package (ESPNcricinfo + Cricsheet)",
+      "priority": 4,
+      "kind": "open_source_data_collection_library",
+      "access": "free_open_source_package",
+      "url": "https://cran.r-project.org/web/packages/cricketdata/",
+      "repository_url": "https://github.com/robjhyndman/cricketdata",
+      "coverage": [
+        "international_player_stats",
+        "innings_wise_stats",
+        "player_metadata",
+        "cricsheet_ball_by_ball"
+      ],
+      "supports_sections": [
+        "player_recent_matches_supplement",
+        "player_career_stats_supplement",
+        "team_form_supplement"
+      ],
+      "method": "Potentially use as a reproducible batch collection adapter after review of package version, output schemas, and site terms. Label source lineage: ESPNcricinfo-sourced tables or Cricsheet-sourced data, not package name alone.",
+      "limits": [
+        "Requires R runtime and package dependencies if integrated.",
+        "Data retrieval depends on source websites and may break; not a guaranteed API.",
+        "Overlaps underlying Cricsheet/ESPNcricinfo sources and should not be counted as independent evidence."
+      ],
+      "attribution_required": true,
+      "integration_status": "registry_only_not_pipeline_enabled"
+    },
+    {
+      "id": "yorkerapi_huggingface_season_pack",
+      "name": "YorkerAPI / SportsDataHQ Hugging Face season dataset",
+      "priority": 4,
+      "kind": "static_public_dataset",
+      "access": "free_downloadable_sample_dataset",
+      "url": "https://huggingface.co/datasets/sportsdatahq/cricket-t20-odi-test-2025-26",
+      "coverage": [
+        "season_matches_csv",
+        "batting_tables",
+        "bowling_tables",
+        "innings_tables",
+        "standings"
+      ],
+      "supports_sections": [
+        "team_last_5_supplement",
+        "player_career_stats_supplement",
+        "scorecard_supplement"
+      ],
+      "method": "Download CSV sample pack only for season-specific supplementary stats; attach dataset snapshot/version and licence/source attribution. Verify against target fixture date and competition before use.",
+      "limits": [
+        "Static season sample, not live and not guaranteed to cover target fixtures or player history.",
+        "Underlying Cricsheet-derived content is not independent corroboration; license terms differ by dataset component.",
+        "Do not treat sample pack as a universal source or fabricate unavailable records."
+      ],
+      "attribution_required": true,
+      "integration_status": "registry_only_not_pipeline_enabled"
     }
   ],
   "routing": {
