@@ -120,6 +120,27 @@ def main():
 
     live = fetch_json(f"{BASE}/comm/{args.match_id}")
     status = extract_status(live)
+    research = json.loads(RESEARCH.read_text(encoding="utf-8"))
+    match = research.get("target_match") or {}
+    configured_id = str(match.get("cricbuzz_match_id") or "").strip()
+    terminal = any(token in status.casefold() for token in (
+        "complete", "result", "won by", "drawn", "abandoned", "no result", "match tied"
+    ))
+    if terminal:
+        if configured_id == args.match_id:
+            from datetime import datetime, timezone
+            research["live_state"] = {
+                **(research.get("live_state") or {}),
+                "match_status": "completed",
+                "provider_status": status,
+                "status_source": f"Cricbuzz match centre {BASE}/comm/{args.match_id}",
+                "status_checked_at": datetime.now(timezone.utc).isoformat(),
+            }
+            RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+            print("Authoritative terminal status recorded for the exact active fixture.")
+        else:
+            print("Terminal status belongs to a different or unbound match ID; active fixture data retained.")
+        return 0
     if not is_live_status(status):
         print(json.dumps({"status": "not_live_or_unrecognized", "provider_status": status}))
         return 0
@@ -137,7 +158,6 @@ def main():
     # The script directory is on sys.path when this file is executed directly.
     from update_dismissals import apply_dismissals
 
-    research = json.loads(RESEARCH.read_text(encoding="utf-8"))
     newly_out = apply_dismissals(research, normalized)
     if newly_out:
         RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
