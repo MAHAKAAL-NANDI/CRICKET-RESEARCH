@@ -59,9 +59,13 @@ def _parse_team_squad(article_html, team_name):
             found.append(names)
     return found[0] if len(found) == 1 else []
 
+def _source_label(team_name):
+    return re.sub(r"\\s+(?:Men|Women)$", "", str(team_name or ""), flags=re.I).strip()
+
 def _find_official_preview(match_url, team_a, team_b):
     if not match_url.startswith("https://www.cricket.com.au/matches/CA:"):
         raise RuntimeError("Target fixture has no official Cricket Australia match-centre URL.")
+    label_a, label_b = _source_label(team_a), _source_label(team_b)
     match_html, _ = _fetch(match_url)
     hrefs = re.findall(r"""href=["']([^"']*/news/\d+[^"']*)["']""", match_html, flags=re.I)
     urls = []
@@ -87,14 +91,14 @@ def _find_official_preview(match_url, team_a, team_b):
             continue
         fixture_line = who.group(1).casefold()
         pair_ok = (
-            team_a.casefold() in fixture_line and team_b.casefold() in fixture_line
+            label_a.casefold() in fixture_line and label_b.casefold() in fixture_line
         ) or (
-            team_b.casefold() in fixture_line and team_a.casefold() in fixture_line
+            label_b.casefold() in fixture_line and label_a.casefold() in fixture_line
         )
         if not pair_ok:
             continue
-        squad_a = _parse_team_squad(article, team_a)
-        squad_b = _parse_team_squad(article, team_b)
+        squad_a = _parse_team_squad(article, label_a)
+        squad_b = _parse_team_squad(article, label_b)
         if squad_a and squad_b:
             candidates.append((final_url, squad_a, squad_b))
     if len(candidates) != 1:
