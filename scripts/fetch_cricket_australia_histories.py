@@ -156,6 +156,17 @@ def annotate_coverage(data, checked_at):
     ca_checked=bool(data.get("cricket_australia_player_history_checked_at") or section.get("checked_at"))
     if ca_fixtures > 0 and ca_checked:
         checked_sources.append("Cricket Australia official scorecards")
+    target=data.get("target_match") or {}
+    any_records=bool(data.get("cricket_australia_player_history_any_records")) or any(
+        bool((player.get("recent_matches") or []))
+        for team in data.get("teams",[])[:2] for player in team.get("players",[])
+    )
+    scope=str(data.get("cricket_australia_player_history_scope") or section.get("scope") or "")
+    if not scope and ca_fixtures>0:
+        gender="Women's" if "women" in str(target.get("team_1") or "").casefold() else "Men's"
+        scope=f"{gender} {str(target.get('format') or 'T20')} official Cricket Australia scorecards for {str(target.get('competition') or 'target competition')}"
+    data["cricket_australia_player_history_any_records"]=any_records
+    data["cricket_australia_player_history_scope"]=scope
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
             count=min(10,len(player.get("recent_matches") or []))
@@ -165,8 +176,8 @@ def annotate_coverage(data, checked_at):
             player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
             player["history_checked_at"]=checked_at
             player["history_sources_checked"]=list(checked_sources)
-            player["history_search_complete"]=bool(checked_sources) and bool(data.get("cricket_australia_player_history_any_records"))
-            player["history_search_scope"]=str(data.get("cricket_australia_player_history_scope") or "")
+            player["history_search_complete"]=bool(checked_sources) and any_records and bool(scope)
+            player["history_search_scope"]=scope
 
 
 def main():
@@ -262,6 +273,9 @@ def main():
     data["cricket_australia_player_history_version"]=4
     data["cricket_australia_player_history_target_key"]=target_key
     data["cricket_australia_player_history_fixtures_checked"]=len(fixtures)
+    data["cricket_australia_player_history_any_records"]=bool(any(counts.values()))
+    gender_scope="Women's" if "women" in str(target.get("team_1") or "").casefold() else "Men's"
+    data["cricket_australia_player_history_scope"]=f"{gender_scope} {str(target.get('format') or 'T20')} official Cricket Australia scorecards for {str(target.get('competition') or 'target competition')}"
     data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":4}
     annotate_coverage(data,checked)
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
