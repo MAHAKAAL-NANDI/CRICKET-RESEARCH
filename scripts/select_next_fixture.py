@@ -152,12 +152,14 @@ def load_manual_target(now):
     start = parse_utc(item.get("start_utc"))
     teams = [str(item.get("team_1") or "").strip(), str(item.get("team_2") or "").strip()]
     sources = item.get("sources") or []
+    roster_urls = item.get("team_1_roster_url"), item.get("team_2_roster_url")
     if (start is None or start <= now or not all(teams) or teams[0].casefold() == teams[1].casefold()
             or not str(item.get("fixture_id") or "").strip()
             or not str(item.get("venue") or "").strip()
             or not str(item.get("competition") or "").strip()
             or not str(item.get("match_url") or "").startswith("https://www.ilt20.ae/")
-            or len(sources) < 3 or any(not str(url).startswith("https://www.ilt20.ae/") for url in sources)):
+            or len(sources) < 3 or any(not str(url).startswith("https://www.ilt20.ae/") for url in sources)
+            or any(not str(url or "").startswith("https://www.ilt20.ae/team/") for url in roster_urls)):
         raise RuntimeError("Manual fixture override failed identity, source, or future-start validation.")
     local_start = start.astimezone(IST)
     if item.get("date") != local_start.strftime("%Y-%m-%d") or item.get("time") != local_start.strftime("%H:%M") + " IST":
@@ -167,7 +169,7 @@ def load_manual_target(now):
         "start_utc": start.isoformat().replace("+00:00", "Z"), "venue": item["venue"],
         "competition": item["competition"], "format": item.get("format") or "T20",
         "fixture_id": item["fixture_id"], "ilt20_match_url": item["match_url"],
-        "ilt20_roster_urls": [item["team_1_roster_url"], item["team_2_roster_url"]],
+        "ilt20_roster_urls": list(roster_urls),
         "sources": sources, "schedule_source": item["schedule_source"],
         "schedule_source_scope": item["schedule_source_scope"],
         "schedule_checked_at": datetime.now(timezone.utc).isoformat(),
