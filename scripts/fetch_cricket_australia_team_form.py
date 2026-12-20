@@ -64,7 +64,7 @@ def parse_team_form(row,card,target_date,team_id,target_name,target_format):
     if home.get("isMatchWinner"): winner_id=home_id
     elif away.get("isMatchWinner"): winner_id=away_id
     result="Won" if winner_id==str(team_id) else ("Lost" if winner_id else str(row.get("resultText") or "No result"))
-    venue=card.get("venue") or {}
+    venue=card.get("venue") or f.get("venue") or {}
     mid=str(row.get("id") or "")
     if not mid or not venue.get("name"): return None
     return {"date":date,"opponent":names[opponent_id],"score":scores[str(team_id)],
