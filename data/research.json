@@ -6774,6 +6774,7 @@
   "cricket_australia_player_history_version": 2,
   "live_state": {
     "dismissed_players": [
+      "Aaron Hardie",
       "Adam Zampa",
       "Aneurin Donald",
       "Azmatullah Omarzai",
@@ -6799,9 +6800,11 @@
       "Shai Hope",
       "Smriti Mandhana",
       "Tim David",
-      "Will Prestwidge"
+      "Will Malajczuk",
+      "Will Prestwidge",
+      "Zak Crawley"
     ],
-    "last_updated": "2026-12-20T10:49:58.726728+00:00",
+    "last_updated": "2026-12-20T11:15:02.890365+00:00",
     "source": "Cricbuzz public match-centre scorecard 167471",
     "match_id": "167471"
   },
