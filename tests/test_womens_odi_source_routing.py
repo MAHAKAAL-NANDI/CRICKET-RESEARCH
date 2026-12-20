@@ -1,5 +1,8 @@
 import importlib.util
 import unittest
+import io
+from unittest.mock import patch
+from urllib.error import HTTPError
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,6 +11,11 @@ SPEC = importlib.util.spec_from_file_location(
 )
 collector = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(collector)
+TIGZIG_SPEC = importlib.util.spec_from_file_location(
+    "fetch_tigzig_odi_histories", ROOT / "scripts" / "fetch_tigzig_odi_histories.py"
+)
+tigzig = importlib.util.module_from_spec(TIGZIG_SPEC)
+TIGZIG_SPEC.loader.exec_module(tigzig)
 
 
 class WomensOdiSourceRoutingTests(unittest.TestCase):
@@ -18,6 +26,26 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
             ("Cricsheet Women ODI archive", "odis_female_json.zip"),
             ("All Cricsheet matches (target format filtered)", "all_json.zip"),
         ]
+
+    def test_tigzig_postgres_rejection_retries_same_sql_on_duckdb(self):
+        rejected = HTTPError(
+            tigzig.API, 400, "Rejected", {},
+            io.BytesIO(b'{"error":{"code":"REJECTED"},"hint":"Try the same query on DuckDB: /v1/query/duckdb"}')
+        )
+
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return b'{"format":"json","columns":["ok"],"rows":[[1]],"truncated":false}'
+
+        with patch.object(tigzig.urllib.request, "urlopen", side_effect=[rejected, Response()]) as request:
+            result = tigzig.query("SELECT 1")
+        self.assertEqual(result["rows"], [[1]])
+        self.assertEqual(request.call_count, 2)
+        self.assertIn("/v1/query/duckdb", request.call_args.args[0].full_url)
 
     def test_only_womens_odi_records_pass_format_filter(self):
         self.assertTrue(collector.is_target_format({"match_type": "ODI", "gender": "female"}))
