@@ -117,6 +117,7 @@ def build_wanted_players(players, people_rows, names_rows):
             if key in player_by_key:
                 continue
         if canonical:
+            player["cricsheet_canonical_name"] = canonical
             resolved += 1
         wanted[key] = name
         player_by_key[key] = player
