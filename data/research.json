@@ -1,11 +1,15 @@
 {
   "squad_source": {
-    "source": "https://www.ilt20.ae/",
-    "note": "Official season roster pages only; not a match-specific squad announcement or playing XI.",
-    "checked_at": "2026-12-20T13:22:01.446717+00:00",
-    "source_name": "Official DP World ILT20 season roster pages",
+    "source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+    "sources": [
+      "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+      "https://www.ilt20.ae/team/gulf-giants/"
+    ],
+    "source_name": "Official ILT20 team roster pages",
     "status": "published_squad",
-    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20"
+    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "checked_at": "2026-12-20T16:21:05.571657+00:00",
+    "note": "Official season rosters for the two teams in this fixture; not match-specific squads and not the official playing XI."
   },
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "prematch_alert": {
@@ -300,8 +304,13 @@
     }
   },
   "published_squads": {
-    "source": "https://www.ilt20.ae/",
-    "checked_at": "2026-12-20T13:22:01.446713+00:00",
+    "source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+    "sources": [
+      "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+      "https://www.ilt20.ae/team/gulf-giants/"
+    ],
+    "checked_at": "2026-12-20T16:21:05.571657+00:00",
+    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "teams": {
       "Abu Dhabi Knight Riders": [
         "Andre Fletcher",
@@ -353,8 +362,7 @@
         "David Wiese",
         "Sandaruwan Chinthaka"
       ]
-    },
-    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20"
+    }
   },
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "sections_refresh_source": {
@@ -1066,7 +1074,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -1324,7 +1332,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -1582,7 +1590,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -1599,7 +1607,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -1616,7 +1624,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -1660,7 +1668,7 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
@@ -1808,7 +1816,7 @@
             }
           ],
           "history_required_records": 5,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 5,
           "history_status": "partial_verified_history",
@@ -2069,7 +2077,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -2086,7 +2094,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -2130,7 +2138,7 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
@@ -2147,7 +2155,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -2164,7 +2172,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -2422,7 +2430,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -2439,7 +2447,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -2722,7 +2730,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -3008,7 +3016,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -3078,7 +3086,7 @@
             }
           ],
           "history_required_records": 2,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 2,
           "history_status": "partial_verified_history",
@@ -3359,7 +3367,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -3376,7 +3384,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -3634,7 +3642,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -3927,7 +3935,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -4220,7 +4228,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -4237,7 +4245,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4251,7 +4259,7 @@
         }
       ],
       "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
-      "squad_checked_at": "2026-12-20T13:22:01.446605+00:00"
+      "squad_checked_at": "2026-12-20T16:21:05.571657+00:00"
     },
     {
       "name": "Gulf Giants",
@@ -4261,7 +4269,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4278,7 +4286,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4295,7 +4303,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4312,7 +4320,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4329,7 +4337,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4454,7 +4462,7 @@
             }
           ],
           "history_required_records": 4,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 4,
           "history_status": "partial_verified_history",
@@ -4471,7 +4479,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4541,7 +4549,7 @@
             }
           ],
           "history_required_records": 2,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 2,
           "history_status": "partial_verified_history",
@@ -4585,7 +4593,7 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
@@ -4629,7 +4637,7 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
@@ -4754,7 +4762,7 @@
             }
           ],
           "history_required_records": 4,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 4,
           "history_status": "partial_verified_history",
@@ -4798,7 +4806,7 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
@@ -4815,7 +4823,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4832,7 +4840,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -4849,7 +4857,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -5147,7 +5155,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -5403,7 +5411,7 @@
             }
           ],
           "history_required_records": 10,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
@@ -5420,7 +5428,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -5646,7 +5654,7 @@
             }
           ],
           "history_required_records": 8,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 8,
           "history_status": "partial_verified_history",
@@ -5663,7 +5671,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -5707,7 +5715,7 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
@@ -5724,7 +5732,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -5741,7 +5749,7 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/",
+          "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
@@ -5755,7 +5763,7 @@
         }
       ],
       "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
-      "squad_checked_at": "2026-12-20T13:22:01.446709+00:00"
+      "squad_checked_at": "2026-12-20T16:21:05.571657+00:00"
     }
   ],
   "cricsheet_history_checked_at": "2026-12-20T13:10:23.028948+00:00",
