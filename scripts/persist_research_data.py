@@ -35,11 +35,10 @@ def main():
 
     base_text=git("show","HEAD:data/research.json",capture=True).stdout
     local_text=DATA.read_text(encoding="utf-8")
-    if local_text==base_text:
-        print("No research-data changes to persist.")
-        return
     base=json.loads(base_text)
     local=json.loads(local_text)
+    # Always align the checkout with main, even when there are no local
+    # research changes. The later Telegram receipt step also persists to main.
     # GitHub-hosted runners can briefly lose outbound connectivity to
     # github.com; retry the remote refresh before abandoning sourced data.
     for attempt in range(1,5):
@@ -53,6 +52,9 @@ def main():
             time.sleep(delay)
     git("reset","--hard","origin/main")
     remote=json.loads(DATA.read_text(encoding="utf-8"))
+    if local_text==base_text:
+        print("No research-data changes to persist; checkout aligned with origin/main.")
+        return
     merged=merge(base,local,remote)
     DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     git("add","data/research.json")
