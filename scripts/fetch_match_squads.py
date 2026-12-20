@@ -245,7 +245,7 @@ def _normalize_adapter_payload(fixture, raw, source_name, allow_xi):
         fixture_id=payload["fixture_id"], teams=payload["teams"],
         status=status, source_url=source, source_name=source_name,
         fetched_at_utc=payload["fetched_at_utc"],
-        xi_announced_at_utc=announced, toss_time_utc=str(raw.get("toss_time_utc") or ""),
+        xi_announced_at_utc=announced or None, toss_time_utc=str(raw.get("toss_time_utc") or ""),
         payload_sha256=digest,
     )
 
