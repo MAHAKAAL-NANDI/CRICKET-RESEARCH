@@ -242,7 +242,7 @@ def main():
     else:
         data["venue_last_10_matches"] = sample
         data["venue_last_10_source"] = "Cricket Australia official venue fixtures and scorecards (partial)"
-        data["same_ground_last_5"] = build_same_ground(sample, teams)
+        data["same_ground_last_5"] = build_same_ground(list(unique.values()), teams)
         print("Cricket Australia venue sample incomplete: " + str(len(sample)) + "/10; report remains blocked.")
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
