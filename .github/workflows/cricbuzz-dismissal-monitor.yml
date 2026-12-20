@@ -47,7 +47,7 @@ jobs:
       - name: Check out the active report branch
         uses: actions/checkout@v4
         with:
-          ref: fix/fail-closed-xi-delivery
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -300,7 +300,7 @@ jobs:
   refresh-existing-telegram-page:
     needs: poll-dismissals
     if: needs.poll-dismissals.outputs.newly_out != '' && needs.poll-dismissals.outputs.newly_out != '[]'
-    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@fix/fail-closed-xi-delivery
+    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@main
     with:
       live_refresh: true
     secrets: inherit
