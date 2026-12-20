@@ -97,6 +97,12 @@ def validate(require_official_xi=True):
                     raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without an explicit coverage status.")
                 if not player.get("history_checked_at") or not player.get("history_sources_checked"):
                     raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without recorded source checks.")
+                if required == 0 and (
+                    player.get("history_search_complete") is not True
+                    or not player.get("history_search_scope")
+                    or data.get("cricket_australia_player_history_any_records") is not True
+                ):
+                    raise SystemExit(f"Report blocked: {player['name']} has no appearances but the source search was not demonstrably complete.")
             elif history_status and history_status != "complete_last_10":
                 raise SystemExit(f"Report blocked: {player['name']} has 10 records but an inconsistent history status.")
             records=player.get("recent_matches") or []
