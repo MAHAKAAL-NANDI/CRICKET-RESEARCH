@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """Load the five latest verified ILT20 H2H scorecards for the pinned final."""
 import json
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 DATA=Path("data/research.json")
 
 def norm(value):
-    value=re.sub(r"\\s+men$","",str(value or "").strip(),flags=re.I)
-    return re.sub(r"[^a-z0-9]+","",value.casefold())
+    value=str(value or "").strip().casefold()
+    return "".join(ch for ch in value if ch.isalnum())
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
@@ -30,7 +29,11 @@ def main():
                                           "https://www.cricbuzz.com/live-cricket-scorecard/"))
                 or not all(row.get(k) for k in ("date","score","result","venue","match_id","competition"))
                 or str(row.get("date"))>=str(target.get("date") or "")
-                or not re.fullmatch(r"\\s*\\d+\\/\\d+\\s*\\([^)]*\\)\\s+vs\\s+\\d+\\/\\d+\\s*\\([^)]*\\)\\s*",str(row.get("score") or ""),flags=re.I)
+                or len(str(row.get("score") or "").split(" vs ")) != 2
+                or any(not (part.strip().split(" ",1)[0].split("/",1)[0].isdigit()
+                            and part.strip().split(" ",1)[0].split("/",1)[-1].isdigit()
+                            and "(" in part and ")" in part)
+                       for part in str(row.get("score") or "").split(" vs "))
                 or " won by " not in str(row.get("result") or "").casefold()):
             raise SystemExit("ILT20 H2H record failed exact-team, score, date or publisher validation.")
         match_id=str(row["match_id"])
