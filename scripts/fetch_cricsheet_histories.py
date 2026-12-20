@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill incomplete player T20 histories from Cricsheet's free public JSON archives.
+"""Fill incomplete player histories from target-format Cricsheet JSON archives.
 
 Cricsheet publishes downloadable JSON archives for major men's T20 leagues,
 including ILT20 and T20 Blast. No API key is required. Only exact normalized
@@ -162,6 +162,10 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                 "wickets": bowling["wickets"],
                 "economy": round(bowling["runs"] / (balls / 6), 2) if balls else None,
             }
+        else:
+            bowling_data = {"status": "did_not_bowl"}
+        if not has_batted:
+            batting_data = {"status": "did_not_bat"}
 
         output[wanted_key] = {
             "date": date,
@@ -446,7 +450,7 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 7
+    data["cricsheet_history_version"] = 8
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
