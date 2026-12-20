@@ -242,42 +242,182 @@
       ],
       "attribution_required": true,
       "integration_status": "registry_only_not_pipeline_enabled"
+    },
+    {
+      "id": "cricketdatabase_free_api",
+      "name": "Cricket Database API (free tier)",
+      "priority": 3,
+      "kind": "public_api",
+      "access": "free_key_50_calls_daily_limited_archive",
+      "url": "https://cricketdatabase.com/documentation",
+      "supports_sections": [
+        "historical_stats",
+        "player_recent_matches",
+        "h2h_last_5",
+        "team_last_5",
+        "venue_last_10_matches",
+        "same_ground_last_5",
+        "ground_stats"
+      ],
+      "method": "Use API within documented free quota; query match/player/team/venue endpoints and retain source IDs/timestamps. Bind records to format, gender, teams, venue, date. Older records may be sampled, so mark incomplete.",
+      "limits": [
+        "Requires free key; published quota 50 calls/day.",
+        "Older history is sampled on free tier; samples cannot fulfill complete last-5/10 unless independently verified."
+      ],
+      "attribution_required": true
+    },
+    {
+      "id": "howstat_free_stats",
+      "name": "HowSTAT",
+      "priority": 4,
+      "kind": "public_statistics_website",
+      "access": "free_public_pages",
+      "url": "https://www.howstat.com/Cricket/Statistics/",
+      "supports_sections": [
+        "historical_stats",
+        "player_recent_matches",
+        "h2h_last_5",
+        "team_last_5",
+        "ground_stats"
+      ],
+      "method": "Supplement with accessible player/team/match/ground pages; retain URL and retrieval timestamp; corroborate values against scorecards.",
+      "limits": [
+        "Primarily international and major tournaments; coverage varies.",
+        "No structured API; page layout may change.",
+        "Not for current squads or official XI."
+      ],
+      "attribution_required": true
+    },
+    {
+      "id": "cricmetric_public",
+      "name": "Cricmetric",
+      "priority": 4,
+      "kind": "public_analytics_website",
+      "access": "free_public_pages_variable",
+      "url": "https://www.cricmetric.com/",
+      "supports_sections": [
+        "historical_stats",
+        "player_recent_matches",
+        "team_last_5",
+        "ground_stats"
+      ],
+      "method": "Supplement with publicly viewable analytical pages and filters; record URL, capture timestamp, query filters and coverage; corroborate match identity.",
+      "limits": [
+        "Access and coverage vary; some queries restricted.",
+        "No guaranteed API; scraping can be brittle.",
+        "Not for official XI."
+      ],
+      "attribution_required": true
+    },
+    {
+      "id": "espncricinfo_statsguru_public",
+      "name": "ESPNcricinfo Statsguru (via cricketdata R package/public pages)",
+      "priority": 3,
+      "kind": "public_statistics_website_and_open_source_adapter",
+      "access": "free_public_pages_open_source_package",
+      "url": "https://www.espncricinfo.com/records",
+      "adapter_url": "https://github.com/robjhyndman/cricketdata",
+      "supports_sections": [
+        "historical_stats",
+        "player_recent_matches",
+        "h2h_last_5",
+        "team_last_5",
+        "ground_stats"
+      ],
+      "method": "Use cricketdata R package/public Statsguru tables for supported formats; retain source query URL, filters and retrieval timestamp; treat blocked/partial retrieval as unavailable.",
+      "limits": [
+        "No official ESPNcricinfo public developer API; scraping may be blocked or change.",
+        "Adapter coverage varies.",
+        "Not first-party official-XI evidence."
+      ],
+      "attribution_required": true
+    },
+    {
+      "id": "cricket_com_public_stats",
+      "name": "Cricket.com public stats and scorecards",
+      "priority": 4,
+      "kind": "public_website",
+      "access": "free_public_pages",
+      "url": "https://www.cricket.com/",
+      "supports_sections": [
+        "h2h_last_5",
+        "team_last_5",
+        "player_recent_matches",
+        "published_squads"
+      ],
+      "method": "Use accessible scorecards/player statistics as supplementary source; retain canonical URL and match identity and reconcile format, gender, teams and date.",
+      "limits": [
+        "Variable availability; no stable free API assumed.",
+        "Third-party; not for strict official XI gate."
+      ],
+      "attribution_required": true
     }
   ],
   "routing": {
     "historical_stats": [
       "cricsheet",
-      "cricbuzz"
+      "cricbuzz",
+      "cricketdatabase_free_api",
+      "howstat_free_stats",
+      "cricmetric_public",
+      "espncricinfo_statsguru_public",
+      "cricket_com_public_stats"
     ],
     "h2h_last_5": [
       "cricsheet",
-      "cricbuzz"
+      "cricbuzz",
+      "cricketdatabase_free_api",
+      "howstat_free_stats",
+      "cricmetric_public",
+      "espncricinfo_statsguru_public",
+      "cricket_com_public_stats"
     ],
     "team_last_5": [
       "cricsheet",
-      "cricbuzz"
+      "cricbuzz",
+      "cricketdatabase_free_api",
+      "howstat_free_stats",
+      "cricmetric_public",
+      "espncricinfo_statsguru_public",
+      "cricket_com_public_stats"
     ],
     "venue_last_10_matches": [
       "cricsheet",
-      "cricbuzz"
+      "cricbuzz",
+      "cricketdatabase_free_api"
     ],
     "same_ground_last_5": [
       "cricsheet",
-      "cricbuzz"
+      "cricbuzz",
+      "cricketdatabase_free_api"
     ],
     "player_recent_matches": [
       "cricsheet",
-      "cricbuzz"
+      "cricbuzz",
+      "cricketdatabase_free_api",
+      "howstat_free_stats",
+      "cricmetric_public",
+      "espncricinfo_statsguru_public",
+      "cricket_com_public_stats"
     ],
     "squads": [
       "icc_official_boards",
-      "cricbuzz"
+      "cricbuzz",
+      "cricket_com_public_stats"
     ],
     "official_playing_xi": [
       "icc_official_boards"
     ],
     "fail_closed": [
-      "If a section lacks records with source URL and fixture/date/ground binding, leave unavailable and fail readiness rather than fill by guess."
+      "If a section lacks records with source URL and fixture/date/ground binding, leave unavailable and fail readiness rather than fill by guess.",
+      "New source registry entries are routing metadata only; they count as active for report sections only after collectors are wired and returned records are independently validated."
+    ],
+    "ground_stats": [
+      "cricketdatabase_free_api",
+      "howstat_free_stats",
+      "cricmetric_public",
+      "espncricinfo_statsguru_public",
+      "cricket_com_public_stats"
     ]
   }
 }
