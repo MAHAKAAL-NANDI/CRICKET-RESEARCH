@@ -190,10 +190,6 @@ jobs:
           if ! python scripts/fetch_fenstats_venue.py; then
             echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
           fi
-      - name: Persist refreshed research data
-        env:
-          REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
-        run: python scripts/persist_research_data.py
       - name: Verify official XI and player research completeness
         id: readiness
         env:
@@ -412,6 +408,10 @@ jobs:
               out.write("message_id=" + str(message_id) + "\n")
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
           PY
+      - name: Persist refreshed research data
+        env:
+          REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
+        run: python scripts/persist_research_data.py
       - name: Record confirmed Telegram report delivery
         if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
         env:
