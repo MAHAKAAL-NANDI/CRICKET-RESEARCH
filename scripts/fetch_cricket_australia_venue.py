@@ -137,7 +137,7 @@ def venue_metrics(records):
         if len(teams) != 2 or " won by " not in result:
             continue
         winner = result.split(" won by ", 1)[0].strip()
-        winner_index = next((i for i, name in enumerate(teams) if norm(name) == norm(winner)), None)
+        winner_index = next((i for i, name in enumerate(teams) if norm_team(name) == norm_team(winner)), None)
         if winner_index is None:
             continue
         if "wicket" in result.casefold():
