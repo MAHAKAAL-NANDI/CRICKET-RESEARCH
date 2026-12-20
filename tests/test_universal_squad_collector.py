@@ -49,7 +49,7 @@ class UniversalSquadCollectorTests(unittest.TestCase):
 
     def test_confirmed_xi_requires_separate_exact_eleven_and_announcement_time(self):
         with tempfile.TemporaryDirectory() as tmp:
-            fixture = FixtureSpec("IPL", "MI", "CSK", "2027-04-05")
+            fixture = FixtureSpec("IPL", "MI", "CSK", "2026-12-19")
             raw = {
                 "team_a_players": [f"MI_squad_{i}" for i in range(15)],
                 "team_b_players": [f"CSK_squad_{i}" for i in range(15)],
@@ -57,7 +57,7 @@ class UniversalSquadCollectorTests(unittest.TestCase):
                 "official_xi_team_b_players": [f"CSK_XI_{i}" for i in range(11)],
                 "is_official_xi": True,
                 "toss_time_utc": "2027-04-05T13:30:00Z",
-                "xi_announced_at_utc": "2027-04-05T13:32:10Z",
+                "xi_announced_at_utc": "2026-12-19T13:32:10Z",
                 "source_url": "https://www.bcci.tv/fixtures/mi-csk",
             }
             result = collect_fixture_squads(
