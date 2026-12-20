@@ -18,7 +18,7 @@ def venue_match_key(record):
     return date,tuple(sorted(scores))
 
 
-def main():
+def validate(require_official_xi=True):
     data=json.loads(DATA.read_text(encoding="utf-8"))
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -45,24 +45,33 @@ def main():
         if not live_refresh or not existing_page:
             raise SystemExit("Report blocked: kickoff has passed; live refresh requires an existing Telegram page for this exact fixture.")
     xi_verified, xi_reason = validate_official_xi(data)
-    if not xi_verified:
-        raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
     xi=data.get("official_playing_xi") or {}
     xi_teams=xi.get("teams") or {}
     teams=data.get("teams",[])
     if len(teams)!=2: raise SystemExit("Report blocked: exactly two teams are required.")
-    xi_teams=xi.get("teams") or {}
+    if require_official_xi:
+        if not xi_verified:
+            raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
+    else:
+        squad=data.get("squad_source") or {}
+        fixture_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+        source=str(squad.get("source") or "")
+        if squad.get("fixture_key")!=fixture_key or squad.get("status") not in ("published_squad","published_match_squads") or not source.startswith("https://www.cricket.com.au/"):
+            raise SystemExit("Squad preview blocked: an exact-fixture first-party published squad source is required.")
     for team in teams:
         name=team.get("name","")
         players=[p for p in team.get("players",[]) if str(p.get("name","")).strip()]
-        if len(players)!=11:
-            raise SystemExit(f"Report blocked: {name} has {len(players)} named players; exactly 11 official XI members are required.")
         names=[str(p["name"]).strip().casefold() for p in players]
-        if len(set(names))!=11:
+        if len(set(names))!=len(names):
             raise SystemExit(f"Report blocked: {name} has duplicate player names.")
-        declared=[str(n).strip().casefold() for n in xi_teams.get(name,[])]
-        if len(declared)!=11 or set(declared)!=set(names):
-            raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
+        if require_official_xi:
+            if len(players)!=11:
+                raise SystemExit(f"Report blocked: {name} has {len(players)} named players; exactly 11 official XI members are required.")
+            declared=[str(n).strip().casefold() for n in xi_teams.get(name,[])]
+            if len(declared)!=11 or set(declared)!=set(names):
+                raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
+        elif not 11<=len(players)<=30:
+            raise SystemExit(f"Squad preview blocked: {name} has {len(players)} names; 11–30 published squad members are required.")
         for player in players:
             # Use the collector's explicit per-player target rather than demanding
             # fabricated career totals. The source collector may lower the 10-match
@@ -184,5 +193,10 @@ def main():
     for record in h2h[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","source")):
             raise SystemExit("Report blocked: incomplete head-to-head record.")
-    print("Research readiness confirmed: official XIs, player histories, venue last 10, same-ground last 5 and head-to-head last 5.")
+    if require_official_xi:
+        print("Research readiness confirmed: official XIs, player histories, venue last 10, same-ground last 5 and head-to-head last 5.")
+    else:
+        print("Squad-preview research readiness confirmed: exact published squads, player histories, venue last 10, same-ground last 5 and head-to-head last 5.")
+def main():
+    validate(require_official_xi=True)
 if __name__=="__main__": main()
