@@ -136,7 +136,7 @@ def main():
                 "status_source": f"Cricbuzz match centre {BASE}/comm/{args.match_id}",
                 "status_checked_at": datetime.now(timezone.utc).isoformat(),
             }
-            RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+            RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print("Authoritative terminal status recorded for the exact active fixture.")
         else:
             print("Terminal status belongs to a different or unbound match ID; active fixture data retained.")
