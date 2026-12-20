@@ -97,7 +97,7 @@ def _parse_ilt20_squad_article(article_html, team_name):
     section = plain[start + len(marker):]
     labels = "|".join(re.escape(label) for label in ILT20_TEAM_LABELS)
     match = re.search(
-        r"^\s*" + re.escape(team_name) + r"\s*:\s*(.*?)(?=\s+(?:" + labels + r")\s*:|$)",
+        r"(?:^|\s+)" + re.escape(team_name) + r"\s*:\s*(.*?)(?=\s+(?:" + labels + r")\s*:|$)",
         section, flags=re.I,
     )
     if not match:
