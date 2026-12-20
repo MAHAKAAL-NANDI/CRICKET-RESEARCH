@@ -30,13 +30,10 @@
   },
   "official_playing_xi": {
     "status": "unconfirmed",
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "source": "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-    "teams": {
-      "South Africa Women": [],
-      "India Women": []
-    },
-    "retrieval_provider": "Awaiting official XI announcement"
+    "target_match_key": "Thailand|Philippines|2026-12-20",
+    "source": null,
+    "teams": {},
+    "retrieval_provider": "Awaiting independently verified official XI"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -73,485 +70,514 @@
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
   "target_match": {
-    "team_1": "South Africa Women",
-    "team_2": "India Women",
-    "date": "2026-12-19",
-    "time": "17:30 IST",
-    "venue": "YesPlay Newlands, Cape Town, South Africa",
-    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
-    "format": "ODI",
-    "cricbuzz_match_id": "169760",
+    "team_1": "Thailand",
+    "team_2": "Philippines",
+    "date": "2026-12-20",
+    "time": "08:00 IST",
+    "venue": "Terdthai Cricket Ground, Bangkok •",
+    "competition": "5th Match - Preview",
+    "format": "",
+    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
     "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
-      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
+      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
     ]
   },
   "research_refresh": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "refreshed_at": "2026-12-19T23:49:48.604981+00:00"
+    "target_match_key": "Thailand|Philippines|2026-12-20",
+    "refreshed_at": "2026-12-20T00:38:54.906052+00:00"
   },
-  "team_last_5_checked_at": "2026-12-19T23:49:44.583329+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+  "team_last_5_checked_at": "2026-12-20T00:37:57.845732+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-20T00:38:53.680225+00:00",
   "teams": [
     {
-      "name": "South Africa Women",
+      "name": "Thailand",
       "players": [
         {
-          "name": "Laura Wolvaardt",
+          "name": "Akshaykumar Yadav",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Anneke Bosch",
+          "name": "Phiriyapong Suanchuai(w)",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Tazmin Brits",
+          "name": "Yodsak Saranonnakkun",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Alexandra Candler",
+          "name": "Austin Lazarus(c)",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Nadine de Klerk",
+          "name": "Chaloemwong Chatphaisan",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Annerie Dercksen",
+          "name": "Satarut Rungrueang",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Marizanne Kapp",
+          "name": "Phanuphong Thongsa",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Ayabonga Khaka",
+          "name": "Aruesanan Wichakam",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Sinalo Jafta",
+          "name": "Chanchai Pengkumta",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Karabo Meso",
+          "name": "Nopphon Senamontree",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Nonkululeko Mlaba",
+          "name": "Thanadon Buri",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Tumi Sekhukhune",
+          "name": "Jandre Coetzee",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Nondumiso Shangase",
+          "name": "Sarawut Maliwan",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Caitlin Wyngaard",
+          "name": "Mukesh Thakur",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Wiraphan Ngowhuad",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Pattarapol Jirapatananukul",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         }
       ],
-      "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T23:49:10.232706+00:00"
+      "squad_source": "Cricbuzz published match-centre squad",
+      "squad_checked_at": "2026-12-20T00:36:25.659506+00:00"
     },
     {
-      "name": "India Women",
+      "name": "Philippines",
       "players": [
         {
-          "name": "Smriti Mandhana",
+          "name": "Daniel Smith",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Shafali Verma",
+          "name": "Andrew Donovan",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Pratika Rawal",
+          "name": "Nivek Tanner(c)",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Harmanpreet Kaur",
+          "name": "Jonathon Tuffin",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Jemimah Rodrigues",
+          "name": "Josef Doctora",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Harleen Deol",
+          "name": "Amanpreet Sirah",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Richa Ghosh",
+          "name": "Kulwinderjeet Singh",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Yastika Bhatia",
+          "name": "Christopher Stamp(w)",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Deepti Sharma",
+          "name": "Gurbhupinder Chohan",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Sree Charani",
+          "name": "Jonathan Hill",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Kranti Gaud",
+          "name": "Huzaifa Mohammed",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Nandni Sharma",
+          "name": "Richard Goodwin",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Jintimani Kalita",
+          "name": "Hernie Ma Isorena",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Sayali Satghare",
+          "name": "Henry Tyler",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         },
         {
-          "name": "Prema Rawat",
+          "name": "Kepler Lukies",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+          "squad_source": "Cricbuzz published match-centre squad",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ]
         }
       ],
-      "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-19T23:49:10.232740+00:00"
+      "squad_source": "Cricbuzz published match-centre squad",
+      "squad_checked_at": "2026-12-20T00:36:25.659506+00:00"
     }
   ],
-  "fenstats_venue_checked_at": "2026-12-19T23:49:48.540106+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T00:38:54.866297+00:00",
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "fenstats_venue_version": 3,
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-19T23:45:51.873468+00:00",
+      "checked_at": "2026-12-20T00:38:53.680225+00:00",
       "competition_ids": [
         "3185",
         "4499",
@@ -561,7 +587,7 @@
       "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
       "tours_source": null,
       "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 198,
+      "fixtures_checked": 199,
       "scorecards_failed": 0,
       "provider_version": 2
     }
@@ -608,7 +634,7 @@
     "sent_at": "2026-12-19T12:42:36.403816+00:00",
     "status": "telegram_confirmed"
   },
-  "cricket_australia_player_history_target_key": "South Africa Women|India Women|2026-12-19",
+  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
   "h2h_last_5": [],
   "prematch_alert": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
@@ -731,6 +757,120 @@
         "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1478917"
       }
+    ],
+    "Thailand": [
+      {
+        "date": "2026-12-19",
+        "opponent": "Singapore",
+        "score": "149/4 (18.4)",
+        "opponent_score": "146/8 (20.0)",
+        "result": "Won",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566847"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Singapore",
+        "score": "161/7 (20.0)",
+        "opponent_score": "163/9 (20.0)",
+        "result": "Lost",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566844"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Philippines",
+        "score": "122/5 (17.3)",
+        "opponent_score": "121/7 (20.0)",
+        "result": "Won",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566845"
+      },
+      {
+        "date": "2026-12-13",
+        "opponent": "Maldives",
+        "score": "56/10 (13.1)",
+        "opponent_score": "174/6 (20.0)",
+        "result": "Lost",
+        "venue": "Gelephu International Cricket Ground",
+        "competition": "Gelephu Men's T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1565454"
+      },
+      {
+        "date": "2026-12-11",
+        "opponent": "Bhutan",
+        "score": "95/10 (19.1)",
+        "opponent_score": "124/10 (19.5)",
+        "result": "Lost",
+        "venue": "Gelephu International Cricket Ground",
+        "competition": "Gelephu Men's T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1565452"
+      }
+    ],
+    "Philippines": [
+      {
+        "date": "2026-12-19",
+        "opponent": "Singapore",
+        "score": "162/4 (20.0)",
+        "opponent_score": "163/7 (20.0)",
+        "result": "Lost",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566846"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Thailand",
+        "score": "121/7 (20.0)",
+        "opponent_score": "122/5 (17.3)",
+        "result": "Lost",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566845"
+      },
+      {
+        "date": "2026-05-16",
+        "opponent": "South Korea",
+        "score": "94/8 (20.0)",
+        "opponent_score": "95/2 (13.2)",
+        "result": "Lost",
+        "venue": "Sano International Cricket Ground 2",
+        "competition": "Japan Twenty20 Tri-Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1532657"
+      },
+      {
+        "date": "2026-05-14",
+        "opponent": "Fiji",
+        "score": "117/6 (18.2)",
+        "opponent_score": "116/10 (18.4)",
+        "result": "Won",
+        "venue": "Sano International Cricket Ground 2",
+        "competition": "Japan Twenty20 Tri-Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1532652"
+      },
+      {
+        "date": "2026-05-12",
+        "opponent": "South Korea",
+        "score": "163/4 (20.0)",
+        "opponent_score": "140/8 (20.0)",
+        "result": "Won",
+        "venue": "Sano International Cricket Ground 2",
+        "competition": "Japan Twenty20 Tri-Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1532647"
+      }
     ]
   },
   "cricsheet_archives_checked": 2,
@@ -738,16 +878,26 @@
   "cricsheet_history_checked_at": "2026-12-19T21:43:50.055223+00:00",
   "tigzig_odi_records_added": 0,
   "squad_source": {
-    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-    "status": "published_squad",
-    "fixture_key": "South Africa Women|India Women|2026-12-19",
-    "checked_at": "2026-12-19T23:49:10.232753+00:00",
-    "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated."
+    "source": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "schedule_source": "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all",
+    "status": "published_match_squads",
+    "fixture_key": "Thailand|Philippines|2026-12-20",
+    "checked_at": "2026-12-20T00:36:25.659506+00:00",
+    "note": "Cricbuzz match-centre published squads; not official playing XI. XI confirmation remains separately gated."
   },
   "ground_stats": {},
   "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
   "venue_last_10_matches": [],
   "player_history_sources": {},
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives"
+  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
+  "image_preview_delivery": {
+    "target_match_key": "Thailand|Philippines|2026-12-20",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-20T00:39:01.705934+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 76,
+    "payload_sha256": "a3024f4db39fe763a4da280abc133445e2048cd653e5160939c699433311b608",
+    "workflow_run_id": "50560193722"
+  }
 }
