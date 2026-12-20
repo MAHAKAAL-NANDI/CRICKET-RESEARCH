@@ -30,7 +30,7 @@
     ],
     "schedule_source": "Cricket Australia official match-centre fixtures feed",
     "schedule_source_scope": "Cricket Australia match-centre coverage; not a complete global cricket calendar",
-    "schedule_checked_at": "2026-12-20T12:21:44.471419+00:00"
+    "schedule_checked_at": "2026-12-20T12:23:10.966520+00:00"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -96,7 +96,7 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "checked_at": "2026-12-20T12:21:44.471419+00:00"
+    "checked_at": "2026-12-20T12:23:10.966520+00:00"
   },
   "teams": [
     {
@@ -112,7 +112,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Hilton Cartwright",
@@ -124,7 +126,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Sam Harper",
@@ -136,7 +140,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Liam Hatcher",
@@ -148,7 +154,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Blake Macdonald",
@@ -160,7 +168,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Glenn Maxwell",
@@ -172,7 +182,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Hamish McKenzie",
@@ -184,7 +196,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Todd Murphy",
@@ -196,7 +210,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Craig Overton",
@@ -208,7 +224,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Jamie Overton",
@@ -220,7 +238,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Tom Rogers",
@@ -232,7 +252,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Matthew Spoors",
@@ -244,7 +266,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Paul Walter",
@@ -256,7 +280,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Mac Wright",
@@ -268,11 +294,13 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:21:45.068640+00:00"
+      "squad_checked_at": "2026-12-20T12:23:11.475012+00:00"
     },
     {
       "name": "Brisbane Heat Men",
@@ -287,7 +315,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Tom Balkin",
@@ -299,7 +329,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Max Bryant",
@@ -311,7 +343,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Bevon Jacobs",
@@ -323,7 +357,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Spencer Johnson",
@@ -335,7 +371,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Usman Khawaja",
@@ -347,7 +385,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Matt Kuhnemann",
@@ -359,7 +399,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Marnus Labuschagne",
@@ -371,7 +413,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Jimmy Peirson",
@@ -383,7 +427,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Tim Robinson",
@@ -395,7 +441,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Gurinder Sandhu",
@@ -407,7 +455,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Callum Vidler",
@@ -419,7 +469,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Hugh Weibgen",
@@ -431,7 +483,9 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         },
         {
           "name": "Jack Wildermuth",
@@ -443,11 +497,13 @@
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
           "history_checked_at": "2026-12-20T12:19:13.472221+00:00",
-          "history_sources_checked": []
+          "history_sources_checked": [
+            "Cricsheet T20 archive"
+          ]
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:21:45.068663+00:00"
+      "squad_checked_at": "2026-12-20T12:23:11.475035+00:00"
     }
   ],
   "squad_source": {
@@ -455,7 +511,7 @@
     "source_name": "Cricket Australia official match preview",
     "status": "published_match_squads",
     "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "checked_at": "2026-12-20T12:21:45.068679+00:00",
+    "checked_at": "2026-12-20T12:23:11.475052+00:00",
     "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated."
   },
   "team_last_5": {
@@ -575,7 +631,7 @@
     ]
   },
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "team_last_5_checked_at": "2026-12-20T12:22:14.924384+00:00",
+  "team_last_5_checked_at": "2026-12-20T12:24:15.515778+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-20T12:19:13.472221+00:00",
   "cricket_australia_player_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
   "sections_refresh_source": {
@@ -597,14 +653,14 @@
       "provider_version": 2
     }
   },
-  "fenstats_venue_checked_at": "2026-12-20T12:22:38.444257+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T12:24:36.127112+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 3,
   "research_refresh": {
     "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|Junction Oval, Melbourne|T20||",
-    "refreshed_at": "2026-12-20T12:22:38.499398+00:00"
+    "refreshed_at": "2026-12-20T12:24:36.187385+00:00"
   },
-  "cricket_australia_venue_checked_at": "2026-12-20T12:22:37.334130+00:00",
+  "cricket_australia_venue_checked_at": "2026-12-20T12:24:35.013561+00:00",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricket_australia_venue_records_found": 78,
   "venue_last_10_matches": [
@@ -835,7 +891,7 @@
       "Brisbane Heat Men": 0
     }
   },
-  "cricket_australia_h2h_checked_at": "2026-12-20T12:22:23.988822+00:00",
+  "cricket_australia_h2h_checked_at": "2026-12-20T12:24:21.016246+00:00",
   "cricket_australia_h2h_source": [
     "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
     "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
@@ -907,5 +963,8 @@
   "cricket_australia_h2h_candidates": 22,
   "cricket_australia_h2h_scorecards_found": 21,
   "cricket_australia_h2h_failures": [],
-  "h2h_last_5_source": "Cricket Australia official team fixture feeds and scorecards"
+  "h2h_last_5_source": "Cricket Australia official team fixture feeds and scorecards",
+  "cricsheet_history_checked_at": "2026-12-20T12:23:43.376148+00:00",
+  "cricsheet_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|T20",
+  "cricsheet_archives_checked": 1
 }
