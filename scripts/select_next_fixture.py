@@ -144,9 +144,42 @@ def choose_fixture(feed_payload, now, detail_loader):
             return normalized
     raise RuntimeError("No fully identified future fixture was returned by the official Cricket Australia schedule feed.")
 
+def load_manual_target(now):
+    path = ROOT / "fixtures" / "manual_target.json"
+    if not path.exists():
+        return None
+    item = json.loads(path.read_text(encoding="utf-8"))
+    start = parse_utc(item.get("start_utc"))
+    teams = [str(item.get("team_1") or "").strip(), str(item.get("team_2") or "").strip()]
+    sources = item.get("sources") or []
+    if (start is None or start <= now or not all(teams) or teams[0].casefold() == teams[1].casefold()
+            or not str(item.get("fixture_id") or "").strip()
+            or not str(item.get("venue") or "").strip()
+            or not str(item.get("competition") or "").strip()
+            or not str(item.get("match_url") or "").startswith("https://www.ilt20.ae/")
+            or len(sources) < 3 or any(not str(url).startswith("https://www.ilt20.ae/") for url in sources)):
+        raise RuntimeError("Manual fixture override failed identity, source, or future-start validation.")
+    local_start = start.astimezone(IST)
+    if item.get("date") != local_start.strftime("%Y-%m-%d") or item.get("time") != local_start.strftime("%H:%M") + " IST":
+        raise RuntimeError("Manual fixture date/time does not match its UTC start.")
+    return {
+        "team_1": teams[0], "team_2": teams[1], "date": item["date"], "time": item["time"],
+        "start_utc": start.isoformat().replace("+00:00", "Z"), "venue": item["venue"],
+        "competition": item["competition"], "format": item.get("format") or "T20",
+        "fixture_id": item["fixture_id"], "ilt20_match_url": item["match_url"],
+        "ilt20_roster_urls": [item["team_1_roster_url"], item["team_2_roster_url"]],
+        "sources": sources, "schedule_source": item["schedule_source"],
+        "schedule_source_scope": item["schedule_source_scope"],
+        "schedule_checked_at": datetime.now(timezone.utc).isoformat(),
+    }
+
 def main():
     now = datetime.now(timezone.utc)
-    all_candidates = {}
+    manual = load_manual_target(now)
+    if manual:
+        selected = manual
+    else:
+        all_candidates = {}
     feed_urls = []
     for year in (now.year, now.year + 1):
         payload, url = fetch_json("/fixtures", {"year": year, "isCompleted": "false", "limit": 500})
@@ -168,8 +201,8 @@ def main():
         payload, _ = fetch_json("/views/scorecard", {"fixtureId": fixture_id})
         return payload
 
-    selected = choose_fixture(combined, now, load_detail)
-    selected["sources"][0:1] = feed_urls
+        selected = choose_fixture(combined, now, load_detail)
+        selected["sources"][0:1] = feed_urls
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     previous = data.get("target_match") or {}
     previous_key = "|".join(str(previous.get(k) or "") for k in ("team_1", "team_2", "date"))
@@ -183,7 +216,7 @@ def main():
     data["target_match"] = selected
     data["selected_fixture"] = {
         "fixture_key": new_key,
-        "fixture_id": selected["cricket_australia_fixture_id"],
+        "fixture_id": selected.get("cricket_australia_fixture_id") or selected.get("fixture_id"),
         "source": selected["schedule_source"],
         "source_urls": selected["sources"],
         "checked_at": selected["schedule_checked_at"],
