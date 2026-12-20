@@ -94,7 +94,7 @@ def main():
                     )
             # A player may have fewer than 10 verified appearances in the checked
             # sources. Missing slots render as N/R; they are never converted to 0.
-    venue=data.get("venue_last_10_matches") or []
+    # Every displayed section must carry a section-level source map; a populated\n    # record list alone is not proof of provenance or cross-source verification.\n    source_map=data.get("research_source_map") or {}\n    required_sections=("h2h_last_5","overall_form_team_1_last_5","overall_form_team_2_last_5","venue_last_10_matches","same_ground_last_5","player_histories","published_squads","official_playing_xi")\n    if not isinstance(source_map,dict) or not source_map:\n        raise SystemExit("Report blocked: research_source_map is empty; section-level source provenance is required.")\n    for section in required_sections:\n        entry=source_map.get(section)\n        if not entry:\n            raise SystemExit(f"Report blocked: {section} has no section-level source mapping.")\n        sources=entry.get("sources") if isinstance(entry,dict) else None\n        if not sources or not isinstance(sources,list) or not any(str(src).startswith("https://") for src in sources):\n            raise SystemExit(f"Report blocked: {section} source mapping lacks HTTPS source URLs.")\n\n    venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
     venue_keys=[]
