@@ -247,6 +247,20 @@ def _find_official_preview(match_url, team_a, team_b):
         raise RuntimeError("No unique official Cricket Australia match preview with both squads was found.")
     return candidates[0]
 
+def _dedupe_squad_names(values):
+    result, seen = [], set()
+    for value in values if isinstance(values, list) else []:
+        if isinstance(value, dict):
+            value = value.get("name") or value.get("fullName") or ""
+        if not isinstance(value, str):
+            continue
+        name = " ".join(value.split())
+        key = re.sub(r"[^a-z0-9]", "", name.casefold())
+        if name and key and key not in seen:
+            result.append(name)
+            seen.add(key)
+    return result
+
 def main():
     raw_state = DATA.read_text(encoding="utf-8")
     try:
