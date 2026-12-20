@@ -261,9 +261,17 @@ def main():
             roster_urls = match.get("ilt20_roster_urls") or []
             if len(roster_urls) != 2:
                 raise RuntimeError("Both official ILT20 team roster URLs are required.")
-            players_a, source_a = _fetch_ilt20_roster(str(roster_urls[0]))
-            players_b, source_b = _fetch_ilt20_roster(str(roster_urls[1]))
-            source = source_a + " | " + source_b
+            roster_map = match.get("ilt20_rosters") or {}
+            if roster_map:
+                players_a = _dedupe_squad_names(roster_map.get(expected[0]))
+                players_b = _dedupe_squad_names(roster_map.get(expected[1]))
+                if not (11 <= len(players_a) <= 30 and 11 <= len(players_b) <= 30):
+                    raise RuntimeError("Official ILT20 roster snapshot is incomplete or has invalid player counts.")
+                source_a, source_b = str(roster_urls[0]), str(roster_urls[1])
+            else:
+                players_a, source_a = _fetch_ilt20_roster(str(roster_urls[0]))
+                players_b, source_b = _fetch_ilt20_roster(str(roster_urls[1]))
+            source = "https://www.ilt20.ae/"
             source_name = "Official DP World ILT20 team roster pages"
         else:
             match_url = str(match.get("cricket_australia_match_url") or "")
