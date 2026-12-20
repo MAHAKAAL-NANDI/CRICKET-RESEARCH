@@ -48,7 +48,7 @@ class CricketAustraliaPlayerHistoryTests(unittest.TestCase):
             ]}],
         }
         annotate_coverage(data,"2026-12-20T12:00:00+00:00")
-        player=data["teams"][0]["players"][0]
+        player=data["teams"][0]["players"][1]
         self.assertEqual(player["history_required_records"],1)
         self.assertEqual(player["history_verified_records"],0)
         self.assertEqual(player["history_status"],"no_verified_records_in_checked_sources")
