@@ -66,7 +66,7 @@ def bowling(row, player_names):
 def parse(f,card,wanted,target_date):
     detail=card.get("fixture") or {}; innings=detail.get("innings") or []
     date=date_of(f); mid=str(f.get("id") or detail.get("id") or "")
-    if not date or date>=target_date or not mid or not innings: return {}
+    if not date or date>=target_date or not mid or str(detail.get("id") or mid)!=mid or not innings: return {}
     match_fixture={**f,**detail}
     names={}
     for side in ("home","away"):
