@@ -42,7 +42,10 @@ class CricketAustraliaPlayerHistoryTests(unittest.TestCase):
             "cricket_australia_player_history_checked_at":"2026-12-20T12:00:00+00:00",
             "cricket_australia_player_history_any_records":True,
             "cricket_australia_player_history_scope":"Men's BBL T20 official scorecards",
-            "teams":[{"name":"Team A","players":[{"name":"New Player","recent_matches":[]}]}],
+            "teams":[{"name":"Team A","players":[
+                {"name":"Established Player","recent_matches":[{"date":"2026-12-18","source":"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=1"}]},
+                {"name":"New Player","recent_matches":[]}
+            ]}],
         }
         annotate_coverage(data,"2026-12-20T12:00:00+00:00")
         player=data["teams"][0]["players"][0]
@@ -55,7 +58,7 @@ class CricketAustraliaPlayerHistoryTests(unittest.TestCase):
         data={
             "cricsheet_archives_checked":0,
             "cricket_australia_player_history_fixtures_checked":250,
-            "cricket_australia_player_history_any_records":False,
+            "cricket_australia_player_history_any_records":True,
             "cricket_australia_player_history_scope":"Men's BBL T20 official scorecards",
             "teams":[{"name":"Team A","players":[{"name":"New Player","recent_matches":[]}]}],
         }
