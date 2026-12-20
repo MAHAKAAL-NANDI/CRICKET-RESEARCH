@@ -26,6 +26,7 @@ on:
       - "scripts/poll_cricket_australia_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
+      - "scripts/fetch_ilt20_h2h.py"
       - "scripts/fetch_tigzig_odi_histories.py"
       - "scripts/fetch_match_squads.py"
       - "scripts/select_next_fixture.py"
@@ -246,6 +247,9 @@ jobs:
         if: steps.refresh.outputs.refresh == 'true'
         continue-on-error: true
         run: python scripts/fetch_cricket_australia_h2h.py
+      - name: Fill exact-team ILT20 head-to-head from sourced match-centre scorecards
+        run: python scripts/fetch_ilt20_h2h.py
+
       - name: Collect exact-ground last ten from official Cricket Australia scorecards
         timeout-minutes: 3
         if: steps.refresh.outputs.refresh == 'true'
