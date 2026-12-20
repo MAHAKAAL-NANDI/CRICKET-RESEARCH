@@ -1,6 +1,9 @@
 import importlib.util
 import unittest
 import io
+import json
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 from pathlib import Path
@@ -11,6 +14,11 @@ SPEC = importlib.util.spec_from_file_location(
 )
 collector = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(collector)
+SQUADS_SPEC = importlib.util.spec_from_file_location(
+    "fetch_match_squads", ROOT / "scripts" / "fetch_match_squads.py"
+)
+squads = importlib.util.module_from_spec(SQUADS_SPEC)
+SQUADS_SPEC.loader.exec_module(squads)
 TIGZIG_SPEC = importlib.util.spec_from_file_location(
     "fetch_tigzig_odi_histories", ROOT / "scripts" / "fetch_tigzig_odi_histories.py"
 )
@@ -67,6 +75,60 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertEqual(result["rows"], [[1]])
         self.assertEqual(request.call_count, 2)
         self.assertIn("/v1/query/duckdb", request.call_args.args[0].full_url)
+
+    def test_squad_refresh_preserves_histories_for_same_fixture(self):
+        key = "West Indies Women|Pakistan Women|2026-12-20"
+        data = {
+            "target_match": {
+                "team_1": "West Indies Women", "team_2": "Pakistan Women",
+                "date": "2026-12-20", "format": "ODI",
+            },
+            "squad_source": {"fixture_key": key},
+            "teams": [{
+                "name": "West Indies Women",
+                "players": [{
+                    "name": "Hayley Matthews", "recent_matches": [{"match_id": "old-1"}],
+                    "history_required_records": 10, "cricsheet_canonical_name": "H Matthews",
+                }],
+            }],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "research.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            original = squads.DATA
+            squads.DATA = path
+            try:
+                squads.main()
+                updated = json.loads(path.read_text(encoding="utf-8"))
+            finally:
+                squads.DATA = original
+        hayley = next(p for p in updated["teams"][0]["players"] if p["name"] == "Hayley Matthews")
+        self.assertEqual(hayley["recent_matches"], [{"match_id": "old-1"}])
+        self.assertEqual(hayley["cricsheet_canonical_name"], "H Matthews")
+
+    def test_squad_refresh_clears_histories_for_a_different_fixture(self):
+        data = {
+            "target_match": {
+                "team_1": "West Indies Women", "team_2": "Pakistan Women",
+                "date": "2026-12-20", "format": "ODI",
+            },
+            "squad_source": {"fixture_key": "previous-fixture"},
+            "teams": [{"name": "West Indies Women", "players": [{
+                "name": "Hayley Matthews", "recent_matches": [{"match_id": "old-1"}],
+            }]}],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "research.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            original = squads.DATA
+            squads.DATA = path
+            try:
+                squads.main()
+                updated = json.loads(path.read_text(encoding="utf-8"))
+            finally:
+                squads.DATA = original
+        hayley = next(p for p in updated["teams"][0]["players"] if p["name"] == "Hayley Matthews")
+        self.assertEqual(hayley["recent_matches"], [])
 
     def test_full_squad_names_resolve_to_cricsheet_canonical_names(self):
         wanted, players, resolved = collector.build_wanted_players(
