@@ -194,8 +194,11 @@ def validate(require_official_xi=True):
         team_name=str(team.get("name") or "")
         target_women=bool(re.search(r"\s+women$",team_name,flags=re.I))
         team_ground_rows=(same.get("by_team") or {}).get(team_name,[]) or []
-        if len(team_ground_rows)<5:
-            raise SystemExit(f"Report blocked: {team_name} has {len(team_ground_rows)}/5 verified same-ground matches.")
+        coverage_counts=same.get("by_team_match_counts") or {}
+        if same.get("by_team_checked") is not True or team_name not in coverage_counts:
+            raise SystemExit("Report blocked: official same-ground appearance coverage is not verified for "+team_name+".")
+        if int(coverage_counts.get(team_name,-1)) != len(team_ground_rows) or len(team_ground_rows)>5:
+            raise SystemExit("Report blocked: same-ground appearance count does not match sourced rows for "+team_name+".")
         for record in team_ground_rows[:5]:
             if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
                 raise SystemExit("Report blocked: same-ground team record is missing required sourced fields.")
