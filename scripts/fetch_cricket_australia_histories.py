@@ -169,7 +169,18 @@ def annotate_coverage(data, checked_at):
     data["cricket_australia_player_history_scope"]=scope
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
-            count=min(10,len(player.get("recent_matches") or []))
+            records=player.get("recent_matches") or []
+            verified=[]
+            for record in records:
+                source=str(record.get("source_url") or record.get("source") or "")
+                record_format=str(record.get("format") or "").upper()
+                if (record.get("match_id") and record.get("date")
+                        and record_format in ("T20","T20I")
+                        and source.startswith(("https://apiv2.cricket.com.au/","https://cricsheet.org/"))
+                        and isinstance(record.get("batting"),dict) and record.get("batting")
+                        and isinstance(record.get("bowling"),dict) and record.get("bowling")):
+                    verified.append(record)
+            count=min(10,len(verified))
             required=max(1,count)
             player["history_target_records"]=10
             player["history_required_records"]=required
