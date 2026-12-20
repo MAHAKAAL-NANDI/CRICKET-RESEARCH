@@ -344,14 +344,17 @@ def main():
     if not wanted:
         print("Player histories already complete; Cricsheet will still refresh exact-ground venue history.")
 
+    target_key="|".join(str(target.get(k) or "") for k in ("team_1","team_2","date","format"))
     last_check = data.get("cricsheet_history_checked_at")
-    if last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    prior_key = str(data.get("cricsheet_history_target_key") or "")
+    archive_ok = int(data.get("cricsheet_archives_checked") or 0) > 0
+    if last_check and prior_key == target_key and archive_ok and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
                 checked = checked.replace(tzinfo=timezone.utc)
             if datetime.now(timezone.utc) - checked < timedelta(hours=6):
-                print("Cricsheet fallback is in its six-hour retry cooldown.")
+                print("Cricsheet fallback is in its six-hour retry cooldown for this exact fixture.")
                 return 0
         except ValueError:
             pass
@@ -449,7 +452,8 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 7
+    data["cricsheet_history_target_key"] = target_key
+    data["cricsheet_history_version"] = 8
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
