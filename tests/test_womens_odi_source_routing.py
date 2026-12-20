@@ -47,6 +47,16 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertEqual(request.call_count, 2)
         self.assertIn("/v1/query/duckdb", request.call_args.args[0].full_url)
 
+    def test_full_squad_names_resolve_to_cricsheet_canonical_names(self):
+        wanted, players, resolved = collector.build_wanted_players(
+            [{"name": "Hayley Matthews"}],
+            [{"identifier": "abc123", "name": "H Matthews", "unique_name": "H Matthews"}],
+            [{"identifier": "abc123", "name": "Hayley Matthews"}],
+        )
+        self.assertEqual(wanted, {"h matthews": "Hayley Matthews"})
+        self.assertIn("h matthews", players)
+        self.assertEqual(resolved, 1)
+
     def test_only_womens_odi_records_pass_format_filter(self):
         self.assertTrue(collector.is_target_format({"match_type": "ODI", "gender": "female"}))
         self.assertFalse(collector.is_target_format({"match_type": "T20I", "gender": "female"}))
