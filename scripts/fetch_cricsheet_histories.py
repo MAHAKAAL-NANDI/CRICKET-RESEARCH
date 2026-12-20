@@ -65,13 +65,13 @@ def overs_text(legal_balls):
 def calculate_venue_metrics(records):
     first, second, chases, defences = [], [], [], []
     for item in records[:10]:
-        scores = re.split(r"\\s+vs\\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
+        scores = re.split(r"\s+vs\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
         teams = re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), maxsplit=1, flags=re.I)
         if len(scores) != 2 or len(teams) != 2:
             continue
         values = []
         for score in scores:
-            match = re.match(r"\\s*(\\d+)", score)
+            match = re.match(r"\s*(\d+)", score)
             if match:
                 values.append(int(match.group(1)))
         if len(values) != 2:
