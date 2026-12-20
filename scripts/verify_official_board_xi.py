@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Verify a configured official ICC/board page against a fixture-bound XI candidate.
+
+A candidate must be supplied in data/research.json as official_playing_xi_candidate
+with source URL, announced_at, target_match_key, and team lists. This adapter fetches
+that exact page and requires the official page's visible text to contain each name.
+It never manufactures announcement times or team names.
+"""
+import json
+import re
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+ALLOWED_HOSTS = (
+    "icc-cricket.com", "bcci.tv", "ecb.co.uk", "cricket.com.au",
+    "cricket.co.za", "pcb.com.pk", "windiescricket.com", "srilankacricket.lk",
+    "bcb.bd", "bcb.com.bd", "nzcricket.co.nz", "cricketireland.ie",
+    "afghanistancricket.net", "zimcricket.org", "gulfgiants.com",
+    "dubaicapitals.com", "ilt20.ae", "perthscorchers.com.au",
+    "hobarthurricanes.com.au",
+)
+
+class VisibleText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.skip = 0
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self.skip += 1
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript") and self.skip:
+            self.skip -= 1
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+def valid_official_url(url):
+    try:
+        p = urlparse(str(url or ""))
+        host = (p.hostname or "").casefold().rstrip(".")
+        return p.scheme == "https" and not p.username and not p.password and any(
+            host == allowed or host.endswith("." + allowed) for allowed in ALLOWED_HOSTS
+        )
+    except ValueError:
+        return False
+
+def valid_timestamp(value):
+    try:
+        stamp = datetime.fromisoformat(str(value or "").replace("Z", "+00:00"))
+        return stamp.tzinfo is not None and stamp.utcoffset() is not None and stamp <= datetime.now(timezone.utc)
+    except (ValueError, TypeError, OverflowError):
+        return False
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    match = data.get("target_match") or {}
+    key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+    candidate = data.get("official_playing_xi_candidate") or {}
+    if candidate.get("target_match_key") != key:
+        print("No ICC/board XI candidate bound to the active fixture; no changes.")
+        return 0
+    source = candidate.get("source") or candidate.get("source_url")
+    announced_at = candidate.get("announced_at")
+    teams = candidate.get("teams") or {}
+    if not valid_official_url(source) or not valid_timestamp(announced_at):
+        print("Official-page candidate lacks an approved HTTPS board domain or explicit timezone-aware announcement timestamp; XI remains unconfirmed.")
+        return 0
+    expected = (str(match.get("team_1") or ""), str(match.get("team_2") or ""))
+    for team in expected:
+        names = [str(n).strip() for n in teams.get(team, []) if str(n).strip()]
+        if len(names) != 11 or len({norm(n) for n in names}) != 11:
+            print("Candidate XI invalid for " + team + "; retaining unconfirmed status.")
+            return 0
+    request = urllib.request.Request(source, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if response.status != 200:
+                raise RuntimeError("HTTP " + str(response.status))
+            page = response.read().decode("utf-8", "replace")
+    except Exception as exc:
+        print("Official ICC/board page fetch unavailable; XI remains unconfirmed: " + str(exc), file=sys.stderr)
+        return 0
+    parser = VisibleText()
+    parser.feed(page)
+    text = norm(" ".join(parser.parts))
+    absent = [name for team in expected for name in teams[team] if norm(name) not in text]
+    if absent:
+        print("Official page did not visibly verify all 22 candidate names; XI remains unconfirmed. Missing names: " + ", ".join(absent[:8]))
+        return 0
+    data["official_playing_xi"] = {
+        "status": "confirmed",
+        "target_match_key": key,
+        "source": source,
+        "announced_at": announced_at,
+        "teams": {team: list(teams[team]) for team in expected},
+        "verification_method": "Fetched approved official ICC/board webpage; all 22 names matched visible page text.",
+        "verified_at": datetime.now(timezone.utc).isoformat(),
+    }
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    print("Official ICC/board page matched all 22 names for this fixture; XI provenance saved.")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
