@@ -59,7 +59,7 @@ def main():
         data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
         data["fenstats_venue_status"]="skipped_unsupported_format"
         data["fenstats_venue_version"]=4
-        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         print("FenStats adapter is T20-only; skipped for "+match_format+" rather than contaminating ODI venue records.")
         return 0
     venue=str(target.get("venue") or "")
