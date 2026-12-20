@@ -1,76 +1,163 @@
 #!/usr/bin/env python3
-"""Load published SA-W vs IND-W ODI squads for this exact fixture; not an XI claim."""
+"""Collect published match squads from Cricket Australia's official match preview.
+
+Squads are never promoted to an official playing XI. The preview must identify
+both exact target teams and contain a Match squads section for that fixture.
+"""
+import html
 import json
+import re
+import sys
+import urllib.request
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
-DATA=Path(__file__).resolve().parents[1]/"data"/"research.json"
-SOURCE="https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings"
-SQUADS={
-  "South Africa Women": [
-    "Laura Wolvaardt",
-    "Anneke Bosch",
-    "Tazmin Brits",
-    "Alexandra Candler",
-    "Nadine de Klerk",
-    "Annerie Dercksen",
-    "Marizanne Kapp",
-    "Ayabonga Khaka",
-    "Sinalo Jafta",
-    "Karabo Meso",
-    "Nonkululeko Mlaba",
-    "Tumi Sekhukhune",
-    "Nondumiso Shangase",
-    "Caitlin Wyngaard"
-  ],
-  "India Women": [
-    "Smriti Mandhana",
-    "Shafali Verma",
-    "Pratika Rawal",
-    "Harmanpreet Kaur",
-    "Jemimah Rodrigues",
-    "Harleen Deol",
-    "Richa Ghosh",
-    "Yastika Bhatia",
-    "Deepti Sharma",
-    "Sree Charani",
-    "Kranti Gaud",
-    "Nandni Sharma",
-    "Jintimani Kalita",
-    "Sayali Satghare",
-    "Prema Rawat"
-  ]
-}
+
+DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
+UA = "Mozilla/5.0 (compatible; CricketResearch/1.0)"
+
+class _Text(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+    def handle_data(self, value):
+        if value and value.strip():
+            self.parts.append(value.strip())
+    def text(self):
+        return " ".join(self.parts)
+
+def _fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        final_url = response.geturl()
+        body = response.read().decode("utf-8", "replace")
+    if not final_url.startswith("https://www.cricket.com.au/"):
+        raise RuntimeError("Cricket Australia page redirected outside its official domain.")
+    return body, final_url
+
+def _plain(fragment):
+    parser = _Text()
+    parser.feed(fragment)
+    return re.sub(r"\\s+", " ", html.unescape(parser.text())).strip()
+
+def _parse_team_squad(article_html, team_name):
+    blocks = re.findall(r"<blockquote\\b[^>]*>(.*?)</blockquote>", article_html, flags=re.I | re.S)
+    found = []
+    for block in blocks:
+        value = _plain(block)
+        match = re.search(r"^" + re.escape(team_name) + r"\\s*:\\s*(.*)$", value, flags=re.I)
+        if not match:
+            continue
+        names_text = re.split(r"\\b(?:Unchanged|Ins\\s*:|Outs\\s*:)", match.group(1), maxsplit=1, flags=re.I)[0]
+        names = []
+        for raw in names_text.split(","):
+            name = re.sub(r"\\s*\\([^)]*\\)\\s*$", "", raw).replace("†", "").strip()
+            if name:
+                names.append(" ".join(name.split()))
+        keys = [re.sub(r"[^a-z0-9]", "", name.casefold()) for name in names]
+        if 11 <= len(names) <= 30 and len(set(keys)) == len(keys):
+            found.append(names)
+    return found[0] if len(found) == 1 else []
+
+def _find_official_preview(match_url, team_a, team_b):
+    if not match_url.startswith("https://www.cricket.com.au/matches/CA:"):
+        raise RuntimeError("Target fixture has no official Cricket Australia match-centre URL.")
+    match_html, _ = _fetch(match_url)
+    hrefs = re.findall(r"""href=["']([^"']*/news/\\d+[^"']*)["']""", match_html, flags=re.I)
+    urls = []
+    for href in hrefs:
+        url = html.unescape(href)
+        if url.startswith("/"):
+            url = "https://www.cricket.com.au" + url
+        elif url.startswith("//"):
+            url = "https:" + url
+        if url.startswith("https://www.cricket.com.au/news/") and url not in urls:
+            urls.append(url.split("?")[0])
+    candidates = []
+    for url in urls[:30]:
+        try:
+            article, final_url = _fetch(url)
+        except Exception:
+            continue
+        text = _plain(article)
+        if not re.search(r"Match squads", text, flags=re.I):
+            continue
+        who = re.search(r"Who\\s*:\\s*(.+?)(?:\\s+What\\s*:|\\s+Where\\s*:|$)", text, flags=re.I)
+        if not who:
+            continue
+        fixture_line = who.group(1).casefold()
+        pair_ok = (
+            team_a.casefold() in fixture_line and team_b.casefold() in fixture_line
+        ) or (
+            team_b.casefold() in fixture_line and team_a.casefold() in fixture_line
+        )
+        if not pair_ok:
+            continue
+        squad_a = _parse_team_squad(article, team_a)
+        squad_b = _parse_team_squad(article, team_b)
+        if squad_a and squad_b:
+            candidates.append((final_url, squad_a, squad_b))
+    if len(candidates) != 1:
+        raise RuntimeError("No unique official Cricket Australia match preview with both squads was found.")
+    return candidates[0]
+
 def main():
- data=json.loads(DATA.read_text(encoding="utf-8")); match=data.get("target_match") or {}
- expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
- fixture_key="|".join(expected+[str(match.get("date") or "")])
- if expected != ["South Africa Women","India Women"] or str(match.get("date") or "")!="2026-12-19" or str(match.get("format") or "").upper() not in {"ODI","WODI"}:
-  # Critical fail-safe: the hardcoded squad feed is fixture-scoped. Never leave
-  # yesterday's/another fixture's names in research.json where downstream preview
-  # renderers could mistake them for this target. Clear stale squad/XI records.
-  data["teams"]=[]
-  prior_xi=data.get("official_playing_xi") or {}
-  if prior_xi.get("target_match_key") != fixture_key:
-   data.pop("official_playing_xi",None)
-  data["squad_source"]={
-   "source":SOURCE,"status":"unavailable_for_target_fixture",
-   "fixture_key":fixture_key,"checked_at":datetime.now(timezone.utc).isoformat(),
-   "note":"This collector's static squad dataset belongs only to SA-W vs IND-W on 2026-12-19. Stale squad names were cleared; no unsupported roster will be used."
-  }
-  DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-  print("No sourced squad dataset for target fixture; cleared stale roster and retained fail-closed delivery.")
-  return 0
- teams=[]
- for name in expected:
-  if name not in SQUADS: raise SystemExit("No sourced squad list for "+name)
-  players=[{"name":n,"role":"Unspecified","recent_matches":[],"history_required_records":10,"squad_source":SOURCE} for n in SQUADS[name]]
-  teams.append({"name":name,"players":players,"squad_source":SOURCE,"squad_checked_at":datetime.now(timezone.utc).isoformat()})
- key="|".join(expected+[str(match.get("date") or "")])
- data["teams"]=teams
- data["squad_source"]={"source":SOURCE,"status":"published_match_squads","fixture_key":key,"checked_at":datetime.now(timezone.utc).isoformat(),"note":"Published tournament squads; not official playing XI. XI confirmation remains separately gated."}
- DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
- print("Stored published squads, 14 SA-W and 15 IND-W. These are not XI confirmations.")
-if __name__=="__main__": main()
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    match = data.get("target_match") or {}
+    expected = [str(match.get("team_1") or "").strip(), str(match.get("team_2") or "").strip()]
+    fixture_key = "|".join(expected + [str(match.get("date") or "")])
+    try:
+        if not all(expected) or expected[0].casefold() == expected[1].casefold():
+            raise RuntimeError("Target fixture team identity is incomplete.")
+        match_url = str(match.get("cricket_australia_match_url") or "")
+        source, players_a, players_b = _find_official_preview(match_url, expected[0], expected[1])
+        teams = []
+        for name, players in ((expected[0], players_a), (expected[1], players_b)):
+            teams.append({
+                "name": name,
+                "players": [
+                    {"name": player, "role": "Unspecified", "recent_matches": [],
+                     "history_required_records": 10, "squad_source": source}
+                    for player in players
+                ],
+                "squad_source": source,
+                "squad_checked_at": datetime.now(timezone.utc).isoformat(),
+            })
+        data["teams"] = teams
+        data["squad_source"] = {
+            "source": source,
+            "source_name": "Cricket Australia official match preview",
+            "status": "published_match_squads",
+            "fixture_key": fixture_key,
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+            "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated.",
+        }
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        print("Stored official published match squads for " + expected[0] + " and " + expected[1] + ".")
+        print("Source: " + source)
+        print("Squad sizes: " + str(len(players_a)) + " and " + str(len(players_b)) + "; not official XI.")
+        return 0
+    except Exception as exc:
+        data["teams"] = []
+        prior_xi = data.get("official_playing_xi") or {}
+        if prior_xi.get("target_match_key") != fixture_key:
+            data.pop("official_playing_xi", None)
+        data["squad_source"] = {
+            "status": "unavailable_for_target_fixture",
+            "fixture_key": fixture_key,
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+            "note": "No exact-fixture first-party match-squad source was verified: " + str(exc)[:300],
+        }
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        print("No verified published squad dataset for target fixture; cleared stale roster: " + str(exc))
+        return 0
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        print("Squad collection failed safely: " + str(exc), file=sys.stderr)
+        sys.exit(1)
 
 
 # ---------------------------------------------------------------------------
