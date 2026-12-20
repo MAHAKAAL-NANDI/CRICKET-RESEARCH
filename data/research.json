@@ -5755,5 +5755,8 @@
   "cricket_australia_h2h_scorecards_found": 21,
   "cricsheet_history_checked_at": "2026-12-20T13:10:23.028948+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "same_ground_last_5_source": null
+  "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
+  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
+  "same_ground_last_5_status": "verified_5_records",
+  "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design."
 }
