@@ -38,6 +38,7 @@ on:
       - "scripts/update_dismissals.py"
       - "tests/**"
       - "requirements.txt"
+      - "docs/CRICKET_SOURCE_REGISTRY.json"
       - ".github/workflows/build-report.yml"
 
 permissions:
