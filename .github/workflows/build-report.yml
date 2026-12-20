@@ -66,7 +66,7 @@ jobs:
           state=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           if current.get("target_match"):
               state["target_match"]=current["target_match"]
-          Path("data/research.json").write_text(json.dumps(state,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+          Path("data/research.json").write_text(json.dumps(state,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           PY
       - uses: actions/setup-python@v5
         with:
