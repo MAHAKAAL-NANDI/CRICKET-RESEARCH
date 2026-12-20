@@ -69,12 +69,11 @@ def main():
     squad=merged.get("squad_source") or {}
     if len(expected)!=2 or not all(expected) or actual!=expected or squad.get("fixture_key")!=fixture_key:
         merged["teams"]=[]
-        if squad.get("fixture_key")!=fixture_key:
-            merged["squad_source"]={
-                "status":"unavailable_for_target_fixture",
-                "fixture_key":fixture_key,
-                "note":"No verified published squad dataset is stored for the current target fixture."
-            }
+        merged["squad_source"]={
+            "status":"unavailable_for_target_fixture",
+            "fixture_key":fixture_key,
+            "note":"No verified published squad dataset is stored for the current target fixture."
+        }
         xi=merged.get("official_playing_xi") or {}
         if xi.get("target_match_key")!=fixture_key:
             merged.pop("official_playing_xi",None)
@@ -87,7 +86,7 @@ def main():
     # Keep only H2H rows that explicitly identify both target sides.
     rows=merged.get("h2h_last_5")
     if isinstance(rows,list):
-        wanted={name.casefold() for name in expected}
+        wanted={" ".join(name.casefold().split()) for name in expected}
         merged["h2h_last_5"]=[row for row in rows if wanted.issubset({
             " ".join(part.casefold().split())
             for part in str(row.get("teams") or "").split(" vs ")
