@@ -418,6 +418,7 @@ def main():
     h2h_ordered=sorted(h2h_unique.values(),key=lambda x:x.get("date") or "",reverse=True)
     if len(h2h_ordered)>=5:
         data["h2h_last_5"]=h2h_ordered[:5]
+        data["h2h_last_5_source"]="Cricsheet all_json.zip exact-team scorecards"
     print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
 
     # Fill the exact-ground last-ten sample from sourced ball-by-ball archives.
@@ -449,9 +450,14 @@ def main():
                 if len(rows) == 5:
                     break
             by_team[team] = rows
-        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground T20 ball-by-ball archives",
-                                      "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
-                                      "by_team": by_team}
+        data["same_ground_last_5"] = {
+            "verified": True,
+            "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+            "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
+            "by_team": by_team,
+            "by_team_checked": True,
+            "by_team_match_counts": {team: len(rows) for team, rows in by_team.items()},
+        }
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["cricsheet_history_target_key"] = target_key
