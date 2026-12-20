@@ -63,12 +63,12 @@ jobs:
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
         run: python scripts/check_opencricket_api.py
-      - name: Populate full published squads (not XI)
+      - name: Discover next fixture and published squads (not XI)
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
         run: python scripts/fetch_match_squads.py
       - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
-        env:
-          CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Check whether full research refresh is due
         id: refresh
