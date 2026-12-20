@@ -18,7 +18,7 @@
     "competition": "DP World ILT20 Season 5 — Final",
     "format": "T20",
     "fixture_id": "ilt20-season5-final-2026-12-20",
-    "ilt20_match_url": "https://www.ilt20.ae/",
+    "ilt20_match_url": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "ilt20_roster_urls": [
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
       "https://www.ilt20.ae/team/gulf-giants/"
@@ -79,17 +79,79 @@
       ]
     },
     "ilt20_squad_source_url": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+    "ilt20_match_centre_id": "55507",
+    "ilt20_opponent_confirmation_source": "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
+    "ilt20_h2h_records": [
+      {
+        "date": "2026-12-16",
+        "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+        "score": "182/5 (20) vs 220/6 (20)",
+        "result": "Abu Dhabi Knight Riders won by 38 runs",
+        "venue": "Zayed Cricket Stadium, Abu Dhabi",
+        "competition": "DP World ILT20 Season 5 Qualifier 1",
+        "source": "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders",
+        "match_id": "ilt20-s5-55504"
+      },
+      {
+        "date": "2026-12-05",
+        "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
+        "score": "177/8 (20) vs 178/4 (19.1)",
+        "result": "Gulf Giants won by 6 wickets",
+        "venue": "Zayed Cricket Stadium, Abu Dhabi",
+        "competition": "DP World ILT20 Season 5 Match 19",
+        "source": "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
+        "match_id": "ilt20-s5-55492"
+      },
+      {
+        "date": "2026-12-03",
+        "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+        "score": "154/5 (20) vs 156/6 (19.2)",
+        "result": "Abu Dhabi Knight Riders won by 4 wickets",
+        "venue": "Dubai International Cricket Stadium, Dubai",
+        "competition": "DP World ILT20 Season 5 Match 17",
+        "source": "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
+        "match_id": "ilt20-s5-55490"
+      },
+      {
+        "date": "2025-12-28",
+        "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
+        "score": "179/1 (20) vs 147/9 (20)",
+        "result": "Abu Dhabi Knight Riders won by 32 runs",
+        "venue": "Dubai International Cricket Stadium, Dubai",
+        "competition": "DP World ILT20 Season 4 Match 30",
+        "source": "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
+        "match_id": "cricbuzz-134315"
+      },
+      {
+        "date": "2025-12-18",
+        "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+        "score": "165/7 (20) vs 167/6 (19.2)",
+        "result": "Abu Dhabi Knight Riders won by 4 wickets",
+        "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+        "competition": "DP World ILT20 Season 4 Match 19",
+        "source": "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26",
+        "match_id": "cricbuzz-134232"
+      }
+    ],
     "roster_checked_at_utc": "2026-12-20T12:20:00Z",
     "sources": [
+      "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+      "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
+      "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders",
+      "https://www.ilt20.ae/schedule-fixtures-results/",
       "https://www.ilt20.ae/",
       "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
       "https://www.ilt20.ae/standings/",
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
-      "https://www.ilt20.ae/team/gulf-giants/"
+      "https://www.ilt20.ae/team/gulf-giants/",
+      "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
+      "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
+      "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
+      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ],
-    "schedule_source": "Official DP World ILT20 website",
+    "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "schedule_source_scope": "DP World ILT20 Season 5 final only",
-    "schedule_checked_at": "2026-12-20T12:52:02.812682+00:00"
+    "schedule_checked_at": "2026-12-20T12:59:44.657886+00:00"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -146,15 +208,23 @@
   "selected_fixture": {
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "fixture_id": "ilt20-season5-final-2026-12-20",
-    "source": "Official DP World ILT20 website",
+    "source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "source_urls": [
+      "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+      "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
+      "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders",
+      "https://www.ilt20.ae/schedule-fixtures-results/",
       "https://www.ilt20.ae/",
       "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
       "https://www.ilt20.ae/standings/",
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
-      "https://www.ilt20.ae/team/gulf-giants/"
+      "https://www.ilt20.ae/team/gulf-giants/",
+      "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
+      "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
+      "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
+      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ],
-    "checked_at": "2026-12-20T12:52:02.812682+00:00"
+    "checked_at": "2026-12-20T12:59:44.657886+00:00"
   },
   "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -169,7 +239,7 @@
   "cricket_australia_h2h_candidates": 22,
   "cricket_australia_h2h_scorecards_found": 21,
   "cricket_australia_h2h_failures": [],
-  "h2h_last_5_source": "Cricsheet all_json.zip exact-team scorecards",
+  "h2h_last_5_source": "Official ILT20 match centres and Cricbuzz scorecards",
   "cricsheet_history_target_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|T20",
   "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
   "cricket_australia_team_form_counts": {
@@ -178,15 +248,66 @@
   },
   "cricket_australia_team_form_errors": [],
   "cricket_australia_player_history_fixtures_checked": 120,
-  "cricket_australia_player_history_any_records": true,
-  "cricket_australia_player_history_scope": "Men's T20 official Cricket Australia scorecards for KFC BBL|16 — Match 8",
+  "cricket_australia_player_history_any_records": false,
+  "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
   "teams": [],
   "squad_source": {
     "status": "unavailable_for_target_fixture",
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "note": "No verified published squad dataset is stored for the current target fixture."
   },
-  "h2h_last_5": [],
+  "h2h_last_5": [
+    {
+      "date": "2026-12-16",
+      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+      "score": "182/5 (20) vs 220/6 (20)",
+      "result": "Abu Dhabi Knight Riders won by 38 runs",
+      "venue": "Zayed Cricket Stadium, Abu Dhabi",
+      "competition": "DP World ILT20 Season 5 Qualifier 1",
+      "source": "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders",
+      "match_id": "ilt20-s5-55504"
+    },
+    {
+      "date": "2026-12-05",
+      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
+      "score": "177/8 (20) vs 178/4 (19.1)",
+      "result": "Gulf Giants won by 6 wickets",
+      "venue": "Zayed Cricket Stadium, Abu Dhabi",
+      "competition": "DP World ILT20 Season 5 Match 19",
+      "source": "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
+      "match_id": "ilt20-s5-55492"
+    },
+    {
+      "date": "2026-12-03",
+      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+      "score": "154/5 (20) vs 156/6 (19.2)",
+      "result": "Abu Dhabi Knight Riders won by 4 wickets",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "competition": "DP World ILT20 Season 5 Match 17",
+      "source": "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
+      "match_id": "ilt20-s5-55490"
+    },
+    {
+      "date": "2025-12-28",
+      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
+      "score": "179/1 (20) vs 147/9 (20)",
+      "result": "Abu Dhabi Knight Riders won by 32 runs",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "competition": "DP World ILT20 Season 4 Match 30",
+      "source": "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
+      "match_id": "cricbuzz-134315"
+    },
+    {
+      "date": "2025-12-18",
+      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+      "score": "165/7 (20) vs 167/6 (19.2)",
+      "result": "Abu Dhabi Knight Riders won by 4 wickets",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "competition": "DP World ILT20 Season 4 Match 19",
+      "source": "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26",
+      "match_id": "cricbuzz-134232"
+    }
+  ],
   "venue_last_10_matches": [
     {
       "date": "2026-12-17",
@@ -434,8 +555,8 @@
       "Gulf Giants": 5
     }
   },
-  "cricsheet_history_checked_at": "2026-12-20T12:52:31.101473+00:00",
-  "cricsheet_archives_checked": 1,
+  "cricsheet_history_checked_at": "2026-12-20T12:59:45.691907+00:00",
+  "cricsheet_archives_checked": 0,
   "team_last_5": {
     "Abu Dhabi Knight Riders": [
       {
@@ -555,11 +676,24 @@
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "team_last_5_checked_at": "2026-12-20T12:52:58.261842+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
-  "fenstats_venue_checked_at": "2026-12-20T12:53:01.222173+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T12:59:49.071538+00:00",
   "fenstats_venue_status": "success",
   "fenstats_venue_version": 3,
   "research_refresh": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|Dubai International Cricket Stadium, Dubai, United Arab Emirates|T20||",
-    "refreshed_at": "2026-12-20T12:53:01.275530+00:00"
-  }
+    "refreshed_at": "2026-12-20T12:59:49.153885+00:00"
+  },
+  "ground_stats": {
+    "venue_last_10": {
+      "sample_count": 10,
+      "sample_description": "10 most recent completed matches at target venue, any teams, before target match",
+      "average_first_innings": 153.4,
+      "average_second_innings": 151.0,
+      "highest_innings_score": 178,
+      "lowest_innings_score": 118,
+      "highest_successful_chase": 178,
+      "lowest_successful_defence": 154
+    }
+  },
+  "h2h_last_5_checked_at": "2026-12-20T12:59:46.397643+00:00"
 }
