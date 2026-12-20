@@ -8243,11 +8243,11 @@
   "image_preview_delivery": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T17:29:54.685846+00:00",
+    "sent_at": "2026-12-20T17:31:23.292811+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 81,
     "payload_sha256": "58ae3e3ad7ac95070a646573debad013d06d629bc9a1de062ebdd20af729ec53",
-    "workflow_run_id": "50656798518"
+    "workflow_run_id": "50657047277"
   },
   "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
   "cricsheet_archives_checked": 2,
