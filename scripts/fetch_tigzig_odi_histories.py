@@ -10,7 +10,10 @@ API="https://db-mcp.tigzig.com/v1/query/postgres"
 API_DUCKDB="https://db-mcp.tigzig.com/v1/query/duckdb"
 SOURCE="https://db-mcp.tigzig.com/docs (Cricsheet-derived; ODC-BY 1.0)"
 
-def norm(v): return " ".join(re.sub(r"\s*\([^)]*\)\s*$","",str(v or "")).casefold().split())
+def norm(v):
+    value=re.sub(r"\s*\([^)]*\)\s*$","",str(v or "")).casefold().strip()
+    value=re.sub(r"\s+(women|womens|female|men|mens|male)$","",value)
+    return " ".join(value.split())
 def qi(v): return '"' + str(v).replace('"','""') + '"'
 def lit(v): return "'" + str(v).replace("'","''") + "'"
 def query(sql):
@@ -114,7 +117,7 @@ def main():
             old=player.get("recent_matches") or []
             keys={(str(x.get("date") or ""),norm(x.get("opponent"))) for x in old}; keys.discard(("",""))
             if player.get("name") and len(keys)<int(player.get("history_required_records",10)):
-                tasks.append((str(player["name"]),str(team.get("name") or ""),player))
+                tasks.append((str(player.get("cricsheet_canonical_name") or player["name"]),str(team.get("name") or ""),player))
     added=0
     with ThreadPoolExecutor(max_workers=2) as pool:
         futures={pool.submit(player_query,n,bc,mc,date):(n,t,p) for n,t,p in tasks}
