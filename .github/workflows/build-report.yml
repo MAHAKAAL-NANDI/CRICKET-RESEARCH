@@ -24,6 +24,7 @@ on:
       - "scripts/validate_squad_preview.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
       - "scripts/poll_cricket_australia_playing_xi.py"
+      - "scripts/poll_ilt20_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
       - "scripts/fetch_ilt20_h2h.py"
@@ -94,6 +95,9 @@ jobs:
         env:
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
         run: python scripts/poll_cricbuzz_playing_xi.py
+      - name: Poll official ILT20 match-centre for timestamped playing XI
+        run: python scripts/poll_ilt20_playing_xi.py
+
       - name: Check whether full research refresh is due
         id: refresh
         env:
