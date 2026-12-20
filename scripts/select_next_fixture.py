@@ -22,7 +22,7 @@ BBL_COMPETITION_IDS = {"2026": ("4691",), "2027": ("4691",)}
 IST = ZoneInfo("Asia/Kolkata")
 
 FIXTURE_SCOPED_KEYS = (
-    "teams", "team_last_5", "team_last_5_checked_at", "team_last_5_source",
+    "teams", "published_squads", "team_last_5", "team_last_5_checked_at", "team_last_5_source",
     "venue_last_10_matches", "venue_last_10_source", "same_ground_last_5",
     "same_ground_last_5_source", "h2h_last_5", "ground_stats",
     "official_playing_xi", "squad_source", "research_refresh",
