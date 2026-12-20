@@ -1,5 +1,5 @@
 {
-  "fenstats_venue_checked_at": "2026-12-20T09:44:56.597491+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T10:44:26.397898+00:00",
   "espncricinfo_direct_version": 12,
   "same_ground_last_5_source": null,
   "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
@@ -102,7 +102,7 @@
   },
   "research_refresh": {
     "target_match_key": "Thailand|Philippines|2026-12-20",
-    "refreshed_at": "2026-12-20T09:44:56.652410+00:00"
+    "refreshed_at": "2026-12-20T10:44:26.531461+00:00"
   },
   "cricsheet_history_version": 8,
   "cricsheet_archives_checked": 1,
@@ -7301,7 +7301,7 @@
     "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
-  "team_last_5_checked_at": "2026-12-20T09:43:41.587974+00:00",
+  "team_last_5_checked_at": "2026-12-20T10:44:25.109783+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
