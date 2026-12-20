@@ -34,7 +34,7 @@ def main():
     if os.getenv("REFRESH_NEEDED","").casefold()=="true":
         data=json.loads(DATA.read_text(encoding="utf-8"))
         match=data.get("target_match") or {}
-        key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+        key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date","venue","format","cricbuzz_match_id","cricbuzz_match_url"))
         data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
         DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
