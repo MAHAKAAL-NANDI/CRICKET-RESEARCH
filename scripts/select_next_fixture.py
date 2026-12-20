@@ -153,13 +153,20 @@ def load_manual_target(now):
     teams = [str(item.get("team_1") or "").strip(), str(item.get("team_2") or "").strip()]
     sources = item.get("sources") or []
     roster_urls = item.get("team_1_roster_url"), item.get("team_2_roster_url")
+    roster_map = item.get("ilt20_rosters") or {}
+    roster_a = roster_map.get(teams[0]) or []
+    roster_b = roster_map.get(teams[1]) or []
     if (start is None or start <= now or not all(teams) or teams[0].casefold() == teams[1].casefold()
             or not str(item.get("fixture_id") or "").strip()
             or not str(item.get("venue") or "").strip()
             or not str(item.get("competition") or "").strip()
             or not str(item.get("match_url") or "").startswith("https://www.ilt20.ae/")
             or len(sources) < 3 or any(not str(url).startswith("https://www.ilt20.ae/") for url in sources)
-            or any(not str(url or "").startswith("https://www.ilt20.ae/team/") for url in roster_urls)):
+            or any(not str(url or "").startswith("https://www.ilt20.ae/team/") for url in roster_urls)
+            or not (11 <= len(roster_a) <= 30 and 11 <= len(roster_b) <= 30)
+            or len({str(x).strip().casefold() for x in roster_a}) != len(roster_a)
+            or len({str(x).strip().casefold() for x in roster_b}) != len(roster_b)
+            or not str(item.get("roster_checked_at_utc") or "").strip()):
         raise RuntimeError("Manual fixture override failed identity, source, or future-start validation.")
     local_start = start.astimezone(IST)
     if item.get("date") != local_start.strftime("%Y-%m-%d") or item.get("time") != local_start.strftime("%H:%M") + " IST":
@@ -169,7 +176,8 @@ def load_manual_target(now):
         "start_utc": start.isoformat().replace("+00:00", "Z"), "venue": item["venue"],
         "competition": item["competition"], "format": item.get("format") or "T20",
         "fixture_id": item["fixture_id"], "ilt20_match_url": item["match_url"],
-        "ilt20_roster_urls": list(roster_urls),
+        "ilt20_roster_urls": list(roster_urls), "ilt20_rosters": {teams[0]: roster_a, teams[1]: roster_b},
+        "roster_checked_at_utc": item["roster_checked_at_utc"],
         "sources": sources, "schedule_source": item["schedule_source"],
         "schedule_source_scope": item["schedule_source_scope"],
         "schedule_checked_at": datetime.now(timezone.utc).isoformat(),
