@@ -66,7 +66,7 @@ def calculate_venue_metrics(records):
     first, second, chases, defences = [], [], [], []
     for item in records[:10]:
         scores = re.split(r"\s+vs\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
-        teams = re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), maxsplit=1, flags=re.I)
+        teams = re.split(r"\s+vs\s+", str(item.get("teams") or ""), maxsplit=1, flags=re.I)
         if len(scores) != 2 or len(teams) != 2:
             continue
         values = []
