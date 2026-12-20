@@ -1,30 +1,6 @@
 {
-  "espncricinfo_direct_version": 12,
-  "live_state": {
-    "dismissed_players": [
-      "Anneke Bosch",
-      "Azmatullah Omarzai",
-      "Cameron Bancroft",
-      "David Miller",
-      "David Warner",
-      "Harmanpreet Kaur",
-      "Heinrich Klaasen",
-      "Ibrahim Zadran",
-      "Jemimah Rodrigues",
-      "Laura Wolvaardt",
-      "Pratika Rawal",
-      "Rahmanullah Gurbaz",
-      "Richa Ghosh",
-      "Sagar Kalyan",
-      "Sam Konstas",
-      "Shafali Verma",
-      "Smriti Mandhana",
-      "Tazmin Brits"
-    ],
-    "last_updated": "2026-12-19T16:05:32.070573+00:00",
-    "source": "Cricbuzz public match-centre scorecard 169760"
-  },
-  "tigzig_odi_records_added": 0,
+  "fenstats_venue_status": "unavailable",
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
     "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
@@ -33,6 +9,15 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "espncricinfo_direct_success_count": 0,
+  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
+  "player_history_sources": {},
+  "fenstats_venue_version": 3,
+  "same_ground_last_5_source": null,
+  "cricsheet_history_checked_at": "2026-12-19T21:43:50.055223+00:00",
+  "cricket_australia_player_history_version": 2,
+  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
     "team_2": "Sydney Sixers",
@@ -48,10 +33,8 @@
     ],
     "cricbuzz_series_id": 12048
   },
-  "cricket_australia_player_history_version": 2,
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "cricsheet_history_version": 7,
-  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-20T00:38:53.680225+00:00",
   "venue_last_10_source": null,
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
@@ -82,15 +65,612 @@
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
   },
-  "same_ground_last_5": {
-    "verified": false,
-    "matches": [],
-    "by_team": {
-      "South Africa Women": [],
-      "India Women": []
+  "tigzig_odi_version": 1,
+  "official_playing_xi": {
+    "target_match_key": "Thailand|Philippines|2026-12-20",
+    "source": null,
+    "retrieval_provider": "Awaiting independently verified official XI",
+    "status": "unconfirmed",
+    "teams": {}
+  },
+  "sections_refresh_source": {
+    "player_history": {
+      "checked_at": "2026-12-20T00:38:53.680225+00:00",
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "scorecards_failed": 0,
+      "provider_version": 2,
+      "fixtures_checked": 199,
+      "primary": "Cricsheet match archives"
     }
   },
+  "h2h_last_5": [],
+  "cricsheet_archives_checked": 2,
+  "fenstats_venue_checked_at": "2026-12-20T00:38:54.866297+00:00",
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+  },
+  "espncricinfo_direct_version": 12,
+  "prematch_alert": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "status": "pending"
+  },
+  "team_last_5_checked_at": "2026-12-20T00:37:57.845732+00:00",
+  "target_match": {
+    "team_2": "Philippines",
+    "venue": "Terdthai Cricket Ground, Bangkok •",
+    "team_1": "Thailand",
+    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "sources": [
+      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
+    ],
+    "time": "08:00 IST",
+    "format": "",
+    "competition": "5th Match - Preview",
+    "date": "2026-12-20"
+  },
+  "squad_source": {
+    "checked_at": "2026-12-20T00:36:25.659506+00:00",
+    "fixture_key": "Thailand|Philippines|2026-12-20",
+    "note": "Cricbuzz match-centre published squads; not official playing XI. XI confirmation remains separately gated.",
+    "schedule_source": "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all",
+    "source": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "status": "published_match_squads"
+  },
+  "teams": [
+    {
+      "name": "Thailand",
+      "players": [
+        {
+          "name": "Akshaykumar Yadav",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Phiriyapong Suanchuai(w)",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Yodsak Saranonnakkun",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Austin Lazarus(c)",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Chaloemwong Chatphaisan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Satarut Rungrueang",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Phanuphong Thongsa",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Aruesanan Wichakam",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Chanchai Pengkumta",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Nopphon Senamontree",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Thanadon Buri",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Jandre Coetzee",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Sarawut Maliwan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Mukesh Thakur",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Wiraphan Ngowhuad",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Pattarapol Jirapatananukul",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        }
+      ],
+      "squad_source": "Cricbuzz published match-centre squad",
+      "squad_checked_at": "2026-12-20T00:36:25.659506+00:00"
+    },
+    {
+      "name": "Philippines",
+      "players": [
+        {
+          "name": "Daniel Smith",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Andrew Donovan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Nivek Tanner(c)",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Jonathon Tuffin",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Josef Doctora",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Amanpreet Sirah",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Kulwinderjeet Singh",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Christopher Stamp(w)",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Gurbhupinder Chohan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Jonathan Hill",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Huzaifa Mohammed",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Richard Goodwin",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Hernie Ma Isorena",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Henry Tyler",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Kepler Lukies",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "Cricbuzz published match-centre squad",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T00:38:53.680225+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        }
+      ],
+      "squad_source": "Cricbuzz published match-centre squad",
+      "squad_checked_at": "2026-12-20T00:36:25.659506+00:00"
+    }
+  ],
   "team_last_5": {
+    "Thailand": [
+      {
+        "date": "2026-12-19",
+        "opponent": "Singapore",
+        "score": "149/4 (18.4)",
+        "opponent_score": "146/8 (20.0)",
+        "result": "Won",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566847"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Singapore",
+        "score": "161/7 (20.0)",
+        "opponent_score": "163/9 (20.0)",
+        "result": "Lost",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566844"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Philippines",
+        "score": "122/5 (17.3)",
+        "opponent_score": "121/7 (20.0)",
+        "result": "Won",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566845"
+      },
+      {
+        "date": "2026-12-13",
+        "opponent": "Maldives",
+        "score": "56/10 (13.1)",
+        "opponent_score": "174/6 (20.0)",
+        "result": "Lost",
+        "venue": "Gelephu International Cricket Ground",
+        "competition": "Gelephu Men's T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1565454"
+      },
+      {
+        "date": "2026-12-11",
+        "opponent": "Bhutan",
+        "score": "95/10 (19.1)",
+        "opponent_score": "124/10 (19.5)",
+        "result": "Lost",
+        "venue": "Gelephu International Cricket Ground",
+        "competition": "Gelephu Men's T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1565452"
+      }
+    ],
     "South Africa Women": [
       {
         "date": "2026-12-16",
@@ -205,63 +785,6 @@
         "match_id": "1478917"
       }
     ],
-    "Thailand": [
-      {
-        "date": "2026-12-19",
-        "opponent": "Singapore",
-        "score": "149/4 (18.4)",
-        "opponent_score": "146/8 (20.0)",
-        "result": "Won",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566847"
-      },
-      {
-        "date": "2026-12-18",
-        "opponent": "Singapore",
-        "score": "161/7 (20.0)",
-        "opponent_score": "163/9 (20.0)",
-        "result": "Lost",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566844"
-      },
-      {
-        "date": "2026-12-18",
-        "opponent": "Philippines",
-        "score": "122/5 (17.3)",
-        "opponent_score": "121/7 (20.0)",
-        "result": "Won",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566845"
-      },
-      {
-        "date": "2026-12-13",
-        "opponent": "Maldives",
-        "score": "56/10 (13.1)",
-        "opponent_score": "174/6 (20.0)",
-        "result": "Lost",
-        "venue": "Gelephu International Cricket Ground",
-        "competition": "Gelephu Men's T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1565454"
-      },
-      {
-        "date": "2026-12-11",
-        "opponent": "Bhutan",
-        "score": "95/10 (19.1)",
-        "opponent_score": "124/10 (19.5)",
-        "result": "Lost",
-        "venue": "Gelephu International Cricket Ground",
-        "competition": "Gelephu Men's T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1565452"
-      }
-    ],
     "Philippines": [
       {
         "date": "2026-12-19",
@@ -320,800 +843,52 @@
       }
     ]
   },
-  "tigzig_odi_version": 1,
-  "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "status": "pending"
-  },
-  "team_last_5_checked_at": "2026-12-20T00:31:55.842903+00:00",
-  "ground_stats": {},
-  "espncricinfo_direct_success_count": 0,
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "same_ground_last_5_source": null,
   "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "squad_source": {
-    "source": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "schedule_source": "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all",
-    "checked_at": "2026-12-20T00:30:29.160171+00:00",
-    "fixture_key": "Thailand|Philippines|2026-12-20",
-    "note": "Cricbuzz match-centre published squads; not official playing XI. XI confirmation remains separately gated.",
-    "status": "published_match_squads"
-  },
-  "fenstats_venue_checked_at": "2026-12-20T00:33:13.293743+00:00",
-  "fenstats_venue_version": 3,
-  "research_source_map": {},
-  "cricsheet_history_checked_at": "2026-12-19T21:43:50.055223+00:00",
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
-  },
-  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
-  "venue_last_10_matches": [],
-  "fenstats_venue_status": "unavailable",
-  "target_match": {
-    "team_1": "Thailand",
-    "team_2": "Philippines",
-    "date": "2026-12-20",
-    "time": "08:00 IST",
-    "venue": "Terdthai Cricket Ground, Bangkok •",
-    "competition": "5th Match - Preview",
-    "format": "",
-    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "sources": [
-      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
-    ]
-  },
-  "cricket_australia_player_history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-  "official_playing_xi": {
-    "status": "unconfirmed",
-    "target_match_key": "Thailand|Philippines|2026-12-20",
-    "source": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
-  },
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-20T00:33:12.184825+00:00",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 199,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    }
-  },
-  "h2h_last_5": [],
-  "teams": [
-    {
-      "name": "Thailand",
-      "players": [
-        {
-          "name": "Akshaykumar Yadav",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Phiriyapong Suanchuai(w)",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Yodsak Saranonnakkun",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Austin Lazarus(c)",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Chaloemwong Chatphaisan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Satarut Rungrueang",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Phanuphong Thongsa",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Aruesanan Wichakam",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Chanchai Pengkumta",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Nopphon Senamontree",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Thanadon Buri",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Jandre Coetzee",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Sarawut Maliwan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Mukesh Thakur",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Wiraphan Ngowhuad",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Pattarapol Jirapatananukul",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        }
-      ],
-      "squad_source": "Cricbuzz published match-centre squad",
-      "squad_checked_at": "2026-12-20T00:30:29.160171+00:00"
-    },
-    {
-      "name": "Philippines",
-      "players": [
-        {
-          "name": "Daniel Smith",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Andrew Donovan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Nivek Tanner(c)",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Jonathon Tuffin",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Josef Doctora",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Amanpreet Sirah",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Kulwinderjeet Singh",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Christopher Stamp(w)",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Gurbhupinder Chohan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Jonathan Hill",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Huzaifa Mohammed",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Richard Goodwin",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Hernie Ma Isorena",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Henry Tyler",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Kepler Lukies Thailand Squad: Akshaykumar Yadav",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Phiriyapong Suanchuai(w)",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Yodsak Saranonnakkun",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Austin Lazarus(c)",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Chaloemwong Chatphaisan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Satarut Rungrueang",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Phanuphong Thongsa",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Aruesanan Wichakam",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Chanchai Pengkumta",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Nopphon Senamontree",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Thanadon Buri",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Jandre Coetzee",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Sarawut Maliwan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Mukesh Thakur",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Wiraphan Ngowhuad",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Pattarapol Jirapatananukul",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "Cricbuzz published match-centre squad",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:33:12.184825+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        }
-      ],
-      "squad_source": "Cricbuzz published match-centre squad",
-      "squad_checked_at": "2026-12-20T00:30:29.160171+00:00"
-    }
-  ],
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
+  "research_source_map": {},
+  "live_state": {
+    "dismissed_players": [
+      "Anneke Bosch",
+      "Azmatullah Omarzai",
+      "Cameron Bancroft",
+      "David Miller",
+      "David Warner",
+      "Harmanpreet Kaur",
+      "Heinrich Klaasen",
+      "Ibrahim Zadran",
+      "Jemimah Rodrigues",
+      "Laura Wolvaardt",
+      "Pratika Rawal",
+      "Rahmanullah Gurbaz",
+      "Richa Ghosh",
+      "Sagar Kalyan",
+      "Sam Konstas",
+      "Shafali Verma",
+      "Smriti Mandhana",
+      "Tazmin Brits"
+    ],
+    "last_updated": "2026-12-19T16:05:32.070573+00:00",
+    "source": "Cricbuzz public match-centre scorecard 169760"
+  },
+  "research_refresh": {
+    "refreshed_at": "2026-12-20T00:38:54.906052+00:00",
+    "target_match_key": "Thailand|Philippines|2026-12-20"
+  },
+  "same_ground_last_5": {
+    "verified": false,
+    "matches": [],
+    "by_team": {
+      "South Africa Women": [],
+      "India Women": []
+    }
+  },
+  "venue_last_10_matches": [],
   "report_delivery": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
     "sent_at": "2026-12-19T12:42:36.403816+00:00",
     "status": "telegram_confirmed"
   },
-  "research_refresh": {
-    "target_match_key": "Thailand|Philippines|2026-12-20",
-    "refreshed_at": "2026-12-20T00:33:13.347246+00:00"
-  },
-  "player_history_sources": {},
-  "cricsheet_archives_checked": 2,
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00"
+  "tigzig_odi_records_added": 0,
+  "cricsheet_history_version": 7,
+  "ground_stats": {}
 }
