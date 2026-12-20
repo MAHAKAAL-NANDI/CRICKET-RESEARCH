@@ -9,14 +9,75 @@
   },
   "cricket_australia_player_history_any_records": true,
   "target_match": {
-    "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
-    "ilt20_opponent_confirmation_source": "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
-    "ilt20_squad_source_url": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+    "team_1": "Abu Dhabi Knight Riders",
     "team_2": "Gulf Giants",
-    "fixture_id": "ilt20-season5-final-2026-12-20",
     "date": "2026-12-20",
-    "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
-    "schedule_source_scope": "DP World ILT20 Season 5 final only",
+    "time": "20:00 IST",
+    "start_utc": "2026-12-20T14:30:00Z",
+    "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
+    "competition": "DP World ILT20 Season 5 — Final",
+    "format": "T20",
+    "fixture_id": "ilt20-season5-final-2026-12-20",
+    "ilt20_match_url": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+    "ilt20_roster_urls": [
+      "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+      "https://www.ilt20.ae/team/gulf-giants/"
+    ],
+    "ilt20_rosters": {
+      "Abu Dhabi Knight Riders": [
+        "Andre Fletcher",
+        "Colin Munro",
+        "Finn Allen",
+        "Alishan Sharafu",
+        "Abdul Manan Ali",
+        "Arab Gul",
+        "Ibrar Ahmad",
+        "Usman Tariq",
+        "Jakeem Pollard",
+        "Qais Ahmad",
+        "Falak Noor",
+        "Lorcan Tucker",
+        "Michael Pepper",
+        "Usman Patel",
+        "Sunil Narine",
+        "Moeen Ali",
+        "Gulbadin Naib",
+        "Amshi De Silva",
+        "Abdullah Tarakhil",
+        "Matthew Tromp",
+        "Andre Russell",
+        "Jason Holder",
+        "Tahir Zaman"
+      ],
+      "Gulf Giants": [
+        "David Miller",
+        "Ibrahim Zadran",
+        "Rahmanullah Gurbaz",
+        "Imran Mir",
+        "Alzarri Joseph",
+        "Tabraiz Shamsi",
+        "Blessing Muzarabani",
+        "Matiullah Khan",
+        "Wahidullah Zadran",
+        "Imtiaz Khan",
+        "Akeal Hosein",
+        "Aftab Alam",
+        "Jayden Seales",
+        "Sagar Kalyan",
+        "Heinrich Klaasen",
+        "Liam Livingstone",
+        "Shubham Ranjane",
+        "Alick Athanaze",
+        "Azmatullah Omarzai",
+        "Curtis Campher",
+        "Haider Razzaq",
+        "David Wiese",
+        "Sandaruwan Chinthaka"
+      ]
+    },
+    "ilt20_squad_source_url": "",
+    "ilt20_match_centre_id": "55507",
+    "ilt20_opponent_confirmation_source": "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
     "ilt20_h2h_records": [
       {
         "date": "2026-12-16",
@@ -69,68 +130,7 @@
         "match_id": "cricbuzz-134232"
       }
     ],
-    "ilt20_roster_urls": [
-      "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
-      "https://www.ilt20.ae/team/gulf-giants/"
-    ],
     "roster_checked_at_utc": "2026-12-20T12:59:55Z",
-    "team_1": "Abu Dhabi Knight Riders",
-    "ilt20_rosters": {
-      "Gulf Giants": [
-        "David Miller",
-        "Ibrahim Zadran",
-        "Rahmanullah Gurbaz",
-        "Imran Mir",
-        "Alzarri Joseph",
-        "Tabraiz Shamsi",
-        "Blessing Muzarabani",
-        "Matiullah Khan",
-        "Wahidullah Zadran",
-        "Imtiaz Khan",
-        "Akeal Hosein",
-        "Aftab Alam",
-        "Jayden Seales",
-        "Sagar Kalyan",
-        "Heinrich Klaasen",
-        "Liam Livingstone",
-        "Shubham Ranjane",
-        "Alick Athanaze",
-        "Azmatullah Omarzai",
-        "Curtis Campher",
-        "Haider Razzaq",
-        "David Wiese",
-        "Sandaruwan Chinthaka"
-      ],
-      "Abu Dhabi Knight Riders": [
-        "Andre Fletcher",
-        "Colin Munro",
-        "Finn Allen",
-        "Alishan Sharafu",
-        "Abdul Manan Ali",
-        "Arab Gul",
-        "Ibrar Ahmad",
-        "Usman Tariq",
-        "Jakeem Pollard",
-        "Qais Ahmad",
-        "Falak Noor",
-        "Lorcan Tucker",
-        "Michael Pepper",
-        "Usman Patel",
-        "Sunil Narine",
-        "Moeen Ali",
-        "Gulbadin Naib",
-        "Amshi De Silva",
-        "Abdullah Tarakhil",
-        "Matthew Tromp",
-        "Andre Russell",
-        "Jason Holder",
-        "Tahir Zaman"
-      ]
-    },
-    "ilt20_match_centre_id": "55507",
-    "schedule_checked_at": "2026-12-20T13:02:42.405286+00:00",
-    "time": "20:00 IST",
-    "ilt20_match_url": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "sources": [
       "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
       "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
@@ -143,12 +143,11 @@
       "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
       "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
       "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
-      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26",
-      "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight"
+      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ],
-    "competition": "DP World ILT20 Season 5 — Final",
-    "start_utc": "2026-12-20T14:30:00Z",
-    "format": "T20"
+    "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+    "schedule_source_scope": "DP World ILT20 Season 5 final only",
+    "schedule_checked_at": "2026-12-20T13:08:54.412661+00:00"
   },
   "published_squads": {
     "checked_at": "2026-12-20T13:02:42.801475+00:00",
@@ -2268,7 +2267,9 @@
     "note": "First-party published match squad retained separately; not an official playing XI.",
     "status": "published_squad",
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
-    "source_name": "Official DP World ILT20 Season 5 full-squads article"
+    "source_name": "Official DP World ILT20 Season 5 full-squads article",
+    "last_check_error": "name '_dedupe_squad_names' is not defined",
+    "last_checked_at": "2026-12-20T13:08:54.513148+00:00"
   },
   "venue_last_10_matches": [
     {
@@ -2395,9 +2396,9 @@
   "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
   "cricsheet_history_target_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|T20",
   "selected_fixture": {
-    "checked_at": "2026-12-20T13:02:42.405286+00:00",
-    "source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "fixture_id": "ilt20-season5-final-2026-12-20",
+    "source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "source_urls": [
       "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
       "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
@@ -2410,10 +2411,9 @@
       "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
       "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
       "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
-      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26",
-      "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight"
+      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ],
-    "fixture_id": "ilt20-season5-final-2026-12-20"
+    "checked_at": "2026-12-20T13:08:54.412661+00:00"
   },
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricsheet_history_version": 8,
@@ -2550,7 +2550,7 @@
     "status": "pending"
   },
   "espncricinfo_direct_version": 12,
-  "h2h_last_5_checked_at": "2026-12-20T13:03:35.785572+00:00",
+  "h2h_last_5_checked_at": "2026-12-20T13:08:56.052361+00:00",
   "cricket_australia_h2h_scorecards_found": 21,
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
