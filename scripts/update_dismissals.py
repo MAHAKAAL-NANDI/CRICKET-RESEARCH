@@ -23,6 +23,15 @@ def norm(value):
     return " ".join(str(value or "").casefold().split())
 
 
+# Cricbuzz may expand a commonly shortened player name in live scorecards.
+# This narrowly scoped canonical alias avoids fuzzy matching.
+ALIASES = {"mitchell marsh": "mitch marsh"}
+
+def canonical(value):
+    key = norm(value)
+    return ALIASES.get(key, key)
+
+
 def collect_confirmed_out(scorecard):
     if str(scorecard.get("match_status", "")).casefold() not in {"live", "in_progress"}:
         raise ValueError("Refusing to apply dismissals unless match_status is live/in_progress.")
@@ -30,7 +39,7 @@ def collect_confirmed_out(scorecard):
     for team in scorecard.get("teams", []):
         for player in team.get("players", []):
             if str(player.get("status", "")).casefold() == "out":
-                name = norm(player.get("name"))
+                name = canonical(player.get("name"))
                 if name:
                     names.add(name)
     if not names:
@@ -43,14 +52,14 @@ def apply_dismissals(research, scorecard):
     registered = {}
     for team in research.get("teams", []):
         for player in team.get("players", []):
-            key = norm(player.get("name"))
+            key = canonical(player.get("name"))
             if key:
                 registered.setdefault(key, player.get("name"))
     unknown = sorted(name for name in confirmed if name not in registered)
     if unknown:
         raise ValueError("Dismissed names not found in the registered playing XI: " + ", ".join(unknown))
     state = research.setdefault("live_state", {})
-    existing = {norm(x): x for x in state.get("dismissed_players", []) if norm(x)}
+    existing = {canonical(x): x for x in state.get("dismissed_players", []) if canonical(x)}
     newly_confirmed = confirmed - set(existing)
     for key in newly_confirmed:
         existing[key] = registered[key]
