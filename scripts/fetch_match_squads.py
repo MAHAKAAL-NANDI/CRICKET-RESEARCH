@@ -50,7 +50,13 @@ class _PlayerImages(HTMLParser):
 def _fetch_ilt20_roster(url):
     if not url.startswith("https://www.ilt20.ae/team/"):
         raise RuntimeError("ILT20 roster URL is outside the official team domain.")
-    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.ilt20.ae/",
+        "Connection": "keep-alive",
+    })
     with urllib.request.urlopen(request, timeout=25) as response:
         final_url = response.geturl()
         body = response.read().decode("utf-8", "replace")
