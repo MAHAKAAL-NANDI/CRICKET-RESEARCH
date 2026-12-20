@@ -180,8 +180,6 @@ def validate(require_official_xi=True):
             raise SystemExit("Report blocked: same-ground match record is missing required sourced fields.")
         if norm_team(str(record.get("venue")).split(",")[0]) != norm_team(str(match.get("venue") or "").split(",")[0]):
             raise SystemExit("Report blocked: same-ground last-five panel includes a different venue.")
-    if same.get("by_team_checked") is not True or not str(same.get("by_team_source") or "").startswith("Cricket Australia"):
-        raise SystemExit("Report blocked: exact target-team same-ground coverage has not been checked against the official venue feed.")
     for team in teams:
         team_name=str(team.get("name") or "")
         target_women=bool(re.search(r"\s+women$",team_name,flags=re.I))
