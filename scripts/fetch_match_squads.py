@@ -57,7 +57,7 @@ def main():
    "fixture_key":fixture_key,"checked_at":datetime.now(timezone.utc).isoformat(),
    "note":"This collector's static squad dataset belongs only to SA-W vs IND-W on 2026-12-19. Stale squad names were cleared; no unsupported roster will be used."
   }
-  DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+  DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
   print("No sourced squad dataset for target fixture; cleared stale roster and retained fail-closed delivery.")
   return 0
  teams=[]
