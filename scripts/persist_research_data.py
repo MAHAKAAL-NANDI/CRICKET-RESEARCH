@@ -59,6 +59,39 @@ def main():
     git("reset","--hard","origin/main")
     remote=json.loads(DATA.read_text(encoding="utf-8"))
     merged=merge(base,local,remote)
+
+    # Final fixture-scoped integrity pass AFTER the three-way merge. A remote
+    # copy must never reintroduce squads or team-form rows from another match.
+    target=merged.get("target_match") or {}
+    expected=[str(target.get("team_1") or ""),str(target.get("team_2") or "")]
+    fixture_key="|".join(expected+[str(target.get("date") or "")])
+    actual=[str(team.get("name") or "") for team in (merged.get("teams") or [])]
+    squad=merged.get("squad_source") or {}
+    if len(expected)!=2 or not all(expected) or actual!=expected or squad.get("fixture_key")!=fixture_key:
+        merged["teams"]=[]
+        if squad.get("fixture_key")!=fixture_key:
+            merged["squad_source"]={
+                "status":"unavailable_for_target_fixture",
+                "fixture_key":fixture_key,
+                "note":"No verified published squad dataset is stored for the current target fixture."
+            }
+        xi=merged.get("official_playing_xi") or {}
+        if xi.get("target_match_key")!=fixture_key:
+            merged.pop("official_playing_xi",None)
+    form=merged.get("team_last_5")
+    if isinstance(form,dict):
+        merged["team_last_5"]={name:form[name] for name in expected if name in form}
+    same=merged.get("same_ground_last_5")
+    if isinstance(same,dict) and isinstance(same.get("by_team"),dict):
+        same["by_team"]={name:same["by_team"][name] for name in expected if name in same["by_team"]}
+    # Keep only H2H rows that explicitly identify both target sides.
+    rows=merged.get("h2h_last_5")
+    if isinstance(rows,list):
+        wanted={name.casefold() for name in expected}
+        merged["h2h_last_5"]=[row for row in rows if wanted.issubset({
+            " ".join(part.casefold().split())
+            for part in str(row.get("teams") or "").split(" vs ")
+        })]
     DATA.write_text(json.dumps(merged,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     git("add","data/research.json")
     check=subprocess.run(["git","diff","--cached","--quiet"])
