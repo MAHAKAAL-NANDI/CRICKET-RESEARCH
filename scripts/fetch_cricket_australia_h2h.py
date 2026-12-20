@@ -32,7 +32,7 @@ def parse_scorecard(row,card,target_date,target_ids,target_names):
     f=card.get("fixture") or {}; date=date_of(row) or date_of(f)
     if not date or date>=target_date or row.get("isCompleted") is not True: return None
     if "t20" not in str(row.get("gameType") or f.get("gameType") or "").casefold(): return None
-    home=card.get("homeTeam") or {}; away=card.get("awayTeam") or {}
+    home=card.get("homeTeam") or f.get("homeTeam") or {}; away=card.get("awayTeam") or f.get("awayTeam") or {}
     names=[str(home.get("nameOverride") or home.get("name") or ""),str(away.get("nameOverride") or away.get("name") or "")]
     ids=[str(home.get("id") or f.get("homeTeamId") or ""),str(away.get("id") or f.get("awayTeamId") or "")]
     if not all(names) or set(ids)!=set(target_ids): return None
@@ -67,7 +67,7 @@ def main():
     names=[str(target.get("team_1") or ""),str(target.get("team_2") or "")]
     if not date or not fid or not all(names): raise RuntimeError("Target fixture date, team names or official fixture ID is missing.")
     target_card,_=get_json("/views/scorecard",{"fixtureId":fid})
-    tf=target_card.get("fixture") or {}; home=target_card.get("homeTeam") or {}; away=target_card.get("awayTeam") or {}
+    tf=target_card.get("fixture") or {}; home=target_card.get("homeTeam") or tf.get("homeTeam") or {}; away=target_card.get("awayTeam") or tf.get("awayTeam") or {}
     ids=[str(home.get("id") or tf.get("homeTeamId") or ""),str(away.get("id") or tf.get("awayTeamId") or "")]
     official_names=[str(home.get("nameOverride") or home.get("name") or ""),str(away.get("nameOverride") or away.get("name") or "")]
     if not all(ids) or len(set(ids))!=2 or {norm_team(x) for x in official_names}!={norm_team(x) for x in names}:
