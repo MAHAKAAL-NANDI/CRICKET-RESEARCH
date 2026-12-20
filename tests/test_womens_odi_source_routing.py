@@ -83,6 +83,7 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertTrue(collector.is_target_format({"match_type": "ODI", "gender": "female"}))
         self.assertFalse(collector.is_target_format({"match_type": "T20I", "gender": "female"}))
         self.assertFalse(collector.is_target_format({"match_type": "ODI", "gender": "male"}))
+        self.assertFalse(collector.is_target_gender({"match_type": "ODI"}))
 
     def test_h2h_matches_normalize_women_suffix_on_team_names(self):
         payload = {
@@ -123,6 +124,25 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         )
         self.assertIsNotNone(row)
         self.assertEqual(row["format"], "T20")
+
+    def test_player_history_includes_other_womens_formats(self):
+        payload = {
+            "info": {
+                "dates": ["2026-01-01"], "match_type": "T20", "gender": "female",
+                "teams": ["West Indies", "Pakistan"],
+                "players": {"West Indies": ["H Matthews"], "Pakistan": ["Player Example"]},
+                "event": {"name": "Women's T20I"}, "venue": "Windsor Park",
+            },
+            "innings": [
+                {"team": "West Indies", "overs": [{"over": 0, "deliveries": [{"batter": "H Matthews", "bowler": "Player Example", "runs": {"batter": 1, "total": 1}}]}]},
+            ],
+        }
+        rows = collector.parse_cricsheet_match(
+            payload, "t20.json", "All Cricsheet matches (target format filtered)",
+            "2026-02-01", {"h matthews": "Hayley Matthews"}
+        )
+        self.assertEqual(rows["h matthews"]["format"], "T20I")
+        self.assertEqual(rows["h matthews"]["gender"], "female")
 
     def test_player_history_is_labelled_as_odi_and_uses_womens_archive(self):
         payload = {
