@@ -29,7 +29,6 @@ on:
       - "scripts/fetch_match_squads.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_cricket_australia_histories.py"
-      - "scripts/check_opencricket_api.py"
       - "scripts/persist_research_data.py"
       - "scripts/report_spec.py"
       - "scripts/render_template_image.py"
@@ -59,16 +58,10 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test dismissal logic
         run: python -m unittest discover -s tests -v
-      - name: Verify OpenCricket API key and quota
-        env:
-          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
-        run: python scripts/check_opencricket_api.py
-      - name: Populate full published squads (not XI)
+      - name: Discover next fixture and published squads (not XI)
         run: python scripts/fetch_match_squads.py
       - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
-        env:
-          CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Check whether full research refresh is due
         id: refresh
