@@ -27,6 +27,10 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
             ("All Cricsheet matches (target format filtered)", "all_json.zip"),
         ]
 
+    def test_tigzig_normalizes_womens_team_names(self):
+        self.assertEqual(tigzig.norm("West Indies Women"), "west indies")
+        self.assertEqual(tigzig.norm("Pakistan Women"), "pakistan")
+
     def test_tigzig_player_query_uses_portable_boolean_expression(self):
         ball_columns = [
             "match_id", "striker", "bowler", "runs_off_bat", "extras", "wides",
@@ -72,6 +76,7 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         )
         self.assertEqual(wanted, {"h matthews": "Hayley Matthews"})
         self.assertIn("h matthews", players)
+        self.assertEqual(players["h matthews"]["cricsheet_canonical_name"], "H Matthews")
         self.assertEqual(resolved, 1)
 
     def test_only_womens_odi_records_pass_format_filter(self):
