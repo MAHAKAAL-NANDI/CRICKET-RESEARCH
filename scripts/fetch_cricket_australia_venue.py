@@ -183,6 +183,9 @@ def build_same_ground(records, target_teams):
         "source": "Cricket Australia official match-centre scorecards",
         "matches": records[:5],
         "by_team": by_team,
+        "by_team_checked": True,
+        "by_team_source": "Cricket Australia official venue fixture feed and exact team identities",
+        "by_team_match_counts": {team: len(rows) for team, rows in by_team.items()},
     }
 
 def main():
