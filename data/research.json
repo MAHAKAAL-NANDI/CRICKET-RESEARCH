@@ -23,14 +23,69 @@
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
       "https://www.ilt20.ae/team/gulf-giants/"
     ],
+    "ilt20_rosters": {
+      "Abu Dhabi Knight Riders": [
+        "Andre Fletcher",
+        "Colin Munro",
+        "Finn Allen",
+        "Alishan Sharafu",
+        "Abdul Manan Ali",
+        "Arab Gul",
+        "Ibrar Ahmad",
+        "Usman Tariq",
+        "Jakeem Pollard",
+        "Qais Ahmad",
+        "Falak Noor",
+        "Lorcan Tucker",
+        "Michael Pepper",
+        "Usman Patel",
+        "Sunil Narine",
+        "Moeen Ali",
+        "Gulbadin Naib",
+        "Amshi De Silva",
+        "Abdullah Tarakhil",
+        "Matthew Tromp",
+        "Andre Russell",
+        "Jason Holder",
+        "Tahir Zaman"
+      ],
+      "Gulf Giants": [
+        "David Miller",
+        "Ibrahim Zadran",
+        "Rahmanullah Gurbaz",
+        "Imran Mir",
+        "Alzarri Joseph",
+        "Tabraiz Shamsi",
+        "Blessing Muzarabani",
+        "Matiullah Khan",
+        "Wahidullah Zadran",
+        "Imtiaz Khan",
+        "Akeal Hosein",
+        "Aftab Alam",
+        "Jayden Seales",
+        "Sagar Kalyan",
+        "Heinrich Klaasen",
+        "Liam Livingstone",
+        "Shubham Ranjane",
+        "Alick Athanaze",
+        "Azmatullah Omarzai",
+        "Curtis Campher",
+        "Haider Razzaq",
+        "David Wiese",
+        "Sandaruwan Chinthaka"
+      ]
+    },
+    "roster_checked_at_utc": "2026-12-20T12:20:00Z",
     "sources": [
       "https://www.ilt20.ae/",
+      "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+      "https://www.ilt20.ae/standings/",
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
       "https://www.ilt20.ae/team/gulf-giants/"
     ],
     "schedule_source": "Official DP World ILT20 website",
     "schedule_source_scope": "DP World ILT20 Season 5 final only",
-    "schedule_checked_at": "2026-12-20T12:50:06.316838+00:00"
+    "schedule_checked_at": "2026-12-20T12:51:31.729649+00:00"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -90,10 +145,12 @@
     "source": "Official DP World ILT20 website",
     "source_urls": [
       "https://www.ilt20.ae/",
+      "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+      "https://www.ilt20.ae/standings/",
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
       "https://www.ilt20.ae/team/gulf-giants/"
     ],
-    "checked_at": "2026-12-20T12:50:06.316838+00:00"
+    "checked_at": "2026-12-20T12:51:31.729649+00:00"
   },
   "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -373,8 +430,8 @@
       "Gulf Giants": 5
     }
   },
-  "cricsheet_history_checked_at": "2026-12-20T12:50:31.825666+00:00",
-  "cricsheet_archives_checked": 1,
+  "cricsheet_history_checked_at": "2026-12-20T12:51:32.685749+00:00",
+  "cricsheet_archives_checked": 0,
   "team_last_5": {
     "Abu Dhabi Knight Riders": [
       {
@@ -494,11 +551,11 @@
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "team_last_5_checked_at": "2026-12-20T12:50:57.538828+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
-  "fenstats_venue_checked_at": "2026-12-20T12:51:02.581152+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T12:51:36.243545+00:00",
   "fenstats_venue_status": "success",
   "fenstats_venue_version": 3,
   "research_refresh": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|Dubai International Cricket Stadium, Dubai, United Arab Emirates|T20||",
-    "refreshed_at": "2026-12-20T12:51:02.657817+00:00"
+    "refreshed_at": "2026-12-20T12:51:36.289272+00:00"
   }
 }
