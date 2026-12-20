@@ -4403,62 +4403,6 @@
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23796"
               ]
-            },
-            {
-              "date": "2026-01-09",
-              "opponent": "Hobart Hurricanes Men",
-              "competition": "KFC BBL|15",
-              "venue": "Ninja Stadium",
-              "format": "T20",
-              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790",
-              "match_id": "ca_fixture_23790",
-              "source_name": "Cricket Australia official scorecard",
-              "batting": {
-                "runs": 1,
-                "balls": 2,
-                "fours": 0,
-                "sixes": 0,
-                "strike_rate": 50,
-                "dismissal": "not out"
-              },
-              "bowling": {
-                "overs": "4",
-                "maidens": 0,
-                "runs": 19,
-                "wickets": 1,
-                "economy": 4.75
-              },
-              "sources": [
-                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790"
-              ]
-            },
-            {
-              "date": "2026-01-04",
-              "opponent": "Perth Scorchers Men",
-              "competition": "KFC BBL|15",
-              "venue": "Optus Stadium",
-              "format": "T20",
-              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23785",
-              "match_id": "ca_fixture_23785",
-              "source_name": "Cricket Australia official scorecard",
-              "batting": {
-                "runs": 7,
-                "balls": 7,
-                "fours": 1,
-                "sixes": 0,
-                "strike_rate": 100,
-                "dismissal": "not out"
-              },
-              "bowling": {
-                "overs": "4",
-                "maidens": 0,
-                "runs": 30,
-                "wickets": 3,
-                "economy": 7.5
-              },
-              "sources": [
-                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23785"
-              ]
             }
           ],
           "history_required_records": 4,
