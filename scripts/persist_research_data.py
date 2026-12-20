@@ -56,8 +56,14 @@ def main():
             delay=attempt*8
             print(f"Git fetch failed (attempt {attempt}/4); retrying in {delay}s.")
             time.sleep(delay)
-    git("reset","--hard","origin/main")
-    remote=json.loads(DATA.read_text(encoding="utf-8"))
+    # Read the latest main data without moving or resetting the checked-out
+    # code branch. Persist research refreshes only to the branch that ran this
+    # workflow; never push automatically to main.
+    current_branch=os.getenv("GITHUB_HEAD_REF") or os.getenv("GITHUB_REF_NAME") or ""
+    if not current_branch or current_branch == "main":
+        raise RuntimeError("Refusing automatic research-data push to main; run from an approved non-main branch.")
+    remote_text=git("show","origin/main:data/research.json",capture=True).stdout
+    remote=json.loads(remote_text)
     merged=merge(base,local,remote)
 
     # Final fixture-scoped integrity pass AFTER the three-way merge. A remote
@@ -102,8 +108,8 @@ def main():
     git("config","user.name","github-actions[bot]")
     git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
     git("commit","-m","Persist sourced cricket research refresh [skip ci]")
-    git("push","origin","HEAD:main")
-    print("Persisted research updates with conflict-safe merge.")
+    git("push","origin",f"HEAD:refs/heads/{current_branch}")
+    print(f"Persisted research updates to {current_branch} with conflict-safe merge; main was not modified.")
 
 if __name__=="__main__":
     try: main()
