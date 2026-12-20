@@ -30,6 +30,18 @@ def main():
     if expected != ["West Indies Women", "Pakistan Women"] or str(match.get("date") or "") != "2026-12-20" or str(match.get("format") or "").upper() not in {"ODI", "WODI"}:
         raise SystemExit("Fixture-specific WI-W/PAK-W ODI squad data mismatch; refusing to populate.")
     key = "|".join(expected + [str(match.get("date") or "")])
+    official = data.get("official_playing_xi") or {}
+    official_teams = official.get("teams") or {}
+    xi_confirmed = official.get("status") == "confirmed" and official.get("target_match_key") == key
+    team_players = {}
+    if xi_confirmed:
+        for name in expected:
+            names = [str(p).strip() for p in (official_teams.get(name) or []) if str(p).strip()]
+            if len(names) != 11 or len({p.casefold() for p in names}) != 11:
+                raise SystemExit("Confirmed XI is malformed for " + name + "; refusing to restore the 15-player squad.")
+            team_players[name] = names
+    else:
+        team_players = SQUADS
     checked = datetime.now(timezone.utc).isoformat()
     previous_key = str((data.get("squad_source") or {}).get("fixture_key") or "")
     same_fixture = previous_key == key
@@ -42,7 +54,7 @@ def main():
     teams = []
     for name in expected:
         players = []
-        for player in SQUADS[name]:
+        for player in team_players[name]:
             old_player = previous_players.get((name, player), {})
             record = {
                 "name": player,
@@ -59,16 +71,20 @@ def main():
         teams.append({"name": name, "players": players, "squad_source": SOURCE, "squad_checked_at": checked})
     data["teams"] = teams
     data["squad_source"] = {
-        "source": SOURCE, "status": "published_match_squads", "fixture_key": key,
-        "checked_at": checked,
-        "note": "Fixture-specific published squad lists; not the official playing XI."
+        "source": (official.get("source") if xi_confirmed else SOURCE),
+        "status": ("official_playing_xi" if xi_confirmed else "published_match_squads"),
+        "fixture_key": key, "checked_at": checked,
+        "note": ("Exact XI retained after first-party announcement verification." if xi_confirmed else "Fixture-specific published squad lists; not the official playing XI.")
     }
     data["published_squads"] = {
         "source": SOURCE, "status": "published_match_squads", "fixture_key": key,
         "checked_at": checked, "teams": SQUADS
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Stored published squads: 15 West Indies Women and 15 Pakistan Women. Official XI remains unconfirmed.")
+    if xi_confirmed:
+        print("Retained confirmed official XI: 11 West Indies Women and 11 Pakistan Women; squad extras removed.")
+    else:
+        print("Stored published squads: 15 West Indies Women and 15 Pakistan Women. Official XI remains unconfirmed.")
 
 
 if __name__ == "__main__":
