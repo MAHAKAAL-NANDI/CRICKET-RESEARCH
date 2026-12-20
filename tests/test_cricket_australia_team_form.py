@@ -5,12 +5,12 @@ from scripts.fetch_cricket_australia_team_form import parse_team_form, norm_team
 class CricketAustraliaTeamFormTests(unittest.TestCase):
     def fixture(self):
         row={"id":23782,"startDateTime":"2026-01-02T08:15:00Z","isCompleted":True,"gameType":"T20 Domestic","resultText":"Brisbane Heat win by 5 wickets"}
-        card={"fixture":{"id":23782,"innings":[
-            {"inningNumber":1,"battingTeamId":108,"runsScored":150,"numberOfWicketsFallen":8,"oversBowled":"20.0"},
-            {"inningNumber":2,"battingTeamId":103,"runsScored":151,"numberOfWicketsFallen":5,"oversBowled":"18.4"}]},
+        card={"fixture":{"id":23782,
             "homeTeam":{"id":103,"name":"Brisbane Heat Men","isMatchWinner":True},
             "awayTeam":{"id":108,"name":"Melbourne Stars Men","isMatchWinner":False},
-            "venue":{"name":"MCG"}}
+            "venue":{"name":"MCG"},"innings":[
+            {"inningNumber":1,"battingTeamId":108,"runsScored":150,"numberOfWicketsFallen":8,"oversBowled":"20.0"},
+            {"inningNumber":2,"battingTeamId":103,"runsScored":151,"numberOfWicketsFallen":5,"oversBowled":"18.4"}]}}
         return row,card
 
     def test_parses_target_team_form_from_official_scorecard(self):
