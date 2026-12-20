@@ -107,8 +107,8 @@ def validate(require_official_xi=True):
                 match_id=str(record.get("match_id") or "").strip()
                 record_format=str(record.get("format") or "").upper()
                 source=record.get("source_url") or record.get("source")
-                if not match_id or not record.get("date") or not source or not str(source).startswith("https://"):
-                    raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
+                if not match_id or not record.get("date") or not source or not (str(source).startswith("https://apiv2.cricket.com.au/") or str(source).startswith("https://cricsheet.org/")):
+                    raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing approved publisher provenance, match ID or date.")
                 if record_format not in ("T20","T20I"):
                     raise SystemExit(f"Report blocked: {player['name']} match {match_id} is not explicitly identified as T20/T20I.")
                 if match_id in seen_ids:
@@ -178,6 +178,8 @@ def validate(require_official_xi=True):
     for record in (same.get("matches") or [])[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or not str(record.get("source") or "").startswith("https://"):
             raise SystemExit("Report blocked: same-ground match record is missing required sourced fields.")
+        if norm_team(str(record.get("venue")).split(",")[0]) != norm_team(str(match.get("venue") or "").split(",")[0]):
+            raise SystemExit("Report blocked: same-ground last-five panel includes a different venue.")
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
