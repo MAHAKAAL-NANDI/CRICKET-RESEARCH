@@ -1,7 +1,7 @@
 {
   "cricket_australia_player_history_target_key": "South Africa Women|India Women|2026-12-19",
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "team_last_5_checked_at": "2026-12-20T00:04:27.305878+00:00",
+  "team_last_5_checked_at": "2026-12-20T00:08:55.721924+00:00",
   "venue_last_10_source": null,
   "teams": [
     {
@@ -219,7 +219,7 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-20T00:04:05.921990+00:00"
+      "squad_checked_at": "2026-12-20T00:08:26.773043+00:00"
     },
     {
       "name": "India Women",
@@ -451,14 +451,14 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-20T00:04:05.922005+00:00"
+      "squad_checked_at": "2026-12-20T00:08:26.773059+00:00"
     }
   ],
   "squad_source": {
-    "status": "published_match_squads",
-    "fixture_key": "South Africa Women|India Women|2026-12-19",
-    "checked_at": "2026-12-20T00:04:05.922011+00:00",
     "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+    "status": "published_squad",
+    "fixture_key": "South Africa Women|India Women|2026-12-19",
+    "checked_at": "2026-12-20T00:08:26.773072+00:00",
     "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated."
   },
   "official_playing_xi": {
@@ -537,8 +537,8 @@
   },
   "espncricinfo_direct_success_count": 0,
   "research_refresh": {
-    "refreshed_at": "2026-12-20T00:04:31.353954+00:00",
-    "target_match_key": "South Africa Women|India Women|2026-12-19"
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "refreshed_at": "2026-12-20T00:09:00.453614+00:00"
   },
   "espncricinfo_direct_version": 12,
   "ground_stats": {},
@@ -614,7 +614,7 @@
       "provider_version": 2
     }
   },
-  "fenstats_venue_checked_at": "2026-12-20T00:04:31.312011+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T00:09:00.402391+00:00",
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "cricket_australia_player_history_version": 2,
   "research_source_map": {},
