@@ -5577,11 +5577,11 @@
   "image_preview_delivery": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T14:26:22.516427+00:00",
+    "sent_at": "2026-12-20T15:05:51.145824+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 79,
     "payload_sha256": "d83e306da8d25f27719a8d5b2f01c3953cd04ec288cd63ffc6e15c753b1d2dce",
-    "workflow_run_id": "50637174215"
+    "workflow_run_id": "50641352817"
   },
   "tigzig_odi_records_added": 0,
   "cricket_australia_player_history_any_records": true,
