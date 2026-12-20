@@ -148,7 +148,7 @@ def main():
     set_confirmed_output(False)
     data=json.loads(DATA.read_text(encoding="utf-8"))
     match=data.get("target_match") or {}
-    match_id=str(match.get("cricbuzz_match_id") or os.getenv("CRICBUZZ_MATCH_ID","")).strip()
+    match_id=str(match.get("cricbuzz_match_id") or "").strip()
     if not re.fullmatch(r"\d{4,}",match_id):
         # The target fixture URL is authoritative fixture metadata; extract its
         # numeric Cricbuzz match ID when a separate ID field is absent.
