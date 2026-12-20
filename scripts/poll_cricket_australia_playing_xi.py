@@ -29,6 +29,11 @@ def get_json(url):
 def norm(value):
     return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
 
+def norm_team(value):
+    value=str(value or "").strip()
+    if re.search(r"\s+women$",value,flags=re.I): return norm(value)
+    return norm(re.sub(r"\s+men$","",value,flags=re.I))
+
 def walk(obj):
     if isinstance(obj,dict):
         yield obj
@@ -97,7 +102,7 @@ def collect_official_xi(payload, expected):
     }
     selected={}
     for team in expected:
-        hits=[players for source_name,players in names.items() if norm(source_name)==norm(team) and len(players)==11]
+        hits=[players for source_name,players in names.items() if norm_team(source_name)==norm_team(team) and len(players)==11]
         if len(hits)!=1: return None
         selected[team]=hits[0]
     if not toss_present(fixture,home,away): return None
@@ -135,7 +140,7 @@ def main():
     current=data.get("official_playing_xi") or {}
     if current.get("status")=="confirmed" and current.get("target_match_key")==key:
         prior=current.get("teams") or {}
-        if all({norm(x) for x in prior.get(team,[])}=={norm(x) for x in selected[team]} for team in expected):
+        if all({norm_team(x) for x in prior.get(team,[])}=={norm_team(x) for x in selected[team]} for team in expected):
             print("Previously verified first-party XI is unchanged.")
             return 0
     apply_confirmed_xi(data,expected,selected,source,announced)
