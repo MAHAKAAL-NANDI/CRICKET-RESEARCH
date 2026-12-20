@@ -262,7 +262,15 @@ def main():
     try:
         if not all(expected) or expected[0].casefold() == expected[1].casefold():
             raise RuntimeError("Target fixture team identity is incomplete.")
-        if match.get("ilt20_roster_urls") and match.get("ilt20_rosters"):
+        if match.get("ilt20_squad_source_url"):
+            article, source = _fetch_ilt20_squad_article(str(match["ilt20_squad_source_url"]))
+            players_a = _parse_ilt20_squad_article(article, expected[0])
+            players_b = _parse_ilt20_squad_article(article, expected[1])
+            if not players_a or not players_b:
+                raise RuntimeError("Official ILT20 Season 5 full-squads article did not yield both exact team lists.")
+            source_a = source_b = source
+            source_name = "Official DP World ILT20 Season 5 full-squads article"
+        elif match.get("ilt20_roster_urls") and match.get("ilt20_rosters"):
             roster_urls = match.get("ilt20_roster_urls") or []
             if len(roster_urls) != 2:
                 raise RuntimeError("Both official ILT20 team roster URLs are required.")
@@ -274,14 +282,6 @@ def main():
             source_a, source_b = str(roster_urls[0]), str(roster_urls[1])
             source = "https://www.ilt20.ae/"
             source_name = "Official DP World ILT20 team roster pages"
-        elif match.get("ilt20_squad_source_url"):
-            article, source = _fetch_ilt20_squad_article(str(match["ilt20_squad_source_url"]))
-            players_a = _parse_ilt20_squad_article(article, expected[0])
-            players_b = _parse_ilt20_squad_article(article, expected[1])
-            if not players_a or not players_b:
-                raise RuntimeError("Official ILT20 Season 5 full-squads article did not yield both exact team lists.")
-            source_a = source_b = source
-            source_name = "Official DP World ILT20 Season 5 full-squads article"
         elif match.get("ilt20_roster_urls"):
             roster_urls = match.get("ilt20_roster_urls") or []
             if len(roster_urls) != 2:
