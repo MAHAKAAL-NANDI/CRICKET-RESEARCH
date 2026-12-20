@@ -1,8 +1,8 @@
 {
-  "cricket_australia_player_history_target_key": "South Africa Women|India Women|2026-12-19",
-  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "team_last_5_checked_at": "2026-12-20T00:08:55.721924+00:00",
-  "venue_last_10_source": null,
+  "prematch_alert": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "status": "pending"
+  },
   "teams": [
     {
       "name": "South Africa Women",
@@ -219,7 +219,7 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-20T00:08:26.773043+00:00"
+      "squad_checked_at": "2026-12-20T00:10:00.939143+00:00"
     },
     {
       "name": "India Women",
@@ -451,16 +451,11 @@
         }
       ],
       "squad_source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-      "squad_checked_at": "2026-12-20T00:08:26.773059+00:00"
+      "squad_checked_at": "2026-12-20T00:10:00.939158+00:00"
     }
   ],
-  "squad_source": {
-    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-    "status": "published_squad",
-    "fixture_key": "South Africa Women|India Women|2026-12-19",
-    "checked_at": "2026-12-20T00:08:26.773072+00:00",
-    "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated."
-  },
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "cricsheet_history_version": 7,
   "official_playing_xi": {
     "status": "unconfirmed",
     "target_match_key": "South Africa Women|India Women|2026-12-19",
@@ -471,34 +466,46 @@
     },
     "retrieval_provider": "Awaiting official XI announcement"
   },
-  "espncricinfo_direct_failures": {
-    "Anneke Bosch": "HTTP Error 403: Forbidden",
-    "Laura Wolvaardt": "HTTP Error 403: Forbidden",
-    "Alexandra Candler": "HTTP Error 403: Forbidden",
-    "Tazmin Brits": "HTTP Error 403: Forbidden",
-    "Nadine de Klerk": "HTTP Error 403: Forbidden",
-    "Ayabonga Khaka": "HTTP Error 403: Forbidden",
-    "Marizanne Kapp": "HTTP Error 403: Forbidden",
-    "Annerie Dercksen": "HTTP Error 403: Forbidden",
-    "Nonkululeko Mlaba": "HTTP Error 403: Forbidden",
-    "Karabo Meso": "HTTP Error 403: Forbidden",
-    "Sinalo Jafta": "HTTP Error 403: Forbidden",
-    "Tumi Sekhukhune": "HTTP Error 403: Forbidden",
-    "Nondumiso Shangase": "HTTP Error 403: Forbidden",
-    "Caitlin Wyngaard": "HTTP Error 403: Forbidden",
-    "Harmanpreet Kaur": "HTTP Error 403: Forbidden",
-    "Smriti Mandhana": "HTTP Error 403: Forbidden",
-    "Richa Ghosh": "HTTP Error 403: Forbidden",
-    "Harleen Deol": "HTTP Error 403: Forbidden",
-    "Jemimah Rodrigues": "HTTP Error 403: Forbidden",
-    "Yastika Bhatia": "HTTP Error 403: Forbidden",
-    "Deepti Sharma": "HTTP Error 403: Forbidden",
-    "Kranti Gaud": "HTTP Error 403: Forbidden",
-    "Nandni Sharma": "HTTP Error 403: Forbidden",
-    "Sayali Satghare": "HTTP Error 403: Forbidden",
-    "Jintimani Kalita": "HTTP Error 403: Forbidden",
-    "Prema Rawat": "HTTP Error 403: Forbidden",
-    "Sree Charani": "HTTP Error 403: Forbidden"
+  "tigzig_odi_version": 1,
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  },
+  "same_ground_last_5": {
+    "verified": false,
+    "matches": [],
+    "by_team": {
+      "South Africa Women": [],
+      "India Women": []
+    }
+  },
+  "cricket_australia_player_history_target_key": "South Africa Women|India Women|2026-12-19",
+  "espncricinfo_direct_success_count": 0,
+  "cricket_australia_player_history_version": 2,
+  "target_match": {
+    "team_1": "South Africa Women",
+    "team_2": "India Women",
+    "date": "2026-12-19",
+    "time": "17:30 IST",
+    "venue": "YesPlay Newlands, Cape Town, South Africa",
+    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
+    "format": "ODI",
+    "cricbuzz_match_id": "169760",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
+      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
+      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
+    ]
+  },
+  "tigzig_odi_records_added": 0,
+  "report_delivery": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "sent_at": "2026-12-19T12:42:36.403816+00:00",
+    "status": "telegram_confirmed"
   },
   "live_state": {
     "dismissed_players": [
@@ -524,59 +531,19 @@
     "last_updated": "2026-12-19T16:05:32.070573+00:00",
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
-  "fenstats_venue_version": 3,
-  "tigzig_odi_version": 1,
-  "cricsheet_archives_checked": 2,
-  "same_ground_last_5": {
-    "verified": false,
-    "matches": [],
-    "by_team": {
-      "South Africa Women": [],
-      "India Women": []
-    }
-  },
-  "espncricinfo_direct_success_count": 0,
   "research_refresh": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "refreshed_at": "2026-12-20T00:09:00.453614+00:00"
+    "refreshed_at": "2026-12-20T00:10:26.252349+00:00"
   },
-  "espncricinfo_direct_version": 12,
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "ground_stats": {},
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
-  "target_match": {
-    "team_1": "South Africa Women",
-    "team_2": "India Women",
-    "date": "2026-12-19",
-    "time": "17:30 IST",
-    "venue": "YesPlay Newlands, Cape Town, South Africa",
-    "competition": "India Women tour of South Africa 2026/27 — 2nd ODI (ICC Women's Championship)",
-    "format": "ODI",
-    "cricbuzz_match_id": "169760",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/169760/rsaw-vs-indw-2nd-odi-india-women-tour-of-south-africa-2026",
-      "https://www.bcci.tv/matches/ecede63e-e10c-4dbe-b33a-638312675f61/south-africa-women-vs-india-women/match-details",
-      "https://www.icc-cricket.com/tournaments/icc-womens-championship/matches"
-    ]
-  },
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "tigzig_odi_records_added": 0,
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
-  },
+  "cricket_australia_player_history_checked_at": "2026-12-19T23:45:51.873468+00:00",
+  "fenstats_venue_version": 3,
   "h2h_last_5": [],
+  "fenstats_venue_status": "unavailable",
+  "espncricinfo_direct_version": 12,
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "cricsheet_history_checked_at": "2026-12-19T21:43:50.055223+00:00",
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
     "team_2": "Sydney Sixers",
@@ -592,34 +559,15 @@
     ],
     "cricbuzz_series_id": 12048
   },
+  "venue_last_10_matches": [],
   "player_history_sources": {},
-  "cricket_australia_player_history_checked_at": "2026-12-19T23:45:51.873468+00:00",
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-19T23:45:51.873468+00:00",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 198,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    }
+  "squad_source": {
+    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+    "status": "published_match_squads",
+    "checked_at": "2026-12-20T00:10:00.939165+00:00",
+    "fixture_key": "South Africa Women|India Women|2026-12-19",
+    "note": "Published tournament squads; not official playing XI. XI confirmation remains separately gated."
   },
-  "fenstats_venue_checked_at": "2026-12-20T00:09:00.402391+00:00",
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "cricket_australia_player_history_version": 2,
-  "research_source_map": {},
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
-  "cricsheet_history_version": 7,
   "team_last_5": {
     "South Africa Women": [
       {
@@ -736,18 +684,70 @@
       }
     ]
   },
-  "report_delivery": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "sent_at": "2026-12-19T12:42:36.403816+00:00",
-    "status": "telegram_confirmed"
+  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
+  "research_source_map": {},
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "cricsheet_history_checked_at": "2026-12-19T21:43:50.055223+00:00",
-  "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "status": "pending"
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-19T23:45:51.873468+00:00",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 198,
+      "scorecards_failed": 0,
+      "provider_version": 2
+    }
   },
-  "venue_last_10_matches": [],
-  "fenstats_venue_status": "unavailable",
+  "espncricinfo_direct_failures": {
+    "Anneke Bosch": "HTTP Error 403: Forbidden",
+    "Laura Wolvaardt": "HTTP Error 403: Forbidden",
+    "Alexandra Candler": "HTTP Error 403: Forbidden",
+    "Tazmin Brits": "HTTP Error 403: Forbidden",
+    "Nadine de Klerk": "HTTP Error 403: Forbidden",
+    "Ayabonga Khaka": "HTTP Error 403: Forbidden",
+    "Marizanne Kapp": "HTTP Error 403: Forbidden",
+    "Annerie Dercksen": "HTTP Error 403: Forbidden",
+    "Nonkululeko Mlaba": "HTTP Error 403: Forbidden",
+    "Karabo Meso": "HTTP Error 403: Forbidden",
+    "Sinalo Jafta": "HTTP Error 403: Forbidden",
+    "Tumi Sekhukhune": "HTTP Error 403: Forbidden",
+    "Nondumiso Shangase": "HTTP Error 403: Forbidden",
+    "Caitlin Wyngaard": "HTTP Error 403: Forbidden",
+    "Harmanpreet Kaur": "HTTP Error 403: Forbidden",
+    "Smriti Mandhana": "HTTP Error 403: Forbidden",
+    "Richa Ghosh": "HTTP Error 403: Forbidden",
+    "Harleen Deol": "HTTP Error 403: Forbidden",
+    "Jemimah Rodrigues": "HTTP Error 403: Forbidden",
+    "Yastika Bhatia": "HTTP Error 403: Forbidden",
+    "Deepti Sharma": "HTTP Error 403: Forbidden",
+    "Kranti Gaud": "HTTP Error 403: Forbidden",
+    "Nandni Sharma": "HTTP Error 403: Forbidden",
+    "Sayali Satghare": "HTTP Error 403: Forbidden",
+    "Jintimani Kalita": "HTTP Error 403: Forbidden",
+    "Prema Rawat": "HTTP Error 403: Forbidden",
+    "Sree Charani": "HTTP Error 403: Forbidden"
+  },
+  "fenstats_venue_checked_at": "2026-12-20T00:10:26.202796+00:00",
+  "cricsheet_archives_checked": 2,
+  "team_last_5_checked_at": "2026-12-20T00:10:22.446518+00:00",
+  "venue_last_10_source": null,
+  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "same_ground_last_5_source": null
 }
