@@ -69,7 +69,7 @@ def parse_page(html):
 
 
 def parse_match_date(text, now):
-    match = re.search(r"Match starts at\\s+([A-Z][a-z]{2}\\s+\\d{1,2}),\\s*(\\d{1,2}:\\d{2})\\s*GMT", text)
+    match = re.search(r"Match starts at\s+([A-Z][a-z]{2}\s+\d{1,2}),\s*(\d{1,2}:\d{2})\s*GMT", text)
     if not match:
         raise RuntimeError("Match centre does not expose a verifiable GMT kickoff timestamp.")
     month_day, clock = match.groups()
@@ -86,7 +86,7 @@ def parse_match_date(text, now):
 
 
 def parse_squads(text, team_names):
-    marker = re.search(r"Squads\\s*:", text, re.IGNORECASE)
+    marker = re.search(r"Squads\s*:", text, re.IGNORECASE)
     if not marker:
         raise RuntimeError("Match centre has not published a squads section.")
     section = text[marker.end():]
@@ -94,8 +94,8 @@ def parse_squads(text, team_names):
     result = []
     for team_name in team_names:
         escaped = re.escape(team_name)
-        found = re.search(escaped + r"\\s+Squad\\s*:\\s*(.*?)(?=\\s+" +
-                          r"(?:[A-Z][A-Za-z .&'()-]+)\\s+Squad\\s*:|$)", section, re.IGNORECASE)
+        found = re.search(escaped + r"\s+Squad\s*:\s*(.*?)(?=\s+" +
+                          r"(?:[A-Z][A-Za-z .&'()-]+)\s+Squad\s*:|$)", section, re.IGNORECASE)
         if not found:
             raise RuntimeError("No published squad found for " + team_name + ".")
         names = [part.strip(" .") for part in found.group(1).split(",") if part.strip(" .")]
@@ -127,7 +127,7 @@ def main():
         else:
             url = BASE + (href if href.startswith("/") else "/" + href)
         # Skip duplicate links and cards without a canonical Cricbuzz match-centre URL.
-        if not re.search(r"/live-cricket-scores/\\d+/", url):
+        if not re.search(r"/live-cricket-scores/\d+/", url):
             continue
         candidates.append((title, url))
     if not candidates:
@@ -145,7 +145,7 @@ def main():
         kickoff = parse_match_date(detail_text, now)
         if kickoff <= now:
             continue
-        teams = re.split(r"\\s+vs\\s+", title.split(",")[0], maxsplit=1, flags=re.IGNORECASE)
+        teams = re.split(r"\s+vs\s+", title.split(",")[0], maxsplit=1, flags=re.IGNORECASE)
         if len(teams) != 2 or not all(team.strip() for team in teams):
             continue
         teams = [team.strip() for team in teams]
@@ -160,7 +160,7 @@ def main():
         raise RuntimeError("No future fixture with a verifiable kickoff and two published squads was found; refusing stale-data fallback.")
 
     kickoff, title, source_url, detail_text, team_names, squads = min(verified, key=lambda row: row[0])
-    venue_match = re.search(r"Venue:\\s*(.*?)(?:\\s+Date & Time:|\\s+Start Time|$)", detail_text)
+    venue_match = re.search(r"Venue:\s*(.*?)(?:\s+Date & Time:|\s+Start Time|$)", detail_text)
     venue = venue_match.group(1).strip() if venue_match else "Venue not published"
     competition = title.split(",")[-1].strip() if "," in title else "Competition not published"
     local_kickoff = kickoff.astimezone(ZoneInfo("Asia/Kolkata"))
@@ -197,7 +197,7 @@ def main():
         "checked_at": now.isoformat(),
         "note": "Cricbuzz match-centre published squads; not official playing XI. XI confirmation remains separately gated."
     }
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Selected next fixture: " + " vs ".join(team_names) + " on " + match_date)
     print("Verified published squad sizes: " + ", ".join(str(len(team)) for team in squads))
     print("Official XI remains unconfirmed until independently verified.")
