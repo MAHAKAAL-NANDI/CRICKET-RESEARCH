@@ -63,12 +63,18 @@ def validate(require_official_xi=True):
         squad=data.get("squad_source") or {}
         fixture_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
         source=str(squad.get("source") or "")
-        ilt20_source=str(match.get("ilt20_squad_source_url") or "")
-        valid_source=source.startswith("https://www.cricket.com.au/") or (
+        roster_urls=match.get("ilt20_roster_urls") or []
+        roster_map=match.get("ilt20_rosters") or {}
+        valid_ilt20_roster=(
             "ilt20" in str(match.get("competition") or "").casefold()
-            and source.startswith("https://www.ilt20.ae/news/")
-            and source==ilt20_source
+            and source=="https://www.ilt20.ae/"
+            and "season roster" in str(squad.get("source_name") or "").casefold()
+            and len(roster_urls)==2
+            and all(str(url).startswith("https://www.ilt20.ae/team/") for url in roster_urls)
+            and str(match.get("roster_checked_at_utc") or "").strip()
+            and all(11 <= len(roster_map.get(team) or []) <= 30 for team in (match.get("team_1"),match.get("team_2")))
         )
+        valid_source=source.startswith("https://www.cricket.com.au/") or valid_ilt20_roster
         if squad.get("fixture_key")!=fixture_key or squad.get("status") not in ("published_squad","published_match_squads") or not valid_source:
             raise SystemExit("Squad preview blocked: an exact-fixture first-party published squad source is required.")
     for team in teams:
