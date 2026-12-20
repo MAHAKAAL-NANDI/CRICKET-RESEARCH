@@ -165,6 +165,8 @@ def annotate_coverage(data, checked_at):
             player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
             player["history_checked_at"]=checked_at
             player["history_sources_checked"]=list(checked_sources)
+            player["history_search_complete"]=bool(checked_sources) and bool(data.get("cricket_australia_player_history_any_records"))
+            player["history_search_scope"]=str(data.get("cricket_australia_player_history_scope") or "")
 
 
 def main():
