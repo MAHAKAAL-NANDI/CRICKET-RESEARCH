@@ -73,8 +73,8 @@ NAMES_REGISTER_URL = "https://cricsheet.org/register/names.csv"
 MANUAL_ARCHIVE_ALIASES = {
     "shemaine campbelle": ("S Campbelle", "SA Campbelle"),
     "afy fletcher": ("A Fletcher", "ASS Fletcher"),
-    "nashra sundhu": ("N Sandhu", "N Sundhu"),
-    "sidra amin": ("S Amin", "S Ameen"),
+    "nashra sundhu": ("Nashra Sandhu", "N Sandhu", "N Sundhu"),
+    "sidra amin": ("Sidra Ameen", "S Amin", "S Ameen"),
 }
 
 
@@ -454,7 +454,7 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = data.get("cricsheet_history_version") == 10 and data.get("cricsheet_history_target_key") == target_key
+    same_version = data.get("cricsheet_history_version") == 11 and data.get("cricsheet_history_target_key") == target_key
     if same_version and last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
@@ -559,7 +559,7 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 10
+    data["cricsheet_history_version"] = 11
     data["cricsheet_history_target_key"] = target_key
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
