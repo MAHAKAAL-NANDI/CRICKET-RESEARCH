@@ -79,15 +79,16 @@ def pill(x,y,w,h,s):
     col=GREEN if s=="W" else RED if s=="L" else "#778899"
     d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=5*SCALE,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
 def norm(s):return " ".join(str(s or "").casefold().split())
+def norm_team(s):return re.sub(r"\\s+(?:men|women)$","",norm(s),flags=re.I)
 def win(result,team):
     r=str(result or "")
-    if " won" in r:return "W" if norm(r.split(" won",1)[0]) in norm(team) else "L"
+    if " won" in r:return "W" if norm_team(r.split(" won",1)[0]) == norm_team(team) else "L"
     r=norm(r)
     return "W" if r in ("win","won","w") else "L" if r in ("loss","lost","l") else "D" if "draw" in r or "tie" in r else "—"
 def side(rec,team):
     t=str(rec.get("teams") or "").split(" vs "); sc=str(rec.get("score") or "").split(" vs ")
     if len(t)!=2 or len(sc)!=2:return "—","—","—"
-    i=0 if norm(team)==norm(t[0]) else 1
+    i=0 if norm_team(team)==norm_team(t[0]) else 1
     return sc[i],sc[1-i],t[1-i]
 def bats(p):
     q=p.get("batting") or {}
