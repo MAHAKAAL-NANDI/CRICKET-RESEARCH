@@ -23,7 +23,7 @@ BBL_COMPETITION_IDS = {"2026": ("4691",), "2027": ("4691",)}
 IST = ZoneInfo("Asia/Kolkata")
 
 def norm_team(value):
-    value = re.sub(r"\\s+men$", "", str(value or "").strip(), flags=re.I)
+    value = re.sub(r"\s+men$", "", str(value or "").strip(), flags=re.I)
     return re.sub(r"[^a-z0-9]+", "", value.casefold())
 
 FIXTURE_SCOPED_KEYS = (
