@@ -97,12 +97,17 @@ def parse_squads(text, team_names):
         if not found:
             raise RuntimeError("No published squad found for " + team_name + ".")
         end = len(section)
-        for next_team in team_names[index + 1:]:
+        # Match-centre pages can repeat the first team's squad block after
+        # the second team's block. Bound each squad at the next occurrence of
+        # either fixture team's squad heading, regardless of team order.
+        for next_team in team_names:
+            if next_team.casefold() == team_name.casefold():
+                continue
             next_found = re.search(re.escape(next_team) + r"\s+Squad\s*:\s*",
                                    section[found.end():], re.IGNORECASE)
             if next_found:
-                end = found.end() + next_found.start()
-                break
+                candidate_end = found.end() + next_found.start()
+                end = min(end, candidate_end)
         names = [part.strip(" .") for part in section[found.end():end].split(",") if part.strip(" .")]
         clean = []
         seen = set()
