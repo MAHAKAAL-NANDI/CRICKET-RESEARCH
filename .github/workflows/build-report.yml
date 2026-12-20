@@ -30,6 +30,7 @@ on:
       - "scripts/select_next_fixture.py"
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_cricket_australia_histories.py"
+      - "scripts/fetch_cricket_australia_venue.py"
       - "scripts/check_opencricket_api.py"
       - "scripts/persist_research_data.py"
       - "scripts/report_spec.py"
@@ -207,6 +208,10 @@ jobs:
           if ! python scripts/fetch_cricket_australia_histories.py; then
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
+      - name: Collect exact-ground last ten from official Cricket Australia scorecards
+        if: steps.refresh.outputs.refresh == 'true'
+        continue-on-error: true
+        run: python scripts/fetch_cricket_australia_venue.py
       - name: Supplement exact-ground last ten from FenStats
         if: steps.refresh.outputs.refresh == 'true'
         run: |
