@@ -131,6 +131,8 @@ def validate(require_official_xi=True):
             # A player may have fewer than 10 verified appearances in the checked
             # sources. Missing slots render as N/R; they are never converted to 0.
     venue=data.get("venue_last_10_matches") or []
+    if match.get("cricket_australia_fixture_id") and data.get("venue_last_10_source") != "Cricket Australia official venue fixtures and scorecards":
+        raise SystemExit("Report blocked: current venue panel has not been refreshed from official Cricket Australia scorecards.")
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
     venue_keys=[]
@@ -179,6 +181,8 @@ def validate(require_official_xi=True):
         if venue_stats.get(field) is None:
             raise SystemExit("Report blocked: ground metric is missing: "+field+".")
     same=data.get("same_ground_last_5") or {}
+    if match.get("cricket_australia_fixture_id") and same.get("source") != "Cricket Australia official match-centre scorecards":
+        raise SystemExit("Report blocked: same-ground panel has not been refreshed from official Cricket Australia scorecards.")
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
     for record in (same.get("matches") or [])[:5]:
@@ -199,6 +203,8 @@ def validate(require_official_xi=True):
             if re.search(r"\s+(?:men|women)$",opponent,flags=re.I) and target_women!=opponent_women:
                 raise SystemExit("Report blocked: same-ground panel mixes men's and women's competitions.")
     h2h=data.get("h2h_last_5") or []
+    if match.get("cricket_australia_fixture_id") and data.get("h2h_last_5_source") != "Cricket Australia official team fixture feeds and scorecards":
+        raise SystemExit("Report blocked: exact-team H2H has not been refreshed from official Cricket Australia scorecards.")
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
     h2h_keys=[]
