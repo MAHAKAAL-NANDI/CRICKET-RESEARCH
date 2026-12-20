@@ -6,6 +6,7 @@ Unknown or incomplete fixture records are rejected; no static fallback is used.
 """
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -20,6 +21,10 @@ SCHEDULE_SOURCE = BASE + "/fixtures"
 # Official KFC BBL|16 season feed for 2026-27.
 BBL_COMPETITION_IDS = {"2026": ("4691",), "2027": ("4691",)}
 IST = ZoneInfo("Asia/Kolkata")
+
+def norm_team(value):
+    value = re.sub(r"\\s+men$", "", str(value or "").strip(), flags=re.I)
+    return re.sub(r"[^a-z0-9]+", "", value.casefold())
 
 FIXTURE_SCOPED_KEYS = (
     "teams", "published_squads", "team_last_5", "team_last_5_checked_at", "team_last_5_source",
