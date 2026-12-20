@@ -501,11 +501,11 @@
   "image_preview_delivery": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T17:12:15.858647+00:00",
+    "sent_at": "2026-12-20T17:13:42.856052+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 81,
-    "payload_sha256": "73bd5c69b2892b03f742739fb1c8fccd2c3fe4a3e6a9d1d71a33b7053688be6f",
-    "workflow_run_id": "50654816078"
+    "payload_sha256": "fa8beefd0aa27fe9add5c054bbbf967902eaaf69a24060bcd8cc82f358bfee27",
+    "workflow_run_id": "50655075506"
   },
   "tigzig_odi_checked_at": "2026-12-20T17:13:27.040057+00:00",
   "fenstats_venue_checked_at": "2026-12-20T17:13:27.163246+00:00",
