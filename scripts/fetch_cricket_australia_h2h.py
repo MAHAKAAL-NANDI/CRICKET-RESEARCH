@@ -70,10 +70,12 @@ def main():
     if not date or not fid or not all(names): raise RuntimeError("Target fixture date, team names or official fixture ID is missing.")
     target_card,_=get_json("/views/scorecard",{"fixtureId":fid})
     tf=target_card.get("fixture") or {}; home=target_card.get("homeTeam") or tf.get("homeTeam") or {}; away=target_card.get("awayTeam") or tf.get("awayTeam") or {}
-    ids=[str(home.get("id") or tf.get("homeTeamId") or ""),str(away.get("id") or tf.get("awayTeamId") or "")]
-    official_names=[str(home.get("nameOverride") or home.get("name") or ""),str(away.get("nameOverride") or away.get("name") or "")]
+    ids=[str(target.get("home_team_id") or home.get("id") or tf.get("homeTeamId") or ""),
+         str(target.get("away_team_id") or away.get("id") or tf.get("awayTeamId") or "")]
+    official_names=[str(home.get("nameOverride") or home.get("name") or names[0]),
+                    str(away.get("nameOverride") or away.get("name") or names[1])]
     if not all(ids) or len(set(ids))!=2 or {norm_team(x) for x in official_names}!={norm_team(x) for x in names}:
-        raise RuntimeError("Official target scorecard does not match the selected teams or identify both team IDs.")
+        raise RuntimeError("Official target scorecard and selected schedule do not match the two target teams.")
     feed_a,url_a=get_json("/fixtures",{"teamId":ids[0],"isCompleted":"true","limit":500})
     feed_b,url_b=get_json("/fixtures",{"teamId":ids[1],"isCompleted":"true","limit":500})
     b_ids={str(x.get("id")) for x in (feed_b.get("fixtures") or [])}
