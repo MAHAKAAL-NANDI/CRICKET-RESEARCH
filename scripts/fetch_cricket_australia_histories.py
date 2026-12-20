@@ -239,7 +239,7 @@ def main():
             fmt=str(row.get("gameType") or "")
             if fid and day and day<target_date and row.get("isCompleted") is True and "women" not in tour.casefold() and "big bash" in tour.casefold() and "t20" in fmt.casefold():
                 fixtures[fid]=row
-    fixtures=dict(sorted(fixtures.items(),key=lambda item:str(item[1].get("startDateTime") or ""),reverse=True)[:250])
+    fixtures=dict(sorted(fixtures.items(),key=lambda item:str(item[1].get("startDateTime") or ""),reverse=True)[:120])
     if not fixtures: raise SystemExit("No completed men's Big Bash scorecards before target date.")
     found={k:[] for k in wanted}; failures=[]
     def fetch(f):
