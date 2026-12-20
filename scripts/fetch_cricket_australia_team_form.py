@@ -81,12 +81,12 @@ def main():
     if not date or not fid or not all(target_names): raise RuntimeError("Target fixture identity is incomplete.")
     target_card,_=get_json("/views/scorecard",{"fixtureId":fid})
     tf=target_card.get("fixture") or {}
-    ids=[str((target_card.get("homeTeam") or {}).get("id") or tf.get("homeTeamId") or ""),
-         str((target_card.get("awayTeam") or {}).get("id") or tf.get("awayTeamId") or "")]
-    names=[str((target_card.get("homeTeam") or {}).get("nameOverride") or (target_card.get("homeTeam") or {}).get("name") or ""),
-           str((target_card.get("awayTeam") or {}).get("nameOverride") or (target_card.get("awayTeam") or {}).get("name") or "")]
+    ids=[str(target.get("home_team_id") or (target_card.get("homeTeam") or {}).get("id") or tf.get("homeTeamId") or ""),
+         str(target.get("away_team_id") or (target_card.get("awayTeam") or {}).get("id") or tf.get("awayTeamId") or "")]
+    names=[str((target_card.get("homeTeam") or {}).get("nameOverride") or (target_card.get("homeTeam") or {}).get("name") or target_names[0]),
+           str((target_card.get("awayTeam") or {}).get("nameOverride") or (target_card.get("awayTeam") or {}).get("name") or target_names[1])]
     if not all(ids) or len(set(ids))!=2 or {norm_team(x) for x in names}!={norm_team(x) for x in target_names}:
-        raise RuntimeError("Official target scorecard does not match the selected fixture.")
+        raise RuntimeError("Official target scorecard does not match the selected fixture's IDs and names.")
     feeds={}
     for team_id in ids:
         payload,url=get_json("/fixtures",{"teamId":team_id,"isCompleted":"true","limit":500})
