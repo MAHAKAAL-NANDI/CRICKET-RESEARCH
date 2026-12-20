@@ -36,7 +36,8 @@ NON_BOWLER_WICKETS = {
 
 def norm(value):
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(value or ""))
-    return " ".join(value.casefold().split())
+    value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", value.casefold().strip())
+    return " ".join(value.split())
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
@@ -197,8 +198,8 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     venue_key=norm(venue)
     if not target_venue_key or (target_venue_key not in venue_key and venue_key not in target_venue_key):
         return None
-    if not is_t20_match(info):
-        return None
+    # Venue form is all-format: the panel is the ten latest matches at the
+    # ground by any teams, not only matches in the target format.
     teams = info.get("teams") or []
     if len(teams) != 2:
         return None
@@ -438,20 +439,20 @@ def main():
             rows = []
             for item in sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True):
                 sides = str(item.get("teams") or "").split(" vs ")
-                if len(sides) != 2 or team.casefold() not in [s.casefold() for s in sides]:
+                if len(sides) != 2 or norm(team) not in [norm(s) for s in sides]:
                     continue
-                opponent = sides[1] if sides[0].casefold() == team.casefold() else sides[0]
+                opponent = sides[1] if norm(sides[0]) == norm(team) else sides[0]
                 winner = str(item.get("result") or "").split(" won")[0]
-                result = "Won" if winner and team.casefold() in winner.casefold() else ("Lost" if winner else item.get("result"))
+                result = "Won" if winner and norm(team) in norm(winner) else ("Lost" if winner else item.get("result"))
                 scores = str(item.get("score") or "").split(" vs ")
-                own = scores[0] if sides[0].casefold() == team.casefold() and scores else (scores[1] if len(scores) > 1 else "")
-                opp = scores[1] if sides[0].casefold() == team.casefold() and len(scores) > 1 else (scores[0] if scores else "")
+                own = scores[0] if norm(sides[0]) == norm(team) and scores else (scores[1] if len(scores) > 1 else "")
+                opp = scores[1] if norm(sides[0]) == norm(team) and len(scores) > 1 else (scores[0] if scores else "")
                 rows.append({"date": item.get("date"), "opponent": opponent, "score": own,
                              "opponent_score": opp, "result": result, "source": item.get("source")})
                 if len(rows) == 5:
                     break
             by_team[team] = rows
-        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground " + TARGET_FORMAT + " ball-by-ball archives",
+        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground all-format ball-by-ball archives",
                                       "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
