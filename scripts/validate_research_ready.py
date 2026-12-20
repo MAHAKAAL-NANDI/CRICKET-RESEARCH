@@ -26,8 +26,11 @@ def main():
     xi_verified, xi_reason = validate_official_xi(data)
     if not xi_verified:
         raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
-    target_format=str((data.get("target_match") or {}).get("format") or "T20").upper()
-    accepted_formats={"ODI","WODI"} if target_format in {"ODI","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
+    target_match=data.get("target_match") or {}
+    target_format=str(target_match.get("format") or "T20").upper()
+    target_gender="female" if "women" in str(target_match.get("team_1") or "").casefold() else "male"
+    accepted_formats={"ODI","T20","T20I","TEST","WODI","WTEST"} if target_gender=="female" else {"ODI","T20","T20I","TEST"}
+    target_format_aliases={"ODI","WODI"} if target_format in {"ODI","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
     xi=data.get("official_playing_xi") or {}
     xi_teams=xi.get("teams") or {}
     teams=data.get("teams",[])
@@ -66,7 +69,7 @@ def main():
                 raise SystemExit(f"Report blocked: {player['name']} has 10 records but an inconsistent history status.")
             records=player.get("recent_matches") or []
             if len(records)!=required:
-                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced T20 records; {required} are required by the player-history target.")
+                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced recent records; {required} are required by the player-history target.")
             seen_ids=set()
             for idx,record in enumerate(records):
                 match_id=str(record.get("match_id") or "").strip()
@@ -75,7 +78,9 @@ def main():
                 if not match_id or not record.get("date") or not source or not str(source).startswith("https://"):
                     raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
                 if record_format not in accepted_formats:
-                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" is "+(record_format or "unlabelled")+", not an accepted "+target_format+" record.")
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has unsupported format "+(record_format or "unlabelled")+".")
+                if record_format not in target_format_aliases and str(record.get("gender") or "").casefold() != target_gender:
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has no verified "+target_gender+" gender tag for cross-format history.")
                 if match_id in seen_ids:
                     raise SystemExit(f"Report blocked: {player['name']} has duplicate match ID {match_id}.")
                 seen_ids.add(match_id)
