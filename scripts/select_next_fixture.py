@@ -175,34 +175,33 @@ def load_manual_target(now):
 
 def main():
     now = datetime.now(timezone.utc)
-    manual = load_manual_target(now)
-    if manual:
-        selected = manual
-    else:
+    selected = load_manual_target(now)
+    if selected is None:
         all_candidates = {}
-    feed_urls = []
-    for year in (now.year, now.year + 1):
-        payload, url = fetch_json("/fixtures", {"year": year, "isCompleted": "false", "limit": 500})
-        feed_urls.append(url)
-        for start, row in candidates_from_feed(payload, now):
-            all_candidates[str(row["id"])] = (start, row)
-        for competition_id in BBL_COMPETITION_IDS.get(str(year), ()):
-            payload, url = fetch_json("/fixtures", {
-                "competitionId": competition_id, "isCompleted": "false", "limit": 500
-            })
+        feed_urls = []
+        for year in (now.year, now.year + 1):
+            payload, url = fetch_json("/fixtures", {"year": year, "isCompleted": "false", "limit": 500})
             feed_urls.append(url)
-            for start, row in candidates_from_feed(payload, now):
-                all_candidates[str(row["id"])] = (start, row)
-    combined = {"fixtures": [item[1] for item in sorted(all_candidates.values(), key=lambda x: x[0])]}
-    if not combined["fixtures"]:
-        raise RuntimeError("Official Cricket Australia feed returned no future fixtures.")
+            for start_time, row in candidates_from_feed(payload, now):
+                all_candidates[str(row["id"])] = (start_time, row)
+            for competition_id in BBL_COMPETITION_IDS.get(str(year), ()):
+                payload, url = fetch_json("/fixtures", {
+                    "competitionId": competition_id, "isCompleted": "false", "limit": 500
+                })
+                feed_urls.append(url)
+                for start_time, row in candidates_from_feed(payload, now):
+                    all_candidates[str(row["id"])] = (start_time, row)
+        combined = {"fixtures": [item[1] for item in sorted(all_candidates.values(), key=lambda x: x[0])]}
+        if not combined["fixtures"]:
+            raise RuntimeError("Official Cricket Australia feed returned no future fixtures.")
 
-    def load_detail(fixture_id):
-        payload, _ = fetch_json("/views/scorecard", {"fixtureId": fixture_id})
-        return payload
+        def load_detail(fixture_id):
+            payload, _ = fetch_json("/views/scorecard", {"fixtureId": fixture_id})
+            return payload
 
         selected = choose_fixture(combined, now, load_detail)
         selected["sources"][0:1] = feed_urls
+
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     previous = data.get("target_match") or {}
     previous_key = "|".join(str(previous.get(k) or "") for k in ("team_1", "team_2", "date"))
@@ -223,11 +222,11 @@ def main():
     }
     DATA.parent.mkdir(parents=True, exist_ok=True)
     temporary = DATA.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     temporary.replace(DATA)
     print("Selected next future fixture: " + selected["team_1"] + " v " + selected["team_2"])
     print("Start: " + selected["date"] + " " + selected["time"] + " (" + selected["start_utc"] + ")")
-    print("Source: " + "; ".join(feed_urls))
+    print("Source: " + "; ".join(selected["sources"]))
 
 if __name__ == "__main__":
     try:
