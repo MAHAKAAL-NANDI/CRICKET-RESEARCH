@@ -309,7 +309,7 @@ def merge_records(existing, incoming):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    global TARGET_FORMAT, TARGET_GENDER
+    global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = str(target.get("format") or "T20").upper()
     TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
@@ -443,7 +443,7 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 7
+    data["cricsheet_history_version"] = 8
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
