@@ -460,6 +460,9 @@ jobs:
             echo "::error::Refusing to persist report delivery: event branch ($target_branch) does not match checkout ($checked_out_branch)."
             exit 1
           fi
-          git fetch origin "$target_branch"
-          git rebase "origin/$target_branch"
+          # Push the delivery receipt as a normal fast-forward update.
+          # Do not rebase here: rewriting/replaying repository history can
+          # conflict with legacy or unrelated root commits and is unnecessary.
+          # If another workflow updated the branch concurrently, let this push
+          # fail safely; the next run can reconcile the receipt.
           git push origin "HEAD:refs/heads/$target_branch"
