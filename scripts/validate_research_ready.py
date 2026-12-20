@@ -8,7 +8,7 @@ from pathlib import Path
 DATA=Path("data/research.json")
 
 def norm_team(value):
-    value=re.sub(r"\\s+(?:men|women)$","",str(value or ""),flags=re.I)
+    value=re.sub(r"\s+(?:men|women)$","",str(value or ""),flags=re.I)
     return " ".join(value.casefold().split())
 
 def venue_match_key(record):
