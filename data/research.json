@@ -100,7 +100,9 @@
     }
   },
   "selected_fixture": {
+    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
     "fixture_id": "40726",
+    "source": "Cricket Australia official match-centre fixtures feed",
     "source_urls": [
       "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
       "https://apiv2.cricket.com.au/web/fixtures?competitionId=4691&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -109,9 +111,7 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "source": "Cricket Australia official match-centre fixtures feed",
-    "checked_at": "2026-12-20T12:38:08.893597+00:00"
+    "checked_at": "2026-12-20T12:40:14.142580+00:00"
   },
   "cricsheet_history_checked_at": "2026-12-20T12:23:43.376148+00:00",
   "cricsheet_archives_checked": 1,
@@ -361,7 +361,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:38:09.403185+00:00"
+      "squad_checked_at": "2026-12-20T12:40:15.534619+00:00"
     },
     {
       "name": "Brisbane Heat Men",
@@ -606,7 +606,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:38:09.403211+00:00"
+      "squad_checked_at": "2026-12-20T12:40:15.534646+00:00"
     }
   ],
   "cricket_australia_h2h_scorecards_found": 21,
@@ -801,15 +801,15 @@
       }
     ]
   },
-  "cricket_australia_venue_checked_at": "2026-12-20T12:39:31.985255+00:00",
+  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
   "cricket_australia_player_history_fixtures_checked": 120,
   "squad_source": {
-    "source_name": "Cricket Australia official match preview",
-    "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated.",
-    "status": "published_match_squads",
     "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "source_name": "Cricket Australia official match preview",
+    "status": "published_match_squads",
     "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "checked_at": "2026-12-20T12:38:09.403455+00:00"
+    "checked_at": "2026-12-20T12:40:15.534672+00:00",
+    "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated."
   },
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
@@ -888,7 +888,7 @@
     "target_match_key": "South Africa Women|India Women|2026-12-19",
     "status": "pending"
   },
-  "cricket_australia_team_form_checked_at": "2026-12-20T12:38:46.189860+00:00",
+  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
   "cricket_australia_player_history_any_records": true,
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -906,20 +906,19 @@
     "cricbuzz_series_id": 12048
   },
   "target_match": {
-    "start_utc": "2026-12-21T08:15:00Z",
-    "time": "13:45 IST",
-    "schedule_source": "Cricket Australia official match-centre fixtures feed",
-    "schedule_source_scope": "Cricket Australia match-centre coverage; not a complete global cricket calendar",
-    "venue": "Junction Oval, Melbourne",
-    "away_team_id": 103,
-    "schedule_checked_at": "2026-12-20T12:38:08.893597+00:00",
-    "date": "2026-12-21",
-    "format": "T20",
-    "home_team_id": 108,
     "team_1": "Melbourne Stars Men",
-    "venue_id": 456,
     "team_2": "Brisbane Heat Men",
+    "date": "2026-12-21",
+    "time": "13:45 IST",
+    "start_utc": "2026-12-21T08:15:00Z",
+    "venue": "Junction Oval, Melbourne",
+    "venue_id": 456,
+    "home_team_id": 108,
+    "away_team_id": 103,
     "competition": "KFC BBL|16 — Match 8",
+    "format": "T20",
+    "cricket_australia_fixture_id": "40726",
+    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA:40726",
     "sources": [
       "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
       "https://apiv2.cricket.com.au/web/fixtures?competitionId=4691&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -928,8 +927,9 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "cricket_australia_fixture_id": "40726",
-    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA:40726"
+    "schedule_source": "Cricket Australia official match-centre fixtures feed",
+    "schedule_source_scope": "Cricket Australia match-centre coverage; not a complete global cricket calendar",
+    "schedule_checked_at": "2026-12-20T12:40:14.142580+00:00"
   },
   "ground_stats": {
     "venue_last_10": {
@@ -943,13 +943,13 @@
       "lowest_successful_defence": 55
     }
   },
-  "fenstats_venue_checked_at": "2026-12-20T12:39:33.103189+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T12:41:17.544725+00:00",
   "cricsheet_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|T20",
   "research_source_map": {},
   "cricket_australia_h2h_failures": [],
   "team_last_5_source": "Cricket Australia official team fixture feeds and scorecards",
   "cricket_australia_player_history_checked_at": "2026-12-20T12:36:44.920298+00:00",
-  "cricket_australia_h2h_checked_at": "2026-12-20T12:39:12.781358+00:00",
+  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
     "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
@@ -1090,11 +1090,11 @@
   ],
   "research_refresh": {
     "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|Junction Oval, Melbourne|T20||",
-    "refreshed_at": "2026-12-20T12:39:33.160541+00:00"
+    "refreshed_at": "2026-12-20T12:41:17.613452+00:00"
   },
   "cricket_australia_player_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricket_australia_player_history_version": 5,
-  "team_last_5_checked_at": "2026-12-20T12:38:37.546351+00:00",
+  "team_last_5_checked_at": "2026-12-20T12:40:51.300002+00:00",
   "venue_last_10_source": "Cricket Australia official venue fixtures and scorecards"
 }
