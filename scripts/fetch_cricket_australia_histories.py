@@ -156,10 +156,11 @@ def annotate_coverage(data, checked_at):
     if ca_fixtures > 0:
         checked_sources.append("Cricket Australia official scorecards")
     target=data.get("target_match") or {}
-    any_records=bool(data.get("cricket_australia_player_history_any_records")) or any(
+    any_records=any(
         bool((player.get("recent_matches") or []))
         for team in data.get("teams",[])[:2] for player in team.get("players",[])
     )
+    data["cricket_australia_player_history_any_records"]=any_records
     scope=str(data.get("cricket_australia_player_history_scope") or section.get("scope") or "")
     if not scope and ca_fixtures>0:
         gender="Women's" if "women" in str(target.get("team_1") or "").casefold() else "Men's"
@@ -185,7 +186,11 @@ def main():
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
-    if data.get("cricket_australia_player_history_version")==5 and last_key==target_key and last_check:
+    has_cached_player_records=any(
+        bool((player.get("recent_matches") or []))
+        for team in data.get("teams",[])[:2] for player in team.get("players",[])
+    )
+    if data.get("cricket_australia_player_history_version")==5 and last_key==target_key and last_check and has_cached_player_records:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
