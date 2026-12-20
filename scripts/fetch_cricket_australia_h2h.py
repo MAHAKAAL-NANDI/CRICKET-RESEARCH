@@ -30,6 +30,8 @@ def date_of(row):
 
 def parse_scorecard(row,card,target_date,target_ids,target_names):
     f=card.get("fixture") or {}; date=date_of(row) or date_of(f)
+    if str(f.get("id") or "") != str(row.get("id") or ""): return None
+    if card.get("dataSupport") and card["dataSupport"].get("isReliableData") is False: return None
     if not date or date>=target_date or row.get("isCompleted") is not True: return None
     if "t20" not in str(row.get("gameType") or f.get("gameType") or "").casefold(): return None
     home=card.get("homeTeam") or f.get("homeTeam") or {}; away=card.get("awayTeam") or f.get("awayTeam") or {}
