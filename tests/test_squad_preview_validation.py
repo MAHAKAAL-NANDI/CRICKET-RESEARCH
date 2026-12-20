@@ -14,10 +14,10 @@ SPEC.loader.exec_module(MODULE)
 class SquadPreviewValidationTests(unittest.TestCase):
     def sample(self):
         names = ["Team A", "Team B"]
-        key = "Team A|Team B|2026-12-20"
+        key = "Team A|Team B|2099-12-20"
         return {
             "target_match": {
-                "team_1": names[0], "team_2": names[1], "date": "2026-12-20",
+                "team_1": names[0], "team_2": names[1], "date": "2099-12-20", "time": "20:00 IST",
                 "ilt20_roster_urls": ["https://www.ilt20.ae/team/team-a/", "https://www.ilt20.ae/team/team-b/"]
             },
             "squad_source": {
@@ -40,7 +40,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
 
     def test_rejects_fixture_key_mismatch(self):
         data = self.sample()
-        data["squad_source"]["fixture_key"] = "Wrong|Fixture|2026-12-20"
+        data["squad_source"]["fixture_key"] = "Wrong|Fixture|2099-12-20"
         with self.assertRaises(SystemExit):
             self.validate(data)
 
