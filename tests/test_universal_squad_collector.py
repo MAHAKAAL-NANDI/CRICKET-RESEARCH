@@ -100,7 +100,7 @@ class UniversalSquadCollectorTests(unittest.TestCase):
                 "official_xi_team_a_players": [f"A_XI_{i}" for i in range(11)],
                 "official_xi_team_b_players": [f"B_XI_{i}" for i in range(11)],
                 "xi_announced_at_utc": "2027-01-10T10:00:00Z",
-                "source_url": "https://www.bcci.tv/fixtures/a-b",
+                "source_url": "https://www.cricbuzz.com/cricket-match-facts/12345/",
             }
             result = collect_fixture_squads(
                 fixture, [CricbuzzSquadAdapter(fetcher=lambda f: raw)], Path(tmp)
