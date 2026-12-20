@@ -29,6 +29,25 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertFalse(valid_announcement_timestamp("2027-01-01T00:00:00+00:00", now=datetime(2026,12,19,tzinfo=timezone.utc)))
         self.assertTrue(valid_announcement_timestamp("2026-12-19T10:00:00Z", now=datetime(2026,12,19,12,tzinfo=timezone.utc)))
 
+
+    def test_confirmed_xi_replaces_active_squad_but_preserves_history_and_snapshot(self):
+        from scripts.poll_cricbuzz_playing_xi import apply_confirmed_xi
+        data={
+            "target_match":{"team_1":"Team A","team_2":"Team B","date":"2026-12-19"},
+            "squad_source":{"fixture_key":"Team A|Team B|2026-12-19","status":"published_match_squads","source":"https://www.cricbuzz.com/squads/123","checked_at":"2026-12-19T08:00:00+00:00"},
+            "teams":[
+                {"name":"Team A","players":[{"name":f"A{i}","recent_matches":[{"match_id":str(i)}],"history_required_records":10} for i in range(1,13)]},
+                {"name":"Team B","players":[{"name":f"B{i}","recent_matches":[],"history_required_records":10} for i in range(1,13)]},
+            ],
+        }
+        selected={"Team A":[f"A{i}" for i in range(1,12)],"Team B":[f"B{i}" for i in range(1,12)]}
+        apply_confirmed_xi(data,["Team A","Team B"],selected,"https://www.cricbuzz.com/cricket-match-facts/123","2026-12-19T10:00:00+00:00")
+        self.assertEqual([len(t["players"]) for t in data["teams"]],[11,11])
+        self.assertEqual([p["name"] for p in data["teams"][0]["players"]],selected["Team A"])
+        self.assertEqual(data["teams"][0]["players"][0]["recent_matches"],[{"match_id":"1"}])
+        self.assertEqual(len(data["published_squad_snapshot"]["teams"][0]["players"]),12)
+        self.assertNotIn("A12",[p["name"] for p in data["teams"][0]["players"]])
+
     def test_requires_exactly_eleven_unique_players_and_exact_fixture(self):
         data=self.valid_data()
         self.assertTrue(validate_official_xi(data)[0])
