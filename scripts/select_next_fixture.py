@@ -99,7 +99,15 @@ def normalize_detail(fixture, detail, schedule_url):
                            (match.get("tour") or {}).get("name") or
                            match.get("competitionName") or "").strip()
     raw_game_type = str(match.get("gameType") or "").strip()
-    game_type = "T20" if "t20" in raw_game_type.casefold() else raw_game_type
+    folded_game_type = raw_game_type.casefold()
+    if "t20" in folded_game_type:
+        game_type = "T20"
+    elif "one-day" in folded_game_type or "odi" in folded_game_type:
+        game_type = "ODI"
+    elif "test" in folded_game_type:
+        game_type = "Test"
+    else:
+        game_type = raw_game_type
     if not (fixture_id and start and team_a and team_b and team_a.casefold() != team_b.casefold()
             and venue_name and competition_name and game_type):
         return None
