@@ -60,7 +60,7 @@ def payloads_from_html(html):
         if not text: continue
         candidates=[text]
         if not ("json" in kind.casefold() or "state" in script_id.casefold() or "data" in script_id.casefold()):
-            match=re.search(r"(?:__INITIAL_STATE__|__NEXT_DATA__|matchData|fixtureData)\\s*=\\s*(\\{.*?\\})\\s*;",text,re.S)
+            match=re.search(r"(?:__INITIAL_STATE__|__NEXT_DATA__|matchData|fixtureData)\s*=\s*(\{.*?\})\s*;",text,re.S)
             if match: candidates.append(match.group(1))
         for candidate in candidates:
             try:
