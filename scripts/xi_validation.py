@@ -4,8 +4,9 @@ from urllib.parse import urlparse
 import re
 
 ALLOWED_HOSTS = (
-    "cricbuzz.com",
-    "espncricinfo.com",
+    "windiescricket.com",
+    "pcb.com.pk",
+    "icc-cricket.com",
     "ilt20.ae",
     "gulfgiants.com",
     "dubaicapitals.com",
