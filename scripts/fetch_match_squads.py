@@ -90,6 +90,7 @@ def parse_squads(text, team_names):
     if not marker:
         raise RuntimeError("Match centre has not published a squads section.")
     section = text[marker.end():]
+    section = re.split(r"\\s+(?:FEATURED VIDEOS|LATEST NEWS|LATEST PHOTOS)\\b", section, maxsplit=1)[0]
     result = []
     for team_name in team_names:
         escaped = re.escape(team_name)
