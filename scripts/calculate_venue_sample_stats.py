@@ -58,6 +58,10 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    ground_stats=data.get("ground_stats") or {}
+    ground_stats["venue_last_10"]=metrics
+    data["ground_stats"]=ground_stats
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps(metrics, indent=2))
 
 
