@@ -7,6 +7,10 @@ from pathlib import Path
 
 DATA=Path("data/research.json")
 
+def norm_team(value):
+    value=re.sub(r"\\s+(?:men|women)$","",str(value or ""),flags=re.I)
+    return " ".join(value.casefold().split())
+
 def venue_match_key(record):
     """Stable fixture key across provider labels, IDs, and innings order."""
     date=str(record.get("date") or "")
@@ -124,6 +128,10 @@ def validate(require_official_xi=True):
     for record in venue[:10]:
         if not all(record.get(k) for k in ("date","teams","score","result","venue","source")):
             raise SystemExit("Report blocked: venue match record is missing a required sourced field.")
+        if norm_team(str(record.get("venue")).split(",")[0]) != norm_team(str(match.get("venue") or "").split(",")[0]):
+            raise SystemExit("Report blocked: venue last-ten sample includes a different ground.")
+        if not str(record.get("source") or "").startswith("https://"):
+            raise SystemExit("Report blocked: venue match record is missing HTTPS provenance.")
         key=venue_match_key(record)
         if key is None:
             raise SystemExit("Report blocked: venue scoreline cannot be parsed into two innings totals.")
@@ -155,9 +163,24 @@ def validate(require_official_xi=True):
         raise SystemExit("Report blocked: venue last-ten sample cannot calculate highest successful chase.")
     if not defence_values:
         raise SystemExit("Report blocked: venue last-ten sample cannot calculate lowest successful defence.")
+    venue_stats=((data.get("ground_stats") or {}).get("venue_last_10") or {})
+    if venue_stats.get("sample_count")!=10:
+        raise SystemExit("Report blocked: six ground metrics are not calculated from exactly ten verified venue matches.")
+    for field in ("average_first_innings","average_second_innings","highest_innings_score","lowest_innings_score","highest_successful_chase","lowest_successful_defence"):
+        if venue_stats.get(field) is None:
+            raise SystemExit("Report blocked: ground metric is missing: "+field+".")
     same=data.get("same_ground_last_5") or {}
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
+    for record in (same.get("matches") or [])[:5]:
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or not str(record.get("source") or "").startswith("https://"):
+            raise SystemExit("Report blocked: same-ground match record is missing required sourced fields.")
+    if not all(len((same.get("by_team") or {}).get(str(team.get("name") or ""),[]) or [])>=5 for team in teams):
+        raise SystemExit("Report blocked: each target team needs five verified same-ground records.")
+    for team in teams:
+        for record in (same.get("by_team") or {}).get(str(team.get("name") or ""),[])[:5]:
+            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")) or not str(record.get("source") or "").startswith("https://"):
+                raise SystemExit("Report blocked: same-ground team record is missing required sourced fields.")
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
@@ -167,9 +190,14 @@ def validate(require_official_xi=True):
         for part in str(record.get("score") or "").split(" vs "):
             match=re.match(r"\s*(\d+)",part)
             if match: score_nums.append(int(match.group(1)))
-        sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(record.get("teams") or "").split(" vs ")))
+        sides=tuple(sorted(norm_team(side) for side in str(record.get("teams") or "").split(" vs ")))
+        expected_sides=tuple(sorted(norm_team(match.get(k)) for k in ("team_1","team_2")))
         if len(score_nums)!=2 or len(sides)!=2 or not record.get("date"):
             raise SystemExit("Report blocked: H2H record score or team labels are unparseable.")
+        if sides!=expected_sides:
+            raise SystemExit("Report blocked: H2H sample contains a fixture not involving the exact target teams.")
+        if not str(record.get("source") or "").startswith("https://"):
+            raise SystemExit("Report blocked: H2H record is missing HTTPS provenance.")
         h2h_keys.append((str(record.get("date")),sides,tuple(sorted(score_nums))))
     if len(set(h2h_keys))<5:
         raise SystemExit("Report blocked: H2H last-five panel contains duplicate fixtures; five unique sourced meetings are required.")
