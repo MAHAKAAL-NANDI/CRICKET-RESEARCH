@@ -147,12 +147,12 @@
     ],
     "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "schedule_source_scope": "DP World ILT20 Season 5 final only",
-    "schedule_checked_at": "2026-12-20T13:09:55.299377+00:00"
+    "schedule_checked_at": "2026-12-20T13:11:19.946423+00:00"
   },
   "published_squads": {
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "source": "https://www.ilt20.ae/",
-    "checked_at": "2026-12-20T13:09:55.428752+00:00",
+    "checked_at": "2026-12-20T13:11:20.094881+00:00",
     "teams": {
       "Abu Dhabi Knight Riders": [
         "Andre Fletcher",
@@ -924,7 +924,7 @@
         }
       ],
       "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
-      "squad_checked_at": "2026-12-20T13:09:55.428620+00:00"
+      "squad_checked_at": "2026-12-20T13:11:20.094793+00:00"
     },
     {
       "name": "Gulf Giants",
@@ -1774,7 +1774,7 @@
         }
       ],
       "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
-      "squad_checked_at": "2026-12-20T13:09:55.428749+00:00"
+      "squad_checked_at": "2026-12-20T13:11:20.094878+00:00"
     }
   ],
   "h2h_last_5": [
@@ -1978,7 +1978,7 @@
     "source_name": "Official DP World ILT20 season roster pages",
     "status": "published_squad",
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
-    "checked_at": "2026-12-20T13:09:55.428755+00:00",
+    "checked_at": "2026-12-20T13:11:20.094884+00:00",
     "note": "Official season roster pages only; not a match-specific squad announcement or playing XI."
   },
   "venue_last_10_matches": [
@@ -2123,7 +2123,7 @@
       "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
       "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ],
-    "checked_at": "2026-12-20T13:09:55.299377+00:00"
+    "checked_at": "2026-12-20T13:11:19.946423+00:00"
   },
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricsheet_history_version": 8,
@@ -2260,7 +2260,7 @@
     "status": "pending"
   },
   "espncricinfo_direct_version": 12,
-  "h2h_last_5_checked_at": "2026-12-20T13:10:50.303544+00:00",
+  "h2h_last_5_checked_at": "2026-12-20T13:11:20.693902+00:00",
   "cricket_australia_h2h_scorecards_found": 21,
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
