@@ -147,83 +147,80 @@
     ],
     "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "schedule_source_scope": "DP World ILT20 Season 5 final only",
-    "schedule_checked_at": "2026-12-20T13:08:54.412661+00:00"
+    "schedule_checked_at": "2026-12-20T13:09:55.299377+00:00"
   },
   "published_squads": {
-    "checked_at": "2026-12-20T13:02:42.801475+00:00",
-    "source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "source": "https://www.ilt20.ae/",
+    "checked_at": "2026-12-20T13:09:55.428752+00:00",
     "teams": {
-      "Gulf Giants": [
-        "Akeal Hosein",
-        "Alick Athanaze",
-        "Alzarri Joseph",
-        "Awais Ahmed",
-        "Azmatullah Omarzai",
-        "Blessing Muzarabani",
-        "Curtis Campher",
-        "David Miller",
-        "David Wiese",
-        "Dhruv Parashar",
-        "Haider Razzaq",
-        "Heinrich Klaasen",
-        "Ibrahim Zadran",
-        "Imran Mir",
-        "Imtiaz Khan",
-        "Liam Livingstone",
-        "Matiullah Khan",
-        "Meet Bhavsar",
-        "Rahmanullah Gurbaz",
-        "Sagar Kalyan",
-        "Shamar Joseph",
-        "Shubham Ranjane",
-        "Tabraiz Shamsi",
-        "Wahidullah Zadran"
-      ],
       "Abu Dhabi Knight Riders": [
-        "Abdul Mannan Ali",
-        "Abdullah Tarakhail",
-        "Ajay Kumar",
-        "Alishan Sharafu",
-        "Amshi De Silva",
         "Andre Fletcher",
-        "Andre Russell",
-        "Arab Gul",
         "Colin Munro",
         "Finn Allen",
-        "Gulbadin Naib",
+        "Alishan Sharafu",
+        "Abdul Manan Ali",
+        "Arab Gul",
         "Ibrar Ahmad",
+        "Usman Tariq",
         "Jakeem Pollard",
-        "Jason Holder",
-        "Khalil Gurbaz",
-        "Lorcan Tucker",
-        "Matthew Tromp",
-        "Michael Pepper",
-        "Moeen Ali",
-        "Muhammad Rohid",
         "Qais Ahmad",
-        "Ravija Sandaruwan",
+        "Falak Noor",
+        "Lorcan Tucker",
+        "Michael Pepper",
+        "Usman Patel",
         "Sunil Narine",
-        "Tahir Zaman",
-        "Usman Tariq"
+        "Moeen Ali",
+        "Gulbadin Naib",
+        "Amshi De Silva",
+        "Abdullah Tarakhil",
+        "Matthew Tromp",
+        "Andre Russell",
+        "Jason Holder",
+        "Tahir Zaman"
+      ],
+      "Gulf Giants": [
+        "David Miller",
+        "Ibrahim Zadran",
+        "Rahmanullah Gurbaz",
+        "Imran Mir",
+        "Alzarri Joseph",
+        "Tabraiz Shamsi",
+        "Blessing Muzarabani",
+        "Matiullah Khan",
+        "Wahidullah Zadran",
+        "Imtiaz Khan",
+        "Akeal Hosein",
+        "Aftab Alam",
+        "Jayden Seales",
+        "Sagar Kalyan",
+        "Heinrich Klaasen",
+        "Liam Livingstone",
+        "Shubham Ranjane",
+        "Alick Athanaze",
+        "Azmatullah Omarzai",
+        "Curtis Campher",
+        "Haider Razzaq",
+        "David Wiese",
+        "Sandaruwan Chinthaka"
       ]
     }
   },
-  "team_last_5_checked_at": "2026-12-20T13:03:35.070225+00:00",
+  "team_last_5_checked_at": "2026-12-20T13:10:48.945380+00:00",
   "teams": [
     {
       "name": "Abu Dhabi Knight Riders",
       "players": [
         {
-          "name": "Abdul Mannan Ali",
+          "name": "Andre Fletcher",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212776+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027754+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -231,68 +228,15 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Abdullah Tarakhail",
+          "name": "Colin Munro",
           "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2026-11-30",
-              "opponent": "MI Emirates",
-              "competition": "International League T20",
-              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1557455",
-              "batting": {
-                "runs": 0,
-                "balls": 2,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 20,
-                "wickets": 0,
-                "economy": 20.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-11-26",
-              "opponent": "MI Emirates",
-              "competition": "International League T20",
-              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1557449",
-              "batting": {
-                "runs": 11,
-                "balls": 7,
-                "fours": 0,
-                "sixes": 1,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 44,
-                "wickets": 2,
-                "economy": 11.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 2,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 2,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212814+00:00",
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027775+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -300,42 +244,15 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Ajay Kumar",
+          "name": "Finn Allen",
           "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2025-12-11",
-              "opponent": "MI Emirates",
-              "competition": "International League T20",
-              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1501328",
-              "batting": {
-                "runs": 0,
-                "balls": 2,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "bowled"
-              },
-              "bowling": {
-                "overs": "3.0",
-                "maidens": 0,
-                "runs": 30,
-                "wickets": 1,
-                "economy": 10.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 1,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212836+00:00",
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027780+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -347,11 +264,11 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212840+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027783+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -359,152 +276,15 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Amshi De Silva",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2026-11-30",
-              "opponent": "MI Emirates",
-              "competition": "International League T20",
-              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1557455",
-              "batting": {
-                "runs": 4,
-                "balls": 3,
-                "fours": 1,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 16,
-                "wickets": 1,
-                "economy": 8.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-07-12",
-              "opponent": "Los Angeles Knight Riders",
-              "competition": "Major League Cricket",
-              "venue": "Grand Prairie Stadium, Dallas",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1528586",
-              "batting": {
-                "runs": 0,
-                "balls": 1,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "run out"
-              },
-              "bowling": {
-                "overs": "3.1",
-                "maidens": 0,
-                "runs": 40,
-                "wickets": 0,
-                "economy": 12.63
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-07-11",
-              "opponent": "Washington Freedom",
-              "competition": "Major League Cricket",
-              "venue": "Grand Prairie Stadium, Dallas",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1528583",
-              "batting": {
-                "runs": 9,
-                "balls": 5,
-                "fours": 2,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "3.0",
-                "maidens": 0,
-                "runs": 33,
-                "wickets": 1,
-                "economy": 11.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-07-05",
-              "opponent": "Seattle Orcas",
-              "competition": "Major League Cricket",
-              "venue": "Knight Riders Cricket Ground, Pomona",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1528577",
-              "batting": {
-                "runs": 0,
-                "balls": 1,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 15,
-                "wickets": 3,
-                "economy": 3.75
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 4,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 4,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212862+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Andre Fletcher",
+          "name": "Abdul Manan Ali",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212865+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Andre Russell",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212868+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027786+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -543,112 +323,11 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212898+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Colin Munro",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212900+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Finn Allen",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212903+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Gulbadin Naib",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2026-12-05",
-              "opponent": "Gulf Giants",
-              "competition": "International League T20",
-              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1557461",
-              "batting": {
-                "runs": 13,
-                "balls": 16,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "0.1",
-                "maidens": 0,
-                "runs": 6,
-                "wickets": 0,
-                "economy": 36.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-11-29",
-              "opponent": "Sharjah Warriorz",
-              "competition": "International League T20",
-              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1557453",
-              "batting": {
-                "runs": 26,
-                "balls": 21,
-                "fours": 4,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 19,
-                "wickets": 0,
-                "economy": 19.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 2,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 2,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212921+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027816+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -791,11 +470,27 @@
             }
           ],
           "history_required_records": 5,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 5,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212940+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027838+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Usman Tariq",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027860+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -807,150 +502,11 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212943+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Jason Holder",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212945+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Khalil Gurbaz",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212947+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Lorcan Tucker",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212949+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Matthew Tromp",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212951+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Michael Pepper",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212955+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Moeen Ali",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212958+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Muhammad Rohid",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2026-01-04",
-              "opponent": "Desert Vipers",
-              "competition": "International League T20",
-              "venue": "Dubai International Cricket Stadium",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1501351",
-              "batting": {
-                "runs": 3,
-                "balls": 4,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "bowled"
-              },
-              "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 23,
-                "wickets": 0,
-                "economy": 11.5
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 1,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212976+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027863+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -989,11 +545,11 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.212995+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027883+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1001,15 +557,63 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Ravija Sandaruwan",
+          "name": "Falak Noor",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212997+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027886+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Lorcan Tucker",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027888+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Michael Pepper",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027891+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Usman Patel",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027909+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1021,11 +625,281 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.212999+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027912+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Moeen Ali",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027914+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Gulbadin Naib",
+          "role": "Unspecified",
+          "recent_matches": [
+            {
+              "date": "2026-12-05",
+              "opponent": "Gulf Giants",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1557461",
+              "batting": {
+                "runs": 13,
+                "balls": 16,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "0.1",
+                "maidens": 0,
+                "runs": 6,
+                "wickets": 0,
+                "economy": 36.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-11-29",
+              "opponent": "Sharjah Warriorz",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1557453",
+              "batting": {
+                "runs": 26,
+                "balls": 21,
+                "fours": 4,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 0,
+                "economy": 19.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
+          "history_required_records": 2,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 2,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:10:23.027933+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Amshi De Silva",
+          "role": "Unspecified",
+          "recent_matches": [
+            {
+              "date": "2026-11-30",
+              "opponent": "MI Emirates",
+              "competition": "International League T20",
+              "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1557455",
+              "batting": {
+                "runs": 4,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 1,
+                "economy": 8.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528586",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "3.1",
+                "maidens": 0,
+                "runs": 40,
+                "wickets": 0,
+                "economy": 12.63
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket",
+              "venue": "Grand Prairie Stadium, Dallas",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528583",
+              "batting": {
+                "runs": 9,
+                "balls": 5,
+                "fours": 2,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 1,
+                "economy": 11.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket",
+              "venue": "Knight Riders Cricket Ground, Pomona",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1528577",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 3,
+                "economy": 3.75
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
+          "history_required_records": 4,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 4,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:10:23.027953+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Abdullah Tarakhil",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027956+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Matthew Tromp",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027958+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Andre Russell",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027961+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Jason Holder",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.027963+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1037,27 +911,11 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213010+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Usman Tariq",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213029+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027975+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1065,22 +923,22 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         }
       ],
-      "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-      "squad_checked_at": "2026-12-20T13:02:42.801301+00:00"
+      "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+      "squad_checked_at": "2026-12-20T13:09:55.428620+00:00"
     },
     {
       "name": "Gulf Giants",
       "players": [
         {
-          "name": "Akeal Hosein",
+          "name": "David Miller",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213032+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027977+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1088,15 +946,47 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Alick Athanaze",
+          "name": "Ibrahim Zadran",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213035+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.027997+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Rahmanullah Gurbaz",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028017+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Imran Mir",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028025+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1108,11 +998,11 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213037+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.028028+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1120,15 +1010,446 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Awais Ahmed",
+          "name": "Tabraiz Shamsi",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213070+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.028030+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Blessing Muzarabani",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028033+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Matiullah Khan",
+          "role": "Unspecified",
+          "recent_matches": [
+            {
+              "date": "2025-05-19",
+              "opponent": "Bangladesh",
+              "competition": "Bangladesh tour of United Arab Emirates",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1484052",
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 0,
+                "economy": 15.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2025-05-17",
+              "opponent": "Bangladesh",
+              "competition": "Bangladesh tour of United Arab Emirates",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1484051",
+              "batting": {
+                "runs": 0,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 46,
+                "wickets": 1,
+                "economy": 11.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
+          "history_required_records": 2,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 2,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:10:23.028052+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Wahidullah Zadran",
+          "role": "Unspecified",
+          "recent_matches": [
+            {
+              "date": "2026-12-18",
+              "opponent": "Dubai Capitals",
+              "competition": "International League T20",
+              "venue": "Sharjah Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1557475",
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 0,
+                "economy": 5.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
+          "history_required_records": 1,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 1,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:10:23.028066+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Imtiaz Khan",
+          "role": "Unspecified",
+          "recent_matches": [
+            {
+              "date": "2025-04-24",
+              "opponent": "Thailand",
+              "competition": "Quadrangular Twenty20 Series (Malaysia)",
+              "venue": "Bayuemas Oval, Kuala Lumpur",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1482088",
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 0,
+                "economy": 7.5
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
+          "history_required_records": 1,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 1,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:10:23.028075+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Akeal Hosein",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028077+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Aftab Alam",
+          "role": "Unspecified",
+          "recent_matches": [
+            {
+              "date": "2020-11-30",
+              "opponent": "Jaffna Stallions",
+              "competition": "Lanka Premier League",
+              "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1238756",
+              "batting": {
+                "runs": 1,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 1,
+                "economy": 7.33
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
+          "history_required_records": 1,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 1,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:10:23.028088+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Jayden Seales",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028090+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Sagar Kalyan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028092+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Heinrich Klaasen",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028094+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Liam Livingstone",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028097+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Shubham Ranjane",
+          "role": "Unspecified",
+          "recent_matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "Desert Vipers",
+              "competition": "International League T20",
+              "venue": "Dubai International Cricket Stadium",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1557471",
+              "batting": {
+                "runs": 13,
+                "balls": 11,
+                "fours": 0,
+                "sixes": 1,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "2.0",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 0,
+                "economy": 12.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-11-14",
+              "opponent": "Lumbini Lions",
+              "competition": "Nepal Premier League",
+              "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1558607",
+              "batting": {
+                "runs": 31,
+                "balls": 24,
+                "fours": 4,
+                "sixes": 0,
+                "dismissal": "Not out"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 10,
+                "wickets": 0,
+                "economy": 10.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-10-27",
+              "opponent": "Chitwan Rhinos",
+              "competition": "Nepal Premier League",
+              "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1558583",
+              "batting": {
+                "runs": 10,
+                "balls": 11,
+                "fours": 1,
+                "sixes": 0,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "1.0",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 0,
+                "economy": 17.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-17",
+              "opponent": "Dublin Guardians",
+              "competition": "European T20 Premier League",
+              "venue": "Malahide Cricket Ground, Dublin",
+              "format": "T20",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1547901",
+              "batting": {
+                "runs": 3,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 2,
+                "economy": 7.0
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            }
+          ],
+          "history_required_records": 4,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 4,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:10:23.028117+00:00",
+          "history_sources_checked": [
+            "Cricsheet all_json.zip"
+          ],
+          "history_search_complete": true,
+          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+        },
+        {
+          "name": "Alick Athanaze",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.ilt20.ae/",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T13:10:23.028120+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1349,27 +1670,11 @@
             }
           ],
           "history_required_records": 8,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 8,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.213092+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Blessing Muzarabani",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213094+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.028140+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1381,59 +1686,11 @@
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213097+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "David Miller",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213099+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "David Wiese",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213101+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Dhruv Parashar",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213103+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.028143+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1472,11 +1729,11 @@
             }
           ],
           "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.213121+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.028161+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1484,15 +1741,15 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Heinrich Klaasen",
+          "name": "David Wiese",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213124+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.028164+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -1500,560 +1757,15 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         },
         {
-          "name": "Ibrahim Zadran",
+          "name": "Sandaruwan Chinthaka",
           "role": "Unspecified",
           "recent_matches": [],
           "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
+          "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213142+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Imran Mir",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213151+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Imtiaz Khan",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2025-04-24",
-              "opponent": "Thailand",
-              "competition": "Quadrangular Twenty20 Series (Malaysia)",
-              "venue": "Bayuemas Oval, Kuala Lumpur",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1482088",
-              "batting": {
-                "runs": 1,
-                "balls": 1,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 15,
-                "wickets": 0,
-                "economy": 7.5
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 1,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.213160+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Liam Livingstone",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213162+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Matiullah Khan",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2025-05-19",
-              "opponent": "Bangladesh",
-              "competition": "Bangladesh tour of United Arab Emirates",
-              "venue": "Sharjah Cricket Stadium",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1484052",
-              "batting": {
-                "runs": 1,
-                "balls": 1,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 30,
-                "wickets": 0,
-                "economy": 15.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2025-05-17",
-              "opponent": "Bangladesh",
-              "competition": "Bangladesh tour of United Arab Emirates",
-              "venue": "Sharjah Cricket Stadium",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1484051",
-              "batting": {
-                "runs": 0,
-                "balls": 4,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 46,
-                "wickets": 1,
-                "economy": 11.5
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 2,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 2,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.213180+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Meet Bhavsar",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2026-10-11",
-              "opponent": "Myanmar",
-              "competition": "ICC Men's T20 World Cup Sub Regional Asia Qualifier A",
-              "venue": "Bayuemas Oval, Kuala Lumpur",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1554545",
-              "batting": {
-                "runs": 17,
-                "balls": 11,
-                "fours": 2,
-                "sixes": 1,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 1,
-                "wickets": 2,
-                "economy": 1.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-10-09",
-              "opponent": "Bahrain",
-              "competition": "ICC Men's T20 World Cup Sub Regional Asia Qualifier A",
-              "venue": "YSD-UKM Cricket Oval, Bangi",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1554543",
-              "batting": {
-                "runs": 0,
-                "balls": 1,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "bowled"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 9,
-                "wickets": 0,
-                "economy": 9.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-10-08",
-              "opponent": "Thailand",
-              "competition": "ICC Men's T20 World Cup Sub Regional Asia Qualifier A",
-              "venue": "Bayuemas Oval, Kuala Lumpur",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1554539",
-              "batting": {
-                "runs": 5,
-                "balls": 10,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "3.3",
-                "maidens": 0,
-                "runs": 9,
-                "wickets": 2,
-                "economy": 2.57
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-10-05",
-              "opponent": "Qatar",
-              "competition": "ICC Men's T20 World Cup Sub Regional Asia Qualifier A",
-              "venue": "Bayuemas Oval, Kuala Lumpur",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1554535",
-              "batting": {
-                "runs": 5,
-                "balls": 9,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "bowled"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 23,
-                "wickets": 1,
-                "economy": 5.75
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-03-01",
-              "opponent": "Hong Kong",
-              "competition": "Kuwait tour of Hong Kong",
-              "venue": "Mission Road Ground, Mong Kok, Hong Kong",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1525162",
-              "batting": {
-                "runs": 14,
-                "balls": 26,
-                "fours": 0,
-                "sixes": 1,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 2,
-                "wickets": 2,
-                "economy": 2.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-02-25",
-              "opponent": "Hong Kong",
-              "competition": "Kuwait tour of Hong Kong",
-              "venue": "Mission Road Ground, Mong Kok, Hong Kong",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1525159",
-              "batting": {
-                "runs": 15,
-                "balls": 10,
-                "fours": 3,
-                "sixes": 0,
-                "dismissal": "bowled"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 14,
-                "wickets": 1,
-                "economy": 14.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 6,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 6,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.213201+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Rahmanullah Gurbaz",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213221+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Sagar Kalyan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213223+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Shamar Joseph",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213225+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Shubham Ranjane",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2026-12-13",
-              "opponent": "Desert Vipers",
-              "competition": "International League T20",
-              "venue": "Dubai International Cricket Stadium",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1557471",
-              "batting": {
-                "runs": 13,
-                "balls": 11,
-                "fours": 0,
-                "sixes": 1,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 24,
-                "wickets": 0,
-                "economy": 12.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-11-14",
-              "opponent": "Lumbini Lions",
-              "competition": "Nepal Premier League",
-              "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1558607",
-              "batting": {
-                "runs": 31,
-                "balls": 24,
-                "fours": 4,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 10,
-                "wickets": 0,
-                "economy": 10.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-10-27",
-              "opponent": "Chitwan Rhinos",
-              "competition": "Nepal Premier League",
-              "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1558583",
-              "batting": {
-                "runs": 10,
-                "balls": 11,
-                "fours": 1,
-                "sixes": 0,
-                "dismissal": "bowled"
-              },
-              "bowling": {
-                "overs": "1.0",
-                "maidens": 0,
-                "runs": 17,
-                "wickets": 0,
-                "economy": 17.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-09-17",
-              "opponent": "Dublin Guardians",
-              "competition": "European T20 Premier League",
-              "venue": "Malahide Cricket Ground, Dublin",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1547901",
-              "batting": {
-                "runs": 3,
-                "balls": 8,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "lbw"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 28,
-                "wickets": 2,
-                "economy": 7.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 4,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 4,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.213245+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Tabraiz Shamsi",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:03:09.213248+00:00",
-          "history_sources_checked": [
-            "Cricsheet all_json.zip"
-          ],
-          "history_search_complete": true,
-          "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
-        },
-        {
-          "name": "Wahidullah Zadran",
-          "role": "Unspecified",
-          "recent_matches": [
-            {
-              "date": "2026-12-18",
-              "opponent": "Dubai Capitals",
-              "competition": "International League T20",
-              "venue": "Sharjah Cricket Stadium",
-              "format": "T20",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1557475",
-              "batting": {
-                "runs": 1,
-                "balls": 1,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "run out"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 22,
-                "wickets": 0,
-                "economy": 5.5
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            }
-          ],
-          "history_required_records": 1,
-          "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-          "history_target_records": 10,
-          "history_verified_records": 1,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:03:09.213262+00:00",
+          "history_checked_at": "2026-12-20T13:10:23.028166+00:00",
           "history_sources_checked": [
             "Cricsheet all_json.zip"
           ],
@@ -2061,8 +1773,8 @@
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
         }
       ],
-      "squad_source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-      "squad_checked_at": "2026-12-20T13:02:42.801472+00:00"
+      "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
+      "squad_checked_at": "2026-12-20T13:09:55.428749+00:00"
     }
   ],
   "h2h_last_5": [
@@ -2262,14 +1974,12 @@
     "status": "telegram_confirmed"
   },
   "squad_source": {
-    "checked_at": "2026-12-20T13:02:42.801478+00:00",
-    "source": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight",
-    "note": "First-party published match squad retained separately; not an official playing XI.",
+    "source": "https://www.ilt20.ae/",
+    "source_name": "Official DP World ILT20 season roster pages",
     "status": "published_squad",
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
-    "source_name": "Official DP World ILT20 Season 5 full-squads article",
-    "last_check_error": "name '_dedupe_squad_names' is not defined",
-    "last_checked_at": "2026-12-20T13:08:54.513148+00:00"
+    "checked_at": "2026-12-20T13:09:55.428755+00:00",
+    "note": "Official season roster pages only; not a match-specific squad announcement or playing XI."
   },
   "venue_last_10_matches": [
     {
@@ -2413,7 +2123,7 @@
       "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
       "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ],
-    "checked_at": "2026-12-20T13:08:54.412661+00:00"
+    "checked_at": "2026-12-20T13:09:55.299377+00:00"
   },
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricsheet_history_version": 8,
@@ -2550,7 +2260,7 @@
     "status": "pending"
   },
   "espncricinfo_direct_version": 12,
-  "h2h_last_5_checked_at": "2026-12-20T13:08:56.052361+00:00",
+  "h2h_last_5_checked_at": "2026-12-20T13:10:50.303544+00:00",
   "cricket_australia_h2h_scorecards_found": 21,
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -2577,7 +2287,7 @@
     "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
-  "fenstats_venue_checked_at": "2026-12-20T13:03:38.466575+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T13:10:53.523392+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "ground_stats": {
     "venue_last_10": {
@@ -2601,13 +2311,13 @@
     "workflow_run_id": "50628600477"
   },
   "h2h_last_5_source": "Official ILT20 match centres and Cricbuzz scorecards",
-  "cricsheet_history_checked_at": "2026-12-20T13:03:09.213958+00:00",
+  "cricsheet_history_checked_at": "2026-12-20T13:10:23.028948+00:00",
   "cricket_australia_team_form_counts": {
     "Melbourne Stars Men": 5,
     "Brisbane Heat Men": 5
   },
   "research_refresh": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|Dubai International Cricket Stadium, Dubai, United Arab Emirates|T20||",
-    "refreshed_at": "2026-12-20T13:03:38.561411+00:00"
+    "refreshed_at": "2026-12-20T13:10:53.618071+00:00"
   }
 }
