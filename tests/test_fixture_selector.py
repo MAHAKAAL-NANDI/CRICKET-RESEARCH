@@ -9,11 +9,11 @@ class FixtureSelectorTests(unittest.TestCase):
 
     def test_rejects_past_live_completed_and_unpublished(self):
         payload = {"fixtures": [
-            {"id": 1, "startDateTime": "2026-12-20T11:00:00Z", "isPublished": True},
-            {"id": 2, "startDateTime": "2026-12-20T13:00:00Z", "isPublished": True, "isLive": True},
-            {"id": 3, "startDateTime": "2026-12-20T14:00:00Z", "isPublished": True, "isCompleted": True},
-            {"id": 4, "startDateTime": "2026-12-20T15:00:00Z", "isPublished": False},
-            {"id": 5, "startDateTime": "2026-12-20T16:00:00Z", "isPublished": True},
+            {"id": 1, "startDateTime": "2026-12-20T11:00:00Z", "isPublished": True, "gameType": "T20 Domestic"},
+            {"id": 2, "startDateTime": "2026-12-20T13:00:00Z", "isPublished": True, "gameType": "T20 Domestic", "isLive": True},
+            {"id": 3, "startDateTime": "2026-12-20T14:00:00Z", "isPublished": True, "gameType": "T20 Domestic", "isCompleted": True},
+            {"id": 4, "startDateTime": "2026-12-20T15:00:00Z", "isPublished": False, "gameType": "T20 Domestic"},
+            {"id": 5, "startDateTime": "2026-12-20T16:00:00Z", "isPublished": True, "gameType": "T20 Domestic"},
         ]}
         self.assertEqual([row["id"] for _, row in candidates_from_feed(payload, self.now)], [5])
 
