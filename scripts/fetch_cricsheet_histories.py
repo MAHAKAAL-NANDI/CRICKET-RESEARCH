@@ -38,6 +38,10 @@ def norm(value):
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(value or ""))
     return " ".join(value.casefold().split())
 
+def norm_team(value):
+    value = re.sub(r"\s+(?:men|women)$", "", str(value or ""), flags=re.I)
+    return norm(value)
+
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
 def is_t20_match(info):
@@ -237,7 +241,7 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
     date=str(dates[0]) if dates else ""
     if not is_t20_match(info) or not date or date>=target_date: return None
     teams=info.get("teams") or []
-    if len(teams)!=2 or sorted(norm(t) for t in teams)!=sorted(norm(t) for t in target_teams):
+    if len(teams)!=2 or sorted(norm_team(t) for t in teams)!=sorted(norm_team(t) for t in target_teams):
         return None
     scores={}
     for innings in payload.get("innings") or []:
