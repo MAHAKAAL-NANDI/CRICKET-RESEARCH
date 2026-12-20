@@ -315,6 +315,23 @@ jobs:
             echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Fail closed when neither final XI nor squad preview is ready
+        if: always()
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
+        shell: bash
+        run: |
+          if [ "$FINAL_READY" != "true" ] && [ "$PREVIEW_READY" != "true" ]; then
+            echo "::error::BLOCKED: neither a verified final-XI report nor a verified full-squad preview is ready. No report may be rendered or delivered."
+            echo "OVERALL_STATUS=BLOCKED_MISSING_DATA" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if [ "$FINAL_READY" = "true" ]; then
+            echo "OVERALL_STATUS=READY_FINAL_XI" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "OVERALL_STATUS=READY_PREVIEW" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check if this match report has already been delivered
         id: delivery
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
