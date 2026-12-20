@@ -417,7 +417,11 @@ jobs:
           if os.environ.get("FINAL_READY") == "true":
               caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full reference-format report"
           else:
-              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published match squads • NOT the official playing XI • Will be updated after official XIs are announced"
+              squad = data.get("squad_source") or {}
+              if "season roster" in str(squad.get("source_name") or "").casefold():
+                  caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nROSTER PREVIEW ONLY • Official season rosters • NOT match-day squads or the official playing XI"
+              else:
+                  caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published match squads • NOT the official playing XI • Will be updated after official XIs are announced"
           if os.environ.get("FINAL_READY") == "true":
               prior = data.get("image_delivery") or data.get("image_preview_delivery") or {}
           else:
