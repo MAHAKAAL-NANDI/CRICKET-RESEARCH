@@ -44,7 +44,7 @@ TARGET_FORMAT="T20"
 TARGET_GENDER="male"
 def is_target_gender(info):
     gender=norm((info or {}).get("gender") or "")
-    return not gender or gender in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}
+    return gender in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}
 
 def is_target_format(info):
     info=info or {}
