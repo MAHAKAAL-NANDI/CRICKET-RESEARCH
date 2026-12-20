@@ -1,0 +1,21 @@
+{
+  "fixture_id": "ilt20-season5-final-2026-12-20",
+  "team_1": "Abu Dhabi Knight Riders",
+  "team_2": "Gulf Giants",
+  "date": "2026-12-20",
+  "time": "20:00 IST",
+  "start_utc": "2026-12-20T14:30:00Z",
+  "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
+  "competition": "DP World ILT20 Season 5 — Final",
+  "format": "T20",
+  "match_url": "https://www.ilt20.ae/",
+  "team_1_roster_url": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+  "team_2_roster_url": "https://www.ilt20.ae/team/gulf-giants/",
+  "schedule_source": "Official DP World ILT20 website",
+  "schedule_source_scope": "DP World ILT20 Season 5 final only",
+  "sources": [
+    "https://www.ilt20.ae/",
+    "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+    "https://www.ilt20.ae/team/gulf-giants/"
+  ]
+}
