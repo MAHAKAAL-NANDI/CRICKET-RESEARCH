@@ -239,8 +239,8 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         expected = {
             "Shemaine Campbelle": ("S Campbelle", "SA Campbelle"),
             "Afy Fletcher": ("A Fletcher", "ASS Fletcher"),
-            "Nashra Sundhu": ("N Sandhu", "N Sundhu"),
-            "Sidra Amin": ("S Amin", "S Ameen"),
+            "Nashra Sundhu": ("Nashra Sandhu", "N Sandhu", "N Sundhu"),
+            "Sidra Amin": ("Sidra Ameen", "S Amin", "S Ameen"),
         }
         for full_name, aliases in expected.items():
             with self.subTest(player=full_name):
