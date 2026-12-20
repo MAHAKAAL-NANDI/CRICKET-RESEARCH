@@ -32,6 +32,7 @@ on:
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/fetch_cricket_australia_venue.py"
       - "scripts/fetch_cricket_australia_h2h.py"
+      - "scripts/fetch_cricket_australia_team_form.py"
       - "scripts/check_opencricket_api.py"
       - "scripts/persist_research_data.py"
       - "scripts/report_spec.py"
@@ -213,6 +214,10 @@ jobs:
           if ! python scripts/fetch_cricket_australia_histories.py; then
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
+      - name: Refresh both teams' last five from official Cricket Australia scorecards
+        if: steps.refresh.outputs.refresh == 'true'
+        continue-on-error: true
+        run: python scripts/fetch_cricket_australia_team_form.py
       - name: Collect exact-team head-to-head from official Cricket Australia scorecards
         if: steps.refresh.outputs.refresh == 'true'
         continue-on-error: true
