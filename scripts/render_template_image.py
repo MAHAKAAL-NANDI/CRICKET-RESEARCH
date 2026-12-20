@@ -114,7 +114,8 @@ txt(W/2,178,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
 txt(W/2,223,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   N/R = NO VERIFIED RECORD   •   PLAYER LABEL = VERIFIED / 10",6,True,"#53677d")
 fit(W/2,206,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
 if partial_squad_report:
-    fit(W/2,228,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
+    roster_label = "ROSTER PREVIEW • OFFICIAL SEASON ROSTERS — NOT MATCH-DAY SQUADS OR XI" if "season roster" in str((DATA.get("squad_source") or {}).get("source_name") or "").casefold() else "SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI"
+    fit(W/2,228,roster_label,1080,10,True,"#b54708")
 # Main column cards on left
 LX, LW=34,520
 def h2h():
