@@ -21,7 +21,7 @@ def get(path,params=None):
     url=BASE+path+"?"+urllib.parse.urlencode(q)
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; NandiCricketResearch/1.0)","Accept":"application/json"})
     with urllib.request.urlopen(req,timeout=40) as r: data=json.loads(r.read().decode("utf-8"))
-    if not isinstance(data,dict) or data.get("responseError"): raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:250])
+    if not isinstance(data,dict) or data.get("responseError"): raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:150])
     return data,url
 
 def competitions(payload):
@@ -185,7 +185,7 @@ def main():
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
-    if data.get("cricket_australia_player_history_version")==4 and last_key==target_key and last_check:
+    if data.get("cricket_australia_player_history_version")==5 and last_key==target_key and last_check:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
@@ -256,7 +256,7 @@ def main():
             roster=get("/players",{"playerIds":",".join(sorted(player_ids))})[0]
             card["players"]=roster.get("players") or []
         return f,card
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         jobs={pool.submit(fetch,f):f for f in fixtures.values()}
         for future in as_completed(jobs):
             try:
@@ -269,13 +269,13 @@ def main():
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
     checked=datetime.now(timezone.utc).isoformat()
     data["cricket_australia_player_history_checked_at"]=checked
-    data["cricket_australia_player_history_version"]=4
+    data["cricket_australia_player_history_version"]=5
     data["cricket_australia_player_history_target_key"]=target_key
     data["cricket_australia_player_history_fixtures_checked"]=len(fixtures)
     data["cricket_australia_player_history_any_records"]=bool(any(counts.values()))
     gender_scope="Women's" if "women" in str(target.get("team_1") or "").casefold() else "Men's"
     data["cricket_australia_player_history_scope"]=f"{gender_scope} {str(target.get('format') or 'T20')} official Cricket Australia scorecards for {str(target.get('competition') or 'target competition')}"
-    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":4}
+    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":5}
     annotate_coverage(data,checked)
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     for n,count in counts.items(): print(str(n)+": "+str(count)+" Cricket Australia records in retained history.")
