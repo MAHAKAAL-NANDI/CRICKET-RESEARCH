@@ -1,5 +1,5 @@
 {
-  "cricket_australia_player_history_version": 5,
+  "cricket_australia_player_history_version": 2,
   "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
   "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
   "same_ground_last_5": {
@@ -150,7 +150,7 @@
     "target_match_key": "South Africa Women|India Women|2026-12-19",
     "status": "pending"
   },
-  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
+  "cricket_australia_player_history_target_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
   "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
   "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
   "fenstats_venue_status": "success",
@@ -160,7 +160,7 @@
   ],
   "espncricinfo_direct_success_count": 0,
   "player_history_sources": {},
-  "fenstats_venue_checked_at": "2026-12-20T13:10:53.523392+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T13:39:10.249412+00:00",
   "cricket_australia_player_history_any_records": true,
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
@@ -174,15 +174,257 @@
         {
           "name": "Andre Fletcher",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-18",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159",
+              "match_id": "ca_fixture_40159",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 47,
+                "balls": 27,
+                "fours": 7,
+                "sixes": 1,
+                "strike_rate": 174.07,
+                "dismissal": "b: Nikhil Chaudhary"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156",
+              "match_id": "ca_fixture_40156",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 7,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 175,
+                "dismissal": "c&b: Matt Short"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156"
+              ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 26,
+                "balls": 30,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 86.67,
+                "dismissal": "run out (Shubham Ranjane)"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151",
+              "match_id": "ca_fixture_40151",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 15,
+                "balls": 13,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 115.38,
+                "dismissal": "c: Aaron Hardie b: Haris Rauf"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149",
+              "match_id": "ca_fixture_40149",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 59,
+                "balls": 40,
+                "fours": 4,
+                "sixes": 3,
+                "strike_rate": 147.5,
+                "dismissal": "c: Steve Smith b: Ben Dwarshuis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145",
+              "match_id": "ca_fixture_40145",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 34,
+                "balls": 26,
+                "fours": 2,
+                "sixes": 3,
+                "strike_rate": 130.77,
+                "dismissal": "c: Quinton de Kock b: Rushil Ugarkar"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 120,
+                "dismissal": "b: Adam Milne"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141",
+              "match_id": "ca_fixture_40141",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 2,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "b: Ben Dwarshuis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139",
+              "match_id": "ca_fixture_40139",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 23,
+                "balls": 13,
+                "fours": 5,
+                "sixes": 0,
+                "strike_rate": 176.92,
+                "dismissal": "c: Shimron Hetmyer b: Jessy Singh"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137",
+              "match_id": "ca_fixture_40137",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 44,
+                "balls": 40,
+                "fours": 5,
+                "sixes": 1,
+                "strike_rate": 110,
+                "dismissal": "c: Trent Boult b: Corbin Bosch"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027754+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -190,15 +432,257 @@
         {
           "name": "Colin Munro",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-18",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159",
+              "match_id": "ca_fixture_40159",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 40,
+                "balls": 29,
+                "fours": 0,
+                "sixes": 4,
+                "strike_rate": 137.93,
+                "dismissal": "c: Mitch Owen b: Rachin Ravindra"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156",
+              "match_id": "ca_fixture_40156",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 51,
+                "balls": 44,
+                "fours": 5,
+                "sixes": 2,
+                "strike_rate": 115.91,
+                "dismissal": "b: Ghulam Mudassar"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156"
+              ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 62,
+                "balls": 36,
+                "fours": 6,
+                "sixes": 4,
+                "strike_rate": 172.22,
+                "dismissal": "b: Akeal Hosein"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151",
+              "match_id": "ca_fixture_40151",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 52,
+                "balls": 43,
+                "fours": 4,
+                "sixes": 2,
+                "strike_rate": 120.93,
+                "dismissal": "b: Matt Short"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149",
+              "match_id": "ca_fixture_40149",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 120,
+                "dismissal": "c: Steve Smith b: Saurabh Netravalkar"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 55,
+                "balls": 42,
+                "fours": 2,
+                "sixes": 4,
+                "strike_rate": 130.95,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141",
+              "match_id": "ca_fixture_40141",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 25,
+                "balls": 31,
+                "fours": 3,
+                "sixes": 0,
+                "strike_rate": 80.65,
+                "dismissal": "c: Steve Smith b: Ben Dwarshuis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139",
+              "match_id": "ca_fixture_40139",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 33,
+                "balls": 36,
+                "fours": 4,
+                "sixes": 0,
+                "strike_rate": 91.67,
+                "dismissal": "c: Ali Sheikh b: Harmeet Singh"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137",
+              "match_id": "ca_fixture_40137",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 20,
+                "balls": 18,
+                "fours": 1,
+                "sixes": 2,
+                "strike_rate": 111.11,
+                "dismissal": "run out (Rushil Ugarkar)"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131",
+              "match_id": "ca_fixture_40131",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 30,
+                "balls": 22,
+                "fours": 2,
+                "sixes": 2,
+                "strike_rate": 136.36,
+                "dismissal": "c: Harmeet Singh b: Ottneil Baartman"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027775+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -206,15 +690,257 @@
         {
           "name": "Finn Allen",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-17",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40158",
+              "match_id": "ca_fixture_40158",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 14,
+                "balls": 9,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 155.56,
+                "dismissal": "c: Steve Smith b: Saurabh Netravalkar"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40158"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156",
+              "match_id": "ca_fixture_40156",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "c: Andre Fletcher b: Sunil Narine"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40153",
+              "match_id": "ca_fixture_40153",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 65,
+                "balls": 31,
+                "fours": 3,
+                "sixes": 6,
+                "strike_rate": 209.68,
+                "dismissal": "c: Ali Sheikh b: Cameron Gannon"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40153"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151",
+              "match_id": "ca_fixture_40151",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 1,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.33,
+                "dismissal": "c: Rovman Powell b: Jason Holder"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151"
+              ]
+            },
+            {
+              "date": "2026-07-09",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40148",
+              "match_id": "ca_fixture_40148",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 20,
+                "balls": 17,
+                "fours": 3,
+                "sixes": 0,
+                "strike_rate": 117.65,
+                "dismissal": "c: Ryan Rickelton b: Romario Shepherd"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40148"
+              ]
+            },
+            {
+              "date": "2026-07-06",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40147",
+              "match_id": "ca_fixture_40147",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 5,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 125,
+                "dismissal": "c: Kieron Pollard b: Faisal Khan Ahmadzai"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40147"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40144",
+              "match_id": "ca_fixture_40144",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 12,
+                "balls": 13,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 92.31,
+                "dismissal": "c: Saurabh Netravalkar b: Jack Edwards"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40144"
+              ]
+            },
+            {
+              "date": "2026-06-29",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40140",
+              "match_id": "ca_fixture_40140",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 45,
+                "balls": 18,
+                "fours": 4,
+                "sixes": 4,
+                "strike_rate": 250,
+                "dismissal": "c: Mitch Owen b: Marco Jansen"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40140"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40136",
+              "match_id": "ca_fixture_40136",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "c: Tim Seifert b: Marcus Stoinis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40136"
+              ]
+            },
+            {
+              "date": "2026-06-25",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40133",
+              "match_id": "ca_fixture_40133",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 3,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "b: Amshi de Silva"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40133"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027780+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -228,9 +954,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027783+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -244,9 +971,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027786+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -287,9 +1015,10 @@
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.027816+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -434,9 +1163,10 @@
           "history_target_records": 10,
           "history_verified_records": 5,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.027838+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -444,15 +1174,260 @@
         {
           "name": "Usman Tariq",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-10",
+              "opponent": "Glamorgan Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39047",
+              "match_id": "ca_fixture_39047",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 2,
+                "economy": 6.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39047"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Gloucestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39033",
+              "match_id": "ca_fixture_39033",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 12,
+                "wickets": 3,
+                "economy": 3
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39033"
+              ]
+            },
+            {
+              "date": "2026-07-03",
+              "opponent": "Glamorgan Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Sophia Gardens",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39027",
+              "match_id": "ca_fixture_39027",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 13,
+                "wickets": 2,
+                "economy": 3.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39027"
+              ]
+            },
+            {
+              "date": "2026-07-01",
+              "opponent": "Sussex Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39022",
+              "match_id": "ca_fixture_39022",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 2,
+                "economy": 6.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39022"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Worcestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39010",
+              "match_id": "ca_fixture_39010",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "run out (Gareth Roderick)"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 1,
+                "economy": 6
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39010"
+              ]
+            },
+            {
+              "date": "2026-06-07",
+              "opponent": "Somerset Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38998",
+              "match_id": "ca_fixture_38998",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 31,
+                "wickets": 0,
+                "economy": 10.33
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38998"
+              ]
+            },
+            {
+              "date": "2026-06-05",
+              "opponent": "Nottinghamshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38996",
+              "match_id": "ca_fixture_38996",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 1,
+                "economy": 4
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38996"
+              ]
+            },
+            {
+              "date": "2026-05-31",
+              "opponent": "Northamptonshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39164",
+              "match_id": "ca_fixture_39164",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 1,
+                "economy": 7
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39164"
+              ]
+            },
+            {
+              "date": "2026-05-29",
+              "opponent": "Worcestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "New Roads",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38982",
+              "match_id": "ca_fixture_38982",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "c: Brett D'Oliveira b: Matthew Waite"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 1,
+                "economy": 5.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38982"
+              ]
+            },
+            {
+              "date": "2026-05-24",
+              "opponent": "Somerset Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Edgbaston",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38966",
+              "match_id": "ca_fixture_38966",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 40,
+                "wickets": 1,
+                "economy": 10
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38966"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027860+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -466,9 +1441,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027863+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -509,9 +1485,10 @@
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.027883+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -525,9 +1502,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027886+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -541,9 +1519,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027888+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -551,15 +1530,257 @@
         {
           "name": "Michael Pepper",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-15",
+              "opponent": "Hampshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The Rose Bowl",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39063",
+              "match_id": "ca_fixture_39063",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 8,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 75,
+                "dismissal": "c: Toby Albert b: Sonny Baker"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39063"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Surrey Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The Oval",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39055",
+              "match_id": "ca_fixture_39055",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 71,
+                "balls": 56,
+                "fours": 6,
+                "sixes": 3,
+                "strike_rate": 126.79,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39055"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Hampshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39045",
+              "match_id": "ca_fixture_39045",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 34,
+                "balls": 21,
+                "fours": 5,
+                "sixes": 1,
+                "strike_rate": 161.9,
+                "dismissal": "b: Sonny Baker"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39045"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Middlesex Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39031",
+              "match_id": "ca_fixture_39031",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 5,
+                "balls": 8,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 62.5,
+                "dismissal": "b: Naavya Sharma"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39031"
+              ]
+            },
+            {
+              "date": "2026-07-03",
+              "opponent": "Sussex Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39028",
+              "match_id": "ca_fixture_39028",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 47,
+                "balls": 29,
+                "fours": 6,
+                "sixes": 2,
+                "strike_rate": 162.07,
+                "dismissal": "c: Oli Carter b: Danny Briggs"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39028"
+              ]
+            },
+            {
+              "date": "2026-07-01",
+              "opponent": "Surrey Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39021",
+              "match_id": "ca_fixture_39021",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 1,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.33,
+                "dismissal": "b: Reece Topley"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39021"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Northamptonshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39014",
+              "match_id": "ca_fixture_39014",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 23,
+                "balls": 11,
+                "fours": 3,
+                "sixes": 1,
+                "strike_rate": 209.09,
+                "dismissal": "c: Ben Sanderson b: James Sales"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39014"
+              ]
+            },
+            {
+              "date": "2026-06-09",
+              "opponent": "Kent Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39005",
+              "match_id": "ca_fixture_39005",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 8,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 75,
+                "dismissal": "c: Chris Benjamin b: Matt Milnes"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39005"
+              ]
+            },
+            {
+              "date": "2026-06-07",
+              "opponent": "Middlesex Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Merchant Taylors' School Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39000",
+              "match_id": "ca_fixture_39000",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 14,
+                "balls": 11,
+                "fours": 3,
+                "sixes": 0,
+                "strike_rate": 127.27,
+                "dismissal": "c: Josh de Caires b: Eathan Bosch"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39000"
+              ]
+            },
+            {
+              "date": "2026-05-31",
+              "opponent": "Derbyshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38984",
+              "match_id": "ca_fixture_38984",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 13,
+                "balls": 8,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 162.5,
+                "dismissal": "c: Aneurin Donald b: Nick Potts"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38984"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027891+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -573,9 +1794,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027909+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -583,15 +1805,282 @@
         {
           "name": "Sunil Narine",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-18",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159",
+              "match_id": "ca_fixture_40159",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "b: Rachin Ravindra"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 13,
+                "wickets": 3,
+                "economy": 3.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156",
+              "match_id": "ca_fixture_40156",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 2,
+                "economy": 7
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156"
+              ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 1,
+                "economy": 3.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149",
+              "match_id": "ca_fixture_40149",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 1,
+                "economy": 3.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145",
+              "match_id": "ca_fixture_40145",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 8,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 266.67,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 7,
+                "wickets": 0,
+                "economy": 1.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 2,
+                "economy": 5.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141",
+              "match_id": "ca_fixture_40141",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 25,
+                "dismissal": "c: Ben Dwarshuis b: Mitch Owen"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 25,
+                "wickets": 2,
+                "economy": 6.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139",
+              "match_id": "ca_fixture_40139",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 5,
+                "balls": 10,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "b: Marcus Stoinis"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 1,
+                "runs": 17,
+                "wickets": 2,
+                "economy": 4.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137",
+              "match_id": "ca_fixture_40137",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 300,
+                "dismissal": "c: Corbin Bosch b: Nosthush Kenjige"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 12,
+                "wickets": 1,
+                "economy": 3
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131",
+              "match_id": "ca_fixture_40131",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 15,
+                "balls": 12,
+                "fours": 0,
+                "sixes": 2,
+                "strike_rate": 125,
+                "dismissal": "lbw: Ottneil Baartman"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 18,
+                "wickets": 2,
+                "economy": 4.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027912+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -599,15 +2088,285 @@
         {
           "name": "Moeen Ali",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-15",
+              "opponent": "Somerset Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39065",
+              "match_id": "ca_fixture_39065",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "c: Thomas Rew b: Craig Overton"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39065"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Nottinghamshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39054",
+              "match_id": "ca_fixture_39054",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 20,
+                "balls": 14,
+                "fours": 1,
+                "sixes": 2,
+                "strike_rate": 142.86,
+                "dismissal": "c: Olly Stone b: Liam Patterson-White"
+              },
+              "bowling": {
+                "overs": "1",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 0,
+                "economy": 17
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39054"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Lancashire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39048",
+              "match_id": "ca_fixture_39048",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 2,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 25,
+                "dismissal": "c: Keaton Jennings b: Shadab Khan"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39048"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Leicestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39036",
+              "match_id": "ca_fixture_39036",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 10,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 111.11,
+                "dismissal": "c: Nick Kelly b: Rehan Ahmed"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39036"
+              ]
+            },
+            {
+              "date": "2026-07-03",
+              "opponent": "Durham Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39026",
+              "match_id": "ca_fixture_39026",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 60,
+                "balls": 32,
+                "fours": 1,
+                "sixes": 7,
+                "strike_rate": 187.5,
+                "dismissal": "c: Graham Clark b: Callum Parkinson"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 49,
+                "wickets": 0,
+                "economy": 16.33
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39026"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Derbyshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Queen's Park",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39018",
+              "match_id": "ca_fixture_39018",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 18,
+                "balls": 18,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 100,
+                "dismissal": "c: Yousaf Bin Naeem b: Sufyan Moqim"
+              },
+              "bowling": {
+                "overs": "1",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 0,
+                "economy": 21
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39018"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Hampshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The Rose Bowl",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39009",
+              "match_id": "ca_fixture_39009",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 8,
+                "balls": 9,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 88.89,
+                "dismissal": "c: Sonny Baker b: Chris Wood"
+              },
+              "bowling": {
+                "overs": "1",
+                "maidens": 0,
+                "runs": 8,
+                "wickets": 0,
+                "economy": 8
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39009"
+              ]
+            },
+            {
+              "date": "2026-06-07",
+              "opponent": "Leicestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Grace Road",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39003",
+              "match_id": "ca_fixture_39003",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 11,
+                "balls": 15,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 73.33,
+                "dismissal": "run out (Rehan Ahmed)"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 18,
+                "wickets": 1,
+                "economy": 6
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39003"
+              ]
+            },
+            {
+              "date": "2026-06-05",
+              "opponent": "Lancashire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38992",
+              "match_id": "ca_fixture_38992",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "b: Tom Hartley"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 3,
+                "economy": 4
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38992"
+              ]
+            },
+            {
+              "date": "2026-05-31",
+              "opponent": "Gloucestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38987",
+              "match_id": "ca_fixture_38987",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 15,
+                "balls": 15,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 100,
+                "dismissal": "c: Miles Hammond b: D'Arcy Short"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 6.33
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38987"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027914+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -674,9 +2433,10 @@
           "history_target_records": 10,
           "history_verified_records": 2,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.027933+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -709,6 +2469,34 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "run out (Rovman Powell)"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 40,
+                "wickets": 0,
+                "economy": 12.63
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
               ]
             },
             {
@@ -750,7 +2538,8 @@
                 "balls": 5,
                 "fours": 2,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 180
               },
               "bowling": {
                 "overs": "3.0",
@@ -760,8 +2549,10 @@
                 "economy": 11
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40152"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-05",
@@ -776,7 +2567,8 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 0
               },
               "bowling": {
                 "overs": "4.0",
@@ -786,18 +2578,146 @@
                 "economy": 3.75
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40146"
+              ],
+              "source_name": "Cricket Australia official scorecard"
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 1,
+                "economy": 9.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40138",
+              "match_id": "ca_fixture_40138",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 0,
+                "economy": 9.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40138"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40135",
+              "match_id": "ca_fixture_40135",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 1,
+                "economy": 7.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40135"
+              ]
+            },
+            {
+              "date": "2026-06-25",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40133",
+              "match_id": "ca_fixture_40133",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 9,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 450,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 4,
+                "economy": 7
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40133"
+              ]
+            },
+            {
+              "date": "2026-06-22",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40132",
+              "match_id": "ca_fixture_40132",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "run out (Trent Boult)"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 1,
+                "economy": 9.67
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40132"
               ]
             }
           ],
-          "history_required_records": 4,
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 4,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.027953+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -811,9 +2731,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027956+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -821,15 +2742,257 @@
         {
           "name": "Matthew Tromp",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-18",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159",
+              "match_id": "ca_fixture_40159",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 39,
+                "balls": 21,
+                "fours": 3,
+                "sixes": 3,
+                "strike_rate": 185.71,
+                "dismissal": "c: Lockie Ferguson b: Ben Dwarshuis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156",
+              "match_id": "ca_fixture_40156",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 8,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 114.29,
+                "dismissal": "c: Matt Short b: Ghulam Mudassar"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156"
+              ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 58,
+                "balls": 28,
+                "fours": 7,
+                "sixes": 2,
+                "strike_rate": 207.14,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151",
+              "match_id": "ca_fixture_40151",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 49,
+                "balls": 28,
+                "fours": 5,
+                "sixes": 2,
+                "strike_rate": 175,
+                "dismissal": "c: Sanjay Krishnamurthi b: Xavier Bartlett"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149",
+              "match_id": "ca_fixture_40149",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 50,
+                "balls": 32,
+                "fours": 2,
+                "sixes": 4,
+                "strike_rate": 156.25,
+                "dismissal": "c: Mitch Owen b: Ben Dwarshuis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145",
+              "match_id": "ca_fixture_40145",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 44,
+                "balls": 36,
+                "fours": 4,
+                "sixes": 1,
+                "strike_rate": 122.22,
+                "dismissal": "c: Romario Shepherd b: Corbin Bosch"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 11,
+                "balls": 11,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 100,
+                "dismissal": "c: Donovan Ferreira b: Dian Forrester"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141",
+              "match_id": "ca_fixture_40141",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 21,
+                "balls": 20,
+                "fours": 0,
+                "sixes": 2,
+                "strike_rate": 105,
+                "dismissal": "c: Steve Smith b: Mitch Owen"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139",
+              "match_id": "ca_fixture_40139",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 17,
+                "balls": 12,
+                "fours": 0,
+                "sixes": 2,
+                "strike_rate": 141.67,
+                "dismissal": "c: Cameron Gannon b: Marcus Stoinis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137",
+              "match_id": "ca_fixture_40137",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 12,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 2,
+                "strike_rate": 300,
+                "dismissal": "c: Kieron Pollard b: Rushil Ugarkar"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027958+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -837,15 +3000,292 @@
         {
           "name": "Andre Russell",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-18",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159",
+              "match_id": "ca_fixture_40159",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "b: Nikhil Chaudhary"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 0,
+                "economy": 6.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156",
+              "match_id": "ca_fixture_40156",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 62,
+                "balls": 50,
+                "fours": 4,
+                "sixes": 3,
+                "strike_rate": 124,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 0,
+                "economy": 8.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156"
+              ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 9,
+                "balls": 9,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 100,
+                "dismissal": "b: Hardus Viljoen"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 2,
+                "economy": 9.91
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151",
+              "match_id": "ca_fixture_40151",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 40,
+                "balls": 18,
+                "fours": 4,
+                "sixes": 3,
+                "strike_rate": 222.22,
+                "dismissal": "c: Finn Allen b: Ghulam Mudassar"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 42,
+                "wickets": 3,
+                "economy": 13.26
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149",
+              "match_id": "ca_fixture_40149",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 11,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 220,
+                "dismissal": "b: Jack Edwards"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 34,
+                "wickets": 3,
+                "economy": 8.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145",
+              "match_id": "ca_fixture_40145",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 2,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 25,
+                "dismissal": "c: Quinton de Kock b: Corbin Bosch"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 42,
+                "wickets": 0,
+                "economy": 10.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 42,
+                "wickets": 1,
+                "economy": 10.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141",
+              "match_id": "ca_fixture_40141",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "c: Nikhil Chaudhary b: Saurabh Netravalkar"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 1,
+                "economy": 7.33
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137",
+              "match_id": "ca_fixture_40137",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "b: Corbin Bosch"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 35,
+                "wickets": 4,
+                "economy": 8.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131",
+              "match_id": "ca_fixture_40131",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 14,
+                "balls": 12,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 116.67,
+                "dismissal": "c: Ali Sheikh b: Jessy Singh"
+              },
+              "bowling": {
+                "overs": "1",
+                "maidens": 0,
+                "runs": 8,
+                "wickets": 3,
+                "economy": 5.33
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027961+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -853,15 +3293,292 @@
         {
           "name": "Jason Holder",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-18",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159",
+              "match_id": "ca_fixture_40159",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 8,
+                "balls": 11,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 72.73,
+                "dismissal": "c&b: Ben Dwarshuis"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 31,
+                "wickets": 3,
+                "economy": 7.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159"
+              ]
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156",
+              "match_id": "ca_fixture_40156",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 0,
+                "economy": 7
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40156"
+              ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 600,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 3,
+                "economy": 8.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151",
+              "match_id": "ca_fixture_40151",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 3,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 60,
+                "dismissal": "c: Sanjay Krishnamurthi b: Haris Rauf"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 40,
+                "wickets": 4,
+                "economy": 10
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40151"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149",
+              "match_id": "ca_fixture_40149",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 4,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 150,
+                "dismissal": "c: Andries Gous b: Saurabh Netravalkar"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 48,
+                "wickets": 0,
+                "economy": 12
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40149"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145",
+              "match_id": "ca_fixture_40145",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 43,
+                "balls": 22,
+                "fours": 3,
+                "sixes": 3,
+                "strike_rate": 195.45,
+                "dismissal": "c: Trent Boult b: Rushil Ugarkar"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 47,
+                "wickets": 1,
+                "economy": 11.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40145"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 8,
+                "balls": 6,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 133.33,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 48,
+                "wickets": 2,
+                "economy": 12
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141",
+              "match_id": "ca_fixture_40141",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 5,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 71.43,
+                "dismissal": "c: Steve Smith b: Saurabh Netravalkar"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 0,
+                "economy": 4.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40141"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139",
+              "match_id": "ca_fixture_40139",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 21,
+                "balls": 20,
+                "fours": 1,
+                "sixes": 2,
+                "strike_rate": 105,
+                "dismissal": "b: Marcus Stoinis"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 1,
+                "economy": 6.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137",
+              "match_id": "ca_fixture_40137",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "b: Corbin Bosch"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 33,
+                "wickets": 1,
+                "economy": 8.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40137"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027963+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -875,9 +3592,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027975+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -898,9 +3616,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027977+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -914,9 +3633,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.027997+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -930,9 +3650,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028017+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -946,9 +3667,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028025+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -962,9 +3684,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028028+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -972,15 +3695,124 @@
         {
           "name": "Tabraiz Shamsi",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-01-17",
+              "opponent": "Melbourne Renegades Men",
+              "competition": "KFC BBL|15",
+              "venue": "Adelaide Oval",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23800",
+              "match_id": "ca_fixture_23800",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 4,
+                "economy": 3.91
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23800"
+              ]
+            },
+            {
+              "date": "2026-01-13",
+              "opponent": "Melbourne Stars Men",
+              "competition": "KFC BBL|15",
+              "venue": "MCG",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23796",
+              "match_id": "ca_fixture_23796",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 8,
+                "balls": 22,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 36.36,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 0,
+                "economy": 6.67
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23796"
+              ]
+            },
+            {
+              "date": "2026-01-09",
+              "opponent": "Hobart Hurricanes Men",
+              "competition": "KFC BBL|15",
+              "venue": "Ninja Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790",
+              "match_id": "ca_fixture_23790",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 4.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790"
+              ]
+            },
+            {
+              "date": "2026-01-04",
+              "opponent": "Perth Scorchers Men",
+              "competition": "KFC BBL|15",
+              "venue": "Optus Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23785",
+              "match_id": "ca_fixture_23785",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 7,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 100,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 3,
+                "economy": 7.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23785"
+              ]
+            }
+          ],
+          "history_required_records": 4,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028030+00:00",
+          "history_verified_records": 4,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -994,9 +3826,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028033+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1063,9 +3896,10 @@
           "history_target_records": 10,
           "history_verified_records": 2,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.028052+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1106,9 +3940,10 @@
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.028066+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1149,9 +3984,10 @@
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.028075+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1159,15 +3995,124 @@
         {
           "name": "Akeal Hosein",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-13",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 10,
+                "balls": 14,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 71.43,
+                "dismissal": "b: Jason Holder"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 1,
+                "economy": 4
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40152",
+              "match_id": "ca_fixture_40152",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "lbw: Saurabh Netravalkar"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 2,
+                "economy": 6.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40152"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40138",
+              "match_id": "ca_fixture_40138",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 36,
+                "wickets": 4,
+                "economy": 9
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40138"
+              ]
+            },
+            {
+              "date": "2026-06-22",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40132",
+              "match_id": "ca_fixture_40132",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 6,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 120,
+                "dismissal": "c: Quinton de Kock b: Corbin Bosch"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 0,
+                "economy": 9.67
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40132"
+              ]
+            }
+          ],
+          "history_required_records": 4,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028077+00:00",
+          "history_verified_records": 4,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1208,9 +4153,10 @@
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.028088+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1224,9 +4170,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028090+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1240,9 +4187,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028092+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1256,9 +4204,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028094+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1266,15 +4215,297 @@
         {
           "name": "Liam Livingstone",
           "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
+          "recent_matches": [
+            {
+              "date": "2026-07-12",
+              "opponent": "Durham Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39053",
+              "match_id": "ca_fixture_39053",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 17,
+                "balls": 19,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 89.47,
+                "dismissal": "b: Nathan Sowter"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 1,
+                "economy": 6
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39053"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Yorkshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39048",
+              "match_id": "ca_fixture_39048",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 60,
+                "balls": 39,
+                "fours": 4,
+                "sixes": 4,
+                "strike_rate": 153.85,
+                "dismissal": "c: Jonny Bairstow b: Logan van Beek"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 0,
+                "economy": 7.67
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39048"
+              ]
+            },
+            {
+              "date": "2026-07-06",
+              "opponent": "Derbyshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39038",
+              "match_id": "ca_fixture_39038",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 31,
+                "balls": 30,
+                "fours": 1,
+                "sixes": 2,
+                "strike_rate": 103.33,
+                "dismissal": "c: Yousaf Bin Naeem b: Sufyan Moqim"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 24,
+                "wickets": 2,
+                "economy": 6
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39038"
+              ]
+            },
+            {
+              "date": "2026-07-03",
+              "opponent": "Nottinghamshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39029",
+              "match_id": "ca_fixture_39029",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 47,
+                "balls": 31,
+                "fours": 2,
+                "sixes": 3,
+                "strike_rate": 151.61,
+                "dismissal": "c: Liam Patterson-White b: Benny Howell"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 1,
+                "economy": 8
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39029"
+              ]
+            },
+            {
+              "date": "2026-07-01",
+              "opponent": "Derbyshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "The County Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39023",
+              "match_id": "ca_fixture_39023",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 2,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.33,
+                "dismissal": "c: Aneurin Donald b: Akif Javed"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 0,
+                "economy": 9.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39023"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Leicestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Grace Road",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39008",
+              "match_id": "ca_fixture_39008",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 74,
+                "balls": 43,
+                "fours": 2,
+                "sixes": 7,
+                "strike_rate": 172.09,
+                "dismissal": "lbw: Ashton Turner"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 34,
+                "wickets": 2,
+                "economy": 8.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39008"
+              ]
+            },
+            {
+              "date": "2026-06-09",
+              "opponent": "Durham Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Riverside Ground",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39006",
+              "match_id": "ca_fixture_39006",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 85,
+                "balls": 31,
+                "fours": 6,
+                "sixes": 8,
+                "strike_rate": 274.19,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 1,
+                "economy": 9.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39006"
+              ]
+            },
+            {
+              "date": "2026-06-07",
+              "opponent": "Glamorgan Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Stanley Park",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38999",
+              "match_id": "ca_fixture_38999",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 81,
+                "balls": 37,
+                "fours": 3,
+                "sixes": 8,
+                "strike_rate": 218.92,
+                "dismissal": "c: Sean Dickson b: Nathan McAndrew"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 1,
+                "runs": 13,
+                "wickets": 3,
+                "economy": 3.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38999"
+              ]
+            },
+            {
+              "date": "2026-06-05",
+              "opponent": "Yorkshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38992",
+              "match_id": "ca_fixture_38992",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 44,
+                "balls": 30,
+                "fours": 4,
+                "sixes": 2,
+                "strike_rate": 146.67,
+                "dismissal": "c: Dom Bess b: Andrew Tye"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 1,
+                "economy": 9.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38992"
+              ]
+            },
+            {
+              "date": "2026-05-29",
+              "opponent": "Leicestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38975",
+              "match_id": "ca_fixture_38975",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 15,
+                "balls": 11,
+                "fours": 3,
+                "sixes": 0,
+                "strike_rate": 136.36,
+                "dismissal": "c: Ben Mike b: Liam Trevaskis"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 35,
+                "wickets": 1,
+                "economy": 11.67
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38975"
+              ]
+            }
+          ],
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028097+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1386,16 +4617,151 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
+            },
+            {
+              "date": "2026-07-13",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155",
+              "match_id": "ca_fixture_40155",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 51,
+                "balls": 34,
+                "fours": 5,
+                "sixes": 1,
+                "strike_rate": 150,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40155"
+              ]
+            },
+            {
+              "date": "2026-07-11",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40152",
+              "match_id": "ca_fixture_40152",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 20,
+                "balls": 15,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 133.33,
+                "dismissal": "c: Lahiru Milantha b: Ben Dwarshuis"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40152"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Seattle Orcas",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40146",
+              "match_id": "ca_fixture_40146",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 40,
+                "balls": 44,
+                "fours": 5,
+                "sixes": 0,
+                "strike_rate": 90.91,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40146"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143",
+              "match_id": "ca_fixture_40143",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 28,
+                "balls": 30,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 93.33,
+                "dismissal": "c: Rovman Powell b: Jason Holder"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40143"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40138",
+              "match_id": "ca_fixture_40138",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40138"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40135",
+              "match_id": "ca_fixture_40135",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40135"
+              ]
             }
           ],
-          "history_required_records": 4,
+          "history_required_records": 10,
           "squad_source": "https://www.ilt20.ae/",
           "history_target_records": 10,
-          "history_verified_records": 4,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.028117+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1409,9 +4775,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028120+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1634,9 +5001,10 @@
           "history_target_records": 10,
           "history_verified_records": 8,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.028140+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1650,9 +5018,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028143+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1693,9 +5062,10 @@
           "history_target_records": 10,
           "history_verified_records": 1,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-20T13:10:23.028161+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1709,9 +5079,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028164+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1725,9 +5096,10 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T13:10:23.028166+00:00",
+          "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
-            "Cricsheet all_json.zip"
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
           ],
           "history_search_complete": true,
           "history_search_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
@@ -1737,7 +5109,7 @@
       "squad_checked_at": "2026-12-20T13:22:01.446709+00:00"
     }
   ],
-  "team_last_5_checked_at": "2026-12-20T13:10:48.945380+00:00",
+  "team_last_5_checked_at": "2026-12-20T13:38:24.788316+00:00",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricket_australia_player_history_fixtures_checked": 120,
   "squad_source": {
@@ -1806,7 +5178,7 @@
     },
     "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20"
   },
-  "cricket_australia_player_history_checked_at": "2026-12-20T13:36:00.251990+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-20T13:39:07.640914+00:00",
   "official_playing_xi": {
     "retrieval_provider": "Awaiting independently verified official XI",
     "teams": {},
@@ -1853,8 +5225,8 @@
     "status": "telegram_confirmed"
   },
   "research_refresh": {
-    "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|Dubai International Cricket Stadium, Dubai, United Arab Emirates|T20||",
-    "refreshed_at": "2026-12-20T13:10:53.618071+00:00"
+    "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "refreshed_at": "2026-12-20T13:39:10.292216+00:00"
   },
   "fenstats_venue_version": 3,
   "live_state": {
@@ -2303,7 +5675,7 @@
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-20T13:36:00.251990+00:00",
+      "checked_at": "2026-12-20T13:39:07.640914+00:00",
       "competition_ids": [
         "3185",
         "4499",
