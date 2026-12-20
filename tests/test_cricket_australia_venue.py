@@ -68,6 +68,8 @@ class CricketAustraliaVenueTests(unittest.TestCase):
         metrics = venue_metrics(rows[:1])
         self.assertEqual(metrics["sample_count"], 1)
         self.assertEqual(metrics["highest_successful_chase"], 151)
+        no_suffix = dict(rows[0], result="Brisbane Heat won by 5 wickets")
+        self.assertEqual(venue_metrics([no_suffix])["highest_successful_chase"], 151)
 
 if __name__ == "__main__":
     unittest.main()
