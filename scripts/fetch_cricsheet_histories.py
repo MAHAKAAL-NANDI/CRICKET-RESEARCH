@@ -42,11 +42,14 @@ def norm(value):
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
+def is_target_gender(info):
+    gender=norm((info or {}).get("gender") or "")
+    return not gender or gender in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}
+
 def is_target_format(info):
     info=info or {}
     match_type=norm(info.get("match_type") or "")
-    gender=norm(info.get("gender") or "")
-    if gender and gender not in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}:
+    if not is_target_gender(info):
         return False
     if TARGET_FORMAT in {"ODI","WODI"}:
         return match_type in {"odi","one day international","one day"} or "one day international" in match_type
@@ -363,7 +366,7 @@ def merge_records(existing, incoming):
         key = str(record.get("date") or "")
         if key in by_date:
             current = by_date[key]
-            for field in ("opponent", "competition", "venue", "format", "source", "match_id"):
+            for field in ("opponent", "competition", "venue", "format", "gender", "source", "match_id"):
                 if not current.get(field) and record.get(field):
                     current[field] = record[field]
             for field in ("batting", "bowling"):
