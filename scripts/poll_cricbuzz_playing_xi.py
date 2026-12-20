@@ -107,6 +107,15 @@ def set_confirmed_output(value):
 def main():
     set_confirmed_output(False)
     data=json.loads(DATA.read_text(encoding="utf-8"))
+    try:
+        from xi_validation import validate_official_xi
+        prior_ok,_=validate_official_xi(data)
+    except Exception:
+        prior_ok=False
+    if prior_ok:
+        set_confirmed_output(True)
+        print("Retaining the already verified first-party XI for this exact fixture.")
+        return 0
     match=data.get("target_match") or {}
     expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
     key="|".join(expected+[str(match.get("date") or "")])
