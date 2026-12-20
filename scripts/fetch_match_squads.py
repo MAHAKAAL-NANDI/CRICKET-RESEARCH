@@ -1,134 +1,204 @@
 #!/usr/bin/env python3
-"""Discover the next fixture from OpenCricket; import only provider-published squads.
+"""Discover the next fixture and provider-published squads from Cricbuzz public pages.
 
-Fixtures and match detail require the OpenCricket Developer plan. This collector
-never falls back to hard-coded teams, dates, or player names. Published squads
-are explicitly kept separate from the official playing XI gate.
+This collector uses no API key. It selects the earliest future fixture from the
+official public schedule, verifies kickoff on that fixture's match-centre page,
+and imports only squads explicitly published on that same match centre. It never
+reuses stale fixture or squad data when a source is missing or malformed.
 """
 import json
-import os
+import re
 import sys
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
-BASE = "https://opencricketapi.com/v1"
-UA = "Nandi-Cricket-Research/2.0"
+SCHEDULE_URL = "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
+BASE = "https://m.cricbuzz.com"
+UA = "Mozilla/5.0 (compatible; NandiCricketResearch/2.0)"
 
 
-def api_get(path, params=None):
-    key = os.environ.get("OPENCRICKET_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("OPENCRICKET_API_KEY is missing; add it as a GitHub Actions secret.")
-    url = BASE + path
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
-    request = urllib.request.Request(
-        url,
-        headers={"Authorization": "Bearer " + key, "Accept": "application/json", "User-Agent": UA},
-    )
+class PageText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.links = []
+        self._link = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and (attrs.get("href", "").startswith("/live-cricket-scores/")
+                          or "live-cricket-scores/" in attrs.get("href", "")):
+            self._link = {"href": attrs.get("href", ""), "title": attrs.get("title", ""), "parts": []}
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._link is not None:
+            self._link["text"] = " ".join(" ".join(self._link.pop("parts")).split())
+            self.links.append(self._link)
+            self._link = None
+
+    def handle_data(self, data):
+        value = data.strip()
+        if value:
+            self.parts.append(value)
+            if self._link is not None:
+                self._link["parts"].append(value)
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-            plan = response.headers.get("X-Plan", "")
+            if response.status != 200:
+                raise RuntimeError("Cricbuzz returned HTTP " + str(response.status))
+            return response.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "replace")[:400]
-        if exc.code == 403:
-            raise RuntimeError("OpenCricket /fixtures requires Developer plan; current key cannot discover upcoming fixtures. " + body)
-        raise RuntimeError("OpenCricket API HTTP " + str(exc.code) + ": " + body)
-    if not isinstance(payload, dict) or not isinstance(payload.get("data"), (dict, list)):
-        raise RuntimeError("OpenCricket returned an unexpected response envelope.")
-    return payload, plan
+        raise RuntimeError("Cricbuzz HTTP " + str(exc.code) + " for " + url) from exc
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise RuntimeError("Cricbuzz source unavailable for " + url + ": " + str(exc)) from exc
+
+
+def parse_page(html):
+    parser = PageText()
+    parser.feed(html)
+    return parser
+
+
+def parse_match_date(text, now):
+    match = re.search(r"Match starts at\\s+([A-Z][a-z]{2}\\s+\\d{1,2}),\\s*(\\d{1,2}:\\d{2})\\s*GMT", text)
+    if not match:
+        raise RuntimeError("Match centre does not expose a verifiable GMT kickoff timestamp.")
+    month_day, clock = match.groups()
+    candidates = []
+    for year in (now.year - 1, now.year, now.year + 1):
+        try:
+            candidates.append(datetime.strptime(f"{month_day} {year} {clock}", "%b %d %Y %H:%M").replace(tzinfo=timezone.utc))
+        except ValueError:
+            continue
+    future = [value for value in candidates if value > now - timedelta(hours=12)]
+    if not future:
+        raise RuntimeError("Could not resolve match-centre kickoff year safely.")
+    return min(future, key=lambda value: abs((value - now).total_seconds()))
+
+
+def parse_squads(text, team_names):
+    marker = re.search(r"Squads\\s*:", text, re.IGNORECASE)
+    if not marker:
+        raise RuntimeError("Match centre has not published a squads section.")
+    section = text[marker.end():]
+    result = []
+    for team_name in team_names:
+        escaped = re.escape(team_name)
+        found = re.search(escaped + r"\\s+Squad\\s*:\\s*(.*?)(?=\\s+" +
+                          r"(?:[A-Z][A-Za-z .&'()-]+)\\s+Squad\\s*:|$)", section, re.IGNORECASE)
+        if not found:
+            raise RuntimeError("No published squad found for " + team_name + ".")
+        names = [part.strip(" .") for part in found.group(1).split(",") if part.strip(" .")]
+        clean = []
+        seen = set()
+        for name in names:
+            key = name.casefold()
+            if key not in seen and len(name) < 80:
+                seen.add(key)
+                clean.append(name)
+        if not clean:
+            raise RuntimeError("Published squad for " + team_name + " is empty.")
+        result.append(clean)
+    return result
 
 
 def main():
     now = datetime.now(timezone.utc)
-    start_date = now.date()
-    end_date = start_date + timedelta(days=13)
-    fixtures_payload, plan = api_get("/fixtures", {
-        "from": start_date.isoformat(),
-        "to": end_date.isoformat(),
-    })
-    fixtures = fixtures_payload["data"]
-    upcoming = []
-    for fixture in fixtures:
-        if not isinstance(fixture, dict) or fixture.get("state") != "pre":
+    schedule_html = fetch(SCHEDULE_URL)
+    schedule = parse_page(schedule_html)
+    candidates = []
+    for link in schedule.links:
+        title = link["title"].strip()
+        href = link["href"].strip()
+        if not title or " vs " not in title.casefold() or not href:
             continue
+        if href.startswith("http"):
+            url = href
+        else:
+            url = BASE + (href if href.startswith("/") else "/" + href)
+        # Skip duplicate links and cards without a canonical Cricbuzz match-centre URL.
+        if not re.search(r"/live-cricket-scores/\\d+/", url):
+            continue
+        candidates.append((title, url))
+    if not candidates:
+        raise RuntimeError("Official Cricbuzz schedule contained no parseable match-centre fixtures.")
+
+    seen_urls = set()
+    verified = []
+    for title, url in candidates:
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        detail_html = fetch(url)
+        detail = parse_page(detail_html)
+        detail_text = " ".join(detail.parts)
+        kickoff = parse_match_date(detail_text, now)
+        if kickoff <= now:
+            continue
+        teams = re.split(r"\\s+vs\\s+", title.split(",")[0], maxsplit=1, flags=re.IGNORECASE)
+        if len(teams) != 2 or not all(team.strip() for team in teams):
+            continue
+        teams = [team.strip() for team in teams]
         try:
-            kickoff = datetime.fromisoformat(str(fixture["start"]).replace("Z", "+00:00"))
-            if kickoff.tzinfo is None:
-                kickoff = kickoff.replace(tzinfo=timezone.utc)
-        except (KeyError, ValueError):
+            squads = parse_squads(detail_text, teams)
+        except RuntimeError:
+            # A fixture can be valid before squads are published. Keep searching
+            # for the next future fixture with published squads, never stale data.
             continue
-        if kickoff.astimezone(timezone.utc) > now and fixture.get("id"):
-            upcoming.append((kickoff, fixture))
-    if not upcoming:
-        raise RuntimeError("OpenCricket returned no future fixtures in the next 14 days; refusing to reuse stale match data.")
-    kickoff, fixture = min(upcoming, key=lambda item: item[0])
-    detail_payload, _ = api_get("/matches/" + urllib.parse.quote(str(fixture["id"]), safe=""))
-    detail = detail_payload["data"]
-    teams = detail.get("teams") or []
-    squads = detail.get("squads") or {}
-    if len(teams) != 2:
-        raise RuntimeError("Selected fixture detail does not contain exactly two teams.")
-    result_teams = []
-    for team in teams:
-        team_id, team_name = str(team.get("id") or ""), str(team.get("name") or "")
-        raw_players = squads.get(team_id) or []
-        if not team_id or not team_name or not raw_players:
-            raise RuntimeError("Provider has not published a squad for " + (team_name or team_id or "an unknown team") + "; no stale squad fallback allowed.")
-        players = []
-        seen = set()
-        for player in raw_players:
-            name = str(player.get("name") or "").strip()
-            if name and name.casefold() not in seen:
-                seen.add(name.casefold())
-                players.append({
-                    "name": name, "role": "Unspecified", "recent_matches": [],
-                    "history_required_records": 10, "squad_source": "OpenCricket match detail"
-                })
-        if not players:
-            raise RuntimeError("Published squad for " + team_name + " contains no usable player names.")
-        result_teams.append({
-            "name": team_name, "players": players,
-            "squad_source": "OpenCricket match detail",
-            "squad_checked_at": now.isoformat()
-        })
-    local_kickoff = kickoff.astimezone(__import__("zoneinfo").ZoneInfo("Asia/Kolkata"))
-    team_names = [team["name"] for team in result_teams]
+        verified.append((kickoff, title, url, detail_text, teams, squads))
+    if not verified:
+        raise RuntimeError("No future fixture with a verifiable kickoff and two published squads was found; refusing stale-data fallback.")
+
+    kickoff, title, source_url, detail_text, team_names, squads = min(verified, key=lambda row: row[0])
+    venue_match = re.search(r"Venue:\\s*(.*?)(?:\\s+Date & Time:|\\s+Start Time|$)", detail_text)
+    venue = venue_match.group(1).strip() if venue_match else "Venue not published"
+    competition = title.split(",")[-1].strip() if "," in title else "Competition not published"
+    local_kickoff = kickoff.astimezone(ZoneInfo("Asia/Kolkata"))
     match_date = local_kickoff.date().isoformat()
     match_key = "|".join(team_names + [match_date])
-    source_url = "https://opencricketapi.com/v1/matches/" + str(fixture["id"])
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     old_xi = data.get("official_playing_xi") or {}
     if old_xi.get("target_match_key") != match_key:
         data["official_playing_xi"] = {
             "status": "unconfirmed", "target_match_key": match_key,
             "source": None, "teams": {},
-            "retrieval_provider": "Awaiting official XI announcement"
+            "retrieval_provider": "Awaiting independently verified official XI"
         }
     data["target_match"] = {
         "team_1": team_names[0], "team_2": team_names[1],
         "date": match_date, "time": local_kickoff.strftime("%H:%M IST"),
-        "venue": str(fixture.get("venue") or detail.get("venue", {}).get("name") or "Venue not published"),
-        "competition": str((fixture.get("competition") or {}).get("name") or detail.get("event_name") or "Competition not published"),
-        "format": str(fixture.get("format") or detail.get("format") or ""),
-        "opencricket_match_id": str(fixture["id"]),
-        "sources": [source_url]
+        "venue": venue, "competition": competition,
+        "format": "", "cricbuzz_match_url": source_url,
+        "sources": [source_url, SCHEDULE_URL]
     }
-    data["teams"] = result_teams
+    data["teams"] = [
+        {"name": team_names[index],
+         "players": [{"name": name, "role": "Unspecified", "recent_matches": [],
+                      "history_required_records": 10,
+                      "squad_source": "Cricbuzz published match-centre squad"}
+                     for name in squads[index]],
+         "squad_source": "Cricbuzz published match-centre squad",
+         "squad_checked_at": now.isoformat()}
+        for index in range(2)
+    ]
     data["squad_source"] = {
-        "source": source_url, "status": "published_match_squads",
-        "fixture_key": match_key, "checked_at": now.isoformat(),
-        "provider_plan": plan or "not reported",
-        "note": "Provider-published squads only; not official playing XI. XI confirmation remains separately gated."
+        "source": source_url, "schedule_source": SCHEDULE_URL,
+        "status": "published_match_squads", "fixture_key": match_key,
+        "checked_at": now.isoformat(),
+        "note": "Cricbuzz match-centre published squads; not official playing XI. XI confirmation remains separately gated."
     }
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     print("Selected next fixture: " + " vs ".join(team_names) + " on " + match_date)
-    print("Stored provider-published squads: " + ", ".join(str(len(t["players"])) for t in result_teams))
+    print("Verified published squad sizes: " + ", ".join(str(len(team)) for team in squads))
     print("Official XI remains unconfirmed until independently verified.")
 
 
