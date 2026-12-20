@@ -39,8 +39,10 @@ def norm(value):
     return " ".join(value.casefold().split())
 
 def norm_team(value):
-    value = re.sub(r"\s+(?:men|women)$", "", str(value or ""), flags=re.I)
-    return norm(value)
+    value = str(value or "").strip()
+    if re.search(r"\s+women$", value, flags=re.I):
+        return norm(value)
+    return norm(re.sub(r"\s+men$", "", value, flags=re.I))
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
