@@ -25,8 +25,7 @@
     "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
     "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
     "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
-    "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26",
-    "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight"
+    "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
   ],
   "roster_checked_at_utc": "2026-12-20T12:59:55Z",
   "ilt20_rosters": {
@@ -134,6 +133,5 @@
       "source": "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26",
       "match_id": "cricbuzz-134232"
     }
-  ],
-  "ilt20_squad_source_url": "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight"
+  ]
 }
