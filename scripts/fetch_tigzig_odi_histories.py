@@ -17,7 +17,7 @@ def query(sql):
     try:
         with urllib.request.urlopen(req,timeout=45) as r: result=json.loads(r.read().decode())
     except urllib.error.HTTPError as exc:
-        body=exc.read(2000).decode("utf-8","replace").replace("\\n"," ")
+        body=exc.read(2000).decode("utf-8","replace").replace("\n"," ")
         raise RuntimeError(f"TigZig HTTP {exc.code}: {body}") from exc
     if not isinstance(result,dict) or result.get("truncated") or result.get("format")!="json" or result.get("error"):
         raise RuntimeError("TigZig SQL returned invalid, truncated, or failed data.")
