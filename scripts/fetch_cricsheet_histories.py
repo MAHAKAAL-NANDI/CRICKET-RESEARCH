@@ -6,6 +6,7 @@ including ILT20 and T20 Blast. No API key is required. Only exact normalized
 player-name matches are accepted; missing records remain missing, never guessed.
 """
 import io
+import csv
 import json
 import os
 import re
@@ -60,6 +61,66 @@ def is_t20_match(info):
 
 def overs_text(legal_balls):
     return str(legal_balls // 6) + "." + str(legal_balls % 6)
+
+PEOPLE_REGISTER_URL = "https://cricsheet.org/register/people.csv"
+NAMES_REGISTER_URL = "https://cricsheet.org/register/names.csv"
+
+
+def fetch_register_rows(url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/csv,*/*",
+        "Referer": "https://cricsheet.org/register/",
+    })
+    with urllib.request.urlopen(request, timeout=60) as response:
+        payload = response.read().decode("utf-8-sig", "replace")
+    return list(csv.DictReader(io.StringIO(payload)))
+
+
+def build_wanted_players(players, people_rows, names_rows):
+    """Resolve full squad names to Cricsheet's canonical short names via its register."""
+    aliases = {}
+    people_by_id = {}
+    for row in people_rows:
+        identifier = str(row.get("identifier") or "").strip()
+        if not identifier:
+            continue
+        people_by_id[identifier] = row
+        for value in (row.get("name"), row.get("unique_name")):
+            key = norm(value)
+            if key:
+                aliases.setdefault(key, set()).add(identifier)
+    for row in names_rows:
+        identifier = str(row.get("identifier") or "").strip()
+        key = norm(row.get("name"))
+        if identifier and key:
+            aliases.setdefault(key, set()).add(identifier)
+
+    wanted = {}
+    player_by_key = {}
+    resolved = 0
+    for player in players:
+        name = str(player.get("name") or "").strip()
+        if not name:
+            continue
+        matches = aliases.get(norm(name), set())
+        canonical = ""
+        if len(matches) == 1:
+            person = people_by_id.get(next(iter(matches)), {})
+            canonical = str(person.get("name") or person.get("unique_name") or "").strip()
+        key = norm(canonical or name)
+        if not key:
+            continue
+        if key in player_by_key and player_by_key[key] is not player:
+            # Never merge two squad members onto one ambiguous canonical name.
+            key = norm(name)
+            if key in player_by_key:
+                continue
+        if canonical:
+            resolved += 1
+        wanted[key] = name
+        player_by_key[key] = player
+    return wanted, player_by_key, resolved
 
 
 def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
@@ -333,8 +394,7 @@ def main():
     if not target_date:
         raise SystemExit("Target match date is missing.")
 
-    wanted = {}
-    player_by_key = {}
+    players_to_resolve = []
     for team in data.get("teams", [])[:2]:
         for player in team.get("players", []):
             name = str(player.get("name") or "").strip()
@@ -343,9 +403,16 @@ def main():
             unique_keys.discard(("", ""))
             required=int(player.get("history_required_records",10))
             if name and len(unique_keys) < required:
-                key = norm(name)
-                wanted[key] = name
-                player_by_key[key] = player
+                players_to_resolve.append(player)
+    try:
+        people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
+        names_rows = fetch_register_rows(NAMES_REGISTER_URL)
+        wanted, player_by_key, registry_resolved = build_wanted_players(players_to_resolve, people_rows, names_rows)
+        print(f"Cricsheet Register resolved {registry_resolved}/{len(players_to_resolve)} incomplete squad names to canonical archive names.")
+    except Exception as exc:
+        print("Cricsheet player-name register unavailable; using exact squad names: " + str(exc), file=sys.stderr)
+        wanted = {norm(p.get("name")): str(p.get("name") or "") for p in players_to_resolve}
+        player_by_key = {norm(p.get("name")): p for p in players_to_resolve}
 
     if not wanted:
         print("Player histories already complete; Cricsheet will still refresh exact-ground venue history.")
