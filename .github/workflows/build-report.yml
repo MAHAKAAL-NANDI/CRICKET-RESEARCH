@@ -52,6 +52,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Restore persistent research state
+        shell: bash
+        run: |
+          git fetch origin data-state
+          git show origin/data-state:data/research.json > "$RUNNER_TEMP/research-base.json"
+          cp "$RUNNER_TEMP/research-base.json" data/research.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+          current=json.loads(subprocess.check_output(["git","show","HEAD:data/research.json"],text=True))
+          state=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          if current.get("target_match"):
+              state["target_match"]=current["target_match"]
+          Path("data/research.json").write_text(json.dumps(state,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
