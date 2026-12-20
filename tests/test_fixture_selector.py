@@ -32,6 +32,7 @@ class FixtureSelectorTests(unittest.TestCase):
         self.assertEqual(result["date"], "2026-12-20")
         self.assertEqual(result["time"], "23:30 IST")
         self.assertEqual(result["team_1"], "West Indies Women")
+        self.assertEqual(result["format"], "ODI")
         self.assertIn("CA:99", result["cricket_australia_match_url"])
 
     def test_missing_team_or_venue_is_rejected(self):
@@ -40,12 +41,12 @@ class FixtureSelectorTests(unittest.TestCase):
 
     def test_selects_earliest_complete_future_fixture(self):
         payload = {"fixtures": [
-            {"id": 10, "startDateTime": "2026-12-21T10:00:00Z", "isPublished": True},
-            {"id": 11, "startDateTime": "2026-12-20T18:00:00Z", "isPublished": True},
+            {"id": 10, "startDateTime": "2026-12-21T10:00:00Z", "isPublished": True, "gameType": "T20 Domestic"},
+            {"id": 11, "startDateTime": "2026-12-20T18:00:00Z", "isPublished": True, "gameType": "T20 Domestic"},
         ]}
         def loader(fid):
             return {"fixture": {"id": int(fid), "startDateTime": "2026-12-20T18:00:00Z",
-                                "gameType": "ODI", "competition": {"name": "Series"},
+                                "gameType": "T20 Domestic", "competition": {"name": "Series"},
                                 "name": "Match"},
                     "homeTeam": {"name": "A"}, "awayTeam": {"name": "B"},
                     "venue": {"name": "Ground"}}
