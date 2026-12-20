@@ -18,11 +18,11 @@
   "image_preview_delivery": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T17:25:55.853654+00:00",
+    "sent_at": "2026-12-20T17:27:40.018694+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 81,
-    "payload_sha256": "e0dfa5e341e2428a04a40b498fe33a2c5a60c7cd52b1f3109d6cabd87d5f8f07",
-    "workflow_run_id": "50656360795"
+    "payload_sha256": "80b40eba9abebf70b238b4dd5b59f568c85c90d0a332d7e32bf3429e3b8f8132",
+    "workflow_run_id": "50656606656"
   },
   "published_squads": {
     "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
