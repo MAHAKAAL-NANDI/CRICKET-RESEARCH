@@ -213,6 +213,10 @@ def main():
         print("XI names observed, but announcement time is absent; keeping final-XI gate closed.")
         return 0
     source=f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/"
+    from xi_validation import valid_source_url
+    if not valid_source_url(source):
+        print("Cricbuzz is a secondary cross-check, not a first-party XI authority; official-XI confirmation remains blocked.")
+        return 0
     apply_confirmed_xi(data,expected,selected,source,announced)
     data["official_playing_xi"]={
         "status":"confirmed","target_match_key":key,
