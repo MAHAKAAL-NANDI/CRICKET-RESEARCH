@@ -218,13 +218,23 @@ def validate(require_official_xi=True):
         raise SystemExit("Report blocked: H2H last-five panel contains duplicate fixtures; five unique sourced meetings are required.")
 
     # Every left-column section must have its full sample before rendering.
+    if match.get("cricket_australia_fixture_id"):
+        if data.get("team_last_5_source") != "Cricket Australia official team fixture feeds and scorecards":
+            raise SystemExit("Report blocked: current fixture's overall-form data has not been refreshed from official team scorecards.")
+        counts=data.get("cricket_australia_team_form_counts") or {}
+        if any(int(counts.get(str(team.get("name") or ""),0))<5 for team in teams):
+            raise SystemExit("Report blocked: official team-form collector did not verify five matches for each target team.")
     for team in teams:
         records=(data.get("team_last_5") or {}).get(team.get("name"),[]) or []
         if len(records)<5:
             raise SystemExit(f"Report blocked: {team.get('name')} overall-form panel has {len(records)}/5 matches.")
         for record in records[:5]:
-            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
+            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source","match_id")):
                 raise SystemExit(f"Report blocked: incomplete overall-form record for {team.get('name')}.")
+            if str(record.get("date")) >= str(match.get("date") or ""):
+                raise SystemExit(f"Report blocked: overall-form for {team.get('name')} contains a match on or after the target fixture date.")
+            if match.get("cricket_australia_fixture_id") and not str(record.get("source") or "").startswith("https://apiv2.cricket.com.au/"):
+                raise SystemExit(f"Report blocked: overall-form for {team.get('name')} is not from official Cricket Australia scorecards.")
     for record in h2h[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","source","match_id")):
             raise SystemExit("Report blocked: incomplete head-to-head record.")
