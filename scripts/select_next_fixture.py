@@ -120,6 +120,7 @@ def normalize_detail(fixture, detail, schedule_url):
         "start_utc": start.isoformat().replace("+00:00", "Z"),
         "venue": venue_name + (", " + str(venue.get("city") or "").strip()
                                if venue.get("city") else ""),
+        "venue_id": venue.get("id") or match.get("venueId"),
         "competition": competition_name + ((" — " + str(match.get("name")).strip())
                                              if match.get("name") else ""),
         "format": game_type,
