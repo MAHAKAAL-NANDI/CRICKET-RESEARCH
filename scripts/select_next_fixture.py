@@ -156,6 +156,14 @@ def load_manual_target(now):
     roster_map = item.get("ilt20_rosters") or {}
     roster_a = roster_map.get(teams[0]) or []
     roster_b = roster_map.get(teams[1]) or []
+    h2h_records = item.get("ilt20_h2h_records") or []
+    expected_pair = {norm_team(teams[0]), norm_team(teams[1])}
+    for row in h2h_records:
+        sides = [str(x).strip() for x in str(row.get("teams") or "").split(" vs ")]
+        if (len(sides) != 2 or {norm_team(x) for x in sides} != expected_pair
+                or not str(row.get("source") or "").startswith(("https://www.ilt20.ae/","https://www.cricbuzz.com/"))
+                or not all(row.get(k) for k in ("date","score","result","venue","match_id"))):
+            raise RuntimeError("Manual ILT20 H2H record failed exact-team or source validation.")
     if (start is None or start <= now or not all(teams) or teams[0].casefold() == teams[1].casefold()
             or not str(item.get("fixture_id") or "").strip()
             or not str(item.get("venue") or "").strip()
@@ -167,7 +175,9 @@ def load_manual_target(now):
             or not (11 <= len(roster_a) <= 30 and 11 <= len(roster_b) <= 30)
             or len({str(x).strip().casefold() for x in roster_a}) != len(roster_a)
             or len({str(x).strip().casefold() for x in roster_b}) != len(roster_b)
-            or not str(item.get("roster_checked_at_utc") or "").strip()):
+            or not str(item.get("roster_checked_at_utc") or "").strip()
+            or len(h2h_records) < 5
+            or len({str(row.get("match_id")) for row in h2h_records}) != len(h2h_records)):
         raise RuntimeError("Manual fixture override failed identity, source, or future-start validation.")
     local_start = start.astimezone(IST)
     if item.get("date") != local_start.strftime("%Y-%m-%d") or item.get("time") != local_start.strftime("%H:%M") + " IST":
@@ -181,6 +191,7 @@ def load_manual_target(now):
         "ilt20_squad_source_url": item["ilt20_squad_source_url"],
         "ilt20_match_centre_id": str(item.get("ilt20_match_centre_id") or ""),
         "ilt20_opponent_confirmation_source": str(item.get("ilt20_opponent_confirmation_source") or ""),
+        "ilt20_h2h_records": sorted(h2h_records,key=lambda row: row.get("date") or "",reverse=True)[:5],
         "roster_checked_at_utc": item["roster_checked_at_utc"],
         "sources": sources, "schedule_source": item["schedule_source"],
         "schedule_source_scope": item["schedule_source_scope"],
