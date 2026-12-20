@@ -9,7 +9,7 @@ class OfficialXIValidationTests(unittest.TestCase):
             "official_playing_xi": {
                 "status":"confirmed",
                 "target_match_key":"Team A|Team B|2026-12-19",
-                "source":"https://www.cricbuzz.com/cricket-match-facts/1234",
+                "source":"https://www.cricket.com.au/matches/example",
                 "announced_at":"2026-12-19T10:00:00+00:00",
                 "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]},
             },
@@ -19,9 +19,11 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertFalse(valid_source_url("https://evil.com/?next=cricbuzz.com"))
         self.assertFalse(valid_source_url("http://cricbuzz.com/match"))
 
-    def test_accepts_approved_host_and_subdomain(self):
-        self.assertTrue(valid_source_url("https://www.cricbuzz.com/match"))
-        self.assertTrue(valid_source_url("https://www.espncricinfo.com/series"))
+    def test_accepts_first_party_host_and_rejects_secondary_score_sites(self):
+        self.assertTrue(valid_source_url("https://www.cricket.com.au/matches/example"))
+        self.assertTrue(valid_source_url("https://www.icc-cricket.com/news/example"))
+        self.assertFalse(valid_source_url("https://www.cricbuzz.com/match"))
+        self.assertFalse(valid_source_url("https://www.espncricinfo.com/series"))
 
     def test_requires_timezone_aware_non_future_timestamp(self):
         self.assertFalse(valid_announcement_timestamp("2026-12-19T10:00:00"))
@@ -41,7 +43,7 @@ class OfficialXIValidationTests(unittest.TestCase):
             ],
         }
         selected={"Team A":[f"A{i}" for i in range(1,12)],"Team B":[f"B{i}" for i in range(1,12)]}
-        apply_confirmed_xi(data,["Team A","Team B"],selected,"https://www.cricbuzz.com/cricket-match-facts/123","2026-12-19T10:00:00+00:00")
+        apply_confirmed_xi(data,["Team A","Team B"],selected,"https://www.cricket.com.au/matches/example","2026-12-19T10:00:00+00:00")
         self.assertEqual([len(t["players"]) for t in data["teams"]],[11,11])
         self.assertEqual([p["name"] for p in data["teams"][0]["players"]],selected["Team A"])
         self.assertEqual(data["teams"][0]["players"][0]["recent_matches"],[{"match_id":"1"}])
