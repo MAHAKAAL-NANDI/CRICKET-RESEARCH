@@ -1,5 +1,702 @@
 {
+  "sections_refresh_source": {
+    "player_history": {
+      "checked_at": "2026-12-20T16:56:37.723315+00:00",
+      "fixtures_checked": 199,
+      "provider_version": 2,
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "scorecards_failed": 0,
+      "tours_source": null,
+      "primary": "Cricsheet match archives"
+    }
+  },
+  "cricket_australia_player_history_fixtures_checked": 120,
+  "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "cricsheet_history_version": 8,
+  "cricket_australia_player_history_any_records": true,
+  "selected_fixture": {
+    "source": "https://www.windiescricket.com/fixtures/comp_id/9591/",
+    "checked_at": "2026-12-20T16:52:36.479Z",
+    "source_urls": [
+      "https://www.windiescricket.com/fixtures/comp_id/9591/",
+      "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
+      "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026"
+    ],
+    "fixture_id": "wiw-pakw-odi-3-2026-12-20",
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20"
+  },
+  "sections_refreshed_at": null,
+  "espncricinfo_direct_failures": {
+    "Anneke Bosch": "HTTP Error 403: Forbidden",
+    "Laura Wolvaardt": "HTTP Error 403: Forbidden",
+    "Alexandra Candler": "HTTP Error 403: Forbidden",
+    "Tazmin Brits": "HTTP Error 403: Forbidden",
+    "Nadine de Klerk": "HTTP Error 403: Forbidden",
+    "Ayabonga Khaka": "HTTP Error 403: Forbidden",
+    "Marizanne Kapp": "HTTP Error 403: Forbidden",
+    "Annerie Dercksen": "HTTP Error 403: Forbidden",
+    "Nonkululeko Mlaba": "HTTP Error 403: Forbidden",
+    "Karabo Meso": "HTTP Error 403: Forbidden",
+    "Sinalo Jafta": "HTTP Error 403: Forbidden",
+    "Tumi Sekhukhune": "HTTP Error 403: Forbidden",
+    "Nondumiso Shangase": "HTTP Error 403: Forbidden",
+    "Caitlin Wyngaard": "HTTP Error 403: Forbidden",
+    "Harmanpreet Kaur": "HTTP Error 403: Forbidden",
+    "Smriti Mandhana": "HTTP Error 403: Forbidden",
+    "Richa Ghosh": "HTTP Error 403: Forbidden",
+    "Harleen Deol": "HTTP Error 403: Forbidden",
+    "Jemimah Rodrigues": "HTTP Error 403: Forbidden",
+    "Yastika Bhatia": "HTTP Error 403: Forbidden",
+    "Deepti Sharma": "HTTP Error 403: Forbidden",
+    "Kranti Gaud": "HTTP Error 403: Forbidden",
+    "Nandni Sharma": "HTTP Error 403: Forbidden",
+    "Sayali Satghare": "HTTP Error 403: Forbidden",
+    "Jintimani Kalita": "HTTP Error 403: Forbidden",
+    "Prema Rawat": "HTTP Error 403: Forbidden",
+    "Sree Charani": "HTTP Error 403: Forbidden"
+  },
+  "cricket_australia_h2h_records_found": 20,
+  "tigzig_odi_records_added": 0,
+  "venue_last_10_source": null,
+  "same_ground_last_5": {
+    "verified": false,
+    "matches": []
+  },
+  "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
+  "cricket_australia_h2h_candidates": 22,
+  "h2h_last_5_source": null,
+  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
+  "target_match": {
+    "team_1": "West Indies Women",
+    "team_2": "Pakistan Women",
+    "competition": "Pakistan Women tour of West Indies 2026/27 — 3rd ODI",
+    "date": "2026-12-20",
+    "time": "23:30 IST",
+    "start_utc": "2026-12-20T18:00:00Z",
+    "format": "ODI",
+    "venue": "Windsor Park, Roseau, Dominica",
+    "fixture_id": "wiw-pakw-odi-3-2026-12-20",
+    "schedule_source": "https://www.windiescricket.com/fixtures/comp_id/9591/",
+    "match_centre_url": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "cricbuzz_match_id": "179465",
+    "schedule_checked_at": "2026-12-20T16:52:36.475Z"
+  },
+  "cricket_australia_player_history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+  "cricket_australia_h2h_scorecards_found": 21,
+  "published_squads": {
+    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "status": "published_match_squads",
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "checked_at": "2026-12-20T16:55:20.923489+00:00",
+    "teams": {
+      "West Indies Women": [
+        "Hayley Matthews",
+        "Chinelle Henry",
+        "Aaliyah Alleyne",
+        "Eboni Brathwaite",
+        "Shemaine Campbelle",
+        "Jahzara Claxton",
+        "Deandra Dottin",
+        "Afy Fletcher",
+        "Jannillea Glasgow",
+        "Realeanna Grimmond",
+        "Shawnisha Hector",
+        "Zaida James",
+        "Mandy Mangru",
+        "Karishma Ramharack",
+        "Stafanie Taylor"
+      ],
+      "Pakistan Women": [
+        "Fatima Sana",
+        "Ayesha Zafar",
+        "Gull Feroza",
+        "Momina Riasat",
+        "Muneeba Ali",
+        "Najiha Alvi",
+        "Nashra Sundhu",
+        "Sadaf Shamas",
+        "Shawaal Zulfiqar",
+        "Sidra Amin",
+        "Syeda Aroob Shah",
+        "Tasmia Rubab",
+        "Tuba Hassan",
+        "Umm-e-Hani",
+        "Waheeda Akhtar"
+      ]
+    }
+  },
+  "cricsheet_history_checked_at": "2026-12-20T13:10:23.028948+00:00",
+  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
+  "image_preview_delivery": {
+    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-20T16:54:59.217259+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 80,
+    "payload_sha256": "fa8beefd0aa27fe9add5c054bbbf967902eaaf69a24060bcd8cc82f358bfee27",
+    "workflow_run_id": "50652993458"
+  },
+  "research_source_map": {},
+  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
+  "fenstats_venue_version": 3,
+  "player_history_sources": {},
+  "cricket_australia_player_history_version": 2,
+  "research_refresh": {
+    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "refreshed_at": "2026-12-20T16:56:42.984277+00:00"
+  },
+  "cricket_australia_player_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
+  "cricsheet_history_target_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|T20",
+  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
+  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
+  "tigzig_odi_version": 1,
+  "same_ground_last_5_status": "pending_verified_source_data",
+  "cricket_australia_team_form_errors": [],
+  "fenstats_venue_status": "unavailable",
+  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "image_delivery": {},
+  "teams": [
+    {
+      "name": "West Indies Women",
+      "players": [
+        {
+          "name": "Hayley Matthews",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Chinelle Henry",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Aaliyah Alleyne",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Eboni Brathwaite",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Shemaine Campbelle",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Jahzara Claxton",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Deandra Dottin",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Afy Fletcher",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Jannillea Glasgow",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Realeanna Grimmond",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Shawnisha Hector",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Zaida James",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Mandy Mangru",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Karishma Ramharack",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Stafanie Taylor",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        }
+      ],
+      "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+      "squad_checked_at": "2026-12-20T16:55:20.923489+00:00"
+    },
+    {
+      "name": "Pakistan Women",
+      "players": [
+        {
+          "name": "Fatima Sana",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Ayesha Zafar",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Gull Feroza",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Momina Riasat",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Muneeba Ali",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Najiha Alvi",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Nashra Sundhu",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Sadaf Shamas",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Shawaal Zulfiqar",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Sidra Amin",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Syeda Aroob Shah",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Tasmia Rubab",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Tuba Hassan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Umm-e-Hani",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Waheeda Akhtar",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 0,
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
+        }
+      ],
+      "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+      "squad_checked_at": "2026-12-20T16:55:20.923489+00:00"
+    }
+  ],
+  "fenstats_venue_checked_at": "2026-12-20T16:56:38.841344+00:00",
+  "team_last_5_checked_at": "2026-12-20T16:55:41.965873+00:00",
+  "live_state": {},
+  "report_delivery": {},
+  "espncricinfo_direct_version": 12,
+  "cricket_australia_h2h_failures": [],
+  "espncricinfo_direct_success_count": 0,
+  "official_playing_xi": {
+    "source": null,
+    "status": "unconfirmed",
+    "note": "Awaiting toss-confirmed playing XIs for this exact fixture.",
+    "announced_at": null,
+    "teams": {},
+    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
+  },
+  "cricket_australia_team_form_counts": {
+    "Abu Dhabi Knight Riders": 5,
+    "Gulf Giants": 5
+  },
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  },
+  "sources": [
+    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
+    "https://www.windiescricket.com/fixtures/comp_id/9591/"
+  ],
+  "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
+  "h2h_last_5": [],
+  "venue_last_10_matches": [],
+  "prematch_alert": {
+    "status": "pending",
+    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
+  },
+  "cricsheet_archives_checked": 1,
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048,
+    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
+  },
+  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "cricket_australia_h2h_source": [
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
+  ],
   "cricket_australia_venue_records_found": 78,
+  "ground_stats": {},
+  "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
   "team_last_5": {
     "West Indies Women": [
       {
@@ -116,675 +813,11 @@
       }
     ]
   },
-  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
-  "venue_last_10_source": null,
-  "cricket_australia_h2h_failures": [],
-  "official_playing_xi": {
-    "source": null,
-    "status": "unconfirmed",
-    "note": "Awaiting toss-confirmed playing XIs for this exact fixture.",
-    "announced_at": null,
-    "teams": {},
-    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
-  },
-  "image_preview_delivery": {
-    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T16:54:59.217259+00:00",
-    "status": "telegram_preview_confirmed",
-    "telegram_message_id": 80,
-    "payload_sha256": "fa8beefd0aa27fe9add5c054bbbf967902eaaf69a24060bcd8cc82f358bfee27",
-    "workflow_run_id": "50652993458"
-  },
-  "cricket_australia_h2h_source": [
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
-  ],
-  "sections_refreshed_at": null,
-  "tigzig_odi_version": 1,
-  "sources": [
-    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
-    "https://www.windiescricket.com/fixtures/comp_id/9591/"
-  ],
-  "cricket_australia_team_form_errors": [],
-  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-  "cricsheet_archives_checked": 1,
-  "same_ground_last_5_status": "pending_verified_source_data",
-  "teams": [
-    {
-      "name": "West Indies Women",
-      "players": [
-        {
-          "name": "Hayley Matthews",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Chinelle Henry",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Aaliyah Alleyne",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Eboni Brathwaite",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Shemaine Campbelle",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Jahzara Claxton",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Deandra Dottin",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Afy Fletcher",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Jannillea Glasgow",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Realeanna Grimmond",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Shawnisha Hector",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Zaida James",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Mandy Mangru",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Karishma Ramharack",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Stafanie Taylor",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Pakistan Women",
-      "players": [
-        {
-          "name": "Fatima Sana",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Ayesha Zafar",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Gull Feroza",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Momina Riasat",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Muneeba Ali",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Najiha Alvi",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Nashra Sundhu",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Sadaf Shamas",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Shawaal Zulfiqar",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Sidra Amin",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Syeda Aroob Shah",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Tasmia Rubab",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Tuba Hassan",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Umm-e-Hani",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        },
-        {
-          "name": "Waheeda Akhtar",
-          "role": "Unspecified",
-          "recent_matches": [],
-          "history_required_records": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
-        }
-      ]
-    }
-  ],
-  "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "research_refresh": {
-    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "refreshed_at": "2026-12-20T16:54:57.349446+00:00"
-  },
-  "cricsheet_history_version": 8,
   "squad_source": {
     "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
     "status": "published_match_squads",
     "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "checked_at": "2026-12-20T16:52:36.479Z",
-    "note": "Fixture-specific published squad list shown on the Cricbuzz match centre; these are squad members, not a confirmed playing XI."
-  },
-  "cricket_australia_player_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
-  "research_source_map": {},
-  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
-  "target_match": {
-    "team_1": "West Indies Women",
-    "team_2": "Pakistan Women",
-    "competition": "Pakistan Women tour of West Indies 2026/27 — 3rd ODI",
-    "date": "2026-12-20",
-    "time": "23:30 IST",
-    "start_utc": "2026-12-20T18:00:00Z",
-    "format": "ODI",
-    "venue": "Windsor Park, Roseau, Dominica",
-    "fixture_id": "wiw-pakw-odi-3-2026-12-20",
-    "schedule_source": "https://www.windiescricket.com/fixtures/comp_id/9591/",
-    "match_centre_url": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "cricbuzz_match_id": "179465",
-    "schedule_checked_at": "2026-12-20T16:52:36.475Z"
-  },
-  "cricket_australia_player_history_fixtures_checked": 120,
-  "same_ground_last_5": {
-    "verified": false,
-    "matches": []
-  },
-  "cricket_australia_team_form_counts": {
-    "Abu Dhabi Knight Riders": 5,
-    "Gulf Giants": 5
-  },
-  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
-  "h2h_last_5": [],
-  "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
-  "cricket_australia_player_history_version": 2,
-  "team_last_5_checked_at": "2026-12-20T16:53:18.050826+00:00",
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
-  "cricket_australia_h2h_scorecards_found": 21,
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-20T16:54:48.902057+00:00",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 199,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    }
-  },
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "published_squads": {
-    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "source_name": "Cricbuzz fixture match centre",
-    "status": "published_match_squads",
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "checked_at": "2026-12-20T16:52:36.479Z",
-    "teams": {
-      "West Indies Women": [
-        "Hayley Matthews",
-        "Chinelle Henry",
-        "Aaliyah Alleyne",
-        "Eboni Brathwaite",
-        "Shemaine Campbelle",
-        "Jahzara Claxton",
-        "Deandra Dottin",
-        "Afy Fletcher",
-        "Jannillea Glasgow",
-        "Realeanna Grimmond",
-        "Shawnisha Hector",
-        "Zaida James",
-        "Mandy Mangru",
-        "Karishma Ramharack",
-        "Stafanie Taylor"
-      ],
-      "Pakistan Women": [
-        "Fatima Sana",
-        "Ayesha Zafar",
-        "Gull Feroza",
-        "Momina Riasat",
-        "Muneeba Ali",
-        "Najiha Alvi",
-        "Nashra Sundhu",
-        "Sadaf Shamas",
-        "Shawaal Zulfiqar",
-        "Sidra Amin",
-        "Syeda Aroob Shah",
-        "Tasmia Rubab",
-        "Tuba Hassan",
-        "Umm-e-Hani",
-        "Waheeda Akhtar"
-      ]
-    }
-  },
-  "fenstats_venue_version": 3,
-  "venue_last_10_matches": [],
-  "espncricinfo_direct_version": 12,
-  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
-  "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
-  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
-  "fenstats_venue_checked_at": "2026-12-20T16:54:50.036075+00:00",
-  "h2h_last_5_source": null,
-  "espncricinfo_direct_failures": {
-    "Anneke Bosch": "HTTP Error 403: Forbidden",
-    "Laura Wolvaardt": "HTTP Error 403: Forbidden",
-    "Alexandra Candler": "HTTP Error 403: Forbidden",
-    "Tazmin Brits": "HTTP Error 403: Forbidden",
-    "Nadine de Klerk": "HTTP Error 403: Forbidden",
-    "Ayabonga Khaka": "HTTP Error 403: Forbidden",
-    "Marizanne Kapp": "HTTP Error 403: Forbidden",
-    "Annerie Dercksen": "HTTP Error 403: Forbidden",
-    "Nonkululeko Mlaba": "HTTP Error 403: Forbidden",
-    "Karabo Meso": "HTTP Error 403: Forbidden",
-    "Sinalo Jafta": "HTTP Error 403: Forbidden",
-    "Tumi Sekhukhune": "HTTP Error 403: Forbidden",
-    "Nondumiso Shangase": "HTTP Error 403: Forbidden",
-    "Caitlin Wyngaard": "HTTP Error 403: Forbidden",
-    "Harmanpreet Kaur": "HTTP Error 403: Forbidden",
-    "Smriti Mandhana": "HTTP Error 403: Forbidden",
-    "Richa Ghosh": "HTTP Error 403: Forbidden",
-    "Harleen Deol": "HTTP Error 403: Forbidden",
-    "Jemimah Rodrigues": "HTTP Error 403: Forbidden",
-    "Yastika Bhatia": "HTTP Error 403: Forbidden",
-    "Deepti Sharma": "HTTP Error 403: Forbidden",
-    "Kranti Gaud": "HTTP Error 403: Forbidden",
-    "Nandni Sharma": "HTTP Error 403: Forbidden",
-    "Sayali Satghare": "HTTP Error 403: Forbidden",
-    "Jintimani Kalita": "HTTP Error 403: Forbidden",
-    "Prema Rawat": "HTTP Error 403: Forbidden",
-    "Sree Charani": "HTTP Error 403: Forbidden"
-  },
-  "fenstats_venue_status": "unavailable",
-  "tigzig_odi_records_added": 0,
-  "cricket_australia_player_history_any_records": true,
-  "live_state": {},
-  "report_delivery": {},
-  "player_history_sources": {},
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "espncricinfo_direct_success_count": 0,
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "cricsheet_history_target_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|T20",
-  "cricket_australia_player_history_checked_at": "2026-12-20T16:54:48.902057+00:00",
-  "cricket_australia_h2h_candidates": 22,
-  "ground_stats": {},
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048,
-    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
-  },
-  "cricket_australia_h2h_records_found": 20,
-  "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
-  "selected_fixture": {
-    "source": "https://www.windiescricket.com/fixtures/comp_id/9591/",
-    "checked_at": "2026-12-20T16:52:36.479Z",
-    "source_urls": [
-      "https://www.windiescricket.com/fixtures/comp_id/9591/",
-      "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
-      "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026"
-    ],
-    "fixture_id": "wiw-pakw-odi-3-2026-12-20",
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20"
-  },
-  "prematch_alert": {
-    "status": "pending",
-    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
-  },
-  "cricsheet_history_checked_at": "2026-12-20T13:10:23.028948+00:00",
-  "image_delivery": {}
+    "checked_at": "2026-12-20T16:55:20.923489+00:00",
+    "note": "Fixture-specific published squad lists; not the official playing XI."
+  }
 }
