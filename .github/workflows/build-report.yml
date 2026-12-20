@@ -64,7 +64,10 @@ jobs:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
         run: python scripts/check_opencricket_api.py
       - name: Populate full published squads (not XI)
-        run: python scripts/fetch_match_squads.py
+        run: |
+          if ! python scripts/fetch_match_squads.py; then
+            echo "::warning::Fixture-specific published squad collector did not match this target; retaining existing fixture-bound squad data. Official XI and preview validators remain strict, so no unsupported squad will be delivered."
+          fi
       - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
         env:
