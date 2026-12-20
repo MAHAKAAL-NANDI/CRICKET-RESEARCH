@@ -187,11 +187,11 @@
   "image_preview_delivery": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T17:04:05.413001+00:00",
+    "sent_at": "2026-12-20T17:05:03.360949+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 81,
     "payload_sha256": "fa8beefd0aa27fe9add5c054bbbf967902eaaf69a24060bcd8cc82f358bfee27",
-    "workflow_run_id": "50654133043"
+    "workflow_run_id": "50654154449"
   },
   "tigzig_odi_version": 1,
   "cricket_australia_h2h_source": [
