@@ -277,7 +277,7 @@ def main():
     data["cricket_australia_player_history_any_records"]=bool(any(counts.values()))
     gender_scope="Women's" if "women" in str(target.get("team_1") or "").casefold() else "Men's"
     data["cricket_australia_player_history_scope"]=f"{gender_scope} {str(target.get('format') or 'T20')} official Cricket Australia scorecards for {str(target.get('competition') or 'target competition')}"
-    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":5}
+    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":(team_feed_urls[0] if team_feed_urls else ""), "team_fixtures_feed_sources":team_feed_urls,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":5}
     annotate_coverage(data,checked)
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     for n,count in counts.items(): print(str(n)+": "+str(count)+" Cricket Australia records in retained history.")
