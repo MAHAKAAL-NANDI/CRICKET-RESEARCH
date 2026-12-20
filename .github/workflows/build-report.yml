@@ -222,6 +222,7 @@ jobs:
       - name: Persist refreshed research data
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
+          RESEARCH_BASE_FILE: ${{ runner.temp }}/research-base.json
         run: python scripts/persist_research_data.py
       - name: Verify official XI and player research completeness
         id: readiness
@@ -248,6 +249,7 @@ jobs:
         if: always()
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          RESEARCH_BASE_FILE: ${{ runner.temp }}/research-base.json
           PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
         run: |
           if [ "$FINAL_READY" = "true" ]; then
@@ -472,23 +474,4 @@ jobs:
           }
           path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.json
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "Record Telegram report delivery [skip ci]"
-          # Keep the delivery record on the branch that built and sent the report.
-          # Avoid rebasing unrelated repository histories or pushing into main.
-          # This reusable workflow may be called by the monitor on main;
-          # always persist to the branch actually checked out by this workflow.
-          target_branch="${GITHUB_REF_NAME:-$(git branch --show-current)}"
-          checked_out_branch="$(git branch --show-current)"
-          if [ -z "$target_branch" ] || [ "$checked_out_branch" != "$target_branch" ]; then
-            echo "::error::Refusing to persist report delivery: event branch ($target_branch) does not match checkout ($checked_out_branch)."
-            exit 1
-          fi
-          git fetch origin "$target_branch"
-          git rebase "origin/$target_branch"
-          git push origin "HEAD:refs/heads/$target_branch"
+          python scripts/persist_research_data.py
