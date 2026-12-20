@@ -170,7 +170,7 @@ def annotate_coverage(data, checked_at):
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
             count=min(10,len(player.get("recent_matches") or []))
-            required=count
+            required=max(1,count)
             player["history_target_records"]=10
             player["history_required_records"]=required
             player["history_verified_records"]=count
