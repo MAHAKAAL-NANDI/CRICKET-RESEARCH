@@ -51,6 +51,31 @@ def extract_status(live_payload):
             return value.strip()
     return ""
 
+def normalize_team(value):
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+
+
+def extract_team_names(live_payload):
+    header = live_payload.get("matchHeader") if isinstance(live_payload, dict) else {}
+    if not isinstance(header, dict):
+        return set()
+    names = set()
+    for side in ("team1", "team2"):
+        team = header.get(side)
+        if isinstance(team, dict):
+            name = team.get("name") or team.get("teamName") or team.get("shortName")
+        else:
+            name = team if isinstance(team, str) else None
+        if name:
+            names.add(normalize_team(name))
+    return names
+
+
+def fixture_matches_payload(match, live_payload):
+    expected = {normalize_team(match.get("team_1")), normalize_team(match.get("team_2"))}
+    expected.discard("")
+    return len(expected) == 2 and extract_team_names(live_payload) == expected
+
 
 def is_terminal_status(status):
     """Accept only explicit terminal provider states, never substring matches."""
@@ -131,22 +156,30 @@ def main():
     research = json.loads(RESEARCH.read_text(encoding="utf-8"))
     match = research.get("target_match") or {}
     configured_id = str(match.get("cricbuzz_match_id") or "").strip()
+    # A repository variable/manual input may supply the active match ID, but it
+    # is bound to this fixture only after Cricbuzz's own team names match exactly.
+    if configured_id and configured_id != args.match_id:
+        print("Configured Cricbuzz ID differs from the active fixture; no changes made.")
+        return 0
+    if not fixture_matches_payload(match, live):
+        print("Cricbuzz team names do not exactly match the active fixture; no changes made.")
+        return 0
+    if not configured_id:
+        match["cricbuzz_match_id"] = args.match_id
     terminal = is_terminal_status(status)
     if terminal:
-        if configured_id == args.match_id:
-            from datetime import datetime, timezone
-            research["live_state"] = {
-                **(research.get("live_state") or {}),
-                "match_status": "completed",
-                "provider_status": status,
-                "cricbuzz_match_id": args.match_id,
-                "status_source": f"{BASE}/comm/{args.match_id}",
-                "status_checked_at": datetime.now(timezone.utc).isoformat(),
-            }
-            RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print("Authoritative terminal status recorded for the exact active fixture.")
-        else:
-            print("Terminal status belongs to a different or unbound match ID; active fixture data retained.")
+        from datetime import datetime, timezone
+        research["target_match"] = match
+        research["live_state"] = {
+            **(research.get("live_state") or {}),
+            "match_status": "completed",
+            "provider_status": status,
+            "cricbuzz_match_id": args.match_id,
+            "status_source": f"{BASE}/comm/{args.match_id}",
+            "status_checked_at": datetime.now(timezone.utc).isoformat(),
+        }
+        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        print("Authoritative terminal status recorded for the exact team-matched active fixture.")
         return 0
     if not is_live_status(status):
         print(json.dumps({"status": "not_live_or_unrecognized", "provider_status": status}))
@@ -165,6 +198,7 @@ def main():
     # The script directory is on sys.path when this file is executed directly.
     from update_dismissals import apply_dismissals
 
+    research["target_match"] = match
     newly_out = apply_dismissals(research, normalized)
     if newly_out:
         RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
