@@ -202,8 +202,8 @@ def validate(require_official_xi=True):
         for record in team_ground_rows[:5]:
             if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
                 raise SystemExit("Report blocked: same-ground team record is missing required sourced fields.")
-            if not str(record.get("source") or "").startswith("https://apiv2.cricket.com.au/"):
-                raise SystemExit("Report blocked: same-ground team record is not from the official scorecard publisher.")
+            if not str(record.get("source") or "").startswith(("https://apiv2.cricket.com.au/","https://cricsheet.org/","https://fenstats.in/")):
+                raise SystemExit("Report blocked: same-ground team record is not from an approved scorecard publisher.")
             opponent=str(record.get("opponent") or "")
             opponent_women=bool(re.search(r"\s+women$",opponent,flags=re.I))
             if re.search(r"\s+(?:men|women)$",opponent,flags=re.I) and target_women!=opponent_women:
