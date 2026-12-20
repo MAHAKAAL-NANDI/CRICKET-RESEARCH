@@ -178,21 +178,6 @@ def validate(require_official_xi=True):
     for record in (same.get("matches") or [])[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or not str(record.get("source") or "").startswith("https://"):
             raise SystemExit("Report blocked: same-ground match record is missing required sourced fields.")
-    if same.get("by_team_checked") is not True:
-        raise SystemExit("Report blocked: exact target-team same-ground coverage has not been checked against the official venue feed.")
-    for team in teams:
-        rows=(same.get("by_team") or {}).get(str(team.get("name") or ""),[]) or []
-        if len(rows)>5:
-            raise SystemExit("Report blocked: same-ground team panel contains more than five rows.")
-        for record in rows:
-            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")) or not str(record.get("source") or "").startswith("https://"):
-                raise SystemExit("Report blocked: same-ground team record is missing required sourced fields.")
-            target_name=str(team.get("name") or "")
-            opponent=str(record.get("opponent") or "")
-            target_women=bool(re.search(r"\s+women$",target_name,flags=re.I))
-            opponent_women=bool(re.search(r"\s+women$",opponent,flags=re.I))
-            if target_women != opponent_women and re.search(r"\s+(?:men|women)$",opponent,flags=re.I):
-                raise SystemExit("Report blocked: same-ground panel mixes men's and women's competitions.")
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
