@@ -213,8 +213,9 @@ def venue():
 def ground():
     x,y,w,h=LX,770,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     half=(w-10)//2;x1=x+4;x2=x+5+half
-    cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     by=(DATA.get("same_ground_last_5") or {}).get("by_team") or {}
+    cell(x1,y+31,half,20,f'{A["name"]} ({len(by.get(A["name"],[]) or [])}/5)',NAVY,9,True,WHITE)
+    cell(x2,y+31,half,20,f'{B["name"]} ({len(by.get(B["name"],[]) or [])}/5)',TEAL,9,True,WHITE)
     if not (DATA.get("same_ground_last_5") or {}).get("verified"):
         fit(x+w/2,y+125,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
     for team,xx in ((A["name"],x1),(B["name"],x2)):
