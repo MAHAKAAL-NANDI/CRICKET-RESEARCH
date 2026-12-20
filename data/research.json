@@ -30,7 +30,7 @@
     ],
     "schedule_source": "Cricket Australia official match-centre fixtures feed",
     "schedule_source_scope": "Cricket Australia match-centre coverage; not a complete global cricket calendar",
-    "schedule_checked_at": "2026-12-20T12:11:44.170335+00:00"
+    "schedule_checked_at": "2026-12-20T12:12:50.619198+00:00"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -96,7 +96,7 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "checked_at": "2026-12-20T12:11:44.170335+00:00"
+    "checked_at": "2026-12-20T12:12:50.619198+00:00"
   },
   "teams": [
     {
@@ -314,7 +314,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:11:44.419633+00:00"
+      "squad_checked_at": "2026-12-20T12:12:50.810235+00:00"
     },
     {
       "name": "Brisbane Heat Men",
@@ -531,7 +531,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:11:44.419671+00:00"
+      "squad_checked_at": "2026-12-20T12:12:50.810248+00:00"
     }
   ],
   "squad_source": {
@@ -539,7 +539,7 @@
     "source_name": "Cricket Australia official match preview",
     "status": "published_match_squads",
     "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "checked_at": "2026-12-20T12:11:44.419691+00:00",
+    "checked_at": "2026-12-20T12:12:50.810259+00:00",
     "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated."
   },
   "team_last_5": {
@@ -681,11 +681,301 @@
       "provider_version": 2
     }
   },
-  "fenstats_venue_checked_at": "2026-12-20T12:12:11.786225+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T12:13:35.548323+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 3,
   "research_refresh": {
     "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|Junction Oval, Melbourne|T20||",
-    "refreshed_at": "2026-12-20T12:12:11.839301+00:00"
+    "refreshed_at": "2026-12-20T12:13:35.603657+00:00"
+  },
+  "cricket_australia_venue_checked_at": "2026-12-20T12:13:34.672226+00:00",
+  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+  "cricket_australia_venue_records_found": 78,
+  "venue_last_10_matches": [
+    {
+      "date": "2025-12-05",
+      "teams": "Melbourne Stars Women vs Sydney Thunder Women",
+      "score": "66/6 (10.0) vs 79/1 (7.1)",
+      "result": "Sydney Thunder Women won by 9 wickets",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24317",
+      "match_id": "ca_fixture_24317",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-12-04",
+      "teams": "Sydney Sixers Women vs Melbourne Renegades Women",
+      "score": "130/9 (20.0) vs 134/4 (16.2)",
+      "result": "Melbourne Renegades Women won by 6 wickets",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24315",
+      "match_id": "ca_fixture_24315",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-11-29",
+      "teams": "Melbourne Stars Women vs Melbourne Renegades Women",
+      "score": "160/5 (20.0) vs 115/10 (16.3)",
+      "result": "Melbourne Stars Women won by 45 runs",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24307",
+      "match_id": "ca_fixture_24307",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-11-27",
+      "teams": "Melbourne Renegades Women vs Perth Scorchers Women",
+      "score": "150/10 (20.0) vs 151/6 (18.4)",
+      "result": "Perth Scorchers Women won by 4 wickets",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24304",
+      "match_id": "ca_fixture_24304",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-11-26",
+      "teams": "Melbourne Stars Women vs Hobart Hurricanes Women",
+      "score": "151/6 (20.0) vs 114/10 (16.2)",
+      "result": "Melbourne Stars Women won by 37 runs",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24303",
+      "match_id": "ca_fixture_24303",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-11-16",
+      "teams": "Melbourne Stars Women vs Melbourne Renegades Women",
+      "score": "141/7 (20.0) vs 145/6 (18.5)",
+      "result": "Melbourne Renegades Women won by 4 wickets",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24292",
+      "match_id": "ca_fixture_24292",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-11-15",
+      "teams": "Adelaide Strikers Women vs Perth Scorchers Women",
+      "score": "112/10 (17.4) vs 55/2 (9.1)",
+      "result": "Perth Scorchers Women won by 9 runs",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24291",
+      "match_id": "ca_fixture_24291",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-11-11",
+      "teams": "Sydney Thunder Women vs Melbourne Renegades Women",
+      "score": "148/7 (20.0) vs 151/6 (18.1)",
+      "result": "Melbourne Renegades Women won by 4 wickets",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24284",
+      "match_id": "ca_fixture_24284",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-11-10",
+      "teams": "Melbourne Stars Women vs Adelaide Strikers Women",
+      "score": "184/5 (20.0) vs 32/1 (4.2)",
+      "result": "No Result",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|11",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24283",
+      "match_id": "ca_fixture_24283",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2024-11-22",
+      "teams": "Sydney Thunder Women vs Melbourne Renegades Women",
+      "score": "133/10 (19.1) vs 137/1 (14.2)",
+      "result": "Melbourne Renegades Women won by 9 wickets",
+      "venue": "Junction Oval",
+      "format": "T20",
+      "competition": "Weber WBBL|10",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20851",
+      "match_id": "ca_fixture_20851",
+      "source_name": "Cricket Australia official scorecard"
+    }
+  ],
+  "venue_last_10_source": "Cricket Australia official venue fixtures and scorecards",
+  "ground_stats": {
+    "venue_last_10": {
+      "sample_count": 10,
+      "sample_description": "10 most recent completed T20 matches at target venue, any teams, before target match",
+      "average_first_innings": 137.5,
+      "average_second_innings": 111.3,
+      "highest_innings_score": 184,
+      "lowest_innings_score": 32,
+      "highest_successful_chase": 151,
+      "lowest_successful_defence": 55
+    }
+  },
+  "same_ground_last_5": {
+    "verified": true,
+    "source": "Cricket Australia official match-centre scorecards",
+    "matches": [
+      {
+        "date": "2025-12-05",
+        "teams": "Melbourne Stars Women vs Sydney Thunder Women",
+        "score": "66/6 (10.0) vs 79/1 (7.1)",
+        "result": "Sydney Thunder Women won by 9 wickets",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24317",
+        "match_id": "ca_fixture_24317",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-12-04",
+        "teams": "Sydney Sixers Women vs Melbourne Renegades Women",
+        "score": "130/9 (20.0) vs 134/4 (16.2)",
+        "result": "Melbourne Renegades Women won by 6 wickets",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24315",
+        "match_id": "ca_fixture_24315",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-11-29",
+        "teams": "Melbourne Stars Women vs Melbourne Renegades Women",
+        "score": "160/5 (20.0) vs 115/10 (16.3)",
+        "result": "Melbourne Stars Women won by 45 runs",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24307",
+        "match_id": "ca_fixture_24307",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-11-27",
+        "teams": "Melbourne Renegades Women vs Perth Scorchers Women",
+        "score": "150/10 (20.0) vs 151/6 (18.4)",
+        "result": "Perth Scorchers Women won by 4 wickets",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24304",
+        "match_id": "ca_fixture_24304",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-11-26",
+        "teams": "Melbourne Stars Women vs Hobart Hurricanes Women",
+        "score": "151/6 (20.0) vs 114/10 (16.2)",
+        "result": "Melbourne Stars Women won by 37 runs",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24303",
+        "match_id": "ca_fixture_24303",
+        "source_name": "Cricket Australia official scorecard"
+      }
+    ],
+    "by_team": {
+      "Melbourne Stars Men": [
+        {
+          "date": "2025-12-05",
+          "opponent": "Sydney Thunder Women",
+          "score": "66/6 (10.0)",
+          "opponent_score": "79/1 (7.1)",
+          "result": "Lost",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24317"
+        },
+        {
+          "date": "2025-11-29",
+          "opponent": "Melbourne Renegades Women",
+          "score": "160/5 (20.0)",
+          "opponent_score": "115/10 (16.3)",
+          "result": "Won",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24307"
+        },
+        {
+          "date": "2025-11-26",
+          "opponent": "Hobart Hurricanes Women",
+          "score": "151/6 (20.0)",
+          "opponent_score": "114/10 (16.2)",
+          "result": "Won",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24303"
+        },
+        {
+          "date": "2025-11-16",
+          "opponent": "Melbourne Renegades Women",
+          "score": "141/7 (20.0)",
+          "opponent_score": "145/6 (18.5)",
+          "result": "Lost",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24292"
+        },
+        {
+          "date": "2025-11-10",
+          "opponent": "Adelaide Strikers Women",
+          "score": "184/5 (20.0)",
+          "opponent_score": "32/1 (4.2)",
+          "result": "Lost",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24283"
+        }
+      ],
+      "Brisbane Heat Men": [
+        {
+          "date": "2024-11-02",
+          "opponent": "Hobart Hurricanes Women",
+          "score": "173/5 (20.0)",
+          "opponent_score": "176/3 (19.4)",
+          "result": "Lost",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20824"
+        },
+        {
+          "date": "2023-11-19",
+          "opponent": "Melbourne Stars Women",
+          "score": "141/7 (20.0)",
+          "opponent_score": "156/5 (20.0)",
+          "result": "Lost",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17785"
+        },
+        {
+          "date": "2023-10-20",
+          "opponent": "Melbourne Renegades Women",
+          "score": "187/9 (20.0)",
+          "opponent_score": "181/8 (20.0)",
+          "result": "Won",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17742"
+        },
+        {
+          "date": "2019-12-01",
+          "opponent": "Melbourne Stars Women",
+          "score": "88/2 (8.4)",
+          "opponent_score": "87/6 (10.0)",
+          "result": "Won",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=5790"
+        },
+        {
+          "date": "2019-11-19",
+          "opponent": "Melbourne Renegades Women",
+          "score": "153/5 (20.0)",
+          "opponent_score": "147/9 (20.0)",
+          "result": "Won",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=5772"
+        }
+      ]
+    }
   }
 }
