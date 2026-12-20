@@ -165,7 +165,7 @@ def main():
         raise RuntimeError("No future fixture with a verifiable kickoff and two published squads was found; refusing stale-data fallback.")
 
     kickoff, title, source_url, detail_text, team_names, squads = min(verified, key=lambda row: row[0])
-    venue_match = re.search(r"Venue:\s*(.*?)(?:\s+Date & Time:|\s+Start Time|$)", detail_text)
+    venue_match = re.search(r"Venue:\s*(.*?)(?:\s+Date & Time:|\s+Start Time|\s+Squads:|$)", detail_text)
     venue = venue_match.group(1).strip() if venue_match else "Venue not published"
     competition = title.split(",")[-1].strip() if "," in title else "Competition not published"
     local_kickoff = kickoff.astimezone(ZoneInfo("Asia/Kolkata"))
