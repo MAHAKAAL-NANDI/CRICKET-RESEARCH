@@ -18,7 +18,7 @@
     "cricbuzz_series_id": 12048
   },
   "prematch_alert": {
-    "target_match_key": null,
+    "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "status": "pending"
   },
   "official_playing_xi": {
@@ -26,7 +26,7 @@
     "teams": {},
     "source": null,
     "status": "unconfirmed",
-    "target_match_key": null
+    "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20"
   },
   "sections_refresh_source": {
     "player_history": {
@@ -55,7 +55,552 @@
       "India Women": []
     }
   },
-  "teams": [],
+  "teams": [
+    {
+      "name": "Abu Dhabi Knight Riders",
+      "players": [
+        {
+          "name": "Finn Allen",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Jason Holder",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Sunil Narine",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Alishan Sharafu",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Colin Munro",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Ravija Sandaruwan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Moeen Ali",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Gulbadin Naib",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Muhammad Rohid Khan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Jakeem Pollard",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Qais Ahmad",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Andre Russell",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Ajay Kumar",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Andre Fletcher",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Michael Pepper",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Lorcan Tucker",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Khalil Gurbaz",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Matthew Tromp",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Arab Gul Momand",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Abdul Manan Ali",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Abdullah Tarakhail",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Ibrar Ahmad",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Usman Tariq",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Falak Noor",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Tahir Zaman",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Amshi de Silva",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        }
+      ],
+      "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+      "squad_checked_at": "2026-12-20T08:50:00+00:00"
+    },
+    {
+      "name": "Gulf Giants",
+      "players": [
+        {
+          "name": "Azmatullah Omarzai",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "David Miller",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Heinrich Klaasen",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Dhruv Parashar",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Ibrahim Zadran",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Rahmanullah Gurbaz",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Shamar Joseph",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Alzarri Joseph",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "David Wiese",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Meet Bhavsar",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Wahidullah Zadran",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Akeal Hosein",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Curtis Campher",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Blessing Muzarabani",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Imran Mir",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Tabraiz Shamsi",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Matiullah Khan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Shubham Ranjane",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Imtiaz Khan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Liam Livingstone",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Awais Ahmed",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Muhammad Aftab Alam",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Sagar Kalyan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Sandaruwan Chinthaka",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Alick Athanaze",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Haider Razzaq",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Jayden Seales",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        }
+      ],
+      "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+      "squad_checked_at": "2026-12-20T08:50:00+00:00"
+    }
+  ],
   "cricket_australia_player_history_version": 2,
   "research_refresh": {
     "target_match_key": "Thailand|Philippines|2026-12-20",
@@ -382,7 +927,22 @@
   "fenstats_venue_status": "unavailable",
   "tigzig_odi_records_added": 0,
   "fenstats_venue_checked_at": "2026-12-20T01:40:21.940328+00:00",
-  "target_match": null,
+  "target_match": {
+    "team_1": "Abu Dhabi Knight Riders",
+    "team_2": "Gulf Giants",
+    "date": "2026-12-20",
+    "time": "20:00 IST",
+    "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
+    "competition": "DP World ILT20 Season 5 — Final",
+    "format": "T20",
+    "cricbuzz_match_id": "175480",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+    "sources": [
+      "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+      "https://www.ilt20.ae/",
+      "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    ]
+  },
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-20T00:41:58.706542+00:00",
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
@@ -399,5 +959,12 @@
     "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
-  "squad_source": null
+  "squad_source": {
+    "source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+    "secondary_source": "https://www.ilt20.ae/",
+    "status": "published_match_squads",
+    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "checked_at": "2026-12-20T08:50:00+00:00",
+    "note": "Full published match squads from Cricbuzz match-centre squad tab. These are squads, not the official playing XI; XI is separately gated."
+  }
 }
