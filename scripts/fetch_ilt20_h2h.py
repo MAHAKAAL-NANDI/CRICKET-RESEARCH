@@ -47,7 +47,7 @@ def main():
     data["h2h_last_5"]=clean[:5]
     data["h2h_last_5_source"]="Official ILT20 match centres and Cricbuzz scorecards"
     data["h2h_last_5_checked_at"]=datetime.now(timezone.utc).isoformat()
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print("Stored five unique exact-team ILT20 H2H scorecards.")
     return 0
 
