@@ -12,8 +12,16 @@ ALLOWED_HOSTS = (
     "dubaicapitals.com",
     "cricket.com.au",
     "perthscorchers.com.au",
-    "hobarthurricanes.com.au,
-    "bcci.tv",\n    "ecb.co.uk",\n    "cricket.co.za",\n    "srilankacricket.lk",\n    "bcb.com.bd",\n    "nzcricket.co.nz",\n    "cricketireland.ie",\n    "afghanistancricket.net",\n    "zimcricket.org",
+    "hobarthurricanes.com.au",
+    "bcci.tv",
+    "ecb.co.uk",
+    "cricket.co.za",
+    "srilankacricket.lk",
+    "bcb.com.bd",
+    "nzcricket.co.nz",
+    "cricketireland.ie",
+    "afghanistancricket.net",
+    "zimcricket.org",
 )
 
 def normalized_name(value):
