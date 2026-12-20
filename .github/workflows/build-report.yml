@@ -30,6 +30,7 @@ on:
       - "scripts/fetch_match_squads.py"
       - "scripts/select_next_fixture.py"
       - "scripts/fetch_fenstats_venue.py"
+      - "scripts/calculate_venue_sample_stats.py"
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/fetch_cricket_australia_venue.py"
       - "scripts/fetch_cricket_australia_h2h.py"
@@ -258,6 +259,9 @@ jobs:
           if ! python scripts/fetch_fenstats_venue.py; then
             echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
           fi
+      - name: Calculate six ground metrics from the verified last-ten scorecards
+        run: python scripts/calculate_venue_sample_stats.py
+
       - name: Persist refreshed research data
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
