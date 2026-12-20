@@ -219,6 +219,9 @@ def ground():
         fit(x+w/2,y+125,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
     for team,xx in ((A["name"],x1),(B["name"],x2)):
         rows=(by.get(team) or [])[:5]
+        if not rows:
+            fit(xx+half/2,y+112,"NO PRIOR MATCHES AT THIS VENUE",half-18,8,True,"#666666")
+            continue
         for i in range(5):
             r=rows[i] if i<len(rows) else {}; yy=y+51+i*28
             cell(xx,yy,half-30,28,f'{r.get("score","—")} vs {r.get("opponent_score","—")}\n{r.get("opponent","—")}',PALE if i%2==0 else WHITE,7,False,INK,"left")
