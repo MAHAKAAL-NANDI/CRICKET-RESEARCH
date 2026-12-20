@@ -1,19 +1,167 @@
 {
+  "espncricinfo_direct_version": 12,
+  "h2h_last_5": [
+    {
+      "date": "2026-01-02",
+      "teams": "Melbourne Stars Men vs Brisbane Heat Men",
+      "score": "195/6 (20.0) vs 199/6 (19.4)",
+      "result": "Brisbane Heat won by 4 wickets with 2 balls remaining",
+      "venue": "The Gabba",
+      "format": "T20",
+      "competition": "KFC BBL|15",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23782&jsconfig=eccn%3Atrue&format=json",
+      "match_id": "ca_fixture_23782",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2025-01-01",
+      "teams": "Brisbane Heat Men vs Melbourne Stars Men",
+      "score": "149/7 (20.0) vs 153/5 (18.1)",
+      "result": "Melbourne Stars won by 5 wickets with 11 balls remaining",
+      "venue": "The Gabba",
+      "format": "T20",
+      "competition": "KFC BBL|14",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20882&jsconfig=eccn%3Atrue&format=json",
+      "match_id": "ca_fixture_20882",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2024-12-18",
+      "teams": "Melbourne Stars Men vs Brisbane Heat Men",
+      "score": "162/6 (20.0) vs 163/2 (18.1)",
+      "result": "Brisbane Heat won by 8 wickets with 11 balls remaining",
+      "venue": "MCG",
+      "format": "T20",
+      "competition": "KFC BBL|14",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20867&jsconfig=eccn%3Atrue&format=json",
+      "match_id": "ca_fixture_20867",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2023-12-07",
+      "teams": "Brisbane Heat Men vs Melbourne Stars Men",
+      "score": "214/3 (20.0) vs 111/10 (15.1)",
+      "result": "Brisbane Heat won by 103 runs",
+      "venue": "The Gabba",
+      "format": "T20",
+      "competition": "KFC BBL|13",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17694&jsconfig=eccn%3Atrue&format=json",
+      "match_id": "ca_fixture_17694",
+      "source_name": "Cricket Australia official scorecard"
+    },
+    {
+      "date": "2023-01-22",
+      "teams": "Brisbane Heat Men vs Melbourne Stars Men",
+      "score": "188/4 (20.0) vs 184/3 (20.0)",
+      "result": "Brisbane Heat won by 4 runs",
+      "venue": "The Gabba",
+      "format": "T20",
+      "competition": "KFC BBL|12",
+      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=14281&jsconfig=eccn%3Atrue&format=json",
+      "match_id": "ca_fixture_14281",
+      "source_name": "Cricket Australia official scorecard"
+    }
+  ],
+  "live_state": {
+    "dismissed_players": [],
+    "source": null,
+    "last_updated": "2026-12-20T12:07:09.043407+00:00"
+  },
+  "fenstats_venue_checked_at": "2026-12-20T12:41:17.544725+00:00",
+  "cricket_australia_h2h_records_found": 20,
   "prematch_alert": {
     "target_match_key": "South Africa Women|India Women|2026-12-19",
     "status": "pending"
   },
-  "cricket_australia_h2h_scorecards_found": 21,
-  "cricket_australia_team_form_counts": {
-    "Melbourne Stars Men": 5,
-    "Brisbane Heat Men": 5
+  "image_preview_delivery": {
+    "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-20T12:42:44.633871+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 78,
+    "payload_sha256": "3484fa2fa721ac7e42c97348f819c128c1079869e2a31c90cbb4820cce9d01bc",
+    "workflow_run_id": "50626516434"
   },
-  "report_delivery": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "sent_at": "2026-12-19T12:42:36.403816+00:00",
-    "status": "telegram_confirmed"
+  "cricket_australia_h2h_source": [
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
+  ],
+  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
+  "cricket_australia_h2h_candidates": 22,
+  "cricket_australia_player_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
+  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
+  "ground_stats": {
+    "venue_last_10": {
+      "sample_count": 10,
+      "sample_description": "10 most recent completed T20 matches at target venue, any teams, before target match",
+      "average_first_innings": 137.5,
+      "average_second_innings": 111.3,
+      "highest_innings_score": 184,
+      "lowest_innings_score": 32,
+      "highest_successful_chase": 151,
+      "lowest_successful_defence": 55
+    }
   },
-  "cricsheet_history_version": 8,
+  "team_last_5_checked_at": "2026-12-20T12:40:51.300002+00:00",
+  "cricket_australia_player_history_version": 5,
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  },
+  "published_squads": {
+    "checked_at": "2026-12-20T12:42:38.272092+00:00",
+    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "teams": {
+      "Melbourne Stars Men": [
+        "Peter Siddle",
+        "Hilton Cartwright",
+        "Sam Harper",
+        "Liam Hatcher",
+        "Blake Macdonald",
+        "Glenn Maxwell",
+        "Hamish McKenzie",
+        "Todd Murphy",
+        "Craig Overton",
+        "Jamie Overton",
+        "Tom Rogers",
+        "Matthew Spoors",
+        "Paul Walter",
+        "Mac Wright"
+      ],
+      "Brisbane Heat Men": [
+        "Nathan McSweeney",
+        "Tom Balkin",
+        "Max Bryant",
+        "Bevon Jacobs",
+        "Spencer Johnson",
+        "Usman Khawaja",
+        "Matt Kuhnemann",
+        "Marnus Labuschagne",
+        "Jimmy Peirson",
+        "Tim Robinson",
+        "Gurinder Sandhu",
+        "Callum Vidler",
+        "Hugh Weibgen",
+        "Jack Wildermuth"
+      ]
+    },
+    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21"
+  },
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+  },
+  "fenstats_venue_status": "unavailable",
+  "cricsheet_history_checked_at": "2026-12-20T12:23:43.376148+00:00",
   "venue_last_10_matches": [
     {
       "date": "2025-12-05",
@@ -136,289 +284,42 @@
       "source_name": "Cricket Australia official scorecard"
     }
   ],
-  "team_last_5_checked_at": "2026-12-20T12:40:51.300002+00:00",
-  "cricket_australia_team_form_errors": [],
-  "squad_source": {
-    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "source_name": "Cricket Australia official match preview",
-    "status": "published_match_squads",
-    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "checked_at": "2026-12-20T12:42:38.272096+00:00",
-    "note": "Exact-fixture first-party published squads retained separately. Report roster remains the full published squad; not an official playing XI."
-  },
-  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-20T12:36:44.920298+00:00",
-  "team_last_5": {
-    "Melbourne Stars Men": [
-      {
-        "date": "2026-12-18",
-        "opponent": "Adelaide Strikers Men",
-        "score": "157/5 (19.2)",
-        "opponent_score": "155/5 (20.0)",
-        "result": "Won",
-        "venue": "MCG",
-        "competition": "KFC BBL|16",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_40723",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-01-21",
-        "opponent": "Hobart Hurricanes Men",
-        "score": "81/4 (7.0)",
-        "opponent_score": "114/5 (10.0)",
-        "result": "Lost",
-        "venue": "Bellerive Oval",
-        "competition": "KFC BBL|15",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23804&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_23804",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-01-17",
-        "opponent": "Perth Scorchers Men",
-        "score": "130/10 (18.2)",
-        "opponent_score": "134/4 (16.5)",
-        "result": "Lost",
-        "venue": "Optus Stadium",
-        "competition": "KFC BBL|15",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23801&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_23801",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-01-13",
-        "opponent": "Adelaide Strikers Men",
-        "score": "86/4 (15.1)",
-        "opponent_score": "83/10 (19.3)",
-        "result": "Won",
-        "venue": "MCG",
-        "competition": "KFC BBL|15",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23796&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_23796",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-01-10",
-        "opponent": "Melbourne Renegades Men",
-        "score": "170/2 (15.5)",
-        "opponent_score": "166/7 (20.0)",
-        "result": "Won",
-        "venue": "Marvel Stadium",
-        "competition": "KFC BBL|15",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23792&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_23792",
-        "source_name": "Cricket Australia official scorecard"
-      }
-    ],
-    "Brisbane Heat Men": [
-      {
-        "date": "2026-12-17",
-        "opponent": "Hobart Hurricanes Men",
-        "score": "158/5 (19.2)",
-        "opponent_score": "157/8 (20.0)",
-        "result": "Won",
-        "venue": "Ninja Stadium",
-        "competition": "KFC BBL|16",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40722&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_40722",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-12-15",
-        "opponent": "Sydney Sixers Men",
-        "score": "169/10 (18.4)",
-        "opponent_score": "225/4 (20.0)",
-        "result": "Lost",
-        "venue": "The Gabba",
-        "competition": "KFC BBL|16",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40720&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_40720",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-01-18",
-        "opponent": "Sydney Sixers Men",
-        "score": "171/9 (20.0)",
-        "opponent_score": "177/5 (18.4)",
-        "result": "Lost",
-        "venue": "The Gabba",
-        "competition": "KFC BBL|15",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23802&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_23802",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-01-14",
-        "opponent": "Hobart Hurricanes Men",
-        "score": "160/8 (20.0)",
-        "opponent_score": "157/8 (20.0)",
-        "result": "Won",
-        "venue": "Ninja Stadium",
-        "competition": "KFC BBL|15",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23797&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_23797",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2026-01-10",
-        "opponent": "Sydney Thunder Men",
-        "score": "183/3 (16.2)",
-        "opponent_score": "180/6 (20.0)",
-        "result": "Won",
-        "venue": "The Gabba",
-        "competition": "KFC BBL|15",
-        "format": "T20 Domestic",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23791&jsconfig=eccn%3Atrue&format=json",
-        "match_id": "ca_fixture_23791",
-        "source_name": "Cricket Australia official scorecard"
-      }
-    ]
-  },
-  "cricket_australia_h2h_failures": [],
-  "cricket_australia_h2h_source": [
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
-  ],
-  "venue_last_10_source": "Cricket Australia official venue fixtures and scorecards",
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
-  },
-  "image_preview_delivery": {
-    "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T12:42:04.549661+00:00",
-    "status": "telegram_preview_confirmed",
-    "telegram_message_id": 78,
-    "payload_sha256": "3484fa2fa721ac7e42c97348f819c128c1079869e2a31c90cbb4820cce9d01bc",
-    "workflow_run_id": "50626503978"
-  },
-  "cricket_australia_h2h_candidates": 22,
-  "espncricinfo_direct_version": 12,
-  "same_ground_last_5": {
-    "verified": true,
-    "source": "Cricket Australia official match-centre scorecards",
-    "matches": [
-      {
-        "date": "2025-12-05",
-        "teams": "Melbourne Stars Women vs Sydney Thunder Women",
-        "score": "66/6 (10.0) vs 79/1 (7.1)",
-        "result": "Sydney Thunder Women won by 9 wickets",
-        "venue": "Junction Oval",
-        "format": "T20",
-        "competition": "Weber WBBL|11",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24317",
-        "match_id": "ca_fixture_24317",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2025-12-04",
-        "teams": "Sydney Sixers Women vs Melbourne Renegades Women",
-        "score": "130/9 (20.0) vs 134/4 (16.2)",
-        "result": "Melbourne Renegades Women won by 6 wickets",
-        "venue": "Junction Oval",
-        "format": "T20",
-        "competition": "Weber WBBL|11",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24315",
-        "match_id": "ca_fixture_24315",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2025-11-29",
-        "teams": "Melbourne Stars Women vs Melbourne Renegades Women",
-        "score": "160/5 (20.0) vs 115/10 (16.3)",
-        "result": "Melbourne Stars Women won by 45 runs",
-        "venue": "Junction Oval",
-        "format": "T20",
-        "competition": "Weber WBBL|11",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24307",
-        "match_id": "ca_fixture_24307",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2025-11-27",
-        "teams": "Melbourne Renegades Women vs Perth Scorchers Women",
-        "score": "150/10 (20.0) vs 151/6 (18.4)",
-        "result": "Perth Scorchers Women won by 4 wickets",
-        "venue": "Junction Oval",
-        "format": "T20",
-        "competition": "Weber WBBL|11",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24304",
-        "match_id": "ca_fixture_24304",
-        "source_name": "Cricket Australia official scorecard"
-      },
-      {
-        "date": "2025-11-26",
-        "teams": "Melbourne Stars Women vs Hobart Hurricanes Women",
-        "score": "151/6 (20.0) vs 114/10 (16.2)",
-        "result": "Melbourne Stars Women won by 37 runs",
-        "venue": "Junction Oval",
-        "format": "T20",
-        "competition": "Weber WBBL|11",
-        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24303",
-        "match_id": "ca_fixture_24303",
-        "source_name": "Cricket Australia official scorecard"
-      }
-    ],
-    "by_team": {
-      "Melbourne Stars Men": [
-        {
-          "date": "2022-12-23",
-          "opponent": "Perth Scorchers Men",
-          "score": "168/8 (20.0)",
-          "opponent_score": "229/7 (20.0)",
-          "result": "Lost",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=14241"
-        },
-        {
-          "date": "2022-01-02",
-          "opponent": "Perth Scorchers Men",
-          "score": "130/10 (18.5)",
-          "opponent_score": "180/8 (20.0)",
-          "result": "Lost",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=11367"
-        }
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-20T12:36:44.920298+00:00",
+      "competition_ids": [
+        "163",
+        "1632",
+        "1840",
+        "213",
+        "2155",
+        "219",
+        "232",
+        "2407",
+        "247",
+        "253",
+        "255",
+        "3185",
+        "4691",
+        "73",
+        "818"
       ],
-      "Brisbane Heat Men": []
-    },
-    "by_team_checked": true,
-    "by_team_source": "Cricket Australia official venue fixture feed and exact team identities",
-    "by_team_match_counts": {
-      "Melbourne Stars Men": 2,
-      "Brisbane Heat Men": 0
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "team_fixtures_feed_sources": [
+        "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+        "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
+      ],
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 120,
+      "scorecards_failed": 0,
+      "provider_version": 5
     }
   },
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048
-  },
-  "fenstats_venue_checked_at": "2026-12-20T12:41:17.544725+00:00",
+  "cricsheet_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|T20",
   "teams": [
     {
       "name": "Melbourne Stars Men",
@@ -911,112 +812,18 @@
       "squad_checked_at": "2026-12-20T12:42:38.272089+00:00"
     }
   ],
-  "fenstats_venue_status": "unavailable",
-  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-  "published_squads": {
-    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "checked_at": "2026-12-20T12:42:38.272092+00:00",
-    "teams": {
-      "Melbourne Stars Men": [
-        "Peter Siddle",
-        "Hilton Cartwright",
-        "Sam Harper",
-        "Liam Hatcher",
-        "Blake Macdonald",
-        "Glenn Maxwell",
-        "Hamish McKenzie",
-        "Todd Murphy",
-        "Craig Overton",
-        "Jamie Overton",
-        "Tom Rogers",
-        "Matthew Spoors",
-        "Paul Walter",
-        "Mac Wright"
-      ],
-      "Brisbane Heat Men": [
-        "Nathan McSweeney",
-        "Tom Balkin",
-        "Max Bryant",
-        "Bevon Jacobs",
-        "Spencer Johnson",
-        "Usman Khawaja",
-        "Matt Kuhnemann",
-        "Marnus Labuschagne",
-        "Jimmy Peirson",
-        "Tim Robinson",
-        "Gurinder Sandhu",
-        "Callum Vidler",
-        "Hugh Weibgen",
-        "Jack Wildermuth"
-      ]
-    }
-  },
-  "cricket_australia_player_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
-  "fenstats_venue_version": 3,
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
-  "team_last_5_source": "Cricket Australia official team fixture feeds and scorecards",
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-20T12:36:44.920298+00:00",
-      "competition_ids": [
-        "163",
-        "1632",
-        "1840",
-        "213",
-        "2155",
-        "219",
-        "232",
-        "2407",
-        "247",
-        "253",
-        "255",
-        "3185",
-        "4691",
-        "73",
-        "818"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "team_fixtures_feed_sources": [
-        "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-        "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
-      ],
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 120,
-      "scorecards_failed": 0,
-      "provider_version": 5
-    }
-  },
-  "cricket_australia_player_history_fixtures_checked": 120,
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "cricsheet_history_checked_at": "2026-12-20T12:23:43.376148+00:00",
-  "research_source_map": {},
-  "cricket_australia_h2h_records_found": 20,
+  "h2h_last_5_source": "Cricket Australia official team fixture feeds and scorecards",
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "target_match": {
-    "team_1": "Melbourne Stars Men",
-    "team_2": "Brisbane Heat Men",
-    "date": "2026-12-21",
-    "time": "13:45 IST",
-    "start_utc": "2026-12-21T08:15:00Z",
-    "venue": "Junction Oval, Melbourne",
-    "venue_id": 456,
     "home_team_id": 108,
-    "away_team_id": 103,
-    "competition": "KFC BBL|16 — Match 8",
-    "format": "T20",
+    "team_2": "Brisbane Heat Men",
+    "schedule_source": "Cricket Australia official match-centre fixtures feed",
+    "schedule_checked_at": "2026-12-20T12:42:37.787654+00:00",
+    "time": "13:45 IST",
     "cricket_australia_fixture_id": "40726",
-    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA:40726",
+    "date": "2026-12-21",
+    "venue_id": 456,
+    "venue": "Junction Oval, Melbourne",
     "sources": [
       "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
       "https://apiv2.cricket.com.au/web/fixtures?competitionId=4691&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -1025,105 +832,286 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "schedule_source": "Cricket Australia official match-centre fixtures feed",
+    "away_team_id": 103,
+    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA:40726",
+    "competition": "KFC BBL|16 — Match 8",
     "schedule_source_scope": "Cricket Australia match-centre coverage; not a complete global cricket calendar",
-    "schedule_checked_at": "2026-12-20T12:42:37.787654+00:00"
+    "team_1": "Melbourne Stars Men",
+    "start_utc": "2026-12-21T08:15:00Z",
+    "format": "T20"
   },
-  "h2h_last_5": [
-    {
-      "date": "2026-01-02",
-      "teams": "Melbourne Stars Men vs Brisbane Heat Men",
-      "score": "195/6 (20.0) vs 199/6 (19.4)",
-      "result": "Brisbane Heat won by 4 wickets with 2 balls remaining",
-      "venue": "The Gabba",
-      "format": "T20",
-      "competition": "KFC BBL|15",
-      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23782&jsconfig=eccn%3Atrue&format=json",
-      "match_id": "ca_fixture_23782",
-      "source_name": "Cricket Australia official scorecard"
-    },
-    {
-      "date": "2025-01-01",
-      "teams": "Brisbane Heat Men vs Melbourne Stars Men",
-      "score": "149/7 (20.0) vs 153/5 (18.1)",
-      "result": "Melbourne Stars won by 5 wickets with 11 balls remaining",
-      "venue": "The Gabba",
-      "format": "T20",
-      "competition": "KFC BBL|14",
-      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20882&jsconfig=eccn%3Atrue&format=json",
-      "match_id": "ca_fixture_20882",
-      "source_name": "Cricket Australia official scorecard"
-    },
-    {
-      "date": "2024-12-18",
-      "teams": "Melbourne Stars Men vs Brisbane Heat Men",
-      "score": "162/6 (20.0) vs 163/2 (18.1)",
-      "result": "Brisbane Heat won by 8 wickets with 11 balls remaining",
-      "venue": "MCG",
-      "format": "T20",
-      "competition": "KFC BBL|14",
-      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20867&jsconfig=eccn%3Atrue&format=json",
-      "match_id": "ca_fixture_20867",
-      "source_name": "Cricket Australia official scorecard"
-    },
-    {
-      "date": "2023-12-07",
-      "teams": "Brisbane Heat Men vs Melbourne Stars Men",
-      "score": "214/3 (20.0) vs 111/10 (15.1)",
-      "result": "Brisbane Heat won by 103 runs",
-      "venue": "The Gabba",
-      "format": "T20",
-      "competition": "KFC BBL|13",
-      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17694&jsconfig=eccn%3Atrue&format=json",
-      "match_id": "ca_fixture_17694",
-      "source_name": "Cricket Australia official scorecard"
-    },
-    {
-      "date": "2023-01-22",
-      "teams": "Brisbane Heat Men vs Melbourne Stars Men",
-      "score": "188/4 (20.0) vs 184/3 (20.0)",
-      "result": "Brisbane Heat won by 4 runs",
-      "venue": "The Gabba",
-      "format": "T20",
-      "competition": "KFC BBL|12",
-      "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=14281&jsconfig=eccn%3Atrue&format=json",
-      "match_id": "ca_fixture_14281",
-      "source_name": "Cricket Australia official scorecard"
-    }
-  ],
-  "live_state": {
-    "dismissed_players": [],
-    "source": null,
-    "last_updated": "2026-12-20T12:07:09.043407+00:00"
-  },
-  "cricsheet_history_target_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|T20",
-  "research_refresh": {
-    "refreshed_at": "2026-12-20T12:41:17.613452+00:00",
-    "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|Junction Oval, Melbourne|T20||"
-  },
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
-  "cricket_australia_player_history_scope": "Men's T20 official Cricket Australia scorecards for KFC BBL|16 — Match 8",
-  "h2h_last_5_source": "Cricket Australia official team fixture feeds and scorecards",
-  "ground_stats": {
-    "venue_last_10": {
-      "sample_count": 10,
-      "sample_description": "10 most recent completed T20 matches at target venue, any teams, before target match",
-      "average_first_innings": 137.5,
-      "average_second_innings": 111.3,
-      "highest_innings_score": 184,
-      "lowest_innings_score": 32,
-      "highest_successful_chase": 151,
-      "lowest_successful_defence": 55
-    }
-  },
-  "cricket_australia_player_history_version": 5,
+  "fenstats_venue_version": 3,
+  "research_source_map": {},
+  "cricket_australia_team_form_errors": [],
+  "cricket_australia_player_history_fixtures_checked": 120,
+  "team_last_5_source": "Cricket Australia official team fixture feeds and scorecards",
+  "cricket_australia_player_history_checked_at": "2026-12-20T12:36:44.920298+00:00",
   "cricket_australia_player_history_any_records": true,
-  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
-  "cricket_australia_venue_records_found": 78,
-  "selected_fixture": {
+  "cricsheet_archives_checked": 1,
+  "cricket_australia_h2h_failures": [],
+  "squad_source": {
+    "note": "Exact-fixture first-party published squads retained separately. Report roster remains the full published squad; not an official playing XI.",
+    "checked_at": "2026-12-20T12:42:38.272096+00:00",
+    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "source_name": "Cricket Australia official match preview",
     "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "fixture_id": "40726",
-    "source": "Cricket Australia official match-centre fixtures feed",
+    "status": "published_match_squads"
+  },
+  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048
+  },
+  "cricsheet_history_version": 8,
+  "cricket_australia_venue_records_found": 78,
+  "cricket_australia_team_form_counts": {
+    "Melbourne Stars Men": 5,
+    "Brisbane Heat Men": 5
+  },
+  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
+  "cricket_australia_player_history_scope": "Men's T20 official Cricket Australia scorecards for KFC BBL|16 — Match 8",
+  "team_last_5": {
+    "Melbourne Stars Men": [
+      {
+        "date": "2026-12-18",
+        "opponent": "Adelaide Strikers Men",
+        "score": "157/5 (19.2)",
+        "opponent_score": "155/5 (20.0)",
+        "result": "Won",
+        "venue": "MCG",
+        "competition": "KFC BBL|16",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_40723",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-01-21",
+        "opponent": "Hobart Hurricanes Men",
+        "score": "81/4 (7.0)",
+        "opponent_score": "114/5 (10.0)",
+        "result": "Lost",
+        "venue": "Bellerive Oval",
+        "competition": "KFC BBL|15",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23804&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_23804",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-01-17",
+        "opponent": "Perth Scorchers Men",
+        "score": "130/10 (18.2)",
+        "opponent_score": "134/4 (16.5)",
+        "result": "Lost",
+        "venue": "Optus Stadium",
+        "competition": "KFC BBL|15",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23801&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_23801",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-01-13",
+        "opponent": "Adelaide Strikers Men",
+        "score": "86/4 (15.1)",
+        "opponent_score": "83/10 (19.3)",
+        "result": "Won",
+        "venue": "MCG",
+        "competition": "KFC BBL|15",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23796&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_23796",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-01-10",
+        "opponent": "Melbourne Renegades Men",
+        "score": "170/2 (15.5)",
+        "opponent_score": "166/7 (20.0)",
+        "result": "Won",
+        "venue": "Marvel Stadium",
+        "competition": "KFC BBL|15",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23792&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_23792",
+        "source_name": "Cricket Australia official scorecard"
+      }
+    ],
+    "Brisbane Heat Men": [
+      {
+        "date": "2026-12-17",
+        "opponent": "Hobart Hurricanes Men",
+        "score": "158/5 (19.2)",
+        "opponent_score": "157/8 (20.0)",
+        "result": "Won",
+        "venue": "Ninja Stadium",
+        "competition": "KFC BBL|16",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40722&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_40722",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-12-15",
+        "opponent": "Sydney Sixers Men",
+        "score": "169/10 (18.4)",
+        "opponent_score": "225/4 (20.0)",
+        "result": "Lost",
+        "venue": "The Gabba",
+        "competition": "KFC BBL|16",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40720&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_40720",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-01-18",
+        "opponent": "Sydney Sixers Men",
+        "score": "171/9 (20.0)",
+        "opponent_score": "177/5 (18.4)",
+        "result": "Lost",
+        "venue": "The Gabba",
+        "competition": "KFC BBL|15",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23802&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_23802",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-01-14",
+        "opponent": "Hobart Hurricanes Men",
+        "score": "160/8 (20.0)",
+        "opponent_score": "157/8 (20.0)",
+        "result": "Won",
+        "venue": "Ninja Stadium",
+        "competition": "KFC BBL|15",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23797&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_23797",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2026-01-10",
+        "opponent": "Sydney Thunder Men",
+        "score": "183/3 (16.2)",
+        "opponent_score": "180/6 (20.0)",
+        "result": "Won",
+        "venue": "The Gabba",
+        "competition": "KFC BBL|15",
+        "format": "T20 Domestic",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23791&jsconfig=eccn%3Atrue&format=json",
+        "match_id": "ca_fixture_23791",
+        "source_name": "Cricket Australia official scorecard"
+      }
+    ]
+  },
+  "same_ground_last_5": {
+    "verified": true,
+    "source": "Cricket Australia official match-centre scorecards",
+    "matches": [
+      {
+        "date": "2025-12-05",
+        "teams": "Melbourne Stars Women vs Sydney Thunder Women",
+        "score": "66/6 (10.0) vs 79/1 (7.1)",
+        "result": "Sydney Thunder Women won by 9 wickets",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24317",
+        "match_id": "ca_fixture_24317",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-12-04",
+        "teams": "Sydney Sixers Women vs Melbourne Renegades Women",
+        "score": "130/9 (20.0) vs 134/4 (16.2)",
+        "result": "Melbourne Renegades Women won by 6 wickets",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24315",
+        "match_id": "ca_fixture_24315",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-11-29",
+        "teams": "Melbourne Stars Women vs Melbourne Renegades Women",
+        "score": "160/5 (20.0) vs 115/10 (16.3)",
+        "result": "Melbourne Stars Women won by 45 runs",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24307",
+        "match_id": "ca_fixture_24307",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-11-27",
+        "teams": "Melbourne Renegades Women vs Perth Scorchers Women",
+        "score": "150/10 (20.0) vs 151/6 (18.4)",
+        "result": "Perth Scorchers Women won by 4 wickets",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24304",
+        "match_id": "ca_fixture_24304",
+        "source_name": "Cricket Australia official scorecard"
+      },
+      {
+        "date": "2025-11-26",
+        "teams": "Melbourne Stars Women vs Hobart Hurricanes Women",
+        "score": "151/6 (20.0) vs 114/10 (16.2)",
+        "result": "Melbourne Stars Women won by 37 runs",
+        "venue": "Junction Oval",
+        "format": "T20",
+        "competition": "Weber WBBL|11",
+        "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24303",
+        "match_id": "ca_fixture_24303",
+        "source_name": "Cricket Australia official scorecard"
+      }
+    ],
+    "by_team": {
+      "Melbourne Stars Men": [
+        {
+          "date": "2022-12-23",
+          "opponent": "Perth Scorchers Men",
+          "score": "168/8 (20.0)",
+          "opponent_score": "229/7 (20.0)",
+          "result": "Lost",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=14241"
+        },
+        {
+          "date": "2022-01-02",
+          "opponent": "Perth Scorchers Men",
+          "score": "130/10 (18.5)",
+          "opponent_score": "180/8 (20.0)",
+          "result": "Lost",
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=11367"
+        }
+      ],
+      "Brisbane Heat Men": []
+    },
+    "by_team_checked": true,
+    "by_team_source": "Cricket Australia official venue fixture feed and exact team identities",
+    "by_team_match_counts": {
+      "Melbourne Stars Men": 2,
+      "Brisbane Heat Men": 0
+    }
+  },
+  "selected_fixture": {
+    "checked_at": "2026-12-20T12:42:37.787654+00:00",
     "source_urls": [
       "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
       "https://apiv2.cricket.com.au/web/fixtures?competitionId=4691&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -1132,8 +1120,20 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "checked_at": "2026-12-20T12:42:37.787654+00:00"
+    "source": "Cricket Australia official match-centre fixtures feed",
+    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
+    "fixture_id": "40726"
   },
   "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
-  "cricsheet_archives_checked": 1
+  "report_delivery": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "sent_at": "2026-12-19T12:42:36.403816+00:00",
+    "status": "telegram_confirmed"
+  },
+  "cricket_australia_h2h_scorecards_found": 21,
+  "venue_last_10_source": "Cricket Australia official venue fixtures and scorecards",
+  "research_refresh": {
+    "refreshed_at": "2026-12-20T12:41:17.613452+00:00",
+    "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|Junction Oval, Melbourne|T20||"
+  }
 }
