@@ -231,6 +231,8 @@ jobs:
           else
             echo "STAGE=blocked" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "::error::Report blocked: neither verified official XI nor a complete sourced squad preview passed validation. Do not mark this workflow successful."
+            exit 1
           fi
           echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check if this match report has already been delivered
