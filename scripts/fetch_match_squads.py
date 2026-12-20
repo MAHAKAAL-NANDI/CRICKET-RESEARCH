@@ -92,13 +92,18 @@ def parse_squads(text, team_names):
     section = text[marker.end():]
     section = section.split("FEATURED VIDEOS", 1)[0].split("LATEST NEWS", 1)[0]
     result = []
-    for team_name in team_names:
-        escaped = re.escape(team_name)
-        found = re.search(escaped + r"\s+Squad\s*:\s*(.*?)(?=\s+" +
-                          r"(?:[A-Z][A-Za-z .&'()-]+)\s+Squad\s*:|$)", section, re.IGNORECASE)
+    for index, team_name in enumerate(team_names):
+        found = re.search(re.escape(team_name) + r"\s+Squad\s*:\s*", section, re.IGNORECASE)
         if not found:
             raise RuntimeError("No published squad found for " + team_name + ".")
-        names = [part.strip(" .") for part in found.group(1).split(",") if part.strip(" .")]
+        end = len(section)
+        for next_team in team_names[index + 1:]:
+            next_found = re.search(re.escape(next_team) + r"\s+Squad\s*:\s*",
+                                   section[found.end():], re.IGNORECASE)
+            if next_found:
+                end = found.end() + next_found.start()
+                break
+        names = [part.strip(" .") for part in section[found.end():end].split(",") if part.strip(" .")]
         clean = []
         seen = set()
         for name in names:
