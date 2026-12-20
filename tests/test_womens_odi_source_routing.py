@@ -235,6 +235,22 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertEqual(players["h matthews"]["cricsheet_canonical_name"], "H Matthews")
         self.assertEqual(resolved, 1)
 
+    def test_four_manual_scorecard_aliases_resolve_remaining_squad_players(self):
+        expected = {
+            "Shemaine Campbelle": ("S Campbelle", "SA Campbelle"),
+            "Afy Fletcher": ("A Fletcher", "ASS Fletcher"),
+            "Nashra Sundhu": ("N Sandhu", "N Sundhu"),
+            "Sidra Amin": ("S Amin", "S Ameen"),
+        }
+        for full_name, aliases in expected.items():
+            with self.subTest(player=full_name):
+                wanted, players, resolved = collector.build_wanted_players(
+                    [{"name": full_name}], [], []
+                )
+                self.assertTrue(all(collector.norm(alias) in wanted for alias in aliases))
+                self.assertEqual(players[collector.norm(aliases[0])]["name"], full_name)
+                self.assertEqual(resolved, 1)
+
     def test_unique_surname_and_initial_resolve_abbreviated_cricsheet_name(self):
         wanted, players, resolved = collector.build_wanted_players(
             [{"name": "Deandra Dottin"}],
