@@ -88,7 +88,7 @@ def convert(row,team):
     br=int(row.get("bowl_runs") or 0); legal=int(row.get("legal_balls") or 0); wk=int(row.get("wickets") or 0)
     batting={"runs":runs,"balls":balls,"fours":int(row.get("fours") or 0),"sixes":int(row.get("sixes") or 0),"dismissal":"Not out"} if balls or runs else {"status":"did_not_bat"}
     bowling={"overs":f"{legal//6}.{legal%6}","maidens":0,"runs":br,"wickets":wk,"economy":round(br/(legal/6),2) if legal else None} if legal or wk or br else {"status":"did_not_bowl"}
-    return {"date":str(row.get("date") or "")[:10],"opponent":opp,"competition":str(row.get("competition") or "ODI international"),"venue":str(row.get("venue") or ""),"format":"ODI","source":SOURCE,"match_id":str(row.get("match_id") or ""),"batting":batting,"bowling":bowling,"result":result}
+    return {"date":str(row.get("date") or "")[:10],"opponent":opp,"competition":str(row.get("competition") or "ODI international"),"venue":str(row.get("venue") or ""),"format":"ODI","gender":"female","source":SOURCE,"match_id":str(row.get("match_id") or ""),"batting":batting,"bowling":bowling,"result":result}
 def merge(old,new):
     records={}
     for r in old or []:
