@@ -88,7 +88,15 @@ jobs:
           from pathlib import Path
           data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           match=data.get("target_match") or {}
-          key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+          key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date","venue","format","cricbuzz_match_id","cricbuzz_match_url"))
+          expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
+          actual=[str(t.get("name") or "") for t in data.get("teams",[])[:2]]
+          squad=data.get("squad_source") or {}
+          # Cached stats are valid only for the current fixture and its two teams.
+          fixture_data_mismatch=(actual != expected or squad.get("fixture_key") not in (
+              "|".join(str(match.get(k) or "") for k in ("team_1","team_2","date")),
+              key
+          ))
           prior=data.get("research_refresh") or {}
           try:
               checked=datetime.fromisoformat(str(prior.get("refreshed_at") or "").replace("Z","+00:00"))
@@ -163,7 +171,7 @@ jobs:
               for team in data.get("teams",[])[:2]
           )
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
-          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (cricsheet_version != 8) or (cricket_australia_version != 2)
+          refresh=force or fixture_data_mismatch or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (cricsheet_version != 8) or (cricket_australia_version != 2)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
