@@ -165,7 +165,7 @@
   "same_ground_last_5_status": "verified_5_records",
   "research_refresh": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
-    "refreshed_at": "2026-12-20T15:45:30.854318+00:00"
+    "refreshed_at": "2026-12-20T16:29:48.556730+00:00"
   },
   "cricket_australia_venue_records_found": 78,
   "same_ground_last_5": {
@@ -582,7 +582,7 @@
       "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ]
   },
-  "team_last_5_checked_at": "2026-12-20T15:45:27.723834+00:00",
+  "team_last_5_checked_at": "2026-12-20T16:29:45.555042+00:00",
   "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
@@ -4405,10 +4405,10 @@
               ]
             }
           ],
-          "history_required_records": 4,
+          "history_required_records": 2,
           "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
           "history_target_records": 10,
-          "history_verified_records": 4,
+          "history_verified_records": 2,
           "history_status": "partial_verified_history",
           "history_checked_at": "2026-12-20T13:39:07.640914+00:00",
           "history_sources_checked": [
@@ -5712,5 +5712,5 @@
   ],
   "cricsheet_history_checked_at": "2026-12-20T13:10:23.028948+00:00",
   "player_history_sources": {},
-  "fenstats_venue_checked_at": "2026-12-20T15:45:30.476496+00:00"
+  "fenstats_venue_checked_at": "2026-12-20T16:29:48.396115+00:00"
 }
