@@ -1,8 +1,4 @@
 {
-  "fenstats_venue_checked_at": "2026-12-20T10:50:58.004205+00:00",
-  "espncricinfo_direct_version": 12,
-  "same_ground_last_5_source": null,
-  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
   "player_history_sources": {},
   "live_state": {
     "dismissed_players": [
@@ -28,120 +24,17 @@
     "last_updated": "2026-12-19T16:05:32.070573+00:00",
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
-  "h2h_last_5": [
-    {
-      "date": "2026-12-16",
-      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
-      "score": "220/6 (20.0) vs 182/5 (20.0)",
-      "result": "Abu Dhabi Knight Riders won by 38 runs",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1557473"
-    },
-    {
-      "date": "2026-12-05",
-      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
-      "score": "177/8 (20.0) vs 178/4 (19.1)",
-      "result": "Gulf Giants won by 6 wickets",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1557461"
-    },
-    {
-      "date": "2026-12-03",
-      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
-      "score": "154/5 (20.0) vs 156/6 (19.2)",
-      "result": "Abu Dhabi Knight Riders won by 4 wickets",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1557459"
-    },
-    {
-      "date": "2025-12-28",
-      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
-      "score": "179/1 (20.0) vs 147/9 (20.0)",
-      "result": "Abu Dhabi Knight Riders won by 32 runs",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1501347"
-    },
-    {
-      "date": "2025-12-18",
-      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
-      "score": "165/7 (20.0) vs 167/6 (19.2)",
-      "result": "Abu Dhabi Knight Riders won by 4 wickets",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1501336"
-    }
-  ],
-  "squad_source": {
-    "source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "secondary_source": "https://www.cricbuzz.com/cricket-match-facts/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "status": "published_squad",
-    "fixture_key": "Thailand|Philippines|2026-12-20",
-    "checked_at": "2026-12-20T01:39:47.090549+00:00",
-    "note": "Published squads only; not official playing XI. XI confirmation remains separately gated."
-  },
-  "official_playing_xi": {
-    "retrieval_provider": "Awaiting independently verified official XI",
-    "teams": {},
-    "source": null,
-    "status": "unconfirmed",
-    "target_match_key": "Thailand|Philippines|2026-12-20"
-  },
-  "research_refresh": {
-    "target_match_key": "Thailand|Philippines|2026-12-20",
-    "refreshed_at": "2026-12-20T10:50:58.060982+00:00"
-  },
-  "cricsheet_history_version": 8,
-  "cricsheet_archives_checked": 1,
-  "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "status": "pending"
-  },
-  "image_preview_delivery": {
-    "target_match_key": "Thailand|Philippines|2026-12-20",
-    "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T00:39:01.705934+00:00",
-    "status": "telegram_preview_confirmed",
-    "telegram_message_id": 76,
-    "payload_sha256": "a3024f4db39fe763a4da280abc133445e2048cd653e5160939c699433311b608",
-    "workflow_run_id": "50560193722"
-  },
   "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-20T09:44:55.616740+00:00",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 199,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    }
+  "cricket_australia_player_history_checked_at": "2026-12-20T09:44:55.616740+00:00",
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
-  "ground_stats": {},
-  "fenstats_venue_status": "unavailable",
-  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "teams": [
     {
       "name": "Abu Dhabi Knight Riders",
@@ -7264,54 +7157,12 @@
       "squad_checked_at": "2026-12-20T08:50:00+00:00"
     }
   ],
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048
+  "research_refresh": {
+    "target_match_key": "Thailand|Philippines|2026-12-20",
+    "refreshed_at": "2026-12-20T10:51:56.862659+00:00"
   },
+  "espncricinfo_direct_version": 12,
   "espncricinfo_direct_success_count": 0,
-  "research_source_map": {},
-  "cricket_australia_player_history_checked_at": "2026-12-20T09:44:55.616740+00:00",
-  "cricket_australia_player_history_version": 2,
-  "cricsheet_history_checked_at": "2026-12-20T09:02:13.782827+00:00",
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "report_delivery": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "sent_at": "2026-12-19T12:42:36.403816+00:00",
-    "status": "telegram_confirmed"
-  },
-  "tigzig_odi_version": 1,
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
-  },
-  "team_last_5_checked_at": "2026-12-20T10:50:56.815031+00:00",
-  "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
-  "fenstats_venue_version": 3,
   "team_last_5": {
     "Thailand": [
       {
@@ -7656,19 +7507,14 @@
       }
     ]
   },
-  "target_match": {
-    "time": "08:00 IST",
-    "team_2": "Philippines",
-    "venue": "Terdthai Cricket Ground, Bangkok •",
-    "date": "2026-12-20",
-    "competition": "5th Match - Preview",
-    "sources": [
-      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
-    ],
-    "format": "",
-    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "team_1": "Thailand"
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "squad_source": {
+    "source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "secondary_source": "https://www.cricbuzz.com/cricket-match-facts/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "status": "published_squad",
+    "fixture_key": "Thailand|Philippines|2026-12-20",
+    "checked_at": "2026-12-20T01:39:47.090549+00:00",
+    "note": "Published squads only; not official playing XI. XI confirmation remains separately gated."
   },
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
@@ -7698,6 +7544,41 @@
     "Jintimani Kalita": "HTTP Error 403: Forbidden",
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
+  },
+  "cricsheet_archives_checked": 1,
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "report_delivery": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "sent_at": "2026-12-19T12:42:36.403816+00:00",
+    "status": "telegram_confirmed"
+  },
+  "tigzig_odi_version": 1,
+  "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
+  "cricsheet_history_version": 8,
+  "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
+  "same_ground_last_5_source": null,
+  "image_preview_delivery": {
+    "target_match_key": "Thailand|Philippines|2026-12-20",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-20T00:39:01.705934+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 76,
+    "payload_sha256": "a3024f4db39fe763a4da280abc133445e2048cd653e5160939c699433311b608",
+    "workflow_run_id": "50560193722"
+  },
+  "target_match": {
+    "time": "08:00 IST",
+    "team_2": "Philippines",
+    "venue": "Terdthai Cricket Ground, Bangkok •",
+    "date": "2026-12-20",
+    "competition": "5th Match - Preview",
+    "sources": [
+      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
+    ],
+    "format": "",
+    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "team_1": "Thailand"
   },
   "same_ground_last_5": {
     "verified": true,
@@ -7846,8 +7727,89 @@
       ]
     }
   },
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "tigzig_odi_records_added": 0,
+  "team_last_5_checked_at": "2026-12-20T10:51:55.587000+00:00",
+  "research_source_map": {},
+  "ground_stats": {},
+  "prematch_alert": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "status": "pending"
+  },
+  "h2h_last_5": [
+    {
+      "date": "2026-12-16",
+      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
+      "score": "220/6 (20.0) vs 182/5 (20.0)",
+      "result": "Abu Dhabi Knight Riders won by 38 runs",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1557473"
+    },
+    {
+      "date": "2026-12-05",
+      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
+      "score": "177/8 (20.0) vs 178/4 (19.1)",
+      "result": "Gulf Giants won by 6 wickets",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1557461"
+    },
+    {
+      "date": "2026-12-03",
+      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+      "score": "154/5 (20.0) vs 156/6 (19.2)",
+      "result": "Abu Dhabi Knight Riders won by 4 wickets",
+      "venue": "Dubai International Cricket Stadium",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1557459"
+    },
+    {
+      "date": "2025-12-28",
+      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
+      "score": "179/1 (20.0) vs 147/9 (20.0)",
+      "result": "Abu Dhabi Knight Riders won by 32 runs",
+      "venue": "Dubai International Cricket Stadium",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1501347"
+    },
+    {
+      "date": "2025-12-18",
+      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
+      "score": "165/7 (20.0) vs 167/6 (19.2)",
+      "result": "Abu Dhabi Knight Riders won by 4 wickets",
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "format": "T20",
+      "competition": "International League T20",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1501336"
+    }
+  ],
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-20T09:44:55.616740+00:00",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 199,
+      "scorecards_failed": 0,
+      "provider_version": 2
+    }
+  },
   "venue_last_10_matches": [
     {
       "date": "2026-12-17",
@@ -7960,5 +7922,43 @@
       "match_id": "1557452"
     }
   ],
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00"
+  "cricket_australia_player_history_version": 2,
+  "fenstats_venue_status": "unavailable",
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
+  "cricsheet_history_checked_at": "2026-12-20T09:02:13.782827+00:00",
+  "tigzig_odi_records_added": 0,
+  "fenstats_venue_checked_at": "2026-12-20T10:51:56.805096+00:00",
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048
+  },
+  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
+  "fenstats_venue_version": 3,
+  "official_playing_xi": {
+    "retrieval_provider": "Awaiting independently verified official XI",
+    "teams": {},
+    "source": null,
+    "status": "unconfirmed",
+    "target_match_key": "Thailand|Philippines|2026-12-20"
+  },
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  },
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included."
 }
