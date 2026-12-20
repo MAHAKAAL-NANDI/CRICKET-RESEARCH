@@ -129,7 +129,7 @@ def validate(require_official_xi=True):
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
     venue_keys=[]
     for record in venue[:10]:
-        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")):
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source","match_id")):
             raise SystemExit("Report blocked: venue match record is missing a required sourced field.")
         if norm_team(str(record.get("venue")).split(",")[0]) != norm_team(str(match.get("venue") or "").split(",")[0]):
             raise SystemExit("Report blocked: venue last-ten sample includes a different ground.")
@@ -176,7 +176,7 @@ def validate(require_official_xi=True):
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
     for record in (same.get("matches") or [])[:5]:
-        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or not str(record.get("source") or "").startswith("https://"):
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source","match_id")) or not str(record.get("source") or "").startswith("https://"):
             raise SystemExit("Report blocked: same-ground match record is missing required sourced fields.")
         if norm_team(str(record.get("venue")).split(",")[0]) != norm_team(str(match.get("venue") or "").split(",")[0]):
             raise SystemExit("Report blocked: same-ground last-five panel includes a different venue.")
@@ -228,7 +228,7 @@ def validate(require_official_xi=True):
             if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
                 raise SystemExit(f"Report blocked: incomplete overall-form record for {team.get('name')}.")
     for record in h2h[:5]:
-        if not all(record.get(k) for k in ("date","teams","score","result","source")):
+        if not all(record.get(k) for k in ("date","teams","score","result","source","match_id")):
             raise SystemExit("Report blocked: incomplete head-to-head record.")
     if require_official_xi:
         print("Research readiness confirmed: official XIs, player histories, venue last 10, same-ground last 5 and head-to-head last 5.")
