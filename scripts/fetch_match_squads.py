@@ -231,7 +231,7 @@ def main():
         data["squad_source"] = {
             "source": source,
             "source_name": source_name,
-            "status": "published_match_squads",
+            "status": "published_squad",
             "fixture_key": fixture_key,
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "note": (
