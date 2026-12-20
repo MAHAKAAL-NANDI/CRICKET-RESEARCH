@@ -95,15 +95,22 @@ def _parse_ilt20_squad_article(article_html, team_name):
     if start < 0:
         return []
     section = plain[start + len(marker):]
-    labels = "|".join(re.escape(label) for label in ILT20_TEAM_LABELS)
-    match = re.search(
-        r"(?:^|\s+)" + re.escape(team_name) + r"\s*:\s*(.*?)(?=\s+(?:" + labels + r")\s*:|$)",
-        section, flags=re.I,
-    )
+    team_pattern = re.compile(r"(?:^|\s+)" + re.escape(team_name) + r"\s*:\s*", flags=re.I)
+    match = team_pattern.search(section)
     if not match:
         return []
+    body = section[match.end():]
+    next_positions = []
+    for label in ILT20_TEAM_LABELS:
+        if label.casefold() == team_name.casefold():
+            continue
+        next_match = re.search(r"\s+" + re.escape(label) + r"\s*:", body, flags=re.I)
+        if next_match:
+            next_positions.append(next_match.start())
+    if next_positions:
+        body = body[:min(next_positions)]
     names = []
-    for raw in match.group(1).split(","):
+    for raw in body.split(","):
         name = re.sub(r"\s*\([^)]*\)\s*$", "", raw).replace("†", "").strip()
         if name:
             names.append(" ".join(name.split()))
