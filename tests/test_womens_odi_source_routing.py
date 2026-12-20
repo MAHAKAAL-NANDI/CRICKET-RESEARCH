@@ -39,22 +39,29 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertEqual(tigzig.norm("West Indies Women"), "west indies")
         self.assertEqual(tigzig.norm("Pakistan Women"), "pakistan")
 
-    def test_tigzig_player_query_uses_portable_boolean_expression(self):
+    def test_tigzig_player_query_uses_bounded_two_query_pattern(self):
+        match_columns = ["match_id", "date", "team1", "team2", "venue", "event", "winner", "outcome"]
         ball_columns = [
             "match_id", "striker", "bowler", "runs_off_bat", "extras", "wides",
-            "noballs", "byes", "legbyes", "wicket_type", "non_boundary",
+            "noballs", "byes", "legbyes", "wicket_type", "other_wicket_type",
+            "player_out", "non_boundary", "innings", "over_no", "delivery_in_over",
         ]
-        match_columns = [
-            "match_id", "start_date", "team1", "team2", "venue", "event",
-            "winner", "match_type", "gender",
-        ]
-        captured = []
-        with patch.object(tigzig, "query", side_effect=lambda sql: captured.append(sql) or {"columns": [], "rows": []}):
-            tigzig.player_query("Hayley Matthews", ball_columns, match_columns, "2026-12-20")
-        self.assertEqual(len(captured), 1)
-        self.assertLess(len(captured[0]), 3500)
-        self.assertIn("CAST(b.\"non_boundary\" AS VARCHAR)", captured[0])
-        self.assertNotIn("GREATEST(", captured[0])
+        calls = []
+        def fake_query(sql):
+            calls.append(sql)
+            if len(calls) == 1:
+                return {"columns": match_columns, "rows": [[123, "2026-01-01", "West Indies", "Pakistan", "Windsor Park", "ODI", "West Indies", None]]}
+            return {"columns": ball_columns, "rows": [[123, "H Matthews", "Player Example", 30, 0, 0, 0, 0, 0, None, None, None, False, 1, 1, 1]]}
+        with patch.object(tigzig, "query", side_effect=fake_query):
+            rows = tigzig.player_query("H Matthews", [], [], "2026-12-20")
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(len(sql) < 3500 for sql in calls))
+        self.assertIn("SELECT DISTINCT", calls[0])
+        self.assertIn("LIMIT 10", calls[0])
+        self.assertIn("match_id IN (123)", calls[1])
+        self.assertNotIn("SUM(", calls[1])
+        self.assertEqual(rows[0]["bat_runs"], 30)
+
 
     def test_tigzig_postgres_rejection_retries_same_sql_on_duckdb(self):
         rejected = HTTPError(
