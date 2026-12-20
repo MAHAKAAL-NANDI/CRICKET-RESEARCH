@@ -188,11 +188,11 @@
   "image_preview_delivery": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T13:22:10.016248+00:00",
+    "sent_at": "2026-12-20T13:42:33.036604+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 79,
-    "payload_sha256": "269c720063ad5a92b32af63ee76797eb38a0194ed913e7f88fe741edc941ba5c",
-    "workflow_run_id": "50630598608"
+    "payload_sha256": "d83e306da8d25f27719a8d5b2f01c3953cd04ec288cd63ffc6e15c753b1d2dce",
+    "workflow_run_id": "50632536965"
   },
   "ground_stats": {
     "venue_last_10": {
