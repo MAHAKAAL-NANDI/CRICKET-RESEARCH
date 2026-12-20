@@ -770,11 +770,11 @@
   "image_preview_delivery": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T17:19:15.080451+00:00",
+    "sent_at": "2026-12-20T17:20:32.307659+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 81,
-    "payload_sha256": "f4396db508f4e8466e1075eefebf7d13eb5df653e62d54614366b3d2005d4fb8",
-    "workflow_run_id": "50655495287"
+    "payload_sha256": "fa8beefd0aa27fe9add5c054bbbf967902eaaf69a24060bcd8cc82f358bfee27",
+    "workflow_run_id": "50655825174"
   },
   "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
   "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
