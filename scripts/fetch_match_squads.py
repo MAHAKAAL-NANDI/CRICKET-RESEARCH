@@ -26,6 +26,36 @@ class _Text(HTMLParser):
     def text(self):
         return " ".join(self.parts)
 
+class _PlayerImages(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.names = []
+    def handle_starttag(self, tag, attrs):
+        if tag.casefold() != "img":
+            return
+        attrs = dict(attrs)
+        src = str(attrs.get("src") or "")
+        name = re.sub(r"\\s+", " ", str(attrs.get("alt") or "")).strip()
+        if name and ("/uploads/" in src or "cloudfront.net/ILT20/feeds/PlayerImage/" in src):
+            if re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,55}", name):
+                self.names.append(name.title())
+
+def _fetch_ilt20_roster(url):
+    if not url.startswith("https://www.ilt20.ae/team/"):
+        raise RuntimeError("ILT20 roster URL is outside the official team domain.")
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    with urllib.request.urlopen(request, timeout=25) as response:
+        final_url = response.geturl()
+        body = response.read().decode("utf-8", "replace")
+    if not final_url.startswith("https://www.ilt20.ae/team/"):
+        raise RuntimeError("ILT20 roster page redirected outside the official team domain.")
+    parser = _PlayerImages()
+    parser.feed(body)
+    names = list(dict.fromkeys(parser.names))
+    if not 11 <= len(names) <= 30:
+        raise RuntimeError("Official ILT20 team roster did not contain 11–30 distinct player image names.")
+    return names, final_url
+
 def _fetch(url):
     headers = {
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -162,8 +192,19 @@ def main():
     try:
         if not all(expected) or expected[0].casefold() == expected[1].casefold():
             raise RuntimeError("Target fixture team identity is incomplete.")
-        match_url = str(match.get("cricket_australia_match_url") or "")
-        source, players_a, players_b = _find_official_preview(match_url, expected[0], expected[1])
+        if match.get("ilt20_roster_urls"):
+            roster_urls = match.get("ilt20_roster_urls") or []
+            if len(roster_urls) != 2:
+                raise RuntimeError("Both official ILT20 team roster URLs are required.")
+            players_a, source_a = _fetch_ilt20_roster(str(roster_urls[0]))
+            players_b, source_b = _fetch_ilt20_roster(str(roster_urls[1]))
+            source = "https://www.ilt20.ae/"
+            source_name = "Official DP World ILT20 team roster pages"
+        else:
+            match_url = str(match.get("cricket_australia_match_url") or "")
+            source, players_a, players_b = _find_official_preview(match_url, expected[0], expected[1])
+            source_a = source_b = source
+            source_name = "Cricket Australia official match preview"
         previous_teams = {
             str(team.get("name") or "").casefold(): team
             for team in data.get("teams", []) if isinstance(team, dict)
@@ -177,7 +218,7 @@ def main():
             teams.append({
                 "name": name,
                 "players": merge_squad_players(previous_team, active_names, source),
-                "squad_source": source,
+                "squad_source": source_a if name == expected[0] else source_b,
                 "squad_checked_at": datetime.now(timezone.utc).isoformat(),
             })
         data["teams"] = teams
@@ -189,12 +230,12 @@ def main():
         }
         data["squad_source"] = {
             "source": source,
-            "source_name": "Cricket Australia official match preview",
+            "source_name": source_name,
             "status": "published_match_squads",
             "fixture_key": fixture_key,
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "note": (
-                "Exact-fixture first-party published squads retained separately. "
+                "First-party published team rosters retained separately; not a match-specific XI. "
                 + ("Report roster is restricted to the separately verified official XI." if active_xi
                    else "Report roster remains the full published squad; not an official playing XI.")
             ),
