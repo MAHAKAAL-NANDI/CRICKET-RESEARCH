@@ -83,6 +83,10 @@ def validate(require_official_xi=True):
         names=[str(p["name"]).strip().casefold() for p in players]
         if len(set(names))!=len(names):
             raise SystemExit(f"Report blocked: {name} has duplicate player names.")
+        if not require_official_xi and valid_ilt20_roster:
+            expected_roster={str(x).strip().casefold() for x in (roster_map.get(name) or [])}
+            if expected_roster != set(names):
+                raise SystemExit(f"Squad preview blocked: {name} does not exactly match the retrieved official season roster.")
         if require_official_xi:
             if len(players)!=11:
                 raise SystemExit(f"Report blocked: {name} has {len(players)} named players; exactly 11 official XI members are required.")
