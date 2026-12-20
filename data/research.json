@@ -421,11 +421,11 @@
   },
   "team_last_5_checked_at": "2026-12-20T17:29:46.424617+00:00",
   "squad_source": {
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "checked_at": "2026-12-20T17:29:09.438492+00:00",
-    "note": "Fixture-specific published squad lists; not the official playing XI.",
+    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
     "status": "published_match_squads",
-    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026"
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "checked_at": "2026-12-20T17:31:15.329142+00:00",
+    "note": "Fixture-specific published squad lists; not the official playing XI."
   },
   "cricsheet_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
   "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
@@ -1732,6 +1732,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "S Campbelle",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -1739,8 +1740,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "S Campbelle"
+          "history_verified_records": 0
         },
         {
           "name": "Jahzara Claxton",
@@ -2533,6 +2533,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "A Fletcher",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -2540,8 +2541,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "A Fletcher"
+          "history_verified_records": 0
         },
         {
           "name": "Jannillea Glasgow",
@@ -4298,7 +4298,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-      "squad_checked_at": "2026-12-20T17:29:09.438492+00:00"
+      "squad_checked_at": "2026-12-20T17:31:15.329142+00:00"
     },
     {
       "name": "Pakistan Women",
@@ -6074,6 +6074,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Nashra Sandhu",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -6081,8 +6082,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Nashra Sandhu"
+          "history_verified_records": 0
         },
         {
           "name": "Sadaf Shamas",
@@ -6815,6 +6815,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Sidra Ameen",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -6822,8 +6823,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Sidra Ameen"
+          "history_verified_records": 0
         },
         {
           "name": "Syeda Aroob Shah",
@@ -8158,10 +8158,14 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-      "squad_checked_at": "2026-12-20T17:29:09.438492+00:00"
+      "squad_checked_at": "2026-12-20T17:31:15.329142+00:00"
     }
   ],
   "published_squads": {
+    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "status": "published_match_squads",
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "checked_at": "2026-12-20T17:31:15.329142+00:00",
     "teams": {
       "West Indies Women": [
         "Hayley Matthews",
@@ -8197,11 +8201,7 @@
         "Umm-e-Hani",
         "Waheeda Akhtar"
       ]
-    },
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "checked_at": "2026-12-20T17:29:09.438492+00:00",
-    "status": "published_match_squads",
-    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026"
+    }
   },
   "fenstats_venue_checked_at": "2026-12-20T17:29:46.715152+00:00",
   "sections_refreshed_at": null,
