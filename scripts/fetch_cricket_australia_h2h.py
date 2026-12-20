@@ -101,7 +101,7 @@ def main():
         for part in str(row.get("score") or "").split(" vs "):
             m=re.match(r"\s*(\d+)",part)
             if m: scores.append(int(m.group(1)))
-        if sides==tuple(sorted(norm_team(x) for x in names)) and len(scores)==2 and row.get("date"):
+        if sides==tuple(sorted(norm_team(x) for x in names)) and len(scores)==2 and row.get("date") and str(row.get("date")) < date:
             merged.setdefault((row["date"],sides,tuple(sorted(scores))),row)
     sample=sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:5]
     data["cricket_australia_h2h_checked_at"]=datetime.now(timezone.utc).isoformat()
