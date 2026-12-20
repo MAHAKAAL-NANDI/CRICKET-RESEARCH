@@ -175,7 +175,7 @@ def load_manual_target(now):
             or not str(item.get("competition") or "").strip()
             or not str(item.get("match_url") or "").startswith("https://www.ilt20.ae/")
             or not str(item.get("ilt20_squad_source_url") or "").startswith("https://www.ilt20.ae/news/")
-            or len(sources) < 3 or any(not str(url).startswith("https://www.ilt20.ae/") for url in sources)
+            or len(sources) < 3 or any(not str(url).startswith(("https://www.ilt20.ae/","https://www.cricbuzz.com/live-cricket-scorecard/")) for url in sources)
             or any(not str(url or "").startswith("https://www.ilt20.ae/team/") for url in roster_urls)
             or not (11 <= len(roster_a) <= 30 and 11 <= len(roster_b) <= 30)
             or len({str(x).strip().casefold() for x in roster_a}) != len(roster_a)
