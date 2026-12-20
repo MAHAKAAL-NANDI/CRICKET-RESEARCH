@@ -131,7 +131,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
-    if not is_target_format(info) or not date or date >= target_date:
+    if not is_target_gender(info) or not date or date >= target_date:
         return {}
 
     teams = info.get("teams") or []
@@ -242,7 +242,8 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "opponent": opponent,
             "competition": (info.get("event") or {}).get("name") or archive_name,
             "venue": info.get("venue") or "",
-            "format": info.get("match_type") or "T20",
+            "format": ("T20I" if TARGET_GENDER=="female" and str(info.get("match_type") or "").upper()=="T20" else str(info.get("match_type") or "ODI")),
+            "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
             "match_id": Path(filename).stem,
             "batting": batting_data,
