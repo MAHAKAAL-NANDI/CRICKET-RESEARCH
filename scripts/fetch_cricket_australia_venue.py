@@ -227,7 +227,7 @@ def main():
         data["venue_last_10_source"] = "Cricket Australia official venue fixtures and scorecards"
         stats = venue_metrics(sample)
         data["ground_stats"] = {"venue_last_10": stats}
-        data["same_ground_last_5"] = build_same_ground(sample, teams)
+        data["same_ground_last_5"] = build_same_ground(list(unique.values()), teams)
         print("Cricket Australia official venue sample: 10/10; same-ground by-team coverage: " +
               ", ".join(team + "=" + str(len((data["same_ground_last_5"].get("by_team") or {}).get(team, []))) for team in teams))
     else:
