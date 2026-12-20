@@ -1,10 +1,19 @@
 {
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "target_match": {
-    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA:40726",
-    "schedule_checked_at": "2026-12-20T12:40:14.142580+00:00",
-    "schedule_source": "Cricket Australia official match-centre fixtures feed",
+    "team_1": "Melbourne Stars Men",
+    "team_2": "Brisbane Heat Men",
+    "date": "2026-12-21",
     "time": "13:45 IST",
+    "start_utc": "2026-12-21T08:15:00Z",
+    "venue": "Junction Oval, Melbourne",
+    "venue_id": 456,
+    "home_team_id": 108,
+    "away_team_id": 103,
+    "competition": "KFC BBL|16 — Match 8",
+    "format": "T20",
+    "cricket_australia_fixture_id": "40726",
+    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA:40726",
     "sources": [
       "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
       "https://apiv2.cricket.com.au/web/fixtures?competitionId=4691&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -13,18 +22,9 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "date": "2026-12-21",
-    "home_team_id": 108,
-    "cricket_australia_fixture_id": "40726",
-    "start_utc": "2026-12-21T08:15:00Z",
+    "schedule_source": "Cricket Australia official match-centre fixtures feed",
     "schedule_source_scope": "Cricket Australia match-centre coverage; not a complete global cricket calendar",
-    "format": "T20",
-    "team_1": "Melbourne Stars Men",
-    "competition": "KFC BBL|16 — Match 8",
-    "away_team_id": 103,
-    "venue_id": 456,
-    "venue": "Junction Oval, Melbourne",
-    "team_2": "Brisbane Heat Men"
+    "schedule_checked_at": "2026-12-20T12:41:58.067736+00:00"
   },
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
@@ -436,7 +436,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:40:15.534619+00:00"
+      "squad_checked_at": "2026-12-20T12:41:58.529543+00:00"
     },
     {
       "name": "Brisbane Heat Men",
@@ -681,7 +681,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:40:15.534646+00:00"
+      "squad_checked_at": "2026-12-20T12:41:58.529622+00:00"
     }
   ],
   "h2h_last_5": [
@@ -747,7 +747,9 @@
     }
   ],
   "selected_fixture": {
+    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
     "fixture_id": "40726",
+    "source": "Cricket Australia official match-centre fixtures feed",
     "source_urls": [
       "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
       "https://apiv2.cricket.com.au/web/fixtures?competitionId=4691&isCompleted=false&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -756,9 +758,7 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "source": "Cricket Australia official match-centre fixtures feed",
-    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "checked_at": "2026-12-20T12:40:14.142580+00:00"
+    "checked_at": "2026-12-20T12:41:58.067736+00:00"
   },
   "research_source_map": {},
   "prematch_alert": {
@@ -929,12 +929,12 @@
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
   "squad_source": {
-    "status": "published_match_squads",
-    "source_name": "Cricket Australia official match preview",
-    "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated.",
     "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "source_name": "Cricket Australia official match preview",
+    "status": "published_match_squads",
     "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "checked_at": "2026-12-20T12:40:15.534672+00:00"
+    "checked_at": "2026-12-20T12:41:58.529629+00:00",
+    "note": "Exact-fixture first-party published squads retained separately. Report roster remains the full published squad; not an official playing XI."
   },
   "cricket_australia_h2h_failures": [],
   "cricket_australia_player_history_version": 5,
@@ -1096,5 +1096,44 @@
         "source_name": "Cricket Australia official scorecard"
       }
     ]
+  },
+  "published_squads": {
+    "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
+    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "checked_at": "2026-12-20T12:41:58.529625+00:00",
+    "teams": {
+      "Melbourne Stars Men": [
+        "Peter Siddle",
+        "Hilton Cartwright",
+        "Sam Harper",
+        "Liam Hatcher",
+        "Blake Macdonald",
+        "Glenn Maxwell",
+        "Hamish McKenzie",
+        "Todd Murphy",
+        "Craig Overton",
+        "Jamie Overton",
+        "Tom Rogers",
+        "Matthew Spoors",
+        "Paul Walter",
+        "Mac Wright"
+      ],
+      "Brisbane Heat Men": [
+        "Nathan McSweeney",
+        "Tom Balkin",
+        "Max Bryant",
+        "Bevon Jacobs",
+        "Spencer Johnson",
+        "Usman Khawaja",
+        "Matt Kuhnemann",
+        "Marnus Labuschagne",
+        "Jimmy Peirson",
+        "Tim Robinson",
+        "Gurinder Sandhu",
+        "Callum Vidler",
+        "Hugh Weibgen",
+        "Jack Wildermuth"
+      ]
+    }
   }
 }
