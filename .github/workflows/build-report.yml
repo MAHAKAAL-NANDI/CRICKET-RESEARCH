@@ -23,6 +23,7 @@ on:
       - "scripts/validate_research_ready.py"
       - "scripts/validate_squad_preview.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
+      - "scripts/verify_official_board_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
       - "scripts/fetch_tigzig_odi_histories.py"
@@ -38,6 +39,7 @@ on:
       - "scripts/update_dismissals.py"
       - "tests/**"
       - "requirements.txt"
+      - "docs/CRICKET_SOURCE_REGISTRY.json"
       - ".github/workflows/build-report.yml"
 
 permissions:
@@ -70,6 +72,8 @@ jobs:
           if ! python scripts/fetch_match_squads.py; then
             echo "::warning::Fixture-specific published squad collector did not match this target; retaining existing fixture-bound squad data. Official XI and preview validators remain strict, so no unsupported squad will be delivered."
           fi
+      - name: Verify candidate XI against official ICC or board page
+        run: python scripts/verify_official_board_xi.py
       - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
         env:
