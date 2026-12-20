@@ -32,7 +32,12 @@ def main():
     key = "|".join(expected + [str(match.get("date") or "")])
     official = data.get("official_playing_xi") or {}
     official_teams = official.get("teams") or {}
-    xi_confirmed = official.get("status") == "confirmed" and official.get("target_match_key") == key
+    xi_confirmed = (
+        official.get("status") == "confirmed"
+        and official.get("target_match_key") == key
+        and str(official.get("source") or "").startswith("https://")
+        and bool(official.get("announced_at"))
+    )
     team_players = {}
     if xi_confirmed:
         for name in expected:
