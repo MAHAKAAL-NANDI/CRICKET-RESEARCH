@@ -52,6 +52,10 @@ def is_target_format(info):
         return match_type in {"test","tests"} or "test" in match_type
     return match_type in {"t20","t20i"} or "t20" in match_type
 
+# Backwards-compatible name used by existing research-dedup tests.
+def is_t20_match(info):
+    return is_target_format(info)
+
 
 def overs_text(legal_balls):
     return str(legal_balls // 6) + "." + str(legal_balls % 6)
