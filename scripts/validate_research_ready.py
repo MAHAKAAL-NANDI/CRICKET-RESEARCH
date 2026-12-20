@@ -3,6 +3,7 @@
 import json
 import re
 from pathlib import Path
+from xi_validation import validate_official_xi
 
 DATA=Path("data/research.json")
 
