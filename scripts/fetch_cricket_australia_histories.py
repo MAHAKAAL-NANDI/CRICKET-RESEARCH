@@ -151,13 +151,16 @@ def annotate_coverage(data, checked_at):
     checked_sources=[]
     if int(data.get("cricsheet_archives_checked") or 0) > 0:
         checked_sources.append("Cricsheet T20 archive")
-    if int(data.get("cricket_australia_player_history_fixtures_checked") or 0) > 0:
+    section=(data.get("sections_refresh_source") or {}).get("player_history") or {}
+    ca_fixtures=int(data.get("cricket_australia_player_history_fixtures_checked") or section.get("fixtures_checked") or 0)
+    ca_checked=bool(data.get("cricket_australia_player_history_checked_at") or section.get("checked_at"))
+    if ca_fixtures > 0 and ca_checked:
         checked_sources.append("Cricket Australia official scorecards")
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
             count=min(10,len(player.get("recent_matches") or []))
             player["history_target_records"]=10
-            player["history_required_records"]=max(1,count)
+            player["history_required_records"]=count
             player["history_verified_records"]=count
             player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
             player["history_checked_at"]=checked_at
