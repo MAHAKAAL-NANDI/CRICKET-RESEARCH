@@ -31,13 +31,31 @@ def main():
         raise SystemExit("Fixture-specific WI-W/PAK-W ODI squad data mismatch; refusing to populate.")
     key = "|".join(expected + [str(match.get("date") or "")])
     checked = datetime.now(timezone.utc).isoformat()
+    previous_key = str((data.get("squad_source") or {}).get("fixture_key") or "")
+    same_fixture = previous_key == key
+    previous_players = {}
+    if same_fixture:
+        for old_team in data.get("teams", []) or []:
+            team_name = str(old_team.get("name") or "")
+            for old_player in old_team.get("players", []) or []:
+                previous_players[(team_name, str(old_player.get("name") or ""))] = old_player
     teams = []
     for name in expected:
-        players = [
-            {"name": player, "role": "Unspecified", "recent_matches": [],
-             "history_required_records": 10, "squad_source": SOURCE}
-            for player in SQUADS[name]
-        ]
+        players = []
+        for player in SQUADS[name]:
+            old_player = previous_players.get((name, player), {})
+            record = {
+                "name": player,
+                "role": old_player.get("role") or "Unspecified",
+                "recent_matches": list(old_player.get("recent_matches") or []) if same_fixture else [],
+                "history_required_records": int(old_player.get("history_required_records") or 10) if same_fixture else 10,
+                "squad_source": SOURCE,
+            }
+            if same_fixture:
+                for field in ("cricsheet_canonical_name", "history_status", "history_sources_checked", "history_checked_at", "history_target_records", "history_verified_records"):
+                    if old_player.get(field) not in (None, "", []):
+                        record[field] = old_player[field]
+            players.append(record)
         teams.append({"name": name, "players": players, "squad_source": SOURCE, "squad_checked_at": checked})
     data["teams"] = teams
     data["squad_source"] = {
