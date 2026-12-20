@@ -40,7 +40,7 @@ def norm(value):
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
-def is_t20_match(info):
+def is_target_format(info):
     info=info or {}
     match_type=norm(info.get("match_type") or "")
     gender=norm(info.get("gender") or "")
@@ -61,7 +61,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
-    if not is_t20_match(info) or not date or date >= target_date:
+    if not is_target_format(info) or not date or date >= target_date:
         return {}
 
     teams = info.get("teams") or []
@@ -309,14 +309,17 @@ def merge_records(existing, incoming):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    global TARGET_FORMAT, TARGET_GENDER
+    global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = str(target.get("format") or "T20").upper()
     TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
     # Try the dedicated ODI archive first when the fixture is an ODI; keep the
     # all-match archive as fallback and filter every parsed record by format/gender.
     if TARGET_FORMAT in {"ODI", "WODI"}:
-        ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
+        if TARGET_GENDER == "female":
+            ARCHIVES = [("Cricsheet Women ODI archive", "odis_female_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
+        else:
+            ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
     target_date = str(target.get("date") or "")
     if not target_date:
         raise SystemExit("Target match date is missing.")
@@ -438,7 +441,7 @@ def main():
                 if len(rows) == 5:
                     break
             by_team[team] = rows
-        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground " + TARGET_FORMAT + " ball-by-ball archives",
                                       "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
