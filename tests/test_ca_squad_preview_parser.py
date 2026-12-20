@@ -24,7 +24,7 @@ class CricketAustraliaSquadParserTests(unittest.TestCase):
         self.assertEqual(len(stars), 14)
         self.assertEqual(len(heat), 14)
         self.assertIn("Peter Siddle", stars)
-        self.assertIn("Matthew Kuhnemann", heat)
+        self.assertIn("Matt Kuhnemann", heat)
         self.assertNotIn("Oli Patterson", heat)
 
     def test_rejects_short_or_duplicate_squad(self):
