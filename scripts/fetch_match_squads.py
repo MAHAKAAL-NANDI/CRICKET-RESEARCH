@@ -63,6 +63,49 @@ def _fetch_ilt20_roster(url):
         raise RuntimeError("Official ILT20 team roster did not contain 11–30 distinct player image names.")
     return names, final_url
 
+ILT20_TEAM_LABELS = (
+    "Abu Dhabi Knight Riders", "Desert Vipers", "Dubai Capitals",
+    "Gulf Giants", "MI Emirates", "Sharjah Warriorz",
+)
+
+def _fetch_ilt20_squad_article(url):
+    if not url.startswith("https://www.ilt20.ae/news/"):
+        raise RuntimeError("ILT20 full-squad article URL is outside the official news domain.")
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        final_url = response.geturl()
+        body = response.read().decode("utf-8", "replace")
+    if not final_url.startswith("https://www.ilt20.ae/news/"):
+        raise RuntimeError("ILT20 squad article redirected outside the official news domain.")
+    plain = _plain(body)
+    if "DP World ILT20 Season 5 Full Squads" not in plain:
+        raise RuntimeError("Official ILT20 article does not contain the Season 5 full-squads section.")
+    return body, final_url
+
+def _parse_ilt20_squad_article(article_html, team_name):
+    plain = _plain(article_html)
+    marker = "DP World ILT20 Season 5 Full Squads"
+    start = plain.casefold().find(marker.casefold())
+    if start < 0:
+        return []
+    section = plain[start + len(marker):]
+    labels = "|".join(re.escape(label) for label in ILT20_TEAM_LABELS)
+    match = re.search(
+        r"^\\s*" + re.escape(team_name) + r"\\s*:\\s*(.*?)(?=\\s+(?:" + labels + r")\\s*:|$)",
+        section, flags=re.I,
+    )
+    if not match:
+        return []
+    names = []
+    for raw in match.group(1).split(","):
+        name = re.sub(r"\\s*\\([^)]*\\)\\s*$", "", raw).replace("†", "").strip()
+        if name:
+            names.append(" ".join(name.split()))
+    keys = [_player_key(name) for name in names]
+    if not 11 <= len(names) <= 30 or len(set(keys)) != len(keys):
+        return []
+    return names
+
 def _fetch(url):
     headers = {
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -206,13 +249,21 @@ def main():
     try:
         if not all(expected) or expected[0].casefold() == expected[1].casefold():
             raise RuntimeError("Target fixture team identity is incomplete.")
-        if match.get("ilt20_roster_urls"):
+        if match.get("ilt20_squad_source_url"):
+            article, source = _fetch_ilt20_squad_article(str(match["ilt20_squad_source_url"]))
+            players_a = _parse_ilt20_squad_article(article, expected[0])
+            players_b = _parse_ilt20_squad_article(article, expected[1])
+            if not players_a or not players_b:
+                raise RuntimeError("Official ILT20 Season 5 full-squads article did not yield both exact team lists.")
+            source_a = source_b = source
+            source_name = "Official DP World ILT20 Season 5 full-squads article"
+        elif match.get("ilt20_roster_urls"):
             roster_urls = match.get("ilt20_roster_urls") or []
             if len(roster_urls) != 2:
                 raise RuntimeError("Both official ILT20 team roster URLs are required.")
             players_a, source_a = _fetch_ilt20_roster(str(roster_urls[0]))
             players_b, source_b = _fetch_ilt20_roster(str(roster_urls[1]))
-            source = "https://www.ilt20.ae/"
+            source = source_a + " | " + source_b
             source_name = "Official DP World ILT20 team roster pages"
         else:
             match_url = str(match.get("cricket_australia_match_url") or "")
