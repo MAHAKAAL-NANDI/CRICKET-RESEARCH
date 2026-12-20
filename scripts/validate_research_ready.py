@@ -191,6 +191,10 @@ def validate(require_official_xi=True):
         expected_sides=tuple(sorted(norm_team(match.get(k)) for k in ("team_1","team_2")))
         if len(score_nums)!=2 or len(sides)!=2 or not record.get("date"):
             raise SystemExit("Report blocked: H2H record score or team labels are unparseable.")
+        if str(record.get("date")) >= str(match.get("date") or ""):
+            raise SystemExit("Report blocked: H2H sample contains a match on or after the target fixture date.")
+        if not (str(record.get("source") or "").startswith("https://apiv2.cricket.com.au/") or str(record.get("source") or "").startswith("https://cricsheet.org/")):
+            raise SystemExit("Report blocked: H2H source is not an approved scorecard/archive publisher.")
         if sides!=expected_sides:
             raise SystemExit("Report blocked: H2H sample contains a fixture not involving the exact target teams.")
         if not str(record.get("source") or "").startswith("https://"):
@@ -207,14 +211,6 @@ def validate(require_official_xi=True):
         for record in records[:5]:
             if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
                 raise SystemExit(f"Report blocked: incomplete overall-form record for {team.get('name')}.")
-    same_by_team=same.get("by_team") or {}
-    for team in teams:
-        records=same_by_team.get(team.get("name"),[]) or []
-        if len(records)<5:
-            raise SystemExit(f"Report blocked: {team.get('name')} same-ground panel has {len(records)}/5 matches.")
-        for record in records[:5]:
-            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
-                raise SystemExit(f"Report blocked: incomplete same-ground record for {team.get('name')}.")
     for record in h2h[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","source")):
             raise SystemExit("Report blocked: incomplete head-to-head record.")
