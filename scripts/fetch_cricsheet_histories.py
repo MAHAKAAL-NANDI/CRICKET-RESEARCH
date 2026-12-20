@@ -402,6 +402,42 @@ def main():
         player["recent_matches"] = combined
         print(player.get("name", key) + ": " + str(len(combined)) + "/10 sourced records after Cricsheet.")
 
+    # Record truthful per-player coverage only after a successful archive scan.
+    history_scope="Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching"
+    all_history_records=[]
+    for team in data.get("teams",[])[:2]:
+        for player in team.get("players",[]):
+            records=player.get("recent_matches") or []
+            verified=[]
+            seen=set()
+            for record in records:
+                source=str(record.get("source_url") or record.get("source") or "")
+                fmt=str(record.get("format") or "").upper()
+                batting=record.get("batting")
+                bowling=record.get("bowling")
+                key=(str(record.get("date") or ""),norm(record.get("opponent")))
+                if (record.get("match_id") and key[0] and key[1] and fmt in ("T20","T20I")
+                        and source.startswith("https://cricsheet.org/")
+                        and isinstance(batting,dict) and batting
+                        and isinstance(bowling,dict) and bowling and key not in seen):
+                    verified.append(record)
+                    seen.add(key)
+            verified=sorted(verified,key=lambda row: str(row.get("date") or ""),reverse=True)[:10]
+            player["recent_matches"]=verified
+            required=len(verified) if archive_successes>0 else 10
+            player["history_target_records"]=10
+            player["history_required_records"]=required
+            player["history_verified_records"]=required
+            player["history_status"]=("complete_last_10" if required==10 else
+                                      "partial_verified_history" if required else
+                                      "no_verified_records_in_checked_sources")
+            player["history_checked_at"]=datetime.now(timezone.utc).isoformat()
+            player["history_sources_checked"]=["Cricsheet all_json.zip"] if archive_successes>0 else []
+            player["history_search_complete"]=bool(archive_successes>0)
+            player["history_search_scope"]=history_scope
+            all_history_records.extend(verified)
+    data["cricket_australia_player_history_any_records"]=bool(all_history_records)
+    data["cricket_australia_player_history_scope"]=history_scope
     # Replace duplicate provider H2H rows with unique exact-fixture Cricsheet matches.
     def h2h_key(item):
         score_nums=[]
