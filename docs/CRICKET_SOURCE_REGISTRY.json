@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "purpose": "Source registry for section-level cricket research collection. Entries describe permitted upstream sources and routing; this registry does not itself assert that data has been fetched or verified.",
+  "sources": [
+    {
+      "id": "cricsheet",
+      "name": "Cricsheet",
+      "priority": 1,
+      "kind": "download_dataset",
+      "access": "free_open_data",
+      "url": "https://cricsheet.org/downloads/",
+      "register_urls": [
+        "https://cricsheet.org/register/people.csv",
+        "https://cricsheet.org/register/venues.csv"
+      ],
+      "coverage": [
+        "ball_by_ball",
+        "completed_match_results",
+        "scorecards",
+        "player_innings",
+        "venue_match_samples"
+      ],
+      "supports_sections": [
+        "h2h_last_5",
+        "team_last_5",
+        "venue_last_10_matches",
+        "same_ground_last_5",
+        "player_recent_matches",
+        "ground_stats"
+      ],
+      "method": "Download supported format archives; filter by match format, gender, target ground, fixture date and teams. Deduplicate on match identity and ensure completed matches predate target fixture.",
+      "limits": [
+        "Coverage varies by competition and format; do not infer missing coverage.",
+        "Cricsheet currently withholds some Afghanistan-related matches; missing records must stay unavailable."
+      ],
+      "attribution_required": true
+    },
+    {
+      "id": "cricbuzz",
+      "name": "Cricbuzz",
+      "priority": 2,
+      "kind": "website_and_unofficial_match_centre",
+      "access": "public_web_unofficial_endpoints_no_supported_public_api",
+      "url": "https://www.cricbuzz.com/cricket-stats",
+      "match_centre_base": "https://www.cricbuzz.com/api/mcenter/v1",
+      "scorecard_url_pattern": "https://www.cricbuzz.com/live-cricket-scorecard/{match_id}/{slug}",
+      "supports_sections": [
+        "h2h_last_5",
+        "team_last_5",
+        "venue_last_10_matches",
+        "same_ground_last_5",
+        "player_recent_matches",
+        "published_squads",
+        "candidate_playing_xi"
+      ],
+      "method": "Use scorecards/stats pages as a corroborating source; for match-centre data bind numeric match ID to exact fixture and normalize scorecard/result data. XI candidate must not be labelled official unless source policy independently verifies first-party provenance.",
+      "limits": [
+        "Undocumented endpoints may change or be blocked.",
+        "Cricbuzz is third-party: cannot alone satisfy strict first-party official-XI gate.",
+        "Do not claim API access or stable SLA."
+      ],
+      "attribution_required": false
+    },
+    {
+      "id": "icc_official_boards",
+      "name": "ICC and national cricket boards",
+      "priority": 1,
+      "kind": "primary_official_web_source",
+      "access": "free_public_pages_variable",
+      "url": "https://www.icc-cricket.com/",
+      "official_domains": [
+        "icc-cricket.com",
+        "bcci.tv",
+        "ecb.co.uk",
+        "cricket.com.au",
+        "cricket.co.za",
+        "pcb.com.pk",
+        "windiescricket.com",
+        "srilankacricket.lk",
+        "bcb.com.bd",
+        "nzcricket.co.nz",
+        "cricketireland.ie",
+        "afghanistancricket.net",
+        "zimcricket.org",
+        "cricket.com",
+        "cricketwestindies.org"
+      ],
+      "supports_sections": [
+        "published_squads",
+        "official_playing_xi",
+        "fixture_metadata",
+        "venue_confirmation"
+      ],
+      "method": "Prefer the ICC match centre or the relevant team's governing-board announcement page for the exact fixture. Store canonical source URL, observed_at, published/announced timestamp when explicitly present, fixture key, and exact 11 unique player names. Validate hostname against official_domains and match teams/date; do not fabricate announcement time from polling time.",
+      "limits": [
+        "No universal free public API is guaranteed.",
+        "Official boards may publish XIs only near toss; absent source/time means XI remains unconfirmed.",
+        "Official sources are not a reliable substitute for ball-by-ball historical data."
+      ],
+      "attribution_required": false
+    }
+  ],
+  "routing": {
+    "historical_stats": [
+      "cricsheet",
+      "cricbuzz"
+    ],
+    "h2h_last_5": [
+      "cricsheet",
+      "cricbuzz"
+    ],
+    "team_last_5": [
+      "cricsheet",
+      "cricbuzz"
+    ],
+    "venue_last_10_matches": [
+      "cricsheet",
+      "cricbuzz"
+    ],
+    "same_ground_last_5": [
+      "cricsheet",
+      "cricbuzz"
+    ],
+    "player_recent_matches": [
+      "cricsheet",
+      "cricbuzz"
+    ],
+    "squads": [
+      "icc_official_boards",
+      "cricbuzz"
+    ],
+    "official_playing_xi": [
+      "icc_official_boards"
+    ],
+    "fail_closed": [
+      "If a section lacks records with source URL and fixture/date/ground binding, leave unavailable and fail readiness rather than fill by guess."
+    ]
+  }
+}
