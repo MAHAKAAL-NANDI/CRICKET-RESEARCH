@@ -68,6 +68,15 @@ def overs_text(legal_balls):
 PEOPLE_REGISTER_URL = "https://cricsheet.org/register/people.csv"
 NAMES_REGISTER_URL = "https://cricsheet.org/register/names.csv"
 
+# Verified scorecard aliases for players whose full-name mapping is ambiguous
+# in the Cricsheet Register. These names are observed in recent scorecards.
+MANUAL_ARCHIVE_ALIASES = {
+    "shemaine campbelle": ("S Campbelle", "SA Campbelle"),
+    "afy fletcher": ("A Fletcher", "ASS Fletcher"),
+    "nashra sundhu": ("N Sandhu", "N Sundhu"),
+    "sidra amin": ("S Amin", "S Ameen"),
+}
+
 
 def fetch_register_rows(url):
     request = urllib.request.Request(url, headers={
@@ -131,11 +140,20 @@ def build_wanted_players(players, people_rows, names_rows):
             key = norm(name)
             if key in player_by_key:
                 continue
+        aliases_for_player = MANUAL_ARCHIVE_ALIASES.get(norm(name), ())
         if canonical:
             player["cricsheet_canonical_name"] = canonical
             resolved += 1
+        elif aliases_for_player:
+            player["cricsheet_canonical_name"] = aliases_for_player[0]
+            resolved += 1
         wanted[key] = name
         player_by_key[key] = player
+        for alias in aliases_for_player:
+            alias_key = norm(alias)
+            if alias_key and alias_key not in player_by_key:
+                wanted[alias_key] = name
+                player_by_key[alias_key] = player
     return wanted, player_by_key, resolved
 
 
@@ -436,7 +454,7 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = data.get("cricsheet_history_version") == 9 and data.get("cricsheet_history_target_key") == target_key
+    same_version = data.get("cricsheet_history_version") == 10 and data.get("cricsheet_history_target_key") == target_key
     if same_version and last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
@@ -541,7 +559,7 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 9
+    data["cricsheet_history_version"] = 10
     data["cricsheet_history_target_key"] = target_key
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
