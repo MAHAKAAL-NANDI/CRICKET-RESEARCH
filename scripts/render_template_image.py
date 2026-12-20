@@ -79,7 +79,7 @@ def pill(x,y,w,h,s):
     col=GREEN if s=="W" else RED if s=="L" else "#778899"
     d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=5*SCALE,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
 def norm(s):return " ".join(str(s or "").casefold().split())
-def norm_team(s):return re.sub(r"\\s+(?:men|women)$","",norm(s),flags=re.I)
+def norm_team(s):return re.sub(r"\s+(?:men|women)$","",norm(s),flags=re.I)
 def win(result,team):
     r=str(result or "")
     if " won" in r:return "W" if norm_team(r.split(" won",1)[0]) == norm_team(team) else "L"
