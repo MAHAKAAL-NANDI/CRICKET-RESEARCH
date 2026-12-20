@@ -122,6 +122,35 @@ def main():
     if len(ordered)>=10:
         data["venue_last_10_matches"]=ordered[:10]
         data["venue_last_10_source"]="Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed"
+    targets=[str(target.get("team_1") or ""),str(target.get("team_2") or "")]
+    def norm_team(value):
+        value=re.sub(r"\\s+(men|women)$","",str(value or "").strip(),flags=re.I)
+        return " ".join(re.sub(r"[^a-z0-9]+"," ",value.casefold()).split())
+    by_team={team:[] for team in targets}
+    for row in ordered:
+        sides=[part.strip() for part in str(row.get("teams") or "").split(" vs ")]
+        scores=[part.strip() for part in str(row.get("score") or "").split(" vs ")]
+        if len(sides)!=2 or len(scores)!=2:
+            continue
+        for team in targets:
+            index=next((i for i,side in enumerate(sides) if norm_team(side)==norm_team(team)),None)
+            if index is None or len(by_team[team])>=5:
+                continue
+            opponent=sides[1-index]
+            result=str(row.get("result") or "")
+            result_label="Won" if norm_team(result.split(" won",1)[0])==norm_team(team) else ("Lost" if " won" in result.casefold() else result)
+            by_team[team].append({
+                "date":row["date"],"opponent":opponent,"score":scores[index],
+                "opponent_score":scores[1-index],"result":result_label,
+                "source":row.get("source") or url,"match_id":row.get("match_id") or ("fenstats:"+row["date"]+":"+row["teams"]),
+            })
+    same_matches=ordered[:5]
+    if len(same_matches)>=5:
+        data["same_ground_last_5"]={
+            "verified":True,"source":url,"matches":same_matches,
+            "by_team":by_team,"by_team_checked":True,
+            "by_team_match_counts":{team:len(rows) for team,rows in by_team.items()},
+        }
     data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["fenstats_venue_status"]="success" if len(ordered)>=10 else "partial"
     data["fenstats_venue_version"]=3
