@@ -153,11 +153,15 @@ jobs:
           venue_keys=[venue_key(row) for row in venue_rows[:10]]
           venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != 10
           same=data.get("same_ground_last_5") or {}
-          same_ground_incomplete=not same.get("verified") or len(same.get("matches") or []) < 5
+          same_ground_incomplete=(
+              not same.get("verified")
+              or len(same.get("matches") or []) < 5
+              or same.get("by_team_checked") is not True
+          )
           same_by_team=same.get("by_team") or {}
           for team in data.get("teams",[])[:2]:
               rows=same_by_team.get(team.get("name"),[]) or []
-              same_ground_incomplete = same_ground_incomplete or len(rows) < 5 or any(
+              same_ground_incomplete = same_ground_incomplete or any(
                   not all(row.get(k) for k in ("date","opponent","score","opponent_score","result","source"))
                   for row in rows[:5]
               )
