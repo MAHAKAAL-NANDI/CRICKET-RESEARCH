@@ -136,7 +136,10 @@ jobs:
               batting=record.get("batting")
               bowling=record.get("bowling")
               return isinstance(batting,dict) and bool(batting) and isinstance(bowling,dict) and bool(bowling)
-          history_incomplete=any(
+          actual_player_history_present=any(bool(p.get("recent_matches")) for p in players)
+          history_incomplete=(
+              (data.get("cricket_australia_player_history_any_records") is True and not actual_player_history_present)
+              or any(
               unique_history_count(p) < int(p.get("history_required_records",10))
               or len(p.get("recent_matches") or []) < int(p.get("history_required_records",10))
               or (int(p.get("history_required_records",10)) == 0 and (
@@ -148,6 +151,7 @@ jobs:
                   for record in (p.get("recent_matches") or [])[:int(p.get("history_required_records",10))]
               )
               for p in players
+              )
           )
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
