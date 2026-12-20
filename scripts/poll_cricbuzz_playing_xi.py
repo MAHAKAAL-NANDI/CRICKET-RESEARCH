@@ -129,12 +129,18 @@ def main():
     teams_url=f"{BASE}/{match_id}/teams"
     info_url=f"{BASE}/{match_id}"
     try:
-        teams_payload=get_json(teams_url)
         info_payload=get_json(info_url)
     except Exception as exc:
-        print("Match-centre unavailable ("+str(exc)+"); retaining full published squads for preview.")
+        print("Match-info endpoint unavailable ("+info_url+"): "+str(exc)+"; retaining full published squads for preview.")
         return 0
-    found=team_objects(teams_payload)
+    try:
+        teams_payload=get_json(teams_url)
+    except Exception as exc:
+        # Some match-centre responses expose team objects on the match-info
+        # endpoint even when the dedicated /teams route is unavailable.
+        print("Dedicated teams endpoint unavailable ("+teams_url+"): "+str(exc)+"; trying team objects from match-info.")
+        teams_payload=info_payload
+    found=team_objects(teams_payload) or team_objects(info_payload)
     if not found:
         print("Match-centre response has no recognized two-team structure; retaining full squads.")
         return 0
