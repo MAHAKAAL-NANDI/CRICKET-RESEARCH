@@ -44,7 +44,7 @@ def main():
         match=data.get("target_match") or {}
         key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date","venue","format","cricbuzz_match_id","cricbuzz_match_url"))
         data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
-        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
     base_path=Path(os.getenv("RESEARCH_BASE_FILE") or (Path(os.getenv("RUNNER_TEMP","/tmp"))/"research-base.json"))
     if not base_path.is_file():
@@ -80,8 +80,8 @@ def main():
         merged["h2h_last_5"]=[row for row in rows if wanted.issubset({
             " ".join(part.casefold().split()) for part in str(row.get("teams") or "").split(" vs ")
         })]
-    serialized=json.dumps(merged,indent=2,ensure_ascii=False)+"\\n"
-    if serialized==json.dumps(remote,indent=2,ensure_ascii=False)+"\\n":
+    serialized=json.dumps(merged,indent=2,ensure_ascii=False)+"\n"
+    if serialized==json.dumps(remote,indent=2,ensure_ascii=False)+"\n":
         print("No research-data changes to persist.")
         return
     DATA.write_text(serialized,encoding="utf-8")
