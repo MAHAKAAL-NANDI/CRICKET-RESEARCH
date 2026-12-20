@@ -27,10 +27,20 @@ class _Text(HTMLParser):
         return " ".join(self.parts)
 
 def _fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        final_url = response.geturl()
-        body = response.read().decode("utf-8", "replace")
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.cricket.com.au/",
+        "Connection": "keep-alive",
+    }
+    request = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            final_url = response.geturl()
+            body = response.read().decode("utf-8", "replace")
+    except Exception as exc:
+        raise RuntimeError("Unable to fetch official page " + url + ": " + str(exc)) from exc
     if not final_url.startswith("https://www.cricket.com.au/"):
         raise RuntimeError("Cricket Australia page redirected outside its official domain.")
     return body, final_url
