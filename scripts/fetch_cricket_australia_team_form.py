@@ -39,7 +39,7 @@ def parse_team_form(row,card,target_date,team_id,target_name,target_format):
     date=str(row.get("startDateTime") or f.get("startDateTime") or "")[:10]
     if not date or date>=target_date or row.get("isCompleted") is not True: return None
     if not format_matches(row.get("gameType") or f.get("gameType"),target_format): return None
-    home=card.get("homeTeam") or {}; away=card.get("awayTeam") or {}
+    home=card.get("homeTeam") or f.get("homeTeam") or {}; away=card.get("awayTeam") or f.get("awayTeam") or {}
     home_id=str(home.get("id") or f.get("homeTeamId") or "")
     away_id=str(away.get("id") or f.get("awayTeamId") or "")
     if str(team_id) not in (home_id,away_id) or not home_id or not away_id: return None
