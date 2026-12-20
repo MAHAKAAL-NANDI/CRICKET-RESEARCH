@@ -22,7 +22,7 @@ on:
       - "scripts/build_report.py"
       - "scripts/validate_research_ready.py"
       - "scripts/validate_squad_preview.py"
-      - "scripts/poll_cricbuzz_playing_xi.py"
+      - "scripts/poll_cricbuzz_playing_xi.py"\n      - "scripts/verify_official_board_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
       - "scripts/fetch_tigzig_odi_histories.py"
@@ -71,7 +71,7 @@ jobs:
           if ! python scripts/fetch_match_squads.py; then
             echo "::warning::Fixture-specific published squad collector did not match this target; retaining existing fixture-bound squad data. Official XI and preview validators remain strict, so no unsupported squad will be delivered."
           fi
-      - name: Poll match-centre for toss-confirmed playing XI
+      - name: Verify candidate XI against official ICC or board page\n        run: python scripts/verify_official_board_xi.py\n      - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
         env:
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
