@@ -60,7 +60,7 @@ def _parse_team_squad(article_html, team_name):
     return found[0] if len(found) == 1 else []
 
 def _source_label(team_name):
-    return re.sub(r"\\s+(?:Men|Women)$", "", str(team_name or ""), flags=re.I).strip()
+    return re.sub(r"\s+(?:Men|Women)$", "", str(team_name or ""), flags=re.I).strip()
 
 def _find_official_preview(match_url, team_a, team_b):
     if not match_url.startswith("https://www.cricket.com.au/matches/CA:"):
