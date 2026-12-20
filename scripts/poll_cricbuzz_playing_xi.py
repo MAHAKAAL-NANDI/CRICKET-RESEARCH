@@ -98,6 +98,46 @@ def announcement_time(*payloads):
                         pass
     return None
 
+def apply_confirmed_xi(data, expected, selected, source, announced):
+    """Replace active squad lists with the confirmed XI while retaining a raw squad audit snapshot."""
+    key="|".join(expected+[str((data.get("target_match") or {}).get("date") or "")])
+    squad=data.get("squad_source") or {}
+    current=data.get("teams") or []
+    if squad.get("fixture_key")==key and squad.get("status") in ("published_squad","published_match_squads"):
+        data["published_squad_snapshot"]={
+            "target_match_key":key,
+            "source":squad.get("source"),
+            "checked_at":squad.get("checked_at"),
+            "teams":[
+                {"name":str(team.get("name") or ""),
+                 "players":[str(p.get("name") or "").strip() for p in team.get("players",[]) if str(p.get("name") or "").strip()]}
+                for team in current
+            ]
+        }
+    by_team={norm(team.get("name")):team for team in current if isinstance(team,dict)}
+    active=[]
+    for team_name in expected:
+        old=by_team.get(norm(team_name),{})
+        by_player={norm(p.get("name")):p for p in old.get("players",[]) if isinstance(p,dict)}
+        players=[]
+        for name in selected[team_name]:
+            player=dict(by_player.get(norm(name),{}))
+            player["name"]=name
+            player.setdefault("role","Unspecified")
+            player.setdefault("recent_matches",[])
+            player.setdefault("history_required_records",10)
+            player["xi_source"]=source
+            player["xi_announced_at"]=announced
+            players.append(player)
+        team=dict(old)
+        team["name"]=team_name
+        team["players"]=players
+        team["official_xi_source"]=source
+        team["official_xi_announced_at"]=announced
+        active.append(team)
+    data["teams"]=active
+
+
 def set_confirmed_output(value):
     output_path=os.getenv("GITHUB_OUTPUT")
     if output_path:
@@ -172,9 +212,11 @@ def main():
         DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         print("XI names observed, but announcement time is absent; keeping final-XI gate closed.")
         return 0
+    source=f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/"
+    apply_confirmed_xi(data,expected,selected,source,announced)
     data["official_playing_xi"]={
         "status":"confirmed","target_match_key":key,
-        "source":f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/",
+        "source":source,
         "announced_at":announced,"observed_at":datetime.now(timezone.utc).isoformat(),
         "retrieval_provider":"Cricbuzz match-centre v1 teams endpoint",
         "teams":selected
