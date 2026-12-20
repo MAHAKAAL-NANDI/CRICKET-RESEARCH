@@ -281,7 +281,7 @@ def main():
                 raise RuntimeError("Official ILT20 roster snapshot is incomplete or has invalid player counts.")
             source_a, source_b = str(roster_urls[0]), str(roster_urls[1])
             source = "https://www.ilt20.ae/"
-            source_name = "Official DP World ILT20 team roster pages"
+            source_name = "Official DP World ILT20 season roster pages"
         elif match.get("ilt20_roster_urls"):
             roster_urls = match.get("ilt20_roster_urls") or []
             if len(roster_urls) != 2:
@@ -325,13 +325,14 @@ def main():
             "fixture_key": fixture_key,
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "note": (
-                "First-party published team rosters retained separately; not a match-specific XI. "
-                + ("Report roster is restricted to the separately verified official XI." if active_xi
-                   else "Report roster remains the full published squad; not an official playing XI.")
+                "Official season roster pages only; not a match-specific squad announcement or playing XI."
+                if "season roster" in source_name.casefold() else
+                "First-party published match squad retained separately; not an official playing XI."
             ),
         }
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("Stored official published match squads for " + expected[0] + " and " + expected[1] + ".")
+        print(("Stored official ILT20 season rosters for " if "season roster" in source_name.casefold()
+               else "Stored official published match squads for ") + expected[0] + " and " + expected[1] + ".")
         print("Source: " + source)
         print("Squad sizes: " + str(len(players_a)) + " and " + str(len(players_b)) + "; not official XI.")
         return 0
