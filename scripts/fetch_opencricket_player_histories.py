@@ -173,7 +173,7 @@ def build_scorecard_record(player_id, match, scorecard_rows, scorecard_meta, sco
             row for row in (inning.get("bowling") or [])
             if str(row.get("player_id") or "") == player_id
         )
-        if any(str(row.get("id") or "") == player_id for row in (inning.get("did_not_bat") or [])):
+        if any(str(row.get("player_id") or "") == player_id for row in (inning.get("did_not_bat") or [])):
             did_not_bat = True
     if not batting_rows and not bowling_rows and not did_not_bat:
         return None
