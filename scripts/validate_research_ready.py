@@ -189,9 +189,9 @@ def validate(require_official_xi=True):
                 raise SystemExit("Report blocked: same-ground team record is missing required sourced fields.")
             target_name=str(team.get("name") or "")
             opponent=str(record.get("opponent") or "")
-            target_women=bool(re.search(r"\\s+women$",target_name,flags=re.I))
-            opponent_women=bool(re.search(r"\\s+women$",opponent,flags=re.I))
-            if target_women != opponent_women and re.search(r"\\s+(?:men|women)$",opponent,flags=re.I):
+            target_women=bool(re.search(r"\s+women$",target_name,flags=re.I))
+            opponent_women=bool(re.search(r"\s+women$",opponent,flags=re.I))
+            if target_women != opponent_women and re.search(r"\s+(?:men|women)$",opponent,flags=re.I):
                 raise SystemExit("Report blocked: same-ground panel mixes men's and women's competitions.")
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
