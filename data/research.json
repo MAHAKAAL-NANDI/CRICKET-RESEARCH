@@ -1,10 +1,10 @@
 {
   "squad_source": {
-    "source_name": "Official DP World ILT20 season roster pages",
     "source": "https://www.ilt20.ae/",
-    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
-    "checked_at": "2026-12-20T13:11:20.094884+00:00",
+    "source_name": "Official DP World ILT20 season roster pages",
     "status": "published_squad",
+    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "checked_at": "2026-12-20T13:17:36.229165+00:00",
     "note": "Official season roster pages only; not a match-specific squad announcement or playing XI."
   },
   "venue_last_10_matches": [
@@ -130,8 +130,9 @@
     "last_updated": "2026-12-20T12:47:36.007533+00:00"
   },
   "selected_fixture": {
-    "source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "fixture_id": "ilt20-season5-final-2026-12-20",
+    "source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "source_urls": [
       "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
       "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
@@ -146,8 +147,7 @@
       "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
       "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
     ],
-    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
-    "checked_at": "2026-12-20T13:11:19.946423+00:00"
+    "checked_at": "2026-12-20T13:17:36.082333+00:00"
   },
   "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
   "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
@@ -181,12 +181,15 @@
   "cricsheet_history_version": 8,
   "espncricinfo_direct_version": 12,
   "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
-  "h2h_last_5_checked_at": "2026-12-20T13:11:20.693902+00:00",
+  "h2h_last_5_checked_at": "2026-12-20T13:17:37.928411+00:00",
   "research_refresh": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|Dubai International Cricket Stadium, Dubai, United Arab Emirates|T20||",
     "refreshed_at": "2026-12-20T13:10:53.618071+00:00"
   },
   "published_squads": {
+    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "source": "https://www.ilt20.ae/",
+    "checked_at": "2026-12-20T13:17:36.229162+00:00",
     "teams": {
       "Abu Dhabi Knight Riders": [
         "Andre Fletcher",
@@ -238,10 +241,7 @@
         "David Wiese",
         "Sandaruwan Chinthaka"
       ]
-    },
-    "source": "https://www.ilt20.ae/",
-    "checked_at": "2026-12-20T13:11:20.094881+00:00",
-    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20"
+    }
   },
   "sources": {
     "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
@@ -269,31 +269,20 @@
     "workflow_run_id": "50629423044"
   },
   "target_match": {
+    "team_1": "Abu Dhabi Knight Riders",
+    "team_2": "Gulf Giants",
+    "date": "2026-12-20",
+    "time": "20:00 IST",
+    "start_utc": "2026-12-20T14:30:00Z",
+    "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
+    "competition": "DP World ILT20 Season 5 — Final",
+    "format": "T20",
+    "fixture_id": "ilt20-season5-final-2026-12-20",
+    "ilt20_match_url": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "ilt20_roster_urls": [
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
       "https://www.ilt20.ae/team/gulf-giants/"
     ],
-    "format": "T20",
-    "sources": [
-      "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
-      "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
-      "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders",
-      "https://www.ilt20.ae/schedule-fixtures-results/",
-      "https://www.ilt20.ae/",
-      "https://www.ilt20.ae/standings/",
-      "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
-      "https://www.ilt20.ae/team/gulf-giants/",
-      "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
-      "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
-      "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
-      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
-    ],
-    "team_1": "Abu Dhabi Knight Riders",
-    "date": "2026-12-20",
-    "roster_checked_at_utc": "2026-12-20T12:59:55Z",
-    "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
-    "competition": "DP World ILT20 Season 5 — Final",
-    "ilt20_match_url": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
     "ilt20_rosters": {
       "Abu Dhabi Knight Riders": [
         "Andre Fletcher",
@@ -346,15 +335,9 @@
         "Sandaruwan Chinthaka"
       ]
     },
-    "time": "20:00 IST",
-    "schedule_checked_at": "2026-12-20T13:11:19.946423+00:00",
     "ilt20_squad_source_url": "",
-    "ilt20_opponent_confirmation_source": "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
-    "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
-    "start_utc": "2026-12-20T14:30:00Z",
-    "team_2": "Gulf Giants",
-    "fixture_id": "ilt20-season5-final-2026-12-20",
     "ilt20_match_centre_id": "55507",
+    "ilt20_opponent_confirmation_source": "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
     "ilt20_h2h_records": [
       {
         "date": "2026-12-16",
@@ -407,7 +390,24 @@
         "match_id": "cricbuzz-134232"
       }
     ],
-    "schedule_source_scope": "DP World ILT20 Season 5 final only"
+    "roster_checked_at_utc": "2026-12-20T12:59:55Z",
+    "sources": [
+      "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+      "https://www.ilt20.ae/match-center/season5/55506/gulf-giants-vs-dubai-capitals",
+      "https://www.ilt20.ae/match-center/season5/55504/gulf-giants-vs-abu-dhabi-knight-riders",
+      "https://www.ilt20.ae/schedule-fixtures-results/",
+      "https://www.ilt20.ae/",
+      "https://www.ilt20.ae/standings/",
+      "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
+      "https://www.ilt20.ae/team/gulf-giants/",
+      "https://www.ilt20.ae/match-center/season5/55492/abu-dhabi-knight-riders-vs-gulf-giants",
+      "https://www.ilt20.ae/match-center/season5/55490/gulf-giants-vs-abu-dhabi-knight-riders",
+      "https://www.cricbuzz.com/live-cricket-scorecard/134315/adkr-vs-gg-30th-match-international-league-t20-2025-26",
+      "https://www.cricbuzz.com/live-cricket-scorecard/134232/adkr-vs-gg-19th-match-international-league-t20-2025-26"
+    ],
+    "schedule_source": "https://www.ilt20.ae/match-center/season5/55507/abu-dhabi-knight-riders-vs-tbc",
+    "schedule_source_scope": "DP World ILT20 Season 5 final only",
+    "schedule_checked_at": "2026-12-20T13:17:36.082333+00:00"
   },
   "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
   "instructions": {
@@ -1273,7 +1273,7 @@
         }
       ],
       "squad_source": "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
-      "squad_checked_at": "2026-12-20T13:11:20.094793+00:00"
+      "squad_checked_at": "2026-12-20T13:17:36.229072+00:00"
     },
     {
       "name": "Gulf Giants",
@@ -2123,7 +2123,7 @@
         }
       ],
       "squad_source": "https://www.ilt20.ae/team/gulf-giants/",
-      "squad_checked_at": "2026-12-20T13:11:20.094878+00:00"
+      "squad_checked_at": "2026-12-20T13:17:36.229159+00:00"
     }
   ],
   "report_delivery": {
