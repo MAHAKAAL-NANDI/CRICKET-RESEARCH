@@ -53,7 +53,7 @@ def extract_team_xi(team):
     if not isinstance(team,dict): return []
     candidates=[]
     # Accept only explicitly named lineup fields; never infer XI from a squad/player list.
-    explicit={"playingxi","playing11","playingeleven","startinglineup","confirmedxi","officialxi"}
+    explicit={"playingxi","playing11","playingeleven","startinglineup","lineup","confirmedxi","officialxi"}
     for key,value in team.items():
         if norm(key) in explicit:
             names=exact_xi(value)
@@ -68,15 +68,18 @@ def extract_team_xi(team):
     return list(unique)[0] if len(unique)==1 else []
 
 def announced_time(payload):
-    explicit={"xiannouncedat","playingxiannouncedat","lineupannouncedat","teamannouncedat","teamannouncementdatetime"}
+    explicit={"xiannouncedat","xiannouncementtime","playingxiannouncedat","playingxiannouncementtime","lineupannouncedat","lineupannouncementtime","teamannouncedat","teamannouncementdatetime","teamannouncementtime"}
     for node in walk(payload):
         for key,value in node.items():
             if norm(key) not in explicit or value in (None,""): continue
             try:
-                stamp=datetime.fromisoformat(str(value).strip().replace("Z","+00:00"))
+                if isinstance(value,(int,float)):
+                    stamp=datetime.fromtimestamp(value/1000 if value>10**12 else value,tz=timezone.utc)
+                else:
+                    stamp=datetime.fromisoformat(str(value).strip().replace("Z","+00:00"))
                 if stamp.tzinfo is not None and stamp.utcoffset() is not None:
                     return stamp.astimezone(timezone.utc).isoformat()
-            except (TypeError,ValueError,OverflowError):
+            except (TypeError,ValueError,OverflowError,OSError):
                 pass
     return None
 
