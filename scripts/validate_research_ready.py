@@ -63,7 +63,7 @@ def validate(require_official_xi=True):
         squad=data.get("squad_source") or {}
         fixture_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
         source=str(squad.get("source") or "")
-        if squad.get("fixture_key")!=fixture_key or squad.get("status") not in ("published_squad","published_match_squads") or not source.startswith("https://www.cricket.com.au/"):
+        if squad.get("fixture_key")!=fixture_key or squad.get("status") not in ("published_squad","published_match_squads") or not (source.startswith("https://www.cricket.com.au/") or source == "https://www.ilt20.ae/"):
             raise SystemExit("Squad preview blocked: an exact-fixture first-party published squad source is required.")
     for team in teams:
         name=team.get("name","")
