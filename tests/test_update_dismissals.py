@@ -23,6 +23,13 @@ class DismissalTests(unittest.TestCase):
         self.assertEqual(apply_dismissals(self.research, scorecard), ["Alpha"])
         self.assertEqual(self.research["live_state"]["dismissed_players"], ["Alpha"])
 
+    def test_cricbuzz_expanded_name_alias_matches_registered_short_name(self):
+        self.research["teams"][0]["players"] = [{"name": "Mitch Marsh"}]
+        scorecard = {"match_status": "live", "source": "test-feed", "teams": [
+            {"name": "A", "players": [{"name": "Mitchell Marsh", "status": "out"}]}
+        ]}
+        self.assertEqual(apply_dismissals(self.research, scorecard), ["Mitch Marsh"])
+
     def test_not_out_is_not_removed(self):
         scorecard = {"match_status": "live", "teams": [
             {"players": [{"name": "Alpha", "status": "batting"}]}
