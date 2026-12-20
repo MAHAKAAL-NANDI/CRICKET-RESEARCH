@@ -47,6 +47,8 @@ def parse_date(value):
 
 def scorecard_record(fixture, card, target_date, venue_id, venue_name):
     match = card.get("fixture") if isinstance(card.get("fixture"), dict) else card
+    if str(match.get("id") or fixture.get("id") or "") != str(fixture.get("id") or ""):
+        return None
     date = parse_date(fixture.get("startDateTime") or match.get("startDateTime"))
     if not date or date >= target_date or fixture.get("isCompleted") is not True:
         return None
