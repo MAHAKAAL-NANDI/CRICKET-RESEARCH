@@ -344,11 +344,13 @@ def main():
     if not wanted:
         print("Player histories already complete; Cricsheet will still refresh exact-ground venue history.")
 
+    all_players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
+    all_players_searched=bool(all_players) and all(p.get("history_search_complete") is True for p in all_players)
     target_key="|".join(str(target.get(k) or "") for k in ("team_1","team_2","date","format"))
     last_check = data.get("cricsheet_history_checked_at")
     prior_key = str(data.get("cricsheet_history_target_key") or "")
     archive_ok = int(data.get("cricsheet_archives_checked") or 0) > 0
-    if last_check and prior_key == target_key and archive_ok and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    if last_check and prior_key == target_key and archive_ok and all_players_searched and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
