@@ -178,6 +178,28 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertEqual(players["h matthews"]["cricsheet_canonical_name"], "H Matthews")
         self.assertEqual(resolved, 1)
 
+    def test_unique_surname_and_initial_resolve_abbreviated_cricsheet_name(self):
+        wanted, players, resolved = collector.build_wanted_players(
+            [{"name": "Deandra Dottin"}],
+            [{"identifier": "dottin-1", "name": "DJS Dottin", "unique_name": "DJS Dottin"}],
+            [],
+        )
+        self.assertEqual(wanted, {"djs dottin": "Deandra Dottin"})
+        self.assertEqual(players["djs dottin"]["cricsheet_canonical_name"], "DJS Dottin")
+        self.assertEqual(resolved, 1)
+
+    def test_ambiguous_surname_does_not_guess_player_identity(self):
+        wanted, players, resolved = collector.build_wanted_players(
+            [{"name": "Chinelle Henry"}],
+            [
+                {"identifier": "henry-1", "name": "C Henry", "unique_name": "C Henry"},
+                {"identifier": "henry-2", "name": "C Henry (2)", "unique_name": "C Henry (2)"},
+            ],
+            [],
+        )
+        self.assertEqual(resolved, 0)
+        self.assertEqual(wanted, {"chinelle henry": "Chinelle Henry"})
+
     def test_only_womens_odi_records_pass_format_filter(self):
         self.assertTrue(collector.is_target_format({"match_type": "ODI", "gender": "female"}))
         self.assertFalse(collector.is_target_format({"match_type": "T20I", "gender": "female"}))
