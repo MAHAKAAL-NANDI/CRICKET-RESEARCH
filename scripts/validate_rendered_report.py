@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-"""Fail closed unless the report PNG matches the approved reference dimensions."""
+"""Fail closed unless report PNG matches the canonical report canvas at renderer scale."""
 from pathlib import Path
 from PIL import Image
-p=Path("output/cricket_match_analysis.png")
+from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+
+p = Path("output/cricket_match_analysis.png")
+RENDER_SCALE = 2
+EXPECTED_SIZE = (REPORT_WIDTH * RENDER_SCALE, REPORT_HEIGHT * RENDER_SCALE)
+
 if not p.is_file() or p.stat().st_size < 12000:
     raise SystemExit("Telegram blocked: report image is missing or implausibly small.")
-with Image.open(p) as im:
-    if im.format != "PNG" or im.size != (1254,1254):
-        raise SystemExit(f"Telegram blocked: expected reference 1254x1254 PNG, got {im.format} {im.size}.")
-    im.verify()
-print("Report image passed integrity and 1254x1254 reference-dimension checks.")
+try:
+    with Image.open(p) as im:
+        if im.format != "PNG" or im.size != EXPECTED_SIZE:
+            raise SystemExit(
+                f"Telegram blocked: expected canonical {EXPECTED_SIZE[0]}x{EXPECTED_SIZE[1]} PNG "
+                f"(report canvas {REPORT_WIDTH}x{REPORT_HEIGHT} at {RENDER_SCALE}x), got {im.format} {im.size}."
+            )
+        im.verify()
+except (OSError, ValueError) as exc:
+    raise SystemExit(f"Telegram blocked: report PNG integrity check failed: {exc}")
+print(f"Report image passed integrity and canonical {EXPECTED_SIZE[0]}x{EXPECTED_SIZE[1]} reference-dimension checks.")
