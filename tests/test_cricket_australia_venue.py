@@ -37,6 +37,18 @@ class CricketAustraliaVenueTests(unittest.TestCase):
         self.assertIsNone(scorecard_record(fixture, card, "2026-12-21", "999", "Junction Oval"))
         self.assertIsNone(scorecard_record(fixture, card, "2026-12-20", "456", "Junction Oval"))
 
+    def test_womens_matches_are_not_mislabelled_as_mens_same_ground_form(self):
+        rows = [{
+            "date": "2026-12-01",
+            "teams": "Melbourne Stars Women vs Brisbane Heat Women",
+            "score": "150/8 (20) vs 151/5 (18.4)",
+            "result": "Brisbane Heat Women won by 5 wickets",
+            "venue": "Junction Oval",
+            "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=99",
+        }]
+        same = build_same_ground(rows, ["Melbourne Stars Men", "Brisbane Heat Men"])
+        self.assertEqual(same["by_team"]["Melbourne Stars Men"], [])
+        self.assertEqual(same["by_team"]["Brisbane Heat Men"], [])
     def test_same_ground_rows_are_team_specific_and_metrics_are_sourced(self):
         rows = []
         for day in range(1, 6):
@@ -50,6 +62,7 @@ class CricketAustraliaVenueTests(unittest.TestCase):
             })
         same = build_same_ground(rows, ["Melbourne Stars Men", "Brisbane Heat Men"])
         self.assertTrue(same["verified"])
+        self.assertTrue(same["by_team_checked"])
         self.assertEqual(len(same["by_team"]["Melbourne Stars Men"]), 5)
         self.assertEqual(len(same["by_team"]["Brisbane Heat Men"]), 5)
         metrics = venue_metrics(rows[:1])
