@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 BASE = "https://apiv2.cricket.com.au/web"
 SCHEDULE_SOURCE = BASE + "/fixtures"
+# Official KFC BBL|16 season feed for 2026-27.
+BBL_COMPETITION_IDS = {"2026": ("4691",), "2027": ("4691",)}
 IST = ZoneInfo("Asia/Kolkata")
 
 FIXTURE_SCOPED_KEYS = (
@@ -71,7 +73,9 @@ def candidates_from_feed(payload, now):
             continue
         fixture_id = str(row.get("id") or "").strip()
         start = parse_utc(row.get("startDateTime"))
+        game_type = str(row.get("gameType") or "").casefold()
         if (not fixture_id or start is None or start <= now
+                or "t20" not in game_type
                 or row.get("isCompleted") is True
                 or row.get("isLive") is True
                 or row.get("isInProgress") is True
@@ -94,7 +98,8 @@ def normalize_detail(fixture, detail, schedule_url):
     competition_name = str(competition.get("name") or
                            (match.get("tour") or {}).get("name") or
                            match.get("competitionName") or "").strip()
-    game_type = str(match.get("gameType") or "").strip()
+    raw_game_type = str(match.get("gameType") or "").strip()
+    game_type = "T20" if "t20" in raw_game_type.casefold() else raw_game_type
     if not (fixture_id and start and team_a and team_b and team_a.casefold() != team_b.casefold()
             and venue_name and competition_name and game_type):
         return None
@@ -137,6 +142,13 @@ def main():
         feed_urls.append(url)
         for start, row in candidates_from_feed(payload, now):
             all_candidates[str(row["id"])] = (start, row)
+        for competition_id in BBL_COMPETITION_IDS.get(str(year), ()):
+            payload, url = fetch_json("/fixtures", {
+                "competitionId": competition_id, "isCompleted": "false", "limit": 500
+            })
+            feed_urls.append(url)
+            for start, row in candidates_from_feed(payload, now):
+                all_candidates[str(row["id"])] = (start, row)
     combined = {"fixtures": [item[1] for item in sorted(all_candidates.values(), key=lambda x: x[0])]}
     if not combined["fixtures"]:
         raise RuntimeError("Official Cricket Australia feed returned no future fixtures.")
