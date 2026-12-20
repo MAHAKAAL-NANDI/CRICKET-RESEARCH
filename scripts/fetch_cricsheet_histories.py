@@ -62,6 +62,46 @@ def is_t20_match(info):
 def overs_text(legal_balls):
     return str(legal_balls // 6) + "." + str(legal_balls % 6)
 
+def calculate_venue_metrics(records):
+    first, second, chases, defences = [], [], [], []
+    for item in records[:10]:
+        scores = re.split(r"\\s+vs\\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
+        teams = re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), maxsplit=1, flags=re.I)
+        if len(scores) != 2 or len(teams) != 2:
+            continue
+        values = []
+        for score in scores:
+            match = re.match(r"\\s*(\\d+)", score)
+            if match:
+                values.append(int(match.group(1)))
+        if len(values) != 2:
+            continue
+        first.append(values[0])
+        second.append(values[1])
+        result = str(item.get("result") or "")
+        if " won by " not in result:
+            continue
+        winner = result.split(" won by ", 1)[0].strip()
+        winner_idx = next((i for i, team in enumerate(teams) if norm_team(team) == norm_team(winner)), None)
+        if winner_idx is None:
+            continue
+        if "wicket" in result.casefold():
+            chases.append(values[winner_idx])
+        elif "run" in result.casefold():
+            defences.append(values[winner_idx])
+    if len(first) != 10 or len(second) != 10:
+        return {}
+    return {
+        "sample_count": 10,
+        "sample_description": "10 most recent completed T20 matches at target venue, any teams, before target match",
+        "average_first_innings": round(sum(first) / 10, 2),
+        "average_second_innings": round(sum(second) / 10, 2),
+        "highest_innings_score": max(first + second),
+        "lowest_innings_score": min(first + second),
+        "highest_successful_chase": max(chases) if chases else None,
+        "lowest_successful_defence": min(defences) if defences else None,
+    }
+
 
 def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
@@ -465,7 +505,12 @@ def main():
         venue_map[key] = item
     merged_venue = sorted(venue_map.values(), key=lambda x: x.get("date") or "", reverse=True)
     if len(merged_venue) >= 10:
-        data["venue_last_10_matches"] = merged_venue[:10]
+        sample = merged_venue[:10]
+        metrics = calculate_venue_metrics(sample)
+        if metrics:
+            data["venue_last_10_matches"] = sample
+            data["venue_last_10_source"] = "Cricsheet exact-ground T20 ball-by-ball archives"
+            data["ground_stats"] = {"venue_last_10": metrics}
     if len(ground_found) >= 5:
         teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
         by_team = {}
