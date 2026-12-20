@@ -109,7 +109,7 @@ def main():
         "verification_method": "Fetched approved official ICC/board webpage; all 22 names matched visible page text.",
         "verified_at": datetime.now(timezone.utc).isoformat(),
     }
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Official ICC/board page matched all 22 names for this fixture; XI provenance saved.")
     return 0
 
