@@ -62,6 +62,10 @@ def main():
     print(message)
     if changed:
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    output_path = __import__("os").environ.get("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as output:
+            output.write("cleaned=" + ("true" if changed else "false") + "\n")
 
 
 if __name__ == "__main__":
