@@ -411,9 +411,8 @@ jobs:
           import hashlib, json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          path = Path("data/research.json")
-          data = json.loads(path.read_text(encoding="utf-8"))
-          match = data.get("target_match") or {}
+          match_data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          match = match_data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           field = "image_delivery" if os.environ.get("FINAL_READY") == "true" else "image_preview_delivery"
           status = "telegram_confirmed" if field == "image_delivery" else "telegram_preview_confirmed"
@@ -423,7 +422,7 @@ jobs:
           image = Path("output/cricket_match_analysis.png")
           if not image.is_file():
               raise SystemExit("Refusing to persist delivery without the sent report image.")
-          data[field] = {
+          receipt = {
               "target_match_key": key,
               "report_stage": "final_xi" if field == "image_delivery" else "squad_preview",
               "sent_at": datetime.now(timezone.utc).isoformat(),
@@ -432,19 +431,17 @@ jobs:
               "payload_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
               "workflow_run_id": os.environ.get("GITHUB_RUN_ID", ""),
           }
-          path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
+          if not run_id.isdigit():
+              raise SystemExit("Refusing to persist receipt without a valid workflow run ID.")
+          receipt_path = Path("data/delivery_receipts") / (run_id + ".json")
+          receipt_path.parent.mkdir(parents=True, exist_ok=True)
+          receipt_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.json
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "Record Telegram report delivery [skip ci]"
-          # Keep the delivery record on the branch that built and sent the report.
-          # Avoid rebasing unrelated repository histories or pushing into main.
-          # This reusable workflow may be called by the monitor on main;
-          # always persist to the branch actually checked out by this workflow.
+          git add "data/delivery_receipts/${GITHUB_RUN_ID}.json"
+          git commit -m "Record Telegram delivery receipt run ${GITHUB_RUN_ID} [skip ci]"
           target_branch="${GITHUB_REF_NAME:-$(git branch --show-current)}"
           checked_out_branch="$(git branch --show-current)"
           if [ -z "$target_branch" ] || [ "$checked_out_branch" != "$target_branch" ]; then
