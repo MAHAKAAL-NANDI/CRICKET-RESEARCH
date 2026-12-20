@@ -9,11 +9,11 @@
   "image_preview_delivery": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T17:07:14.453618+00:00",
+    "sent_at": "2026-12-20T17:08:06.201478+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 81,
-    "payload_sha256": "1cb766b3ff0fc6c4004e615a02d42fef24f406b79fbacd1e8f1b94015225fa59",
-    "workflow_run_id": "50654423569"
+    "payload_sha256": "fa8beefd0aa27fe9add5c054bbbf967902eaaf69a24060bcd8cc82f358bfee27",
+    "workflow_run_id": "50654531795"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
