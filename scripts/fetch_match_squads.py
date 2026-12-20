@@ -129,7 +129,7 @@ _SQUAD_SOURCE_HOSTS = (
     "melbournerenegades.com.au", "melbournestars.com.au",
     "brisbaneheat.com.au", "adelaidestrikers.com.au",
     "thunder.nsw.cricket.com.au", "cricket.co.za",
-    "bcci.tv",
+    "bcci.tv", "cricbuzz.com",
 )
 
 
@@ -301,7 +301,7 @@ def collect_fixture_squads(fixture, adapters, root):
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
             json.dump(body, stream, indent=2, ensure_ascii=False, sort_keys=True)
-            stream.write("\\n")
+            stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, destination)
