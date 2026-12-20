@@ -280,7 +280,6 @@ h2h();form();venue();ground()
 players(A,RX,256,350,NAVY)
 players(B,RX,622,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
-# Render at 2x for crisp text, then downsample to the exact Telegram reference size.
-final_image=im.resize((1254,1254),Image.Resampling.LANCZOS)
-final_image.save(out,optimize=True)
-print(f"Rendered reference-layout PNG {out} ({final_image.width}x{final_image.height}; downsampled from {W*SCALE}x{H*SCALE}).")
+# Preserve the shared report specification's exact 2x output dimensions.
+im.save(out,optimize=True)
+print(f"Rendered reference-layout PNG {out} ({im.width}x{im.height}).")
