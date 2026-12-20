@@ -211,8 +211,8 @@ def validate(require_official_xi=True):
     for record in h2h[:5]:
         score_nums=[]
         for part in str(record.get("score") or "").split(" vs "):
-            match=re.match(r"\s*(\d+)",part)
-            if match: score_nums.append(int(match.group(1)))
+            score_match=re.match(r"\s*(\d+)",part)
+            if score_match: score_nums.append(int(score_match.group(1)))
         sides=tuple(sorted(norm_team(side) for side in str(record.get("teams") or "").split(" vs ")))
         expected_sides=tuple(sorted(norm_team(match.get(k)) for k in ("team_1","team_2")))
         if len(score_nums)!=2 or len(sides)!=2 or not record.get("date"):
