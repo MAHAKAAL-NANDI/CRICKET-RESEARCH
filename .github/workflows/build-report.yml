@@ -55,6 +55,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Test dismissal logic
@@ -450,19 +452,22 @@ jobs:
             exit 0
           fi
           git commit -m "Record Telegram report delivery [skip ci]"
-          # Keep the delivery record on the branch that built and sent the report.
-          # Avoid rebasing unrelated repository histories or pushing into main.
-          # This reusable workflow may be called by the monitor on main;
-          # always persist to the branch actually checked out by this workflow.
-          target_branch="${GITHUB_REF_NAME:-$(git branch --show-current)}"
-          checked_out_branch="$(git branch --show-current)"
-          if [ -z "$target_branch" ] || [ "$checked_out_branch" != "$target_branch" ]; then
-            echo "::error::Refusing to persist report delivery: event branch ($target_branch) does not match checkout ($checked_out_branch)."
-            exit 1
-          fi
-          # Push the delivery receipt as a normal fast-forward update.
-          # Do not rebase here: rewriting/replaying repository history can
-          # conflict with legacy or unrelated root commits and is unnecessary.
-          # If another workflow updated the branch concurrently, let this push
-          # fail safely; the next run can reconcile the receipt.
-          git push origin "HEAD:refs/heads/$target_branch"
+          # persist_research_data.py aligns HEAD with origin/main before this
+          # receipt is created. Persist the receipt on that same canonical branch,
+          # not GITHUB_REF_NAME (which may still name the triggering feature branch).
+          # Retry a concurrent main update with a normal rebase; never force-push.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Could not safely rebase Telegram receipt onto latest main."
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/main"; then
+              echo "Persisted Telegram delivery receipt to main."
+              exit 0
+            fi
+            echo "Main advanced during receipt push (attempt $attempt/3); retrying."
+          done
+          echo "::error::Could not persist Telegram receipt to main after three safe attempts."
+          exit 1
