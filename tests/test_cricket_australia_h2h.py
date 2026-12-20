@@ -11,6 +11,9 @@ class CricketAustraliaH2HTests(unittest.TestCase):
         }
         card = {
             "fixture": {"id": 23782, "homeTeamId": 103, "awayTeamId": 108,
+                "homeTeam": {"id": 103, "name": "Brisbane Heat Men", "nameOverride": "Brisbane Heat Men"},
+                "awayTeam": {"id": 108, "name": "Melbourne Stars Men", "nameOverride": "Melbourne Stars Men"},
+                "venue": {"id": 4, "name": "MCG"},
                 "innings": [
                     {"inningNumber": 1, "battingTeamId": 108, "runsScored": 150,
                      "numberOfWicketsFallen": 8, "oversBowled": "20.0"},
@@ -18,9 +21,6 @@ class CricketAustraliaH2HTests(unittest.TestCase):
                      "numberOfWicketsFallen": 5, "oversBowled": "18.4"},
                 ],
                 "competition": {"name": "KFC BBL|15"}},
-            "homeTeam": {"id": 103, "name": "Brisbane Heat Men", "nameOverride": "Brisbane Heat Men"},
-            "awayTeam": {"id": 108, "name": "Melbourne Stars Men", "nameOverride": "Melbourne Stars Men"},
-            "venue": {"id": 4, "name": "MCG"},
         }
         return row, card
 
@@ -35,8 +35,8 @@ class CricketAustraliaH2HTests(unittest.TestCase):
 
     def test_rejects_womens_fixture_for_mens_target(self):
         row, card = self.fixture()
-        card["homeTeam"]["name"] = "Brisbane Heat Women"
-        card["homeTeam"]["nameOverride"] = "Brisbane Heat Women"
+        card["fixture"]["homeTeam"]["name"] = "Brisbane Heat Women"
+        card["fixture"]["homeTeam"]["nameOverride"] = "Brisbane Heat Women"
         self.assertIsNone(parse_scorecard(row, card, "2026-12-21", ["108", "103"],
                                            ["Melbourne Stars Men", "Brisbane Heat Men"]))
 
