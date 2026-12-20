@@ -110,6 +110,13 @@ def main():
     match=data.get("target_match") or {}
     match_id=str(match.get("cricbuzz_match_id") or os.getenv("CRICBUZZ_MATCH_ID","")).strip()
     if not re.fullmatch(r"\d{4,}",match_id):
+        # The target fixture URL is authoritative fixture metadata; extract its
+        # numeric Cricbuzz match ID when a separate ID field is absent.
+        match_url=str(match.get("cricbuzz_match_url") or "")
+        url_match=re.search(r"/live-cricket-scores/(\d{4,})/",match_url)
+        if url_match:
+            match_id=url_match.group(1)
+    if not re.fullmatch(r"\d{4,}",match_id):
         print("No Cricbuzz match ID for this fixture; retaining full published squads.")
         return 0
     expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
