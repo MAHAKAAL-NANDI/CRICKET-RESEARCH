@@ -2,10 +2,10 @@
 """Fail closed unless the report PNG matches the shared renderer contract."""
 from pathlib import Path
 from PIL import Image
-from report_spec import REPORT_WIDTH, REPORT_HEIGHT, REPORT_FORMAT
+from report_spec import REPORT_OUTPUT_WIDTH, REPORT_OUTPUT_HEIGHT, REPORT_FORMAT
 
 p=Path("output/cricket_match_analysis.png")
-expected_size=(REPORT_WIDTH*2,REPORT_HEIGHT*2)
+expected_size=(REPORT_OUTPUT_WIDTH,REPORT_OUTPUT_HEIGHT)
 if not p.is_file() or p.stat().st_size < 12000:
     raise SystemExit("Telegram blocked: report image is missing or implausibly small.")
 with Image.open(p) as im:
