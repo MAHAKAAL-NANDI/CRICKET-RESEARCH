@@ -30,7 +30,7 @@
     ],
     "schedule_source": "Official DP World ILT20 website",
     "schedule_source_scope": "DP World ILT20 Season 5 final only",
-    "schedule_checked_at": "2026-12-20T12:47:36.004524+00:00"
+    "schedule_checked_at": "2026-12-20T12:49:39.259353+00:00"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -93,7 +93,7 @@
       "https://www.ilt20.ae/team/abu-dhabi-knight-riders/",
       "https://www.ilt20.ae/team/gulf-giants/"
     ],
-    "checked_at": "2026-12-20T12:47:36.004524+00:00"
+    "checked_at": "2026-12-20T12:49:39.259353+00:00"
   },
   "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
@@ -296,7 +296,7 @@
   ],
   "same_ground_last_5": {
     "verified": true,
-    "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+    "source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
     "matches": [
       {
         "date": "2026-12-17",
@@ -354,10 +354,83 @@
         "match_id": "1557465"
       }
     ],
-    "by_team": {}
+    "by_team": {
+      "Abu Dhabi Knight Riders": [
+        {
+          "date": "2026-12-12",
+          "opponent": "Desert Vipers",
+          "score": "123/9 (19.3)",
+          "opponent_score": "122/9 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1557469"
+        },
+        {
+          "date": "2026-12-03",
+          "opponent": "Gulf Giants",
+          "score": "156/6 (19.2)",
+          "opponent_score": "154/5 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1557459"
+        }
+      ],
+      "Gulf Giants": [
+        {
+          "date": "2026-12-13",
+          "opponent": "Desert Vipers",
+          "score": "138/7 (20.0)",
+          "opponent_score": "173/5 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1557471"
+        },
+        {
+          "date": "2026-12-10",
+          "opponent": "Dubai Capitals",
+          "score": "168/8 (20.0)",
+          "opponent_score": "174/6 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1557467"
+        },
+        {
+          "date": "2026-12-03",
+          "opponent": "Abu Dhabi Knight Riders",
+          "score": "154/5 (20.0)",
+          "opponent_score": "156/6 (19.2)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1557459"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Desert Vipers",
+          "score": "120/6 (18.3)",
+          "opponent_score": "118/9 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1557454"
+        },
+        {
+          "date": "2026-11-28",
+          "opponent": "Dubai Capitals",
+          "score": "176/5 (20.0)",
+          "opponent_score": "178/4 (18.4)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1557452"
+        }
+      ]
+    },
+    "by_team_checked": true,
+    "by_team_match_counts": {
+      "Abu Dhabi Knight Riders": 2,
+      "Gulf Giants": 5
+    }
   },
-  "cricsheet_history_checked_at": "2026-12-20T12:48:19.463205+00:00",
-  "cricsheet_archives_checked": 1,
+  "cricsheet_history_checked_at": "2026-12-20T12:49:40.074654+00:00",
+  "cricsheet_archives_checked": 0,
   "team_last_5": {
     "Abu Dhabi Knight Riders": [
       {
@@ -477,11 +550,11 @@
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "team_last_5_checked_at": "2026-12-20T12:48:53.492141+00:00",
   "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
-  "fenstats_venue_checked_at": "2026-12-20T12:48:56.472265+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T12:49:42.928145+00:00",
   "fenstats_venue_status": "success",
   "fenstats_venue_version": 3,
   "research_refresh": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|Dubai International Cricket Stadium, Dubai, United Arab Emirates|T20||",
-    "refreshed_at": "2026-12-20T12:48:56.533371+00:00"
+    "refreshed_at": "2026-12-20T12:49:42.972727+00:00"
   }
 }
