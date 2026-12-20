@@ -8,7 +8,10 @@ try:
     from .poll_cricbuzz_playing_xi import apply_confirmed_xi
 except ImportError:
     from poll_cricbuzz_playing_xi import apply_confirmed_xi
-from xi_validation import valid_announcement_timestamp, valid_source_url
+try:
+    from .xi_validation import valid_announcement_timestamp, valid_source_url
+except ImportError:
+    from xi_validation import valid_announcement_timestamp, valid_source_url
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
