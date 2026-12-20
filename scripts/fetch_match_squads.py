@@ -31,14 +31,21 @@ class _PlayerImages(HTMLParser):
         super().__init__()
         self.names = []
     def handle_starttag(self, tag, attrs):
-        if tag.casefold() != "img":
-            return
         attrs = dict(attrs)
-        src = str(attrs.get("src") or "")
-        name = re.sub(r"\s+", " ", str(attrs.get("alt") or "")).strip()
-        if name and ("/uploads/" in src or "cloudfront.net/ILT20/feeds/PlayerImage/" in src):
-            if re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,55}", name):
+        if tag.casefold() == "div" and "player-card" in str(attrs.get("class") or "").split():
+            name = str(attrs.get("data-name") or "").strip()
+            if name and re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,55}", name):
                 self.names.append(name.title())
+        if tag.casefold() == "span" and "player-card-name" in str(attrs.get("class") or "").split():
+            name = str(attrs.get("title") or "").strip()
+            if name and re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,55}", name):
+                self.names.append(name.title())
+        if tag.casefold() == "img":
+            src = str(attrs.get("src") or "")
+            name = re.sub(r"\s+", " ", str(attrs.get("alt") or "")).strip()
+            if name and ("/uploads/" in src or "cloudfront.net/ILT20/feeds/PlayerImage/" in src):
+                if re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,55}", name):
+                    self.names.append(name.title())
 
 def _fetch_ilt20_roster(url):
     if not url.startswith("https://www.ilt20.ae/team/"):
