@@ -1,6 +1,121 @@
 {
   "cricket_australia_venue_records_found": 78,
-  "team_last_5": {},
+  "team_last_5": {
+    "West Indies Women": [
+      {
+        "date": "2026-12-15",
+        "opponent": "Pakistan",
+        "score": "241/9 (50.0)",
+        "opponent_score": "244/5 (45.1)",
+        "result": "Lost",
+        "venue": "Windsor Park, Roseau",
+        "competition": "Pakistan Women tour of West Indies",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1564611"
+      },
+      {
+        "date": "2026-09-30",
+        "opponent": "Zimbabwe",
+        "score": "271/5 (50.0)",
+        "opponent_score": "180/10 (47.3)",
+        "result": "Won",
+        "venue": "Harare Sports Club",
+        "competition": "West Indies Women tour of Zimbabwe",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1554977"
+      },
+      {
+        "date": "2026-09-27",
+        "opponent": "Zimbabwe",
+        "score": "139/10 (39.3)",
+        "opponent_score": "140/6 (40.5)",
+        "result": "Lost",
+        "venue": "Harare Sports Club",
+        "competition": "West Indies Women tour of Zimbabwe",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1554976"
+      },
+      {
+        "date": "2026-09-24",
+        "opponent": "Zimbabwe",
+        "score": "299/6 (50.0)",
+        "opponent_score": "200/10 (43.3)",
+        "result": "Won",
+        "venue": "Harare Sports Club",
+        "competition": "West Indies Women tour of Zimbabwe",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1554975"
+      },
+      {
+        "date": "2026-07-15",
+        "opponent": "Ireland",
+        "score": "257/10 (50.0)",
+        "opponent_score": "193/10 (43.1)",
+        "result": "Won",
+        "venue": "Bready Cricket Club, Magheramason",
+        "competition": "West Indies Women tour of Ireland",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1528546"
+      }
+    ],
+    "Pakistan Women": [
+      {
+        "date": "2026-12-15",
+        "opponent": "West Indies",
+        "score": "244/5 (45.1)",
+        "opponent_score": "241/9 (50.0)",
+        "result": "Won",
+        "venue": "Windsor Park, Roseau",
+        "competition": "Pakistan Women tour of West Indies",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1564611"
+      },
+      {
+        "date": "2026-07-28",
+        "opponent": "Sri Lanka",
+        "score": "187/10 (40.0)",
+        "opponent_score": "191/2 (37.2)",
+        "result": "Lost",
+        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+        "competition": "Pakistan Women tour of Sri Lanka",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1540542"
+      },
+      {
+        "date": "2026-07-25",
+        "opponent": "Sri Lanka",
+        "score": "273/5 (50.0)",
+        "opponent_score": "275/2 (46.5)",
+        "result": "Lost",
+        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+        "competition": "Pakistan Women tour of Sri Lanka",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1540541"
+      },
+      {
+        "date": "2026-07-23",
+        "opponent": "Sri Lanka",
+        "score": "211/5 (43.0)",
+        "opponent_score": "210/9 (50.0)",
+        "result": "Won",
+        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+        "competition": "Pakistan Women tour of Sri Lanka",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1540540"
+      },
+      {
+        "date": "2026-05-09",
+        "opponent": "Zimbabwe",
+        "score": "225/1 (31.5)",
+        "opponent_score": "222/9 (50.0)",
+        "result": "Won",
+        "venue": "National Bank Cricket Arena, Karachi",
+        "competition": "Zimbabwe Women tour of Pakistan",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1534073"
+      }
+    ]
+  },
   "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
   "venue_last_10_source": null,
   "cricket_australia_h2h_failures": [],
@@ -36,91 +151,211 @@
           "name": "Hayley Matthews",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Chinelle Henry",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Aaliyah Alleyne",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Eboni Brathwaite",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Shemaine Campbelle",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Jahzara Claxton",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Deandra Dottin",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Afy Fletcher",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Jannillea Glasgow",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Realeanna Grimmond",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Shawnisha Hector",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Zaida James",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Mandy Mangru",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Karishma Ramharack",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Stafanie Taylor",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         }
       ]
     },
@@ -131,98 +366,221 @@
           "name": "Fatima Sana",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Ayesha Zafar",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Gull Feroza",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Momina Riasat",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Muneeba Ali",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Najiha Alvi",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Nashra Sundhu",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Sadaf Shamas",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Shawaal Zulfiqar",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Sidra Amin",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Syeda Aroob Shah",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Tasmia Rubab",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Tuba Hassan",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Umm-e-Hani",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         },
         {
           "name": "Waheeda Akhtar",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 10
+          "history_required_records": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-20T16:54:48.902057+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ]
         }
       ]
     }
   ],
   "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
   "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "research_refresh": {},
+  "research_refresh": {
+    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "refreshed_at": "2026-12-20T16:54:57.349446+00:00"
+  },
   "cricsheet_history_version": 8,
   "squad_source": {
     "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
@@ -231,7 +589,7 @@
     "checked_at": "2026-12-20T16:52:36.479Z",
     "note": "Fixture-specific published squad list shown on the Cricbuzz match centre; these are squad members, not a confirmed playing XI."
   },
-  "cricket_australia_player_history_target_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+  "cricket_australia_player_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
   "research_source_map": {},
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
   "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
@@ -263,7 +621,7 @@
   "h2h_last_5": [],
   "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
   "cricket_australia_player_history_version": 2,
-  "team_last_5_checked_at": "2026-12-20T16:30:40.067453+00:00",
+  "team_last_5_checked_at": "2026-12-20T16:53:18.050826+00:00",
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
     "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
@@ -277,7 +635,7 @@
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-20T13:39:07.640914+00:00",
+      "checked_at": "2026-12-20T16:54:48.902057+00:00",
       "competition_ids": [
         "3185",
         "4499",
@@ -342,7 +700,7 @@
   "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
   "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
   "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
-  "fenstats_venue_checked_at": "2026-12-20T16:30:42.762515+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T16:54:50.036075+00:00",
   "h2h_last_5_source": null,
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
@@ -373,7 +731,7 @@
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
   },
-  "fenstats_venue_status": "success",
+  "fenstats_venue_status": "unavailable",
   "tigzig_odi_records_added": 0,
   "cricket_australia_player_history_any_records": true,
   "live_state": {},
@@ -383,7 +741,7 @@
   "espncricinfo_direct_success_count": 0,
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "cricsheet_history_target_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|T20",
-  "cricket_australia_player_history_checked_at": "2026-12-20T13:39:07.640914+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-20T16:54:48.902057+00:00",
   "cricket_australia_h2h_candidates": 22,
   "ground_stats": {},
   "archive_previous_target": {
