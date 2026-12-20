@@ -160,7 +160,7 @@
   ],
   "espncricinfo_direct_success_count": 0,
   "player_history_sources": {},
-  "fenstats_venue_checked_at": "2026-12-20T13:39:10.249412+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T13:41:18.874294+00:00",
   "cricket_australia_player_history_any_records": true,
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
@@ -5109,7 +5109,7 @@
       "squad_checked_at": "2026-12-20T13:22:01.446709+00:00"
     }
   ],
-  "team_last_5_checked_at": "2026-12-20T13:38:24.788316+00:00",
+  "team_last_5_checked_at": "2026-12-20T13:41:15.263624+00:00",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricket_australia_player_history_fixtures_checked": 120,
   "squad_source": {
@@ -5226,7 +5226,7 @@
   },
   "research_refresh": {
     "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
-    "refreshed_at": "2026-12-20T13:39:10.292216+00:00"
+    "refreshed_at": "2026-12-20T13:41:18.940838+00:00"
   },
   "fenstats_venue_version": 3,
   "live_state": {
