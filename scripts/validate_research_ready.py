@@ -165,7 +165,7 @@ def validate(require_official_xi=True):
             raise SystemExit("Report blocked: venue innings totals cannot be parsed for venue metrics.")
         result=str(record.get("result") or "")
         winner=result.split(" won by ",1)[0].strip().casefold()
-        winner_idx=next((i for i,t in enumerate(team_parts) if t.strip().casefold()==winner),None)
+        winner_idx=next((i for i,t in enumerate(team_parts) if norm_team(t)==norm_team(winner)),None)
         if winner_idx is not None and "wicket" in result.casefold():
             chase_values.append(totals[winner_idx])
         elif winner_idx is not None and "run" in result.casefold():
