@@ -124,8 +124,9 @@ def main():
         data["venue_last_10_source"]="Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed"
     targets=[str(target.get("team_1") or ""),str(target.get("team_2") or "")]
     def norm_team(value):
-        value=re.sub(r"\\s+(men|women)$","",str(value or "").strip(),flags=re.I)
-        return " ".join(re.sub(r"[^a-z0-9]+"," ",value.casefold()).split())
+        value=re.sub(r"\s+(men|women)$","",str(value or "").strip(),flags=re.I)
+        normalized=" ".join(re.sub(r"[^a-z0-9]+"," ",value.casefold()).split())
+        return {"adkr":"abu dhabi knight riders","gg":"gulf giants"}.get(normalized,normalized)
     by_team={team:[] for team in targets}
     for row in ordered:
         sides=[part.strip() for part in str(row.get("teams") or "").split(" vs ")]
