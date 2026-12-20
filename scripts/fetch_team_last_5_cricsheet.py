@@ -67,6 +67,7 @@ def main():
         })
     with urllib.request.urlopen(req,timeout=90) as response: raw=response.read()
     collected={team:[] for team in targets}
+    h2h_candidates=[]
     if not raw.startswith(b"PK\x03\x04"):
         preview=raw[:160].decode("utf-8","replace").replace("\n"," ")
         raise SystemExit("Cricsheet archive response was not a ZIP (endpoint/proxy issue): "+preview)
@@ -77,6 +78,16 @@ def main():
             except (UnicodeDecodeError,json.JSONDecodeError): continue
             parsed=parse_match(payload)
             if not parsed or parsed["date"]>=str(match.get("date") or ""): continue
+            if {norm(side) for side in parsed["teams"]} == {norm(side) for side in targets}:
+                first, second = parsed["teams"]
+                a, b = parsed["scores"][first], parsed["scores"][second]
+                h2h_candidates.append({
+                    "date": parsed["date"], "teams": first + " vs " + second,
+                    "score": f'{a["runs"]}/{a["wickets"]} ({a["overs"]}) vs {b["runs"]}/{b["wickets"]} ({b["overs"]})',
+                    "result": parsed["result"], "venue": parsed["venue"],
+                    "competition": parsed["competition"], "source": ARCHIVE_URL,
+                    "match_id": Path(filename).stem,
+                })
             for team in targets:
                 actual=next((side for side in parsed["teams"] if norm(side)==norm(team)),None)
                 if not actual: continue
@@ -102,6 +113,18 @@ def main():
             data["team_last_5"] = team_last_5
         team_last_5[team]=list(unique.values())[:5]
         print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed T20 matches')
+    h2h_unique={}
+    for row in sorted(h2h_candidates,key=lambda x:x["date"],reverse=True):
+        score_parts=[]
+        for part in row["score"].split(" vs "):
+            match_score=re.match(r"\\s*(\\d+)",part)
+            if match_score: score_parts.append(int(match_score.group(1)))
+        key=(row["date"],tuple(sorted(norm(side) for side in row["teams"].split(" vs "))),tuple(sorted(score_parts)))
+        if len(score_parts)==2:
+            h2h_unique.setdefault(key,row)
+    data["h2h_last_5"]=list(h2h_unique.values())[:5]
+    data["h2h_last_5_source"]="Cricsheet all_json.zip exact-team scorecards"
+    print("Cricsheet exact-team H2H: "+str(len(data["h2h_last_5"]))+"/5 unique sourced matches")
     data["team_last_5_source"]="Cricsheet all_json.zip target format/gender archives"
     data["team_last_5_checked_at"]=datetime.now(timezone.utc).isoformat()
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
