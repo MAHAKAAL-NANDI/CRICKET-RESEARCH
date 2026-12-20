@@ -1,397 +1,20 @@
 {
-  "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
-  "espncricinfo_direct_success_count": 0,
-  "cricket_australia_player_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
-  "cricket_australia_player_history_checked_at": "2026-12-20T17:24:50.920547+00:00",
-  "cricket_australia_h2h_candidates": 22,
-  "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
-  "cricsheet_archives_checked": 2,
-  "cricsheet_history_version": 9,
-  "cricket_australia_h2h_failures": [],
-  "sections_refresh_source": {
-    "player_history": {
-      "checked_at": "2026-12-20T16:56:37.723315+00:00",
-      "fixtures_checked": 199,
-      "provider_version": 2,
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "scorecards_failed": 0,
-      "tours_source": null,
-      "primary": "Cricsheet match archives"
-    }
-  },
-  "research_source_map": {},
-  "h2h_last_5": [
-    {
-      "date": "2026-12-15",
-      "teams": "West Indies vs Pakistan",
-      "score": "241/9 (50.0) vs 244/5 (45.1)",
-      "result": "Pakistan won by 5 wickets",
-      "venue": "Windsor Park, Roseau",
-      "format": "ODI",
-      "competition": "Pakistan Women tour of West Indies",
-      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-      "match_id": "1564611"
-    },
-    {
-      "date": "2025-04-14",
-      "teams": "Pakistan vs West Indies",
-      "score": "191/10 (49.5) vs 126/10 (39.2)",
-      "result": "Pakistan won by 65 runs",
-      "venue": "Gaddafi Stadium, Lahore",
-      "format": "ODI",
-      "competition": "ICC Women's World Cup Qualifier",
-      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-      "match_id": "1477016"
-    },
-    {
-      "date": "2024-04-23",
-      "teams": "West Indies vs Pakistan",
-      "score": "278/6 (50.0) vs 190/10 (47.5)",
-      "result": "West Indies won by 88 runs",
-      "venue": "National Bank Cricket Arena, Karachi",
-      "format": "ODI",
-      "competition": "West Indies Women tour of Pakistan",
-      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-      "match_id": "1426083"
-    },
-    {
-      "date": "2024-04-21",
-      "teams": "Pakistan vs West Indies",
-      "score": "223/10 (48.5) vs 225/8 (50.0)",
-      "result": "West Indies won by 2 wickets",
-      "venue": "National Bank Cricket Arena, Karachi",
-      "format": "ODI",
-      "competition": "West Indies Women tour of Pakistan",
-      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-      "match_id": "1426082"
-    },
-    {
-      "date": "2024-04-18",
-      "teams": "West Indies vs Pakistan",
-      "score": "269/8 (50.0) vs 156/10 (35.5)",
-      "result": "West Indies won by 113 runs",
-      "venue": "National Bank Cricket Arena, Karachi",
-      "format": "ODI",
-      "competition": "West Indies Women tour of Pakistan",
-      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-      "match_id": "1426081"
-    }
-  ],
-  "team_last_5_source": "https://cricsheet.org/downloads/odis_female_json.zip",
-  "cricket_australia_team_form_errors": [],
-  "cricket_australia_player_history_version": 2,
-  "tigzig_odi_checked_at": "2026-12-20T17:24:50.838808+00:00",
-  "selected_fixture": {
-    "source": "https://www.windiescricket.com/fixtures/comp_id/9591/",
-    "checked_at": "2026-12-20T16:52:36.479Z",
-    "source_urls": [
-      "https://www.windiescricket.com/fixtures/comp_id/9591/",
-      "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
-      "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026"
-    ],
-    "fixture_id": "wiw-pakw-odi-3-2026-12-20",
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20"
-  },
   "research_refresh": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "refreshed_at": "2026-12-20T17:24:55.206330+00:00"
+    "refreshed_at": "2026-12-20T17:25:54.450504+00:00"
   },
-  "venue_last_10_source": null,
-  "same_ground_last_5": {
-    "matches": [
-      {
-        "date": "2026-12-15",
-        "teams": "West Indies vs Pakistan",
-        "score": "241/9 (50.0) vs 244/5 (45.1)",
-        "result": "Pakistan won by 5 wickets",
-        "format": "ODI",
-        "competition": "Pakistan Women tour of West Indies",
-        "venue": "Windsor Park, Roseau",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1564611"
-      },
-      {
-        "date": "2026-12-15",
-        "teams": "West Indies vs Pakistan",
-        "score": "241/9 (50.0) vs 244/5 (45.1)",
-        "result": "Pakistan won by 5 wickets",
-        "format": "ODI",
-        "competition": "Pakistan Women tour of West Indies",
-        "venue": "Windsor Park, Roseau",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1564611"
-      },
-      {
-        "date": "2026-12-12",
-        "teams": "Pakistan vs West Indies",
-        "score": "128/9 (20.0) vs 131/7 (18.0)",
-        "result": "West Indies won by 3 wickets",
-        "format": "T20",
-        "competition": "Pakistan Women tour of West Indies",
-        "venue": "Windsor Park, Roseau",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1564610"
-      },
-      {
-        "date": "2026-12-10",
-        "teams": "Pakistan vs West Indies",
-        "score": "176/8 (20.0) vs 173/10 (20.0)",
-        "result": "Pakistan won by 3 runs",
-        "format": "T20",
-        "competition": "Pakistan Women tour of West Indies",
-        "venue": "Windsor Park, Roseau",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1564609"
-      },
-      {
-        "date": "2026-12-08",
-        "teams": "Pakistan vs West Indies",
-        "score": "135/7 (20.0) vs 136/4 (17.1)",
-        "result": "West Indies won by 6 wickets",
-        "format": "T20",
-        "competition": "Pakistan Women tour of West Indies",
-        "venue": "Windsor Park, Roseau",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1564608"
-      }
-    ],
-    "by_team": {
-      "West Indies Women": [
-        {
-          "date": "2026-12-15",
-          "opponent": "Pakistan",
-          "score": "241/9 (50.0)",
-          "opponent_score": "244/5 (45.1)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/odis_female_json.zip"
-        },
-        {
-          "date": "2026-12-15",
-          "opponent": "Pakistan",
-          "score": "241/9 (50.0)",
-          "opponent_score": "244/5 (45.1)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "Pakistan",
-          "score": "131/7 (18.0)",
-          "opponent_score": "128/9 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-10",
-          "opponent": "Pakistan",
-          "score": "173/10 (20.0)",
-          "opponent_score": "176/8 (20.0)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "Pakistan",
-          "score": "136/4 (17.1)",
-          "opponent_score": "135/7 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        }
-      ],
-      "Pakistan Women": [
-        {
-          "date": "2026-12-15",
-          "opponent": "West Indies",
-          "score": "244/5 (45.1)",
-          "opponent_score": "241/9 (50.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/odis_female_json.zip"
-        },
-        {
-          "date": "2026-12-15",
-          "opponent": "West Indies",
-          "score": "244/5 (45.1)",
-          "opponent_score": "241/9 (50.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-12",
-          "opponent": "West Indies",
-          "score": "128/9 (20.0)",
-          "opponent_score": "131/7 (18.0)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-10",
-          "opponent": "West Indies",
-          "score": "176/8 (20.0)",
-          "opponent_score": "173/10 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-08",
-          "opponent": "West Indies",
-          "score": "135/7 (20.0)",
-          "opponent_score": "136/4 (17.1)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        }
-      ]
-    },
-    "source": "Cricsheet exact-ground all-format ball-by-ball archives",
-    "verified": true
+  "tigzig_odi_checked_at": "2026-12-20T17:25:48.372017+00:00",
+  "espncricinfo_direct_success_count": 0,
+  "cricket_australia_player_history_status": "skipped_unsupported_format",
+  "player_history_sources": {},
+  "prematch_alert": {
+    "status": "pending",
+    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
   },
-  "team_last_5": {
-    "West Indies Women": [
-      {
-        "date": "2026-12-15",
-        "opponent": "Pakistan",
-        "score": "241/9 (50.0)",
-        "opponent_score": "244/5 (45.1)",
-        "result": "Lost",
-        "venue": "Windsor Park, Roseau",
-        "competition": "Pakistan Women tour of West Indies",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1564611"
-      },
-      {
-        "date": "2026-09-30",
-        "opponent": "Zimbabwe",
-        "score": "271/5 (50.0)",
-        "opponent_score": "180/10 (47.3)",
-        "result": "Won",
-        "venue": "Harare Sports Club",
-        "competition": "West Indies Women tour of Zimbabwe",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1554977"
-      },
-      {
-        "date": "2026-09-27",
-        "opponent": "Zimbabwe",
-        "score": "139/10 (39.3)",
-        "opponent_score": "140/6 (40.5)",
-        "result": "Lost",
-        "venue": "Harare Sports Club",
-        "competition": "West Indies Women tour of Zimbabwe",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1554976"
-      },
-      {
-        "date": "2026-09-24",
-        "opponent": "Zimbabwe",
-        "score": "299/6 (50.0)",
-        "opponent_score": "200/10 (43.3)",
-        "result": "Won",
-        "venue": "Harare Sports Club",
-        "competition": "West Indies Women tour of Zimbabwe",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1554975"
-      },
-      {
-        "date": "2026-07-15",
-        "opponent": "Ireland",
-        "score": "257/10 (50.0)",
-        "opponent_score": "193/10 (43.1)",
-        "result": "Won",
-        "venue": "Bready Cricket Club, Magheramason",
-        "competition": "West Indies Women tour of Ireland",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1528546"
-      }
-    ],
-    "Pakistan Women": [
-      {
-        "date": "2026-12-15",
-        "opponent": "West Indies",
-        "score": "244/5 (45.1)",
-        "opponent_score": "241/9 (50.0)",
-        "result": "Won",
-        "venue": "Windsor Park, Roseau",
-        "competition": "Pakistan Women tour of West Indies",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1564611"
-      },
-      {
-        "date": "2026-07-28",
-        "opponent": "Sri Lanka",
-        "score": "187/10 (40.0)",
-        "opponent_score": "191/2 (37.2)",
-        "result": "Lost",
-        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
-        "competition": "Pakistan Women tour of Sri Lanka",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1540542"
-      },
-      {
-        "date": "2026-07-25",
-        "opponent": "Sri Lanka",
-        "score": "273/5 (50.0)",
-        "opponent_score": "275/2 (46.5)",
-        "result": "Lost",
-        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
-        "competition": "Pakistan Women tour of Sri Lanka",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1540541"
-      },
-      {
-        "date": "2026-07-23",
-        "opponent": "Sri Lanka",
-        "score": "211/5 (43.0)",
-        "opponent_score": "210/9 (50.0)",
-        "result": "Won",
-        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
-        "competition": "Pakistan Women tour of Sri Lanka",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1540540"
-      },
-      {
-        "date": "2026-05-09",
-        "opponent": "Zimbabwe",
-        "score": "225/1 (31.5)",
-        "opponent_score": "222/9 (50.0)",
-        "result": "Won",
-        "venue": "National Bank Cricket Arena, Karachi",
-        "competition": "Zimbabwe Women tour of Pakistan",
-        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
-        "match_id": "1534073"
-      }
-    ]
-  },
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048,
-    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
-  },
-  "sections_refreshed_at": null,
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "live_state": {},
-  "report_delivery": {},
-  "ground_stats": {},
-  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
-  "fenstats_venue_version": 3,
-  "cricket_australia_player_history_any_records": true,
+  "cricket_australia_player_history_version": 2,
+  "cricket_australia_h2h_candidates": 22,
+  "tigzig_odi_version": 1,
+  "espncricinfo_direct_version": 12,
   "image_preview_delivery": {
     "target_match_key": "West Indies Women|Pakistan Women|2026-12-20",
     "report_stage": "squad_preview",
@@ -401,123 +24,7 @@
     "payload_sha256": "e0dfa5e341e2428a04a40b498fe33a2c5a60c7cd52b1f3109d6cabd87d5f8f07",
     "workflow_run_id": "50656248285"
   },
-  "cricket_australia_h2h_scorecards_found": 21,
-  "venue_last_10_matches": [
-    {
-      "date": "2026-12-15",
-      "teams": "West Indies vs Pakistan",
-      "score": "241/9 (50.0) vs 244/5 (45.1)",
-      "result": "Pakistan won by 5 wickets",
-      "format": "ODI",
-      "competition": "Pakistan Women tour of West Indies",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1564611"
-    },
-    {
-      "date": "2026-12-12",
-      "teams": "Pakistan vs West Indies",
-      "score": "128/9 (20.0) vs 131/7 (18.0)",
-      "result": "West Indies won by 3 wickets",
-      "format": "T20",
-      "competition": "Pakistan Women tour of West Indies",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1564610"
-    },
-    {
-      "date": "2026-12-10",
-      "teams": "Pakistan vs West Indies",
-      "score": "176/8 (20.0) vs 173/10 (20.0)",
-      "result": "Pakistan won by 3 runs",
-      "format": "T20",
-      "competition": "Pakistan Women tour of West Indies",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1564609"
-    },
-    {
-      "date": "2026-12-08",
-      "teams": "Pakistan vs West Indies",
-      "score": "135/7 (20.0) vs 136/4 (17.1)",
-      "result": "West Indies won by 6 wickets",
-      "format": "T20",
-      "competition": "Pakistan Women tour of West Indies",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1564608"
-    },
-    {
-      "date": "2023-07-12",
-      "teams": "West Indies vs India",
-      "score": "130/10 (50.3) vs 421/5 (152.2)",
-      "result": "India won by 141 runs",
-      "format": "Test",
-      "competition": "India tour of West Indies",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1381212"
-    },
-    {
-      "date": "2022-07-03",
-      "teams": "West Indies vs Bangladesh",
-      "score": "193/5 (20.0) vs 158/6 (20.0)",
-      "result": "West Indies won by 35 runs",
-      "format": "T20",
-      "competition": "Bangladesh tour of West Indies",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1317150"
-    },
-    {
-      "date": "2017-05-10",
-      "teams": "West Indies vs Pakistan",
-      "score": "202/10 (96.0) vs 174/8 (57.0)",
-      "result": "Pakistan won by 101 runs",
-      "format": "Test",
-      "competition": "Pakistan in West Indies Test Series",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1077955"
-    },
-    {
-      "date": "2015-06-03",
-      "teams": "West Indies vs Australia",
-      "score": "216/10 (86.0) vs 47/1 (5.0)",
-      "result": "Australia won by 9 wickets",
-      "format": "Test",
-      "competition": "The Frank Worrell Trophy",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "810423"
-    },
-    {
-      "date": "2014-07-06",
-      "teams": "West Indies vs New Zealand",
-      "score": "165/6 (20.0) vs 126/10 (19.1)",
-      "result": "West Indies won by 39 runs",
-      "format": "T20",
-      "competition": "New Zealand in West Indies T20I Series",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "730285"
-    },
-    {
-      "date": "2014-07-05",
-      "teams": "West Indies vs New Zealand",
-      "score": "132/8 (18.0) vs 117/4 (15.0)",
-      "result": "New Zealand won by 12 runs",
-      "format": "T20",
-      "competition": "New Zealand in West Indies T20I Series",
-      "venue": "Windsor Park, Roseau",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "730283"
-    }
-  ],
   "published_squads": {
-    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "checked_at": "2026-12-20T17:24:11.443153+00:00",
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
     "status": "published_match_squads",
     "teams": {
       "West Indies Women": [
@@ -554,18 +61,24 @@
         "Umm-e-Hani",
         "Waheeda Akhtar"
       ]
-    }
+    },
+    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "checked_at": "2026-12-20T17:25:38.751138+00:00",
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20"
   },
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "tigzig_odi_records_added": 0,
-  "prematch_alert": {
-    "status": "pending",
-    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
+  "team_last_5_checked_at": "2026-12-20T17:24:46.345344+00:00",
+  "venue_last_10_source": null,
+  "sections_refreshed_at": null,
+  "fenstats_venue_version": 3,
+  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "player_history_sources": {},
-  "cricket_australia_player_history_status": "skipped_unsupported_format",
-  "image_delivery": {},
-  "cricsheet_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
   "teams": [
     {
       "name": "West Indies Women",
@@ -847,6 +360,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "HK Matthews",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -854,8 +368,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "HK Matthews"
+          "history_verified_records": 0
         },
         {
           "name": "Chinelle Henry",
@@ -1118,6 +631,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "CA Henry",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -1125,8 +639,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "CA Henry"
+          "history_verified_records": 0
         },
         {
           "name": "Aaliyah Alleyne",
@@ -1373,6 +886,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "AA Alleyne",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -1380,8 +894,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "AA Alleyne"
+          "history_verified_records": 0
         },
         {
           "name": "Eboni Brathwaite",
@@ -1620,6 +1133,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "E Brathwaite",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -1627,8 +1141,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "E Brathwaite"
+          "history_verified_records": 0
         },
         {
           "name": "Shemaine Campbelle",
@@ -1914,6 +1427,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "JKC Claxton",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -1921,8 +1435,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "JKC Claxton"
+          "history_verified_records": 0
         },
         {
           "name": "Deandra Dottin",
@@ -2177,6 +1690,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "DJS Dottin",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -2184,8 +1698,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "DJS Dottin"
+          "history_verified_records": 0
         },
         {
           "name": "Afy Fletcher",
@@ -2443,6 +1956,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "J Glasgow",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -2450,8 +1964,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "J Glasgow"
+          "history_verified_records": 0
         },
         {
           "name": "Realeanna Grimmond",
@@ -2690,6 +2203,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "RMAU Grimmond",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -2697,8 +2211,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "RMAU Grimmond"
+          "history_verified_records": 0
         },
         {
           "name": "Shawnisha Hector",
@@ -2945,6 +2458,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "S Hector",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -2952,8 +2466,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "S Hector"
+          "history_verified_records": 0
         },
         {
           "name": "Zaida James",
@@ -3200,6 +2713,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Z James",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -3207,8 +2721,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Z James"
+          "history_verified_records": 0
         },
         {
           "name": "Mandy Mangru",
@@ -3411,6 +2924,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "M Mangru",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -3418,8 +2932,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "M Mangru"
+          "history_verified_records": 0
         },
         {
           "name": "Karishma Ramharack",
@@ -3670,6 +3183,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "K Ramharack",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -3677,8 +3191,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "K Ramharack"
+          "history_verified_records": 0
         },
         {
           "name": "Stafanie Taylor",
@@ -3945,6 +3458,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "SR Taylor",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -3952,12 +3466,11 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "SR Taylor"
+          "history_verified_records": 0
         }
       ],
       "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-      "squad_checked_at": "2026-12-20T17:24:11.443153+00:00"
+      "squad_checked_at": "2026-12-20T17:25:38.751138+00:00"
     },
     {
       "name": "Pakistan Women",
@@ -4227,6 +3740,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Fatima Sana",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -4234,8 +3748,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Fatima Sana"
+          "history_verified_records": 0
         },
         {
           "name": "Ayesha Zafar",
@@ -4494,6 +4007,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Ayesha Zafar",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -4501,8 +4015,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Ayesha Zafar"
+          "history_verified_records": 0
         },
         {
           "name": "Gull Feroza",
@@ -4729,6 +4242,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Gull Feroza",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -4736,8 +4250,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Gull Feroza"
+          "history_verified_records": 0
         },
         {
           "name": "Momina Riasat",
@@ -4988,6 +4501,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Momina Riasat",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -4995,8 +4509,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Momina Riasat"
+          "history_verified_records": 0
         },
         {
           "name": "Muneeba Ali",
@@ -5235,6 +4748,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Muneeba Ali",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -5242,8 +4756,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Muneeba Ali"
+          "history_verified_records": 0
         },
         {
           "name": "Najiha Alvi",
@@ -5478,6 +4991,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Najiha Alvi",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -5485,8 +4999,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Najiha Alvi"
+          "history_verified_records": 0
         },
         {
           "name": "Nashra Sundhu",
@@ -5740,6 +5253,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Sadaf Shamas",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -5747,8 +5261,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Sadaf Shamas"
+          "history_verified_records": 0
         },
         {
           "name": "Shawaal Zulfiqar",
@@ -5987,6 +5500,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Shawaal Zulfiqar",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -5994,8 +5508,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Shawaal Zulfiqar"
+          "history_verified_records": 0
         },
         {
           "name": "Sidra Amin",
@@ -6261,6 +5774,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Syeda Aroob Shah",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -6268,8 +5782,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Syeda Aroob Shah"
+          "history_verified_records": 0
         },
         {
           "name": "Tasmia Rubab",
@@ -6528,6 +6041,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Tasmia Rubab",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -6535,8 +6049,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Tasmia Rubab"
+          "history_verified_records": 0
         },
         {
           "name": "Tuba Hassan",
@@ -6803,6 +6316,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Tuba Hassan",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -6810,8 +6324,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Tuba Hassan"
+          "history_verified_records": 0
         },
         {
           "name": "Umm-e-Hani",
@@ -7070,6 +6583,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Umm-e-Hani",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -7077,8 +6591,7 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Umm-e-Hani"
+          "history_verified_records": 0
         },
         {
           "name": "Waheeda Akhtar",
@@ -7333,6 +6846,7 @@
           ],
           "history_required_records": 10,
           "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+          "cricsheet_canonical_name": "Waheeda Akhtar",
           "history_status": "no_verified_records_in_checked_sources",
           "history_sources_checked": [
             "Cricsheet T20 archive",
@@ -7340,32 +6854,182 @@
           ],
           "history_checked_at": "2026-12-20T16:56:37.723315+00:00",
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "Waheeda Akhtar"
+          "history_verified_records": 0
         }
       ],
       "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-      "squad_checked_at": "2026-12-20T17:24:11.443153+00:00"
+      "squad_checked_at": "2026-12-20T17:25:38.751138+00:00"
     }
   ],
-  "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
-  "fenstats_venue_checked_at": "2026-12-20T17:24:50.993689+00:00",
+  "same_ground_last_5": {
+    "matches": [
+      {
+        "date": "2026-12-15",
+        "teams": "West Indies vs Pakistan",
+        "score": "241/9 (50.0) vs 244/5 (45.1)",
+        "result": "Pakistan won by 5 wickets",
+        "format": "ODI",
+        "competition": "Pakistan Women tour of West Indies",
+        "venue": "Windsor Park, Roseau",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1564611"
+      },
+      {
+        "date": "2026-12-15",
+        "teams": "West Indies vs Pakistan",
+        "score": "241/9 (50.0) vs 244/5 (45.1)",
+        "result": "Pakistan won by 5 wickets",
+        "format": "ODI",
+        "competition": "Pakistan Women tour of West Indies",
+        "venue": "Windsor Park, Roseau",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1564611"
+      },
+      {
+        "date": "2026-12-12",
+        "teams": "Pakistan vs West Indies",
+        "score": "128/9 (20.0) vs 131/7 (18.0)",
+        "result": "West Indies won by 3 wickets",
+        "format": "T20",
+        "competition": "Pakistan Women tour of West Indies",
+        "venue": "Windsor Park, Roseau",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1564610"
+      },
+      {
+        "date": "2026-12-10",
+        "teams": "Pakistan vs West Indies",
+        "score": "176/8 (20.0) vs 173/10 (20.0)",
+        "result": "Pakistan won by 3 runs",
+        "format": "T20",
+        "competition": "Pakistan Women tour of West Indies",
+        "venue": "Windsor Park, Roseau",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1564609"
+      },
+      {
+        "date": "2026-12-08",
+        "teams": "Pakistan vs West Indies",
+        "score": "135/7 (20.0) vs 136/4 (17.1)",
+        "result": "West Indies won by 6 wickets",
+        "format": "T20",
+        "competition": "Pakistan Women tour of West Indies",
+        "venue": "Windsor Park, Roseau",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1564608"
+      }
+    ],
+    "by_team": {
+      "West Indies Women": [
+        {
+          "date": "2026-12-15",
+          "opponent": "Pakistan",
+          "score": "241/9 (50.0)",
+          "opponent_score": "244/5 (45.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/odis_female_json.zip"
+        },
+        {
+          "date": "2026-12-15",
+          "opponent": "Pakistan",
+          "score": "241/9 (50.0)",
+          "opponent_score": "244/5 (45.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "Pakistan",
+          "score": "131/7 (18.0)",
+          "opponent_score": "128/9 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-12-10",
+          "opponent": "Pakistan",
+          "score": "173/10 (20.0)",
+          "opponent_score": "176/8 (20.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "Pakistan",
+          "score": "136/4 (17.1)",
+          "opponent_score": "135/7 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        }
+      ],
+      "Pakistan Women": [
+        {
+          "date": "2026-12-15",
+          "opponent": "West Indies",
+          "score": "244/5 (45.1)",
+          "opponent_score": "241/9 (50.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/odis_female_json.zip"
+        },
+        {
+          "date": "2026-12-15",
+          "opponent": "West Indies",
+          "score": "244/5 (45.1)",
+          "opponent_score": "241/9 (50.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-12-12",
+          "opponent": "West Indies",
+          "score": "128/9 (20.0)",
+          "opponent_score": "131/7 (18.0)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-12-10",
+          "opponent": "West Indies",
+          "score": "176/8 (20.0)",
+          "opponent_score": "173/10 (20.0)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2026-12-08",
+          "opponent": "West Indies",
+          "score": "135/7 (20.0)",
+          "opponent_score": "136/4 (17.1)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        }
+      ]
+    },
+    "source": "Cricsheet exact-ground all-format ball-by-ball archives",
+    "verified": true
+  },
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
     "Gulf Giants": 5
   },
-  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
-  "official_playing_xi": {
-    "source": null,
-    "status": "unconfirmed",
-    "note": "Awaiting toss-confirmed playing XIs for this exact fixture.",
-    "announced_at": null,
-    "teams": {},
-    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
-  },
-  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
-  "cricket_australia_player_history_fixtures_checked": 120,
+  "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
+  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "cricsheet_archives_checked": 2,
+  "cricket_australia_player_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
+  "tigzig_odi_records_added": 0,
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "image_delivery": {},
+  "cricket_australia_player_history_any_records": true,
+  "cricsheet_history_checked_at": "2026-12-20T17:24:44.261536+00:00",
+  "cricket_australia_venue_records_found": 78,
+  "cricket_australia_h2h_source": [
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
+  ],
+  "live_state": {},
   "cricket_australia_h2h_records_found": 20,
+  "fenstats_venue_status": "skipped_unsupported_format",
+  "same_ground_last_5_status": "pending_verified_source_data",
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
     "Laura Wolvaardt": "HTTP Error 403: Forbidden",
@@ -7395,43 +7059,6 @@
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
   },
-  "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
-  "cricket_australia_h2h_source": [
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
-  ],
-  "team_last_5_checked_at": "2026-12-20T17:24:46.345344+00:00",
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "squad_source": {
-    "note": "Fixture-specific published squad lists; not the official playing XI.",
-    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "checked_at": "2026-12-20T17:24:11.443153+00:00",
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "status": "published_match_squads"
-  },
-  "fenstats_venue_status": "skipped_unsupported_format",
-  "tigzig_odi_version": 1,
-  "h2h_last_5_source": null,
-  "cricsheet_history_checked_at": "2026-12-20T17:24:44.261536+00:00",
-  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
-  "same_ground_last_5_status": "pending_verified_source_data",
-  "espncricinfo_direct_version": 12,
-  "sources": [
-    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
-    "https://www.windiescricket.com/fixtures/comp_id/9591/"
-  ],
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
-  "cricket_australia_venue_records_found": 78,
-  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
-  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "target_match": {
     "team_1": "West Indies Women",
     "team_2": "Pakistan Women",
@@ -7446,5 +7073,378 @@
     "match_centre_url": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
     "cricbuzz_match_id": "179465",
     "schedule_checked_at": "2026-12-20T16:52:36.475Z"
-  }
+  },
+  "report_delivery": {},
+  "team_last_5": {
+    "West Indies Women": [
+      {
+        "date": "2026-12-15",
+        "opponent": "Pakistan",
+        "score": "241/9 (50.0)",
+        "opponent_score": "244/5 (45.1)",
+        "result": "Lost",
+        "venue": "Windsor Park, Roseau",
+        "competition": "Pakistan Women tour of West Indies",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1564611"
+      },
+      {
+        "date": "2026-09-30",
+        "opponent": "Zimbabwe",
+        "score": "271/5 (50.0)",
+        "opponent_score": "180/10 (47.3)",
+        "result": "Won",
+        "venue": "Harare Sports Club",
+        "competition": "West Indies Women tour of Zimbabwe",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1554977"
+      },
+      {
+        "date": "2026-09-27",
+        "opponent": "Zimbabwe",
+        "score": "139/10 (39.3)",
+        "opponent_score": "140/6 (40.5)",
+        "result": "Lost",
+        "venue": "Harare Sports Club",
+        "competition": "West Indies Women tour of Zimbabwe",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1554976"
+      },
+      {
+        "date": "2026-09-24",
+        "opponent": "Zimbabwe",
+        "score": "299/6 (50.0)",
+        "opponent_score": "200/10 (43.3)",
+        "result": "Won",
+        "venue": "Harare Sports Club",
+        "competition": "West Indies Women tour of Zimbabwe",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1554975"
+      },
+      {
+        "date": "2026-07-15",
+        "opponent": "Ireland",
+        "score": "257/10 (50.0)",
+        "opponent_score": "193/10 (43.1)",
+        "result": "Won",
+        "venue": "Bready Cricket Club, Magheramason",
+        "competition": "West Indies Women tour of Ireland",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1528546"
+      }
+    ],
+    "Pakistan Women": [
+      {
+        "date": "2026-12-15",
+        "opponent": "West Indies",
+        "score": "244/5 (45.1)",
+        "opponent_score": "241/9 (50.0)",
+        "result": "Won",
+        "venue": "Windsor Park, Roseau",
+        "competition": "Pakistan Women tour of West Indies",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1564611"
+      },
+      {
+        "date": "2026-07-28",
+        "opponent": "Sri Lanka",
+        "score": "187/10 (40.0)",
+        "opponent_score": "191/2 (37.2)",
+        "result": "Lost",
+        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+        "competition": "Pakistan Women tour of Sri Lanka",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1540542"
+      },
+      {
+        "date": "2026-07-25",
+        "opponent": "Sri Lanka",
+        "score": "273/5 (50.0)",
+        "opponent_score": "275/2 (46.5)",
+        "result": "Lost",
+        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+        "competition": "Pakistan Women tour of Sri Lanka",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1540541"
+      },
+      {
+        "date": "2026-07-23",
+        "opponent": "Sri Lanka",
+        "score": "211/5 (43.0)",
+        "opponent_score": "210/9 (50.0)",
+        "result": "Won",
+        "venue": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+        "competition": "Pakistan Women tour of Sri Lanka",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1540540"
+      },
+      {
+        "date": "2026-05-09",
+        "opponent": "Zimbabwe",
+        "score": "225/1 (31.5)",
+        "opponent_score": "222/9 (50.0)",
+        "result": "Won",
+        "venue": "National Bank Cricket Arena, Karachi",
+        "competition": "Zimbabwe Women tour of Pakistan",
+        "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+        "match_id": "1534073"
+      }
+    ]
+  },
+  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
+  "venue_last_10_matches": [
+    {
+      "date": "2026-12-15",
+      "teams": "West Indies vs Pakistan",
+      "score": "241/9 (50.0) vs 244/5 (45.1)",
+      "result": "Pakistan won by 5 wickets",
+      "format": "ODI",
+      "competition": "Pakistan Women tour of West Indies",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1564611"
+    },
+    {
+      "date": "2026-12-12",
+      "teams": "Pakistan vs West Indies",
+      "score": "128/9 (20.0) vs 131/7 (18.0)",
+      "result": "West Indies won by 3 wickets",
+      "format": "T20",
+      "competition": "Pakistan Women tour of West Indies",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1564610"
+    },
+    {
+      "date": "2026-12-10",
+      "teams": "Pakistan vs West Indies",
+      "score": "176/8 (20.0) vs 173/10 (20.0)",
+      "result": "Pakistan won by 3 runs",
+      "format": "T20",
+      "competition": "Pakistan Women tour of West Indies",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1564609"
+    },
+    {
+      "date": "2026-12-08",
+      "teams": "Pakistan vs West Indies",
+      "score": "135/7 (20.0) vs 136/4 (17.1)",
+      "result": "West Indies won by 6 wickets",
+      "format": "T20",
+      "competition": "Pakistan Women tour of West Indies",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1564608"
+    },
+    {
+      "date": "2023-07-12",
+      "teams": "West Indies vs India",
+      "score": "130/10 (50.3) vs 421/5 (152.2)",
+      "result": "India won by 141 runs",
+      "format": "Test",
+      "competition": "India tour of West Indies",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1381212"
+    },
+    {
+      "date": "2022-07-03",
+      "teams": "West Indies vs Bangladesh",
+      "score": "193/5 (20.0) vs 158/6 (20.0)",
+      "result": "West Indies won by 35 runs",
+      "format": "T20",
+      "competition": "Bangladesh tour of West Indies",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1317150"
+    },
+    {
+      "date": "2017-05-10",
+      "teams": "West Indies vs Pakistan",
+      "score": "202/10 (96.0) vs 174/8 (57.0)",
+      "result": "Pakistan won by 101 runs",
+      "format": "Test",
+      "competition": "Pakistan in West Indies Test Series",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1077955"
+    },
+    {
+      "date": "2015-06-03",
+      "teams": "West Indies vs Australia",
+      "score": "216/10 (86.0) vs 47/1 (5.0)",
+      "result": "Australia won by 9 wickets",
+      "format": "Test",
+      "competition": "The Frank Worrell Trophy",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "810423"
+    },
+    {
+      "date": "2014-07-06",
+      "teams": "West Indies vs New Zealand",
+      "score": "165/6 (20.0) vs 126/10 (19.1)",
+      "result": "West Indies won by 39 runs",
+      "format": "T20",
+      "competition": "New Zealand in West Indies T20I Series",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "730285"
+    },
+    {
+      "date": "2014-07-05",
+      "teams": "West Indies vs New Zealand",
+      "score": "132/8 (18.0) vs 117/4 (15.0)",
+      "result": "New Zealand won by 12 runs",
+      "format": "T20",
+      "competition": "New Zealand in West Indies T20I Series",
+      "venue": "Windsor Park, Roseau",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "730283"
+    }
+  ],
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048,
+    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
+  },
+  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T17:25:48.510831+00:00",
+  "h2h_last_5_source": null,
+  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+  "ground_stats": {},
+  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
+  "cricket_australia_player_history_fixtures_checked": 120,
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "cricket_australia_h2h_failures": [],
+  "sections_refresh_source": {
+    "player_history": {
+      "checked_at": "2026-12-20T16:56:37.723315+00:00",
+      "fixtures_checked": 199,
+      "provider_version": 2,
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "scorecards_failed": 0,
+      "tours_source": null,
+      "primary": "Cricsheet match archives"
+    }
+  },
+  "squad_source": {
+    "status": "published_match_squads",
+    "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "note": "Fixture-specific published squad lists; not the official playing XI.",
+    "checked_at": "2026-12-20T17:25:38.751138+00:00",
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20"
+  },
+  "cricsheet_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
+  "cricket_australia_player_history_checked_at": "2026-12-20T17:25:48.444525+00:00",
+  "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
+  "selected_fixture": {
+    "source": "https://www.windiescricket.com/fixtures/comp_id/9591/",
+    "checked_at": "2026-12-20T16:52:36.479Z",
+    "source_urls": [
+      "https://www.windiescricket.com/fixtures/comp_id/9591/",
+      "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
+      "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026"
+    ],
+    "fixture_id": "wiw-pakw-odi-3-2026-12-20",
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20"
+  },
+  "h2h_last_5": [
+    {
+      "date": "2026-12-15",
+      "teams": "West Indies vs Pakistan",
+      "score": "241/9 (50.0) vs 244/5 (45.1)",
+      "result": "Pakistan won by 5 wickets",
+      "venue": "Windsor Park, Roseau",
+      "format": "ODI",
+      "competition": "Pakistan Women tour of West Indies",
+      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+      "match_id": "1564611"
+    },
+    {
+      "date": "2025-04-14",
+      "teams": "Pakistan vs West Indies",
+      "score": "191/10 (49.5) vs 126/10 (39.2)",
+      "result": "Pakistan won by 65 runs",
+      "venue": "Gaddafi Stadium, Lahore",
+      "format": "ODI",
+      "competition": "ICC Women's World Cup Qualifier",
+      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+      "match_id": "1477016"
+    },
+    {
+      "date": "2024-04-23",
+      "teams": "West Indies vs Pakistan",
+      "score": "278/6 (50.0) vs 190/10 (47.5)",
+      "result": "West Indies won by 88 runs",
+      "venue": "National Bank Cricket Arena, Karachi",
+      "format": "ODI",
+      "competition": "West Indies Women tour of Pakistan",
+      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+      "match_id": "1426083"
+    },
+    {
+      "date": "2024-04-21",
+      "teams": "Pakistan vs West Indies",
+      "score": "223/10 (48.5) vs 225/8 (50.0)",
+      "result": "West Indies won by 2 wickets",
+      "venue": "National Bank Cricket Arena, Karachi",
+      "format": "ODI",
+      "competition": "West Indies Women tour of Pakistan",
+      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+      "match_id": "1426082"
+    },
+    {
+      "date": "2024-04-18",
+      "teams": "West Indies vs Pakistan",
+      "score": "269/8 (50.0) vs 156/10 (35.5)",
+      "result": "West Indies won by 113 runs",
+      "venue": "National Bank Cricket Arena, Karachi",
+      "format": "ODI",
+      "competition": "West Indies Women tour of Pakistan",
+      "source": "https://cricsheet.org/downloads/odis_female_json.zip",
+      "match_id": "1426081"
+    }
+  ],
+  "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
+  "cricket_australia_h2h_scorecards_found": 21,
+  "official_playing_xi": {
+    "source": null,
+    "status": "unconfirmed",
+    "note": "Awaiting toss-confirmed playing XIs for this exact fixture.",
+    "announced_at": null,
+    "teams": {},
+    "target_match_key": "West Indies Women|Pakistan Women|2026-12-20"
+  },
+  "research_source_map": {},
+  "team_last_5_source": "https://cricsheet.org/downloads/odis_female_json.zip",
+  "sources": [
+    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
+    "https://www.windiescricket.com/fixtures/comp_id/9591/"
+  ],
+  "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
+  "cricket_australia_team_form_errors": [],
+  "cricsheet_history_version": 9,
+  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00"
 }
