@@ -224,7 +224,7 @@ def main():
     }
     DATA.parent.mkdir(parents=True, exist_ok=True)
     temporary = DATA.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temporary.replace(DATA)
     print("Selected next future fixture: " + selected["team_1"] + " v " + selected["team_2"])
     print("Start: " + selected["date"] + " " + selected["time"] + " (" + selected["start_utc"] + ")")
