@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
-import os
 import re
 from pathlib import Path
 
@@ -20,30 +19,9 @@ def venue_match_key(record):
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-    from xi_validation import validate_official_xi
-    match=data.get("target_match") or {}
-    try:
-        now = datetime.now(ZoneInfo("Asia/Kolkata"))
-        kickoff_text = str(match.get("time") or "").strip().split()[0]
-        kickoff = datetime.strptime(str(match.get("date") or "") + " " + kickoff_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
-    except (ValueError, IndexError):
-        raise SystemExit("Report blocked: fixture date/time cannot be verified.")
-    if now >= kickoff:
-        live_refresh = os.getenv("ALLOW_LIVE_REFRESH", "").casefold() == "true"
-        key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-        receipts = [data.get("image_delivery") or {}, data.get("image_preview_delivery") or {}]
-        existing_page = any(
-            receipt.get("target_match_key") == key
-            and bool(receipt.get("sent_at"))
-            and isinstance(receipt.get("telegram_message_id"), int)
-            and not isinstance(receipt.get("telegram_message_id"), bool)
-            and receipt.get("telegram_message_id") > 0
-            for receipt in receipts
-        )
-        if not live_refresh or not existing_page:
-            raise SystemExit("Report blocked: kickoff has passed; live refresh requires an existing Telegram page for this exact fixture.")
+    # Research completeness is independent of delivery timing. A completed
+    # scorecard/XI can be validated after kickoff; the Telegram delivery gate
+    # separately decides whether to create a new page or edit an existing one.
     xi_verified, xi_reason = validate_official_xi(data)
     if not xi_verified:
         raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
