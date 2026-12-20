@@ -22,7 +22,11 @@ def norm(value):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).split())
 
 def norm_team(value):
-    return norm(re.sub(r"\s+(?:men|women)$", "", str(value or ""), flags=re.I))
+    value = str(value or "").strip()
+    # Men is the default/unsuffixed CA team label; Women must remain distinct.
+    if re.search(r"\s+women$", value, flags=re.I):
+        return norm(value)
+    return norm(re.sub(r"\s+men$", "", value, flags=re.I))
 
 def get_json(path, params=None):
     query = dict(params or {})
