@@ -278,7 +278,10 @@ jobs:
           data_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           print("Telegram confirmed delivery of the completed Excel report.")
           PY
-      - name: Commit confirmed dismissal state
+      - name: Delete active fixture data after verified completion
+        if: steps.match.outputs.skip != 'true'
+        run: python scripts/cleanup_completed_match.py
+      - name: Commit confirmed dismissal state and completion cleanup
         if: steps.match.outputs.skip != 'true'
         run: |
           if ! git diff --quiet -- data/research.json; then
@@ -286,7 +289,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/research.json
             git commit -m "Update official XI and live dismissal state"
-            git push origin HEAD:refs/heads/fix/fail-closed-xi-delivery
+            git push origin HEAD:refs/heads/main
           fi
       - name: Upload current comparison workbook
         if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
