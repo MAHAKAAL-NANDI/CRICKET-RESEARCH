@@ -56,7 +56,7 @@ def player_query(name,bc,mc,date):
     ex="COALESCE("+ref("b",extras)+",0)" if extras else "0"
     by="COALESCE("+ref("b",byes)+",0)" if byes else "0"
     leg="COALESCE("+ref("b",lb)+",0)" if lb else "0"
-    bound="1" if not nbnd else "CASE WHEN COALESCE("+ref("b",nbnd)+",0)=0 THEN 1 ELSE 0 END"
+    bound="1" if not nbnd else "CASE WHEN COALESCE(CAST("+ref("b",nbnd)+" AS VARCHAR),'false') IN ('true','1') THEN 0 ELSE 1 END"
     credited=("CASE WHEN "+bbowl+"="+p+" AND LOWER(COALESCE("+ref("b",wt)+",'')) IN ('bowled','caught','caught and bowled','lbw','stumped','hit wicket') THEN 1 ELSE 0 END") if wt else "0"
     filters=[ref("m",dt)+" < "+lit(date)]
     if mt: filters.append("UPPER(COALESCE("+ref("m",mt)+",''))='ODI'")
@@ -70,7 +70,7 @@ def player_query(name,bc,mc,date):
       "SUM(CASE WHEN "+bstr+"="+p+" AND COALESCE("+br+",0)=4 THEN "+bound+" ELSE 0 END) AS fours",
       "SUM(CASE WHEN "+bstr+"="+p+" AND COALESCE("+br+",0)=6 THEN "+bound+" ELSE 0 END) AS sixes",
       "SUM(CASE WHEN "+bbowl+"="+p+" AND "+wide+"=0 AND "+no_ball+"=0 THEN 1 ELSE 0 END) AS legal_balls",
-      "SUM(CASE WHEN "+bbowl+"="+p+" THEN GREATEST(COALESCE("+br+",0)+"+ex+"-"+by+"-"+leg+",0) ELSE 0 END) AS bowl_runs",
+      "SUM(CASE WHEN "+bbowl+"="+p+" THEN COALESCE("+br+",0)+"+ex+"-"+by+"-"+leg+" ELSE 0 END) AS bowl_runs",
       "SUM("+credited+") AS wickets"]
     group=[ref("m",x) for x in [mid,dt,t1,t2] if x]+[ref("m",x) for x in [venue,event,winner] if x]
     sql="SELECT "+", ".join(sel)+" FROM "+qi("ball_by_ball_odi_women")+" b JOIN "+qi("match_info_odi_women")+" m ON "+ref("b",bid)+"="+ref("m",mid)+" WHERE ("+bstr+"="+p+" OR "+bbowl+"="+p+") AND "+" AND ".join(filters)+" GROUP BY "+", ".join(group)+" ORDER BY date DESC LIMIT 10"
