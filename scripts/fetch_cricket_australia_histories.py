@@ -51,6 +51,8 @@ def integer(v):
 
 def batting(row, player_names):
     row=dict(row or {}); player=player_names.get(str(row.get("playerId") or ""),"")
+    if str(first(row,["dismissalText","dismissal","howOut"]) or "").casefold().strip() in ("yet to bat","did not bat","dnb"):
+        return None,None
     runs=integer(first(row,["runsScored","runs","score"]))
     if not player or runs is None: return None,None
     return player,{"runs":runs,"balls":integer(first(row,["ballsFaced","balls"])),"fours":integer(first(row,["foursScored","fours"])) or 0,"sixes":integer(first(row,["sixesScored","sixes"])) or 0,"strike_rate":first(row,["strikeRate","strike_rate","sr"]),"dismissal":str(first(row,["dismissalText","dismissal","howOut"]) or "")}
