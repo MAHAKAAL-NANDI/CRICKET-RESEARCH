@@ -252,7 +252,9 @@ def main():
                     pid=row.get("playerId")
                     if pid is not None:
                         player_ids.add(str(pid))
-        if player_ids:
+        # Completed scorecards normally already embed the full participant
+        # roster. Only make the extra roster request when that data is absent.
+        if player_ids and not card.get("players"):
             roster=get("/players",{"playerIds":",".join(sorted(player_ids))})[0]
             card["players"]=roster.get("players") or []
         return f,card
