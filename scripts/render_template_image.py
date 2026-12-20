@@ -52,9 +52,9 @@ if dismissal_snapshot_fresh:
         print(f"Live active list: removed {before-len(team['players'])} confirmed dismissed player(s) for {team.get('name')}.")
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
-# Render at 2x native resolution for crisp Telegram zoom and A3 printing.
-SCALE=2
-im=Image.new("RGB",(W*SCALE,H*SCALE),"#eef4f9"); d=ImageDraw.Draw(im)
+# Render at the exact shared report dimensions; validator and output use this same contract.
+SCALE=1
+im=Image.new("RGB",(W,H),"#eef4f9"); d=ImageDraw.Draw(im)
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY="#102e55"; TEAL="#1681a8"; GREEN="#16a085"; RED="#e65353"; WHITE="#ffffff"; INK="#172b43"; EDGE="#b8cbd9"; PALE="#f4f8fc"; LIGHT="#e6eef6"
 def font(n,b=False):
@@ -275,8 +275,7 @@ h2h();form();venue();ground()
 players(A,RX,256,350,NAVY)
 players(B,RX,622,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
-# The approved Telegram validator requires exactly 1254x1254 pixels.
-# Render at 2x first for sharp text, then downsample once to that contract.
+# Fail-safe resize if a future drawing path changes the canvas size.
 if im.size != (REPORT_WIDTH, REPORT_HEIGHT):
     im=im.resize((REPORT_WIDTH, REPORT_HEIGHT),Image.Resampling.LANCZOS)
 im.save(out,optimize=True)
