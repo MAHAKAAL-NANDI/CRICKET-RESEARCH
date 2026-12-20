@@ -12,6 +12,8 @@ class ManualILT20FixtureTests(unittest.TestCase):
         self.assertEqual(selected["start_utc"], "2026-12-20T14:30:00Z")
         self.assertEqual(len(selected["ilt20_roster_urls"]), 2)
         self.assertTrue(all(url.startswith("https://www.ilt20.ae/team/") for url in selected["ilt20_roster_urls"]))
+        self.assertEqual(selected["ilt20_squad_source_url"],
+                         "https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight")
 
 if __name__ == "__main__":
     unittest.main()
