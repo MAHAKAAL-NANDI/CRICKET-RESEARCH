@@ -49,6 +49,15 @@ class FetchMatchSquadsContractTests(unittest.TestCase):
                          ["Tim David", "Ben McDermott", "Adam Zampa"])
         self.assertEqual(saved["official_playing_xi"]["status"], "unconfirmed")
 
+    def test_second_squad_stops_before_repeated_first_team_squad_block(self):
+        text = (
+            "Squads: Team A Squad: A1, A2, A3 "
+            "Team B Squad: B1, B2, B3 "
+            "Team A Squad: A1, A2, A3"
+        )
+        squads = MODULE.parse_squads(text, ["Team A", "Team B"])
+        self.assertEqual(squads, [["A1", "A2", "A3"], ["B1", "B2", "B3"]])
+
     def test_missing_published_squads_fails_closed(self):
         with self.assertRaises(RuntimeError):
             MODULE.parse_squads("Match starts at Dec 21, 08:15 GMT", ["Team A", "Team B"])
