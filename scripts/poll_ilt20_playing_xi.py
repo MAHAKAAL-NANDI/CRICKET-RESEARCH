@@ -42,9 +42,7 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
 
 def norm_team(value):
-    value=str(value or "").strip()
-    if re.search(r"\\s+women$",value,flags=re.I): return norm(value)
-    return norm(re.sub(r"\\s+men$","",value,flags=re.I))
+    return norm(value)
 
 def walk(obj):
     if isinstance(obj,dict):
@@ -149,7 +147,7 @@ def collect_official_xi(payload, fixture_id, expected):
     if not selected: return None
     toss=any(fixture.get(k) for k in ("tossResult","tossDecision","tossWinner","toss"))
     if not toss: return None
-    announced=announced_time(fixture)
+    announced=announced_time(payload)
     if not announced or not valid_announcement_timestamp(announced): return None
     return selected,announced
 
