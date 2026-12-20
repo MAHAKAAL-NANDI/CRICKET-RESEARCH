@@ -22,6 +22,7 @@ class OfficialXIValidationTests(unittest.TestCase):
     def test_accepts_first_party_host_and_rejects_secondary_score_sites(self):
         self.assertTrue(valid_source_url("https://www.cricket.com.au/matches/example"))
         self.assertTrue(valid_source_url("https://www.icc-cricket.com/news/example"))
+        self.assertTrue(valid_source_url("https://www.ilt20.ae/match-center/season5/55507/example"))
         self.assertFalse(valid_source_url("https://www.cricbuzz.com/match"))
         self.assertFalse(valid_source_url("https://www.espncricinfo.com/series"))
 
