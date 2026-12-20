@@ -173,14 +173,11 @@ def main():
         for record in records[:5]:
             if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
                 raise SystemExit(f"Report blocked: incomplete overall-form record for {team.get('name')}.")
-    same_by_team=same.get("by_team") or {}
-    for team in teams:
-        records=same_by_team.get(team.get("name"),[]) or []
-        if len(records)<5:
-            raise SystemExit(f"Report blocked: {team.get('name')} same-ground panel has {len(records)}/5 matches.")
-        for record in records[:5]:
-            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
-                raise SystemExit(f"Report blocked: incomplete same-ground record for {team.get('name')}.")
+    # This panel is the five latest matches at this venue overall, not five
+    # appearances by each finalist (which may not have five there).
+    for record in (same.get("matches") or [])[:5]:
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")):
+            raise SystemExit("Report blocked: incomplete same-ground venue match record.")
     for record in h2h[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","source")):
             raise SystemExit("Report blocked: incomplete head-to-head record.")

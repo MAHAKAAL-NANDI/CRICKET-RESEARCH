@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Validate a clearly labelled squad/roster preview; never treat it as official XI."""
 import json
+import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -15,6 +18,23 @@ def main():
     match = data.get("target_match") or {}
     expected = [str(match.get("team_1") or ""), str(match.get("team_2") or "")]
     key = "|".join(expected + [str(match.get("date") or "")])
+    # A roster preview is a pre-match product. After kickoff, only an explicitly
+    # requested in-place refresh of an already delivered page may proceed.
+    try:
+        time_text = str(match.get("time") or "").strip().split()[0]
+        kickoff = datetime.strptime(str(match.get("date") or "") + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    except (ValueError, IndexError):
+        raise SystemExit("Squad preview blocked: fixture date/time cannot be verified.")
+    if datetime.now(ZoneInfo("Asia/Kolkata")) >= kickoff:
+        receipts = (data.get("image_preview_delivery") or {}, data.get("image_delivery") or {})
+        existing_page = any(
+            receipt.get("target_match_key") == key and bool(receipt.get("sent_at"))
+            and isinstance(receipt.get("telegram_message_id"), int)
+            and not isinstance(receipt.get("telegram_message_id"), bool)
+            and receipt.get("telegram_message_id") > 0 for receipt in receipts
+        )
+        if os.getenv("ALLOW_LIVE_REFRESH", "").casefold() != "true" or not existing_page:
+            raise SystemExit("Squad preview blocked: kickoff has passed; only an explicitly requested refresh of this fixture's existing Telegram page is allowed.")
     squad = data.get("squad_source") or {}
     status = str(squad.get("status") or "")
     source = str(squad.get("source") or "")

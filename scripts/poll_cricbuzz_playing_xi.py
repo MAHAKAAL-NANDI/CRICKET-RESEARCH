@@ -108,12 +108,24 @@ def main():
     set_confirmed_output(False)
     data=json.loads(DATA.read_text(encoding="utf-8"))
     match=data.get("target_match") or {}
+    expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
+    key="|".join(expected+[str(match.get("date") or "")])
+    # Never carry an XI record across fixtures. Clear stale names/provenance
+    # before any early return (including a missing Cricbuzz match ID).
+    prior_xi=data.get("official_playing_xi") or {}
+    if prior_xi.get("target_match_key") != key:
+        data["official_playing_xi"]={
+            "status":"unconfirmed","target_match_key":key,"source":None,
+            "announced_at":None,"teams":{},
+            "retrieval_provider":"Awaiting independently verified official XI",
+            "note":"Previous fixture XI discarded because its fixture key did not match the active target."
+        }
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        print("Discarded stale official-XI data from a different fixture.")
     match_id=str(match.get("cricbuzz_match_id") or os.getenv("CRICBUZZ_MATCH_ID","")).strip()
     if not re.fullmatch(r"\d{4,}",match_id):
         print("No Cricbuzz match ID for this fixture; retaining full published squads.")
         return 0
-    expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
-    key="|".join(expected+[str(match.get("date") or "")])
     teams_url=f"{BASE}/{match_id}/teams"
     info_url=f"{BASE}/{match_id}"
     try:
