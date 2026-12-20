@@ -26,6 +26,8 @@ def main():
     xi_verified, xi_reason = validate_official_xi(data)
     if not xi_verified:
         raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
+    target_format=str((data.get("target_match") or {}).get("format") or "T20").upper()
+    accepted_formats={"ODI","WODI"} if target_format in {"ODI","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
     xi=data.get("official_playing_xi") or {}
     xi_teams=xi.get("teams") or {}
     teams=data.get("teams",[])
@@ -72,8 +74,8 @@ def main():
                 source=record.get("source_url") or record.get("source")
                 if not match_id or not record.get("date") or not source or not str(source).startswith("https://"):
                     raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
-                if record_format not in ("T20","T20I"):
-                    raise SystemExit(f"Report blocked: {player['name']} match {match_id} is not explicitly identified as T20/T20I.")
+                if record_format not in accepted_formats:
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" is "+(record_format or "unlabelled")+", not an accepted "+target_format+" record.")
                 if match_id in seen_ids:
                     raise SystemExit(f"Report blocked: {player['name']} has duplicate match ID {match_id}.")
                 seen_ids.add(match_id)
