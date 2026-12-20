@@ -23,6 +23,7 @@ on:
       - "scripts/validate_research_ready.py"
       - "scripts/validate_squad_preview.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
+      - "scripts/poll_cricket_australia_playing_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
       - "scripts/fetch_tigzig_odi_histories.py"
@@ -84,6 +85,8 @@ jobs:
           # The collector clears stale squad/XI records when its fixture-scoped
           # source does not match. Never describe that behavior as retaining data.
 
+      - name: Poll official Cricket Australia match-centre for playing XI
+        run: python scripts/poll_cricket_australia_playing_xi.py
       - name: Poll match-centre for toss-confirmed playing XI
         id: playing_xi
         env:
