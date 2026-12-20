@@ -282,6 +282,12 @@ def main():
             ("Average powerplay runs", ground_stats.get("t20_phase_average_runs", {}).get("powerplay")),
             ("Average middle-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("middle")),
             ("Average death-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("death")),
+            ("Last 10 average first innings", ground_stats.get("venue_last_10", {}).get("average_first_innings")),
+            ("Last 10 average second innings", ground_stats.get("venue_last_10", {}).get("average_second_innings")),
+            ("Last 10 highest innings", ground_stats.get("venue_last_10", {}).get("highest_innings_score")),
+            ("Last 10 lowest innings", ground_stats.get("venue_last_10", {}).get("lowest_innings_score")),
+            ("Last 10 highest successful chase", ground_stats.get("venue_last_10", {}).get("highest_successful_chase")),
+            ("Last 10 lowest successful defence", ground_stats.get("venue_last_10", {}).get("lowest_successful_defence")),
         ]
         for label, value in stats_rows:
             ws.cell(row, 1, label)
