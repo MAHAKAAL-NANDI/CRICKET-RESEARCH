@@ -106,6 +106,35 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertEqual(hayley["recent_matches"], [{"match_id": "old-1"}])
         self.assertEqual(hayley["cricsheet_canonical_name"], "H Matthews")
 
+    def test_confirmed_xi_replaces_full_squad_on_subsequent_refresh(self):
+        key = "West Indies Women|Pakistan Women|2026-12-20"
+        xi = {team: players[:11] for team, players in squads.SQUADS.items()}
+        data = {
+            "target_match": {
+                "team_1": "West Indies Women", "team_2": "Pakistan Women",
+                "date": "2026-12-20", "format": "ODI",
+            },
+            "squad_source": {"fixture_key": key},
+            "official_playing_xi": {
+                "status": "confirmed", "target_match_key": key,
+                "source": "https://www.windiescricket.com/official-match-centre",
+                "teams": xi,
+            },
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "research.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            original = squads.DATA
+            squads.DATA = path
+            try:
+                squads.main()
+                updated = json.loads(path.read_text(encoding="utf-8"))
+            finally:
+                squads.DATA = original
+        self.assertEqual([len(team["players"]) for team in updated["teams"]], [11, 11])
+        self.assertEqual(updated["squad_source"]["status"], "official_playing_xi")
+        self.assertEqual(updated["teams"][0]["players"][0]["name"], xi["West Indies Women"][0])
+
     def test_squad_refresh_clears_histories_for_a_different_fixture(self):
         data = {
             "target_match": {
