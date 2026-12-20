@@ -189,27 +189,45 @@ def main():
         for p in team.get("players",[]):
             if p.get("name"): wanted[norm(p["name"])]=p["name"]; players[norm(p["name"])]=p
     if not wanted: raise SystemExit("No squad players.")
-    # Discover current BBL competition IDs from the fixtures feed; use the
-    # official Cricket Australia series ID for the prior BBL season.
-    feed,feed_url=get("/fixtures",{"year":int(target_date[:4]),"isCompleted":"true","limit":500})
-    current_ids=set()
-    for f in feed.get("fixtures") or []:
-        tour=str((f.get("tour") or {}).get("name") or "")
-        game=str(f.get("gameType") or "").casefold()
-        if "t20 domestic" in game and "women" not in tour.casefold() and "hundred" not in tour.casefold() and f.get("competitionId"):
-            current_ids.add(str(f["competitionId"]))
-    historic_ids={2026:["3185"],2027:["4691"]}
-    comp_ids=sorted(current_ids | set(historic_ids.get(int(target_date[:4]),[])))
-    if not comp_ids: raise SystemExit("Cricket Australia fixtures feed did not expose a men's Big Bash competition ID.")
+    # Discover every BBL season available from the official team fixture feeds.
+    target_card,_=get("/views/scorecard",{"fixtureId":target.get("cricket_australia_fixture_id")})
+    target_fixture=target_card.get("fixture") or {}
+    target_ids=[
+        str(target.get("home_team_id") or (target_card.get("homeTeam") or {}).get("id") or target_fixture.get("homeTeamId") or ""),
+        str(target.get("away_team_id") or (target_card.get("awayTeam") or {}).get("id") or target_fixture.get("awayTeamId") or ""),
+    ]
+    if not all(target_ids) or len(set(target_ids))!=2:
+        raise SystemExit("Official target fixture has no verified home/away team IDs.")
+    comp_ids=set()
+    team_feed_urls=[]
+    for team_id in target_ids:
+        team_feed,team_feed_url=get("/fixtures",{"teamId":team_id,"isCompleted":"true","limit":500})
+        team_feed_urls.append(team_feed_url)
+        for row in team_feed.get("fixtures") or []:
+            tour=str((row.get("tour") or {}).get("name") or "")
+            game=str(row.get("gameType") or "").casefold()
+            if "big bash" in tour.casefold() and "women" not in tour.casefold() and "t20" in game and row.get("competitionId"):
+                comp_ids.add(str(row["competitionId"]))
+    if not comp_ids:
+        feed,feed_url=get("/fixtures",{"year":int(target_date[:4]),"isCompleted":"true","limit":500})
+        for row in feed.get("fixtures") or []:
+            tour=str((row.get("tour") or {}).get("name") or "")
+            game=str(row.get("gameType") or "").casefold()
+            if "big bash" in tour.casefold() and "women" not in tour.casefold() and "t20" in game and row.get("competitionId"):
+                comp_ids.add(str(row["competitionId"]))
+        team_feed_urls=[feed_url]
+    comp_ids=sorted(comp_ids)
+    if not comp_ids: raise SystemExit("Cricket Australia team feeds did not expose historical men's Big Bash competition IDs.")
     fixtures={}
     for comp_id in comp_ids:
         payload,_=get("/fixtures",{"competitionId":comp_id,"isCompleted":"true","limit":500})
-        for f in payload.get("fixtures") or []:
-            fid=str(f.get("id") or ""); day=date_of(f)
-            tour=str((f.get("tour") or {}).get("name") or "")
-            fmt=str(f.get("gameType") or "")
-            if fid and day and day<target_date and "women" not in tour.casefold() and "hundred" not in tour.casefold() and "t20" in fmt.casefold():
-                fixtures[fid]=f
+        for row in payload.get("fixtures") or []:
+            fid=str(row.get("id") or ""); day=date_of(row)
+            tour=str((row.get("tour") or {}).get("name") or "")
+            fmt=str(row.get("gameType") or "")
+            if fid and day and day<target_date and row.get("isCompleted") is True and "women" not in tour.casefold() and "big bash" in tour.casefold() and "t20" in fmt.casefold():
+                fixtures[fid]=row
+    fixtures=dict(sorted(fixtures.items(),key=lambda item:str(item[1].get("startDateTime") or ""),reverse=True)[:250])
     if not fixtures: raise SystemExit("No completed men's Big Bash scorecards before target date.")
     found={k:[] for k in wanted}; failures=[]
     def fetch(f):
