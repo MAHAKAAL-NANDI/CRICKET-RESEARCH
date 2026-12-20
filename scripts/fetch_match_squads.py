@@ -43,8 +43,23 @@ SQUADS={
 def main():
  data=json.loads(DATA.read_text(encoding="utf-8")); match=data.get("target_match") or {}
  expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
+ fixture_key="|".join(expected+[str(match.get("date") or "")])
  if expected != ["South Africa Women","India Women"] or str(match.get("date") or "")!="2026-12-19" or str(match.get("format") or "").upper() not in {"ODI","WODI"}:
-  raise SystemExit("Fixture-specific women's ODI squad data mismatch; refusing to populate.")
+  # Critical fail-safe: the hardcoded squad feed is fixture-scoped. Never leave
+  # yesterday's/another fixture's names in research.json where downstream preview
+  # renderers could mistake them for this target. Clear stale squad/XI records.
+  data["teams"]=[]
+  prior_xi=data.get("official_playing_xi") or {}
+  if prior_xi.get("target_match_key") != fixture_key:
+   data.pop("official_playing_xi",None)
+  data["squad_source"]={
+   "source":SOURCE,"status":"unavailable_for_target_fixture",
+   "fixture_key":fixture_key,"checked_at":datetime.now(timezone.utc).isoformat(),
+   "note":"This collector's static squad dataset belongs only to SA-W vs IND-W on 2026-12-19. Stale squad names were cleared; no unsupported roster will be used."
+  }
+  DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+  print("No sourced squad dataset for target fixture; cleared stale roster and retained fail-closed delivery.")
+  return 0
  teams=[]
  for name in expected:
   if name not in SQUADS: raise SystemExit("No sourced squad list for "+name)
