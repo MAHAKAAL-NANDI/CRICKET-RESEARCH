@@ -205,10 +205,12 @@ jobs:
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
       - name: Fill player histories from Cricsheet archives
+        timeout-minutes: 3
         if: steps.refresh.outputs.refresh == 'true'
         continue-on-error: true
         run: python scripts/fetch_cricsheet_histories.py
       - name: Fill both teams' last-five overall form from Cricsheet
+        timeout-minutes: 3
         if: steps.refresh.outputs.refresh == 'true'
         run: |
           if ! python scripts/fetch_team_last_5_cricsheet.py; then
@@ -221,6 +223,7 @@ jobs:
             echo "::warning::TigZig player-history supplement unavailable; strict readiness gate remains active."
           fi
       - name: Supplement player histories from official Cricket Australia scorecards
+        continue-on-error: true
         timeout-minutes: 6
         if: steps.refresh.outputs.refresh == 'true'
         run: |
@@ -243,6 +246,8 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_cricket_australia_venue.py
       - name: Supplement exact-ground last ten from FenStats
+        continue-on-error: true
+        timeout-minutes: 2
         if: steps.refresh.outputs.refresh == 'true'
         run: |
           if ! python scripts/fetch_fenstats_venue.py; then
