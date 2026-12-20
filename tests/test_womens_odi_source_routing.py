@@ -118,6 +118,7 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
             "official_playing_xi": {
                 "status": "confirmed", "target_match_key": key,
                 "source": "https://www.windiescricket.com/official-match-centre",
+                "announced_at": "2026-12-20T17:00:00Z",
                 "teams": xi,
             },
         }
