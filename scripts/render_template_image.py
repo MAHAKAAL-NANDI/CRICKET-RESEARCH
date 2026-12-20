@@ -277,7 +277,7 @@ players(B,RX,622,346,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 # The approved Telegram validator requires exactly 1254x1254 pixels.
 # Render at 2x first for sharp text, then downsample once to that contract.
-if im.size != (1254,1254):
-    im=im.resize((1254,1254),Image.Resampling.LANCZOS)
+if im.size != (REPORT_WIDTH, REPORT_HEIGHT):
+    im=im.resize((REPORT_WIDTH, REPORT_HEIGHT),Image.Resampling.LANCZOS)
 im.save(out,optimize=True)
-print(f"Rendered reference-layout PNG {out} ({im.width}x{im.height}, validated target).")
+print(f"Rendered reference-layout PNG {out} ({im.width}x{im.height}, shared report specification).")
