@@ -133,15 +133,16 @@ def merge(player,incoming):
 
 def annotate_coverage(data, checked_at):
     checked_sources=[]
-    if data.get("cricsheet_history_version") is not None:
+    if int(data.get("cricsheet_archives_checked") or 0) > 0:
         checked_sources.append("Cricsheet T20 archive")
-    if data.get("cricket_australia_player_history_version") is not None:
+    refresh=(data.get("sections_refresh_source") or {}).get("player_history") or {}
+    if int(refresh.get("fixtures_checked") or 0) > 0:
         checked_sources.append("Cricket Australia official scorecards")
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
             count=min(10,len(player.get("recent_matches") or []))
             player["history_target_records"]=10
-            player["history_required_records"]=count
+            player["history_required_records"]=max(1,count)
             player["history_verified_records"]=count
             player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
             player["history_checked_at"]=checked_at
@@ -154,7 +155,7 @@ def main():
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
-    if data.get("cricket_australia_player_history_version")==2 and last_key==target_key and last_check:
+    if data.get("cricket_australia_player_history_version")==3 and last_key==target_key and last_check:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
@@ -193,7 +194,20 @@ def main():
                 fixtures[fid]=f
     if not fixtures: raise SystemExit("No completed men's Big Bash scorecards before target date.")
     found={k:[] for k in wanted}; failures=[]
-    def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
+    def fetch(f):
+        card=get("/views/scorecard",{"fixtureId":f.get("id")})[0]
+        detail=card.get("fixture") or {}
+        player_ids=set()
+        for inning in detail.get("innings") or []:
+            for group in ("batsmen","bowlers"):
+                for row in inning.get(group) or []:
+                    pid=row.get("playerId")
+                    if pid is not None:
+                        player_ids.add(str(pid))
+        if player_ids:
+            roster=get("/players",{"playerIds":",".join(sorted(player_ids))})[0]
+            card["players"]=roster.get("players") or []
+        return f,card
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs={pool.submit(fetch,f):f for f in fixtures.values()}
         for future in as_completed(jobs):
@@ -206,7 +220,7 @@ def main():
         merge(p,sorted(found[k],key=lambda r:r.get("date") or "",reverse=True))
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
     checked=datetime.now(timezone.utc).isoformat()
-    data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=2; data["cricket_australia_player_history_target_key"]=target_key
+    data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=3; data["cricket_australia_player_history_target_key"]=target_key
     annotate_coverage(data,checked)
     data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":2}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
