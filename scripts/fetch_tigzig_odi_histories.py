@@ -32,9 +32,9 @@ def query(sql):
         raise RuntimeError("TigZig SQL returned invalid, truncated, or failed data.")
     return result
 def cols(table):
-    # ODI tables are served from TigZig PostgreSQL, where DuckDB DESCRIBE is invalid.
-    # A zero-row SELECT returns the column names without scanning match data.
-    return [str(name) for name in query("SELECT * FROM "+qi(table)+" LIMIT 0").get("columns",[]) if name]
+    # Read one row to obtain the published column list. LIMIT 0 is rejected
+    # by the hosted SQL guard on some engine versions despite being valid SQL.
+    return [str(name) for name in query("SELECT * FROM "+qi(table)+" LIMIT 1").get("columns",[]) if name]
 def pick(candidates, available, required=True):
     bylow={x.casefold():x for x in available}
     for x in candidates:
