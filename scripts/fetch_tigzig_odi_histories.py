@@ -14,7 +14,11 @@ def qi(v): return '"' + str(v).replace('"','""') + '"'
 def lit(v): return "'" + str(v).replace("'","''") + "'"
 def query(sql):
     req=urllib.request.Request(API,data=json.dumps({"sql":sql,"format":"json"}).encode(),headers={"Content-Type":"application/json","User-Agent":"NandiCricketResearch/1.0"},method="POST")
-    with urllib.request.urlopen(req,timeout=45) as r: result=json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req,timeout=45) as r: result=json.loads(r.read().decode())
+    except urllib.error.HTTPError as exc:
+        body=exc.read(2000).decode("utf-8","replace").replace("\\n"," ")
+        raise RuntimeError(f"TigZig HTTP {exc.code}: {body}") from exc
     if not isinstance(result,dict) or result.get("truncated") or result.get("format")!="json" or result.get("error"):
         raise RuntimeError("TigZig SQL returned invalid, truncated, or failed data.")
     return result
