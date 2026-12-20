@@ -49,7 +49,7 @@ def parse_match(payload):
         result=winner+" won"+margin
     else:
         result=str(outcome.get("result") or "No result")
-    event=(info.get("event") or {}).get("name") or "Cricsheet T20"
+    event=(info.get("event") or {}).get("name") or "Cricsheet " + TARGET_FORMAT
     venue=str(info.get("venue") or "")
     return {"date":date,"teams":sides,"scores":scores,"winner":winner,"result":result,"competition":event,"venue":venue}
 
@@ -101,7 +101,7 @@ def main():
             team_last_5 = {}
             data["team_last_5"] = team_last_5
         team_last_5[team]=list(unique.values())[:5]
-        print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed T20 matches')
+        print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed {TARGET_FORMAT} matches')
     data["team_last_5_source"]="Cricsheet all_json.zip target format/gender archives"
     data["team_last_5_checked_at"]=datetime.now(timezone.utc).isoformat()
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
