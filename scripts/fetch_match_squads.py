@@ -72,6 +72,45 @@ def _parse_team_squad(article_html, team_name):
 def _source_label(team_name):
     return re.sub(r"\s+(?:Men|Women)$", "", str(team_name or ""), flags=re.I).strip()
 
+def _player_key(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+
+def merge_squad_players(previous_team, published_names, source):
+    """Keep researched player records when the same player remains in the squad."""
+    previous = {}
+    for player in (previous_team or {}).get("players", []):
+        key = _player_key(player.get("name"))
+        if key:
+            previous[key] = player
+    merged = []
+    for name in published_names:
+        old = previous.get(_player_key(name), {})
+        record = dict(old)
+        record["name"] = name
+        record["role"] = old.get("role") or "Unspecified"
+        record["recent_matches"] = list(old.get("recent_matches") or [])
+        record["history_required_records"] = old.get("history_required_records", 10)
+        record["squad_source"] = source
+        merged.append(record)
+    return merged
+
+def official_xi_for_fixture(data, fixture_key, team_names):
+    """Return XI only when both exact-fixture teams have separately verified 11s."""
+    xi = data.get("official_playing_xi") or {}
+    if xi.get("status") != "confirmed" or xi.get("target_match_key") != fixture_key:
+        return None
+    source_teams = xi.get("teams") or {}
+    selected = {}
+    for team_name in team_names:
+        names = source_teams.get(team_name)
+        if not isinstance(names, list):
+            return None
+        clean = [str(name).strip() for name in names if str(name).strip()]
+        if len(clean) != 11 or len({_player_key(name) for name in clean}) != 11:
+            return None
+        selected[team_name] = clean
+    return selected
+
 def _find_official_preview(match_url, team_a, team_b):
     if not match_url.startswith("https://www.cricket.com.au/matches/CA:"):
         raise RuntimeError("Target fixture has no official Cricket Australia match-centre URL.")
@@ -125,26 +164,40 @@ def main():
             raise RuntimeError("Target fixture team identity is incomplete.")
         match_url = str(match.get("cricket_australia_match_url") or "")
         source, players_a, players_b = _find_official_preview(match_url, expected[0], expected[1])
+        previous_teams = {
+            str(team.get("name") or "").casefold(): team
+            for team in data.get("teams", []) if isinstance(team, dict)
+        }
+        published = {expected[0]: players_a, expected[1]: players_b}
+        active_xi = official_xi_for_fixture(data, fixture_key, expected)
         teams = []
-        for name, players in ((expected[0], players_a), (expected[1], players_b)):
+        for name in expected:
+            active_names = active_xi[name] if active_xi else published[name]
+            previous_team = previous_teams.get(name.casefold())
             teams.append({
                 "name": name,
-                "players": [
-                    {"name": player, "role": "Unspecified", "recent_matches": [],
-                     "history_required_records": 10, "squad_source": source}
-                    for player in players
-                ],
+                "players": merge_squad_players(previous_team, active_names, source),
                 "squad_source": source,
                 "squad_checked_at": datetime.now(timezone.utc).isoformat(),
             })
         data["teams"] = teams
+        data["published_squads"] = {
+            "fixture_key": fixture_key,
+            "source": source,
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+            "teams": published,
+        }
         data["squad_source"] = {
             "source": source,
             "source_name": "Cricket Australia official match preview",
             "status": "published_match_squads",
             "fixture_key": fixture_key,
             "checked_at": datetime.now(timezone.utc).isoformat(),
-            "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated.",
+            "note": (
+                "Exact-fixture first-party published squads retained separately. "
+                + ("Report roster is restricted to the separately verified official XI." if active_xi
+                   else "Report roster remains the full published squad; not an official playing XI.")
+            ),
         }
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("Stored official published match squads for " + expected[0] + " and " + expected[1] + ".")
@@ -152,18 +205,31 @@ def main():
         print("Squad sizes: " + str(len(players_a)) + " and " + str(len(players_b)) + "; not official XI.")
         return 0
     except Exception as exc:
-        data["teams"] = []
-        prior_xi = data.get("official_playing_xi") or {}
-        if prior_xi.get("target_match_key") != fixture_key:
-            data.pop("official_playing_xi", None)
-        data["squad_source"] = {
-            "status": "unavailable_for_target_fixture",
-            "fixture_key": fixture_key,
-            "checked_at": datetime.now(timezone.utc).isoformat(),
-            "note": "No exact-fixture first-party match-squad source was verified: " + str(exc)[:300],
-        }
+        prior_squad = data.get("squad_source") or {}
+        same_fixture_squad = (
+            prior_squad.get("fixture_key") == fixture_key
+            and prior_squad.get("status") in ("published_match_squads", "published_squad")
+            and bool(data.get("teams"))
+        )
+        prior_xi = official_xi_for_fixture(data, fixture_key, expected)
+        if not same_fixture_squad and not prior_xi:
+            data["teams"] = []
+            data.pop("published_squads", None)
+            if (data.get("official_playing_xi") or {}).get("target_match_key") != fixture_key:
+                data.pop("official_playing_xi", None)
+            data["squad_source"] = {
+                "status": "unavailable_for_target_fixture",
+                "fixture_key": fixture_key,
+                "checked_at": datetime.now(timezone.utc).isoformat(),
+                "note": "No exact-fixture first-party match-squad source was verified: " + str(exc)[:300],
+            }
+            print("No verified published squad dataset for target fixture; cleared stale roster: " + str(exc))
+        else:
+            prior_squad["last_check_error"] = str(exc)[:300]
+            prior_squad["last_checked_at"] = datetime.now(timezone.utc).isoformat()
+            data["squad_source"] = prior_squad
+            print("Squad source temporarily unavailable; retained the verified exact-fixture roster and player histories.")
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("No verified published squad dataset for target fixture; cleared stale roster: " + str(exc))
         return 0
 
 if __name__ == "__main__":
