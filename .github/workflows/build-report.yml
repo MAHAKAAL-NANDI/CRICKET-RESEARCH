@@ -131,13 +131,10 @@ jobs:
           venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != 10
           same=data.get("same_ground_last_5") or {}
           same_ground_incomplete=not same.get("verified") or len(same.get("matches") or []) < 5
-          same_by_team=same.get("by_team") or {}
-          for team in data.get("teams",[])[:2]:
-              rows=same_by_team.get(team.get("name"),[]) or []
-              same_ground_incomplete = same_ground_incomplete or len(rows) < 5 or any(
-                  not all(row.get(k) for k in ("date","opponent","score","opponent_score","result","source"))
-                  for row in rows[:5]
-              )
+          same_ground_incomplete = same_ground_incomplete or any(
+              not all(row.get(k) for k in ("date","teams","score","result","venue","source"))
+              for row in (same.get("matches") or [])[:5]
+          )
           h2h_rows=data.get("h2h_last_5") or []
           def h2h_key(row):
               scores=[]
@@ -209,6 +206,8 @@ jobs:
       - name: Verify full-squad preview readiness
         id: squad_preview
         if: steps.readiness.outputs.ready != 'true'
+        env:
+          ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh }}
         run: |
           if python scripts/validate_squad_preview.py; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
