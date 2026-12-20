@@ -49,7 +49,7 @@ def parse_match(payload):
         result=winner+" won"+margin
     else:
         result=str(outcome.get("result") or "No result")
-    event=(info.get("event") or {}).get("name") or "Cricsheet T20"
+    event=(info.get("event") or {}).get("name") or "Cricsheet " + TARGET_FORMAT
     venue=str(info.get("venue") or "")
     return {"date":date,"teams":sides,"scores":scores,"winner":winner,"result":result,"competition":event,"venue":venue}
 
@@ -59,11 +59,18 @@ def main():
     match=data.get("target_match") or {}
     TARGET_FORMAT=str(match.get("format") or "T20").upper()
     TARGET_GENDER="female" if "women" in str(match.get("team_1") or "").casefold() else "male"
+    archive_url=ARCHIVE_URL
+    if TARGET_FORMAT in {"ODI","WODI"} and TARGET_GENDER=="female":
+        archive_url="https://cricsheet.org/downloads/odis_female_json.zip"
+    elif TARGET_FORMAT in {"ODI","WODI"}:
+        archive_url="https://cricsheet.org/downloads/odis_json.zip"
     targets=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
     if not all(targets): raise SystemExit("Target team names are missing.")
-    req=urllib.request.Request(ARCHIVE_URL,headers={
+    req=urllib.request.Request(archive_url,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://cricsheet.org/downloads/",
         })
     with urllib.request.urlopen(req,timeout=90) as response: raw=response.read()
     collected={team:[] for team in targets}
@@ -90,7 +97,7 @@ def main():
                     "score":f'{own["runs"]}/{own["wickets"]} ({own["overs"]})',
                     "opponent_score":f'{opp["runs"]}/{opp["wickets"]} ({opp["overs"]})',
                     "result":result,"venue":parsed["venue"],"competition":parsed["competition"],
-                    "source":ARCHIVE_URL,"match_id":Path(filename).stem
+                    "source":archive_url,"match_id":Path(filename).stem
                 })
     for team in targets:
         unique={}
@@ -101,8 +108,8 @@ def main():
             team_last_5 = {}
             data["team_last_5"] = team_last_5
         team_last_5[team]=list(unique.values())[:5]
-        print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed T20 matches')
-    data["team_last_5_source"]="Cricsheet all_json.zip target format/gender archives"
+        print(f'{team}: {len(data["team_last_5"][team])}/5 unique sourced completed {TARGET_FORMAT} matches')
+    data["team_last_5_source"]=archive_url
     data["team_last_5_checked_at"]=datetime.now(timezone.utc).isoformat()
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     if any(len(data["team_last_5"][team])<5 for team in targets):

@@ -64,6 +64,7 @@ class ResearchDedupTests(unittest.TestCase):
                 "dates":["2026-12-10"],
                 "teams":["Gulf Giants","Dubai Capitals"],
                 "match_type":"T20",
+                "gender":"male",
                 "venue":"Dubai International Cricket Stadium",
                 "event":{"name":"International League T20"},
                 "outcome":{"winner":"Dubai Capitals","by":{"wickets":4}},

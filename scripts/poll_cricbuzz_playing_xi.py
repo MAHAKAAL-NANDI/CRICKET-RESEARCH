@@ -107,6 +107,15 @@ def set_confirmed_output(value):
 def main():
     set_confirmed_output(False)
     data=json.loads(DATA.read_text(encoding="utf-8"))
+    try:
+        from xi_validation import validate_official_xi
+        prior_ok,_=validate_official_xi(data)
+    except Exception:
+        prior_ok=False
+    if prior_ok:
+        set_confirmed_output(True)
+        print("Retaining the already verified first-party XI for this exact fixture.")
+        return 0
     match=data.get("target_match") or {}
     expected=[str(match.get("team_1") or ""),str(match.get("team_2") or "")]
     key="|".join(expected+[str(match.get("date") or "")])
@@ -129,12 +138,18 @@ def main():
     teams_url=f"{BASE}/{match_id}/teams"
     info_url=f"{BASE}/{match_id}"
     try:
-        teams_payload=get_json(teams_url)
         info_payload=get_json(info_url)
     except Exception as exc:
-        print("Match-centre unavailable ("+str(exc)+"); retaining full published squads for preview.")
+        print("Match-info endpoint unavailable ("+info_url+"): "+str(exc)+"; retaining full published squads for preview.")
         return 0
-    found=team_objects(teams_payload)
+    try:
+        teams_payload=get_json(teams_url)
+    except Exception as exc:
+        # Some match-centre responses expose team objects on the match-info
+        # endpoint even when the dedicated /teams route is unavailable.
+        print("Dedicated teams endpoint unavailable ("+teams_url+"): "+str(exc)+"; trying team objects from match-info.")
+        teams_payload=info_payload
+    found=team_objects(teams_payload) or team_objects(info_payload)
     if not found:
         print("Match-centre response has no recognized two-team structure; retaining full squads.")
         return 0
@@ -150,43 +165,36 @@ def main():
         print("No toss evidence in match-centre response; retaining full published squads.")
         return 0
     announced=announcement_time(teams_payload,info_payload)
-    if not announced:
-        # Keep a previously verified XI if the provider later omits its
-        # announcement timestamp and the observed names have not changed.
-        try:
-            from xi_validation import validate_official_xi
-            prior_ok,_=validate_official_xi(data)
-            prior_teams=(data.get("official_playing_xi") or {}).get("teams") or {}
-            same_lists=prior_ok and all(
-                {norm(n) for n in prior_teams.get(team,[])} == {norm(n) for n in selected.get(team,[])}
-                for team in expected
-            )
-        except Exception:
-            same_lists=False
+    source_url=f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/"
+    try:
+        from xi_validation import validate_official_xi
+        prior_ok,_=validate_official_xi(data)
+        prior_teams=(data.get("official_playing_xi") or {}).get("teams") or {}
+        same_lists=prior_ok and all(
+            {norm(n) for n in prior_teams.get(team,[])} == {norm(n) for n in selected.get(team,[])}
+            for team in expected
+        )
+    except Exception:
+        prior_ok=False; same_lists=False
+    if prior_ok:
+        set_confirmed_output(True)
         if same_lists:
-            set_confirmed_output(True)
-            print("Retained previously verified official XI; current poll omitted its announcement timestamp.")
-            return 0
-        data["official_playing_xi"]={
-            "status":"pending","target_match_key":key,
-            "source":f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/",
-            "teams":selected,"retrieval_provider":"Cricbuzz match-centre v1 teams endpoint",
-            "observed_at":datetime.now(timezone.utc).isoformat(),
-            "note":"XI list observed after toss, but source did not expose an announcement timestamp; not promoted to verified final XI."
-        }
-        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-        print("XI names observed, but announcement time is absent; keeping final-XI gate closed.")
+            print("Retained previously verified first-party XI; Cricbuzz independently matches it.")
+        else:
+            print("Cricbuzz candidate differs; retaining the previously verified first-party XI.")
         return 0
-    data["official_playing_xi"]={
-        "status":"confirmed","target_match_key":key,
-        "source":f"https://www.cricbuzz.com/cricket-match-facts/{match_id}/",
+    data["official_playing_xi_candidate"]={
+        "status":"candidate_unverified","target_match_key":key,"source":source_url,
         "announced_at":announced,"observed_at":datetime.now(timezone.utc).isoformat(),
-        "retrieval_provider":"Cricbuzz match-centre v1 teams endpoint",
-        "teams":selected
+        "retrieval_provider":"Cricbuzz match-centre v1 teams endpoint","teams":selected,
+        "note":"Third-party Cricbuzz XI candidate; not accepted as first-party official confirmation."
     }
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    set_confirmed_output(True)
-    print("Saved exact 11-player lists with source announcement timestamp.")
+    data["official_playing_xi"]={
+        "status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},
+        "note":"Waiting for an official Windies Cricket, PCB, or ICC announcement."
+    }
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    print("Cricbuzz XI candidate stored only; official XI remains unconfirmed pending first-party evidence.")
     return 0
 
 if __name__=="__main__":

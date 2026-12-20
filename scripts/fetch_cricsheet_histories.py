@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Fill incomplete player T20 histories from Cricsheet's free public JSON archives.
+"""Fill incomplete player histories from target-format Cricsheet JSON archives.
 
 Cricsheet publishes downloadable JSON archives for major men's T20 leagues,
 including ILT20 and T20 Blast. No API key is required. Only exact normalized
 player-name matches are accepted; missing records remain missing, never guessed.
 """
 import io
+import csv
 import json
 import os
 import re
@@ -36,15 +37,19 @@ NON_BOWLER_WICKETS = {
 
 def norm(value):
     value = re.sub(r"\s*\([^)]*\)\s*$", "", str(value or ""))
-    return " ".join(value.casefold().split())
+    value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", value.casefold().strip())
+    return " ".join(value.split())
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
-def is_t20_match(info):
+def is_target_gender(info):
+    gender=norm((info or {}).get("gender") or "")
+    return gender in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}
+
+def is_target_format(info):
     info=info or {}
     match_type=norm(info.get("match_type") or "")
-    gender=norm(info.get("gender") or "")
-    if gender and gender not in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}:
+    if not is_target_gender(info):
         return False
     if TARGET_FORMAT in {"ODI","WODI"}:
         return match_type in {"odi","one day international","one day"} or "one day international" in match_type
@@ -52,16 +57,93 @@ def is_t20_match(info):
         return match_type in {"test","tests"} or "test" in match_type
     return match_type in {"t20","t20i"} or "t20" in match_type
 
+# Backwards-compatible name used by existing research-dedup tests.
+def is_t20_match(info):
+    return is_target_format(info)
+
 
 def overs_text(legal_balls):
     return str(legal_balls // 6) + "." + str(legal_balls % 6)
+
+PEOPLE_REGISTER_URL = "https://cricsheet.org/register/people.csv"
+NAMES_REGISTER_URL = "https://cricsheet.org/register/names.csv"
+
+
+def fetch_register_rows(url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/csv,*/*",
+        "Referer": "https://cricsheet.org/register/",
+    })
+    with urllib.request.urlopen(request, timeout=60) as response:
+        payload = response.read().decode("utf-8-sig", "replace")
+    return list(csv.DictReader(io.StringIO(payload)))
+
+
+def build_wanted_players(players, people_rows, names_rows):
+    """Resolve full squad names to Cricsheet's canonical short names via its register."""
+    aliases = {}
+    people_by_id = {}
+    for row in people_rows:
+        identifier = str(row.get("identifier") or "").strip()
+        if not identifier:
+            continue
+        people_by_id[identifier] = row
+        for value in (row.get("name"), row.get("unique_name")):
+            key = norm(value)
+            if key:
+                aliases.setdefault(key, set()).add(identifier)
+    for row in names_rows:
+        identifier = str(row.get("identifier") or "").strip()
+        key = norm(row.get("name"))
+        if identifier and key:
+            aliases.setdefault(key, set()).add(identifier)
+
+    wanted = {}
+    player_by_key = {}
+    resolved = 0
+    for player in players:
+        name = str(player.get("name") or "").strip()
+        if not name:
+            continue
+        matches = aliases.get(norm(name), set())
+        if not matches:
+            parts = norm(name).split()
+            if len(parts) >= 2:
+                surname, initial = parts[-1], parts[0][0]
+                candidates = set()
+                for identifier, person in people_by_id.items():
+                    for candidate_name in (person.get("name"), person.get("unique_name")):
+                        candidate_parts = norm(candidate_name).split()
+                        if candidate_parts and candidate_parts[-1] == surname and candidate_parts[0].startswith(initial):
+                            candidates.add(identifier)
+                if len(candidates) == 1:
+                    matches = candidates
+        canonical = ""
+        if len(matches) == 1:
+            person = people_by_id.get(next(iter(matches)), {})
+            canonical = str(person.get("name") or person.get("unique_name") or "").strip()
+        key = norm(canonical or name)
+        if not key:
+            continue
+        if key in player_by_key and player_by_key[key] is not player:
+            # Never merge two squad members onto one ambiguous canonical name.
+            key = norm(name)
+            if key in player_by_key:
+                continue
+        if canonical:
+            player["cricsheet_canonical_name"] = canonical
+            resolved += 1
+        wanted[key] = name
+        player_by_key[key] = player
+    return wanted, player_by_key, resolved
 
 
 def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
-    if not is_t20_match(info) or not date or date >= target_date:
+    if not is_target_gender(info) or not date or date >= target_date:
         return {}
 
     teams = info.get("teams") or []
@@ -162,13 +244,18 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                 "wickets": bowling["wickets"],
                 "economy": round(bowling["runs"] / (balls / 6), 2) if balls else None,
             }
+        else:
+            bowling_data = {"status": "did_not_bowl"}
+        if not has_batted:
+            batting_data = {"status": "did_not_bat"}
 
         output[wanted_key] = {
             "date": date,
             "opponent": opponent,
             "competition": (info.get("event") or {}).get("name") or archive_name,
             "venue": info.get("venue") or "",
-            "format": info.get("match_type") or "T20",
+            "format": ("T20I" if TARGET_GENDER=="female" and str(info.get("match_type") or "").upper()=="T20" else str(info.get("match_type") or "ODI")),
+            "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
             "match_id": Path(filename).stem,
             "batting": batting_data,
@@ -189,8 +276,8 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     venue_key=norm(venue)
     if not target_venue_key or (target_venue_key not in venue_key and venue_key not in target_venue_key):
         return None
-    if not is_t20_match(info):
-        return None
+    # Venue form is all-format: the panel is the ten latest matches at the
+    # ground by any teams, not only matches in the target format.
     teams = info.get("teams") or []
     if len(teams) != 2:
         return None
@@ -292,7 +379,7 @@ def merge_records(existing, incoming):
         key = str(record.get("date") or "")
         if key in by_date:
             current = by_date[key]
-            for field in ("opponent", "competition", "venue", "format", "source", "match_id"):
+            for field in ("opponent", "competition", "venue", "format", "gender", "source", "match_id"):
                 if not current.get(field) and record.get(field):
                     current[field] = record[field]
             for field in ("batting", "bowling"):
@@ -309,20 +396,22 @@ def merge_records(existing, incoming):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    global TARGET_FORMAT, TARGET_GENDER
+    global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = str(target.get("format") or "T20").upper()
     TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
     # Try the dedicated ODI archive first when the fixture is an ODI; keep the
     # all-match archive as fallback and filter every parsed record by format/gender.
     if TARGET_FORMAT in {"ODI", "WODI"}:
-        ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
+        if TARGET_GENDER == "female":
+            ARCHIVES = [("Cricsheet Women ODI archive", "odis_female_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
+        else:
+            ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
     target_date = str(target.get("date") or "")
     if not target_date:
         raise SystemExit("Target match date is missing.")
 
-    wanted = {}
-    player_by_key = {}
+    players_to_resolve = []
     for team in data.get("teams", [])[:2]:
         for player in team.get("players", []):
             name = str(player.get("name") or "").strip()
@@ -331,15 +420,24 @@ def main():
             unique_keys.discard(("", ""))
             required=int(player.get("history_required_records",10))
             if name and len(unique_keys) < required:
-                key = norm(name)
-                wanted[key] = name
-                player_by_key[key] = player
+                players_to_resolve.append(player)
+    try:
+        people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
+        names_rows = fetch_register_rows(NAMES_REGISTER_URL)
+        wanted, player_by_key, registry_resolved = build_wanted_players(players_to_resolve, people_rows, names_rows)
+        print(f"Cricsheet Register resolved {registry_resolved}/{len(players_to_resolve)} incomplete squad names to canonical archive names.")
+    except Exception as exc:
+        print("Cricsheet player-name register unavailable; using exact squad names: " + str(exc), file=sys.stderr)
+        wanted = {norm(p.get("name")): str(p.get("name") or "") for p in players_to_resolve}
+        player_by_key = {norm(p.get("name")): p for p in players_to_resolve}
 
     if not wanted:
         print("Player histories already complete; Cricsheet will still refresh exact-ground venue history.")
 
+    target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    if last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    same_version = data.get("cricsheet_history_version") == 9 and data.get("cricsheet_history_target_key") == target_key
+    if same_version and last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
@@ -425,25 +523,26 @@ def main():
             rows = []
             for item in sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True):
                 sides = str(item.get("teams") or "").split(" vs ")
-                if len(sides) != 2 or team.casefold() not in [s.casefold() for s in sides]:
+                if len(sides) != 2 or norm(team) not in [norm(s) for s in sides]:
                     continue
-                opponent = sides[1] if sides[0].casefold() == team.casefold() else sides[0]
+                opponent = sides[1] if norm(sides[0]) == norm(team) else sides[0]
                 winner = str(item.get("result") or "").split(" won")[0]
-                result = "Won" if winner and team.casefold() in winner.casefold() else ("Lost" if winner else item.get("result"))
+                result = "Won" if winner and norm(team) in norm(winner) else ("Lost" if winner else item.get("result"))
                 scores = str(item.get("score") or "").split(" vs ")
-                own = scores[0] if sides[0].casefold() == team.casefold() and scores else (scores[1] if len(scores) > 1 else "")
-                opp = scores[1] if sides[0].casefold() == team.casefold() and len(scores) > 1 else (scores[0] if scores else "")
+                own = scores[0] if norm(sides[0]) == norm(team) and scores else (scores[1] if len(scores) > 1 else "")
+                opp = scores[1] if norm(sides[0]) == norm(team) and len(scores) > 1 else (scores[0] if scores else "")
                 rows.append({"date": item.get("date"), "opponent": opponent, "score": own,
                              "opponent_score": opp, "result": result, "source": item.get("source")})
                 if len(rows) == 5:
                     break
             by_team[team] = rows
-        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground T20 ball-by-ball archives",
+        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground all-format ball-by-ball archives",
                                       "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 7
+    data["cricsheet_history_version"] = 9
+    data["cricsheet_history_target_key"] = target_key
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

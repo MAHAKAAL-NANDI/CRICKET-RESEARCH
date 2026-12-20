@@ -54,6 +54,14 @@ def parse_date(value):
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=data.get("target_match") or {}
+    match_format=str(target.get("format") or "T20").upper()
+    if match_format in {"ODI","WODI"}:
+        data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
+        data["fenstats_venue_status"]="skipped_unsupported_format"
+        data["fenstats_venue_version"]=3
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        print("FenStats adapter is T20-only; skipped for "+match_format+" rather than contaminating ODI venue records.")
+        return 0
     venue=str(target.get("venue") or "")
     url=venue_url(venue)
     req=urllib.request.Request(url,headers={
