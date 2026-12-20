@@ -231,7 +231,7 @@ def validate(require_official_xi=True):
             raise SystemExit("Report blocked: H2H record score or team labels are unparseable.")
         if str(record.get("date")) >= str(match.get("date") or ""):
             raise SystemExit("Report blocked: H2H sample contains a match on or after the target fixture date.")
-        if not (str(record.get("source") or "").startswith("https://apiv2.cricket.com.au/") or str(record.get("source") or "").startswith("https://cricsheet.org/")):
+        if not str(record.get("source") or "").startswith(("https://apiv2.cricket.com.au/","https://cricsheet.org/","https://www.ilt20.ae/match-center/season5/","https://www.cricbuzz.com/live-cricket-scorecard/")):
             raise SystemExit("Report blocked: H2H source is not an approved scorecard/archive publisher.")
         if sides!=expected_sides:
             raise SystemExit("Report blocked: H2H sample contains a fixture not involving the exact target teams.")
