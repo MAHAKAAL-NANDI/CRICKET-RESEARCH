@@ -157,11 +157,15 @@ jobs:
               return (str(row.get("date")),tuple(sorted(scores)))
           venue_keys=[venue_key(row) for row in venue_rows[:10]]
           venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != 10
+          if match.get("cricket_australia_fixture_id"):
+              venue_incomplete = venue_incomplete or data.get("venue_last_10_source") != "Cricket Australia official venue fixtures and scorecards"
           same=data.get("same_ground_last_5") or {}
           same_ground_incomplete=(
               not same.get("verified")
               or len(same.get("matches") or []) < 5
           )
+          if match.get("cricket_australia_fixture_id"):
+              same_ground_incomplete = same_ground_incomplete or same.get("source") != "Cricket Australia official match-centre scorecards"
           same_by_team=same.get("by_team") or {}
           for team in data.get("teams",[])[:2]:
               rows=same_by_team.get(team.get("name"),[]) or []
@@ -181,7 +185,9 @@ jobs:
               return (str(row.get("date")),sides,tuple(sorted(scores)))
           h2h_keys=[h2h_key(row) for row in h2h_rows[:5]]
           h2h_incomplete=len(h2h_rows) < 5 or None in h2h_keys or len(set(h2h_keys)) != 5
-          team_form_incomplete=any(
+          if match.get("cricket_australia_fixture_id"):
+              h2h_incomplete = h2h_incomplete or data.get("h2h_last_5_source") != "Cricket Australia official team fixture feeds and scorecards"
+          team_form_incomplete=(match.get("cricket_australia_fixture_id") and data.get("team_last_5_source") != "Cricket Australia official team fixture feeds and scorecards") or any(
               len(((data.get("team_last_5") or {}).get(team.get("name")) or [])) < 5
               or any(
                   not all(row.get(k) for k in ("date","opponent","score","opponent_score","result","source"))
