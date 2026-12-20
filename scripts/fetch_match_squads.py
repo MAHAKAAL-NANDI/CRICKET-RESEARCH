@@ -38,20 +38,20 @@ def _fetch(url):
 def _plain(fragment):
     parser = _Text()
     parser.feed(fragment)
-    return re.sub(r"\\s+", " ", html.unescape(parser.text())).strip()
+    return re.sub(r"\s+", " ", html.unescape(parser.text())).strip()
 
 def _parse_team_squad(article_html, team_name):
-    blocks = re.findall(r"<blockquote\\b[^>]*>(.*?)</blockquote>", article_html, flags=re.I | re.S)
+    blocks = re.findall(r"<blockquote\b[^>]*>(.*?)</blockquote>", article_html, flags=re.I | re.S)
     found = []
     for block in blocks:
         value = _plain(block)
-        match = re.search(r"^" + re.escape(team_name) + r"\\s*:\\s*(.*)$", value, flags=re.I)
+        match = re.search(r"^" + re.escape(team_name) + r"\s*:\s*(.*)$", value, flags=re.I)
         if not match:
             continue
-        names_text = re.split(r"\\b(?:Unchanged|Ins\\s*:|Outs\\s*:)", match.group(1), maxsplit=1, flags=re.I)[0]
+        names_text = re.split(r"\b(?:Unchanged|Ins\s*:|Outs\s*:)", match.group(1), maxsplit=1, flags=re.I)[0]
         names = []
         for raw in names_text.split(","):
-            name = re.sub(r"\\s*\\([^)]*\\)\\s*$", "", raw).replace("†", "").strip()
+            name = re.sub(r"\s*\([^)]*\)\s*$", "", raw).replace("†", "").strip()
             if name:
                 names.append(" ".join(name.split()))
         keys = [re.sub(r"[^a-z0-9]", "", name.casefold()) for name in names]
@@ -63,7 +63,7 @@ def _find_official_preview(match_url, team_a, team_b):
     if not match_url.startswith("https://www.cricket.com.au/matches/CA:"):
         raise RuntimeError("Target fixture has no official Cricket Australia match-centre URL.")
     match_html, _ = _fetch(match_url)
-    hrefs = re.findall(r"""href=["']([^"']*/news/\\d+[^"']*)["']""", match_html, flags=re.I)
+    hrefs = re.findall(r"""href=["']([^"']*/news/\d+[^"']*)["']""", match_html, flags=re.I)
     urls = []
     for href in hrefs:
         url = html.unescape(href)
@@ -82,7 +82,7 @@ def _find_official_preview(match_url, team_a, team_b):
         text = _plain(article)
         if not re.search(r"Match squads", text, flags=re.I):
             continue
-        who = re.search(r"Who\\s*:\\s*(.+?)(?:\\s+What\\s*:|\\s+Where\\s*:|$)", text, flags=re.I)
+        who = re.search(r"Who\s*:\s*(.+?)(?:\s+What\s*:|\s+Where\s*:|$)", text, flags=re.I)
         if not who:
             continue
         fixture_line = who.group(1).casefold()
@@ -132,7 +132,7 @@ def main():
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated.",
         }
-        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("Stored official published match squads for " + expected[0] + " and " + expected[1] + ".")
         print("Source: " + source)
         print("Squad sizes: " + str(len(players_a)) + " and " + str(len(players_b)) + "; not official XI.")
@@ -148,7 +148,7 @@ def main():
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "note": "No exact-fixture first-party match-squad source was verified: " + str(exc)[:300],
         }
-        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("No verified published squad dataset for target fixture; cleared stale roster: " + str(exc))
         return 0
 
