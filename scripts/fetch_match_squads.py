@@ -35,7 +35,7 @@ class _PlayerImages(HTMLParser):
             return
         attrs = dict(attrs)
         src = str(attrs.get("src") or "")
-        name = re.sub(r"\\s+", " ", str(attrs.get("alt") or "")).strip()
+        name = re.sub(r"\s+", " ", str(attrs.get("alt") or "")).strip()
         if name and ("/uploads/" in src or "cloudfront.net/ILT20/feeds/PlayerImage/" in src):
             if re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,55}", name):
                 self.names.append(name.title())
