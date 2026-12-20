@@ -123,13 +123,14 @@ def main():
         futures={pool.submit(player_query,n,bc,mc,date):(n,t,p) for n,t,p in tasks}
         for future in as_completed(futures):
             n,t,p=futures[future]
+            display_name=str(p.get("name") or n)
             try:
                 fresh=[x for row in future.result() if (x:=convert(row,t))]
                 p["recent_matches"]=merge(p.get("recent_matches") or [],fresh)
                 count=len({(str(x.get("date") or ""),norm(x.get("opponent"))) for x in p["recent_matches"]})
-                print(f"{n}: {count}/10 sourced records after TigZig; retrieved {len(fresh)}.")
+                print(f"{display_name}: {count}/10 sourced records after TigZig; retrieved {len(fresh)}.")
                 added+=len(fresh)
-            except Exception as e: print(f"TigZig collector issue for {n}: {e}",file=sys.stderr)
+            except Exception as e: print(f"TigZig collector issue for {display_name}: {e}",file=sys.stderr)
     data["tigzig_odi_checked_at"]=datetime.now(timezone.utc).isoformat(); data["tigzig_odi_version"]=1; data["tigzig_odi_records_added"]=added
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"TigZig ODI collection complete; incoming sourced records processed: {added}.")
