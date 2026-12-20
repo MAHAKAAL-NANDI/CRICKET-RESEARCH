@@ -197,9 +197,13 @@ jobs:
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
         run: python scripts/poll_cricbuzz_dismissals.py
+      - name: Delete active fixture data after verified completion
+        id: cleanup
+        if: steps.match.outputs.skip != 'true'
+        run: python scripts/cleanup_completed_match.py
       - name: Check whether a complete official-XI report is ready
         id: readiness
-        if: steps.match.outputs.skip != 'true'
+        if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true'
         run: |
           if python scripts/validate_research_ready.py; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -208,11 +212,11 @@ jobs:
             echo "Official XI/player research is incomplete; withholding workbook delivery."
           fi
       - name: Rebuild comparison workbook
-        if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
+        if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true' && steps.readiness.outputs.ready == 'true'
         run: python scripts/build_report.py
       - name: Check whether completed report needs Telegram delivery
         id: report_check
-        if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
+        if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true' && steps.readiness.outputs.ready == 'true'
         run: |
           python - <<'PY'
           import json, os
@@ -227,7 +231,7 @@ jobs:
               out.write("send=" + ("false" if already_sent else "true") + "\n")
           PY
       - name: Send completed Excel report to Telegram
-        if: steps.report_check.outputs.send == 'true'
+        if: steps.cleanup.outputs.cleaned != 'true' && steps.report_check.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -278,9 +282,6 @@ jobs:
           data_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           print("Telegram confirmed delivery of the completed Excel report.")
           PY
-      - name: Delete active fixture data after verified completion
-        if: steps.match.outputs.skip != 'true'
-        run: python scripts/cleanup_completed_match.py
       - name: Commit confirmed dismissal state and completion cleanup
         if: steps.match.outputs.skip != 'true'
         run: |
@@ -292,7 +293,7 @@ jobs:
             git push origin HEAD:refs/heads/main
           fi
       - name: Upload current comparison workbook
-        if: steps.match.outputs.skip != 'true' && steps.readiness.outputs.ready == 'true'
+        if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true' && steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: nandi-live-cricket-comparison
