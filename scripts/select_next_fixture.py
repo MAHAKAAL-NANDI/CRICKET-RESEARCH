@@ -179,6 +179,8 @@ def load_manual_target(now):
         "fixture_id": item["fixture_id"], "ilt20_match_url": item["match_url"],
         "ilt20_roster_urls": list(roster_urls), "ilt20_rosters": {teams[0]: roster_a, teams[1]: roster_b},
         "ilt20_squad_source_url": item["ilt20_squad_source_url"],
+        "ilt20_match_centre_id": str(item.get("ilt20_match_centre_id") or ""),
+        "ilt20_opponent_confirmation_source": str(item.get("ilt20_opponent_confirmation_source") or ""),
         "roster_checked_at_utc": item["roster_checked_at_utc"],
         "sources": sources, "schedule_source": item["schedule_source"],
         "schedule_source_scope": item["schedule_source_scope"],
