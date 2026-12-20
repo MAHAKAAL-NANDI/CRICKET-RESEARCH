@@ -7,6 +7,7 @@ from pathlib import Path
 
 DATA=Path(__file__).resolve().parents[1]/"data"/"research.json"
 API="https://db-mcp.tigzig.com/v1/query/postgres"
+API_DUCKDB="https://db-mcp.tigzig.com/v1/query/duckdb"
 SOURCE="https://db-mcp.tigzig.com/docs (Cricsheet-derived; ODC-BY 1.0)"
 
 def norm(v): return " ".join(re.sub(r"\s*\([^)]*\)\s*$","",str(v or "")).casefold().split())
