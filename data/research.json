@@ -6775,6 +6775,7 @@
   "live_state": {
     "dismissed_players": [
       "Azmatullah Omarzai",
+      "Beau Webster",
       "Cameron Bancroft",
       "David Miller",
       "David Warner",
@@ -6786,10 +6787,13 @@
       "Sagar Kalyan",
       "Sam Konstas",
       "Shafali Verma",
-      "Smriti Mandhana"
+      "Shai Hope",
+      "Smriti Mandhana",
+      "Will Prestwidge"
     ],
-    "last_updated": "2026-12-19T13:25:32.073975+00:00",
-    "source": "Cricbuzz public match-centre scorecard 169760"
+    "last_updated": "2026-12-20T08:28:45.871015+00:00",
+    "source": "Cricbuzz public match-centre scorecard 167471",
+    "match_id": "167471"
   },
   "player_history_sources": {},
   "image_delivery": {
