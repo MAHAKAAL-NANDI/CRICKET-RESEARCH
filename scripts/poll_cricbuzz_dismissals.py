@@ -178,7 +178,7 @@ def main():
             "status_source": f"{BASE}/comm/{args.match_id}",
             "status_checked_at": datetime.now(timezone.utc).isoformat(),
         }
-        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("Authoritative terminal status recorded for the exact team-matched active fixture.")
         return 0
     if not is_live_status(status):
