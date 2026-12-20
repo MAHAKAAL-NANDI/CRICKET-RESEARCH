@@ -10,7 +10,7 @@ def main():
     match = data.get("target_match") or {}
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     squad = data.get("squad_source") or {}
-    if squad.get("fixture_key") != key or squad.get("status") != "published_match_squads" or not squad.get("source"):
+    if squad.get("fixture_key") != key or squad.get("status") not in ("published_squad", "published_match_squads") or not str(squad.get("source") or "").startswith("https://"):
         raise SystemExit("Squad preview blocked: published match-squad source is not verified for this fixture.")
     teams = data.get("teams") or []
     expected = [str(match.get("team_1") or ""), str(match.get("team_2") or "")]
