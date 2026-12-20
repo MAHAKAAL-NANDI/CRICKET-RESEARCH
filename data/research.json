@@ -30,7 +30,7 @@
     ],
     "schedule_source": "Cricket Australia official match-centre fixtures feed",
     "schedule_source_scope": "Cricket Australia match-centre coverage; not a complete global cricket calendar",
-    "schedule_checked_at": "2026-12-20T12:14:05.068435+00:00"
+    "schedule_checked_at": "2026-12-20T12:16:30.221708+00:00"
   },
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
@@ -96,7 +96,7 @@
       "https://www.cricket.com.au/matches",
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
     ],
-    "checked_at": "2026-12-20T12:14:05.068435+00:00"
+    "checked_at": "2026-12-20T12:16:30.221708+00:00"
   },
   "teams": [
     {
@@ -314,7 +314,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:14:05.451439+00:00"
+      "squad_checked_at": "2026-12-20T12:16:31.255977+00:00"
     },
     {
       "name": "Brisbane Heat Men",
@@ -531,7 +531,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-20T12:14:05.451459+00:00"
+      "squad_checked_at": "2026-12-20T12:16:31.255999+00:00"
     }
   ],
   "squad_source": {
@@ -539,7 +539,7 @@
     "source_name": "Cricket Australia official match preview",
     "status": "published_match_squads",
     "fixture_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21",
-    "checked_at": "2026-12-20T12:14:05.451489+00:00",
+    "checked_at": "2026-12-20T12:16:31.256013+00:00",
     "note": "Exact fixture match squads published by Cricket Australia. Squad lists are not official playing XIs; final XI remains separately gated."
   },
   "team_last_5": {
@@ -681,14 +681,14 @@
       "provider_version": 2
     }
   },
-  "fenstats_venue_checked_at": "2026-12-20T12:14:56.810831+00:00",
+  "fenstats_venue_checked_at": "2026-12-20T12:16:48.994394+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 3,
   "research_refresh": {
     "target_match_key": "Melbourne Stars Men|Brisbane Heat Men|2026-12-21|Junction Oval, Melbourne|T20||",
-    "refreshed_at": "2026-12-20T12:14:56.873250+00:00"
+    "refreshed_at": "2026-12-20T12:16:49.052071+00:00"
   },
-  "cricket_australia_venue_checked_at": "2026-12-20T12:14:55.486342+00:00",
+  "cricket_australia_venue_checked_at": "2026-12-20T12:16:47.883192+00:00",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
   "cricket_australia_venue_records_found": 78,
   "venue_last_10_matches": [
@@ -827,7 +827,7 @@
     }
   },
   "same_ground_last_5": {
-    "verified": true,
+    "verified": false,
     "source": "Cricket Australia official match-centre scorecards",
     "matches": [
       {
@@ -894,88 +894,23 @@
     "by_team": {
       "Melbourne Stars Men": [
         {
-          "date": "2025-12-05",
-          "opponent": "Sydney Thunder Women",
-          "score": "66/6 (10.0)",
-          "opponent_score": "79/1 (7.1)",
+          "date": "2022-12-23",
+          "opponent": "Perth Scorchers Men",
+          "score": "168/8 (20.0)",
+          "opponent_score": "229/7 (20.0)",
           "result": "Lost",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24317"
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=14241"
         },
         {
-          "date": "2025-11-29",
-          "opponent": "Melbourne Renegades Women",
-          "score": "160/5 (20.0)",
-          "opponent_score": "115/10 (16.3)",
-          "result": "Won",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24307"
-        },
-        {
-          "date": "2025-11-26",
-          "opponent": "Hobart Hurricanes Women",
-          "score": "151/6 (20.0)",
-          "opponent_score": "114/10 (16.2)",
-          "result": "Won",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24303"
-        },
-        {
-          "date": "2025-11-16",
-          "opponent": "Melbourne Renegades Women",
-          "score": "141/7 (20.0)",
-          "opponent_score": "145/6 (18.5)",
+          "date": "2022-01-02",
+          "opponent": "Perth Scorchers Men",
+          "score": "130/10 (18.5)",
+          "opponent_score": "180/8 (20.0)",
           "result": "Lost",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24292"
-        },
-        {
-          "date": "2025-11-10",
-          "opponent": "Adelaide Strikers Women",
-          "score": "184/5 (20.0)",
-          "opponent_score": "32/1 (4.2)",
-          "result": "Lost",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=24283"
+          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=11367"
         }
       ],
-      "Brisbane Heat Men": [
-        {
-          "date": "2024-11-02",
-          "opponent": "Hobart Hurricanes Women",
-          "score": "173/5 (20.0)",
-          "opponent_score": "176/3 (19.4)",
-          "result": "Lost",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20824"
-        },
-        {
-          "date": "2023-11-19",
-          "opponent": "Melbourne Stars Women",
-          "score": "141/7 (20.0)",
-          "opponent_score": "156/5 (20.0)",
-          "result": "Lost",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17785"
-        },
-        {
-          "date": "2023-10-20",
-          "opponent": "Melbourne Renegades Women",
-          "score": "187/9 (20.0)",
-          "opponent_score": "181/8 (20.0)",
-          "result": "Won",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17742"
-        },
-        {
-          "date": "2019-12-01",
-          "opponent": "Melbourne Stars Women",
-          "score": "88/2 (8.4)",
-          "opponent_score": "87/6 (10.0)",
-          "result": "Won",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=5790"
-        },
-        {
-          "date": "2019-11-19",
-          "opponent": "Melbourne Renegades Women",
-          "score": "153/5 (20.0)",
-          "opponent_score": "147/9 (20.0)",
-          "result": "Won",
-          "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=5772"
-        }
-      ]
+      "Brisbane Heat Men": []
     }
   }
 }
