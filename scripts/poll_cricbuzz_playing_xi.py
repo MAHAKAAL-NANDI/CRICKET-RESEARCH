@@ -169,7 +169,10 @@ def main():
         prior_ok=False; same_lists=False
     if prior_ok:
         set_confirmed_output(True)
-        print("Retained previously verified first-party XI; Cricbuzz is only a secondary cross-check.")
+        if same_lists:
+            print("Retained previously verified first-party XI; Cricbuzz independently matches it.")
+        else:
+            print("Cricbuzz candidate differs; retaining the previously verified first-party XI.")
         return 0
     data["official_playing_xi_candidate"]={
         "status":"candidate_unverified","target_match_key":key,"source":source_url,
