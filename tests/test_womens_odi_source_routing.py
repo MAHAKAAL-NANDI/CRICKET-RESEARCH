@@ -27,6 +27,23 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
             ("All Cricsheet matches (target format filtered)", "all_json.zip"),
         ]
 
+    def test_tigzig_player_query_uses_portable_boolean_expression(self):
+        ball_columns = [
+            "match_id", "striker", "bowler", "runs_off_bat", "extras", "wides",
+            "noballs", "byes", "legbyes", "wicket_type", "non_boundary",
+        ]
+        match_columns = [
+            "match_id", "start_date", "team1", "team2", "venue", "event",
+            "winner", "match_type", "gender",
+        ]
+        captured = []
+        with patch.object(tigzig, "query", side_effect=lambda sql: captured.append(sql) or {"columns": [], "rows": []}):
+            tigzig.player_query("Hayley Matthews", ball_columns, match_columns, "2026-12-20")
+        self.assertEqual(len(captured), 1)
+        self.assertLess(len(captured[0]), 3500)
+        self.assertIn("CAST(b.\"non_boundary\" AS VARCHAR)", captured[0])
+        self.assertNotIn("GREATEST(", captured[0])
+
     def test_tigzig_postgres_rejection_retries_same_sql_on_duckdb(self):
         rejected = HTTPError(
             tigzig.API, 400, "Rejected", {},
