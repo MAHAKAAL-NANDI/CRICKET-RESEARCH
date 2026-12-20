@@ -18,7 +18,7 @@
     "cricbuzz_series_id": 12048
   },
   "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
     "status": "pending"
   },
   "official_playing_xi": {
@@ -26,7 +26,7 @@
     "teams": {},
     "source": null,
     "status": "unconfirmed",
-    "target_match_key": "Thailand|Philippines|2026-12-20"
+    "target_match_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20"
   },
   "sections_refresh_source": {
     "player_history": {
@@ -57,483 +57,548 @@
   },
   "teams": [
     {
-      "name": "Thailand",
+      "name": "Abu Dhabi Knight Riders",
       "players": [
         {
-          "name": "Akshaykumar Yadav",
+          "name": "Finn Allen",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Phiriyapong Suanchuai",
+          "name": "Jason Holder",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Yodsak Saranonnakkun",
+          "name": "Sunil Narine",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Austin Lazarus",
+          "name": "Alishan Sharafu",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Chaloemwong Chatphaisan",
+          "name": "Colin Munro",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Satarut Rungrueang",
+          "name": "Ravija Sandaruwan",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Phanuphong Thongsa",
+          "name": "Moeen Ali",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Aruesanan Wichakam",
+          "name": "Gulbadin Naib",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Chanchai Pengkumta",
+          "name": "Muhammad Rohid Khan",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Nopphon Senamontree",
+          "name": "Jakeem Pollard",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Thanadon Buri",
+          "name": "Qais Ahmad",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Jandre Coetzee",
+          "name": "Andre Russell",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Sarawut Maliwan",
+          "name": "Ajay Kumar",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Mukesh Thakur",
+          "name": "Andre Fletcher",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Wiraphan Ngowhuad",
+          "name": "Michael Pepper",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Pattarapol Jirapatananukul",
+          "name": "Lorcan Tucker",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Khalil Gurbaz",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Matthew Tromp",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Arab Gul Momand",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Abdul Manan Ali",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Abdullah Tarakhail",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Ibrar Ahmad",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Usman Tariq",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Falak Noor",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Tahir Zaman",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Amshi de Silva",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-      "squad_checked_at": "2026-12-20T01:39:47.090524+00:00"
+      "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+      "squad_checked_at": "2026-12-20T08:50:00+00:00"
     },
     {
-      "name": "Philippines",
+      "name": "Gulf Giants",
       "players": [
         {
-          "name": "Daniel Smith",
+          "name": "Azmatullah Omarzai",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Andrew Donovan",
+          "name": "David Miller",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Nivek Tanner",
+          "name": "Heinrich Klaasen",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Jonathon Tuffin",
+          "name": "Dhruv Parashar",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Josef Doctora",
+          "name": "Ibrahim Zadran",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Amanpreet Sirah",
+          "name": "Rahmanullah Gurbaz",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Kulwinderjeet Singh",
+          "name": "Shamar Joseph",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Christopher Stamp",
+          "name": "Alzarri Joseph",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Gurbhupinder Chohan",
+          "name": "David Wiese",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Jonathan Hill",
+          "name": "Meet Bhavsar",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Huzaifa Mohammed",
+          "name": "Wahidullah Zadran",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Richard Goodwin",
+          "name": "Akeal Hosein",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Hernie Ma Isorena",
+          "name": "Curtis Campher",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Henry Tyler",
+          "name": "Blessing Muzarabani",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         },
         {
-          "name": "Kepler Lukies",
+          "name": "Imran Mir",
           "role": "Unspecified",
           "recent_matches": [],
-          "history_required_records": 0,
-          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-          "history_target_records": 10,
+          "history_required_records": 10,
           "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-20T00:41:58.706542+00:00",
-          "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Tabraiz Shamsi",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Matiullah Khan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Shubham Ranjane",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Imtiaz Khan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Liam Livingstone",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Awais Ahmed",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Muhammad Aftab Alam",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Sagar Kalyan",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Sandaruwan Chinthaka",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Alick Athanaze",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Haider Razzaq",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
+        },
+        {
+          "name": "Jayden Seales",
+          "role": "Unspecified",
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_verified_records": 0,
+          "history_status": "pending_refresh",
+          "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+          "history_sources_checked": []
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-      "squad_checked_at": "2026-12-20T01:39:47.090545+00:00"
+      "squad_source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+      "squad_checked_at": "2026-12-20T08:50:00+00:00"
     }
   ],
   "cricket_australia_player_history_version": 2,
@@ -863,18 +928,20 @@
   "tigzig_odi_records_added": 0,
   "fenstats_venue_checked_at": "2026-12-20T01:40:21.940328+00:00",
   "target_match": {
-    "time": "08:00 IST",
-    "team_2": "Philippines",
-    "venue": "Terdthai Cricket Ground, Bangkok •",
+    "team_1": "Abu Dhabi Knight Riders",
+    "team_2": "Gulf Giants",
     "date": "2026-12-20",
-    "competition": "5th Match - Preview",
+    "time": "20:00 IST",
+    "venue": "Dubai International Cricket Stadium, Dubai, United Arab Emirates",
+    "competition": "DP World ILT20 Season 5 — Final",
+    "format": "T20",
+    "cricbuzz_match_id": "175480",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
     "sources": [
-      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
-    ],
-    "format": "",
-    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "team_1": "Thailand"
+      "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+      "https://www.ilt20.ae/",
+      "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches"
+    ]
   },
   "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-20T00:41:58.706542+00:00",
@@ -893,11 +960,11 @@
     "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
   },
   "squad_source": {
-    "source": "https://www.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "secondary_source": "https://www.cricbuzz.com/cricket-match-facts/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "status": "published_squad",
-    "fixture_key": "Thailand|Philippines|2026-12-20",
-    "checked_at": "2026-12-20T01:39:47.090549+00:00",
-    "note": "Published squads only; not official playing XI. XI confirmation remains separately gated."
+    "source": "https://www.cricbuzz.com/live-cricket-scores/175480/adkr-vs-gg-final-international-league-t20-2026",
+    "secondary_source": "https://www.ilt20.ae/",
+    "status": "published_match_squads",
+    "fixture_key": "Abu Dhabi Knight Riders|Gulf Giants|2026-12-20",
+    "checked_at": "2026-12-20T08:50:00+00:00",
+    "note": "Full published match squads from Cricbuzz match-centre squad tab. These are squads, not the official playing XI; XI is separately gated."
   }
 }
