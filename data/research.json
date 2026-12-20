@@ -1,23 +1,5 @@
 {
-  "prematch_alert": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "status": "pending"
-  },
-  "espncricinfo_direct_version": 12,
-  "target_match": {
-    "time": "08:00 IST",
-    "team_2": "Philippines",
-    "venue": "Terdthai Cricket Ground, Bangkok •",
-    "date": "2026-12-20",
-    "competition": "5th Match - Preview",
-    "sources": [
-      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
-    ],
-    "format": "",
-    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "team_1": "Thailand"
-  },
+  "fenstats_venue_status": "unavailable",
   "live_state": {
     "dismissed_players": [
       "Anneke Bosch",
@@ -42,40 +24,156 @@
     "last_updated": "2026-12-19T16:05:32.070573+00:00",
     "source": "Cricbuzz public match-centre scorecard 169760"
   },
-  "report_delivery": {
-    "target_match_key": "South Africa Women|India Women|2026-12-19",
-    "sent_at": "2026-12-19T12:42:36.403816+00:00",
-    "status": "telegram_confirmed"
+  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
+  "image_preview_delivery": {
+    "target_match_key": "Thailand|Philippines|2026-12-20",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-20T00:39:01.705934+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 76,
+    "payload_sha256": "a3024f4db39fe763a4da280abc133445e2048cd653e5160939c699433311b608",
+    "workflow_run_id": "50560193722"
   },
-  "sources": {
-    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "official_league_results": "https://www.ilt20.ae/match-center/",
-    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
-    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
-    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
-    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
-    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+  "research_source_map": {},
+  "player_history_sources": {},
+  "tigzig_odi_version": 1,
+  "cricsheet_history_checked_at": "2026-12-20T09:02:13.782827+00:00",
+  "cricket_australia_player_history_version": 2,
+  "target_match": {
+    "time": "08:00 IST",
+    "team_2": "Philippines",
+    "venue": "Terdthai Cricket Ground, Bangkok •",
+    "date": "2026-12-20",
+    "competition": "5th Match - Preview",
+    "sources": [
+      "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+      "https://m.cricbuzz.com/cricket-schedule/upcoming-series/all"
+    ],
+    "format": "",
+    "cricbuzz_match_url": "https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "team_1": "Thailand"
   },
-  "cricsheet_archives_checked": 1,
-  "teams": [],
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-20T09:44:55.616740+00:00",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 199,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    }
+  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "espncricinfo_direct_success_count": 0,
+  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-20T09:44:55.616740+00:00",
+  "ground_stats": {},
+  "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
+  "team_last_5": {
+    "Thailand": [
+      {
+        "date": "2026-12-19",
+        "opponent": "Singapore",
+        "score": "149/4 (18.4)",
+        "opponent_score": "146/8 (20.0)",
+        "result": "Won",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566847"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Singapore",
+        "score": "161/7 (20.0)",
+        "opponent_score": "163/9 (20.0)",
+        "result": "Lost",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566844"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Philippines",
+        "score": "122/5 (17.3)",
+        "opponent_score": "121/7 (20.0)",
+        "result": "Won",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566845"
+      },
+      {
+        "date": "2026-12-13",
+        "opponent": "Maldives",
+        "score": "56/10 (13.1)",
+        "opponent_score": "174/6 (20.0)",
+        "result": "Lost",
+        "venue": "Gelephu International Cricket Ground",
+        "competition": "Gelephu Men's T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1565454"
+      },
+      {
+        "date": "2026-12-11",
+        "opponent": "Bhutan",
+        "score": "95/10 (19.1)",
+        "opponent_score": "124/10 (19.5)",
+        "result": "Lost",
+        "venue": "Gelephu International Cricket Ground",
+        "competition": "Gelephu Men's T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1565452"
+      }
+    ],
+    "Philippines": [
+      {
+        "date": "2026-12-19",
+        "opponent": "Singapore",
+        "score": "162/4 (20.0)",
+        "opponent_score": "163/7 (20.0)",
+        "result": "Lost",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566846"
+      },
+      {
+        "date": "2026-12-18",
+        "opponent": "Thailand",
+        "score": "121/7 (20.0)",
+        "opponent_score": "122/5 (17.3)",
+        "result": "Lost",
+        "venue": "Terdthai Cricket Ground, Bangkok",
+        "competition": "Thailand Tri-Nation T20I Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1566845"
+      },
+      {
+        "date": "2026-05-16",
+        "opponent": "South Korea",
+        "score": "94/8 (20.0)",
+        "opponent_score": "95/2 (13.2)",
+        "result": "Lost",
+        "venue": "Sano International Cricket Ground 2",
+        "competition": "Japan Twenty20 Tri-Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1532657"
+      },
+      {
+        "date": "2026-05-14",
+        "opponent": "Fiji",
+        "score": "117/6 (18.2)",
+        "opponent_score": "116/10 (18.4)",
+        "result": "Won",
+        "venue": "Sano International Cricket Ground 2",
+        "competition": "Japan Twenty20 Tri-Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1532652"
+      },
+      {
+        "date": "2026-05-12",
+        "opponent": "South Korea",
+        "score": "163/4 (20.0)",
+        "opponent_score": "140/8 (20.0)",
+        "result": "Won",
+        "venue": "Sano International Cricket Ground 2",
+        "competition": "Japan Twenty20 Tri-Series",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1532647"
+      }
+    ]
   },
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
@@ -106,22 +204,7 @@
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
   },
-  "tigzig_odi_records_added": 0,
-  "same_ground_last_5_source": null,
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "fenstats_venue_checked_at": "2026-12-20T11:20:38.281468+00:00",
-  "research_refresh": {
-    "target_match_key": "Thailand|Philippines|2026-12-20|Terdthai Cricket Ground, Bangkok •|||https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
-    "refreshed_at": "2026-12-20T11:20:38.322204+00:00"
-  },
-  "squad_source": {
-    "fixture_key": "Thailand|Philippines|2026-12-20",
-    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
-    "checked_at": "2026-12-20T11:20:17.613241+00:00",
-    "note": "This collector's static squad dataset belongs only to SA-W vs IND-W on 2026-12-19. Stale squad names were cleared; no unsupported roster will be used.",
-    "status": "unavailable_for_target_fixture"
-  },
-  "research_source_map": {},
+  "h2h_last_5": [],
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
     "team_2": "Sydney Sixers",
@@ -137,6 +220,26 @@
     ],
     "cricbuzz_series_id": 12048
   },
+  "same_ground_last_5_source": null,
+  "report_delivery": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "sent_at": "2026-12-19T12:42:36.403816+00:00",
+    "status": "telegram_confirmed"
+  },
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
+  "cricsheet_history_version": 8,
+  "team_last_5_checked_at": "2026-12-20T11:23:53.184209+00:00",
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  },
+  "fenstats_venue_checked_at": "2026-12-20T11:23:54.323670+00:00",
+  "teams": [],
   "venue_last_10_matches": [
     {
       "date": "2026-12-17",
@@ -249,8 +352,35 @@
       "match_id": "1557452"
     }
   ],
+  "tigzig_odi_records_added": 0,
+  "research_refresh": {
+    "target_match_key": "Thailand|Philippines|2026-12-20|Terdthai Cricket Ground, Bangkok •|||https://m.cricbuzz.com/live-cricket-scores/185801/thai-vs-phi-5th-match-thailand-t20i-tri-series-2026",
+    "refreshed_at": "2026-12-20T11:23:54.385410+00:00"
+  },
+  "prematch_alert": {
+    "target_match_key": "South Africa Women|India Women|2026-12-19",
+    "status": "pending"
+  },
+  "espncricinfo_direct_version": 12,
+  "sources": {
+    "primary_match_and_results": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "official_league_results": "https://www.ilt20.ae/match-center/",
+    "head_to_head_and_team_form": "https://www.aiscore.com/head-to-head/cricket/dubai-capitals-vs-gulf-giants",
+    "venue_cross_check": "https://www.cricbuzz.com/cricket-series/12037/international-league-t20-2026/matches",
+    "player_ball_by_ball_history": "https://cricsheet.org/downloads/ilt_json.zip",
+    "official_squads_and_playing_xi": "https://www.cricbuzz.com/cricket-match-squads/175473/gg-vs-dcp-qualifier-2-ilt20-026",
+    "notes": "Cricsheet prioritized for player T20 histories; Cricbuzz and official ILT20 pages prioritized for match facts/results; third-party AiScore used for recent form/H2H cross-check. Predicted XIs must never be labeled official."
+  },
+  "cricsheet_archives_checked": 1,
+  "fenstats_venue_version": 3,
+  "squad_source": {
+    "status": "unavailable_for_target_fixture",
+    "fixture_key": "Thailand|Philippines|2026-12-20",
+    "source": "https://www.wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+    "note": "This collector's static squad dataset belongs only to SA-W vs IND-W on 2026-12-19. Stale squad names were cleared; no unsupported roster will be used.",
+    "checked_at": "2026-12-20T11:23:21.336254+00:00"
+  },
   "team_last_5_source": "Cricsheet all_json.zip target format/gender archives",
-  "espncricinfo_direct_success_count": 0,
   "official_playing_xi": {
     "retrieval_provider": "Awaiting independently verified official XI",
     "teams": {},
@@ -258,428 +388,24 @@
     "status": "unconfirmed",
     "target_match_key": "Thailand|Philippines|2026-12-20"
   },
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "fenstats_venue_status": "unavailable",
-  "sections_refreshed_at": "2026-12-18T15:20:57.818329+00:00",
-  "team_last_5_checked_at": "2026-12-20T11:20:37.031951+00:00",
-  "ground_stats": {},
-  "player_history_sources": {},
-  "cricsheet_history_version": 8,
-  "cricket_australia_player_history_checked_at": "2026-12-20T09:44:55.616740+00:00",
-  "image_preview_delivery": {
-    "target_match_key": "Thailand|Philippines|2026-12-20",
-    "report_stage": "squad_preview",
-    "sent_at": "2026-12-20T00:39:01.705934+00:00",
-    "status": "telegram_preview_confirmed",
-    "telegram_message_id": 76,
-    "payload_sha256": "a3024f4db39fe763a4da280abc133445e2048cd653e5160939c699433311b608",
-    "workflow_run_id": "50560193722"
-  },
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "tigzig_odi_version": 1,
-  "cricket_australia_player_history_target_key": "Thailand|Philippines|2026-12-20",
-  "h2h_last_5": [
-    {
-      "date": "2026-12-16",
-      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
-      "score": "220/6 (20.0) vs 182/5 (20.0)",
-      "result": "Abu Dhabi Knight Riders won by 38 runs",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1557473"
-    },
-    {
-      "date": "2026-12-05",
-      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
-      "score": "177/8 (20.0) vs 178/4 (19.1)",
-      "result": "Gulf Giants won by 6 wickets",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1557461"
-    },
-    {
-      "date": "2026-12-03",
-      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
-      "score": "154/5 (20.0) vs 156/6 (19.2)",
-      "result": "Abu Dhabi Knight Riders won by 4 wickets",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1557459"
-    },
-    {
-      "date": "2025-12-28",
-      "teams": "Abu Dhabi Knight Riders vs Gulf Giants",
-      "score": "179/1 (20.0) vs 147/9 (20.0)",
-      "result": "Abu Dhabi Knight Riders won by 32 runs",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1501347"
-    },
-    {
-      "date": "2025-12-18",
-      "teams": "Gulf Giants vs Abu Dhabi Knight Riders",
-      "score": "165/7 (20.0) vs 167/6 (19.2)",
-      "result": "Abu Dhabi Knight Riders won by 4 wickets",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "format": "T20",
-      "competition": "International League T20",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1501336"
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-20T09:44:55.616740+00:00",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 199,
+      "scorecards_failed": 0,
+      "provider_version": 2
     }
-  ],
-  "cricket_australia_player_history_version": 2,
-  "fenstats_venue_version": 3,
-  "team_last_5": {
-    "Thailand": [
-      {
-        "date": "2026-12-19",
-        "opponent": "Singapore",
-        "score": "149/4 (18.4)",
-        "opponent_score": "146/8 (20.0)",
-        "result": "Won",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566847"
-      },
-      {
-        "date": "2026-12-18",
-        "opponent": "Singapore",
-        "score": "161/7 (20.0)",
-        "opponent_score": "163/9 (20.0)",
-        "result": "Lost",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566844"
-      },
-      {
-        "date": "2026-12-18",
-        "opponent": "Philippines",
-        "score": "122/5 (17.3)",
-        "opponent_score": "121/7 (20.0)",
-        "result": "Won",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566845"
-      },
-      {
-        "date": "2026-12-13",
-        "opponent": "Maldives",
-        "score": "56/10 (13.1)",
-        "opponent_score": "174/6 (20.0)",
-        "result": "Lost",
-        "venue": "Gelephu International Cricket Ground",
-        "competition": "Gelephu Men's T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1565454"
-      },
-      {
-        "date": "2026-12-11",
-        "opponent": "Bhutan",
-        "score": "95/10 (19.1)",
-        "opponent_score": "124/10 (19.5)",
-        "result": "Lost",
-        "venue": "Gelephu International Cricket Ground",
-        "competition": "Gelephu Men's T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1565452"
-      }
-    ],
-    "South Africa Women": [
-      {
-        "date": "2026-12-16",
-        "opponent": "India",
-        "score": "206/10 (44.5)",
-        "opponent_score": "286/10 (48.2)",
-        "result": "Lost",
-        "venue": "Boland Park, Paarl",
-        "competition": "India Women tour of South Africa",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1543893"
-      },
-      {
-        "date": "2026-04-04",
-        "opponent": "New Zealand",
-        "score": "240/10 (46.1)",
-        "opponent_score": "306/7 (50.0)",
-        "result": "Lost",
-        "venue": "Basin Reserve, Wellington",
-        "competition": "South Africa Women tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1491712"
-      },
-      {
-        "date": "2026-04-01",
-        "opponent": "New Zealand",
-        "score": "346/6 (50.0)",
-        "opponent_score": "350/8 (49.4)",
-        "result": "Lost",
-        "venue": "Basin Reserve, Wellington",
-        "competition": "South Africa Women tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1491711"
-      },
-      {
-        "date": "2026-03-29",
-        "opponent": "New Zealand",
-        "score": "269/8 (50.0)",
-        "opponent_score": "268/10 (50.0)",
-        "result": "Won",
-        "venue": "Hagley Oval, Christchurch",
-        "competition": "South Africa Women tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1491710"
-      },
-      {
-        "date": "2026-03-01",
-        "opponent": "Pakistan",
-        "score": "187/10 (36.2)",
-        "opponent_score": "306/8 (50.0)",
-        "result": "Lost",
-        "venue": "Kingsmead, Durban",
-        "competition": "Pakistan Women tour of South Africa",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1477603"
-      }
-    ],
-    "Philippines": [
-      {
-        "date": "2026-12-19",
-        "opponent": "Singapore",
-        "score": "162/4 (20.0)",
-        "opponent_score": "163/7 (20.0)",
-        "result": "Lost",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566846"
-      },
-      {
-        "date": "2026-12-18",
-        "opponent": "Thailand",
-        "score": "121/7 (20.0)",
-        "opponent_score": "122/5 (17.3)",
-        "result": "Lost",
-        "venue": "Terdthai Cricket Ground, Bangkok",
-        "competition": "Thailand Tri-Nation T20I Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1566845"
-      },
-      {
-        "date": "2026-05-16",
-        "opponent": "South Korea",
-        "score": "94/8 (20.0)",
-        "opponent_score": "95/2 (13.2)",
-        "result": "Lost",
-        "venue": "Sano International Cricket Ground 2",
-        "competition": "Japan Twenty20 Tri-Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1532657"
-      },
-      {
-        "date": "2026-05-14",
-        "opponent": "Fiji",
-        "score": "117/6 (18.2)",
-        "opponent_score": "116/10 (18.4)",
-        "result": "Won",
-        "venue": "Sano International Cricket Ground 2",
-        "competition": "Japan Twenty20 Tri-Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1532652"
-      },
-      {
-        "date": "2026-05-12",
-        "opponent": "South Korea",
-        "score": "163/4 (20.0)",
-        "opponent_score": "140/8 (20.0)",
-        "result": "Won",
-        "venue": "Sano International Cricket Ground 2",
-        "competition": "Japan Twenty20 Tri-Series",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1532647"
-      }
-    ],
-    "India Women": [
-      {
-        "date": "2026-12-16",
-        "opponent": "South Africa",
-        "score": "286/10 (48.2)",
-        "opponent_score": "206/10 (44.5)",
-        "result": "Won",
-        "venue": "Boland Park, Paarl",
-        "competition": "India Women tour of South Africa",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1543893"
-      },
-      {
-        "date": "2026-10-28",
-        "opponent": "Zimbabwe",
-        "score": "133/2 (17.0)",
-        "opponent_score": "131/10 (39.5)",
-        "result": "Won",
-        "venue": "Kotambi Stadium, Vadodara",
-        "competition": "Zimbabwe Women tour of India",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1535657"
-      },
-      {
-        "date": "2026-10-25",
-        "opponent": "Zimbabwe",
-        "score": "328/6 (50.0)",
-        "opponent_score": "207/10 (48.5)",
-        "result": "Won",
-        "venue": "Kotambi Stadium, Vadodara",
-        "competition": "Zimbabwe Women tour of India",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1535656"
-      },
-      {
-        "date": "2026-10-23",
-        "opponent": "Zimbabwe",
-        "score": "200/1 (27.1)",
-        "opponent_score": "197/10 (49.5)",
-        "result": "Won",
-        "venue": "Kotambi Stadium, Vadodara",
-        "competition": "Zimbabwe Women tour of India",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1535655"
-      },
-      {
-        "date": "2026-03-01",
-        "opponent": "Australia",
-        "score": "224/10 (45.1)",
-        "opponent_score": "409/7 (50.0)",
-        "result": "Lost",
-        "venue": "Bellerive Oval, Hobart",
-        "competition": "India Women tour of Australia",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1478917"
-      }
-    ],
-    "Abu Dhabi Knight Riders": [
-      {
-        "date": "2026-12-16",
-        "opponent": "Gulf Giants",
-        "score": "220/6 (20.0)",
-        "opponent_score": "182/5 (20.0)",
-        "result": "Won",
-        "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557473"
-      },
-      {
-        "date": "2026-12-14",
-        "opponent": "Dubai Capitals",
-        "score": "196/6 (19.5)",
-        "opponent_score": "194/5 (20.0)",
-        "result": "Won",
-        "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557472"
-      },
-      {
-        "date": "2026-12-12",
-        "opponent": "Desert Vipers",
-        "score": "123/9 (19.3)",
-        "opponent_score": "122/9 (20.0)",
-        "result": "Won",
-        "venue": "Dubai International Cricket Stadium",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557469"
-      },
-      {
-        "date": "2026-12-09",
-        "opponent": "Sharjah Warriorz",
-        "score": "158/5 (20.0)",
-        "opponent_score": "183/5 (20.0)",
-        "result": "Lost",
-        "venue": "Sharjah Cricket Stadium",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557466"
-      },
-      {
-        "date": "2026-12-05",
-        "opponent": "Gulf Giants",
-        "score": "177/8 (20.0)",
-        "opponent_score": "178/4 (19.1)",
-        "result": "Lost",
-        "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557461"
-      }
-    ],
-    "Gulf Giants": [
-      {
-        "date": "2026-12-18",
-        "opponent": "Dubai Capitals",
-        "score": "164/10 (20.0)",
-        "opponent_score": "114/10 (18.2)",
-        "result": "Won",
-        "venue": "Sharjah Cricket Stadium",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557475"
-      },
-      {
-        "date": "2026-12-16",
-        "opponent": "Abu Dhabi Knight Riders",
-        "score": "182/5 (20.0)",
-        "opponent_score": "220/6 (20.0)",
-        "result": "Lost",
-        "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557473"
-      },
-      {
-        "date": "2026-12-13",
-        "opponent": "Desert Vipers",
-        "score": "138/7 (20.0)",
-        "opponent_score": "173/5 (20.0)",
-        "result": "Lost",
-        "venue": "Dubai International Cricket Stadium",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557471"
-      },
-      {
-        "date": "2026-12-10",
-        "opponent": "Dubai Capitals",
-        "score": "168/8 (20.0)",
-        "opponent_score": "174/6 (20.0)",
-        "result": "Lost",
-        "venue": "Dubai International Cricket Stadium",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557467"
-      },
-      {
-        "date": "2026-12-07",
-        "opponent": "MI Emirates",
-        "score": "155/2 (15.1)",
-        "opponent_score": "152/10 (19.5)",
-        "result": "Won",
-        "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-        "competition": "International League T20",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1557464"
-      }
-    ]
   },
   "same_ground_last_5": {
     "verified": true,
@@ -741,102 +467,7 @@
         "match_id": "1557465"
       }
     ],
-    "by_team": {
-      "Abu Dhabi Knight Riders": [
-        {
-          "date": "2026-12-12",
-          "opponent": "Desert Vipers",
-          "score": "123/9 (19.3)",
-          "opponent_score": "122/9 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-03",
-          "opponent": "Gulf Giants",
-          "score": "156/6 (19.2)",
-          "opponent_score": "154/5 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-11-22",
-          "opponent": "Dubai Capitals",
-          "score": "167/6 (20.0)",
-          "opponent_score": "112/10 (17.5)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-01-01",
-          "opponent": "Dubai Capitals",
-          "score": "158/7 (20.0)",
-          "opponent_score": "108/10 (16.2)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2025-12-28",
-          "opponent": "Gulf Giants",
-          "score": "179/1 (20.0)",
-          "opponent_score": "147/9 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        }
-      ],
-      "Gulf Giants": [
-        {
-          "date": "2026-12-13",
-          "opponent": "Desert Vipers",
-          "score": "138/7 (20.0)",
-          "opponent_score": "173/5 (20.0)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-10",
-          "opponent": "Dubai Capitals",
-          "score": "168/8 (20.0)",
-          "opponent_score": "174/6 (20.0)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-12-03",
-          "opponent": "Abu Dhabi Knight Riders",
-          "score": "154/5 (20.0)",
-          "opponent_score": "156/6 (19.2)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-11-29",
-          "opponent": "Desert Vipers",
-          "score": "120/6 (18.3)",
-          "opponent_score": "118/9 (20.0)",
-          "result": "Won",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        },
-        {
-          "date": "2026-11-28",
-          "opponent": "Dubai Capitals",
-          "score": "176/5 (20.0)",
-          "opponent_score": "178/4 (18.4)",
-          "result": "Lost",
-          "source": "https://cricsheet.org/downloads/all_json.zip"
-        }
-      ]
-    }
+    "by_team": {}
   },
-  "cricsheet_history_checked_at": "2026-12-20T09:02:13.782827+00:00",
-  "tigzig_odi_checked_at": "2026-12-19T11:38:33.528685+00:00",
-  "venue_last_10_source": "Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed",
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  }
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included."
 }
