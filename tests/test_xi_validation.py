@@ -9,7 +9,7 @@ class OfficialXIValidationTests(unittest.TestCase):
             "official_playing_xi": {
                 "status":"confirmed",
                 "target_match_key":"Team A|Team B|2026-12-19",
-                "source":"https://www.cricbuzz.com/cricket-match-facts/1234",
+                "source":"https://www.windiescricket.com/match/1234",
                 "announced_at":"2026-12-19T10:00:00+00:00",
                 "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]},
             },
@@ -20,8 +20,10 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertFalse(valid_source_url("http://cricbuzz.com/match"))
 
     def test_accepts_approved_host_and_subdomain(self):
-        self.assertTrue(valid_source_url("https://www.cricbuzz.com/match"))
-        self.assertTrue(valid_source_url("https://www.espncricinfo.com/series"))
+        self.assertTrue(valid_source_url("https://www.windiescricket.com/match"))
+        self.assertTrue(valid_source_url("https://www.pcb.com.pk/series"))
+        self.assertFalse(valid_source_url("https://www.cricbuzz.com/match"))
+        self.assertFalse(valid_source_url("https://www.espncricinfo.com/series"))
 
     def test_requires_timezone_aware_non_future_timestamp(self):
         self.assertFalse(valid_announcement_timestamp("2026-12-19T10:00:00"))
