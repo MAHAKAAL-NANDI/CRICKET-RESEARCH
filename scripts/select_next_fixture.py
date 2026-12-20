@@ -174,7 +174,6 @@ def load_manual_target(now):
             or not str(item.get("venue") or "").strip()
             or not str(item.get("competition") or "").strip()
             or not str(item.get("match_url") or "").startswith("https://www.ilt20.ae/")
-            or not str(item.get("ilt20_squad_source_url") or "").startswith("https://www.ilt20.ae/news/")
             or len(sources) < 3 or any(not str(url).startswith(("https://www.ilt20.ae/","https://www.cricbuzz.com/live-cricket-scorecard/")) for url in sources)
             or any(not str(url or "").startswith("https://www.ilt20.ae/team/") for url in roster_urls)
             or not (11 <= len(roster_a) <= 30 and 11 <= len(roster_b) <= 30)
@@ -193,7 +192,7 @@ def load_manual_target(now):
         "competition": item["competition"], "format": item.get("format") or "T20",
         "fixture_id": item["fixture_id"], "ilt20_match_url": item["match_url"],
         "ilt20_roster_urls": list(roster_urls), "ilt20_rosters": {teams[0]: roster_a, teams[1]: roster_b},
-        "ilt20_squad_source_url": item["ilt20_squad_source_url"],
+        "ilt20_squad_source_url": str(item.get("ilt20_squad_source_url") or ""),
         "ilt20_match_centre_id": str(item.get("ilt20_match_centre_id") or ""),
         "ilt20_opponent_confirmation_source": str(item.get("ilt20_opponent_confirmation_source") or ""),
         "ilt20_h2h_records": sorted(h2h_records,key=lambda row: row.get("date") or "",reverse=True)[:5],
