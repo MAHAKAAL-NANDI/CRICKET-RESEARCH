@@ -185,7 +185,14 @@ def _find_official_preview(match_url, team_a, team_b):
     return candidates[0]
 
 def main():
-    data = json.loads(DATA.read_text(encoding="utf-8"))
+    raw_state = DATA.read_text(encoding="utf-8")
+    try:
+        data = json.loads(raw_state)
+    except json.JSONDecodeError as exc:
+        lines = raw_state.splitlines()
+        context = " | ".join(lines[max(0, exc.lineno - 2):exc.lineno + 1])
+        print("Research state JSON invalid at " + str(DATA) + f" line {exc.lineno}, column {exc.colno}, char {exc.pos}: " + repr(context[:1200]), file=sys.stderr)
+        raise
     match = data.get("target_match") or {}
     expected = [str(match.get("team_1") or "").strip(), str(match.get("team_2") or "").strip()]
     fixture_key = "|".join(expected + [str(match.get("date") or "")])
