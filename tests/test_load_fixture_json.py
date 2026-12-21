@@ -1,0 +1,44 @@
+import json, shutil, subprocess, tempfile, unittest
+from pathlib import Path
+REPO_ROOT=Path(__file__).resolve().parents[1]
+LOADER=REPO_ROOT/"scripts"/"load_fixture_json.py"
+class FixtureLoaderPersistenceTests(unittest.TestCase):
+    def prepare(self,root,fixture,research):
+        (root/"scripts").mkdir(parents=True); (root/"data").mkdir(parents=True)
+        shutil.copy2(LOADER,root/"scripts"/"load_fixture_json.py")
+        (root/"data"/"fixture.json").write_text(json.dumps(fixture),encoding="utf-8")
+        (root/"data"/"research.json").write_text(json.dumps(research),encoding="utf-8")
+    def run_loader(self,root):
+        subprocess.run(["python",str(root/"scripts"/"load_fixture_json.py")],check=True,cwd=root,capture_output=True,text=True)
+        return json.loads((root/"data"/"research.json").read_text(encoding="utf-8"))
+    def fixture(self):
+        return {"target_match":{"team_1":"Team A","team_2":"Team B","date":"2099-12-20","time":"20:00 IST","venue":"Ground","format":"T20","cricbuzz_match_id":"12345"},
+            "squads":{"Team A":[f"A{i}" for i in range(14)],"Team B":[f"B{i}" for i in range(14)]},"squad_source":"https://board.example/match-preview"}
+    def research(self):
+        xi={"status":"confirmed","target_match_key":"Team A|Team B|2099-12-20","source":"https://www.windiescricket.com/match/123","announced_at":"2099-12-20T10:00:00+00:00",
+            "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]}}
+        return {"target_match":{"team_1":"Team A","team_2":"Team B","date":"2099-12-20","time":"20:00 IST","venue":"Ground"},
+            "teams":[{"name":team,"players":[{"name":name,"batting":{"runs":33},"bowling":{"wickets":1},"recent_matches":[{"match_id":"m1"}],"history_required_records":1} for name in xi["teams"][team]]} for team in ("Team A","Team B")],
+            "h2h_last_5":[{"match_id":"h2h1"}],"venue_last_10_matches":[{"match_id":"v1"}],"team_last_5":{"Team A":[{"match_id":"f1"}]},
+            "same_ground_last_5":{"verified":True,"matches":[{"match_id":"sg1"}]},"ground_stats":{"avg_first":155},"official_playing_xi":xi,
+            "research_refresh":{"target_match_key":"Team A|Team B|2099-12-20","refreshed_at":"2099-12-20T10:00:00+00:00"},
+            "cricsheet_history_checked_at":"2099-12-20T10:00:00+00:00","fenstats_venue_checked_at":"2099-12-20T10:00:00+00:00",
+            "image_delivery":{"target_match_key":"Team A|Team B|2099-12-20","sent_at":"2099-12-20T10:00:00+00:00"}}
+    def test_loader_twice_preserves_research_and_verified_xi(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,self.fixture(),self.research())
+            first=self.run_loader(root); second=self.run_loader(root)
+            for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats","research_refresh","cricsheet_history_checked_at","fenstats_venue_checked_at","official_playing_xi","image_delivery"):
+                self.assertEqual(second[field],first[field],field)
+            for team in second["teams"]:
+                self.assertEqual(len(team["players"]),11)
+                self.assertEqual(len({p["name"] for p in team["players"]}),11)
+                self.assertTrue(all(p["recent_matches"] and p["batting"] and p["bowling"] for p in team["players"]))
+    def test_new_fixture_clears_collector_cache_and_old_research(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); fixture=self.fixture(); fixture["target_match"]["date"]="2099-12-21"; fixture["squad_source"]="https://board.example/new-match"
+            self.prepare(root,fixture,self.research()); loaded=self.run_loader(root)
+            self.assertEqual(loaded["h2h_last_5"],[]); self.assertEqual(loaded["venue_last_10_matches"],[])
+            self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
+            self.assertNotIn("cricsheet_history_checked_at",loaded); self.assertNotIn("fenstats_venue_checked_at",loaded); self.assertNotIn("image_delivery",loaded)
+if __name__=="__main__": unittest.main()
