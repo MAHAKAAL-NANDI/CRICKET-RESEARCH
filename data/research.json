@@ -10,11 +10,11 @@
   "image_preview_delivery": {
     "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-21T07:35:41.612511+00:00",
+    "sent_at": "2026-12-21T07:36:51.980441+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 82,
     "payload_sha256": "3d94587c4a8b658393c5820c8dfd29f0be7aff561df64c105051649105024786",
-    "workflow_run_id": "50752433974"
+    "workflow_run_id": "50752444899"
   },
   "research_refresh": {
     "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
