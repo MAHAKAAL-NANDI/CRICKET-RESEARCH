@@ -61,6 +61,17 @@ def main():
         players = [p for p in players if p]
         if not 11 <= len(players) <= 30 or len({p.casefold() for p in players}) != len(players):
             raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–30 distinct roster names; found {len(players)}.")
+    # Block roster-only previews if all saved player statistics are empty.
+    stat_rows=0
+    for team in teams:
+        for player in (team.get("players") or []):
+            for field in ("batting","bowling"):
+                value=player.get(field)
+                if isinstance(value,dict) and value: stat_rows+=1
+            for record in (player.get("recent_matches") or []):
+                if (isinstance(record.get("batting"),dict) and record.get("batting")) or (isinstance(record.get("bowling"),dict) and record.get("bowling")): stat_rows+=1
+    if stat_rows==0:
+        raise SystemExit("Squad preview blocked: player histories/statistics are empty; README requires populated sourced statistics before delivery.")
     xi = data.get("official_playing_xi") or {}
     if str(xi.get("status") or "").casefold() == "confirmed":
         print("Official XI is marked confirmed; final XI readiness still requires independent exact-fixture validation.")
