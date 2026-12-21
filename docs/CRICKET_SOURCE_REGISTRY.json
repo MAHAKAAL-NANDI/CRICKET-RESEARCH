@@ -129,33 +129,37 @@
       "integration_status": "registry_only_not_pipeline_enabled"
     },
     {
-      "id": "opencricket_api",
-      "name": "OpenCricket API",
+      "id": "bigballsdata_cricket_api",
+      "name": "BigBallsData Cricket API",
       "priority": 3,
       "kind": "hosted_cricket_api",
-      "access": "free_starter_api_key_1000_requests_per_month",
-      "url": "https://opencricketapi.com/",
-      "pricing_url": "https://opencricketapi.com/pricing",
+      "access": "free_api_key_1000_requests_daily_100_per_minute",
+      "url": "https://bigballsdata.com/cricket-api",
+      "documentation_url": "https://bigballsdata.com/docs/quickstart",
       "coverage": [
-        "recent_matches_last_12_months",
-        "recent_scorecards",
-        "competition_tables",
-        "player_and_team_profiles"
+        "cricket_series",
+        "cricket_matches",
+        "completed_match_scorecards",
+        "player_profiles",
+        "live_match_state"
       ],
       "supports_sections": [
-        "fixture_metadata",
+        "h2h_last_5",
+        "team_last_5",
+        "player_recent_matches",
         "scorecard_supplement",
-        "player_metadata",
-        "published_squads_candidate"
+        "historical_match_results"
       ],
-      "method": "Use free Starter key only for recent coverage and quotas. Respect source and licence labels in each response; do not assume access to live scores, full archive, or delivery-level history on free tier.",
+      "method": "Authenticate with Authorization: Bearer BIGBALLSDATA_API_KEY. Check /v1/user/me before use; discover competitions via /v1/cricket/series, retrieve matches via /v1/cricket/matches, and obtain innings batting/bowling from /v1/cricket/matches/{id}/scorecard. Preserve match/player IDs, source URLs and retrieval timestamps. Use only when the returned competition, season, date and teams match the target query.",
       "limits": [
-        "Free tier limited to 1,000 monthly requests, 10 per minute, matches from prior 12 months.",
-        "Live scores/fixtures and archived ball-by-ball deliveries are paid plan features according to pricing.",
-        "Historical data partly derives from Cricsheet; it is not independent corroboration of Cricsheet records."
+        "Free tier: 1,000 requests/day and 100 requests/minute (2,000/day after GitHub linking); quotas are account-specific.",
+        "Free history depth is limited to the current and most-recent season; verify actual competition coverage before relying on it.",
+        "The public coverage page currently lists Big Bash League historical seasons through 2025-26 and reports no forward BBL fixtures; do not assume the upcoming 2026-27 schedule is available.",
+        "Ball-by-ball delivery stream is Pro; scorecards are innings-level and not a substitute for live ball-by-ball commentary.",
+        "Third-party data only; never use it as first-party evidence for official playing XI announcements."
       ],
       "attribution_required": true,
-      "integration_status": "registry_only_not_pipeline_enabled"
+      "integration_status": "authentication_and_coverage_smoke_check_enabled_data_collector_not_yet_enabled"
     },
     {
       "id": "api_sh_espncricinfo",
