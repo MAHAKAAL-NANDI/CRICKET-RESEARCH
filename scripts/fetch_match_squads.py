@@ -44,6 +44,17 @@ def main():
     except Exception:
         xi_confirmed = False
     xi_teams = xi.get("teams") or {}
+    if xi.get("status") == "confirmed" and not xi_confirmed:
+        data["official_playing_xi_candidate"] = {
+            **xi, "status": "candidate_unverified",
+            "note": "Saved XI failed first-party source, timestamp, fixture, or 11-player validation."
+        }
+        data["official_playing_xi"] = {
+            "status": "unconfirmed", "target_match_key": key,
+            "source": None, "announced_at": None, "teams": {},
+            "note": "Waiting for valid first-party XI evidence."
+        }
+        xi_teams = {}
 
     prior_teams = {str(team.get("name") or ""): team for team in data.get("teams", [])}
     checked = datetime.now(timezone.utc).isoformat()
