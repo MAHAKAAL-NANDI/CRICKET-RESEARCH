@@ -18,7 +18,7 @@
   },
   "research_refresh": {
     "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "refreshed_at": "2026-12-21T08:50:18.760434+00:00"
+    "refreshed_at": "2026-12-21T08:53:27.898609+00:00"
   },
   "official_playing_xi": {
     "status": "unconfirmed",
@@ -56,7 +56,7 @@
     "status": "published_match_squads",
     "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
     "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "checked_at": "2026-12-21T08:43:44.744744+00:00",
+    "checked_at": "2026-12-21T08:52:44.661332+00:00",
     "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "cricket_australia_player_history_any_records": true,
@@ -257,11 +257,11 @@
   },
   "cricket_australia_player_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
   "cricket_australia_player_history_fixtures_checked": 120,
-  "team_last_5_checked_at": "2026-12-21T08:50:17.252795+00:00",
+  "team_last_5_checked_at": "2026-12-21T08:53:26.413201+00:00",
   "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
   "cricket_australia_venue_records_found": 78,
   "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
-  "fenstats_venue_checked_at": "2026-12-21T08:50:18.552185+00:00",
+  "fenstats_venue_checked_at": "2026-12-21T08:53:27.742006+00:00",
   "teams": [
     {
       "name": "Melbourne Stars",
@@ -729,7 +729,7 @@
     "source_urls": [
       "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
     ],
-    "checked_at": "2026-12-21T08:43:44.744770+00:00"
+    "checked_at": "2026-12-21T08:52:44.661358+00:00"
   },
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
