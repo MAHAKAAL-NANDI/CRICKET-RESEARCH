@@ -346,23 +346,11 @@ jobs:
               caption = ""
           else:
               caption = ""
-          if os.environ.get("FINAL_READY") == "true":
-              prior = data.get("image_delivery") or data.get("image_preview_delivery") or {}
-          else:
-              prior = data.get("image_preview_delivery") or {}
-          prior_message_id = prior.get("telegram_message_id")
-          same_fixture = prior.get("target_match_key") == "|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-          edit_existing = same_fixture and isinstance(prior_message_id, int) and prior_message_id > 0
-          if edit_existing:
-              fields = [
-                  ("chat_id", chat_id.encode()),
-                  ("message_id", str(prior_message_id).encode()),
-                  ("media", json.dumps({"type":"photo","media":"attach://photo","caption":caption}).encode()),
-              ]
-              endpoint = "editMessageMedia"
-          else:
-              fields = [("chat_id", chat_id.encode()), ("caption", caption.encode())]
-              endpoint = "sendPhoto"
+          # Send a fresh Telegram photo message whenever the delivery gate detects
+          # a changed report payload. Editing an existing message does not reliably
+          # generate a push notification for the user.
+          fields = [("chat_id", chat_id.encode()), ("caption", caption.encode())]
+          endpoint = "sendPhoto"
           body = bytearray()
           for key, value in fields:
               body.extend(f"--{boundary}\r\n".encode())
@@ -388,30 +376,12 @@ jobs:
                   result = json.loads(response.read().decode("utf-8"))
           except urllib.error.HTTPError as exc:
               detail = exc.read().decode("utf-8", errors="replace")[:1200]
-              # Telegram returns 400 when editMessageMedia receives an identical
-              # photo and caption. The existing message is already correct; treat
-              # this idempotent no-op as a confirmed current-page state.
-              try:
-                  error_payload = json.loads(detail)
-              except (TypeError, ValueError):
-                  error_payload = {}
-              unchanged = (
-                  edit_existing
-                  and exc.code == 400
-                  and error_payload.get("ok") is False
-                  and "message is not modified" in str(error_payload.get("description", "")).casefold()
-              )
-              if unchanged:
-                  status = 200
-                  result = {"ok": True, "result": {"message_id": prior_message_id}, "unchanged": True}
-                  print("Telegram reports the existing alert is already identical; treating it as up to date.")
-              else:
-                  raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
+              raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
           message = result.get("result") or {}
-          message_id = message.get("message_id") or (prior_message_id if edit_existing else None)
+          message_id = message.get("message_id")
           if status != 200 or result.get("ok") is not True or not isinstance(message_id, int) or message_id <= 0:
-              raise SystemExit("Telegram did not confirm the existing-page edit or first image delivery.")
-          print("Updated the existing Telegram match alert page." if edit_existing else "Sent the first Telegram match alert page.")
+              raise SystemExit("Telegram did not confirm a fresh image message delivery.")
+          print("Sent a fresh Telegram match alert notification.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("message_id=" + str(message_id) + "\n")
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
