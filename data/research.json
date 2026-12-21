@@ -18,7 +18,7 @@
   },
   "research_refresh": {
     "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "refreshed_at": "2026-12-21T08:53:27.898609+00:00"
+    "refreshed_at": "2026-12-21T08:59:25.845944+00:00"
   },
   "official_playing_xi": {
     "status": "unconfirmed",
@@ -261,7 +261,7 @@
   "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
   "cricket_australia_venue_records_found": 78,
   "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
-  "fenstats_venue_checked_at": "2026-12-21T08:53:27.742006+00:00",
+  "fenstats_venue_checked_at": "2026-12-21T08:59:25.705935+00:00",
   "teams": [
     {
       "name": "Melbourne Stars",
