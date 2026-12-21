@@ -424,7 +424,7 @@
     "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
     "status": "published_match_squads",
     "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "checked_at": "2026-12-20T23:46:19.212161+00:00",
+    "checked_at": "2026-12-21T00:19:43.314682+00:00",
     "note": "Fixture-specific published squad lists; not the official playing XI."
   },
   "cricsheet_history_target_key": "West Indies Women|Pakistan Women|2026-12-20",
@@ -4298,7 +4298,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-      "squad_checked_at": "2026-12-20T23:46:19.212161+00:00"
+      "squad_checked_at": "2026-12-21T00:19:43.314682+00:00"
     },
     {
       "name": "Pakistan Women",
@@ -8158,14 +8158,14 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-      "squad_checked_at": "2026-12-20T23:46:19.212161+00:00"
+      "squad_checked_at": "2026-12-21T00:19:43.314682+00:00"
     }
   ],
   "published_squads": {
     "source": "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
     "status": "published_match_squads",
     "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "checked_at": "2026-12-20T23:46:19.212161+00:00",
+    "checked_at": "2026-12-21T00:19:43.314682+00:00",
     "teams": {
       "West Indies Women": [
         "Hayley Matthews",
