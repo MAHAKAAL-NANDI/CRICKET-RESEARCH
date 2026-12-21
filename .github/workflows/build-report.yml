@@ -343,9 +343,9 @@ jobs:
               raise SystemExit("Rendered report image is missing.")
           boundary = "----NandiCricketReportBoundary"
           if os.environ.get("FINAL_READY") == "true":
-              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nVerified fixture and official playing XIs • Full reference-format report"
+              caption = ""
           else:
-              caption = "🏏 CRICKET MATCH ANALYSIS & PRE-MATCH STATS\nSQUAD PREVIEW ONLY • Published match squads • NOT the official playing XI • Will be updated after official XIs are announced"
+              caption = ""
           if os.environ.get("FINAL_READY") == "true":
               prior = data.get("image_delivery") or data.get("image_preview_delivery") or {}
           else:
