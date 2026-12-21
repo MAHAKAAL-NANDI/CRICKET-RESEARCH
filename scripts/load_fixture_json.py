@@ -64,7 +64,12 @@ def main():
             "cricsheet_history_checked_at","cricsheet_history_version","cricsheet_history_target_key","cricket_australia_player_history_checked_at",
             "cricket_australia_player_history_version","cricket_australia_player_history_target_key","cricket_australia_player_history_fixtures_checked",
             "cricket_australia_venue_checked_at","cricket_australia_h2h_checked_at","cricket_australia_team_form_checked_at","fenstats_venue_checked_at",
-            "fenstats_venue_version","team_last_5_checked_at","h2h_last_5_checked_at","same_ground_last_5_checked_at","sections_refreshed_at","sections_refresh_source","player_history_sources"):
+            "fenstats_venue_version","team_last_5_checked_at","h2h_last_5_checked_at","same_ground_last_5_checked_at","sections_refreshed_at","sections_refresh_source","player_history_sources",
+            "cricket_australia_team_form_errors","cricket_australia_player_history_any_records","cricket_australia_player_history_scope","cricket_australia_player_history_status",
+            "cricket_australia_venue_records_found","cricket_australia_h2h_records_found","cricket_australia_h2h_candidates","cricket_australia_h2h_scorecards_found",
+            "cricket_australia_h2h_failures","fenstats_venue_status","espncricinfo_direct_failures","espncricinfo_direct_success_count","tigzig_odi_records_added",
+            "same_ground_last_5_status","same_ground_last_5_source","same_ground_last_5_note","venue_last_10_source","venue_last_10_dedup_note",
+            "ground_data_note","h2h_last_5_source","h2h_source","team_last_5_source","cricket_australia_venue_source","cricket_australia_h2h_source"):
             data.pop(field,None)
         for field in ("image_delivery","image_preview_delivery","prematch_alert","report_delivery"): data.pop(field,None)
         data["selected_fixture"]={"fixture_key":key,"fixture_id":key.replace("|","-"),"source":source,"source_urls":[source],"checked_at":datetime.now(timezone.utc).isoformat()}
