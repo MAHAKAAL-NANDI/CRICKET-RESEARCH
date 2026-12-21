@@ -33,6 +33,7 @@ on:
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_bigballsdata_api.py"
+      - "scripts/fetch_bigballsdata_histories.py"
       - "scripts/persist_research_data.py"
       - "scripts/report_spec.py"
       - "scripts/render_template_image.py"
@@ -110,6 +111,8 @@ jobs:
           fenstats_version=data.get("fenstats_venue_version")
           cricsheet_version=data.get("cricsheet_history_version")
           cricket_australia_version=data.get("cricket_australia_player_history_version")
+          bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+          bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
           # Never let the six-hour freshness cache suppress collectors while the
           # readiness gate still has known data gaps.
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
@@ -169,7 +172,7 @@ jobs:
               for team in data.get("teams",[])[:2]
           )
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
-          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (cricsheet_version != 11) or (cricket_australia_version != 2)
+          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 3) or (cricsheet_version != 11) or (cricket_australia_version != 2) or (not bigballsdata_current)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
@@ -194,6 +197,16 @@ jobs:
         run: |
           if ! python scripts/fetch_cricket_australia_histories.py; then
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
+          fi
+      - name: Supplement player histories from BigBallsData scorecards
+        if: steps.refresh.outputs.refresh == 'true'
+        env:
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+          FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh }}
+        run: |
+          if ! python scripts/fetch_bigballsdata_histories.py; then
+            echo "::warning::BigBallsData scorecard supplement unavailable; existing verified histories are retained and strict readiness validation remains active."
           fi
       - name: Supplement exact-ground last ten from FenStats
         if: steps.refresh.outputs.refresh == 'true'
