@@ -1,0 +1,14 @@
+{
+  "target_match": {
+    "team_1": "",
+    "team_2": "",
+    "date": "",
+    "time": "",
+    "venue": "",
+    "format": "",
+    "competition": "",
+    "cricbuzz_match_id": ""
+  },
+  "squad_source": "",
+  "squads": {}
+}
