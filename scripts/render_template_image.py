@@ -245,7 +245,7 @@ def players(team,x,y,h,headcolor):
         runs=sum(int((m.get("batting") or {}).get("runs") or 0) for m in matches)
         wickets=sum(int((m.get("bowling") or {}).get("wickets") or 0) for m in matches)
         if role=="Bowler": return (wickets, runs)
-        if role=="All-Rounder": return (runs + wickets*20, runs, wickets)
+        if role=="All rounder": return (runs + wickets*20, runs, wickets)
         return (runs, wickets)
     ordered=[]
     for category in categories:
@@ -280,8 +280,8 @@ def players(team,x,y,h,headcolor):
     # blank bottom whitespace keeps panels balanced and visual reference-like.
 # draw panels
 h2h();form();venue();ground()
-players(A,RX,256,430,NAVY)
-players(B,RX,710,430,"#159c8b")
+players(A,RX,256,540,NAVY)
+players(B,RX,810,570,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 im.save(out,optimize=True)
 print(f"Rendered reference-layout PNG {out} ({W*SCALE}x{H*SCALE}, 2x).")
