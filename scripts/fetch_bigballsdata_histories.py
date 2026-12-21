@@ -347,7 +347,7 @@ def main():
         return 0
     data["bigballsdata_player_history_target_key"] = target_key
     data["bigballsdata_player_history_attempted_at"] = datetime.now(timezone.utc).isoformat()
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     players = [player for team in data.get("teams", [])[:2] for player in team.get("players", []) if player.get("name")]
     players_by_name = {}
@@ -371,7 +371,7 @@ def main():
         data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
         data["bigballsdata_player_history_series"] = series_name
         data["bigballsdata_player_history_matches_checked"] = 0
-        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("BigBallsData returned no matches for series " + series_name + "; result cached for six hours.")
         return 0
 
