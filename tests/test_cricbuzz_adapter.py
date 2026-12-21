@@ -1,8 +1,15 @@
 import unittest
-from scripts.poll_cricbuzz_dismissals import extract_status, is_live_status, scorecard_teams
+from scripts.poll_cricbuzz_dismissals import bind_live_snapshot, extract_status, is_live_status, scorecard_teams
 
 
 class CricbuzzAdapterTests(unittest.TestCase):
+    def test_live_snapshot_is_bound_to_exact_match_id(self):
+        research = {"live_state": {"dismissed_players": ["Batter A"]}}
+        state = bind_live_snapshot(research, "123456")
+        self.assertEqual(state["match_id"], "123456")
+        self.assertEqual(state["match_status"], "live")
+        self.assertEqual(state["dismissed_players"], ["Batter A"])
+
     def test_live_status_is_required(self):
         self.assertTrue(is_live_status("In Progress"))
         self.assertTrue(is_live_status("Live"))
