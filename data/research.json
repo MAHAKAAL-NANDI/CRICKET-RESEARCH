@@ -1,41 +1,67 @@
 {
-  "tigzig_odi_records_added": 0,
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
-  "cricsheet_history_version": 11,
-  "cricket_australia_h2h_source": [
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
-  ],
-  "cricket_australia_player_history_status": "skipped_unsupported_format",
-  "cricket_australia_player_history_fixtures_checked": 120,
-  "espncricinfo_direct_success_count": 0,
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-21T07:25:35.677878+00:00",
-      "competition_ids": [
-        "3185",
-        "4499",
-        "4597",
-        "4691"
-      ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 200,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    }
-  },
   "player_history_sources": {},
-  "cricket_australia_team_form_counts": {
-    "Abu Dhabi Knight Riders": 5,
-    "Gulf Giants": 5
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "sources": [
+    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
+    "https://www.windiescricket.com/fixtures/comp_id/9591/"
+  ],
+  "tigzig_odi_checked_at": "2026-12-20T23:31:10.876630+00:00",
+  "image_preview_delivery": {
+    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-21T07:35:41.612511+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 82,
+    "payload_sha256": "3d94587c4a8b658393c5820c8dfd29f0be7aff561df64c105051649105024786",
+    "workflow_run_id": "50752433974"
   },
+  "research_refresh": {
+    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+    "refreshed_at": "2026-12-21T07:36:50.248626+00:00"
+  },
+  "official_playing_xi": {
+    "status": "unconfirmed",
+    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+    "source": null,
+    "announced_at": null,
+    "teams": {},
+    "retrieval_provider": "Awaiting independently verified official XI"
+  },
+  "h2h_last_5": [],
+  "cricket_australia_team_form_errors": [],
+  "fenstats_venue_version": 3,
+  "cricsheet_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+  "same_ground_last_5": {
+    "matches": [],
+    "verified": false
+  },
+  "espncricinfo_direct_version": 12,
+  "target_match": {
+    "team_1": "Melbourne Stars",
+    "team_2": "Brisbane Heat",
+    "date": "2026-12-21",
+    "time": "13:45 IST",
+    "venue": "Junction Oval, Melbourne",
+    "format": "T20",
+    "competition": "KFC BBL|16, Match 8",
+    "cricbuzz_match_id": "",
+    "sources": [
+      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    ]
+  },
+  "fenstats_venue_status": "unavailable",
+  "cricsheet_archives_checked": 1,
+  "squad_source": {
+    "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI.",
+    "checked_at": "2026-12-21T07:35:55.946458+00:00",
+    "status": "published_match_squads",
+    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+  },
+  "cricket_australia_player_history_any_records": true,
   "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
-  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-21T07:25:35.677878+00:00",
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
     "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
@@ -44,61 +70,9 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "h2h_last_5": [],
-  "tigzig_odi_version": 1,
-  "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-21T07:25:35.677878+00:00",
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048,
-    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
-  },
-  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-  "venue_last_10_matches": [],
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "h2h_last_5_source": null,
-  "same_ground_last_5_status": "pending_verified_source_data",
   "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
-  "cricket_australia_h2h_candidates": 22,
-  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
-  "fenstats_venue_status": "unavailable",
-  "same_ground_last_5": {
-    "verified": false,
-    "matches": []
-  },
-  "selected_fixture": {
-    "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "fixture_id": "Melbourne Stars-Brisbane Heat-2026-12-21",
-    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "source_urls": [
-      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
-    ],
-    "checked_at": "2026-12-21T07:34:58.881370+00:00"
-  },
-  "team_last_5_checked_at": "2026-12-21T07:35:33.531771+00:00",
-  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
-  "cricket_australia_venue_records_found": 78,
-  "cricket_australia_player_history_version": 2,
-  "fenstats_venue_checked_at": "2026-12-21T07:35:34.773944+00:00",
+  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
   "sections_refreshed_at": null,
-  "cricket_australia_h2h_failures": [],
-  "espncricinfo_direct_version": 12,
-  "venue_last_10_source": null,
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "cricket_australia_team_form_errors": [],
-  "fenstats_venue_version": 3,
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
     "Laura Wolvaardt": "HTTP Error 403: Forbidden",
@@ -128,18 +102,43 @@
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
   },
+  "last_completed_fixture_cleanup": {
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "completed_status": "complete",
+    "completion_source": "https://www.cricbuzz.com/api/mcenter/comm/179465",
+    "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
+  },
   "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
-  "cricsheet_archives_checked": 1,
-  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
-  "ground_stats": {},
-  "cricket_australia_h2h_records_found": 20,
-  "sources": [
-    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
-    "https://www.windiescricket.com/fixtures/comp_id/9591/"
+  "cricket_australia_h2h_failures": [],
+  "venue_last_10_source": null,
+  "cricket_australia_player_history_version": 2,
+  "cricket_australia_h2h_source": [
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
   ],
+  "ground_stats": {},
+  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
+  "h2h_last_5_source": null,
+  "live_state": {
+    "dismissed_players": [],
+    "last_updated": null,
+    "source": "",
+    "match_id": ""
+  },
   "cricsheet_history_checked_at": "2026-12-21T07:23:41.626311+00:00",
+  "tigzig_odi_records_added": 0,
+  "cricket_australia_h2h_records_found": 20,
+  "cricket_australia_team_form_counts": {
+    "Abu Dhabi Knight Riders": 5,
+    "Gulf Giants": 5
+  },
+  "cricket_australia_h2h_candidates": 22,
+  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
+  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
   "cricket_australia_h2h_scorecards_found": 21,
+  "same_ground_last_5_status": "pending_verified_source_data",
+  "cricsheet_history_version": 11,
+  "tigzig_odi_version": 1,
   "team_last_5": {
     "Melbourne Stars": [
       {
@@ -256,39 +255,13 @@
       }
     ]
   },
-  "tigzig_odi_checked_at": "2026-12-20T23:31:10.876630+00:00",
-  "cricket_australia_player_history_any_records": true,
-  "last_completed_fixture_cleanup": {
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "completed_status": "complete",
-    "completion_source": "https://www.cricbuzz.com/api/mcenter/comm/179465",
-    "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
-  },
-  "official_playing_xi": {
-    "status": "unconfirmed",
-    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "source": null,
-    "announced_at": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
-  },
-  "research_refresh": {
-    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "refreshed_at": "2026-12-21T07:35:39.968832+00:00"
-  },
-  "target_match": {
-    "team_1": "Melbourne Stars",
-    "team_2": "Brisbane Heat",
-    "date": "2026-12-21",
-    "time": "13:45 IST",
-    "venue": "Junction Oval, Melbourne",
-    "format": "T20",
-    "competition": "KFC BBL|16, Match 8",
-    "cricbuzz_match_id": "",
-    "sources": [
-      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
-    ]
-  },
+  "cricket_australia_player_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+  "cricket_australia_player_history_fixtures_checked": 120,
+  "team_last_5_checked_at": "2026-12-21T07:36:44.599199+00:00",
+  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "cricket_australia_venue_records_found": 78,
+  "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
+  "fenstats_venue_checked_at": "2026-12-21T07:36:45.938761+00:00",
   "teams": [
     {
       "name": "Melbourne Stars",
@@ -749,28 +722,55 @@
       ]
     }
   ],
-  "squad_source": {
-    "status": "published_match_squads",
+  "selected_fixture": {
+    "fixture_id": "Melbourne Stars-Brisbane Heat-2026-12-21",
     "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "checked_at": "2026-12-21T07:34:58.881341+00:00",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
+    "checked_at": "2026-12-21T07:35:55.946500+00:00",
+    "source_urls": [
+      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    ],
+    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
   },
-  "live_state": {
-    "dismissed_players": [],
-    "last_updated": null,
-    "source": "",
-    "match_id": ""
+  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
+  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
+  "cricket_australia_player_history_status": "skipped_unsupported_format",
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048,
+    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
   },
-  "cricsheet_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-  "cricket_australia_player_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-  "image_preview_delivery": {
-    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "report_stage": "squad_preview",
-    "sent_at": "2026-12-21T07:35:41.612511+00:00",
-    "status": "telegram_preview_confirmed",
-    "telegram_message_id": 82,
-    "payload_sha256": "3d94587c4a8b658393c5820c8dfd29f0be7aff561df64c105051649105024786",
-    "workflow_run_id": "50752433974"
-  }
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "espncricinfo_direct_success_count": 0,
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-21T07:25:35.677878+00:00",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 200,
+      "scorecards_failed": 0,
+      "provider_version": 2
+    }
+  },
+  "venue_last_10_matches": []
 }
