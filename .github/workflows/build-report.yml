@@ -112,7 +112,7 @@ jobs:
           cricsheet_version=data.get("cricsheet_history_version")
           cricket_australia_version=data.get("cricket_australia_player_history_version")
           bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-          bigballsdata_current=(data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
+          bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
           # Never let the six-hour freshness cache suppress collectors while the
           # readiness gate still has known data gaps.
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
