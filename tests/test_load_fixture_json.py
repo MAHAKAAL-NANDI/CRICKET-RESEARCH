@@ -6,6 +6,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
     def prepare(self,root,fixture,research):
         (root/"scripts").mkdir(parents=True); (root/"data").mkdir(parents=True)
         shutil.copy2(LOADER,root/"scripts"/"load_fixture_json.py")
+        shutil.copy2(REPO_ROOT/"scripts"/"xi_validation.py",root/"scripts"/"xi_validation.py")
         (root/"data"/"fixture.json").write_text(json.dumps(fixture),encoding="utf-8")
         (root/"data"/"research.json").write_text(json.dumps(research),encoding="utf-8")
     def run_loader(self,root):
