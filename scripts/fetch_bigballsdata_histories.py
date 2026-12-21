@@ -414,10 +414,16 @@ def main():
         if not incoming:
             continue
         player["recent_matches"] = merge_history(player.get("recent_matches"), incoming, required)
-        count = len({(str(row.get("date") or ""), norm(row.get("opponent"))) for row in player["recent_matches"]})
+        verified_keys = {
+            (str(row.get("date") or ""), norm(row.get("opponent")))
+            for row in player["recent_matches"]
+            if isinstance(row.get("batting"), dict) and row.get("batting")
+            and isinstance(row.get("bowling"), dict) and row.get("bowling")
+        }
+        count = len(verified_keys)
         player["history_verified_records"] = min(count, required)
         player["history_target_records"] = required
-        player["history_status"] = "complete_last_10" if count >= required else "partial_verified_history"
+        player["history_status"] = ("complete_last_10" if required >= 10 else "complete_required_history") if count >= required else "partial_verified_history"
         player["history_checked_at"] = checked_at
         sources_checked = list(player.get("history_sources_checked") or [])
         if SOURCE_NAME not in sources_checked:
