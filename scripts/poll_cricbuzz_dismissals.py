@@ -86,6 +86,14 @@ def is_terminal_status(status):
     }
 
 
+def bind_live_snapshot(research, match_id):
+    """Bind the confirmed live dismissal snapshot to this exact Cricbuzz fixture."""
+    state = research.setdefault("live_state", {})
+    state["match_id"] = str(match_id)
+    state["match_status"] = "live"
+    return state
+
+
 def is_live_status(status):
     value = re.sub(r"[^a-z0-9]+", " ", str(status or "").casefold()).strip()
     if is_terminal_status(value):
@@ -200,6 +208,7 @@ def main():
 
     research["target_match"] = match
     newly_out = apply_dismissals(research, normalized)
+    bind_live_snapshot(research, args.match_id)
     if newly_out:
         RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
