@@ -347,6 +347,8 @@ def main():
         print("BigBallsData scorecard collection is in its six-hour success / twenty-minute retry cooldown.")
         return 0
     data["bigballsdata_player_history_target_key"] = target_key
+    # A previous success timestamp must not suppress retries after this attempt fails.
+    data.pop("bigballsdata_player_history_checked_at", None)
     data["bigballsdata_player_history_attempted_at"] = datetime.now(timezone.utc).isoformat()
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
