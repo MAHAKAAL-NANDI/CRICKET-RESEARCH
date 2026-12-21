@@ -25,7 +25,11 @@ def norm(value):
 
 # Cricbuzz may expand a commonly shortened player name in live scorecards.
 # This narrowly scoped canonical alias avoids fuzzy matching.
-ALIASES = {"mitchell marsh": "mitch marsh"}
+ALIASES = {
+    "mitchell marsh": "mitch marsh",
+    # Cricbuzz scorecards sometimes expand Mac Wright to his registered full name.
+    "macalister wright": "mac wright",
+}
 
 def canonical(value):
     key = norm(value)
