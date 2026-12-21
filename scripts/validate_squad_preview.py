@@ -28,12 +28,12 @@ def require_records(records, count, label, fields):
 
 def venue_key(row):
     import re
-    parts = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
     if len(parts) != 2:
         return None
     totals = []
     for part in parts:
-        match = re.match(r"\\s*(\\d+)", part)
+        match = re.match(r"\s*(\d+)", part)
         if not match:
             return None
         totals.append(int(match.group(1)))
