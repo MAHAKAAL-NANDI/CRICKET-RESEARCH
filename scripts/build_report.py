@@ -14,18 +14,20 @@ SOURCE = ROOT / "data" / "research.json"
 DEST = ROOT / "output" / "cricket_research_report.xlsx"
 NAVY, PALE, WHITE, GREY = "17365D", "EAF1F8", "FFFFFF", "666666"
 EDGE = Side(style="thin", color="B7C9D6")
-ROLE_ORDER = ("Batsmen", "All-rounders", "Bowlers")
+ROLE_ORDER = ("Batsman", "All rounder", "Bowler")
 
 def clean(x):
     return "" if x is None else x
 
 def role_group(role):
-    r = (role or "").strip().lower().replace("-", " ")
+    r = " ".join(re.sub(r"[^a-z]+", " ", str(role or "").casefold()).split())
     if any(k in r for k in ("all round", "allround")):
-        return "All-rounders"
-    if any(k in r for k in ("bowl", "spinner", "pace", "fast")):
-        return "Bowlers"
-    return "Batsmen"
+        return "All rounder"
+    if any(k in r for k in ("bowl", "spinner", "pace", "fast bowler")):
+        return "Bowler"
+    if any(k in r for k in ("bat", "batter", "batsman", "opening")):
+        return "Batsman"
+    return "Batsman"
 
 def normalize_player_name(name):
     """Normalize names for exact dismissal matching without fuzzy substitutions."""
