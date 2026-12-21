@@ -84,6 +84,17 @@ class BigBallsDataHistoryTests(unittest.TestCase):
         self.assertEqual(records, {})
         self.assertEqual(status, "unavailable")
 
+    def test_does_not_mix_womens_and_mens_big_bash_records(self):
+        self.assertFalse(MODULE.belongs_to_series(
+            {"league": "Women's Big Bash League"}, "Big Bash League"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Big Bash League"}, "Big Bash League"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Women's Big Bash League"}, "Women's Big Bash League"
+        ))
+
     def test_rejects_unfinished_or_target_day_match(self):
         unfinished = dict(self.match, status="live")
         records, status = MODULE.build_match_records(
