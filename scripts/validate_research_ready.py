@@ -97,6 +97,12 @@ def main():
     venue=data.get("venue_last_10_matches") or []
     if len(venue)!=10:
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
+    if target_format in {"T20", "T20I"}:
+        bad_formats=[str(record.get("format") or "unknown") for record in venue[:10]
+                     if str(record.get("format") or "").upper() not in {"T20", "T20I"}]
+        if bad_formats:
+            raise SystemExit("Report blocked: T20 venue profile contains mixed/unknown formats ("+
+                             ", ".join(sorted(set(bad_formats)))+"). Refresh ten exact-ground T20/T20I scorecards; mixed-format averages are prohibited.")
     venue_keys=[]
     for record in venue[:10]:
         if not all(record.get(k) for k in ("date","teams","score","result","venue","source")):
