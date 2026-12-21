@@ -231,7 +231,13 @@ def players(team,x,y,h,headcolor):
     for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
     yy+=20
     selected=team["players"] if partial_squad_report else team["players"][:11]
-    categories=("Batsman","All-Rounder","Bowler")
+    categories=("Batsman","All rounder","Bowler")
+    def normalize_role(role):
+        r=re.sub(r"[^a-z]+"," ",str(role or "").casefold()).strip()
+        if any(k in r for k in ("all round","allround")): return "All rounder"
+        if any(k in r for k in ("bowl","spinner","pace","fast bowler")): return "Bowler"
+        if any(k in r for k in ("bat","batter","batsman","opening")): return "Batsman"
+        return "Role unverified"
     def player_strength(player, role):
         matches=hist(player)
         runs=sum(int((m.get("batting") or {}).get("runs") or 0) for m in matches)
@@ -241,10 +247,10 @@ def players(team,x,y,h,headcolor):
         return (runs, wickets)
     ordered=[]
     for category in categories:
-        group=[p for p in selected if p.get("role")==category]
+        group=[p for p in selected if normalize_role(p.get("role"))==category]
         group.sort(key=lambda p:player_strength(p,category),reverse=True)
         ordered.extend((category,p) for p in group)
-    unknown=[p for p in selected if p.get("role") not in categories]
+    unknown=[p for p in selected if normalize_role(p.get("role"))=="Role unverified"]
     if unknown:
         ordered.extend(("Role unverified",p) for p in unknown)
     nonempty_groups=sum(1 for category in categories+("Role unverified",) if any(label==category for label,_ in ordered))
