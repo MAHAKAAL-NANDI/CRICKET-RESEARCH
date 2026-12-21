@@ -119,7 +119,7 @@ LX, LW=34,520
 def h2h():
     x,y,w,h=LX,256,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
-    cell(x1,y+31,half,20,"TEAM A",NAVY,10,True,WHITE); cell(x2,y+31,half,20,"TEAM B",TEAL,10,True,WHITE)
+    cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
     rows=(DATA.get("h2h_last_5") or [])[:5]
     for i in range(5):
         rec=rows[i] if i<len(rows) else {}
