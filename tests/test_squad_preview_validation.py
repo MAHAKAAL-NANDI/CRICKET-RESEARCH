@@ -11,10 +11,18 @@ SPEC = importlib.util.spec_from_file_location(
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
+
 class SquadPreviewValidationTests(unittest.TestCase):
     def sample(self):
         names = ["Team A", "Team B"]
         key = "Team A|Team B|2099-12-20"
+        source = "https://scores.example/match"
+        def form_rows(team, prefix):
+            return [
+                {"date": f"2026-12-{i:02d}", "opponent": f"{prefix}{i}", "score": "150/5",
+                 "opponent_score": "140/8", "result": f"{team} won by 10 runs", "source": source}
+                for i in range(1, 6)
+            ]
         return {
             "target_match": {
                 "team_1": names[0], "team_2": names[1], "date": "2099-12-20", "time": "20:00 IST",
@@ -25,7 +33,23 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 "status": "published_squad", "fixture_key": key,
                 "note": "Official season roster pages only; not a match-specific squad announcement or playing XI."
             },
-            "teams": [{"name": n, "players": [{"name": f"Player {i}", "batting": ({"runs": 12} if i == 0 else {}), "bowling": ({"wickets": 1} if i == 0 else {})} for i in range(23)]} for n in names]
+            "teams": [{"name": n, "players": [
+                {"name": f"{n} Player {i}", "batting": ({"runs": 12} if i == 0 else {}),
+                 "bowling": ({"wickets": 1} if i == 0 else {})} for i in range(23)
+            ]} for n in names],
+            "h2h_last_5": [
+                {"date": f"2026-11-{i:02d}", "teams": "Team A vs Team B", "score": f"{140+i}/5 vs {130+i}/8",
+                 "result": "Team A won by 10 runs", "source": source} for i in range(1, 6)
+            ],
+            "venue_last_10_matches": [
+                {"date": f"2026-10-{i:02d}", "teams": f"Side {i} vs Opp {i}", "score": f"{140+i}/5 vs {130+i}/8",
+                 "result": f"Side {i} won by 10 runs", "venue": "Ground", "source": source} for i in range(1, 11)
+            ],
+            "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
+            "same_ground_last_5": {
+                "verified": True,
+                "by_team": {n: form_rows(n, "Ground Opponent ") for n in names}
+            }
         }
 
     def validate(self, data):
@@ -35,7 +59,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
 
-    def test_accepts_official_roster_preview_not_xi(self):
+    def test_accepts_official_roster_preview_with_all_six_sections(self):
         self.validate(self.sample())
 
     def test_rejects_preview_when_player_statistics_are_empty(self):
@@ -65,6 +89,31 @@ class SquadPreviewValidationTests(unittest.TestCase):
         data["teams"][0]["players"][1]["name"] = data["teams"][0]["players"][0]["name"]
         with self.assertRaises(SystemExit):
             self.validate(data)
+
+    def test_rejects_missing_head_to_head_section(self):
+        data = self.sample()
+        data["h2h_last_5"] = []
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_missing_venue_sample(self):
+        data = self.sample()
+        data["venue_last_10_matches"].pop()
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_missing_team_overall_form(self):
+        data = self.sample()
+        data["team_last_5"]["Team B"].pop()
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_unverified_same_ground_section(self):
+        data = self.sample()
+        data["same_ground_last_5"]["verified"] = False
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
 
 if __name__ == "__main__":
     unittest.main()
