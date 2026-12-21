@@ -56,7 +56,12 @@ def main():
         }
         xi_teams = {}
 
-    prior_teams = {str(team.get("name") or ""): team for team in data.get("teams", [])}
+    previous_squad_state = data.get("squad_source") or {}
+    same_fixture_history = previous_squad_state.get("fixture_key") == key
+    prior_teams = (
+        {str(team.get("name") or ""): team for team in data.get("teams", [])}
+        if same_fixture_history else {}
+    )
     checked = datetime.now(timezone.utc).isoformat()
     output = []
     for team in expected:
