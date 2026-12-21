@@ -86,6 +86,22 @@ class BigBallsDataHistoryTests(unittest.TestCase):
         self.assertEqual(records, {})
         self.assertEqual(status, "not_completed_or_outside_window")
 
+    def test_collection_cooldown_prevents_repeated_quota_spend(self):
+        now = MODULE.datetime(2026, 12, 21, 12, 0, tzinfo=MODULE.timezone.utc)
+        recent_success = {
+            "bigballsdata_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+            "bigballsdata_player_history_checked_at": "2026-12-21T08:00:00+00:00",
+        }
+        self.assertTrue(MODULE.cooldown_active(
+            recent_success, "Sydney Sixers|Melbourne Renegades|2026-12-22", now=now
+        ))
+        self.assertFalse(MODULE.cooldown_active(
+            recent_success, "Sydney Sixers|Melbourne Renegades|2026-12-22", now=now, force=True
+        ))
+        self.assertFalse(MODULE.cooldown_active(
+            recent_success, "Other Fixture|Opponent|2026-12-22", now=now
+        ))
+
     def test_merge_keeps_existing_stats_and_adds_source(self):
         old = [{
             "date": "2026-01-10", "opponent": "Melbourne Renegades",
