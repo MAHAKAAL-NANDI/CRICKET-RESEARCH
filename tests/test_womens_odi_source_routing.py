@@ -157,20 +157,15 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [11, 11])
         self.assertEqual(updated["squad_source"]["status"], "official_playing_xi")
         self.assertEqual(updated["teams"][0]["players"][0]["name"], xi["West Indies Women"][0])
 
     def test_naive_timestamp_cannot_replace_published_squads(self):
         key = "West Indies Women|Pakistan Women|2026-12-20"
-        xi = {team: players[:11] for team, players in squads.SQUADS.items()}
+        xi = {team: players[:11] for team, players in TEST_SQUADS.items()}
         data = {
             "target_match": {
                 "team_1": "West Indies Women", "team_2": "Pakistan Women",
@@ -186,19 +181,14 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [15, 15])
         self.assertEqual(updated["official_playing_xi"]["status"], "unconfirmed")
 
     def test_cricbuzz_candidate_cannot_replace_published_squads(self):
         key = "West Indies Women|Pakistan Women|2026-12-20"
-        xi = {team: players[:11] for team, players in squads.SQUADS.items()}
+        xi = {team: players[:11] for team, players in TEST_SQUADS.items()}
         data = {
             "target_match": {
                 "team_1": "West Indies Women", "team_2": "Pakistan Women",
@@ -214,13 +204,8 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [15, 15])
         self.assertEqual(updated["official_playing_xi"]["status"], "unconfirmed")
         self.assertEqual(updated["official_playing_xi_candidate"]["status"], "candidate_unverified")
@@ -239,13 +224,8 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         hayley = next(p for p in updated["teams"][0]["players"] if p["name"] == "Hayley Matthews")
         self.assertEqual(hayley["recent_matches"], [])
 
