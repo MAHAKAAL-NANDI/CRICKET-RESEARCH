@@ -371,6 +371,7 @@ def main():
         data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
         data["bigballsdata_player_history_series"] = series_name
         data["bigballsdata_player_history_matches_checked"] = 0
+        data["bigballsdata_player_history_version"] = 1
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("BigBallsData returned no matches for series " + series_name + "; result cached for six hours.")
         return 0
