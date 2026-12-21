@@ -2,9 +2,9 @@
 
 ## Mandatory Telegram alert format — non-negotiable
 
-**Every match alert sent by this repository MUST use the exact 1254×1254 square “CRICKET MATCH ANALYSIS & PRE-MATCH STATS” visual template supplied by the repository owner. This is a mandatory output contract, not a style suggestion. No other alert format is permitted.**
+**Every match alert must preserve the approved 1254×1254 square, two-column visual template. The header must contain only the two team names, venue, and match start date/time. Do not add a report title or extra header captions.**
 
-The generated Telegram alert image must preserve the reference image's 1254×1254 square aspect ratio and the reference template's two-column composition, header/subtitle, panel order, colours, borders, typography hierarchy, spacing, and compact table structure. Only match-specific content may change.
+The generated Telegram alert image must preserve the 1254×1254 square aspect ratio, two-column composition, panel order, colours, borders, typography hierarchy, spacing, and table structure. Only match-specific content may change.
 
 ### Required sections — all must appear in every report
 
@@ -82,7 +82,7 @@ GitHub Actions builds the workbook when the input data or report generator chang
 
 ## Current data status
 
-The Gulf Giants vs Dubai Capitals Qualifier 2 fixture has confirmed official XIs, five unique H2H records, ten unique venue records, five overall-form records per team, and five same-ground records per team. Player history tables contain up to 10 distinct verified prior appearances; a subset has 9 available prior records and is explicitly marked with `history_required_records=9`. The successful report-generation workflow produced the exact-format PNG and A3 landscape workbook artifacts. The target fixture is historical, so no new pre-match Telegram send is attempted.
+Current fixture and research readiness are fixture-dependent and are tracked in `data/fixture.json` and `data/research.json`. Do not treat a historical fixture snapshot or prior workflow result as proof that the active match's XI or Telegram delivery is confirmed. Consult the latest GitHub Actions run and delivery receipt before asserting readiness.
 
 ## Corrected venue-sample rule
 The venue profile is based only on the **10 most recent completed matches at the target ground, involving any teams, before the target fixture**. The average first-innings and second-innings scores, highest/lowest innings scores, highest successful chase, and lowest successful defence must all be calculated from that same ten-match sample. Do not substitute a team's venue-only history or all-time/season venue aggregates.
