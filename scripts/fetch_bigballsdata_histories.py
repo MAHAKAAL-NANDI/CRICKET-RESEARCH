@@ -229,7 +229,6 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
                 "batting": None, "bowling": None})
             item["batting"] = stats
         # Bowling rows are from the fielding side, opposite the batting team.
-        bowling_team = opponent
         for row in innings_rows(inning, "bowling"):
             if not isinstance(row, dict):
                 continue
@@ -353,15 +352,16 @@ def main():
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     players = [player for team in data.get("teams", [])[:2] for player in team.get("players", []) if player.get("name")]
-    players_by_name = {}
+    grouped_players = {}
     for player in players:
         key = norm(player.get("name"))
         if key:
-            # Ambiguous duplicate roster names are not resolved by guesswork.
-            if key in players_by_name:
-                players_by_name.pop(key, None)
-            else:
-                players_by_name[key] = player
+            grouped_players.setdefault(key, []).append(player)
+    # Ambiguous duplicate roster names are not resolved by guesswork.
+    players_by_name = {
+        key: candidates[0] for key, candidates in grouped_players.items()
+        if len(candidates) == 1
+    }
     if not players_by_name:
         print("No unambiguous squad names are available for BigBallsData matching.")
         return 0
@@ -384,7 +384,7 @@ def main():
         if not isinstance(match, dict) or not is_finished(match):
             continue
         date = parse_date(match.get("date") or match.get("starting_at") or match.get("start_time") or match.get("date_time"))
-        if date and date < target_date and match.get("id", match.get("match_id")):
+        if date and date < target_date and (match.get("id") or match.get("match_id")):
             eligible.append(match)
     eligible.sort(key=lambda row: parse_date(row.get("date") or row.get("starting_at") or row.get("start_time") or row.get("date_time")), reverse=True)
 
