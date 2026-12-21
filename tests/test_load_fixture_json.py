@@ -24,6 +24,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             "same_ground_last_5":{"verified":True,"matches":[{"match_id":"sg1"}]},"ground_stats":{"avg_first":155},"official_playing_xi":xi,
             "research_refresh":{"target_match_key":"Team A|Team B|2099-12-20","refreshed_at":"2026-12-20T10:00:00+00:00"},
             "cricsheet_history_checked_at":"2026-12-20T10:00:00+00:00","fenstats_venue_checked_at":"2026-12-20T10:00:00+00:00",
+            "cricket_australia_h2h_records_found":20,"fenstats_venue_status":"unavailable","espncricinfo_direct_success_count":0,
             "image_delivery":{"target_match_key":"Team A|Team B|2099-12-20","sent_at":"2026-12-20T10:00:00+00:00"}}
     def test_loader_twice_preserves_research_and_verified_xi(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -42,4 +43,5 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["h2h_last_5"],[]); self.assertEqual(loaded["venue_last_10_matches"],[])
             self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
             self.assertNotIn("cricsheet_history_checked_at",loaded); self.assertNotIn("fenstats_venue_checked_at",loaded); self.assertNotIn("image_delivery",loaded)
+            self.assertNotIn("cricket_australia_h2h_records_found",loaded); self.assertNotIn("fenstats_venue_status",loaded); self.assertNotIn("espncricinfo_direct_success_count",loaded)
 if __name__=="__main__": unittest.main()
