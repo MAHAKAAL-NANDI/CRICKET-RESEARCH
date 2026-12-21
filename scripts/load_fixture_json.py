@@ -27,7 +27,11 @@ def main():
     data=json.loads(DATA.read_text(encoding="utf-8")); old_match=data.get("target_match") or {}
     old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
-    xi_confirmed=(same_fixture and str(prior_xi.get("status") or "").casefold()=="confirmed" and prior_xi.get("target_match_key")==key)
+    try:
+        from xi_validation import validate_official_xi
+        xi_confirmed=same_fixture and validate_official_xi(data)[0]
+    except Exception:
+        xi_confirmed=False
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
         "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
         "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"sources":[source]}
