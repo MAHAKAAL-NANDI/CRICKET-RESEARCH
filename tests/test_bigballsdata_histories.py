@@ -27,6 +27,20 @@ class BigBallsDataHistoryTests(unittest.TestCase):
     def test_maps_bbl_competition(self):
         self.assertEqual(MODULE.competition_series("KFC BBL|16, Match 9"), "Big Bash League")
 
+    def test_maps_wbbl_separately_from_mens_bbl(self):
+        self.assertEqual(MODULE.competition_series("WBBL|12"), "Women's Big Bash League")
+        self.assertEqual(MODULE.competition_series("KFC BBL|16"), "Big Bash League")
+
+    def test_failed_attempt_uses_short_retry_cooldown(self):
+        now = MODULE.datetime(2026, 12, 21, 12, 0, tzinfo=MODULE.timezone.utc)
+        attempted = {
+            "bigballsdata_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+            "bigballsdata_player_history_attempted_at": "2026-12-21T11:50:00+00:00",
+        }
+        self.assertTrue(MODULE.cooldown_active(
+            attempted, "Sydney Sixers|Melbourne Renegades|2026-12-22", now=now
+        ))
+
     def test_extracts_batting_and_bowling_for_exact_player(self):
         payload = {
             "data": {
