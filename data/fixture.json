@@ -1,0 +1,47 @@
+{
+  "target_match": {
+    "team_1": "Melbourne Stars",
+    "team_2": "Brisbane Heat",
+    "date": "2026-12-21",
+    "time": "13:45 IST",
+    "venue": "Junction Oval, Melbourne",
+    "format": "T20",
+    "competition": "KFC BBL|16, Match 8",
+    "cricbuzz_match_id": ""
+  },
+  "squad_source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+  "squads": {
+    "Melbourne Stars": [
+      "Peter Siddle",
+      "Hilton Cartwright",
+      "Sam Harper",
+      "Liam Hatcher",
+      "Blake Macdonald",
+      "Glenn Maxwell",
+      "Hamish McKenzie",
+      "Todd Murphy",
+      "Craig Overton",
+      "Jamie Overton",
+      "Tom Rogers",
+      "Matthew Spoors",
+      "Paul Walter",
+      "Mac Wright"
+    ],
+    "Brisbane Heat": [
+      "Nathan McSweeney",
+      "Tom Balkin",
+      "Max Bryant",
+      "Bevon Jacobs",
+      "Spencer Johnson",
+      "Usman Khawaja",
+      "Oli Patterson",
+      "Marnus Labuschagne",
+      "Jimmy Peirson",
+      "Tim Robinson",
+      "Gurinder Sandhu",
+      "Callum Vidler",
+      "Hugh Weibgen",
+      "Jack Wildermuth"
+    ]
+  }
+}
