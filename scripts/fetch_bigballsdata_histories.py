@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""Supplement missing player appearance histories from BigBallsData scorecards.
+
+Only exact player-name matches in completed, pre-fixture scorecards are used.
+Existing sourced figures are retained; BigBallsData fills missing values only.
+This provider is never used to establish a published squad or official XI.
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+BASE = "https://api.bigballsdata.com"
+USER_AGENT = "Nandi-Cricket-Research/1.0"
+SOURCE_NAME = "BigBallsData cricket scorecard"
+DEFAULT_MAX_MATCHES = 120
+
+
+class ProviderError(RuntimeError):
+    pass
+
+
+def norm(value):
+    value = re.sub(r"\s+(men|women|mens|womens|male|female)$", "", str(value or "").casefold().strip())
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", value).split())
+
+
+def as_name(value):
+    if isinstance(value, dict):
+        return str(value.get("name") or value.get("team_name") or value.get("title") or "").strip()
+    return str(value or "").strip()
+
+
+def response_data(payload):
+    data = payload.get("data")
+    return data if isinstance(data, dict) else {}
+
+
+def request_json(path, api_key):
+    request = urllib.request.Request(
+        BASE + path,
+        headers={
+            "Accept": "application/json",
+            "Authorization": "Bearer " + api_key,
+            "User-Agent": USER_AGENT,
+        },
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=35) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 401:
+            raise ProviderError("BigBallsData rejected the configured API key (401).") from None
+        if exc.code == 403:
+            raise ProviderError("BigBallsData denied a scorecard endpoint for this plan (403).") from None
+        if exc.code == 429:
+            raise ProviderError("BigBallsData rate limit reached (429); retry on the next scheduled run.") from None
+        raise ProviderError("BigBallsData request failed with HTTP " + str(exc.code) + ".") from None
+    except (urllib.error.URLError, TimeoutError):
+        raise ProviderError("BigBallsData API could not be reached.") from None
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise ProviderError("BigBallsData returned invalid JSON.") from None
+    if not isinstance(payload, dict) or payload.get("error"):
+        raise ProviderError("BigBallsData returned an invalid or error response.")
+    return payload
+
+
+def extract_rows(payload, *keys):
+    data = payload.get("data")
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for key in keys:
+            rows = data.get(key)
+            if isinstance(rows, list):
+                return rows
+    return []
+
+
+def competition_series(competition):
+    value = str(competition or "").casefold()
+    aliases = (
+        (("bbl", "big bash"), "Big Bash League"),
+        (("wbbl", "women's big bash", "womens big bash"), "Women's Big Bash League"),
+        (("ipl", "indian premier"), "IPL"),
+        (("psl", "pakistan super league"), "Pakistan Super League"),
+        (("ilt20", "international league t20"), "ILT20"),
+        (("sa20",), "SA20"),
+        (("cpl", "caribbean premier"), "Caribbean Premier League"),
+        (("mlc", "major league cricket"), "Major League Cricket"),
+        (("hundred",), "The Hundred"),
+    )
+    for tokens, label in aliases:
+        if any(token in value for token in tokens):
+            return label
+    # Strip season/match labels such as "|16", "Match 9" and dates.
+    return re.sub(r"\s*(\|\s*\d+|,?\s*match\s+\d+).*", "", str(competition or ""), flags=re.I).strip()
+
+
+def parse_date(value):
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    try:
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).date().isoformat()
+    except ValueError:
+        return text[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", text) else ""
+
+
+def match_teams(match):
+    home = as_name(match.get("home") or match.get("home_team") or match.get("team1"))
+    away = as_name(match.get("away") or match.get("away_team") or match.get("team2"))
+    return home, away
+
+
+def is_finished(match):
+    status = str(match.get("status") or match.get("state") or "").casefold()
+    return any(word in status for word in ("finished", "complete", "result", "abandoned", "no result"))
+
+
+def numeric(row, *names):
+    for name in names:
+        value = row.get(name)
+        if value is None or value == "":
+            continue
+        try:
+            return float(value) if "." in str(value) else int(value)
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+def batting_stats(row):
+    runs = numeric(row, "runs", "score")
+    balls = numeric(row, "balls", "balls_faced")
+    if runs is None or balls is None:
+        return None
+    result = {
+        "runs": runs,
+        "balls": balls,
+        "fours": numeric(row, "fours", "4s") or 0,
+        "sixes": numeric(row, "sixes", "6s") or 0,
+    }
+    strike_rate = numeric(row, "strike_rate", "strikeRate")
+    if strike_rate is not None:
+        result["strike_rate"] = strike_rate
+    dismissal = row.get("dismissal") or row.get("how_out") or row.get("wicket")
+    if dismissal:
+        result["dismissal"] = str(dismissal)
+    return result
+
+
+def bowling_stats(row):
+    overs = row.get("overs") or row.get("over")
+    maidens = numeric(row, "maidens", "maiden_overs")
+    runs = numeric(row, "runs", "conceded", "runs_conceded")
+    wickets = numeric(row, "wickets", "wkts")
+    if overs is None and runs is None and wickets is None:
+        return None
+    result = {}
+    if overs is not None:
+        result["overs"] = str(overs)
+    if maidens is not None:
+        result["maidens"] = maidens
+    if runs is not None:
+        result["runs"] = runs
+    if wickets is not None:
+        result["wickets"] = wickets
+    economy = numeric(row, "economy", "econ")
+    if economy is not None:
+        result["economy"] = economy
+    return result
+
+
+def innings_rows(innings, kind):
+    rows = innings.get(kind) or innings.get("bowlers" if kind == "bowling" else "batters") or []
+    return rows if isinstance(rows, list) else []
+
+
+def build_match_records(match, scorecard, players_by_name, target_date, series_name):
+    data = response_data(scorecard)
+    meta = scorecard.get("meta") or {}
+    if meta.get("available") is False:
+        return {}, "unavailable"
+    innings = data.get("innings")
+    if not isinstance(innings, list):
+        return {}, "invalid"
+    home, away = match_teams(match)
+    if not home or not away:
+        return {}, "invalid"
+    date = parse_date(match.get("date") or match.get("starting_at") or match.get("start_time") or match.get("date_time"))
+    if not date or date >= target_date or not is_finished(match):
+        return {}, "not_completed_or_outside_window"
+    match_id = str(match.get("id") or match.get("match_id") or "").strip()
+    if not match_id:
+        return {}, "missing_id"
+    source = BASE + "/v1/cricket/matches/" + urllib.parse.quote(match_id, safe="") + "/scorecard"
+    found = {}
+    sides = {norm(home): home, norm(away): away}
+    for inning in innings:
+        batting_team = as_name(inning.get("team") or inning.get("batting_team") or inning.get("team_name"))
+        if norm(batting_team) not in sides:
+            continue
+        batting_team = sides[norm(batting_team)]
+        opponent = away if norm(batting_team) == norm(home) else home
+        for row in innings_rows(inning, "batting"):
+            if not isinstance(row, dict):
+                continue
+            name = str(row.get("player_name") or row.get("name") or "").strip()
+            key = norm(name)
+            player = players_by_name.get(key)
+            stats = batting_stats(row)
+            if not player or not stats:
+                continue
+            item = found.setdefault(id(player), {"player": player, "date": date, "opponent": opponent,
+                "competition": str(match.get("league") or match.get("series") or series_name),
+                "venue": str(match.get("venue") or ""), "format": "T20",
+                "match_id": "bigballsdata_" + match_id, "source": source,
+                "batting": None, "bowling": None})
+            item["batting"] = stats
+        # Bowling rows are from the fielding side, opposite the batting team.
+        bowling_team = opponent
+        for row in innings_rows(inning, "bowling"):
+            if not isinstance(row, dict):
+                continue
+            name = str(row.get("player_name") or row.get("name") or "").strip()
+            key = norm(name)
+            player = players_by_name.get(key)
+            stats = bowling_stats(row)
+            if not player or not stats:
+                continue
+            item = found.setdefault(id(player), {"player": player, "date": date, "opponent": batting_team,
+                "competition": str(match.get("league") or match.get("series") or series_name),
+                "venue": str(match.get("venue") or ""), "format": "T20",
+                "match_id": "bigballsdata_" + match_id, "source": source,
+                "batting": None, "bowling": None})
+            # If the same player is unexpectedly assigned to both sides, reject
+            # this appearance rather than guessing their team/opponent.
+            if item["opponent"] != batting_team and item["opponent"] != opponent:
+                found.pop(id(player), None)
+                continue
+            item["bowling"] = stats
+    records = {}
+    for marker, item in found.items():
+        if not item["batting"] and not item["bowling"]:
+            continue
+        records[marker] = {
+            "date": item["date"], "opponent": item["opponent"],
+            "competition": item["competition"], "venue": item["venue"],
+            "format": item["format"], "gender": "male",
+            "source": item["source"], "source_name": SOURCE_NAME,
+            "match_id": item["match_id"],
+            "batting": item["batting"] or {"status": "did_not_bat"},
+            "bowling": item["bowling"] or {"status": "did_not_bowl"},
+            "sources": [item["source"]],
+        }
+    return records, "ok"
+
+
+def merge_history(existing, incoming, required):
+    # One appearance per date/opponent. Keep earlier trusted figures; BigBallsData
+    # fills only absent/placeholder stats and adds provenance.
+    merged = {}
+    for record in existing or []:
+        if not isinstance(record, dict):
+            continue
+        key = (str(record.get("date") or ""), norm(record.get("opponent")))
+        if key != ("", ""):
+            merged[key] = dict(record)
+    for record in incoming:
+        key = (str(record.get("date") or ""), norm(record.get("opponent")))
+        if key == ("", ""):
+            continue
+        prior = merged.get(key)
+        if prior is None:
+            merged[key] = dict(record)
+            continue
+        for field in ("competition", "venue", "format", "gender", "match_id", "source", "source_name"):
+            if not prior.get(field) and record.get(field):
+                prior[field] = record[field]
+        sources = list(prior.get("sources") or [])
+        for source in record.get("sources") or [record.get("source")]:
+            if source and source not in sources:
+                sources.append(source)
+        prior["sources"] = sources
+        for field in ("batting", "bowling"):
+            current = prior.get(field)
+            candidate = record.get(field)
+            if not isinstance(current, dict) or not current or current.get("status") in {"did_not_bat", "did_not_bowl"}:
+                if isinstance(candidate, dict) and candidate:
+                    prior[field] = candidate
+            elif isinstance(candidate, dict):
+                for stat, value in candidate.items():
+                    if value not in (None, "") and current.get(stat) in (None, ""):
+                        current[stat] = value
+    ordered = sorted(merged.values(), key=lambda row: str(row.get("date") or ""), reverse=True)
+    return ordered[:max(required, 10)]
+
+
+def main():
+    api_key = os.environ.get("BIGBALLSDATA_API_KEY", "").strip()
+    if not api_key:
+        print("BIGBALLSDATA_API_KEY is not configured; scorecard collector skipped.")
+        return 0
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    target = data.get("target_match") or {}
+    target_date = str(target.get("date") or "").strip()
+    if not target_date:
+        print("No target fixture date; BigBallsData player-history collection skipped.")
+        return 0
+    series_name = competition_series(target.get("competition"))
+    if not series_name:
+        print("Target competition could not be mapped to a BigBallsData series; collector skipped.")
+        return 0
+
+    players = [player for team in data.get("teams", [])[:2] for player in team.get("players", []) if player.get("name")]
+    players_by_name = {}
+    for player in players:
+        key = norm(player.get("name"))
+        if key:
+            # Ambiguous duplicate roster names are not resolved by guesswork.
+            if key in players_by_name:
+                players_by_name.pop(key, None)
+            else:
+                players_by_name[key] = player
+    if not players_by_name:
+        print("No unambiguous squad names are available for BigBallsData matching.")
+        return 0
+
+    max_matches = min(max(int(os.environ.get("BIGBALLSDATA_MAX_MATCHES", DEFAULT_MAX_MATCHES)), 1), 200)
+    query = urllib.parse.urlencode({"series": series_name, "limit": max_matches})
+    match_payload = request_json("/v1/cricket/matches?" + query, api_key)
+    matches = extract_rows(match_payload, "matches", "items")
+    if not matches:
+        print("BigBallsData returned no matches for series " + series_name + ".")
+        return 0
+
+    eligible = []
+    for match in matches:
+        if not isinstance(match, dict) or not is_finished(match):
+            continue
+        date = parse_date(match.get("date") or match.get("starting_at") or match.get("start_time") or match.get("date_time"))
+        if date and date < target_date and match.get("id", match.get("match_id")):
+            eligible.append(match)
+    eligible.sort(key=lambda row: parse_date(row.get("date") or row.get("starting_at") or row.get("start_time") or row.get("date_time")), reverse=True)
+
+    incoming_by_player = {id(player): [] for player in players_by_name.values()}
+    fetched = unavailable = invalid = 0
+    for index, match in enumerate(eligible):
+        if index:
+            time.sleep(0.66)  # stay below the documented 100 requests/minute ceiling
+        match_id = str(match.get("id") or match.get("match_id"))
+        path = "/v1/cricket/matches/" + urllib.parse.quote(match_id, safe="") + "/scorecard"
+        scorecard = request_json(path, api_key)
+        records, status = build_match_records(match, scorecard, players_by_name, target_date, series_name)
+        if status == "unavailable":
+            unavailable += 1
+        elif status == "invalid":
+            invalid += 1
+        else:
+            fetched += 1
+            for marker, record in records.items():
+                incoming_by_player[marker].append(record)
+
+    checked_at = datetime.now(timezone.utc).isoformat()
+    updated = 0
+    for player in players_by_name.values():
+        required = int(player.get("history_required_records", 10))
+        incoming = incoming_by_player.get(id(player), [])
+        if not incoming:
+            continue
+        player["recent_matches"] = merge_history(player.get("recent_matches"), incoming, required)
+        count = len({(str(row.get("date") or ""), norm(row.get("opponent"))) for row in player["recent_matches"]})
+        player["history_verified_records"] = min(count, required)
+        player["history_target_records"] = required
+        player["history_status"] = "complete_last_10" if count >= required else "partial_verified_history"
+        player["history_checked_at"] = checked_at
+        sources_checked = list(player.get("history_sources_checked") or [])
+        if SOURCE_NAME not in sources_checked:
+            sources_checked.append(SOURCE_NAME)
+        player["history_sources_checked"] = sources_checked
+        updated += 1
+
+    data["bigballsdata_player_history_checked_at"] = checked_at
+    data["bigballsdata_player_history_series"] = series_name
+    data["bigballsdata_player_history_matches_checked"] = len(eligible)
+    data["bigballsdata_player_history_scorecards_fetched"] = fetched
+    data["bigballsdata_player_history_unavailable_scorecards"] = unavailable
+    data["bigballsdata_player_history_invalid_scorecards"] = invalid
+    data["bigballsdata_player_history_version"] = 1
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("BigBallsData scorecards checked=" + str(len(eligible)) +
+          "; fetched=" + str(fetched) + "; unavailable=" + str(unavailable) +
+          "; invalid=" + str(invalid) + "; player histories supplemented=" + str(updated) + ".")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (ProviderError, OSError, ValueError, json.JSONDecodeError) as exc:
+        print("BigBallsData player-history supplement unavailable: " + str(exc), file=sys.stderr)
+        raise SystemExit(1)
