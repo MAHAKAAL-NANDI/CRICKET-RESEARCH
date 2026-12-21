@@ -240,7 +240,7 @@
   "cricket_australia_h2h_candidates": 22,
   "team_last_5_source": "https://cricsheet.org/downloads/odis_female_json.zip",
   "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
-  "fenstats_venue_status": "skipped_unsupported_format",
+  "fenstats_venue_status": "unavailable",
   "same_ground_last_5": {
     "verified": true,
     "source": "Cricsheet exact-ground all-format ball-by-ball archives",
@@ -403,7 +403,7 @@
   "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
   "cricket_australia_venue_records_found": 78,
   "cricket_australia_player_history_version": 2,
-  "fenstats_venue_checked_at": "2026-12-20T23:31:11.061541+00:00",
+  "fenstats_venue_checked_at": "2026-12-21T07:00:16.744870+00:00",
   "sections_refreshed_at": null,
   "cricket_australia_h2h_failures": [],
   "espncricinfo_direct_version": 12,
@@ -575,5 +575,18 @@
     "completed_status": "complete",
     "completion_source": "https://www.cricbuzz.com/api/mcenter/comm/179465",
     "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
+  },
+  "official_playing_xi": {
+    "status": "unconfirmed",
+    "target_match_key": "||",
+    "source": null,
+    "announced_at": null,
+    "teams": {},
+    "retrieval_provider": "Awaiting independently verified official XI",
+    "note": "Previous fixture XI discarded because its fixture key did not match the active target."
+  },
+  "research_refresh": {
+    "target_match_key": "||",
+    "refreshed_at": "2026-12-21T07:00:16.896228+00:00"
   }
 }
