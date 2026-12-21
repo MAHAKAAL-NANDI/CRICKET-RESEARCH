@@ -89,8 +89,8 @@ def extract_rows(payload, *keys):
 def competition_series(competition):
     value = str(competition or "").casefold()
     aliases = (
-        (("bbl", "big bash"), "Big Bash League"),
         (("wbbl", "women's big bash", "womens big bash"), "Women's Big Bash League"),
+        (("bbl", "big bash"), "Big Bash League"),
         (("ipl", "indian premier"), "IPL"),
         (("psl", "pakistan super league"), "Pakistan Super League"),
         (("ilt20", "international league t20"), "ILT20"),
@@ -205,6 +205,7 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
         return {}, "missing_id"
     source = BASE + "/v1/cricket/matches/" + urllib.parse.quote(match_id, safe="") + "/scorecard"
     found = {}
+    gender = "female" if "women" in series_name.casefold() else "male"
     sides = {norm(home): home, norm(away): away}
     for inning in innings:
         batting_team = as_name(inning.get("team") or inning.get("batting_team") or inning.get("team_name"))
@@ -256,7 +257,7 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
         records[marker] = {
             "date": item["date"], "opponent": item["opponent"],
             "competition": item["competition"], "venue": item["venue"],
-            "format": item["format"], "gender": "male",
+            "format": item["format"], "gender": gender,
             "source": item["source"], "source_name": SOURCE_NAME,
             "match_id": item["match_id"],
             "batting": item["batting"] or {"status": "did_not_bat"},
