@@ -153,7 +153,7 @@
       "method": "Authenticate with Authorization: Bearer BIGBALLSDATA_API_KEY. Check /v1/user/me before use; discover competitions via /v1/cricket/series, retrieve matches via /v1/cricket/matches, and obtain innings batting/bowling from /v1/cricket/matches/{id}/scorecard. Preserve match/player IDs, source URLs and retrieval timestamps. Use only when the returned competition, season, date and teams match the target query.",
       "limits": [
         "Free tier: 1,000 requests/day and 100 requests/minute (2,000/day after GitHub linking); quotas are account-specific.",
-        "Free history depth is limited to the current and most-recent season; verify actual competition coverage before relying on it.",
+        "The current product page says Free covers the current season only; paid tiers add historical depth. Verify the account-visible season window and never assume older BBL seasons are available on Free.",
         "The public coverage page currently lists Big Bash League historical seasons through 2025-26 and reports no forward BBL fixtures; do not assume the upcoming 2026-27 schedule is available.",
         "Ball-by-ball delivery stream is Pro; scorecards are innings-level and not a substitute for live ball-by-ball commentary.",
         "Third-party data only; never use it as first-party evidence for official playing XI announcements."
