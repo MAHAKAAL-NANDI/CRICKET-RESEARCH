@@ -266,6 +266,25 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
     return records, "ok"
 
 
+def cooldown_active(data, target_key, now=None, force=False):
+    if force or data.get("bigballsdata_player_history_target_key") != target_key:
+        return False
+    now = now or datetime.now(timezone.utc)
+    checked = str(data.get("bigballsdata_player_history_checked_at") or "")
+    attempted = str(data.get("bigballsdata_player_history_attempted_at") or "")
+    stamp = checked or attempted
+    if not stamp:
+        return False
+    try:
+        previous = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        if previous.tzinfo is None:
+            previous = previous.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    window = 6 * 60 * 60 if checked else 20 * 60
+    return (now - previous).total_seconds() < window
+
+
 def merge_history(existing, incoming, required):
     # One appearance per date/opponent. Keep earlier trusted figures; BigBallsData
     # fills only absent/placeholder stats and adds provenance.
@@ -321,6 +340,14 @@ def main():
     if not series_name:
         print("Target competition could not be mapped to a BigBallsData series; collector skipped.")
         return 0
+    target_key = "|".join(str(target.get(key) or "") for key in ("team_1", "team_2", "date"))
+    force = os.environ.get("FORCE_HISTORY_REFRESH", "").casefold() == "true"
+    if cooldown_active(data, target_key, force=force):
+        print("BigBallsData scorecard collection is in its six-hour success / twenty-minute retry cooldown.")
+        return 0
+    data["bigballsdata_player_history_target_key"] = target_key
+    data["bigballsdata_player_history_attempted_at"] = datetime.now(timezone.utc).isoformat()
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
 
     players = [player for team in data.get("teams", [])[:2] for player in team.get("players", []) if player.get("name")]
     players_by_name = {}
@@ -341,7 +368,11 @@ def main():
     match_payload = request_json("/v1/cricket/matches?" + query, api_key)
     matches = extract_rows(match_payload, "matches", "items")
     if not matches:
-        print("BigBallsData returned no matches for series " + series_name + ".")
+        data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
+        data["bigballsdata_player_history_series"] = series_name
+        data["bigballsdata_player_history_matches_checked"] = 0
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        print("BigBallsData returned no matches for series " + series_name + "; result cached for six hours.")
         return 0
 
     eligible = []
