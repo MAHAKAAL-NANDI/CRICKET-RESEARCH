@@ -19,6 +19,36 @@ SQUADS_SPEC = importlib.util.spec_from_file_location(
 )
 squads = importlib.util.module_from_spec(SQUADS_SPEC)
 SQUADS_SPEC.loader.exec_module(squads)
+TEST_SQUADS = {
+    "West Indies Women": [
+        "Hayley Matthews", "Chinelle Henry", "Aaliyah Alleyne", "Eboni Brathwaite",
+        "Shemaine Campbelle", "Jahzara Claxton", "Deandra Dottin", "Afy Fletcher",
+        "Jannillea Glasgow", "Realeanna Grimmond", "Shawnisha Hector", "Zaida James",
+        "Mandy Mangru", "Karishma Ramharack", "Stafanie Taylor",
+    ],
+    "Pakistan Women": [
+        "Fatima Sana", "Ayesha Zafar", "Gull Feroza", "Momina Riasat", "Muneeba Ali",
+        "Najiha Alvi", "Nashra Sundhu", "Sadaf Shamas", "Shawaal Zulfiqar", "Sidra Amin",
+        "Syeda Aroob Shah", "Tasmia Rubab", "Tuba Hassan", "Umm-e-Hani", "Waheeda Akhtar",
+    ],
+}
+
+def run_squad_loader(data, research_path):
+    target = data["target_match"]
+    fixture = {
+        "target_match": target,
+        "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465",
+        "squads": TEST_SQUADS,
+    }
+    fixture_path = research_path.parent / "fixture.json"
+    fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
+    old_data, old_fixture = squads.DATA, squads.FIXTURE
+    squads.DATA, squads.FIXTURE = research_path, fixture_path
+    try:
+        squads.main()
+    finally:
+        squads.DATA, squads.FIXTURE = old_data, old_fixture
+
 TIGZIG_SPEC = importlib.util.spec_from_file_location(
     "fetch_tigzig_odi_histories", ROOT / "scripts" / "fetch_tigzig_odi_histories.py"
 )
@@ -102,20 +132,15 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         hayley = next(p for p in updated["teams"][0]["players"] if p["name"] == "Hayley Matthews")
         self.assertEqual(hayley["recent_matches"], [{"match_id": "old-1"}])
         self.assertEqual(hayley["cricsheet_canonical_name"], "H Matthews")
 
     def test_confirmed_xi_replaces_full_squad_on_subsequent_refresh(self):
         key = "West Indies Women|Pakistan Women|2026-12-20"
-        xi = {team: players[:11] for team, players in squads.SQUADS.items()}
+        xi = {team: players[:11] for team, players in TEST_SQUADS.items()}
         data = {
             "target_match": {
                 "team_1": "West Indies Women", "team_2": "Pakistan Women",
@@ -132,20 +157,15 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [11, 11])
         self.assertEqual(updated["squad_source"]["status"], "official_playing_xi")
         self.assertEqual(updated["teams"][0]["players"][0]["name"], xi["West Indies Women"][0])
 
     def test_naive_timestamp_cannot_replace_published_squads(self):
         key = "West Indies Women|Pakistan Women|2026-12-20"
-        xi = {team: players[:11] for team, players in squads.SQUADS.items()}
+        xi = {team: players[:11] for team, players in TEST_SQUADS.items()}
         data = {
             "target_match": {
                 "team_1": "West Indies Women", "team_2": "Pakistan Women",
@@ -161,19 +181,14 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [15, 15])
         self.assertEqual(updated["official_playing_xi"]["status"], "unconfirmed")
 
     def test_cricbuzz_candidate_cannot_replace_published_squads(self):
         key = "West Indies Women|Pakistan Women|2026-12-20"
-        xi = {team: players[:11] for team, players in squads.SQUADS.items()}
+        xi = {team: players[:11] for team, players in TEST_SQUADS.items()}
         data = {
             "target_match": {
                 "team_1": "West Indies Women", "team_2": "Pakistan Women",
@@ -189,13 +204,8 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [15, 15])
         self.assertEqual(updated["official_playing_xi"]["status"], "unconfirmed")
         self.assertEqual(updated["official_playing_xi_candidate"]["status"], "candidate_unverified")
@@ -214,13 +224,8 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            original = squads.DATA
-            squads.DATA = path
-            try:
-                squads.main()
-                updated = json.loads(path.read_text(encoding="utf-8"))
-            finally:
-                squads.DATA = original
+            run_squad_loader(data, path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
         hayley = next(p for p in updated["teams"][0]["players"] if p["name"] == "Hayley Matthews")
         self.assertEqual(hayley["recent_matches"], [])
 
