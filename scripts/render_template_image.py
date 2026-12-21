@@ -108,14 +108,11 @@ def hist(player):
         k=(str(r.get("date") or ""),norm(r.get("opponent")))
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
-# Header strip
+# Header strip — only the requested fixture identifiers; no report title/caption.
 panel(20,160,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
-txt(W/2,178,"CRICKET MATCH ANALYSIS & PRE-MATCH STATS",23,True,NAVY)
-txt(W/2,223,"DNB = DID NOT BAT   •   N/B = DID NOT BOWL   •   N/R = NO VERIFIED RECORD   •   PLAYER LABEL = VERIFIED / 10",6,True,"#53677d")
-fit(W/2,206,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")} • HEAD-TO-HEAD & RECENT FORM',1060,14,False,INK)
-if partial_squad_report:
-    fit(W/2,228,"SQUAD PREVIEW • PUBLISHED SQUADS ONLY — NOT THE OFFICIAL PLAYING XI",1080,10,True,"#b54708")
+fit(W/2,183,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,19,True,NAVY)
+fit(W/2,213,f'{MATCH.get("venue","")} • {MATCH.get("date","")} • {MATCH.get("time","")}',1060,13,True,INK)
 # Main column cards on left
 LX, LW=34,520
 def h2h():
