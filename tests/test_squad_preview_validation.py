@@ -25,7 +25,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 "status": "published_squad", "fixture_key": key,
                 "note": "Official season roster pages only; not a match-specific squad announcement or playing XI."
             },
-            "teams": [{"name": n, "players": [{"name": f"Player {i}"} for i in range(23)]} for n in names]
+            "teams": [{"name": n, "players": [{"name": f"Player {i}", "batting": ({"runs": 12} if i == 0 else {}), "bowling": ({"wickets": 1} if i == 0 else {})} for i in range(23)]} for n in names]
         }
 
     def validate(self, data):
@@ -37,6 +37,16 @@ class SquadPreviewValidationTests(unittest.TestCase):
 
     def test_accepts_official_roster_preview_not_xi(self):
         self.validate(self.sample())
+
+    def test_rejects_preview_when_player_statistics_are_empty(self):
+        data = self.sample()
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["batting"] = {}
+                player["bowling"] = {}
+                player["recent_matches"] = []
+        with self.assertRaises(SystemExit):
+            self.validate(data)
 
     def test_rejects_fixture_key_mismatch(self):
         data = self.sample()
