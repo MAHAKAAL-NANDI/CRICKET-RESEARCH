@@ -16,9 +16,16 @@ def score_value(value):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    sample = data.get("venue_last_10_matches", [])[:10]
+    target = data.get("target_match") or {}
+    target_format = str(target.get("format") or "T20").upper()
+    if target_format not in {"T20", "T20I"}:
+        raise SystemExit(f"Venue metric calculator currently supports T20/T20I only; target format is {target_format}.")
+    raw_sample = data.get("venue_last_10_matches", []) or []
+    # Never blend Tests or multi-day domestic matches into a T20 profile.
+    sample = [item for item in raw_sample if str(item.get("format") or "").upper() in {"T20", "T20I"}][:10]
     if len(sample) != 10:
-        raise SystemExit(f"Need exactly 10 completed venue records; found {len(sample)}.")
+        excluded = sum(1 for item in raw_sample if str(item.get("format") or "").upper() not in {"T20", "T20I"})
+        raise SystemExit(f"Need 10 verified T20/T20I venue records; found {len(sample)}. Excluded {excluded} mixed/unknown-format records. Refresh the exact-ground T20 sample; no mixed-format averages will be calculated.")
 
     first_innings, second_innings = [], []
     chase_scores, defend_scores = [], []
