@@ -249,7 +249,7 @@ jobs:
           if not report.is_file():
               raise SystemExit("Completed Excel report file is missing.")
           boundary = "----NandiCricketReportBoundary"
-          caption = "🏏 NANDI CRICKET RESEARCH\nVerified official XIs + sourced player last-10 records\nA3 landscape Excel report"
+          caption = ""
           body = bytearray()
           for key, value in [("chat_id", chat_id.encode()), ("caption", caption.encode())]:
               body.extend(f"--{boundary}\r\n".encode())
