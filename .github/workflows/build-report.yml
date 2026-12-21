@@ -201,6 +201,7 @@ jobs:
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
+          FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh }}
         run: |
           if ! python scripts/fetch_bigballsdata_histories.py; then
             echo "::warning::BigBallsData scorecard supplement unavailable; existing verified histories are retained and strict readiness validation remains active."
