@@ -33,6 +33,7 @@ on:
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_bigballsdata_api.py"
+      - "scripts/fetch_bigballsdata_histories.py"
       - "scripts/persist_research_data.py"
       - "scripts/report_spec.py"
       - "scripts/render_template_image.py"
@@ -194,6 +195,15 @@ jobs:
         run: |
           if ! python scripts/fetch_cricket_australia_histories.py; then
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
+          fi
+      - name: Supplement player histories from BigBallsData scorecards
+        if: steps.refresh.outputs.refresh == 'true'
+        env:
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+        run: |
+          if ! python scripts/fetch_bigballsdata_histories.py; then
+            echo "::warning::BigBallsData scorecard supplement unavailable; existing verified histories are retained and strict readiness validation remains active."
           fi
       - name: Supplement exact-ground last ten from FenStats
         if: steps.refresh.outputs.refresh == 'true'
