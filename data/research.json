@@ -1,25 +1,61 @@
 {
-  "research_refresh": {
+  "image_preview_delivery": {
     "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "refreshed_at": "2026-12-21T09:04:36.159498+00:00"
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-21T07:57:00.766346+00:00",
+    "status": "telegram_preview_confirmed",
+    "telegram_message_id": 82,
+    "payload_sha256": "f269a7b30061cea2e0e82408ff763b7f25237ac1667f6ce9e01261f275ba2704",
+    "workflow_run_id": "50755452507"
   },
+  "cricket_australia_team_form_counts": {
+    "Abu Dhabi Knight Riders": 5,
+    "Gulf Giants": 5
+  },
+  "cricket_australia_team_form_errors": [],
+  "cricket_australia_player_history_version": 2,
+  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
   "tigzig_odi_checked_at": "2026-12-20T23:31:10.876630+00:00",
-  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
-  "venue_last_10_matches": [],
-  "cricsheet_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-  "ground_stats": {},
-  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
-  "cricket_australia_h2h_records_found": 20,
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  "last_completed_fixture_cleanup": {
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "completed_status": "complete",
+    "completion_source": "https://www.cricbuzz.com/api/mcenter/comm/179465",
+    "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
   },
-  "fenstats_venue_checked_at": "2026-12-21T09:04:35.996763+00:00",
+  "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
+  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
+  "team_last_5_checked_at": "2026-12-21T09:04:34.663684+00:00",
+  "cricsheet_history_version": 11,
+  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+  "ground_stats": {},
+  "cricket_australia_team_form_checked_at": "2026-12-20T12:40:57.616418+00:00",
+  "official_playing_xi": {
+    "status": "unconfirmed",
+    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+    "source": null,
+    "announced_at": null,
+    "teams": {},
+    "retrieval_provider": "Awaiting independently verified official XI"
+  },
   "h2h_last_5_checked_at": "2026-12-20T13:22:02.914411+00:00",
+  "player_history_sources": {},
+  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
+  "cricsheet_history_checked_at": "2026-12-21T07:23:41.626311+00:00",
+  "target_match": {
+    "team_1": "Melbourne Stars",
+    "team_2": "Brisbane Heat",
+    "date": "2026-12-21",
+    "time": "13:45 IST",
+    "venue": "Junction Oval, Melbourne",
+    "format": "T20",
+    "competition": "KFC BBL|16, Match 8",
+    "cricbuzz_match_id": "167481",
+    "sources": [
+      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    ]
+  },
+  "venue_last_10_source": null,
+  "cricket_australia_player_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
@@ -40,7 +76,210 @@
     }
   },
   "fenstats_venue_version": 3,
+  "fenstats_venue_status": "unavailable",
+  "cricket_australia_h2h_scorecards_found": 21,
+  "cricket_australia_h2h_candidates": 22,
+  "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
+  "cricket_australia_venue_checked_at": "2026-12-20T12:41:16.462278+00:00",
+  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
+  "sources": [
+    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
+    "https://www.windiescricket.com/fixtures/comp_id/9591/"
+  ],
+  "cricket_australia_player_history_any_records": true,
+  "same_ground_last_5_status": "pending_verified_source_data",
+  "cricket_australia_player_history_status": "skipped_unsupported_format",
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048,
+    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
+  },
+  "squad_source": {
+    "status": "published_match_squads",
+    "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "checked_at": "2026-12-21T08:52:44.661332+00:00",
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
+  },
   "cricsheet_archives_checked": 1,
+  "tigzig_odi_records_added": 0,
+  "cricket_australia_h2h_records_found": 20,
+  "cricsheet_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+  "h2h_last_5_source": null,
+  "team_last_5": {
+    "Melbourne Stars": [
+      {
+        "date": "2026-12-18",
+        "opponent": "Adelaide Strikers",
+        "score": "157/5 (19.2)",
+        "opponent_score": "155/5 (20.0)",
+        "result": "Won",
+        "venue": "Melbourne Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545502"
+      },
+      {
+        "date": "2026-01-21",
+        "opponent": "Hobart Hurricanes",
+        "score": "81/4 (7.0)",
+        "opponent_score": "114/5 (10.0)",
+        "result": "Lost",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493279"
+      },
+      {
+        "date": "2026-01-17",
+        "opponent": "Perth Scorchers",
+        "score": "130/10 (18.2)",
+        "opponent_score": "134/4 (16.5)",
+        "result": "Lost",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493276"
+      },
+      {
+        "date": "2026-01-13",
+        "opponent": "Adelaide Strikers",
+        "score": "86/5 (15.1)",
+        "opponent_score": "83/10 (19.3)",
+        "result": "Won",
+        "venue": "Melbourne Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493271"
+      },
+      {
+        "date": "2026-01-10",
+        "opponent": "Melbourne Renegades",
+        "score": "170/2 (15.5)",
+        "opponent_score": "166/7 (20.0)",
+        "result": "Won",
+        "venue": "Marvel Stadium, Melbourne",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493267"
+      }
+    ],
+    "Brisbane Heat": [
+      {
+        "date": "2026-12-17",
+        "opponent": "Hobart Hurricanes",
+        "score": "158/5 (19.2)",
+        "opponent_score": "157/9 (20.0)",
+        "result": "Won",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545501"
+      },
+      {
+        "date": "2026-12-15",
+        "opponent": "Sydney Sixers",
+        "score": "169/10 (18.4)",
+        "opponent_score": "225/4 (20.0)",
+        "result": "Lost",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545499"
+      },
+      {
+        "date": "2026-01-18",
+        "opponent": "Sydney Sixers",
+        "score": "171/9 (20.0)",
+        "opponent_score": "177/5 (18.4)",
+        "result": "Lost",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493277"
+      },
+      {
+        "date": "2026-01-14",
+        "opponent": "Hobart Hurricanes",
+        "score": "160/8 (20.0)",
+        "opponent_score": "157/8 (20.0)",
+        "result": "Won",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493272"
+      },
+      {
+        "date": "2026-01-10",
+        "opponent": "Sydney Thunder",
+        "score": "183/3 (16.2)",
+        "opponent_score": "180/6 (20.0)",
+        "result": "Won",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493266"
+      }
+    ]
+  },
+  "fenstats_venue_checked_at": "2026-12-21T09:05:28.932846+00:00",
+  "espncricinfo_direct_success_count": 0,
+  "cricket_australia_h2h_source": [
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
+  ],
+  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
+  "cricket_australia_player_history_checked_at": "2026-12-21T07:25:35.677878+00:00",
+  "cricket_australia_h2h_failures": [],
+  "venue_last_10_matches": [],
+  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
+  "research_refresh": {
+    "refreshed_at": "2026-12-21T09:05:29.071362+00:00",
+    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21"
+  },
+  "sections_refreshed_at": null,
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  },
+  "live_state": {
+    "dismissed_players": [
+      "Blake Macdonald",
+      "Glenn Maxwell",
+      "Hilton Cartwright",
+      "Mac Wright",
+      "Matthew Spoors",
+      "Paul Walter",
+      "Sam Harper"
+    ],
+    "last_updated": "2026-12-21T09:04:03.113300+00:00",
+    "source": "Cricbuzz public match-centre scorecard 167481",
+    "match_id": "167481",
+    "match_status": "live"
+  },
+  "tigzig_odi_version": 1,
+  "cricket_australia_player_history_fixtures_checked": 120,
+  "cricket_australia_venue_records_found": 78,
+  "same_ground_last_5": {
+    "verified": false,
+    "matches": []
+  },
   "teams": [
     {
       "name": "Melbourne Stars",
@@ -501,182 +740,7 @@
       ]
     }
   ],
-  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "espncricinfo_direct_checked_at": "2026-12-19T21:44:19.884791+00:00",
-  "venue_last_10_source": null,
-  "cricket_australia_player_history_version": 2,
-  "cricsheet_history_version": 11,
-  "cricket_australia_player_history_fixtures_checked": 120,
-  "team_last_5_checked_at": "2026-12-21T09:04:34.663684+00:00",
-  "cricket_australia_venue_records_found": 78,
-  "live_state": {
-    "dismissed_players": [
-      "Blake Macdonald",
-      "Glenn Maxwell",
-      "Hilton Cartwright",
-      "Mac Wright",
-      "Matthew Spoors",
-      "Paul Walter",
-      "Sam Harper"
-    ],
-    "last_updated": "2026-12-21T09:04:03.113300+00:00",
-    "source": "Cricbuzz public match-centre scorecard 167481",
-    "match_id": "167481",
-    "match_status": "live"
-  },
-  "team_last_5": {
-    "Melbourne Stars": [
-      {
-        "date": "2026-12-18",
-        "opponent": "Adelaide Strikers",
-        "score": "157/5 (19.2)",
-        "opponent_score": "155/5 (20.0)",
-        "result": "Won",
-        "venue": "Melbourne Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545502"
-      },
-      {
-        "date": "2026-01-21",
-        "opponent": "Hobart Hurricanes",
-        "score": "81/4 (7.0)",
-        "opponent_score": "114/5 (10.0)",
-        "result": "Lost",
-        "venue": "Bellerive Oval, Hobart",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493279"
-      },
-      {
-        "date": "2026-01-17",
-        "opponent": "Perth Scorchers",
-        "score": "130/10 (18.2)",
-        "opponent_score": "134/4 (16.5)",
-        "result": "Lost",
-        "venue": "Perth Stadium",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493276"
-      },
-      {
-        "date": "2026-01-13",
-        "opponent": "Adelaide Strikers",
-        "score": "86/5 (15.1)",
-        "opponent_score": "83/10 (19.3)",
-        "result": "Won",
-        "venue": "Melbourne Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493271"
-      },
-      {
-        "date": "2026-01-10",
-        "opponent": "Melbourne Renegades",
-        "score": "170/2 (15.5)",
-        "opponent_score": "166/7 (20.0)",
-        "result": "Won",
-        "venue": "Marvel Stadium, Melbourne",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493267"
-      }
-    ],
-    "Brisbane Heat": [
-      {
-        "date": "2026-12-17",
-        "opponent": "Hobart Hurricanes",
-        "score": "158/5 (19.2)",
-        "opponent_score": "157/9 (20.0)",
-        "result": "Won",
-        "venue": "Bellerive Oval, Hobart",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545501"
-      },
-      {
-        "date": "2026-12-15",
-        "opponent": "Sydney Sixers",
-        "score": "169/10 (18.4)",
-        "opponent_score": "225/4 (20.0)",
-        "result": "Lost",
-        "venue": "Brisbane Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545499"
-      },
-      {
-        "date": "2026-01-18",
-        "opponent": "Sydney Sixers",
-        "score": "171/9 (20.0)",
-        "opponent_score": "177/5 (18.4)",
-        "result": "Lost",
-        "venue": "Brisbane Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493277"
-      },
-      {
-        "date": "2026-01-14",
-        "opponent": "Hobart Hurricanes",
-        "score": "160/8 (20.0)",
-        "opponent_score": "157/8 (20.0)",
-        "result": "Won",
-        "venue": "Bellerive Oval, Hobart",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493272"
-      },
-      {
-        "date": "2026-01-10",
-        "opponent": "Sydney Thunder",
-        "score": "183/3 (16.2)",
-        "opponent_score": "180/6 (20.0)",
-        "result": "Won",
-        "venue": "Brisbane Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493266"
-      }
-    ]
-  },
-  "squad_source": {
-    "status": "published_match_squads",
-    "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "checked_at": "2026-12-21T08:52:44.661332+00:00",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
-  },
-  "cricket_australia_player_history_target_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-  "cricket_australia_h2h_source": [
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=108&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-    "https://apiv2.cricket.com.au/web/fixtures?teamId=103&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json"
-  ],
   "espncricinfo_direct_version": 12,
-  "same_ground_last_5_source": "https://fenstats.in/venue/dubai-international-cricket-stadium",
-  "cricket_australia_player_history_status": "skipped_unsupported_format",
-  "selected_fixture": {
-    "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "fixture_id": "Melbourne Stars-Brisbane Heat-2026-12-21",
-    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "source_urls": [
-      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
-    ],
-    "checked_at": "2026-12-21T08:52:44.661358+00:00"
-  },
-  "cricket_australia_team_form_errors": [],
-  "cricket_australia_team_form_counts": {
-    "Abu Dhabi Knight Riders": 5,
-    "Gulf Giants": 5
-  },
-  "last_completed_fixture_cleanup": {
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "completed_status": "complete",
-    "completion_source": "https://www.cricbuzz.com/api/mcenter/comm/179465",
-    "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
-  },
-  "same_ground_last_5_note": "Five most recent completed T20 matches at the exact target venue before target match; sourced via FenStats venue page and cross-checked against Cricsheet score records. Other teams are included by design.",
-  "cricket_australia_h2h_scorecards_found": 21,
   "espncricinfo_direct_failures": {
     "Anneke Bosch": "HTTP Error 403: Forbidden",
     "Laura Wolvaardt": "HTTP Error 403: Forbidden",
@@ -706,80 +770,16 @@
     "Prema Rawat": "HTTP Error 403: Forbidden",
     "Sree Charani": "HTTP Error 403: Forbidden"
   },
-  "same_ground_last_5": {
-    "verified": false,
-    "matches": []
-  },
-  "ground_data_note": "All 10 latest men's matches listed by CricketViz at the exact venue are included.",
-  "same_ground_last_5_status": "pending_verified_source_data",
-  "sources": [
-    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
-    "https://www.windiescricket.com/fixtures/comp_id/9591/"
-  ],
-  "target_match": {
-    "team_1": "Melbourne Stars",
-    "team_2": "Brisbane Heat",
-    "date": "2026-12-21",
-    "time": "13:45 IST",
-    "venue": "Junction Oval, Melbourne",
-    "format": "T20",
-    "competition": "KFC BBL|16, Match 8",
-    "cricbuzz_match_id": "167481",
-    "sources": [
-      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
-    ]
-  },
   "h2h_last_5": [],
-  "cricsheet_history_checked_at": "2026-12-21T07:23:41.626311+00:00",
-  "venue_last_10_dedup_note": "Cleared due fixture change; populate using verified women's ODI data.",
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
-    ],
-    "cricbuzz_series_id": 12048,
-    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
-  },
-  "cricket_australia_player_history_any_records": true,
-  "tigzig_odi_version": 1,
-  "espncricinfo_direct_success_count": 0,
-  "same_ground_last_5_checked_at": "2026-12-20T13:43:38.195032+00:00",
-  "sections_refreshed_at": null,
-  "cricket_australia_h2h_failures": [],
-  "player_history_sources": {},
-  "cricket_australia_venue_source": "https://apiv2.cricket.com.au/web/fixtures?venueId=456&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-  "h2h_last_5_source": null,
-  "tigzig_odi_records_added": 0,
-  "image_preview_delivery": {
-    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "report_stage": "squad_preview",
-    "sent_at": "2026-12-21T07:57:00.766346+00:00",
-    "status": "telegram_preview_confirmed",
-    "telegram_message_id": 82,
-    "payload_sha256": "f269a7b30061cea2e0e82408ff763b7f25237ac1667f6ce9e01261f275ba2704",
-    "workflow_run_id": "50755452507"
-  },
-  "cricket_australia_h2h_candidates": 22,
-  "h2h_source": "Cricket Australia official team fixture feeds and scorecards",
   "cricket_australia_player_history_scope": "Cricsheet all_json.zip men's T20 archive; exact normalized player-name matching",
-  "official_playing_xi": {
-    "status": "unconfirmed",
-    "target_match_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
-    "source": null,
-    "announced_at": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
+  "selected_fixture": {
+    "fixture_key": "Melbourne Stars|Brisbane Heat|2026-12-21",
+    "fixture_id": "Melbourne Stars-Brisbane Heat-2026-12-21",
+    "source": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "source_urls": [
+      "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    ],
+    "checked_at": "2026-12-21T08:52:44.661358+00:00"
   },
-  "cricket_australia_player_history_checked_at": "2026-12-21T07:25:35.677878+00:00",
-  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00",
-  "fenstats_venue_status": "unavailable"
+  "cricket_australia_h2h_checked_at": "2026-12-20T12:41:03.860832+00:00"
 }
