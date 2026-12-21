@@ -127,6 +127,19 @@ def is_finished(match):
     return any(word in status for word in ("finished", "complete", "result", "abandoned", "no result"))
 
 
+def belongs_to_series(match, series_name):
+    label = str(match.get("league") or match.get("series") or "")
+    if not label:
+        return True
+    target_women = "women" in series_name.casefold() or "wbbl" in series_name.casefold()
+    match_women = "women" in label.casefold() or "wbbl" in label.casefold()
+    if target_women != match_women:
+        return False
+    if "big bash" in series_name.casefold():
+        return "big bash" in label.casefold() or "bbl" in label.casefold()
+    return True
+
+
 def numeric(row, *names):
     for name in names:
         value = row.get(name)
@@ -381,7 +394,7 @@ def main():
 
     eligible = []
     for match in matches:
-        if not isinstance(match, dict) or not is_finished(match):
+        if not isinstance(match, dict) or not is_finished(match) or not belongs_to_series(match, series_name):
             continue
         date = parse_date(match.get("date") or match.get("starting_at") or match.get("start_time") or match.get("date_time"))
         if date and date < target_date and (match.get("id") or match.get("match_id")):
