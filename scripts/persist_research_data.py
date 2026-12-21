@@ -17,9 +17,10 @@ def merge(base,local,remote):
         result={}
         for key in set(base)|set(local)|set(remote):
             if key not in local:
-                if key in remote: result[key]=remote[key]
+                # Keep only if main added or changed it; otherwise we deleted it.
+                if key in remote and (key not in base or remote[key]!=base[key]): result[key]=remote[key]
             elif key not in remote:
-                result[key]=local[key]
+                if key not in base or local[key]!=base[key]: result[key]=local[key]
             else:
                 result[key]=merge(base.get(key),local[key],remote[key])
         return result
@@ -30,8 +31,9 @@ def main():
         data=json.loads(DATA.read_text(encoding="utf-8"))
         match=data.get("target_match") or {}
         key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-        data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
-        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        if match.get("team_1"):
+            data["research_refresh"]={"target_match_key":key,"refreshed_at":datetime.now(timezone.utc).isoformat()}
+            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
     base_text=git("show","HEAD:data/research.json",capture=True).stdout
     local_text=DATA.read_text(encoding="utf-8")
