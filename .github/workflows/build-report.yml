@@ -18,7 +18,7 @@ on:
         type: boolean
   push:
     paths:
-      - "data/research.json"
+      - "data/research.json"\n      - "data/fixture.json"\n      - "scripts/load_fixture_json.py"
       - "scripts/build_report.py"
       - "scripts/validate_research_ready.py"
       - "scripts/validate_squad_preview.py"
