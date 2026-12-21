@@ -256,10 +256,6 @@ jobs:
           final_ready = os.environ.get("FINAL_READY") == "true"
           delivery_key = "image_delivery" if final_ready else "image_preview_delivery"
           sent = data.get(delivery_key) or {}
-          if final_ready and not sent.get("telegram_message_id"):
-              # Upgrade the already-posted squad preview in place when the XI
-              # becomes verified; do not create a second Telegram page.
-              sent = data.get("image_preview_delivery") or sent
           expected_stage = "final_xi" if final_ready else "squad_preview"
           expected_status = "telegram_confirmed" if final_ready else "telegram_preview_confirmed"
           message_id = sent.get("telegram_message_id")
@@ -268,22 +264,19 @@ jobs:
               and sent.get("target_match_key") == key
               and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
           )
-          payload_hash = sent.get("payload_sha256")
-          image_path = Path("output/cricket_match_analysis.png")
-          current_hash = __import__("hashlib").sha256(image_path.read_bytes()).hexdigest() if image_path.is_file() else None
+          # Notify only once for each report milestone: first squad preview and first verified XI.
           verified_receipt = (
               bool(sent.get("sent_at"))
               and sent.get("target_match_key") == key
               and sent.get("report_stage") == expected_stage
               and sent.get("status") == expected_status
               and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
-              and isinstance(payload_hash, str) and payload_hash == current_hash
           )
           should_send = not verified_receipt
           if verified_receipt:
-              print("Verified Telegram receipt matches fixture, stage and exact image payload; skipping duplicate.")
+              print("This report-stage milestone already has a Telegram receipt; skipping repeat.")
           else:
-              print("No complete matching Telegram receipt (message_id/stage/hash); delivery required.")
+              print("First Telegram notification for this report-stage milestone.")
           time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
           if should_send and not existing_page and match.get("date") and time_match:
               start = datetime.strptime(match["date"] + " " + time_match.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
@@ -321,7 +314,8 @@ jobs:
           retention-days: 14
       - name: Send exact-format report image to Telegram
         id: telegram
-        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true'
+        # Branch CI may render/test but must not send production Telegram messages.
+        if: github.ref == 'refs/heads/main' && (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -387,6 +381,7 @@ jobs:
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
           PY
       - name: Persist refreshed research data
+        if: github.ref == 'refs/heads/main'
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
         run: python scripts/persist_research_data.py

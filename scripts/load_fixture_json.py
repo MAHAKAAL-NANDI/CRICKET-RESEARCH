@@ -1,63 +1,80 @@
 #!/usr/bin/env python3
-"""Apply the user-selected data/fixture.json to research.json before collection/rendering."""
-import json
+"""Apply data/fixture.json while preserving research for the same active fixture."""
+import json, re
 from pathlib import Path
 from datetime import datetime, timezone
-
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=ROOT/"data"/"fixture.json"
 DATA=ROOT/"data"/"research.json"
-
+def norm(value): return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
+def player_record(name,prior=None):
+    row=dict(prior or {}); row["name"]=name
+    row.setdefault("role","Batsmen"); row.setdefault("batting",{}); row.setdefault("bowling",{})
+    row.setdefault("recent_matches",[]); row.setdefault("history_required_records",10)
+    return row
 def main():
-    fixture=json.loads(FIXTURE.read_text(encoding="utf-8"))
-    target=fixture.get("target_match") or {}
+    fixture=json.loads(FIXTURE.read_text(encoding="utf-8")); target=fixture.get("target_match") or {}
     names=[str(target.get("team_1") or "").strip(),str(target.get("team_2") or "").strip()]
-    date=str(target.get("date") or "").strip()
-    time=str(target.get("time") or "").strip()
-    venue=str(target.get("venue") or "").strip()
-    squads=fixture.get("squads") or {}
-    source=str(fixture.get("squad_source") or "").strip()
-    if not all(names) or names[0]==names[1] or not date or not time or not venue:
-        raise SystemExit("Fixture loader: target_match is missing team/date/time/venue fields.")
-    if not source.startswith("https://"):
-        raise SystemExit("Fixture loader: squad_source must be an HTTPS source URL.")
-    key="|".join([names[0],names[1],date])
-    team_records=[]
+    date=str(target.get("date") or "").strip(); time=str(target.get("time") or "").strip(); venue=str(target.get("venue") or "").strip()
+    squads=fixture.get("squads") or {}; source=str(fixture.get("squad_source") or "").strip()
+    if not all(names) or names[0]==names[1] or not date or not time or not venue: raise SystemExit("Fixture loader: target_match is missing team/date/time/venue fields.")
+    if not source.startswith("https://"): raise SystemExit("Fixture loader: squad_source must be an HTTPS source URL.")
+    key="|".join([names[0],names[1],date]); squad_names={}
     for name in names:
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
-        if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)):
-            raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
-        team_records.append({"name":name,"players":[
-            {"name":player,"role":"Batsmen","batting":{},"bowling":{},"recent_matches":[],"history_required_records":10}
-            for player in roster
-        ]})
-    data=json.loads(DATA.read_text(encoding="utf-8"))
-    data["target_match"]={
-        "team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
-        "format":str(target.get("format") or "T20"),
-        "competition":str(target.get("competition") or ""),
-        "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),
-        "sources":[source],
-    }
-    data["teams"]=team_records
-    data["squad_source"]={
-        "status":"published_match_squads","fixture_key":key,"source":source,
-        "checked_at":datetime.now(timezone.utc).isoformat(),
-        "note":"Published match squads for this exact fixture; preview only, not the official playing XI."
-    }
-    # Clear fixture-specific data from the previous match to prevent cross-fixture contamination.
-    for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
-        data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
-    data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
-    data["live_state"]={"dismissed_players":[],"last_updated":None,"source":"","match_id":""}
-    data["research_refresh"]={"target_match_key":"","refreshed_at":""}
-    # Do not carry a Telegram receipt across fixtures; this is fixture-scoped.
-    for field in ("image_delivery","image_preview_delivery"):
-        prior=data.get(field) or {}
-        if prior.get("target_match_key")!=key:
+        if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
+        squad_names[name]=roster
+    data=json.loads(DATA.read_text(encoding="utf-8")); old_match=data.get("target_match") or {}
+    old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
+    prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
+    try:
+        from xi_validation import validate_official_xi
+        xi_confirmed=same_fixture and validate_official_xi(data)[0]
+    except Exception:
+        xi_confirmed=False
+    data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
+        "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
+        "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"sources":[source]}
+    if same_fixture:
+        prior_squad=data.get("squad_source") or {}
+        data["squad_source"]={**prior_squad,"status":"published_match_squads","fixture_key":key,"source":source,
+            "checked_at":prior_squad.get("checked_at") or datetime.now(timezone.utc).isoformat(),
+            "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
+        team_records=[]
+        for name in names:
+            prior_players={norm(p.get("name")):p for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name")}
+            roster=[str(n).strip() for n in (prior_xi.get("teams") or {}).get(name,[])] if xi_confirmed else squad_names[name]
+            if xi_confirmed and (len(roster)!=11 or len({norm(n) for n in roster})!=11): raise SystemExit(f"Fixture loader: confirmed XI for {name} is not exactly 11 unique names.")
+            merged=[player_record(n,prior_players.get(norm(n))) for n in roster]
+            if not xi_confirmed:
+                existing={norm(p.get("name")) for p in merged}
+                merged.extend(player_record(str(p.get("name") or "").strip(),p) for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name") and norm(p.get("name")) not in existing)
+            team_records.append({"name":name,"players":merged})
+        data["teams"]=team_records
+    else:
+        data["teams"]=[{"name":name,"players":[player_record(player) for player in squad_names[name]]} for name in names]
+        data["squad_source"]={"status":"published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),
+            "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
+        for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
+            data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
+        data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
+        data.pop("official_playing_xi_candidate",None); data["live_state"]={"dismissed_players":[],"last_updated":None,"source":"","match_id":""}
+        data["research_refresh"]={"target_match_key":"","refreshed_at":""}
+        for field in ("espncricinfo_direct_checked_at","espncricinfo_direct_version","tigzig_odi_checked_at","tigzig_odi_version","cricsheet_archives_checked",
+            "cricsheet_history_checked_at","cricsheet_history_version","cricsheet_history_target_key","cricket_australia_player_history_checked_at",
+            "cricket_australia_player_history_version","cricket_australia_player_history_target_key","cricket_australia_player_history_fixtures_checked",
+            "cricket_australia_venue_checked_at","cricket_australia_h2h_checked_at","cricket_australia_team_form_checked_at","fenstats_venue_checked_at",
+            "fenstats_venue_version","team_last_5_checked_at","h2h_last_5_checked_at","same_ground_last_5_checked_at","sections_refreshed_at","sections_refresh_source","player_history_sources",
+            "cricket_australia_team_form_errors","cricket_australia_player_history_any_records","cricket_australia_player_history_scope","cricket_australia_player_history_status",
+            "cricket_australia_venue_records_found","cricket_australia_h2h_records_found","cricket_australia_h2h_candidates","cricket_australia_h2h_scorecards_found",
+            "cricket_australia_h2h_failures","fenstats_venue_status","espncricinfo_direct_failures","espncricinfo_direct_success_count","tigzig_odi_records_added",
+            "same_ground_last_5_status","same_ground_last_5_source","same_ground_last_5_note","venue_last_10_source","venue_last_10_dedup_note",
+            "ground_data_note","h2h_last_5_source","h2h_source","team_last_5_source","cricket_australia_venue_source","cricket_australia_h2h_source"):
             data.pop(field,None)
-    data["selected_fixture"]={"fixture_key":key,"fixture_id":key.replace("|","-"),"source":source,"source_urls":[source],"checked_at":datetime.now(timezone.utc).isoformat()}
+        for field in ("image_delivery","image_preview_delivery","prematch_alert","report_delivery"): data.pop(field,None)
+        data["selected_fixture"]={"fixture_key":key,"fixture_id":key.replace("|","-"),"source":source,"source_urls":[source],"checked_at":datetime.now(timezone.utc).isoformat()}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(f"Fixture loaded: {names[0]} vs {names[1]} | {venue} | {date} {time}; {len(team_records[0]['players'])}/{len(team_records[1]['players'])} squad names. XI remains unconfirmed.")
-
+    counts=[len(team["players"]) for team in data.get("teams",[])]
+    msg="Verified XI retained and squad extras trimmed." if xi_confirmed else ("Research and XI preserved for unchanged fixture; XI remains subject to verification." if same_fixture else "New fixture initialized; old fixture caches cleared.")
+    print(f"Fixture loaded: {names[0]} vs {names[1]} | {venue} | {date} {time}; {counts[0]}/{counts[1]} player rows. "+msg)
 if __name__=="__main__": main()

@@ -193,7 +193,7 @@ def main():
         "status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},
         "note":"Waiting for an official Windies Cricket, PCB, or ICC announcement."
     }
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print("Cricbuzz XI candidate stored only; official XI remains unconfirmed pending first-party evidence.")
     return 0
 
