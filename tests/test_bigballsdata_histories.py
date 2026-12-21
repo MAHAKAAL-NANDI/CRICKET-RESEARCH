@@ -1,0 +1,111 @@
+import importlib.util
+import unittest
+from pathlib import Path
+
+SPEC = importlib.util.spec_from_file_location(
+    "fetch_bigballsdata_histories",
+    Path(__file__).resolve().parents[1] / "scripts" / "fetch_bigballsdata_histories.py",
+)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class BigBallsDataHistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.player = {"name": "Josh Philippe", "history_required_records": 10}
+        self.players = {MODULE.norm(self.player["name"]): self.player}
+        self.match = {
+            "id": "match-123",
+            "date": "2026-01-10T00:00:00.000Z",
+            "status": "finished",
+            "league": "Big Bash League",
+            "home": {"name": "Sydney Sixers"},
+            "away": {"name": "Melbourne Renegades"},
+            "venue": "Sydney Cricket Ground",
+        }
+
+    def test_maps_bbl_competition(self):
+        self.assertEqual(MODULE.competition_series("KFC BBL|16, Match 9"), "Big Bash League")
+
+    def test_extracts_batting_and_bowling_for_exact_player(self):
+        payload = {
+            "data": {
+                "innings": [
+                    {
+                        "team": "Sydney Sixers",
+                        "batting": [{
+                            "player_name": "Josh Philippe", "runs": 42, "balls": 27,
+                            "fours": 5, "sixes": 1, "strike_rate": "155.56",
+                            "dismissal": "caught",
+                        }],
+                        "bowling": [],
+                    },
+                    {
+                        "team": "Melbourne Renegades",
+                        "batting": [{"player_name": "Other Player", "runs": 10, "balls": 9}],
+                        "bowling": [{
+                            "player_name": "Josh Philippe", "overs": "1.0", "maidens": 0,
+                            "runs": 8, "wickets": 0, "economy": "8.00",
+                        }],
+                    },
+                ]
+            },
+            "meta": {"available": True},
+        }
+        records, status = MODULE.build_match_records(
+            self.match, payload, self.players, "2026-01-11", "Big Bash League"
+        )
+        self.assertEqual(status, "ok")
+        record = records[id(self.player)]
+        self.assertEqual(record["opponent"], "Melbourne Renegades")
+        self.assertEqual(record["batting"]["runs"], 42)
+        self.assertEqual(record["bowling"]["wickets"], 0)
+        self.assertEqual(record["source_name"], MODULE.SOURCE_NAME)
+
+    def test_unavailable_scorecard_is_not_zero_stats(self):
+        records, status = MODULE.build_match_records(
+            self.match, {"data": {}, "meta": {"available": False}},
+            self.players, "2026-01-11", "Big Bash League"
+        )
+        self.assertEqual(records, {})
+        self.assertEqual(status, "unavailable")
+
+    def test_rejects_unfinished_or_target_day_match(self):
+        unfinished = dict(self.match, status="live")
+        records, status = MODULE.build_match_records(
+            unfinished, {"data": {"innings": []}}, self.players,
+            "2026-01-11", "Big Bash League"
+        )
+        self.assertEqual(records, {})
+        self.assertEqual(status, "not_completed_or_outside_window")
+
+        records, status = MODULE.build_match_records(
+            self.match, {"data": {"innings": []}}, self.players,
+            "2026-01-10", "Big Bash League"
+        )
+        self.assertEqual(records, {})
+        self.assertEqual(status, "not_completed_or_outside_window")
+
+    def test_merge_keeps_existing_stats_and_adds_source(self):
+        old = [{
+            "date": "2026-01-10", "opponent": "Melbourne Renegades",
+            "batting": {"runs": 40, "balls": 25},
+            "bowling": {"status": "did_not_bowl"},
+            "sources": ["https://official.example/scorecard"],
+        }]
+        incoming = [{
+            "date": "2026-01-10", "opponent": "Melbourne Renegades",
+            "batting": {"runs": 99, "balls": 30},
+            "bowling": {"overs": "1.0", "runs": 8, "wickets": 0},
+            "source": "https://api.bigballsdata.com/v1/cricket/matches/match-123/scorecard",
+            "sources": ["https://api.bigballsdata.com/v1/cricket/matches/match-123/scorecard"],
+        }]
+        merged = MODULE.merge_history(old, incoming, 10)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["batting"]["runs"], 40)
+        self.assertEqual(merged[0]["bowling"]["wickets"], 0)
+        self.assertEqual(len(merged[0]["sources"]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
