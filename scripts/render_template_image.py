@@ -52,32 +52,34 @@ if dismissal_snapshot_fresh:
         print(f"Live active list: removed {before-len(team['players'])} confirmed dismissed player(s) for {team.get('name')}.")
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
-# Render at 2x native resolution for crisp Telegram zoom and A3 printing.
+# Keep the square two-column report, but give the player tables substantially more room.
+# All existing layout coordinates scale proportionally to the larger canonical canvas.
 SCALE=2
+LAYOUT=W/1152
 im=Image.new("RGB",(W*SCALE,H*SCALE),"#eef4f9"); d=ImageDraw.Draw(im)
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY="#102e55"; TEAL="#1681a8"; GREEN="#16a085"; RED="#e65353"; WHITE="#ffffff"; INK="#172b43"; EDGE="#b8cbd9"; PALE="#f4f8fc"; LIGHT="#e6eef6"
 def font(n,b=False):
-    try:return ImageFont.truetype(FB if b else F,n*SCALE)
+    try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
 def txt(x,y,s,n=10,b=False,c=INK,anchor="mm"):
-    d.text((x*SCALE,y*SCALE),str(s or ""),font=font(n,b),fill=c,anchor=anchor)
+    d.text((x*SCALE*LAYOUT,y*SCALE*LAYOUT),str(s or ""),font=font(n,b),fill=c,anchor=anchor)
 def fit(x,y,s,w,n=10,b=False,c=INK,anchor="mm",mn=6):
     s=str(s or "")
-    while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w*SCALE:n-=1
+    while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w*SCALE*LAYOUT:n-=1
     txt(x,y,s,n,b,c,anchor)
 def panel(x,y,w,h):
-    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=10*SCALE,fill=WHITE,outline=EDGE,width=SCALE)
+    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=10*SCALE*LAYOUT,fill=WHITE,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
 def bar(x,y,w,h,s,c=NAVY,n=13):
-    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=7*SCALE,fill=c)
-    d.rectangle((x*SCALE,(y+h//2)*SCALE,(x+w)*SCALE,(y+h)*SCALE),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,WHITE)
+    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=7*SCALE*LAYOUT,fill=c)
+    d.rectangle((x*SCALE*LAYOUT,(y+h//2)*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,WHITE)
 def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center"):
-    d.rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),fill=bg,outline=EDGE,width=SCALE)
+    d.rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=bg,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
     anchor="mm" if align=="center" else "lm"; xx=x+w/2 if align=="center" else x+3
     fit(xx,y+h/2,s,w-5,n,b,c,anchor,5)
 def pill(x,y,w,h,s):
     col=GREEN if s=="W" else RED if s=="L" else "#778899"
-    d.rounded_rectangle((x*SCALE,y*SCALE,(x+w)*SCALE,(y+h)*SCALE),radius=5*SCALE,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
+    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=5*SCALE*LAYOUT,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
 def norm(s):return " ".join(str(s or "").casefold().split())
 def win(result,team):
     r=str(result or "")
@@ -225,11 +227,11 @@ def ground():
 # Player table panels at right side
 RX,RW=574,544
 def players(team,x,y,h,headcolor):
-    panel(x,y,RW,h); bar(x+3,y+3,RW-6,28,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,11)
-    yy=y+31; namew=104; typew=38; colw=(RW-8-namew-typew)/10
-    cell(x+4,yy,namew,20,"PLAYER",NAVY,9,True,WHITE);cell(x+4+namew,yy,typew,20,"TYPE",NAVY,8,True,WHITE)
-    for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,20,str(j+1),NAVY,8,True,WHITE)
-    yy+=20
+    panel(x,y,RW,h); bar(x+3,y+3,RW-6,32,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,13)
+    yy=y+35; namew=132; typew=42; colw=(RW-8-namew-typew)/10
+    cell(x+4,yy,namew,24,"PLAYER",NAVY,10,True,WHITE);cell(x+4+namew,yy,typew,24,"TYPE",NAVY,9,True,WHITE)
+    for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,24,str(j+1),NAVY,9,True,WHITE)
+    yy+=24
     selected=team["players"] if partial_squad_report else team["players"][:11]
     categories=("Batsman","All rounder","Bowler")
     def normalize_role(role):
@@ -255,31 +257,31 @@ def players(team,x,y,h,headcolor):
         ordered.extend(("Role unverified",p) for p in unknown)
     nonempty_groups=sum(1 for category in categories+("Role unverified",) if any(label==category for label,_ in ordered))
     if partial_squad_report and selected:
-        rh=max(4,min(9,(h-65-11*nonempty_groups)//(2*len(selected))))
+        rh=max(8,min(13,(h-83-13*nonempty_groups)//(2*len(selected))))
     else:
         rh=9
     stripe=0
     for category in categories+("Role unverified",):
         group=[p for label,p in ordered if label==category]
         if not group: continue
-        cell(x+4,yy,RW-8,11,category.upper()+" • BEST TO NEXT",headcolor,7,True,WHITE,"left")
-        yy+=11
+        cell(x+4,yy,RW-8,13,category.upper()+" • BEST TO NEXT",headcolor,8,True,WHITE,"left")
+        yy+=13
         for p in group:
             records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
-            cell(x+4,yy,namew,rh,p.get("name",""),bg,7,True,INK,"left")
+            cell(x+4,yy,namew,rh,p.get("name",""),bg,9,True,INK,"left")
             coverage=int(p.get("history_verified_records",len(records)))
-            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,6,False,"#53677d","left")
+            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,7,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
-                cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,7,True)
+                cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,8,True)
                 for j in range(10):
                     value=(kind(records[j]) or "—") if j<min(10,len(records)) else ("N/R" if j>=len(records) else "—")
-                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,6)
+                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,7)
             yy+=rh*2
     # blank bottom whitespace keeps panels balanced and visual reference-like.
 # draw panels
 h2h();form();venue();ground()
-players(A,RX,256,350,NAVY)
-players(B,RX,622,346,"#159c8b")
+players(A,RX,256,430,NAVY)
+players(B,RX,710,430,"#159c8b")
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 im.save(out,optimize=True)
 print(f"Rendered reference-layout PNG {out} ({W*SCALE}x{H*SCALE}, 2x).")
