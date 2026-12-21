@@ -425,9 +425,13 @@ def main():
             ARCHIVES = [("Cricsheet Women ODI archive", "odis_female_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
         else:
             ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
-    target_date = str(target.get("date") or "")
+    target_date = str(target.get("date") or "").strip()
     if not target_date:
-        raise SystemExit("Target match date is missing.")
+        # Fixture cleanup intentionally removes target_match after a completed
+        # match. Do not make the scheduled workflow fail while no next fixture
+        # is configured; also do not collect histories against an empty cutoff.
+        print("No target match date configured; safely skipping Cricsheet history refresh.")
+        return 0
 
     players_to_resolve = []
     for team in data.get("teams", [])[:2]:
