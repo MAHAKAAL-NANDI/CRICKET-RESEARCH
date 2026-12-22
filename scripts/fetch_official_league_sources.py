@@ -83,12 +83,12 @@ def sa20_embedded_matches(page, wanted):
  raw=getattr(page,"raw","")
  # Serialized payloads contain multiple levels of escaped quotes. Removing
  # escape slashes exposes JSON-style key/value text for conservative extraction.
- clean=re.sub(r"\\\\+", "", unescape(raw))
- chunks=re.split(r'"match_id"\\s*:\\s*"',clean)
+ clean=unescape(raw).replace(chr(92), "")
+ chunks=re.split(r'"match_id"\s*:\s*"',clean)
  found=[]
  for chunk in chunks[1:]:
   def field(name):
-   m=re.search(r'"'+re.escape(name)+r'"\\s*:\\s*"([^"]*)"',chunk)
+   m=re.search(r'"'+re.escape(name)+r'"\s*:\s*"([^"]*)"',chunk)
    return m.group(1) if m else None
   mid=chunk.split('"',1)[0]
   season=field("comp_season") or field("season")
