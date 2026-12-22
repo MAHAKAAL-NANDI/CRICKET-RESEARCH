@@ -14,9 +14,9 @@
     "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
     "https://www.windiescricket.com/fixtures/comp_id/9591/"
   ],
-  "fenstats_venue_checked_at": "2026-12-22T06:16:23.039016+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T06:23:55.824392+00:00",
   "cricsheet_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "team_last_5_checked_at": "2026-12-22T06:16:20.192188+00:00",
+  "team_last_5_checked_at": "2026-12-22T06:23:52.890495+00:00",
   "bigballsdata_player_history_invalid_scorecards": 0,
   "team_last_5": {
     "Sydney Sixers": [
@@ -206,7 +206,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T06:15:18.111471+00:00",
+    "checked_at": "2026-12-22T06:22:42.952037+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
@@ -277,7 +277,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T06:15:18.111471+00:00",
+    "checked_at": "2026-12-22T06:22:42.952037+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "target_match": {
@@ -408,6 +408,28 @@
       "venue": "Sydney Cricket Ground",
       "source": "https://www.cricket.com.au/matches/CA%3A20891/melbourne-stars-men-sydney-sixers-men-kfc-bbl-14",
       "match_id": "CA:20891"
+    },
+    {
+      "date": "2024-12-16",
+      "teams": "Melbourne Renegades vs Sydney Sixers",
+      "score": "169/7 (20.0) vs 172/6 (18.3)",
+      "result": "Sydney Sixers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443058"
+    },
+    {
+      "date": "2024-11-16",
+      "teams": "Australia vs Pakistan",
+      "score": "147/9 (20.0) vs 134/10 (19.4)",
+      "result": "Australia won by 13 runs",
+      "format": "T20",
+      "competition": "Pakistan tour of Australia",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1426553"
     }
   ],
   "teams": [
@@ -2353,7 +2375,7 @@
           "cricsheet_canonical_name": "BA Jackson",
           "history_target_records": 10,
           "history_verified_records": 0,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -2945,7 +2967,7 @@
           "history_required_records": 2,
           "history_target_records": 10,
           "history_verified_records": 2,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -3698,7 +3720,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T06:15:18.111471+00:00"
+      "squad_checked_at": "2026-12-22T06:22:42.952037+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -4030,7 +4052,7 @@
           "cricsheet_canonical_name": "MW Archer",
           "history_target_records": 10,
           "history_verified_records": 1,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -5238,7 +5260,7 @@
           "cricsheet_canonical_name": "HT Dixon",
           "history_target_records": 10,
           "history_verified_records": 5,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -5645,7 +5667,7 @@
           "history_required_records": 4,
           "history_target_records": 10,
           "history_verified_records": 4,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -5938,7 +5960,7 @@
           "cricsheet_canonical_name": "M Hennig",
           "history_target_records": 10,
           "history_verified_records": 1,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -6928,7 +6950,7 @@
           "cricsheet_canonical_name": "OJ Peake",
           "history_target_records": 10,
           "history_verified_records": 8,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -7675,7 +7697,7 @@
           "cricsheet_canonical_name": "C Stow",
           "history_target_records": 10,
           "history_verified_records": 7,
-          "history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+          "history_checked_at": "2026-12-22T06:23:20.558387+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
@@ -7684,7 +7706,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T06:15:18.111471+00:00"
+      "squad_checked_at": "2026-12-22T06:22:42.952037+00:00"
     }
   ],
   "cricket_australia_team_form_counts": {
@@ -7692,7 +7714,7 @@
     "Gulf Giants": 5
   },
   "bigballsdata_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "cricsheet_history_checked_at": "2026-12-22T06:15:52.442288+00:00",
+  "cricsheet_history_checked_at": "2026-12-22T06:23:20.558387+00:00",
   "bigballsdata_player_history_checked_at": "2026-12-22T05:38:52.788266+00:00",
   "same_ground_last_5": {
     "verified": true,
@@ -7845,7 +7867,7 @@
   "fenstats_venue_status": "unavailable",
   "ground_stats": {},
   "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "cricsheet_history_version": 14,
+  "cricsheet_history_version": 15,
   "cricsheet_archives_checked": 1,
   "live_state": {
     "dismissed_players": [],
@@ -7856,7 +7878,7 @@
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T06:16:23.254534+00:00"
+    "refreshed_at": "2026-12-22T06:24:00.703068+00:00"
   },
   "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
   "official_playing_xi": {
