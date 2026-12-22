@@ -247,5 +247,26 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(rows[0]["data"]["opencricket_career"]["T20"]["batting"]["runs"], 900)
 
 
+    def test_bbl_official_fixture_card_parser_matches_exact_teams_and_uses_match_centre(self):
+        html = """
+        <li><div class="o-match-card">
+          <a href="https://www.cricket.com.au/matches/CA:40729/adelaide-strikers-men-sydney-thunder-men-kfc-bbl-16"
+             aria-label="Adelaide Strikers Men versus Sydney Thunder Men. KFC BBL|16, Match 10. match starts on 23 December 2026 at 3:15 am your time."
+             class="o-match-card__link">View Match Centre</a>
+          <span class="o-match-card__match-details-location">Adelaide Oval<span>, Adelaide</span></span>
+        </div></li>
+        """
+        class Page:
+            raw = html
+            jsonld = []
+        rows = official_leagues.bbl_cards(Page(), {"adelaidestrikersmen", "sydneythundermen"})
+        self.assertEqual(len(rows), 1)
+        self.assertIn("CA:40729", rows[0]["source_url"])
+        self.assertEqual(rows[0]["teams"], "Adelaide Strikers Men vs Sydney Thunder Men")
+        self.assertEqual(rows[0]["date"], "23 December 2026")
+        self.assertEqual(official_leagues.bbl_cards(Page(), {"adelaidestrikersmen", "brisbaneheatmen"}), [])
+
+
+
 if __name__ == "__main__":
     unittest.main()
