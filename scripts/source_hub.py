@@ -46,6 +46,9 @@ SOURCE_REGISTRY = {
     # Independent statistical archives and licensed data APIs.
     "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
     "opencricket": {"url": "https://opencricketapi.com/", "record_types": ["player_profile", "match"], "integration": "active_optional", "tier": "free_api", "monthly_limit": 1000},
+    "cricket_database": {"url": "https://cricketdatabase.com/", "record_types": ["match", "player_profile", "venue_stats"], "integration": "candidate", "tier": "free_api", "daily_limit": 50, "full_scorecard_window_days": 30},
+    "cricstats": {"url": "https://github.com/patilamay/cricstats", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_dataset", "lineage": "cricsheet_plus_wikipedia"},
+    "cricketwise": {"url": "https://cricketwise.org/data-sources/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_dataset", "lineage": "cricsheet_derived"},
     "acs_online_records": {"url": "https://acscricket.com/?page_id=5580", "record_types": ["match", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "free_public_records"},
     "cricketarchive": {"url": "https://cricketarchive.com/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "licensed_archive"},
     "sportradar": {"url": "https://developer.sportradar.com/cricket/reference/cricket-overview", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "paid_api"},
@@ -105,9 +108,12 @@ def _infer_provider(url):
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
         ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
         ("cricketireland.ie", "cricket_ireland"), ("opencricketapi.com", "opencricket"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
-        ("cricketarchive.com", "cricketarchive"), ("sportradar.com", "sportradar"),
+        ("cricketarchive.com", "cricketarchive"), ("cricketdatabase.com", "cricket_database"), ("cricketwise.org", "cricketwise"), ("sportradar.com", "sportradar"),
         ("cricketapi.com", "roanuz"), ("api-sports.io", "api_sports"),
     )
+    path = (urlsplit(str(url)).path or "").casefold()
+    if host == "github.com" and path.startswith("/patilamay/cricstats"):
+        return "cricstats"
     return next((name for domain, name in mapping if host == domain or host.endswith("." + domain)), "other")
 
 def _match_key(record):
