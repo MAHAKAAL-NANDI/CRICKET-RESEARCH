@@ -19,6 +19,11 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
             "https://primecaptain.com/cricket/records/venues-grounds/foo/",
         )
 
+    def test_discovers_allowlisted_espncricinfo_ground_results(self):
+        page = '<a href="https://www.cricinfo.com/records/ground/team-match-results/ind-niranjan-shah-stadium-rajkot-2401/twenty20-matches-6">Match results</a>'
+        with patch.object(google_venue, "fetch", return_value=page):
+            found = google_venue.discover_source_url("Rajkot T20 match results", "ind-niranjan-shah-stadium-rajkot", {"cricinfo.com", "www.cricinfo.com"})
+        self.assertIn("/team-match-results/", found)
     def test_collect_rows_requires_both_innings_and_excludes_target_date(self):
         results = """
         <table><tr><th>Team 1</th><th>Team 2</th><th>Winner</th><th>Margin</th><th>Ground</th><th>Match Date</th></tr>
