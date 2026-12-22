@@ -92,6 +92,10 @@ def discover_source_url(query, venue_slug, allowed_hosts):
     raise RuntimeError("Google did not return a matching approved venue record page.")
 
 
+
+def discover_primecaptain_url(query, venue_slug):
+    return discover_source_url(query, venue_slug, {"primecaptain.com", "www.primecaptain.com"})
+
 def fetch(url):
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
