@@ -1,23 +1,12 @@
 name: Cricbuzz Live Dismissal Monitor
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/fetch_player_histories.py"
-      - "scripts/fetch_cricsheet_histories.py"
-      - "scripts/poll_cricbuzz_playing_xi.py"
-      - "scripts/poll_cricbuzz_dismissals.py"
-      - "scripts/update_dismissals.py"
-      - ".github/workflows/cricbuzz-dismissal-monitor.yml"
   workflow_dispatch:
     inputs:
       match_id:
         description: "Cricbuzz match ID (digits from the match URL)"
         required: true
         type: string
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
