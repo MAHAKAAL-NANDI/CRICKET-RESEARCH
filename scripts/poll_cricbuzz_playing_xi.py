@@ -220,7 +220,7 @@ def main():
                 "retrieval_provider":"Cricbuzz live match-centre Playing XI panel"
             }
             data.pop("official_playing_xi_candidate",None)
-            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
             set_confirmed_output(True)
             print("Confirmed both 11-player XIs from the explicit Cricbuzz Playing XI panel; full squads will be trimmed.")
             return 0
