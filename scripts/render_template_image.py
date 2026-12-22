@@ -250,7 +250,8 @@ def ground():
         [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
         key=lambda r:str(r.get("date") or ""),reverse=True
     )
-    fallback_ground=[r for r in (sample.get("matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])]\n    rows=(shared_ground[:5] if len(shared_ground)>=5 else fallback_ground[:5])
+    fallback_ground=[r for r in (sample.get("matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])]
+    rows=(shared_ground[:5] if len(shared_ground)>=5 else fallback_ground[:5])
     if not sample.get("verified") or not rows:
         fit(x+w/2,y+116,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
         return
