@@ -76,6 +76,13 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(SOURCE_REGISTRY["acs_online_records"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
+        self.assertEqual(_infer_provider("https://api.cricketdatabase.com/v1/players/joe-root/stats"), "cricket_database")
+        self.assertEqual(_infer_provider("https://github.com/patilamay/cricstats"), "cricstats")
+        self.assertEqual(_infer_provider("https://cricketwise.org/data-sources/"), "cricketwise")
+        self.assertEqual(SOURCE_REGISTRY["cricket_database"]["integration"], "candidate")
+        self.assertEqual(SOURCE_REGISTRY["cricket_database"]["daily_limit"], 50)
+        self.assertEqual(SOURCE_REGISTRY["cricstats"]["lineage"], "cricsheet_plus_wikipedia")
+        self.assertEqual(SOURCE_REGISTRY["cricketwise"]["lineage"], "cricsheet_derived")
 
     def test_official_xi_verifier_accepts_all_registered_board_domains(self):
         from verify_official_board_xi import valid_official_url
