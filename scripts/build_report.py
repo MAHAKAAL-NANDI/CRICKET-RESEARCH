@@ -9,7 +9,7 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
-from source_hub import query_hub
+from source_hub import query_hub, is_completed_match_before_target
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "research.json"
@@ -167,6 +167,12 @@ def main():
                 for t in teams[:2]}
     xi_is_verified = len(teams[:2]) == 2 and all(names is not None for names in xi_names.values())
     if cutoff_reached and xi_is_verified:
+        xi_is_verified = all(
+            len({normalize_player_name(p.get("name")) for p in team.get("players", [])
+                 if normalize_player_name(p.get("name"))} & xi_names.get(str(team.get("name") or ""), set())) == 11
+            for team in teams[:2]
+        )
+    if cutoff_reached and xi_is_verified:
         for team in teams[:2]:
             team_name = str(team.get("name") or "")
             team["players"] = [p for p in team.get("players", [])
@@ -276,7 +282,7 @@ def main():
         ws.cell(row, j, h)
     style_range(ws, row, row, 1, 8, header_rows=(row,))
     header_row = row
-    all_match_rows = shared_rows()
+    all_match_rows = [item for item in shared_rows() if is_completed_match_before_target(item, match.get('date'))]
     target_venue = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
     venue_rows = [
         item for item in all_match_rows
