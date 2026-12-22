@@ -8,8 +8,6 @@ on:
         required: false
         type: boolean
         default: false
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -22,36 +20,6 @@ on:
         required: false
         type: boolean
         default: false
-  push:
-    paths:
-      - "data/research.json"
-      - "data/fixture.json"
-      - "scripts/load_fixture_json.py"
-      - "scripts/build_report.py"
-      - "scripts/validate_research_ready.py"
-      - "scripts/validate_squad_preview.py"
-      - "scripts/poll_cricbuzz_playing_xi.py"
-      - "scripts/fetch_cricbuzz_player_histories.py"
-      - "scripts/verify_official_board_xi.py"
-      - "scripts/fetch_cricsheet_histories.py"
-      - "scripts/fetch_team_last_5_cricsheet.py"
-      - "scripts/fetch_tigzig_odi_histories.py"
-      - "scripts/fetch_match_squads.py"
-      - "scripts/fetch_fenstats_venue.py"
-      - "scripts/fetch_google_discovered_venue.py"
-      - "scripts/fetch_cricket_australia_histories.py"
-      - "scripts/check_bigballsdata_api.py"
-      - "scripts/fetch_bigballsdata_histories.py"
-      - "scripts/persist_research_data.py"
-      - "scripts/report_spec.py"
-      - "scripts/render_template_image.py"
-      - "scripts/validate_rendered_report.py"
-      - ".github/workflows/cricbuzz-dismissal-monitor.yml"
-      - "scripts/update_dismissals.py"
-      - "tests/**"
-      - "requirements.txt"
-      - "docs/CRICKET_SOURCE_REGISTRY.json"
-      - ".github/workflows/build-report.yml"
 
 permissions:
   contents: write
