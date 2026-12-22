@@ -432,7 +432,11 @@ def main():
     checked_at = datetime.now(timezone.utc).isoformat()
     updated = 0
     for player in players_by_name.values():
-        required = int(player.get("history_required_records", 10))
+        # The research contract is always the ten latest completed appearances.
+        # Never inherit a previously reduced target from stale cached metadata.
+        required = 10
+        player["history_target_records"] = 10
+        player["history_required_records"] = 10
         incoming = incoming_by_player.get(id(player), [])
         if not incoming:
             continue
