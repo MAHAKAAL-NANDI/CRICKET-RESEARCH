@@ -184,7 +184,13 @@ def unique_merge(existing, additions, limit, key_fn):
 def section_key(row):
     date = str(row.get("date") or "")
     teams = tuple(sorted(norm(x) for x in str(row.get("teams") or "").split(" vs ") if norm(x)))
-    score = tuple(sorted(re.findall(r"\d+", str(row.get("score") or ""))[:2]))
+    score_parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    score_values = []
+    for part in score_parts:
+        match = re.match(r"\s*(\d+)", part)
+        if match:
+            score_values.append(match.group(1))
+    score = tuple(sorted(score_values))
     if not date or len(teams) != 2 or len(score) != 2:
         return None
     return date, teams, score
