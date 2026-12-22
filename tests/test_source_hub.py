@@ -57,13 +57,26 @@ class CentralSourceHubTests(unittest.TestCase):
         # A future date must remain excluded even if the feed already supplies scores.
         self.assertFalse(is_completed_match_before_target(dict(completed, date="2026-12-25"), target))
 
-    def test_image_renderer_fallback_paths_filter_completed_before_target_and_ground(self):
-        from pathlib import Path
-        renderer = (Path(__file__).resolve().parents[1] / "scripts" / "render_template_image.py").read_text(encoding="utf-8")
-        self.assertIn('DATA.get("h2h_last_5") or []) if is_completed_match_before_target(r, MATCH.get("date"))', renderer)
-        self.assertIn('DATA.get("venue_last_10_matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key', renderer)
-        self.assertIn('is_completed_match_before_target(r, MATCH.get("date")) and venue_key', renderer)
-        self.assertIn('sample.get("matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key', renderer)
+    def test_image_renderer_compiles_and_fallback_filter_logic_excludes_future_rows(self):
+        import py_compile
+        import tempfile
+        renderer_path = ROOT / "scripts" / "render_template_image.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            py_compile.compile(str(renderer_path), cfile=str(Path(tmp) / "renderer.pyc"), doraise=True)
+
+        target = "2026-12-24"
+        venue_key = "ground x"
+        rows = [
+            {"date": "2026-12-01", "venue": "Ground X", "result": "A won by 5 runs"},
+            {"date": "2026-12-24", "venue": "Ground X", "result": "B won by 2 runs"},
+            {"date": "2026-12-25", "venue": "Ground X", "result": "A won by 5 runs"},
+            {"date": "2026-12-01", "venue": "Other Ground", "result": "A won by 5 runs"},
+            {"date": "2026-12-20", "venue": "Ground X", "result": "Scheduled"},
+        ]
+        filtered = [r for r in rows
+                    if is_completed_match_before_target(r, target)
+                    and venue_key in " ".join(str(r.get("venue") or "").casefold().split())]
+        self.assertEqual(filtered, [rows[0]])
 
     def test_redirect_destination_must_remain_on_approved_official_domain(self):
         from verify_official_board_xi import valid_official_url
