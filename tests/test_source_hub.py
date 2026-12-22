@@ -267,6 +267,17 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(official_leagues.bbl_cards(Page(), {"adelaidestrikersmen", "brisbaneheatmen"}), [])
 
 
+    def test_sa20_embedded_fixture_parser_matches_exact_teams_and_date(self):
+        class Page:
+            raw = r'''\\\"match_id\\\":\\\"243412\\\",\\\"comp_season\\\":\\\"2026/27\\\",\\\"start_date\\\":\\\"2027-01-17\\\",\\\"ground_name\\\":\\\"St George's Park\\\",\\\"team1_name\\\":\\\"Sunrisers Eastern Cape\\\",\\\"team2_name\\\":\\\"Pretoria Capitals\\\",\\\"match_status\\\":\\\"scheduled\\\"'''
+        wanted = {official_leagues.norm("Sunrisers Eastern Cape"), official_leagues.norm("Pretoria Capitals")}
+        rows = official_leagues.sa20_embedded_matches(Page(), wanted)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["date"], "2027-01-17")
+        self.assertEqual(rows[0]["venue"], "St George's Park")
+        wrong = {official_leagues.norm("Sunrisers Eastern Cape"), official_leagues.norm("Paarl Royals")}
+        self.assertEqual(official_leagues.sa20_embedded_matches(Page(), wrong), [])
+
 
 if __name__ == "__main__":
     unittest.main()
