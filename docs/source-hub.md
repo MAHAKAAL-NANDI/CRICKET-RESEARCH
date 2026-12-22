@@ -5,8 +5,8 @@ The collectors remain responsible for fetching and parsing their providers. They
 ## Pipeline
 
 1. Each provider collector fetches scorecards, player appearances, squad/XI data, or venue statistics.
-2. `python scripts/source_hub.py` builds `data.research.json.source_hub`.
-3. The hub stores a common record ID, record type, normalized data, all source URLs/providers, and the report sections currently using the record.
+2. `python scripts/source_hub.py` builds a runner-local `output/source_hub.json` for the current report run.
+3. The temporary hub stores a common record ID, record type, normalized data, all source URLs/providers, and the report sections currently using the record.
 4. Report and validation code can query the shared index instead of being tied to one collector or one provider.
 
 ## Query API
@@ -34,5 +34,5 @@ Filters can be combined. Omitting `sections` means the query is not restricted t
 - Match identity prefers date + teams + innings totals, allowing different provider IDs for the same scorecard to merge. Provider match IDs remain in the merged record.
 - Player appearances are keyed by date + opponent + player when those fields exist.
 - Records without an HTTPS source are retained as candidates but labelled `unverified`; the hub does not upgrade them to verified facts.
-- Existing report fields remain intact for backward compatibility. The hub is additive and does not change report layout, section order, XI policy, or match-retention/cleanup policy.
+- Existing report fields remain intact for backward compatibility. The hub is transient in the workflow runner and is not copied into the persistent research database, artifacts, or archives. This preserves the existing match-retention/cleanup policy. It does not change report layout, section order, or XI policy.
 - Add new providers to `SOURCE_REGISTRY` and `_infer_provider`; their records then enter the same shared index.
