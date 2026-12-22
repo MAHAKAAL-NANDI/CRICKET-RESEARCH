@@ -357,6 +357,9 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
         return None
     scores={}
     for innings in payload.get("innings") or []:
+        # Super Over innings must never overwrite the regulation scorecard.
+        if innings.get("super_over") is True:
+            continue
         team=innings.get("team") or ""
         runs=0; wickets=0; legal_balls=0
         for over in innings.get("overs") or []:

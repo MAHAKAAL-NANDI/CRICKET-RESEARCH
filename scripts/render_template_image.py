@@ -6,6 +6,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+from cricket_metrics import overs_to_legal_balls
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
@@ -274,10 +275,7 @@ def players(team,x,y,h,headcolor):
         strike_rate=(100*runs/balls) if balls else 0
         bowling_balls=0
         for item in bowling:
-            raw=str(item.get("overs") or "0")
-            m=re.match(r"^(\\d+)(?:\\.(\\d))?$",raw)
-            if m:
-                bowling_balls += int(m.group(1))*6 + int(m.group(2) or 0)
+            bowling_balls += overs_to_legal_balls(item.get("overs"))
         bowling_runs=sum(int(x.get("runs") or 0) for x in bowling)
         economy=(bowling_runs/(bowling_balls/6)) if bowling_balls else 99
         wicket_rate=wickets/len(bowling) if bowling else 0
