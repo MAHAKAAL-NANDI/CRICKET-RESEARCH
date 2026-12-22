@@ -56,7 +56,7 @@ if __name__ == "__main__":
 
 
 class TestSquareReportSpecification(unittest.TestCase):
-    def test_report_canvas_is_square(self):
+    def test_report_canvas_is_portrait(self):
         from scripts.report_spec import REPORT_WIDTH, REPORT_HEIGHT, REPORT_ASPECT
-        self.assertEqual(REPORT_WIDTH, REPORT_HEIGHT)
-        self.assertEqual(REPORT_ASPECT, "1:1 square")
+        self.assertGreater(REPORT_HEIGHT, REPORT_WIDTH)
+        self.assertEqual(REPORT_ASPECT, "portrait, trimmed to content")

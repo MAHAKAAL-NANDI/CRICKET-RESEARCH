@@ -109,14 +109,16 @@ def hist(player):
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip — only the requested fixture identifiers; no report title/caption.
-panel(20,160,1112,82)
+panel(20,10,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
-fit(W/2,183,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,19,True,NAVY)
-fit(W/2,213,f'{MATCH.get("venue","")} • {MATCH.get("date","")} • {MATCH.get("time","")}',1060,13,True,INK)
+fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,NAVY)
+fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("date","")} • {MATCH.get("time","")}',1060,18,True,INK)
 # Main column cards on left
 LX, LW=34,520
+RX2=598
+SY=102
 def h2h():
-    x,y,w,h=LX,256,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
+    x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
     rows=(DATA.get("h2h_last_5") or [])[:5]
@@ -127,7 +129,7 @@ def h2h():
             cell(xx,yy,half-30,19,f"{own} • {op}",PALE if i%2==0 else WHITE,8,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(rec.get("result"),team))
 def form():
-    x,y,w,h=LX,414,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
+    x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
     half=(w-10)//2; x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -139,7 +141,7 @@ def form():
 def venue():
     # Show all ten actual fixtures (date, teams, full innings scores and result),
     # then a compact six-metric ground summary derived from those same scorecards.
-    x,y,w,h=LX,572,LW,190
+    x,y,w,h=LX,SY+158,LW,198
     panel(x,y,w,h)
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     rows=(DATA.get("venue_last_10_matches") or [])[:10]
@@ -209,7 +211,7 @@ def venue():
     if len(parsed)!=10:
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
-    x,y,w,h=LX,770,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
+    x,y,w,h=RX2,SY+158,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     half=(w-10)//2;x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     by=(DATA.get("same_ground_last_5") or {}).get("by_team") or {}
@@ -222,13 +224,13 @@ def ground():
             cell(xx,yy,half-30,28,f'{r.get("score","—")} vs {r.get("opponent_score","—")}\n{r.get("opponent","—")}',PALE if i%2==0 else WHITE,7,False,INK,"left")
             pill(xx+half-29,yy+6,24,16,win(r.get("result"),team))
 # Player table panels at right side
-RX,RW=574,544
+RX,RW=20,1112
 def players(team,x,y,h,headcolor):
-    panel(x,y,RW,h); bar(x+3,y+3,RW-6,32,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) • HISTORY COVERAGE /10',headcolor,13)
-    yy=y+35; namew=132; typew=42; colw=(RW-8-namew-typew)/10
-    cell(x+4,yy,namew,24,"PLAYER",NAVY,10,True,WHITE);cell(x+4+namew,yy,typew,24,"TYPE",NAVY,9,True,WHITE)
-    for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,24,str(j+1),NAVY,9,True,WHITE)
-    yy+=24
+    bar(x,y,RW,38,f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
+    yy=y+42; namew=250; typew=62; colw=(RW-8-namew-typew)/10
+    cell(x+4,yy,namew,28,"PLAYER",NAVY,15,True,WHITE);cell(x+4+namew,yy,typew,28,"TYPE",NAVY,13,True,WHITE)
+    for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),NAVY,15,True,WHITE)
+    yy+=28
     selected=team["players"] if partial_squad_report else team["players"][:11]
     categories=("Batsman","All rounder","Bowler")
     def normalize_role(role, verified=True):
@@ -275,19 +277,16 @@ def players(team,x,y,h,headcolor):
     if unknown:
         ordered.extend(("Role unverified",p) for p in unknown)
     nonempty_groups=sum(1 for category in categories+("Role unverified",) if any(label==category for label,_ in ordered))
-    if partial_squad_report and selected:
-        rh=max(8,min(13,(h-83-13*nonempty_groups)//(2*len(selected))))
-    else:
-        rh=9
+    rh=26
     stripe=0
     for category in categories+("Role unverified",):
         group=[p for label,p in ordered if label==category]
         if not group: continue
-        cell(x+4,yy,RW-8,13,category.upper()+" • BEST TO NEXT",headcolor,8,True,WHITE,"left")
-        yy+=13
+        cell(x+4,yy,RW-8,22,category.upper()+" • BEST TO NEXT",headcolor,13,True,WHITE,"left")
+        yy+=22
         for p in group:
             records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
-            cell(x+4,yy,namew,rh,p.get("name",""),bg,9,True,INK,"left")
+            cell(x+4,yy,namew,rh,p.get("name",""),bg,19,True,INK,"left")
             coverage=sum(
                 1 for record in records
                 if record.get("match_id")
@@ -295,18 +294,19 @@ def players(team,x,y,h,headcolor):
                         (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
                 and (bool(record.get("batting")) or bool(record.get("bowling")))
             )
-            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED",bg,7,False,"#53677d","left")
+            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED",bg,11,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
-                cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,8,True)
+                cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,13,True)
                 for j in range(10):
                     value=(kind(records[j]) or "—") if j<min(10,len(records)) else ("N/R" if j>=len(records) else "—")
-                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,7)
+                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,16,True)
             yy+=rh*2
-    # blank bottom whitespace keeps panels balanced and visual reference-like.
+    return yy+10
 # draw panels
 h2h();form();venue();ground()
-players(A,RX,256,540,NAVY)
-players(B,RX,810,570,"#159c8b")
+bottom=players(A,RX,SY+368,700,NAVY)
+bottom=players(B,RX,bottom,700,"#159c8b")
+im=im.crop((0,0,W*SCALE,min(H*SCALE,round(bottom*SCALE*LAYOUT))))
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 im.save(out,optimize=True)
-print(f"Rendered reference-layout PNG {out} ({W*SCALE}x{H*SCALE}, 2x).")
+print(f"Rendered reference-layout PNG {out} ({im.width}x{im.height}, 2x).")

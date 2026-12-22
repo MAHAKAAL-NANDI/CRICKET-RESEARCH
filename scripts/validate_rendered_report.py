@@ -12,7 +12,7 @@ if not p.is_file() or p.stat().st_size < 12000:
     raise SystemExit("Telegram blocked: report image is missing or implausibly small.")
 try:
     with Image.open(p) as im:
-        if im.format != "PNG" or im.size != EXPECTED_SIZE:
+        if im.format != "PNG" or im.width != EXPECTED_SIZE[0] or im.height < 1400 or im.height > EXPECTED_SIZE[1]:
             raise SystemExit(
                 f"Telegram blocked: expected canonical {EXPECTED_SIZE[0]}x{EXPECTED_SIZE[1]} PNG "
                 f"(report canvas {REPORT_WIDTH}x{REPORT_HEIGHT} at {RENDER_SCALE}x), got {im.format} {im.size}."
