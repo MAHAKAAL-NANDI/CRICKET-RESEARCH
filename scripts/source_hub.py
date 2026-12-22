@@ -169,8 +169,11 @@ def build_hub(data):
                     "profile": player.get("profile"), "source": player.get("profile_source") or player.get("source"),
                 }, "player_profiles", player_name)
 
-    for team_name, names in (data.get("published_squads") or {}).items():
-        add("squad", {"team": team_name, "players": names}, "squads")
+    published = data.get("published_squads") or {}
+    for team_name, names in (published.get("teams") or {}).items():
+        add("squad", {"team": team_name, "players": names,
+                      "source": published.get("source") or (data.get("squad_source") or {}).get("source"),
+                      "fixture_key": published.get("fixture_key")}, "squads")
     xi = data.get("official_playing_xi") or {}
     for team_name, names in (xi.get("teams") or {}).items():
         add("playing_xi", {"team": team_name, "players": names, "status": xi.get("status"),
