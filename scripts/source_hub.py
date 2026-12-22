@@ -322,7 +322,7 @@ def is_completed_team_form_before_target(record, target_date):
     opponent_score = str(record.get("opponent_score") or "").strip()
     if not own_score or not opponent_score:
         return False
-    if not re.match(r"^\\d", own_score) or not re.match(r"^\\d", opponent_score):
+    if not re.match(r"^\d", own_score) or not re.match(r"^\d", opponent_score):
         return False
     result = " ".join(str(record.get("result") or "").casefold().split())
     if not result or result in {"scheduled", "upcoming", "fixture", "not started", "yet to begin", "live", "in progress", "—", "-"}:
