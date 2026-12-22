@@ -196,11 +196,16 @@ def cricket_australia_scorecard_teams(match, research, cricbuzz_match_id):
         str(fixture.get("awayTeamId") or ""): team_name("away"),
     }
     team_ids = {key: value for key, value in team_ids.items() if key and value}
-    expected = {
-        normalize_team(research.get("target_match", {}).get("team_1")),
-        normalize_team(research.get("target_match", {}).get("team_2")),
-    }
-    if len(team_ids) != 2 or {normalize_team(value) for value in team_ids.values()} != expected:
+    target_match = research.get("target_match", {})
+    # Preserve the repository's team_1/team_2 order in the normalized output.
+    # A set is still used for exact fixture validation, but never for output
+    # ordering because Python set iteration is intentionally nondeterministic.
+    ordered_expected = [
+        normalize_team(target_match.get("team_1")),
+        normalize_team(target_match.get("team_2")),
+    ]
+    expected = set(ordered_expected)
+    if len(expected) != 2 or len(team_ids) != 2 or {normalize_team(value) for value in team_ids.values()} != expected:
         raise RuntimeError("Cricket Australia scorecard teams do not exactly match the active fixture.")
 
     player_names = {
@@ -248,7 +253,7 @@ def cricket_australia_scorecard_teams(match, research, cricbuzz_match_id):
         }
 
     normalized_teams = []
-    for team_key in expected:
+    for team_key in ordered_expected:
         registered = registered_by_team.get(team_key) or {}
         if not registered:
             raise RuntimeError("Registered playing-XI players are missing for a Cricket Australia team.")
