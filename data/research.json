@@ -130,6 +130,17 @@
         "match_id": "1493274"
       },
       {
+        "date": "2026-01-04",
+        "teams": "ENG England vs AUS Australia",
+        "score": "384 (97.3) vs 567 (133.5)",
+        "result": "Australia won",
+        "venue": "Sydney Cricket Ground, Sydney",
+        "format": "T20",
+        "competition": "T20 matches at venue",
+        "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        "match_id": "fenstats:2026-01-04:ENG England vs AUS Australia"
+      },
+      {
         "date": "2025-12-26",
         "teams": "Sydney Sixers vs Melbourne Stars",
         "score": "144/10 (20.0) vs 145/3 (17.3)",
@@ -139,17 +150,6 @@
         "venue": "Sydney Cricket Ground",
         "source": "https://cricsheet.org/downloads/all_json.zip",
         "match_id": "1493248"
-      },
-      {
-        "date": "2025-12-17",
-        "teams": "Sydney Sixers vs Adelaide Strikers",
-        "score": "159/9 (20.0) vs 160/7 (19.2)",
-        "result": "Adelaide Strikers won by 3 wickets",
-        "format": "T20",
-        "competition": "Big Bash League",
-        "venue": "Sydney Cricket Ground",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493241"
       }
     ],
     "by_team": {
@@ -243,7 +243,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T05:46:33.610967+00:00",
+    "checked_at": "2026-12-22T05:50:33.732834+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "bigballsdata_player_history_matches_checked": 0,
@@ -3891,7 +3891,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T05:46:33.610967+00:00"
+      "squad_checked_at": "2026-12-22T05:50:33.732834+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -8284,7 +8284,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T05:46:33.610967+00:00"
+      "squad_checked_at": "2026-12-22T05:50:33.732834+00:00"
     }
   ],
   "cricsheet_history_checked_at": "2026-12-22T05:47:11.501135+00:00",
@@ -8319,7 +8319,7 @@
   },
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T05:47:48.084546+00:00"
+    "refreshed_at": "2026-12-22T05:51:16.100727+00:00"
   },
   "image_preview_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
@@ -8505,6 +8505,17 @@
       "match_id": "1493274"
     },
     {
+      "date": "2026-01-04",
+      "teams": "ENG England vs AUS Australia",
+      "score": "384 (97.3) vs 567 (133.5)",
+      "result": "Australia won",
+      "venue": "Sydney Cricket Ground, Sydney",
+      "format": "T20",
+      "competition": "T20 matches at venue",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2026-01-04:ENG England vs AUS Australia"
+    },
+    {
       "date": "2025-12-26",
       "teams": "Sydney Sixers vs Melbourne Stars",
       "score": "144/10 (20.0) vs 145/3 (17.3)",
@@ -8525,6 +8536,17 @@
       "venue": "Sydney Cricket Ground",
       "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1493241"
+    },
+    {
+      "date": "2025-10-25",
+      "teams": "AUS Australia vs IND India",
+      "score": "236 (46.4) vs 237/1 (38.3)",
+      "result": "India won by 9 wickets",
+      "venue": "Sydney Cricket Ground, Sydney",
+      "format": "T20",
+      "competition": "T20 matches at venue",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2025-10-25:AUS Australia vs IND India"
     },
     {
       "date": "2025-01-24",
@@ -8549,32 +8571,21 @@
       "match_id": "fenstats:2025-01-11:SIX Sixers vs SCO Scorchers"
     },
     {
-      "date": "2024-12-26",
-      "teams": "STA Stars vs SIX Sixers",
-      "score": "194/9 (20.0) vs 198/2 (18.1)",
-      "result": "Sixers won by 8 wickets",
+      "date": "2025-01-03",
+      "teams": "IND India vs AUS Australia",
+      "score": "185 (72.2) vs 181 (51.0)",
+      "result": "Australia won",
       "venue": "Sydney Cricket Ground, Sydney",
       "format": "T20",
       "competition": "T20 matches at venue",
       "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2024-12-26:STA Stars vs SIX Sixers"
-    },
-    {
-      "date": "2024-12-16",
-      "teams": "REN Renegades vs SIX Sixers",
-      "score": "169/7 (20.0) vs 172/5 (18.3)",
-      "result": "Sixers won by 5 wickets",
-      "venue": "Sydney Cricket Ground, Sydney",
-      "format": "T20",
-      "competition": "T20 matches at venue",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2024-12-16:REN Renegades vs SIX Sixers"
+      "match_id": "fenstats:2025-01-03:IND India vs AUS Australia"
     }
   ],
-  "fenstats_venue_status": "partial",
-  "fenstats_venue_checked_at": "2026-12-22T05:47:47.914282+00:00",
+  "fenstats_venue_status": "success",
+  "fenstats_venue_checked_at": "2026-12-22T05:51:12.119020+00:00",
   "bigballsdata_player_history_series": "Big Bash League",
-  "team_last_5_checked_at": "2026-12-22T05:47:45.136136+00:00",
+  "team_last_5_checked_at": "2026-12-22T05:51:08.850415+00:00",
   "selected_fixture": {
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "fixture_id": "Sydney Sixers-Melbourne Renegades-2026-12-22",
@@ -8588,7 +8599,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T05:46:33.610967+00:00",
+    "checked_at": "2026-12-22T05:50:33.732834+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
