@@ -68,11 +68,11 @@
   "image_preview_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-21T09:30:40.742775+00:00",
+    "sent_at": "2026-12-22T08:43:24.183381+00:00",
     "status": "telegram_preview_confirmed",
     "telegram_message_id": 83,
-    "payload_sha256": "d4427ddc7c1c6a3344e77f68d94a5f95370f47258b529c5ce0ff26fa7cff8bcf",
-    "workflow_run_id": "50769993341"
+    "payload_sha256": "71cb203e526f765411193e6c3c4bbea8c94b6b4eba3f6e1478093fecdfb237c5",
+    "workflow_run_id": "51013468150"
   },
   "bigballsdata_player_history_series": "Big Bash League",
   "instructions": {
