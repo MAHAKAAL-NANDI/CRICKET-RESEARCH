@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+HUB_OUTPUT = ROOT / "output" / "source_hub.json"
 HUB_VERSION = 1
 
 # Existing source adapters and future adapters register here. A provider is not
@@ -219,9 +220,11 @@ def query_hub(hub, record_types=None, sections=None, providers=None, player=None
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     hub = build_hub(data)
-    data["source_hub"] = hub
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Central source hub built: {} records from {} providers.".format(hub["record_count"], hub["provider_count"]))
+    # Keep the shared index runner-local and transient. Do not duplicate match
+    # payloads into the persistent research database or any archive.
+    HUB_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    HUB_OUTPUT.write_text(json.dumps(hub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("Central source hub built for this run: {} records from {} providers.".format(hub["record_count"], hub["provider_count"]))
 
 if __name__ == "__main__":
     main()
