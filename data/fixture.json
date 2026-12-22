@@ -9,42 +9,32 @@
     "competition": "KFC BBL|16, Match 9",
     "cricbuzz_match_id": "167490"
   },
-  "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
+  "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
   "squads": {
     "Sydney Sixers": [
-      "Jack Edwards",
-      "Sean Abbott",
-      "Jafer Chohan",
-      "Joel Davies",
-      "Oliver Davies",
-      "Ben Dwarshuis",
-      "Hayden Kerr",
-      "Bryce Jackson",
-      "Fergus O'Neill",
-      "Josh Philippe",
-      "Jake Scott",
       "Tim Seifert",
+      "Oliver Davies",
+      "Josh Philippe",
       "Lachlan Shaw",
-      "Jordan Silk"
+      "Jack Edwards",
+      "Jordan Silk",
+      "Joel Davies",
+      "Ben Dwarshuis",
+      "Chris Jordan",
+      "Sean Abbott",
+      "Jafer Chohan"
     ],
     "Melbourne Renegades": [
-      "Will Sutherland",
-      "Michael Archer",
-      "Jonny Bairstow",
-      "Jason Behrendorff",
-      "Michael Bracewell",
       "Josh Brown",
-      "Harry Dixon",
-      "Brendan Doggett",
-      "Sam Elliott",
       "Jake Fraser-McGurk",
-      "Matt Hennig",
-      "Caleb Jewell",
-      "Chris Lynn",
+      "Harry Dixon",
+      "Jonny Bairstow",
+      "Michael Bracewell",
+      "Will Sutherland",
       "Ben Manenti",
-      "Ollie Peake",
-      "Mustafizur Rahman",
       "Tom Rogers",
+      "Sam Elliott",
+      "Matt Hennig",
       "Callum Stow"
     ]
   },
@@ -99,5 +89,50 @@
         "Callum Stow"
       ]
     }
+  },
+  "official_playing_xi": {
+    "status": "confirmed",
+    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
+    "source_type": "official_live_scorecard",
+    "announced_at": null,
+    "observed_at": "2026-12-22T08:58:09.368Z",
+    "teams": {
+      "Sydney Sixers": [
+        "Tim Seifert",
+        "Oliver Davies",
+        "Josh Philippe",
+        "Lachlan Shaw",
+        "Jack Edwards",
+        "Jordan Silk",
+        "Joel Davies",
+        "Ben Dwarshuis",
+        "Chris Jordan",
+        "Sean Abbott",
+        "Jafer Chohan"
+      ],
+      "Melbourne Renegades": [
+        "Josh Brown",
+        "Jake Fraser-McGurk",
+        "Harry Dixon",
+        "Jonny Bairstow",
+        "Michael Bracewell",
+        "Will Sutherland",
+        "Ben Manenti",
+        "Tom Rogers",
+        "Sam Elliott",
+        "Matt Hennig",
+        "Callum Stow"
+      ]
+    },
+    "excluded_players": {
+      "Sydney Sixers": [
+        {
+          "name": "Jake Scott",
+          "reason": "Cricket Australia marks him as the designated fielder; excluded from the 11-player XI."
+        }
+      ]
+    },
+    "retrieval_provider": "Cricket Australia official live scorecard API"
   }
 }
