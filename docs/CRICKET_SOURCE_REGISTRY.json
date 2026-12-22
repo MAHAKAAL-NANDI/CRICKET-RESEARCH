@@ -401,7 +401,8 @@
       "howstat_free_stats",
       "cricmetric_public",
       "espncricinfo_statsguru_public",
-      "cricket_com_public_stats"
+      "cricket_com_public_stats",
+      "roanuz_cricket_api"
     ],
     "h2h_last_5": [
       "cricsheet",
@@ -410,7 +411,9 @@
       "howstat_free_stats",
       "cricmetric_public",
       "espncricinfo_statsguru_public",
-      "cricket_com_public_stats"
+      "cricket_com_public_stats",
+      "cricketdata_org_api",
+      "roanuz_cricket_api"
     ],
     "team_last_5": [
       "cricsheet",
@@ -419,7 +422,9 @@
       "howstat_free_stats",
       "cricmetric_public",
       "espncricinfo_statsguru_public",
-      "cricket_com_public_stats"
+      "cricket_com_public_stats",
+      "cricketdata_org_api",
+      "roanuz_cricket_api"
     ],
     "venue_last_10_matches": [
       "cricsheet",
@@ -438,7 +443,8 @@
       "howstat_free_stats",
       "cricmetric_public",
       "espncricinfo_statsguru_public",
-      "cricket_com_public_stats"
+      "cricket_com_public_stats",
+      "roanuz_cricket_api"
     ],
     "squads": [
       "icc_official_boards",
