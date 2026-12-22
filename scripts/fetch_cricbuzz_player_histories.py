@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Supplement incomplete men's T20/T20I player histories from Cricbuzz profile match tables."""
+import json
+import re
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
+SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
+T20_FORMATS = {"T20", "T20I"}
+
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
+class ProfileLinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.href = None
+        self.parts = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href") or ""
+            if "/profiles/" in href:
+                self.href = href
+                self.parts = []
+
+    def handle_data(self, data):
+        if self.href is not None and data.strip():
+            self.parts.append(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href is not None:
+            name = " ".join(" ".join(self.parts).split())
+            match = re.search(r"/profiles/(\d+)/([^/?#]+)", self.href)
+            if name and match:
+                self.links.append((name, match.group(1), match.group(2)))
+            self.href = None
+            self.parts = []
+
+
+class MatchTableParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_table = False
+        self.row = None
+        self.cell = None
+        self.rows = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.in_table = True
+        elif self.in_table and tag == "tr":
+            self.row = []
+        elif self.in_table and tag in {"td", "th"} and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in {"td", "th"} and self.cell is not None and self.row is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            if self.row:
+                self.rows.append(self.row)
+            self.row = None
+        elif tag == "table":
+            self.in_table = False
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    with urllib.request.urlopen(request, timeout=25) as response:
+        if response.status != 200:
+            raise RuntimeError("HTTP " + str(response.status) + " for " + url)
+        return response.read().decode("utf-8", errors="replace")
+
+
+def profile_map(scorecard_url):
+    parser = ProfileLinkParser()
+    parser.feed(fetch(scorecard_url))
+    result = {}
+    for name, player_id, slug in parser.links:
+        result.setdefault(norm(name), (player_id, slug))
+    return result
+
+
+def parse_date(value):
+    for fmt in ("%d %b %y", "%d %b %Y"):
+        try:
+            return datetime.strptime(value.strip(), fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def number(value):
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_rows(html, kind, before_date):
+    parser = MatchTableParser()
+    parser.feed(html)
+    records = []
+    competition = ""
+    for row in parser.rows:
+        if len(row) == 1:
+            competition = row[0]
+            continue
+        if len(row) < 8:
+            continue
+        if row[0].casefold() in {"score", "wickets"}:
+            continue
+        fmt = row[2].strip().upper()
+        if fmt not in T20_FORMATS:
+            continue
+        date = parse_date(row[4])
+        if not date or date >= before_date:
+            continue
+        base = {
+            "date": date,
+            "opponent": row[1].strip(),
+            "competition": competition,
+            "venue": row[3].strip(),
+            "format": fmt,
+        }
+        if kind == "batting":
+            score = row[0].strip()
+            if "DNB" in score.upper():
+                batting = {"status": "did_not_bat"}
+            else:
+                match = re.match(r"^(\d+)\*?\s*\((\d+)\)", score)
+                if match:
+                    batting = {
+                        "runs": int(match.group(1)),
+                        "balls": int(match.group(2)),
+                        "fours": number(row[6]),
+                        "sixes": number(row[7]),
+                    }
+                    sr = row[5].strip()
+                    try:
+                        batting["strike_rate"] = float(sr)
+                    except ValueError:
+                        pass
+                else:
+                    run_match = re.match(r"^(\d+)", score)
+                    if not run_match:
+                        continue
+                    batting = {"runs": int(run_match.group(1)), "status": "balls_not_reported"}
+            base["batting"] = batting
+        else:
+            figures = re.match(r"^(\d+)\s*-\s*(\d+)$", row[0].strip())
+            if not figures:
+                continue
+            try:
+                economy = float(row[5])
+            except ValueError:
+                economy = None
+            base["bowling"] = {
+                "wickets": int(figures.group(1)),
+                "runs": int(figures.group(2)),
+                "overs": row[6].strip(),
+                "maidens": number(row[7]),
+                "economy": economy,
+            }
+        records.append(base)
+    unique = {}
+    for record in records:
+        key = (record["date"], record["opponent"], record["format"], record["venue"])
+        unique[key] = record
+    return list(unique.values())
+
+
+def make_profile_records(player_id, slug, player_name, before_date, match_rows):
+    batting_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/batting"
+    bowling_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/bowling"
+    batting_html = fetch(batting_url)
+    bowling_html = fetch(bowling_url)
+    batting_rows = parse_rows(batting_html, "batting", before_date)
+    bowling_rows = parse_rows(bowling_html, "bowling", before_date)
+    combined = {}
+    for row in batting_rows:
+        key = (row["date"], row["opponent"], row["format"], row["venue"])
+        combined[key] = dict(row)
+    for row in bowling_rows:
+        key = (row["date"], row["opponent"], row["format"], row["venue"])
+        combined.setdefault(key, {
+            "date": row["date"], "opponent": row["opponent"],
+            "competition": row["competition"], "venue": row["venue"], "format": row["format"],
+        })
+        combined[key]["bowling"] = row["bowling"]
+    records = []
+    for key, row in combined.items():
+        row.setdefault("batting", {"status": "did_not_bat"})
+        row.setdefault("bowling", {"status": "did_not_bowl"})
+        row.update({
+            "gender": "male",
+            "source": batting_url,
+            "match_id": "cricbuzz-profile:" + str(player_id) + ":" + ":".join(key[:3]),
+            "sources": [batting_url, bowling_url],
+        })
+        records.append(row)
+    return records
+
+
+def record_key(record):
+    return (
+        str(record.get("date") or ""),
+        norm(record.get("opponent")),
+        str(record.get("format") or "").upper(),
+        norm(record.get("venue")),
+    )
+
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    match = data.get("target_match") or {}
+    if str(match.get("format") or "").upper() not in T20_FORMATS:
+        print("Cricbuzz player-history supplement skipped: target is not men's T20/T20I.")
+        return 0
+    target_date = str(match.get("date") or "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
+        print("Cricbuzz player-history supplement skipped: target date is invalid.")
+        return 0
+    scorecard_url = str(match.get("cricbuzz_match_url") or "").strip()
+    if not scorecard_url.startswith("https://www.cricbuzz.com/"):
+        print("Cricbuzz player-history supplement skipped: fixture-bound squad URL is unavailable.")
+        return 0
+    try:
+        profiles = profile_map(scorecard_url)
+    except Exception as exc:
+        print("Cricbuzz profile-link discovery unavailable: " + str(exc))
+        return 0
+    before_date = target_date
+    changed = 0
+    missing_profiles = []
+    for team in data.get("teams") or []:
+        for player in team.get("players") or []:
+            existing = player.get("recent_matches") or []
+            if len(existing) >= 10:
+                continue
+            name = str(player.get("name") or "").strip()
+            profile = profiles.get(norm(name))
+            if not profile:
+                missing_profiles.append(name)
+                continue
+            player_id, slug = profile
+            try:
+                fresh = make_profile_records(player_id, slug, name, before_date, [])
+            except Exception as exc:
+                print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
+                continue
+            merged = {}
+            for record in fresh + existing:
+                key = record_key(record)
+                if key not in merged or record in existing:
+                    merged[key] = record
+            ordered = sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
+            player["recent_matches"] = ordered
+            checked = datetime.now(timezone.utc).isoformat()
+            player["history_checked_at"] = checked
+            sources = list(player.get("history_sources_checked") or [])
+            if SOURCE_LABEL not in sources:
+                sources.append(SOURCE_LABEL)
+            player["history_sources_checked"] = sources
+            player["history_status"] = "complete_last_10" if len(ordered) >= 10 else (
+                "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
+            )
+            player["history_required_records"] = 10
+            player["history_coverage_note"] = (
+                f"{len(ordered)} verified T20/T20I matches found; no records were padded."
+                if len(ordered) < 10 else "Latest ten verified T20/T20I matches."
+            )
+            changed += 1
+            print(f"{name}: {len(ordered)} Cricbuzz/combined T20 records.")
+    if missing_profiles:
+        print("Cricbuzz profile link not found for: " + ", ".join(sorted(set(missing_profiles))))
+    if changed:
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Cricbuzz player-history supplement updated {changed} player records.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, RuntimeError) as exc:
+        print("Cricbuzz player-history supplement failed safely: " + str(exc), file=sys.stderr)
+        sys.exit(0)
