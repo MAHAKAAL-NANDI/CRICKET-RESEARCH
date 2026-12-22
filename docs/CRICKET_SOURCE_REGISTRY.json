@@ -355,6 +355,41 @@
         "Third-party; not for strict official XI gate."
       ],
       "attribution_required": true
+    },
+    {
+      "id": "opencricket_api",
+      "name": "OpenCricket API",
+      "priority": 2,
+      "kind": "hosted_cricket_api",
+      "access": "starter_free_1000_requests_month_last_12_months",
+      "url": "https://opencricketapi.com/",
+      "documentation_url": "https://opencricketapi.com/docs",
+      "coverage": [
+        "matches",
+        "scorecards",
+        "player_profiles",
+        "team_profiles",
+        "search",
+        "live_fixtures"
+      ],
+      "supports_sections": [
+        "h2h_last_5",
+        "team_last_5",
+        "venue_last_10_matches",
+        "same_ground_last_5",
+        "scorecard_supplement",
+        "player_metadata"
+      ],
+      "method": "Use OPENCRICKET_API_KEY with bearer authentication. Resolve exact team and venue IDs through /v1/search, then query /v1/matches with format, gender, date and entity filters. Preserve match IDs, per-match source, source URL, licence and provider metadata. The collector merges unique records into each relevant section and observes a six-hour cooldown to protect the monthly quota.",
+      "limits": [
+        "Starter key documents 1,000 requests/month and 10/minute; archive access is limited to the last 12 months.",
+        "Historical archive is primarily Cricsheet (ODC-By 1.0), with ESPN as an additional source for some domestic and youth competitions; this is not independent corroboration of Cricsheet-origin matches.",
+        "A venue query may return fewer than ten eligible matches; do not widen venue, format or gender filters to fill the panel.",
+        "Scorecards and team/player summaries are available on Starter; live fixtures, deliveries and venue profile require Developer or higher.",
+        "Never use this third-party API as first-party evidence for official playing XI."
+      ],
+      "attribution_required": true,
+      "integration_status": "section_level_collector_added_ci_validation_pending"
     }
   ],
   "routing": {
@@ -369,6 +404,7 @@
     ],
     "h2h_last_5": [
       "cricsheet",
+      "opencricket_api",
       "cricbuzz",
       "cricketdatabase_free_api",
       "howstat_free_stats",
@@ -378,6 +414,7 @@
     ],
     "team_last_5": [
       "cricsheet",
+      "opencricket_api",
       "cricbuzz",
       "cricketdatabase_free_api",
       "howstat_free_stats",
@@ -387,16 +424,19 @@
     ],
     "venue_last_10_matches": [
       "cricsheet",
+      "opencricket_api",
       "cricbuzz",
       "cricketdatabase_free_api"
     ],
     "same_ground_last_5": [
       "cricsheet",
+      "opencricket_api",
       "cricbuzz",
       "cricketdatabase_free_api"
     ],
     "player_recent_matches": [
       "cricsheet",
+      "opencricket_api",
       "cricbuzz",
       "cricketdatabase_free_api",
       "howstat_free_stats",
@@ -413,10 +453,13 @@
       "icc_official_boards"
     ],
     "fail_closed": [
-      "If a section lacks records with source URL and fixture/date/ground binding, leave unavailable and fail readiness rather than fill by guess.",
-      "New source registry entries are routing metadata only; they count as active for report sections only after collectors are wired and returned records are independently validated."
+      "Collect each report section independently through its own ordered source route; failure or missing coverage from one provider must not prevent attempts against the next provider.",
+      "A provider listed in routing is not active until its adapter is called in CI and its records pass section-specific fixture, date, format, gender, venue, uniqueness and provenance checks.",
+      "Never treat an API wrapper and its underlying dataset (for example OpenCricket/Cricsheet) as independent corroboration.",
+      "If a section lacks enough valid records, mark it incomplete and keep the report delivery gate closed; do not fabricate, pad, or broaden filters."
     ],
     "ground_stats": [
+      "opencricket_api",
       "cricketdatabase_free_api",
       "howstat_free_stats",
       "cricmetric_public",
