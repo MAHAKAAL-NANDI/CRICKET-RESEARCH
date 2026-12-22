@@ -126,7 +126,7 @@
         "Not a source for strict official Playing XI unless the response itself points to a verified first-party announcement."
       ],
       "attribution_required": true,
-      "integration_status": "registry_only_not_pipeline_enabled"
+      "integration_status": "credential_smoke_check_added_data_collector_not_integrated"
     },
     {
       "id": "bigballsdata_cricket_api",
@@ -355,6 +355,42 @@
         "Third-party; not for strict official XI gate."
       ],
       "attribution_required": true
+    },
+    {
+      "id": "roanuz_cricket_api",
+      "name": "Roanuz Cricket API (Performance and Match Insights)",
+      "priority": 3,
+      "kind": "commercial_hosted_cricket_api",
+      "access": "API credentials and licensed plan required; account quotas/coverage are plan-specific",
+      "url": "https://www.cricketapi.com/",
+      "documentation_urls": [
+        "https://www.cricketapi.com/v5/docs/auth-rest-api",
+        "https://www.cricketapi.com/v5/docs/player-performance-rest-api",
+        "https://www.cricketapi.com/v5/docs/match-insights-rest-api",
+        "https://sports.roanuz.com/docs/Bot-And-Performance/Player-Timeline-API/"
+      ],
+      "coverage": [
+        "player_performance_and_career_stats",
+        "player_match_timeline",
+        "team_performance",
+        "head_to_head_match_insights",
+        "competition_stats"
+      ],
+      "supports_sections": [
+        "h2h_last_5_supplement",
+        "team_last_5_supplement",
+        "player_recent_matches_supplement",
+        "player_career_stats_supplement"
+      ],
+      "method": "Authenticate using project key and API key through the documented v5 core auth endpoint; then use documented player timeline, player performance, team performance, and match insights APIs. Retain canonical match/player identifiers, provider source URL, retrieval timestamp, and exact format/gender/team/date context. Any returned match logs must be independently reconciled to source scorecards before entering the report.",
+      "limits": [
+        "Requires a Roanuz project key and API key; plan and coverage may restrict data, endpoints, and formats.",
+        "The initial repository integration only checks authentication. No Roanuz match/player records are yet collected into research.json.",
+        "Third-party provider data is not first-party evidence for an official playing XI.",
+        "Do not treat Match Insights summary as a substitute for independently sourced historical match scorecards or ground last-ten panel."
+      ],
+      "attribution_required": true,
+      "integration_status": "authentication_smoke_check_added_data_collector_not_integrated"
     }
   ],
   "routing": {
