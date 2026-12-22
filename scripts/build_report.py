@@ -287,7 +287,14 @@ def main():
     venue_rows = [
         item for item in all_match_rows
         if target_venue and target_venue in " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
-    ] or data.get("venue_last_10_matches", [])
+    ]
+    # The section-shaped fallback must obey the same completed-before-target gate
+    # as hub records; otherwise a missing hub could leak scheduled future fixtures.
+    if not venue_rows:
+        venue_rows = [item for item in (data.get("venue_last_10_matches") or [])
+                      if is_completed_match_before_target(item, match.get('date'))]
+        venue_rows = [item for item in venue_rows
+                      if target_venue and target_venue in " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())]
     venue_rows = sorted(venue_rows, key=lambda item: str(item.get("date") or ""), reverse=True)
     for i, item in enumerate(venue_rows[:10], 1):
         row += 1
@@ -366,7 +373,8 @@ def main():
              if sorted(" ".join(side.casefold().split()) for side in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
              == sorted(" ".join(str(name).casefold().split()) for name in team_names[:2])],
             key=lambda item: str(item.get("date") or ""), reverse=True
-        )[:5] or data.get("h2h_last_5", []),
+        )[:5] or [item for item in (data.get("h2h_last_5") or [])
+                  if is_completed_match_before_target(item, match.get('date'))][:5],
         ["date", "teams", "score", "result", "venue", "source"],
     )
 
