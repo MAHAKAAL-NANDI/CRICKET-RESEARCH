@@ -155,9 +155,14 @@ def form():
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
         rows=sorted(
-            [r for r in shared_rows("team_form",sections=["team_last_5"]) if norm(r.get("team"))==norm(team)],
+            [r for r in shared_rows("team_form",sections=["team_last_5"])
+             if norm(r.get("team"))==norm(team) and is_completed_team_form_before_target(r, MATCH.get("date"))],
             key=lambda r:str(r.get("date") or ""),reverse=True
-        )[:5] or ((DATA.get("team_last_5") or {}).get(team) or [])[:5]
+        )[:5] or sorted(
+            [r for r in ((DATA.get("team_last_5") or {}).get(team) or [])
+             if is_completed_team_form_before_target(r, MATCH.get("date"))],
+            key=lambda r:str(r.get("date") or ""),reverse=True
+        )[:5]
         for i in range(5):
             r=rows[i] if i<len(rows) else {}; yy=y+51+i*19
             cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,8,False,INK,"left")
