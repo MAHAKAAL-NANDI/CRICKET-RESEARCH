@@ -37,6 +37,14 @@ def main():
     if active_key != key:
         raise SystemExit("Fixture squad loader: loaded research target does not match data/fixture.json.")
 
+    role_config = fixture.get("player_roles") or {}
+    role_maps = {}
+    for team in expected:
+        role_maps[team] = {}
+        for role, players_in_role in (role_config.get(team) or {}).items():
+            for player_name in players_in_role:
+                role_maps[team][norm(player_name)] = {"role": role, "verified": role != "Unverified"}
+
     xi = data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
@@ -79,7 +87,9 @@ def main():
         for name in selected:
             old = dict(old_players.get(norm(name)) or {})
             old["name"] = name
-            old.setdefault("role", "Unspecified")
+            role_info = role_maps[team].get(norm(name), {"role": "Unverified", "verified": False})
+            old["role"] = role_info["role"]
+            old["role_verified"] = role_info["verified"]
             old.setdefault("batting", {})
             old.setdefault("bowling", {})
             old.setdefault("recent_matches", [])
