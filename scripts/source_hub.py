@@ -43,6 +43,15 @@ SOURCE_REGISTRY = {
     "slc": {"url": "https://srilankacricket.lk/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     "acb": {"url": "https://cricket.af/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     "cricket_ireland": {"url": "https://www.cricketireland.ie/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "kncb": {"url": "https://www.kncb.nl/en/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "cricket_hong_kong": {"url": "https://www.hkcricket.org/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "cricket_nepal": {"url": "https://cricketnepal.org.np/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "cricket_malaysia": {"url": "https://www.cricketmalaysia.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "cricket_namibia": {"url": "https://www.cricketnamibia.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "cricket_scotland": {"url": "https://www.cricketscotland.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "emirates_cricket": {"url": "https://www.emiratescricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "usa_cricket": {"url": "https://usacricket.org/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "uganda_cricket": {"url": "https://www.ugandacricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"}
     # Independent statistical archives and licensed data APIs.
     "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
     "opencricket": {"url": "https://opencricketapi.com/", "record_types": ["player_profile", "match"], "integration": "active_optional", "tier": "free_api", "monthly_limit": 1000},
@@ -107,7 +116,7 @@ def _infer_provider(url):
         ("pcb.com.pk", "pcb"), ("cricket.co.za", "csa"), ("nzc.nz", "nzc"),
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
         ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
-        ("cricketireland.ie", "cricket_ireland"), ("opencricketapi.com", "opencricket"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
+        ("cricketireland.ie", "cricket_ireland"), ("kncb.nl", "kncb"), ("hkcricket.org", "cricket_hong_kong"), ("cricketnepal.org.np", "cricket_nepal"), ("cricketmalaysia.com", "cricket_malaysia"), ("cricketnamibia.com", "cricket_namibia"), ("cricketscotland.com", "cricket_scotland"), ("emiratescricket.com", "emirates_cricket"), ("usacricket.org", "usa_cricket"), ("ugandacricket.com", "uganda_cricket"), ("opencricketapi.com", "opencricket"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
         ("cricketarchive.com", "cricketarchive"), ("cricketdatabase.com", "cricket_database"), ("cricketwise.org", "cricketwise"), ("sportradar.com", "sportradar"),
         ("cricketapi.com", "roanuz"), ("api-sports.io", "api_sports"),
     )
