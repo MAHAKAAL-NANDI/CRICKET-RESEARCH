@@ -57,6 +57,14 @@ class CentralSourceHubTests(unittest.TestCase):
         # A future date must remain excluded even if the feed already supplies scores.
         self.assertFalse(is_completed_match_before_target(dict(completed, date="2026-12-25"), target))
 
+    def test_image_renderer_fallback_paths_filter_completed_before_target_and_ground(self):
+        from pathlib import Path
+        renderer = (Path(__file__).resolve().parents[1] / "scripts" / "render_template_image.py").read_text(encoding="utf-8")
+        self.assertIn('DATA.get("h2h_last_5") or []) if is_completed_match_before_target(r, MATCH.get("date"))', renderer)
+        self.assertIn('DATA.get("venue_last_10_matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key', renderer)
+        self.assertIn('is_completed_match_before_target(r, MATCH.get("date")) and venue_key', renderer)
+        self.assertIn('sample.get("matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key', renderer)
+
     def test_redirect_destination_must_remain_on_approved_official_domain(self):
         from verify_official_board_xi import valid_official_url
         self.assertTrue(valid_official_url("https://www.bcci.tv/articles/example"))
