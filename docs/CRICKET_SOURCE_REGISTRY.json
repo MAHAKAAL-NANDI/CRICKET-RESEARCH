@@ -355,6 +355,35 @@
         "Third-party; not for strict official XI gate."
       ],
       "attribution_required": true
+    },
+    {
+      "id": "google_discovered_primecaptain",
+      "name": "Google-discovered PrimeCaptain venue records",
+      "priority": 3,
+      "kind": "search_discovered_public_scorecard_records",
+      "access": "public_web_pages_no_api_key",
+      "url": "https://primecaptain.com/cricket/records/venues-grounds/",
+      "discovery": "Google Search query constrained to PrimeCaptain venue record pages; search snippets are never used as match data.",
+      "coverage": [
+        "men_t20i_venue_match_results",
+        "innings_totals",
+        "venue_last_10_supplement",
+        "same_ground_last_5_supplement",
+        "venue_sample_stats_when_10_verified_rows_exist"
+      ],
+      "supports_sections": [
+        "venue_last_10_matches",
+        "same_ground_last_5",
+        "ground_stats"
+      ],
+      "method": "Discover the exact-ground men's Twenty20 Internationals match-results and highest-innings-totals pages through Google, fetch both pages, join innings by date and opponent, require both innings plus result, exclude matches on/after the target date, and deduplicate by date, teams and score.",
+      "limits": [
+        "Current adapter supports PrimeCaptain men's T20I venue records only; it does not fill domestic T20 records or guarantee ten matches.",
+        "Search results are discovery only; snippets are never accepted as data.",
+        "Third-party records require source URLs and exact-ground/date validation; not suitable for official XI confirmation."
+      ],
+      "attribution_required": true,
+      "integration_status": "pipeline_adapter_added_pending_ci_and_live_coverage_validation"
     }
   ],
   "routing": {
