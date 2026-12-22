@@ -356,8 +356,10 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
     if len(teams)!=2 or sorted(norm(t) for t in teams)!=sorted(norm(t) for t in target_teams):
         return None
     scores={}
-    innings_legal_balls=[]
     for innings in payload.get("innings") or []:
+        # Super Over innings must never overwrite the regulation scorecard.
+        if innings.get("super_over") is True:
+            continue
         team=innings.get("team") or ""
         runs=0; wickets=0; legal_balls=0
         for over in innings.get("overs") or []:
@@ -366,12 +368,7 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
                 wickets+=len(delivery.get("wickets") or [])
                 extras=delivery.get("extras") or {}
                 if "wides" not in extras and "noballs" not in extras: legal_balls+=1
-        innings_legal_balls.append(legal_balls)
         scores[team]=f"{runs}/{wickets} ({legal_balls//6}.{legal_balls%6})"
-    # Ignore tiny/abandoned T20 records that never reached one completed
-    # over in either innings; Cricsheet can label these as ties despite
-    # having no meaningful completed match sample.
-    if not innings_legal_balls or max(innings_legal_balls) < 6: return None
     if not all(scores.get(team) for team in teams): return None
     outcome=info.get("outcome") or {}
     winner=str(outcome.get("winner") or "")
