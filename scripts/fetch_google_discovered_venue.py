@@ -222,22 +222,25 @@ def main():
     slug = venue_slug(venue)
     if not venue or not target_date or not slug:
         raise SystemExit("Google-discovered venue source: target venue/date missing.")
+    source_name = 'ESPNcricinfo mens T20'
     try:
-        results_url = discover_primecaptain_url(
-            'site:primecaptain.com/cricket/records/venues-grounds/ "' + slug + '" "Twenty20 Internationals" "Match results"',
-            slug,
-        )
-        totals_url = discover_primecaptain_url(
-            'site:primecaptain.com/cricket/records/venues-grounds/ "' + slug + '" "Twenty20 Internationals" "Highest totals"',
-            slug,
-        )
-        fresh = collect_rows(results_url, totals_url, venue, target_date)
-    except Exception as exc:
-        data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
-        data["google_discovered_venue_status"] = "unavailable"
-        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("Google-discovered PrimeCaptain venue supplement unavailable: " + str(exc), file=sys.stderr)
-        raise SystemExit(1)
+        results_url = discover_source_url('site:cricinfo.com/records/ground/team-match-results/ ' + slug + ' T20s Match results', slug, {'cricinfo.com', 'www.cricinfo.com'})
+        if '/team-match-results/' not in results_url:
+            raise RuntimeError('Google result was not an ESPNcricinfo ground match-results page.')
+        totals_url = results_url.replace('/team-match-results/', '/team-highest-innings-totals/')
+        fresh = collect_rows(results_url, totals_url, venue, target_date, 'T20')
+    except Exception as espn_error:
+        source_name = 'PrimeCaptain mens T20I'
+        try:
+            results_url = discover_primecaptain_url('site:primecaptain.com/cricket/records/venues-grounds/ ' + slug + ' Twenty20 Internationals Match results', slug)
+            totals_url = discover_primecaptain_url('site:primecaptain.com/cricket/records/venues-grounds/ ' + slug + ' Twenty20 Internationals Highest totals', slug)
+            fresh = collect_rows(results_url, totals_url, venue, target_date, 'T20I')
+        except Exception as exc:
+            data['google_discovered_venue_checked_at'] = datetime.now(timezone.utc).isoformat()
+            data['google_discovered_venue_status'] = 'unavailable'
+            DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+            print('Google-discovered venue sources unavailable: ESPNcricinfo: ' + str(espn_error) + '; PrimeCaptain: ' + str(exc), file=sys.stderr)
+            raise SystemExit(1)
 
     merged = list(data.get("venue_last_10_matches") or []) + fresh
     unique = {}
