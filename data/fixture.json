@@ -8,10 +8,42 @@
     "format": "T20",
     "competition": "Sri Lanka in India 2026/27 — 1st T20I"
   },
-  "squad_source": "https://www.cricbuzz.com/cricket-series/11913/sri-lanka-tour-of-india-2026/matches",
+  "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
   "squads": {
-    "India": [],
-    "Sri Lanka": []
+    "India": [
+      "Shreyas Iyer",
+      "Abhishek Sharma",
+      "Vaibhav Sooryavanshi",
+      "Tilak Varma",
+      "Axar Patel",
+      "Shahbaz Ahmed",
+      "Naman Dhir",
+      "Shivam Dube",
+      "Ishan Kishan",
+      "Prabhsimran Singh",
+      "Varun Chakaravarthy",
+      "Arshdeep Singh",
+      "Prince Yadav",
+      "Mohammed Siraj",
+      "Gurnoor Brar"
+    ],
+    "Sri Lanka": [
+      "Kusal Mendis",
+      "Pathum Nissanka",
+      "Lahiru Udara",
+      "Sineth Jayawardena",
+      "Kamindu Mendis",
+      "Chamindu Wickramasinghe",
+      "Dasun Shanaka",
+      "Janith Liyanage",
+      "Vijayakanth Viyaskanth",
+      "Tharindu Rathnayake",
+      "Maheesh Theekshana",
+      "Dushmantha Chameera",
+      "Binura Fernando",
+      "Nuwan Thushara",
+      "Eshan Malinga"
+    ]
   },
   "player_roles": {
     "India": {},
