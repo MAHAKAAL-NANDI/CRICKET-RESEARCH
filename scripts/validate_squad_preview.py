@@ -75,16 +75,8 @@ def main():
         kickoff = datetime.strptime(str(match.get("date") or "") + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
     except (ValueError, IndexError):
         raise SystemExit("Squad preview blocked: fixture date/time cannot be verified.")
-    if datetime.now(ZoneInfo("Asia/Kolkata")) >= kickoff:
-        receipts = (data.get("image_preview_delivery") or {}, data.get("image_delivery") or {})
-        existing_page = any(
-            receipt.get("target_match_key") == key and bool(receipt.get("sent_at"))
-            and isinstance(receipt.get("telegram_message_id"), int)
-            and not isinstance(receipt.get("telegram_message_id"), bool)
-            and receipt.get("telegram_message_id") > 0 for receipt in receipts
-        )
-        if os.getenv("ALLOW_LIVE_REFRESH", "").casefold() != "true" or not existing_page:
-            raise SystemExit("Squad preview blocked: kickoff has passed; only an explicitly requested refresh of this fixture's existing Telegram page is allowed.")
+    # A fixture-bound squad preview may be sent for the first time after kickoff.
+    # Readiness/provenance checks below remain mandatory; it must never be mislabeled as XI.
 
     squad = data.get("squad_source") or {}
     status = str(squad.get("status") or "")
