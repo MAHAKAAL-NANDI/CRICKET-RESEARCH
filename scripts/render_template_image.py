@@ -211,18 +211,33 @@ def venue():
     if len(parsed)!=10:
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
-    x,y,w,h=RX2,SY+158,LW,198; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
-    half=(w-10)//2;x1=x+4;x2=x+5+half
-    cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
-    by=(DATA.get("same_ground_last_5") or {}).get("by_team") or {}
-    if not (DATA.get("same_ground_last_5") or {}).get("verified"):
-        fit(x+w/2,y+125,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
-    for team,xx in ((A["name"],x1),(B["name"],x2)):
-        rows=(by.get(team) or [])[:5]
-        for i in range(5):
-            r=rows[i] if i<len(rows) else {}; yy=y+51+i*28
-            cell(xx,yy,half-30,28,f'{r.get("score","—")} vs {r.get("opponent_score","—")}\n{r.get("opponent","—")}',PALE if i%2==0 else WHITE,7,False,INK,"left")
-            pill(xx+half-29,yy+6,24,16,win(r.get("result"),team))
+    # The research schema stores the five latest ground matches as an overall
+    # chronological sample. Render that verified sample directly; do not look
+    # for a by_team field that is not part of the canonical data contract.
+    x,y,w,h=RX2,SY+158,LW,198
+    panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
+    sample=(DATA.get("same_ground_last_5") or {})
+    rows=(sample.get("matches") or [])[:5]
+    if not sample.get("verified") or not rows:
+        fit(x+w/2,y+116,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
+        return
+    half=(w-10)//2
+    x1=x+4; x2=x+5+half
+    cell(x1,y+31,half,18,"MATCHES 1–3",NAVY,9,True,WHITE)
+    cell(x2,y+31,half,18,"MATCHES 4–5",TEAL,9,True,WHITE)
+    for i,r in enumerate(rows):
+        col=0 if i<3 else 1
+        row=i if i<3 else i-3
+        xx=x1 if col==0 else x2
+        yy=y+49+row*47
+        bg=PALE if row%2==0 else WHITE
+        date=str(r.get("date") or "Date unavailable")
+        teams=str(r.get("teams") or "Teams unavailable")
+        score=str(r.get("score") or "Score unavailable")
+        result=str(r.get("result") or "Result unavailable")
+        cell(xx,yy,half,14,f"{date} • {teams}",bg,7,True,INK,"left")
+        cell(xx,yy+14,half,15,score,bg,8,True,INK,"left")
+        cell(xx,yy+29,half,15,result,bg,7,False,INK,"left")
 # Player table panels at right side
 RX,RW=20,1112
 def players(team,x,y,h,headcolor):
@@ -269,20 +284,25 @@ def players(team,x,y,h,headcolor):
         if role=="All rounder": return (batting_average + wicket_rate*20-economy*0.5, batting_average, wicket_rate)
         return (batting_average + strike_rate*0.05, batting_average, strike_rate)
     ordered=[]
+    verified_groups=[]
     for category in categories:
         group=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))==category]
         group.sort(key=lambda p:player_strength(p,category),reverse=True)
-        ordered.extend((category,p) for p in group)
+        if group:
+            verified_groups.append((category,group))
     unknown=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))=="Role unverified"]
-    if unknown:
-        ordered.extend(("Role unverified",p) for p in unknown)
-    nonempty_groups=sum(1 for category in categories+("Role unverified",) if any(label==category for label,_ in ordered))
+    if verified_groups:
+        ordered.extend((category,p) for category,group in verified_groups for p in group)
+        if unknown:
+            verified_groups.append(("Role unverified",unknown))
+    else:
+        # Never let unverified role metadata hide otherwise verified player
+        # histories. Keep the official XI order and show every available row.
+        verified_groups=[("PLAYER HISTORIES • ROLE NOT VERIFIED",selected)]
     rh=26
     stripe=0
-    for category in categories+("Role unverified",):
-        group=[p for label,p in ordered if label==category]
-        if not group: continue
-        cell(x+4,yy,RW-8,22,category.upper()+" • BEST TO NEXT",headcolor,13,True,WHITE,"left")
+    for category,group in verified_groups:
+        cell(x+4,yy,RW-8,22,category.upper()+" • BEST TO NEXT" if category in categories else category.upper(),headcolor,13,True,WHITE,"left")
         yy+=22
         for p in group:
             records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
