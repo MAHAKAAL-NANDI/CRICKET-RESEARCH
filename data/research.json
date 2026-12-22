@@ -1,6 +1,5 @@
 {
-  "bigballsdata_player_history_checked_at": "2026-12-22T09:01:47.961063+00:00",
-  "bigballsdata_player_history_attempted_at": "2026-12-22T09:01:46.104561+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-22T09:09:32.985730+00:00",
   "fenstats_venue_status": "unavailable",
   "official_playing_xi": {
     "status": "confirmed",
@@ -49,8 +48,8 @@
   },
   "cricket_australia_player_history_version": 2,
   "bigballsdata_player_history_invalid_scorecards": 0,
-  "team_last_5_checked_at": "2026-12-22T09:01:03.749549+00:00",
-  "fenstats_venue_checked_at": "2026-12-22T09:01:50.716888+00:00",
+  "team_last_5_checked_at": "2026-12-22T09:08:51.300733+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T09:09:36.241452+00:00",
   "image_preview_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "squad_preview",
@@ -3074,7 +3073,7 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T09:00:28.678915+00:00"
+      "squad_checked_at": "2026-12-22T09:08:18.433754+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -5550,44 +5549,44 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T09:00:28.678915+00:00"
+      "squad_checked_at": "2026-12-22T09:08:18.433754+00:00"
     }
   ],
   "sections_refresh_source": {
     "player_history": {
-      "fixtures_checked": 201,
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "provider_version": 2,
-      "scorecards_failed": 0,
+      "checked_at": "2026-12-22T09:09:32.891746+00:00",
       "competition_ids": [
         "3185",
         "4499",
         "4597",
         "4691"
       ],
-      "checked_at": "2026-12-22T09:01:45.989933+00:00"
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 201,
+      "scorecards_failed": 0,
+      "provider_version": 2
     }
   },
   "bigballsdata_player_history_unavailable_scorecards": 0,
   "bigballsdata_player_history_version": 1,
-  "cricket_australia_player_history_checked_at": "2026-12-22T09:01:45.989933+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-22T09:09:32.891746+00:00",
   "cricsheet_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
   "target_match": {
-    "date": "2026-12-22",
     "team_1": "Sydney Sixers",
+    "team_2": "Melbourne Renegades",
+    "date": "2026-12-22",
+    "time": "13:45 IST",
+    "venue": "Sydney Cricket Ground, Sydney",
+    "format": "T20",
     "competition": "KFC BBL|16, Match 9",
     "cricbuzz_match_id": "167490",
-    "time": "13:45 IST",
-    "format": "T20",
     "sources": [
       "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
-    ],
-    "venue": "Sydney Cricket Ground, Sydney",
-    "team_2": "Melbourne Renegades"
+    ]
   },
   "bigballsdata_player_history_scorecards_fetched": 0,
   "xi_source_status": "confirmed_from_official_live_scorecard",
@@ -5649,16 +5648,16 @@
     }
   ],
   "research_refresh": {
-    "refreshed_at": "2026-12-22T09:01:50.979133+00:00",
-    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22"
+    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "refreshed_at": "2026-12-22T09:09:42.349402+00:00"
   },
   "fenstats_venue_version": 5,
   "squad_source": {
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "note": "Verified XI retained; squad extras removed.",
-    "status": "official_playing_xi",
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-    "checked_at": "2026-12-22T09:00:28.678915+00:00"
+    "status": "official_playing_xi",
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "checked_at": "2026-12-22T09:08:18.433754+00:00",
+    "note": "Verified XI retained; squad extras removed."
   },
   "live_state": {
     "dismissed_players": [
@@ -6106,22 +6105,11 @@
     "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
   },
   "published_squads": {
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
     "status": "published_match_squads",
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "checked_at": "2026-12-22T09:08:18.433754+00:00",
     "teams": {
-      "Melbourne Renegades": [
-        "Josh Brown",
-        "Jake Fraser-McGurk",
-        "Harry Dixon",
-        "Jonny Bairstow",
-        "Michael Bracewell",
-        "Will Sutherland",
-        "Ben Manenti",
-        "Tom Rogers",
-        "Sam Elliott",
-        "Matt Hennig",
-        "Callum Stow"
-      ],
       "Sydney Sixers": [
         "Tim Seifert",
         "Oliver Davies",
@@ -6134,9 +6122,21 @@
         "Chris Jordan",
         "Sean Abbott",
         "Jafer Chohan"
+      ],
+      "Melbourne Renegades": [
+        "Josh Brown",
+        "Jake Fraser-McGurk",
+        "Harry Dixon",
+        "Jonny Bairstow",
+        "Michael Bracewell",
+        "Will Sutherland",
+        "Ben Manenti",
+        "Tom Rogers",
+        "Sam Elliott",
+        "Matt Hennig",
+        "Callum Stow"
       ]
-    },
-    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-    "checked_at": "2026-12-22T09:00:28.678915+00:00"
-  }
+    }
+  },
+  "bigballsdata_player_history_checked_at": "2026-12-22T09:09:33.396698+00:00"
 }
