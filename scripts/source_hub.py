@@ -51,7 +51,7 @@ SOURCE_REGISTRY = {
     "cricket_scotland": {"url": "https://www.cricketscotland.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     "emirates_cricket": {"url": "https://www.emiratescricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     "usa_cricket": {"url": "https://usacricket.org/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "uganda_cricket": {"url": "https://www.ugandacricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"}
+    "uganda_cricket": {"url": "https://www.ugandacricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     # Independent statistical archives and licensed data APIs.
     "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
     "opencricket": {"url": "https://opencricketapi.com/", "record_types": ["player_profile", "match"], "integration": "active_optional", "tier": "free_api", "monthly_limit": 1000},
