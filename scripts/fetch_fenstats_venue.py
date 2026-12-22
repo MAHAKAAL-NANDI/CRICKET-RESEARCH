@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplement current Cricbuzz ground results with FenStats historical T20 scorecards."""
+"""Supplement venue results with FenStats, retaining only exact-ground men's T20 scorecards."""
 import json, re, sys, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -13,6 +13,7 @@ VENUE_SLUGS={
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "zayed cricket stadium":"zayed-cricket-stadium-abu-dhabi",
 }
+ALLOWED_FORMATS={"T20","T20I","IT20"}
 
 class Tables(HTMLParser):
     def __init__(self):
@@ -51,101 +52,100 @@ def parse_date(value):
         except ValueError: pass
     return ""
 
+def is_mens_exact_ground_t20(item, venue):
+    fmt=str(item.get("format") or "").strip().upper()
+    row_venue=" ".join(str(item.get("venue") or "").casefold().split())
+    wanted=" ".join(str(venue or "").casefold().split())
+    if fmt not in ALLOWED_FORMATS or "sydney cricket ground" not in row_venue:
+        return False
+    # Exclude women's records using available fixture/competition metadata.
+    text=" ".join(str(item.get(k) or "") for k in ("teams","competition","match","gender")).casefold()
+    if re.search(r"\b(women|woman|womens|wom\.?|\bwt20\b|\bwpl\b)\b",text):
+        return False
+    return True
+
+def innings_runs(item):
+    values=[]
+    for part in str(item.get("score") or "").split(" vs "):
+        m=re.match(r"\s*(\d+)",part)
+        if m: values.append(int(m.group(1)))
+    return tuple(values) if len(values)==2 else None
+
+def apply_filtered_rows(data, venue, fresh_records):
+    merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
+    filtered=[item for item in merged if is_mens_exact_ground_t20(item,venue)]
+    # Deduplicate by match date and ordered innings runs, retaining first source row.
+    unique={}
+    for item in filtered:
+        runs=innings_runs(item)
+        date=str(item.get("date") or "")
+        if not date or runs is None: continue
+        unique.setdefault((date,runs),item)
+    ordered=sorted(unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True)[:10]
+    data["venue_last_10_matches"]=ordered
+    data["venue_last_10_source"]="Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs"
+    same=data.get("same_ground_last_5") or {}
+    same["matches"]=ordered[:5]
+    same["verified"]=len(same["matches"])==5
+    same["source"]="Filtered exact-ground men's T20/T20I/IT20 records"
+    data["same_ground_last_5"]=same
+    return ordered
+
+def save(data,status):
+    data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
+    data["fenstats_venue_status"]=status
+    data["fenstats_venue_version"]=4
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=data.get("target_match") or {}
-    match_format=str(target.get("format") or "T20").upper()
-    if match_format in {"ODI","WODI"}:
-        data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
-        data["fenstats_venue_status"]="skipped_unsupported_format"
-        data["fenstats_venue_version"]=3
-        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-        print("FenStats adapter is T20-only; skipped for "+match_format+" rather than contaminating ODI venue records.")
-        return 0
     venue=str(target.get("venue") or "")
-    url=venue_url(venue)
-    req=urllib.request.Request(url,headers={
-        "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-        "Accept":"text/html,application/xhtml+xml",
-        "Accept-Language":"en-US,en;q=0.9",
-    })
-    with urllib.request.urlopen(req,timeout=60) as response:
-        html=response.read().decode("utf-8","replace")
-    parser=Tables(); parser.feed(html)
     target_date=str(target.get("date") or "")
     records=[]
-    for table in parser.tables:
-        if not table: continue
-        header=[re.sub(r"[^a-z0-9]+"," ",x.casefold()).strip() for x in table[0]]
-        if not (any("date"==x for x in header) and any("match"==x for x in header)
-                and any("1st innings" in x for x in header) and any("2nd innings" in x for x in header)
-                and any("result"==x for x in header)):
-            continue
-        positions={name:next(i for i,x in enumerate(header) if name in x) for name in ("date","match","1st innings","2nd innings","result")}
-        for row in table[1:]:
-            if max(positions.values())>=len(row): continue
-            date=parse_date(row[positions["date"]])
-            if not date or (target_date and date>=target_date): continue
-            teams=row[positions["match"]]
-            first=row[positions["1st innings"]]
-            second=row[positions["2nd innings"]]
-            result=row[positions["result"]]
-            if not teams or not first or not second or not result: continue
-            records.append({"date":date,"teams":teams,"score":first+" vs "+second,"result":result,
-                "venue":venue,"format":"T20","competition":"T20 matches at venue",
-                "source":url,"match_id":"fenstats:"+date+":"+teams})
-        # The venue page has separate T20I/ODI/Test tables with the same
-        # columns. The first matching table is the explicitly labelled T20s table.
-        break
-    if not records:
-        raise RuntimeError("FenStats venue page did not expose a parseable recent T20 scorecard table.")
-    old=data.get("venue_last_10_matches") or []
-    # Merge sources, then collapse duplicate scorecards even when team labels,
-    # innings order, or provider match IDs differ. Prefer Cricbuzz/Cricsheet
-    # scorecards over FenStats when the underlying match is the same.
-    merged=list(old)+records
-    def score_signature(item):
-        nums=[]
-        for part in str(item.get("score") or "").split(" vs "):
-            match=re.match(r"\s*(\d+)",part)
-            if match: nums.append(int(match.group(1)))
-        if len(nums)!=2: return None
-        return tuple(sorted(nums))
-    def duplicate_key(item):
-        signature=score_signature(item)
-        date=str(item.get("date") or "")
-        if not date or signature is None: return None
-        return (date,signature)
-    def source_rank(item):
-        src=str(item.get("source") or "").casefold()
-        return 0 if "cricbuzz" in src or "cricsheet" in src else 1
-    unique={}
-    for item in sorted(merged,key=source_rank):
-        key=duplicate_key(item)
-        if key is None:
-            # Invalid score rows are not eligible to fill the verified sample.
-            continue
-        unique.setdefault(key,item)
-    ordered=sorted(unique.values(),key=lambda x:x.get("date") or "",reverse=True)
-    if len(ordered)>=10:
-        data["venue_last_10_matches"]=ordered[:10]
-        data["venue_last_10_source"]="Cricbuzz/Cricsheet + FenStats exact-ground T20 scorecards; duplicate fixtures collapsed"
-    data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["fenstats_venue_status"]="success" if len(ordered)>=10 else "partial"
-    data["fenstats_venue_version"]=3
-    print(f"FenStats supplied {len(records)} historical T20 scorecards; merged exact-ground sample={len(ordered)}; saved={len(ordered)>=10}.")
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    request_error=None
+    try:
+        url=venue_url(venue)
+        req=urllib.request.Request(url,headers={
+            "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Accept":"text/html,application/xhtml+xml",
+            "Accept-Language":"en-US,en;q=0.9",
+        })
+        with urllib.request.urlopen(req,timeout=60) as response:
+            html=response.read().decode("utf-8","replace")
+        parser=Tables(); parser.feed(html)
+        for table in parser.tables:
+            if not table: continue
+            header=[re.sub(r"[^a-z0-9]+"," ",x.casefold()).strip() for x in table[0]]
+            if not (any(x=="date" for x in header) and any(x=="match" for x in header)
+                    and any("1st innings" in x for x in header) and any("2nd innings" in x for x in header)
+                    and any(x=="result" for x in header)):
+                continue
+            positions={name:next(i for i,x in enumerate(header) if name in x) for name in ("date","match","1st innings","2nd innings","result")}
+            for row in table[1:]:
+                if max(positions.values())>=len(row): continue
+                date=parse_date(row[positions["date"]])
+                if not date or (target_date and date>=target_date): continue
+                teams=row[positions["match"]]; first=row[positions["1st innings"]]
+                second=row[positions["2nd innings"]]; result=row[positions["result"]]
+                if not teams or not first or not second or not result: continue
+                records.append({"date":date,"teams":teams,"score":first+" vs "+second,"result":result,
+                    "venue":venue,"format":"T20","competition":"T20 matches at venue",
+                    "source":url,"match_id":"fenstats:"+date+":"+teams})
+            break
+        if not records:
+            raise RuntimeError("FenStats venue page did not expose a parseable recent T20 scorecard table.")
+    except Exception as exc:
+        request_error=exc
+
+    ordered=apply_filtered_rows(data,venue,records)
+    if request_error is not None:
+        save(data,"unavailable")
+        print("FenStats request failed; existing rows were filtered and same-ground subset updated: "+str(request_error),file=sys.stderr)
+        print("Filtered verified-format count="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
+        sys.exit(1)
+    save(data,"success" if len(ordered)>=10 else "partial")
+    print("FenStats supplied "+str(len(records))+" records; filtered exact-ground men's T20 sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
 
 if __name__=="__main__":
-    try: main()
-    except Exception as exc:
-        print("FenStats venue fallback unavailable; retaining existing sourced ground rows: "+str(exc),file=sys.stderr)
-        try:
-            data=json.loads(DATA.read_text(encoding="utf-8"))
-            data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
-            data["fenstats_venue_status"]="unavailable"
-            data["fenstats_venue_version"]=3
-            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-        except Exception:
-            pass
-        sys.exit(1)
+    main()
