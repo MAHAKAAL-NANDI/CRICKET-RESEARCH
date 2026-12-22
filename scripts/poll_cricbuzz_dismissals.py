@@ -232,7 +232,7 @@ def cricket_australia_scorecard_teams(match, research, cricbuzz_match_id):
                 continue
             if normalized_description in {"not out", "did not bat", "dnb", "yet to bat", "retired hurt"} or "retired hurt" in normalized_description:
                 continue
-            dismissed_by_team[normalize_team(batting_team)].add(player)
+            dismissed_by_team[normalize_team(batting_team)].add(re.sub(r"[^a-z0-9]+", " ", player.casefold()).strip())
 
     if batting_rows == 0:
         raise RuntimeError("Cricket Australia scorecard contains no batter rows; refusing dismissal update.")
