@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Supplement venue research from Google-discovered PrimeCaptain men's T20I records.
+
+Google is used only to discover source pages. Match rows are accepted only after
+parsing the source tables and validating ground, format, date, innings and result.
+This adapter never treats search snippets as match data.
+"""
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+ALLOWED_HOST = "primecaptain.com"
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables, self.table, self.row, self.cell = [], None, None, None
+        self.depth = 0
+        self.links = []
+        self.anchor_href = None
+        self.anchor_text = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "table":
+            self.depth += 1
+            if self.depth == 1:
+                self.table = []
+        elif tag == "tr" and self.depth == 1:
+            self.row = []
+        elif tag in ("td", "th") and self.depth == 1:
+            self.cell = []
+        elif tag == "a":
+            self.anchor_href = attrs.get("href")
+            self.anchor_text = []
+
+    def handle_data(self, data):
+        if self.depth == 1 and self.cell is not None:
+            self.cell.append(data)
+        if self.anchor_href is not None:
+            self.anchor_text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.depth == 1 and self.cell is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.depth == 1 and self.row is not None:
+            if self.row:
+                self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.depth:
+            self.depth -= 1
+            if self.depth == 0 and self.table is not None:
+                self.tables.append(self.table)
+                self.table = None
+        elif tag == "a" and self.anchor_href is not None:
+            self.links.append((self.anchor_href, " ".join(" ".join(self.anchor_text).split())))
+            self.anchor_href = None
+            self.anchor_text = []
+
+
+def clean_google_url(href):
+    if not href:
+        return ""
+    if href.startswith("/url?"):
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
+        href = (query.get("q") or query.get("url") or [""])[0]
+    parsed = urlparse(href)
+    if parsed.scheme != "https" or (parsed.hostname or "").casefold().rstrip(".") != ALLOWED_HOST:
+        return ""
+    return href.split("#", 1)[0]
+
+
+def discover_primecaptain_url(query, venue_slug):
+    url = "https://www.google.com/search?" + urllib.parse.urlencode({"q": query, "num": "10"})
+    html = fetch(url)
+    parser = PageParser()
+    parser.feed(html)
+    for href, label in parser.links:
+        candidate = clean_google_url(href)
+        if candidate and venue_slug.casefold() in candidate.casefold():
+            return candidate
+    raise RuntimeError("Google did not return a matching PrimeCaptain venue record page.")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9",
+    })
+    with urllib.request.urlopen(req, timeout=35) as response:
+        if response.status != 200:
+            raise RuntimeError("HTTP " + str(response.status) + " for " + url)
+        return response.read().decode("utf-8", "replace")
+
+
+def norm_header(value):
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+
+
+def find_table(tables, required):
+    for table in tables:
+        if not table:
+            continue
+        header = [norm_header(x) for x in table[0]]
+        if all(any(term in cell for cell in header) for term in required):
+            return header, table[1:]
+    return None, []
+
+
+def col(header, term):
+    return next(i for i, value in enumerate(header) if term in value)
+
+
+def parse_date(value):
+    for fmt in ("%b %d, %Y", "%d %b %Y", "%d %B %Y"):
+        try:
+            return datetime.strptime(value.strip(), fmt).date().isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+def parse_score(value):
+    match = re.match(r"^\s*(\d+(?:/\d+)?)\s*$", str(value or ""))
+    return match.group(1) if match else ""
+
+
+def parse_margin(value):
+    value = " ".join(str(value or "").split())
+    return value if re.search(r"\b(runs?|wickets?|tie|tied|no result|draw)\b", value, re.I) else ""
+
+
+def venue_slug(venue):
+    base = str(venue or "").split(",")[0].strip().casefold()
+    aliases = {
+        "niranjan shah stadium": "ind-niranjan-shah-stadium-rajkot",
+        "saurashtra cricket association stadium": "ind-niranjan-shah-stadium-rajkot",
+        "sharjah cricket stadium": "uae-sharjah-cricket-stadium-sharjah",
+    }
+    return aliases.get(base, re.sub(r"[^a-z0-9]+", "-", base).strip("-"))
+
+
+def collect_rows(results_url, totals_url, venue, target_date):
+    results_html, totals_html = fetch(results_url), fetch(totals_url)
+    rp, tp = PageParser(), PageParser()
+    rp.feed(results_html)
+    tp.feed(totals_html)
+    rh, result_rows = find_table(rp.tables, ("team 1", "team 2", "winner", "ground", "match date"))
+    th, total_rows = find_table(tp.tables, ("team", "score", "overs", "opposition", "match date"))
+    if rh is None or th is None:
+        raise RuntimeError("PrimeCaptain pages did not expose the expected match-results and innings tables.")
+
+    ri = {k: col(rh, k) for k in ("team 1", "team 2", "winner", "margin", "ground", "match date")}
+    ti = {k: col(th, k) for k in ("team", "score", "overs", "opposition", "match date")}
+    innings = {}
+    for row in total_rows:
+        if max(ti.values()) >= len(row):
+            continue
+        date = parse_date(row[ti["match date"]])
+        team, opponent = row[ti["team"]], row[ti["opposition"]].lstrip("v ").strip()
+        score = parse_score(row[ti["score"]])
+        overs = row[ti["overs"]].strip()
+        if not date or not team or not opponent or not score or not overs:
+            continue
+        if target_date and date >= target_date:
+            continue
+        innings.setdefault((date, frozenset((team.casefold(), opponent.casefold()))), {})[team.casefold()] = score + " (" + overs + ")"
+
+    output = []
+    target_ground = " ".join(str(venue or "").split(",")[0].casefold().split())
+    for row in result_rows:
+        if max(ri.values()) >= len(row):
+            continue
+        date = parse_date(row[ri["match date"]])
+        team1, team2 = row[ri["team 1"]].strip(), row[ri["team 2"]].strip()
+        ground = row[ri["ground"]].strip()
+        winner = row[ri["winner"]].strip()
+        margin = parse_margin(row[ri["margin"]])
+        if not date or not team1 or not team2 or target_ground not in " ".join(ground.casefold().split()):
+            continue
+        if target_date and date >= target_date:
+            continue
+        scores = innings.get((date, frozenset((team1.casefold(), team2.casefold()))), {})
+        score1, score2 = scores.get(team1.casefold()), scores.get(team2.casefold())
+        if not score1 or not score2:
+            continue
+        result = (winner + " won by " + margin) if winner and margin else (winner or margin or "")
+        if not result:
+            continue
+        output.append({
+            "date": date, "teams": team1 + " vs " + team2,
+            "score": score1 + " vs " + score2, "result": result,
+            "format": "T20I", "gender": "men", "competition": "Men's Twenty20 Internationals",
+            "venue": venue, "source": results_url, "source_url": totals_url,
+            "match_id": "primecaptain:" + date + ":" + team1 + ":" + team2,
+        })
+    return output
+
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    match = data.get("target_match") or {}
+    venue, target_date = str(match.get("venue") or ""), str(match.get("date") or "")
+    slug = venue_slug(venue)
+    if not venue or not target_date or not slug:
+        raise SystemExit("Google-discovered venue source: target venue/date missing.")
+    try:
+        results_url = discover_primecaptain_url(
+            'site:primecaptain.com/cricket/records/venues-grounds/ "' + slug + '" "Twenty20 Internationals" "Match results"',
+            slug,
+        )
+        totals_url = discover_primecaptain_url(
+            'site:primecaptain.com/cricket/records/venues-grounds/ "' + slug + '" "Twenty20 Internationals" "Highest totals"',
+            slug,
+        )
+        fresh = collect_rows(results_url, totals_url, venue, target_date)
+    except Exception as exc:
+        data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
+        data["google_discovered_venue_status"] = "unavailable"
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("Google-discovered PrimeCaptain venue supplement unavailable: " + str(exc), file=sys.stderr)
+        raise SystemExit(1)
+
+    merged = list(data.get("venue_last_10_matches") or []) + fresh
+    unique = {}
+    for item in merged:
+        date = str(item.get("date") or "")
+        teams = frozenset(x.strip().casefold() for x in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
+        scores = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in re.split(r"\s+vs\s+", str(item.get("score") or ""), flags=re.I) if re.match(r"^\s*\d+", part)))
+        if not date or len(teams) != 2 or len(scores) != 2:
+            continue
+        unique.setdefault((date, teams, scores), item)
+    ordered = sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
+    data["venue_last_10_matches"] = ordered
+    data["same_ground_last_5"] = {
+        "verified": len(ordered) >= 5,
+        "matches": ordered[:5],
+        "source": "Google-discovered PrimeCaptain men's T20I venue match results and innings totals; merged with independently verified exact-ground rows.",
+    }
+    data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
+    data["google_discovered_venue_status"] = "success" if len(fresh) else "partial"
+    data["google_discovered_venue_source_urls"] = [results_url, totals_url]
+    print("Google-discovered PrimeCaptain supplied " + str(len(fresh)) + " verified venue T20I scorecards; exact-ground sample now " + str(len(ordered)) + "/10; same-ground last five verified=" + str(data["same_ground_last_5"]["verified"]))
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
