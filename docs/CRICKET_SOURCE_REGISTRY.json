@@ -376,9 +376,7 @@
         "h2h_last_5",
         "team_last_5",
         "venue_last_10_matches",
-        "same_ground_last_5",
-        "scorecard_supplement",
-        "player_metadata"
+        "same_ground_last_5"
       ],
       "method": "Use OPENCRICKET_API_KEY with bearer authentication. Resolve exact team and venue IDs through /v1/search, then query /v1/matches with format, gender, date and entity filters. Preserve match IDs, per-match source, source URL, licence and provider metadata. The collector merges unique records into each relevant section and observes a six-hour cooldown to protect the monthly quota.",
       "limits": [
