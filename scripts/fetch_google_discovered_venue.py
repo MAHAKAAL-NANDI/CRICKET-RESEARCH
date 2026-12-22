@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplement venue research from Google-discovered PrimeCaptain men's T20I records.
+"""Supplement venue research from Google-discovered ESPNcricinfo T20 and PrimeCaptain T20I records.
 
 Google is used only to discover source pages. Match rows are accepted only after
 parsing the source tables and validating ground, format, date, innings and result.
@@ -257,13 +257,13 @@ def main():
     same.update({
         "verified": len(ordered) >= 5,
         "matches": ordered[:5],
-        "source": "Google-discovered PrimeCaptain men's T20I venue match results and innings totals; merged with independently verified exact-ground rows.",
+        "source": "Google-discovered " + source_name + " venue match results and innings totals; merged with independently verified exact-ground rows.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["google_discovered_venue_status"] = "success" if len(fresh) else "partial"
     data["google_discovered_venue_source_urls"] = [results_url, totals_url]
-    print("Google-discovered PrimeCaptain supplied " + str(len(fresh)) + " verified venue T20I scorecards; exact-ground sample now " + str(len(ordered)) + "/10; same-ground last five verified=" + str(data["same_ground_last_5"]["verified"]))
+    print("Google-discovered " + source_name + " supplied " + str(len(fresh)) + " verified venue scorecards; exact-ground sample now " + str(len(ordered)) + "/10; same-ground last five verified=" + str(data["same_ground_last_5"]["verified"]))
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
