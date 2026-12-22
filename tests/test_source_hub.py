@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from source_hub import build_hub, query_hub
+from source_hub import build_hub, query_hub, is_completed_match_before_target
 from unittest.mock import patch
 import fetch_opencricket_profiles as opencricket
 import fetch_official_league_sources as official_leagues
@@ -40,6 +40,23 @@ class CentralSourceHubTests(unittest.TestCase):
                 }],
             }],
         }
+
+    def test_completed_match_filter_excludes_future_scheduled_and_incomplete_rows(self):
+        target = "2026-12-24"
+        completed = {"date": "2026-12-01", "teams": "A vs B", "score": "160/5 vs 155/8", "result": "A won by 5 runs"}
+        future = dict(completed, date=target)
+        scheduled = {"date": "2026-12-20", "teams": "A vs B", "score": "", "result": ""}
+        incomplete = dict(completed, result="")
+        self.assertTrue(is_completed_match_before_target(completed, target))
+        self.assertFalse(is_completed_match_before_target(future, target))
+        self.assertFalse(is_completed_match_before_target(scheduled, target))
+        self.assertFalse(is_completed_match_before_target(incomplete, target))
+        self.assertFalse(is_completed_match_before_target(completed, "bad-date"))
+
+    def test_redirect_destination_must_remain_on_approved_official_domain(self):
+        from verify_official_board_xi import valid_official_url
+        self.assertTrue(valid_official_url("https://www.bcci.tv/articles/example"))
+        self.assertFalse(valid_official_url("https://attacker.example/redirected-page"))
 
     def test_workbook_xi_validation_requires_exact_fixture_and_distinct_eleven_names(self):
         from build_report import verified_xi_names
