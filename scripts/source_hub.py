@@ -8,6 +8,7 @@ query interface so any report section can reuse records from any source.
 import hashlib
 import json
 import re
+from urllib.parse import urlsplit
 from collections import defaultdict
 from pathlib import Path
 
@@ -63,35 +64,49 @@ def _record_id(record_type, key):
 def _source_url(record):
     return str(record.get("source_url") or record.get("source") or "").strip()
 
+
+def _source_entries(record):
+    """Preserve every provider URL collected for a record, not only its primary URL."""
+    entries = []
+    raw_sources = record.get("sources") or []
+    if isinstance(raw_sources, (str, dict)):
+        raw_sources = [raw_sources]
+    for source in raw_sources:
+        if isinstance(source, dict):
+            url = str(source.get("url") or source.get("source_url") or "").strip()
+            provider = str(source.get("provider") or "").strip()
+        else:
+            url = str(source or "").strip()
+            provider = ""
+        if url:
+            entries.append({"provider": provider or _infer_provider(url), "url": url})
+    primary = _source_url(record)
+    if primary:
+        entry = {"provider": _infer_provider(primary), "url": primary}
+        if entry not in entries:
+            entries.append(entry)
+    return entries
+
+
 def _infer_provider(url):
-    host = re.sub(r"^https?://", "", url.casefold()).split("/")[0].split(":")[0]
+    try:
+        host = (urlsplit(str(url)).hostname or "").casefold().rstrip(".")
+    except ValueError:
+        return "other"
     mapping = (
-        ("cricsheet.org", "cricsheet"),
-        ("espncricinfo.com", "espncricinfo"),
-        ("cricbuzz.com", "cricbuzz"),
-        ("cricket.com.au", "cricket_australia"),
-        ("bigballsdata", "bigballsdata"),
-        ("fenstats.in", "fenstats"),
-        ("tigzig", "tigzig"),
-        ("google.", "google_discovered"),
-        ("icc-cricket.com", "icc"),
-        ("bcci.tv", "bcci"),
-        ("ecb.co.uk", "ecb"),
-        ("pcb.com.pk", "pcb"),
-        ("cricket.co.za", "csa"),
-        ("nzc.nz", "nzc"),
-        ("windiescricket.com", "cwi"),
-        ("tigercricket.com.bd", "bcb"),
-        ("srilankacricket.lk", "slc"),
-        ("cricket.af", "acb"),
-        ("cricketireland.ie", "cricket_ireland"),
-        ("howstat.com", "howstat"),
-        ("cricketarchive.com", "cricketarchive"),
-        ("sportradar.com", "sportradar"),
-        ("cricketapi.com", "roanuz"),
-        ("api-sports.io", "api_sports"),
+        ("cricsheet.org", "cricsheet"), ("espncricinfo.com", "espncricinfo"),
+        ("cricbuzz.com", "cricbuzz"), ("cricket.com.au", "cricket_australia"),
+        ("bigballsdata.com", "bigballsdata"), ("fenstats.in", "fenstats"),
+        ("tigzig.com", "tigzig"), ("google.com", "google_discovered"),
+        ("icc-cricket.com", "icc"), ("bcci.tv", "bcci"), ("ecb.co.uk", "ecb"),
+        ("pcb.com.pk", "pcb"), ("cricket.co.za", "csa"), ("nzc.nz", "nzc"),
+        ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
+        ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
+        ("cricketireland.ie", "cricket_ireland"), ("howstat.com", "howstat"),
+        ("cricketarchive.com", "cricketarchive"), ("sportradar.com", "sportradar"),
+        ("cricketapi.com", "roanuz"), ("api-sports.io", "api_sports"),
     )
-    return next((name for token, name in mapping if token in host), "other")
+    return next((name for domain, name in mapping if host == domain or host.endswith("." + domain)), "other")
 
 def _match_key(record):
     teams = sorted(_norm(x) for x in re.split(r"\s+vs\.?\s+", str(record.get("teams") or "")) if _norm(x))
@@ -127,12 +142,9 @@ def build_hub(data):
         if not isinstance(record, dict):
             return
         item = dict(record)
-        url = _source_url(item)
-        provider = _infer_provider(url)
-        if url:
-            sources = [{"provider": provider, "url": url}]
-        else:
-            sources = []
+        sources = _source_entries(item)
+        providers = sorted({source["provider"] for source in sources if source.get("provider")})
+        has_https_source = any(str(source.get("url") or "").startswith("https://") for source in sources)
         if record_type == "team_form":
             key = ("team_form", str(item.get("date") or ""), _norm(item.get("team")), _norm(item.get("opponent")))
         elif record_type in ("match", "player_appearance"):
@@ -154,10 +166,10 @@ def build_hub(data):
                 "record_type": record_type,
                 "data": item,
                 "sources": sources,
-                "source_providers": [provider] if url else [],
+                "source_providers": providers,
                 "sections": [section],
                 "player": entity,
-                "verification_status": str(item.get("verification_status") or ("source_present" if url.startswith("https://") else "unverified")),
+                "verification_status": str(item.get("verification_status") or ("source_present" if has_https_source else "unverified")),
             }
         else:
             current = records[rid]
@@ -165,8 +177,9 @@ def build_hub(data):
             for source in sources:
                 if source not in current["sources"]:
                     current["sources"].append(source)
-            if provider not in current["source_providers"]:
-                current["source_providers"].append(provider)
+            for provider in providers:
+                if provider not in current["source_providers"]:
+                    current["source_providers"].append(provider)
             if section not in current["sections"]:
                 current["sections"].append(section)
         if rid not in section_index[section]:
