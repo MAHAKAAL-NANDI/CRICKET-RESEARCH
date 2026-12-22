@@ -180,7 +180,7 @@ def main():
             and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
         for team in data.get("teams",[])[:2] for p in team.get("players",[])
     )
-    if data.get("cricket_australia_player_history_version")==2 and last_key==target_key and last_check and not history_gaps:
+    if data.get("cricket_australia_player_history_version")==2 and last_key==target_key and last_check:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)

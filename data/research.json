@@ -6572,7 +6572,7 @@
   "cricsheet_archives_checked": 1,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "team_last_5_checked_at": "2026-12-22T13:29:29.173211+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-22T13:31:06.577384+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-22T14:09:06Z",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-22",
   "sections_refresh_source": {
@@ -6599,5 +6599,7 @@
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
   "bigballsdata_player_history_checked_at": "2026-12-22T13:31:06.899464+00:00",
-  "venue_last_10_checked_at": "2026-12-22T14:12:37.419Z"
+  "venue_last_10_checked_at": "2026-12-22T14:12:37.419Z",
+  "cricket_australia_player_history_fixtures_checked": 201,
+  "cricket_australia_player_history_scorecards_failed": 0
 }

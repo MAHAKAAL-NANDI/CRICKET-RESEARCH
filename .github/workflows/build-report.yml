@@ -56,7 +56,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nandi-cricket-report-builder
+  group: nandi-cricket-report-builder-v2
   cancel-in-progress: false
 
 jobs:
@@ -205,6 +205,8 @@ jobs:
           fi
       - name: Supplement player histories from official Cricket Australia scorecards
         if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 2
+        continue-on-error: true
         run: |
           if ! python scripts/fetch_cricket_australia_histories.py; then
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
