@@ -226,7 +226,7 @@ def ground():
 # Player table panels at right side
 RX,RW=20,1112
 def players(team,x,y,h,headcolor):
-    bar(x,y,RW,38,f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
+    bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
     yy=y+42; namew=250; typew=62; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,28,"PLAYER",NAVY,15,True,WHITE);cell(x+4+namew,yy,typew,28,"TYPE",NAVY,13,True,WHITE)
     for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),NAVY,15,True,WHITE)
