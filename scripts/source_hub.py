@@ -58,9 +58,6 @@ def _infer_provider(url):
     return next((name for token, name in mapping if token in host), "other")
 
 def _match_key(record):
-    match_id = str(record.get("match_id") or record.get("id") or "").strip()
-    if match_id:
-        return ("id", match_id)
     teams = sorted(_norm(x) for x in re.split(r"\s+vs\.?\s+", str(record.get("teams") or "")) if _norm(x))
     scores = []
     for part in re.split(r"\s+vs\.?\s+", str(record.get("score") or ""), flags=re.I):
@@ -70,6 +67,9 @@ def _match_key(record):
     date = str(record.get("date") or "")
     if date and len(teams) == 2 and len(scores) == 2:
         return ("scorecard", date, tuple(teams), tuple(sorted(scores)))
+    match_id = str(record.get("match_id") or record.get("id") or "").strip()
+    if match_id:
+        return ("id", match_id)
     # Keep weakly identified records distinct rather than accidentally merging.
     return ("record", date, _norm(record.get("teams")), _norm(record.get("opponent")), _norm(record.get("venue")), _source_url(record))
 
@@ -100,7 +100,13 @@ def build_hub(data):
         if record_type in ("match", "player_appearance"):
             key = _match_key(item)
             if record_type == "player_appearance":
-                key = key + ("player", _norm(entity or item.get("player") or item.get("player_name")))
+                player_key = _norm(entity or item.get("player") or item.get("player_name"))
+                date_key = str(item.get("date") or "")
+                opponent_key = _norm(item.get("opponent"))
+                if date_key and opponent_key:
+                    key = ("appearance", date_key, opponent_key, player_key)
+                else:
+                    key = key + ("player", player_key)
         else:
             key = (record_type, _json_key(item))
         rid = _record_id(record_type, key)
