@@ -434,11 +434,11 @@
   "image_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "final_xi",
-    "sent_at": "2026-12-22T11:57:36.030109+00:00",
+    "sent_at": "2026-12-22T12:11:05.501001+00:00",
     "status": "telegram_confirmed",
     "telegram_message_id": 83,
-    "payload_sha256": "4062fca3cdd1e30a4357c09230bda9531b479c9ffc00b60a9de66847e75dec87",
-    "workflow_run_id": "51051053862"
+    "payload_sha256": "e9f990d8c0ee6d8529a586055095f984bd7885b8d21be0f57ad53ae5be4fb6b4",
+    "workflow_run_id": "51053234142"
   },
   "alert_refresh_requested_at": "2026-12-22T09:26:45+00:00",
   "bigballsdata_player_history_unavailable_scorecards": 0,
