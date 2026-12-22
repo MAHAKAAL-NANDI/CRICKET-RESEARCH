@@ -9,6 +9,7 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
+from source_hub import query_hub
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "research.json"
@@ -99,6 +100,16 @@ def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    hub_path = ROOT / "output" / "source_hub.json"
+    hub = json.loads(hub_path.read_text(encoding="utf-8")) if hub_path.is_file() else None
+
+    def shared_rows(section, record_type="match"):
+        if not hub:
+            return []
+        return [item.get("data", {}) for item in query_hub(
+            hub, record_types=[record_type], sections=[section]
+        )]
+
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
     live_state = data.get("live_state", {})
@@ -236,7 +247,9 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                matches = unique_recent_matches(p.get("recent_matches", []))[:10]
+                shared_history = query_hub(hub, record_types=["player_appearance"], player=p.get("name")) if hub else []
+                history_rows = [item.get("data", {}) for item in shared_history] if shared_history else p.get("recent_matches", [])
+                matches = unique_recent_matches(history_rows)[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
                     ws.cell(subrow, base+1, label)
@@ -257,7 +270,9 @@ def main():
         ws.cell(row, j, h)
     style_range(ws, row, row, 1, 8, header_rows=(row,))
     header_row = row
-    for i, item in enumerate(data.get("venue_last_10_matches", [])[:10], 1):
+    venue_rows = shared_rows("venue_last_10_matches") or data.get("venue_last_10_matches", [])
+    venue_rows = sorted(venue_rows, key=lambda item: str(item.get("date") or ""), reverse=True)
+    for i, item in enumerate(venue_rows[:10], 1):
         row += 1
         vals = [i, item.get("date"), item.get("teams"), item.get("score"), item.get("competition"), item.get("result"), item.get("format"), item.get("source"), item.get("venue")]
         for j, v in enumerate(vals, 1):
@@ -319,13 +334,18 @@ def main():
         add_result_table(
             f"{team_name.upper()} — LAST 5 COMPLETED MATCHES",
             ["Date", "Opponent", "Team score", "Opponent score", "Result", "Source"],
-            data.get("team_last_5", {}).get(team_name, []),
+            sorted(
+                [item for item in (shared_rows("team_last_5") or data.get("team_last_5", {}).get(team_name, []))
+                 if not item.get("team") or item.get("team") == team_name],
+                key=lambda item: str(item.get("date") or ""), reverse=True
+            ),
             ["date", "opponent", "score", "opponent_score", "result", "source"],
         )
     add_result_table(
         "HEAD-TO-HEAD — LAST 5 MEETINGS",
         ["Date", "Teams", "Score", "Result", "Venue", "Source"],
-        data.get("h2h_last_5", []),
+        sorted(shared_rows("h2h_last_5") or data.get("h2h_last_5", []),
+               key=lambda item: str(item.get("date") or ""), reverse=True),
         ["date", "teams", "score", "result", "venue", "source"],
     )
 
