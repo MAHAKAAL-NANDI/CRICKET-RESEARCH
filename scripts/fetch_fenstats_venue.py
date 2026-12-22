@@ -71,9 +71,24 @@ def innings_runs(item):
         if m: values.append(int(m.group(1)))
     return tuple(sorted(values)) if len(values)==2 else None
 
+def innings_within_t20_limit(score):
+    """Reject a scorecard if either innings exceeded 20.0 overs (120 legal balls)."""
+    parts=str(score or "").split(" vs ")
+    if len(parts)!=2:
+        return False
+    for part in parts:
+        match=re.search(r"\((\d+)\.(\d)\)",part)
+        if not match:
+            return False
+        legal_balls=int(match.group(1))*6+int(match.group(2))
+        if legal_balls>120:
+            return False
+    return True
+
 def apply_filtered_rows(data, venue, fresh_records):
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
-    filtered=[item for item in merged if is_mens_exact_ground_t20(item,venue)]
+    filtered=[item for item in merged if is_mens_exact_ground_t20(item,venue)
+              and innings_within_t20_limit(item.get("score"))]
     # Deduplicate by match date and innings runs (order-independent), retaining first source row.
     unique={}
     for item in filtered:
@@ -94,7 +109,7 @@ def apply_filtered_rows(data, venue, fresh_records):
 def save(data,status):
     data["fenstats_venue_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["fenstats_venue_status"]=status
-    data["fenstats_venue_version"]=4
+    data["fenstats_venue_version"]=5
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
 def main():
@@ -114,7 +129,9 @@ def main():
         with urllib.request.urlopen(req,timeout=60) as response:
             html=response.read().decode("utf-8","replace")
         parser=Tables(); parser.feed(html)
-        for table in parser.tables:
+        # FenStats page table zero is the T20 scorecard table. Do not inspect
+        # later Test/ODI tables: format labels in their rows may be absent.
+        for table in parser.tables[:1]:
             if not table: continue
             header=[re.sub(r"[^a-z0-9]+"," ",x.casefold()).strip() for x in table[0]]
             if not (any(x=="date" for x in header) and any(x=="match" for x in header)
