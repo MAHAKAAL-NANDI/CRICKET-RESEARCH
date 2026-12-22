@@ -207,14 +207,23 @@ def main():
     from update_dismissals import apply_dismissals
 
     research["target_match"] = match
+    previous_dismissals = sorted(
+        str(name).casefold() for name in (research.get("live_state") or {}).get("dismissed_players", [])
+    )
     newly_out = apply_dismissals(research, normalized)
     bind_live_snapshot(research, args.match_id)
-    if newly_out:
-        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    current_dismissals = sorted(
+        str(name).casefold() for name in research.get("live_state", {}).get("dismissed_players", [])
+    )
+    snapshot_changed = previous_dismissals != current_dismissals
+    # Persist both new wickets and corrections/restorations from a complete snapshot.
+    if snapshot_changed:
+        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as output:
-            output.write("newly_out=" + json.dumps(newly_out, ensure_ascii=False) + "\n")
+            output.write("newly_out=" + json.dumps(newly_out, ensure_ascii=False) + "\\n")
+            output.write("snapshot_changed=" + ("true" if snapshot_changed else "false") + "\\n")
     print(json.dumps({
         "provider": "Cricbuzz unofficial public endpoints",
         "match_id": args.match_id,

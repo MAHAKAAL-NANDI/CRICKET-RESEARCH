@@ -128,7 +128,7 @@ jobs:
 
   refresh-existing-telegram-page:
     needs: poll-dismissals
-    if: needs.poll-dismissals.outputs.newly_out != '' && needs.poll-dismissals.outputs.newly_out != '[]'
+    if: needs.poll-dismissals.outputs.snapshot_changed == 'true'
     uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@main
     with:
       live_refresh: true
