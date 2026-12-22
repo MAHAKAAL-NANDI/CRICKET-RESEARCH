@@ -186,7 +186,7 @@ def main():
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
             if datetime.now(timezone.utc)-checked < timedelta(hours=6):
                 annotate_coverage(data,last_check)
-                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
                 print("Cricket Australia player scorecards are complete; six-hour retry cooldown applies.")
                 return 0
         except ValueError:
