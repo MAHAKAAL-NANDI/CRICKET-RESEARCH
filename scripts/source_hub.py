@@ -224,6 +224,8 @@ def build_hub(data):
                     "opencricket_matches": (player.get("opencricket_profile") or {}).get("matches"),
                     "opencricket_source": (player.get("opencricket_profile") or {}).get("source_url"),
                     "opencricket_sources": (player.get("opencricket_profile") or {}).get("sources") or [],
+                    "source_url": (player.get("opencricket_profile") or {}).get("source_url"),
+                    "sources": (player.get("opencricket_profile") or {}).get("sources") or [],
                 }, "player_profiles", player_name)
 
     published = data.get("published_squads") or {}
