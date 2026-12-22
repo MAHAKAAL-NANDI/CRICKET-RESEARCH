@@ -104,6 +104,9 @@ def main():
         with urllib.request.urlopen(request, timeout=30) as response:
             if response.status != 200:
                 raise RuntimeError("HTTP " + str(response.status))
+            final_url = response.geturl()
+            if not valid_official_url(final_url):
+                raise RuntimeError("Redirect left the approved official-board host allowlist")
             page = response.read().decode("utf-8", "replace")
     except Exception as exc:
         print("Official ICC/board page fetch unavailable; XI remains unconfirmed: " + str(exc), file=sys.stderr)
