@@ -71,6 +71,26 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
 
+    def test_official_xi_verifier_accepts_all_registered_board_domains(self):
+        from verify_official_board_xi import valid_official_url
+        for url in (
+            "https://www.icc-cricket.com/news/example",
+            "https://www.bcci.tv/articles/example",
+            "https://www.ecb.co.uk/news/example",
+            "https://www.pcb.com.pk/news/example",
+            "https://cricket.co.za/news/example",
+            "https://www.nzc.nz/news/example",
+            "https://www.windiescricket.com/news/example",
+            "https://www.tigercricket.com.bd/news/example",
+            "https://srilankacricket.lk/news/example",
+            "https://cricket.af/news/example",
+            "https://www.cricketireland.ie/news/example",
+        ):
+            with self.subTest(url=url):
+                self.assertTrue(valid_official_url(url))
+        self.assertFalse(valid_official_url("https://notbcci.tv.example.com/fake"))
+        self.assertFalse(valid_official_url("http://www.bcci.tv/insecure"))
+
     def test_hub_does_not_mutate_legacy_section_payloads(self):
         data = self.sample()
         before = repr(data)
