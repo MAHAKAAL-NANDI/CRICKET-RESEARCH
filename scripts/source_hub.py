@@ -26,7 +26,7 @@ SOURCE_REGISTRY = {
     "espncricinfo": {"url": "https://www.espncricinfo.com/", "record_types": ["match", "player_appearance", "player_profile"], "integration": "active"},
     "cricbuzz": {"url": "https://www.cricbuzz.com/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
     "cricket_australia": {"url": "https://www.cricket.com.au/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
-    "bbl": {"url": "https://www.bigbash.com.au/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
+    "bbl": {"url": "https://www.cricket.com.au/matches/series/CA%3A4691/kfc-big-bash-league-2026-27", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
     "bpl": {"url": "https://www.bplt20.com.bd/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
     "sa20": {"url": "https://www.sa20.co.za/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
     "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"], "integration": "active"},
