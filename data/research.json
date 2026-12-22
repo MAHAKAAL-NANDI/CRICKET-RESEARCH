@@ -5984,14 +5984,17 @@
   },
   "live_state": {
     "dismissed_players": [
+      "Chamindu Wickramasinghe",
       "Dasun Shanaka",
       "Janith Liyanage",
       "Kamindu Mendis",
       "Kusal Mendis",
       "Lahiru Udara",
-      "Pathum Nissanka"
+      "Pathum Nissanka",
+      "Tharindu Ratnayake",
+      "Vaibhav Sooryavanshi"
     ],
-    "last_updated": "2026-12-22T14:55:37.406129+00:00",
+    "last_updated": "2026-12-22T15:39:32.795662+00:00",
     "source": "Cricbuzz public match-centre scorecard 151646",
     "match_id": "151646",
     "match_status": "live"
