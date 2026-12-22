@@ -3,10 +3,10 @@
 The collectors remain responsible for fetching and parsing providers. Existing collectors write their normal section payloads to `data/research.json`; the shared hub indexes those records in one place after collection. `SOURCE_REGISTRY` also catalogs additional first-party boards and specialist data services for future adapters. A catalogue entry is not proof that a provider is currently fetched.
 
 ## Official franchise-league sources
-- BBL: https://www.bigbash.com.au/ is catalogued as the official Big Bash League source for fixtures, teams, match information and player content.
+- BBL: https://www.cricket.com.au/matches/series/CA%3A4691/kfc-big-bash-league-2026-27 is Cricket Australia's official BBL series page. The fixture collector parses its rendered match cards and follows the official Match Centre URL; this supplies fixture metadata only, not a scorecard, squad or XI.
 - BPL: https://www.bplt20.com.bd/ is catalogued as the official Bangladesh Premier League source for fixtures, teams, match centre and player content.
 - SA20: https://www.sa20.co.za/ is catalogued as the official Betway SA20 source for fixtures, teams, league announcements and player content.
-- All three are first-party league candidates, not yet automatic collectors. The official XI verifier accepts their HTTPS domains, but a playing XI is confirmed only when the exact fixture page visibly contains all 22 names and a fixture-specific announcement timestamp is supplied. Board/team sources remain useful as independent corroboration.
+- BBL fixture-card extraction and SA20 structured fixture extraction are wired into the refresh. BPL remains a first-party candidate whose current page may be unavailable (bandwidth-limit response); the collector records no data when it cannot verify a fixture. These adapters do not yet supply full scorecards, squads, player histories or confirmed XIs. The official XI verifier accepts the league domains, but a playing XI is confirmed only when the exact fixture page visibly contains all 22 names and a fixture-specific announcement timestamp is supplied. Board/team sources remain useful as independent corroboration.
 
 ## Pipeline
 
