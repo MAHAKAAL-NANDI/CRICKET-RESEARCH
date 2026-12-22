@@ -67,6 +67,15 @@ def valid_timestamp(value):
 def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
+
+def visible_name_match(visible_text, player_name):
+    """Match a complete normalized name, not a substring of another name."""
+    text = re.sub(r"[^a-z0-9]+", " ", str(visible_text or "").casefold()).strip()
+    name = re.sub(r"[^a-z0-9]+", " ", str(player_name or "").casefold()).strip()
+    if not name:
+        return False
+    return re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", text) is not None
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -101,8 +110,8 @@ def main():
         return 0
     parser = VisibleText()
     parser.feed(page)
-    text = norm(" ".join(parser.parts))
-    absent = [name for team in expected for name in teams[team] if norm(name) not in text]
+    text = " ".join(parser.parts)
+    absent = [name for team in expected for name in teams[team] if not visible_name_match(text, name)]
     if absent:
         print("Official page did not visibly verify all 22 candidate names; XI remains unconfirmed. Missing names: " + ", ".join(absent[:8]))
         return 0
