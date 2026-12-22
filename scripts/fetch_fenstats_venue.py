@@ -55,8 +55,8 @@ def parse_date(value):
 def is_mens_exact_ground_t20(item, venue):
     fmt=str(item.get("format") or "").strip().upper()
     row_venue=" ".join(str(item.get("venue") or "").casefold().split())
-    wanted=" ".join(str(venue or "").casefold().split())
-    if fmt not in ALLOWED_FORMATS or "sydney cricket ground" not in row_venue:
+    target_ground=" ".join(str(venue or "").split(",")[0].casefold().split())
+    if fmt not in ALLOWED_FORMATS or not target_ground or target_ground not in row_venue:
         return False
     # Exclude women's records using available fixture/competition metadata.
     text=" ".join(str(item.get(k) or "") for k in ("teams","competition","match","gender")).casefold()
@@ -69,12 +69,12 @@ def innings_runs(item):
     for part in str(item.get("score") or "").split(" vs "):
         m=re.match(r"\s*(\d+)",part)
         if m: values.append(int(m.group(1)))
-    return tuple(values) if len(values)==2 else None
+    return tuple(sorted(values)) if len(values)==2 else None
 
 def apply_filtered_rows(data, venue, fresh_records):
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
     filtered=[item for item in merged if is_mens_exact_ground_t20(item,venue)]
-    # Deduplicate by match date and ordered innings runs, retaining first source row.
+    # Deduplicate by match date and innings runs (order-independent), retaining first source row.
     unique={}
     for item in filtered:
         runs=innings_runs(item)
