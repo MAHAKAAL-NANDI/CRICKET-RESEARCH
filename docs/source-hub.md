@@ -1,6 +1,6 @@
 # Central cricket source hub
 
-The collectors remain responsible for fetching and parsing their providers. They write their normal section payloads to `data/research.json`; the shared hub indexes those records in one place after collection.
+The collectors remain responsible for fetching and parsing providers. Existing collectors write their normal section payloads to `data/research.json`; the shared hub indexes those records in one place after collection. `SOURCE_REGISTRY` also catalogs additional first-party boards and specialist data services for future adapters. A catalogue entry is not proof that a provider is currently fetched.
 
 ## Pipeline
 
@@ -35,4 +35,7 @@ Filters can be combined. Omitting `sections` means the query is not restricted t
 - Player appearances are keyed by date + opponent + player when those fields exist.
 - Records without an HTTPS source are retained as candidates but labelled `unverified`; the hub does not upgrade them to verified facts.
 - Existing report fields remain intact for backward compatibility. The hub is transient in the workflow runner and is not copied into the persistent research database, artifacts, or archives. This preserves the existing match-retention/cleanup policy. It does not change report layout, section order, or XI policy.
-- Add new providers to `SOURCE_REGISTRY` and `_infer_provider`; their records then enter the same shared index.
+- Providers marked `integration: active` have collectors in this repository. `active_discovery_only` means search-assisted discovery, not a direct data feed. Providers marked `candidate` are catalogued but are not automatically fetched until an adapter is implemented and tested.
+- First-party board sites (ICC, BCCI, ECB, PCB, CSA, NZC, CWI, BCB, SLC, ACB and Cricket Ireland) are preferred for official squads and playing XIs. A verified XI still requires the exact fixture, a first-party source URL and announcement time.
+- Howstat and CricketArchive are candidate statistical archives; CricketArchive may require licensed access. Sportradar, Roanuz Cricket API and API-Sports are candidate commercial feeds and may require paid credentials. No paid service is activated by this catalogue.
+- Add a provider host mapping to `_infer_provider` and a tested collector adapter before treating a candidate as a live source.
