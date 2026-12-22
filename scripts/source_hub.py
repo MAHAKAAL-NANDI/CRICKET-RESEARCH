@@ -128,13 +128,15 @@ def _infer_provider(url):
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
         ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
         ("cricketireland.ie", "cricket_ireland"), ("kncb.nl", "kncb"), ("hkcricket.org", "cricket_hong_kong"), ("cricketnepal.org.np", "cricket_nepal"), ("cricketmalaysia.com", "cricket_malaysia"), ("cricketnamibia.com", "cricket_namibia"), ("cricketscotland.com", "cricket_scotland"), ("emiratescricket.com", "emirates_cricket"), ("usacricket.org", "usa_cricket"), ("ugandacricket.com", "uganda_cricket"), ("opencricketapi.com", "opencricket"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
-        ("cricmetric.com", "cricmetric"), ("cricket.com", "cricket_com"), ("wisden.com", "wisden"), ("bbc.com", "bbc_sport_cricket"), ("skysports.com", "sky_sports_cricket"), ("icc.tv", "icc_tv"), ("youtube.com", "cricket_channel"),
+        ("cricmetric.com", "cricmetric"), ("cricket.com", "cricket_com"), ("wisden.com", "wisden"), ("bbc.com", "bbc_sport_cricket"), ("skysports.com", "sky_sports_cricket"), ("icc.tv", "icc_tv"),
         ("cricketarchive.com", "cricketarchive"), ("cricketdatabase.com", "cricket_database"), ("cricketwise.org", "cricketwise"), ("sportradar.com", "sportradar"),
         ("cricketapi.com", "roanuz"), ("api-sports.io", "api_sports"),
     )
     path = (urlsplit(str(url)).path or "").casefold()
     if host == "github.com" and path.startswith("/patilamay/cricstats"):
         return "cricstats"
+    if host in ("youtube.com", "www.youtube.com") and path.startswith("/@Cricket"):
+        return "cricket_channel"
     return next((name for domain, name in mapping if host == domain or host.endswith("." + domain)), "other")
 
 def _match_key(record):
