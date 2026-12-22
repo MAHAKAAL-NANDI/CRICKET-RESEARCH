@@ -6128,11 +6128,18 @@
   "xi_last_checked_at": "2026-12-22T08:58:09.368Z",
   "live_state": {
     "dismissed_players": [
+      "Ben Manenti",
+      "Harry Dixon",
+      "Jake Fraser-McGurk",
+      "Jonny Bairstow",
       "Josh Brown",
-      "Jake Fraser-McGurk"
+      "Matt Hennig",
+      "Michael Bracewell",
+      "Sam Elliott",
+      "Will Sutherland"
     ],
-    "last_updated": "2026-12-22T09:22:00+00:00",
-    "source": "Live match-thread scorecard corroboration: Melbourne Renegades 177/2 at 13.2 overs; wickets confirmed for Josh Brown and Jake Fraser-McGurk",
+    "last_updated": "2026-12-22T10:00:48.352515+00:00",
+    "source": "Cricbuzz public match-centre scorecard 167490",
     "match_id": "167490",
     "match_status": "live",
     "correction_note": "Replaced contradictory four-name Cricbuzz snapshot with the two dismissals supported by the live innings wicket total and match-thread wicket entries."
