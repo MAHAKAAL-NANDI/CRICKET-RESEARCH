@@ -43,7 +43,7 @@
   "cricsheet_history_version": 15,
   "bigballsdata_player_history_attempted_at": "2026-12-22T05:38:52.333200+00:00",
   "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "team_last_5_checked_at": "2026-12-22T07:09:05.944176+00:00",
+  "team_last_5_checked_at": "2026-12-22T08:12:13.450334+00:00",
   "cricket_australia_player_history_version": 2,
   "selected_fixture": {
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
@@ -76,7 +76,7 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "fenstats_venue_checked_at": "2026-12-22T07:10:18.381683+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T08:12:16.602933+00:00",
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
     "Gulf Giants": 5
@@ -86,7 +86,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T07:08:38.353129+00:00",
+    "checked_at": "2026-12-22T08:11:39.930996+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
@@ -242,7 +242,7 @@
   ],
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T07:10:22.790166+00:00"
+    "refreshed_at": "2026-12-22T08:12:20.521137+00:00"
   },
   "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
   "last_completed_fixture_cleanup": {
@@ -258,7 +258,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T07:08:38.353129+00:00",
+    "checked_at": "2026-12-22T08:11:39.930996+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "bigballsdata_player_history_series": "Big Bash League",
@@ -3786,7 +3786,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T07:08:38.353129+00:00"
+      "squad_checked_at": "2026-12-22T08:11:39.930996+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -7862,7 +7862,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T07:08:38.353129+00:00"
+      "squad_checked_at": "2026-12-22T08:11:39.930996+00:00"
     }
   ],
   "h2h_last_5": [
