@@ -239,7 +239,7 @@ jobs:
         id: squad_preview
         if: steps.readiness.outputs.ready != 'true'
         env:
-          ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh }}
+          ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh || github.event.inputs.live_refresh || contains(github.event.head_commit.message, '[refresh-live]') }}
         run: |
           if python scripts/validate_squad_preview.py; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
