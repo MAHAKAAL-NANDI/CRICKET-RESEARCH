@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match
+from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm
 from fetch_fenstats_venue import apply_filtered_rows, innings_within_t20_limit
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
@@ -74,9 +74,12 @@ class ResearchDedupTests(unittest.TestCase):
             {"team":"Sydney Thunder","overs":[{"over":0,"deliveries":[{"runs":{"total":3},"extras":{},"wickets":[]} for _ in range(6)]}]},
         ]}
         self.assertIsNotNone(parse_ground_match(payload,"match.json","archive","2026-12-22","Sydney Cricket Ground"))
+        self.assertIsNotNone(parse_ground_match(payload,"match.json","archive","2026-12-22","SCG"))
+        self.assertEqual(ground_norm("SCG"),ground_norm("Sydney Cricket Ground, Sydney"))
+        self.assertIsNone(parse_ground_match(payload,"match.json","archive","2026-12-22","Sydney Showground"))
         for match_type,gender in (("Test","male"),("ODI","male"),("T20","female")):
             rejected={"info":dict(base_info,match_type=match_type,gender=gender),"innings":payload["innings"]}
-            self.assertIsNone(parse_ground_match(rejected,"match.json","archive","2026-12-22","SCG"))
+            self.assertIsNone(parse_ground_match(rejected,"match.json","archive","2026-12-22","Sydney Cricket Ground"))
 
     def test_player_history_collapses_same_date_opponent_and_merges_missing_stats(self):
         records=[

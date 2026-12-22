@@ -40,6 +40,17 @@ def norm(value):
     value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", value.casefold().strip())
     return " ".join(value.split())
 
+def ground_norm(value):
+    """Normalize common short names and city-qualified names for grounds."""
+    key = " ".join(re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).split())
+    aliases = {
+        "scg": "sydney cricket ground",
+        "sydney cricket ground sydney": "sydney cricket ground",
+        "sydney cricket ground sydney australia": "sydney cricket ground",
+    }
+    return aliases.get(key, key)
+
+
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
 def is_target_gender(info):
@@ -290,8 +301,8 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     if not date or date >= target_date:
         return None
     venue = str(info.get("venue") or "")
-    target_venue_key=norm(target_venue)
-    venue_key=norm(venue)
+    target_venue_key=ground_norm(target_venue)
+    venue_key=ground_norm(venue)
     if not target_venue_key or (target_venue_key not in venue_key and venue_key not in target_venue_key):
         return None
     if not is_target_format(info):
@@ -458,7 +469,7 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = data.get("cricsheet_history_version") == 12 and data.get("cricsheet_history_target_key") == target_key
+    same_version = data.get("cricsheet_history_version") == 13 and data.get("cricsheet_history_target_key") == target_key
     if same_version and last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
@@ -536,8 +547,10 @@ def main():
         key = (str(item.get("match_id") or ""), str(item.get("date") or ""), str(item.get("teams") or ""))
         venue_map[key] = item
     merged_venue = sorted(venue_map.values(), key=lambda x: x.get("date") or "", reverse=True)
-    if len(merged_venue) >= 10:
-        data["venue_last_10_matches"] = merged_venue[:10]
+    # Persist every verified partial addition. The readiness validator still
+    # enforces ten unique rows; withholding partial data caused useful records
+    # to disappear while the archive/source gap was being repaired.
+    data["venue_last_10_matches"] = merged_venue[:10]
     if len(ground_found) >= 5:
         teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
         by_team = {}
@@ -563,7 +576,7 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 12
+    data["cricsheet_history_version"] = 13
     data["cricsheet_history_target_key"] = target_key
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
