@@ -91,7 +91,7 @@ jobs:
           fi
       - name: Verify candidate XI against official ICC or board page
         run: python scripts/verify_official_board_xi.py
-      - name: Poll match-centre for toss-confirmed playing XI
+      - name: Poll Cricbuzz live scorecard for confirmed playing XI
         id: playing_xi
         env:
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
