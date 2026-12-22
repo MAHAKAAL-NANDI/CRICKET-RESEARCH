@@ -227,7 +227,7 @@ jobs:
       - name: Verify official XI and player research completeness
         id: readiness
         env:
-          ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh }}
+          ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh || contains(github.event.head_commit.message, '[refresh-live]') }}
         run: |
           if python scripts/validate_research_ready.py; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -269,7 +269,7 @@ jobs:
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
-          LIVE_REFRESH: ${{ inputs.live_refresh || github.event.inputs.live_refresh }}
+          LIVE_REFRESH: ${{ inputs.live_refresh || github.event.inputs.live_refresh || contains(github.event.head_commit.message, '[refresh-live]') }}
         run: |
           python - <<'PY'
           import json, os, re
