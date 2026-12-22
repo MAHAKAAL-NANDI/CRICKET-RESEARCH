@@ -24,6 +24,11 @@ class BigBallsDataHistoryTests(unittest.TestCase):
             "venue": "Sydney Cricket Ground",
         }
 
+    def test_maps_international_tour_to_format_series(self):
+        self.assertEqual(MODULE.competition_series("Sri Lanka in India 2026/27 — 1st T20I"), "T20I Cricket")
+        self.assertEqual(MODULE.competition_series("India tour of Australia — 3rd ODI"), "ODI Cricket")
+        self.assertEqual(MODULE.competition_series("England v India Test series"), "Test Cricket")
+
     def test_maps_bbl_competition(self):
         self.assertEqual(MODULE.competition_series("KFC BBL|16, Match 9"), "Big Bash League")
 
