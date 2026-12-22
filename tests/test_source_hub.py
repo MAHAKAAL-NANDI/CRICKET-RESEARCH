@@ -73,6 +73,7 @@ class CentralSourceHubTests(unittest.TestCase):
             {"date": "2026-12-01", "venue": "Other Ground", "result": "A won by 5 runs"},
             {"date": "2026-12-20", "venue": "Ground X", "result": "Scheduled"},
         ]
+        rows = [dict(r, teams="A vs B", score="160/5 vs 155/8") for r in rows]
         filtered = [r for r in rows
                     if is_completed_match_before_target(r, target)
                     and venue_key in " ".join(str(r.get("venue") or "").casefold().split())]
