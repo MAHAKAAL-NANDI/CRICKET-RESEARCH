@@ -30,7 +30,7 @@ Filters can be combined. Omitting `sections` means the query is not restricted t
 
 ## Provenance and safety
 
-- Every source URL is retained; multiple providers can support one deduplicated record.
+- Every source URL is retained, including secondary URLs stored in a collector's `sources` list; provider filters can find a record through any of those sources. Host matching uses exact domain boundaries so lookalike domains cannot impersonate a registered provider.
 - Match identity prefers date + teams + innings totals, allowing different provider IDs for the same scorecard to merge. Provider match IDs remain in the merged record.
 - Player appearances are keyed by date + opponent + player when those fields exist.
 - Records without an HTTPS source are retained as candidates but labelled `unverified`; the hub does not upgrade them to verified facts.
