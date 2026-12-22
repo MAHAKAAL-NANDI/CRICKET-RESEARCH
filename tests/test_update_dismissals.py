@@ -12,6 +12,28 @@ class DismissalTests(unittest.TestCase):
             "live_state": {"dismissed_players": []},
         }
 
+
+    def test_cricbuzz_snapshot_rejects_more_dismissals_than_innings_wickets(self):
+        from scripts.poll_cricbuzz_dismissals import scorecard_teams
+        payload = {"scoreCard": [{
+            "batTeamDetails": {
+                "batTeamName": "A",
+                "batsmenData": {
+                    "1": {"batName": "Alpha", "outDesc": "caught"},
+                    "2": {"batName": "Beta", "outDesc": "bowled"},
+                },
+            },
+            "scoreDetails": {"wickets": 1},
+        }, {
+            "batTeamDetails": {
+                "batTeamName": "B",
+                "batsmenData": {"1": {"batName": "Gamma", "outDesc": ""}},
+            },
+            "scoreDetails": {"wickets": 0},
+        }]}
+        with self.assertRaises(RuntimeError):
+            scorecard_teams(payload)
+
     def test_confirmed_dismissal_is_recorded(self):
         scorecard = {
             "match_status": "live", "source": "test-feed",
