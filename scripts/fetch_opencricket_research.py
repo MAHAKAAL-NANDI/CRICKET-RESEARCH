@@ -232,7 +232,7 @@ def main():
     target_date = str(target.get("date") or "")
     target_format = str(target.get("format") or "T20")
     team_label = " ".join(teams).casefold()
-    target_gender = "female" if ("women" in team_label or re.search(r"\\b(w|womens|women)\\b", team_label)) else "male"
+    target_gender = "female" if ("women" in team_label or re.search(r"\b(w|womens|women)\b", team_label)) else "male"
     if not all(teams) or not venue_name or not target_date:
         raise SystemExit("OpenCricket fallback: target fixture metadata is incomplete.")
 
