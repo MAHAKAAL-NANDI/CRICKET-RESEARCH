@@ -6,8 +6,20 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+from source_hub import query_hub
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
+HUB_PATH=ROOT/"output"/"source_hub.json"
+HUB=json.loads(HUB_PATH.read_text(encoding="utf-8")) if HUB_PATH.is_file() else None
+def shared_rows(record_type="match", sections=None, player=None):
+    if not HUB:
+        return []
+    filters={"record_types":[record_type]}
+    if sections:
+        filters["sections"]=sections
+    if player:
+        filters["player"]=player
+    return [row.get("data",{}) for row in query_hub(HUB,**filters)]
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
 if len(TEAMS)!=2:
     raise SystemExit("Render blocked: exactly two teams are required.")
@@ -105,7 +117,9 @@ def bowls(p):
     return f"{m.group(1)}-{m.group(2)}" if m else (str(wk or 0) if runs is None else f"{wk or 0}-{runs}")
 def hist(player):
     seen={}
-    for r in player.get("recent_matches") or []:
+    shared=shared_rows("player_appearance",player=player.get("name"))
+    source_rows=shared or (player.get("recent_matches") or [])
+    for r in source_rows:
         k=(str(r.get("date") or ""),norm(r.get("opponent")))
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
@@ -122,7 +136,13 @@ def h2h():
     x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
-    rows=(DATA.get("h2h_last_5") or [])[:5]
+    all_rows=shared_rows()
+    target_pair=sorted((norm(A["name"]),norm(B["name"])))
+    rows=sorted(
+        [r for r in all_rows
+         if sorted(norm(side) for side in str(r.get("teams") or "").split(" vs "))==target_pair],
+        key=lambda r:str(r.get("date") or ""),reverse=True
+    )[:5] or (DATA.get("h2h_last_5") or [])[:5]
     for i in range(5):
         rec=rows[i] if i<len(rows) else {}
         for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -134,7 +154,10 @@ def form():
     half=(w-10)//2; x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
-        rows=((DATA.get("team_last_5") or {}).get(team) or [])[:5]
+        rows=sorted(
+            [r for r in shared_rows("team_form",sections=["team_last_5"]) if norm(r.get("team"))==norm(team)],
+            key=lambda r:str(r.get("date") or ""),reverse=True
+        )[:5] or ((DATA.get("team_last_5") or {}).get(team) or [])[:5]
         for i in range(5):
             r=rows[i] if i<len(rows) else {}; yy=y+51+i*19
             cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,8,False,INK,"left")
@@ -145,7 +168,11 @@ def venue():
     x,y,w,h=LX,SY+158,LW,198
     panel(x,y,w,h)
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
-    rows=(DATA.get("venue_last_10_matches") or [])[:10]
+    venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
+    rows=sorted(
+        [r for r in shared_rows() if venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
+        key=lambda r:str(r.get("date") or ""),reverse=True
+    )[:10] or (DATA.get("venue_last_10_matches") or [])[:10]
     parsed=[]
     month_names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
     for r in rows:
@@ -218,7 +245,12 @@ def ground():
     x,y,w,h=RX2,SY+158,LW,198
     panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     sample=(DATA.get("same_ground_last_5") or {})
-    rows=(sample.get("matches") or [])[:5]
+    venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
+    shared_ground=sorted(
+        [r for r in shared_rows() if venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
+        key=lambda r:str(r.get("date") or ""),reverse=True
+    )
+    rows=(shared_ground[:5] if len(shared_ground)>=5 else (sample.get("matches") or [])[:5])
     if not sample.get("verified") or not rows:
         fit(x+w/2,y+116,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
         return
