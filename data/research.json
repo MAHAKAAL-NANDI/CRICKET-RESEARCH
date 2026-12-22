@@ -445,28 +445,6 @@
       "match_id": "1552777"
     },
     {
-      "date": "2025-09-26",
-      "teams": "India vs Sri Lanka",
-      "score": "3/0 (0.1) vs 2/2 (0.5)",
-      "result": "tie",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "Men's T20 Asia Cup",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1496937"
-    },
-    {
-      "date": "2024-07-30",
-      "teams": "India vs Sri Lanka",
-      "score": "4/0 (0.1) vs 2/2 (0.3)",
-      "result": "tie",
-      "venue": "Pallekele International Cricket Stadium",
-      "format": "T20",
-      "competition": "India tour of Sri Lanka",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1442989"
-    },
-    {
       "date": "2024-07-28",
       "teams": "Sri Lanka vs India",
       "score": "161/9 (20.0) vs 81/3 (6.3)",
@@ -549,7 +527,7 @@
                 "balls": 8,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -693,7 +671,7 @@
                 "balls": 10,
                 "fours": 1,
                 "sixes": 1,
-                "strike_rate": 150.0
+                "strike_rate": 150
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -717,7 +695,7 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 2,
-                "strike_rate": 260.0
+                "strike_rate": 260
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -741,7 +719,7 @@
                 "balls": 10,
                 "fours": 0,
                 "sixes": 2,
-                "strike_rate": 140.0
+                "strike_rate": 140
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -2891,7 +2869,7 @@
                 "runs": 16,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 4.0
+                "economy": 4
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
@@ -2984,7 +2962,7 @@
                 "balls": 5,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
@@ -3015,7 +2993,7 @@
                 "runs": 28,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
@@ -3063,7 +3041,7 @@
                 "runs": 28,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
@@ -3087,7 +3065,7 @@
                 "runs": 36,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
@@ -3652,7 +3630,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3676,7 +3654,7 @@
                 "balls": 4,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 125.0
+                "strike_rate": 125
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3748,7 +3726,7 @@
                 "balls": 20,
                 "fours": 5,
                 "sixes": 0,
-                "strike_rate": 105.0
+                "strike_rate": 105
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3796,7 +3774,7 @@
                 "balls": 3,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4112,14 +4090,14 @@
                 "balls": 19,
                 "fours": 2,
                 "sixes": 1,
-                "strike_rate": 121.0
+                "strike_rate": 121
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 15,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 15.0
+                "economy": 15
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/10940/kamindu-mendis/all-matches/batting",
@@ -4164,7 +4142,7 @@
                 "balls": 28,
                 "fours": 3,
                 "sixes": 2,
-                "strike_rate": 125.0
+                "strike_rate": 125
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4188,7 +4166,7 @@
                 "balls": 8,
                 "fours": 2,
                 "sixes": 0,
-                "strike_rate": 150.0
+                "strike_rate": 150
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4212,7 +4190,7 @@
                 "balls": 8,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 25.0
+                "strike_rate": 25
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4260,7 +4238,7 @@
                 "runs": 10,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 5.0
+                "economy": 5
               },
               "batting": {
                 "status": "did_not_bat"
@@ -4284,7 +4262,7 @@
                 "runs": 9,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "batting": {
                 "status": "did_not_bat"
@@ -4308,7 +4286,7 @@
                 "runs": 16,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 16.0
+                "economy": 16
               },
               "batting": {
                 "status": "did_not_bat"
@@ -4921,14 +4899,14 @@
                 "balls": 6,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 11,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
@@ -4977,7 +4955,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 200.0
+                "strike_rate": 200
               },
               "bowling": {
                 "wickets": 1,
@@ -5031,7 +5009,7 @@
                 "runs": 18,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
@@ -5059,7 +5037,7 @@
                 "runs": 32,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
@@ -5087,7 +5065,7 @@
                 "runs": 28,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
