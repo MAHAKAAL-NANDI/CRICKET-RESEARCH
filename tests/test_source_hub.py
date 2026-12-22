@@ -91,6 +91,22 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertFalse(valid_official_url("https://notbcci.tv.example.com/fake"))
         self.assertFalse(valid_official_url("http://www.bcci.tv/insecure"))
 
+    def test_all_collected_source_urls_are_preserved_and_host_matching_is_exact(self):
+        from source_hub import _infer_provider
+        data = self.sample()
+        player = data["teams"][0]["players"][0]["recent_matches"][0]
+        player["sources"] = [
+            {"provider": "espncricinfo", "url": player["source"]},
+            {"provider": "cricket_australia", "url": "https://apiv2.cricket.com.au/web/scorecard/123"},
+        ]
+        hub = build_hub(data)
+        row = query_hub(hub, record_types=["player_appearance"], providers=["cricket_australia"])[0]
+        self.assertEqual(set(row["source_providers"]), {"espncricinfo", "cricket_australia"})
+        self.assertEqual(len(row["sources"]), 2)
+        self.assertEqual(_infer_provider("https://notbcci.tv.example.com/fake"), "other")
+        self.assertEqual(_infer_provider("https://bcci.tv.attacker.example/fake"), "other")
+        self.assertEqual(_infer_provider("https://news.bcci.tv/article"), "bcci")
+
     def test_hub_does_not_mutate_legacy_section_payloads(self):
         data = self.sample()
         before = repr(data)
