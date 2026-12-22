@@ -62,8 +62,11 @@ def validate_official_xi(data, now=None):
         return False, "XI target fixture key does not match."
     if not valid_source_url(xi.get("source")):
         return False, "XI source must be an HTTPS URL on an approved cricket or official-team domain."
-    if not valid_announcement_timestamp(xi.get("announced_at"), now=now):
-        return False, "XI announcement time must be a valid timezone-aware timestamp and not be in the future."
+    timestamp = xi.get("announced_at")
+    if not timestamp and xi.get("source_type") == "official_live_scorecard" and valid_source_url(xi.get("source")):
+        timestamp = xi.get("observed_at")
+    if not valid_announcement_timestamp(timestamp, now=now):
+        return False, "XI announcement/official-scorecard observation time must be a valid timezone-aware timestamp and not be in the future."
     teams = xi.get("teams") or {}
     for team in (match.get("team_1"), match.get("team_2")):
         names = [normalized_name(name) for name in teams.get(team, [])]
