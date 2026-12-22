@@ -411,7 +411,7 @@
         "Third-party records are not acceptable for official XI confirmation."
       ],
       "attribution_required": true,
-      "integration_status": "source_discovery_allowlist_added_adapter_uses_esPNcricinfo_primary_when_discovered"
+      "integration_status": "pipeline_adapter_added_ESPNcricinfo_primary_PrimeCaptain_fallback_CI_validation_pending"
     }
   ],
   "routing": {
