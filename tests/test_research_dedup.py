@@ -52,7 +52,7 @@ class ResearchDedupTests(unittest.TestCase):
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows)
         self.assertEqual(result,[])
         self.assertEqual(data["same_ground_last_5"]["matches"],[])
-        self.assertFalse(data["same_ground_last_5"]["verified")
+        self.assertFalse(data["same_ground_last_5"]["verified"])
 
     def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self)
         self.assertTrue(is_t20_match({"match_type":"T20","gender":"male"}))
