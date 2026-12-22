@@ -6,6 +6,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
     def prepare(self,root,fixture,research):
         (root/"scripts").mkdir(parents=True); (root/"data").mkdir(parents=True)
         shutil.copy2(LOADER,root/"scripts"/"load_fixture_json.py")
+        shutil.copy2(REPO_ROOT/"scripts"/"fetch_match_squads.py",root/"scripts"/"fetch_match_squads.py")
         shutil.copy2(REPO_ROOT/"scripts"/"xi_validation.py",root/"scripts"/"xi_validation.py")
         (root/"data"/"fixture.json").write_text(json.dumps(fixture),encoding="utf-8")
         (root/"data"/"research.json").write_text(json.dumps(research),encoding="utf-8")
@@ -15,6 +16,9 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
     def fixture(self):
         return {"target_match":{"team_1":"Team A","team_2":"Team B","date":"2099-12-20","time":"20:00 IST","venue":"Ground","format":"T20","cricbuzz_match_id":"12345"},
             "squads":{"Team A":[f"A{i}" for i in range(14)],"Team B":[f"B{i}" for i in range(14)]},"squad_source":"https://board.example/match-preview"}
+    def run_squad_loader(self,root):
+        subprocess.run(["python",str(root/"scripts"/"fetch_match_squads.py")],check=True,cwd=root,capture_output=True,text=True)
+        return json.loads((root/"data"/"research.json").read_text(encoding="utf-8"))
     def research(self):
         xi={"status":"confirmed","target_match_key":"Team A|Team B|2099-12-20","source":"https://www.windiescricket.com/match/123","announced_at":"2026-12-20T10:00:00+00:00",
             "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]}}
@@ -36,6 +40,24 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
                 self.assertEqual(len(team["players"]),11)
                 self.assertEqual(len({p["name"] for p in team["players"]}),11)
                 self.assertTrue(all(p["recent_matches"] and p["batting"] and p["bowling"] for p in team["players"]))
+    def test_role_mapping_survives_both_loaders_and_keeps_bryce_unverified(self):
+        fixture=self.fixture()
+        fixture["player_roles"]={
+            "Team A":{"Batsman":["A0"],"All rounder":["A1"],"Bowler":["A2"],"Unverified":["A3"]},
+            "Team B":{"Batsman":["B0"],"All rounder":["B1"],"Bowler":["B2"]}
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,self.research())
+            loaded=self.run_loader(root)
+            loaded=self.run_squad_loader(root)
+            players={team["name"]:{p["name"]:p for p in team["players"]} for team in loaded["teams"]}
+            self.assertEqual(players["Team A"]["A0"]["role"],"Batsman")
+            self.assertEqual(players["Team A"]["A1"]["role"],"All rounder")
+            self.assertEqual(players["Team A"]["A2"]["role"],"Bowler")
+            self.assertEqual(players["Team A"]["A3"]["role"],"Unverified")
+            self.assertFalse(players["Team A"]["A3"]["role_verified"])
+            self.assertTrue(players["Team A"]["A0"]["role_verified"])
+
     def test_new_fixture_clears_collector_cache_and_old_research(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture(); fixture["target_match"]["date"]="2099-12-21"; fixture["squad_source"]="https://board.example/new-match"
