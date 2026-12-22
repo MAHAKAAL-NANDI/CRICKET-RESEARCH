@@ -174,5 +174,16 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(repr(data), before)
 
 
+    def test_player_profile_can_be_queried_by_player_name(self):
+        data = {"teams": [{"name": "A", "players": [{"name": "Player One", "opencricket_profile": {
+            "career": {"T20": {"batting": {"runs": 900}, "bowling": {"wickets": 20}}},
+            "matches": 42, "source_url": "https://opencricketapi.com/v1/players/player_cs_1",
+            "sources": [{"provider": "opencricket", "url": "https://opencricketapi.com/v1/players/player_cs_1"}],
+        }}]}]}
+        rows = query_hub(build_hub(data), record_types=["player_profile"], player="Player One")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["data"]["opencricket_career"]["T20"]["batting"]["runs"], 900)
+
+
 if __name__ == "__main__":
     unittest.main()
