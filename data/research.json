@@ -1,120 +1,5 @@
 {
-  "team_last_5": {
-    "India": [
-      {
-        "date": "2026-11-01",
-        "opponent": "New Zealand",
-        "score": "191/8 (20.0)",
-        "opponent_score": "195/3 (18.0)",
-        "result": "Lost",
-        "venue": "Seddon Park, Hamilton",
-        "competition": "India tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1539436"
-      },
-      {
-        "date": "2026-10-30",
-        "opponent": "New Zealand",
-        "score": "172/9 (20.0)",
-        "opponent_score": "259/7 (20.0)",
-        "result": "Lost",
-        "venue": "Eden Park, Auckland",
-        "competition": "India tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1539435"
-      },
-      {
-        "date": "2026-10-27",
-        "opponent": "New Zealand",
-        "score": "199/4 (13.2)",
-        "opponent_score": "198/3 (20.0)",
-        "result": "Won",
-        "venue": "Hnry Stadium, Wellington",
-        "competition": "India tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1539434"
-      },
-      {
-        "date": "2026-10-24",
-        "opponent": "New Zealand",
-        "score": "181/6 (19.5)",
-        "opponent_score": "180/5 (20.0)",
-        "result": "Won",
-        "venue": "Hagley Oval, Christchurch",
-        "competition": "India tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1539433"
-      },
-      {
-        "date": "2026-10-22",
-        "opponent": "New Zealand",
-        "score": "230/6 (19.4)",
-        "opponent_score": "225/4 (20.0)",
-        "result": "Won",
-        "venue": "Hagley Oval, Christchurch",
-        "competition": "India tour of New Zealand",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1539432"
-      }
-    ],
-    "Sri Lanka": [
-      {
-        "date": "2026-10-13",
-        "opponent": "Pakistan",
-        "score": "172/2 (17.1)",
-        "opponent_score": "168/8 (20.0)",
-        "result": "Won",
-        "venue": "Rawalpindi Cricket Stadium",
-        "competition": "Sri Lanka tour of Pakistan",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1550710"
-      },
-      {
-        "date": "2026-10-11",
-        "opponent": "Pakistan",
-        "score": "133/7 (20.0)",
-        "opponent_score": "215/3 (20.0)",
-        "result": "Lost",
-        "venue": "Rawalpindi Cricket Stadium",
-        "competition": "Sri Lanka tour of Pakistan",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1550709"
-      },
-      {
-        "date": "2026-10-09",
-        "opponent": "Pakistan",
-        "score": "182/8 (20.0)",
-        "opponent_score": "187/6 (18.5)",
-        "result": "Lost",
-        "venue": "Rawalpindi Cricket Stadium",
-        "competition": "Sri Lanka tour of Pakistan",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1550708"
-      },
-      {
-        "date": "2026-10-03",
-        "opponent": "Bangladesh",
-        "score": "165/9 (20.0)",
-        "opponent_score": "102/10 (17.3)",
-        "result": "Won",
-        "venue": "Korogi Sports Park",
-        "competition": "Asian Games Men's Cricket Competition",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1552778"
-      },
-      {
-        "date": "2026-10-01",
-        "opponent": "India",
-        "score": "45/10 (9.5)",
-        "opponent_score": "169/7 (20.0)",
-        "result": "Lost",
-        "venue": "Korogi Sports Park",
-        "competition": "Asian Games Men's Cricket Competition",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1552777"
-      }
-    ]
-  },
+  "team_last_5": {},
   "archive_previous_target": {
     "team_1": "Sydney Thunder",
     "team_2": "Sydney Sixers",
@@ -132,20 +17,8 @@
     "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
   },
   "bigballsdata_player_history_invalid_scorecards": 0,
-  "venue_last_10_matches": [
-    {
-      "date": "2025-01-28",
-      "teams": "England vs India",
-      "score": "171/9 (20.0) vs 145/9 (20.0)",
-      "result": "England won by 26 runs",
-      "format": "T20",
-      "competition": "England tour of India",
-      "venue": "Niranjan Shah Stadium, Rajkot",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1439901"
-    }
-  ],
-  "bigballsdata_player_history_attempted_at": "2026-12-22T18:36:19.518183+00:00",
+  "venue_last_10_matches": [],
+  "bigballsdata_player_history_attempted_at": "2026-12-22T20:53:18.156653+00:00",
   "bigballsdata_player_history_version": 1,
   "xi_source_status": "confirmed_from_official_live_scorecard",
   "bigballsdata_player_history_scorecards_fetched": 0,
@@ -165,26 +38,14 @@
     "source_urls": [
       "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
     ],
-    "checked_at": "2026-12-22T18:33:33.823968+00:00"
+    "checked_at": "2026-12-22T20:51:43.407416+00:00"
   },
   "bigballsdata_player_history_series": "Sri Lanka in India 2026/27 — 1st T20I",
   "alert_refresh_requested_at": "2026-12-22T09:26:45+00:00",
   "bigballsdata_player_history_unavailable_scorecards": 0,
   "same_ground_last_5": {
     "verified": false,
-    "matches": [
-      {
-        "date": "2025-01-28",
-        "teams": "England vs India",
-        "score": "171/9 (20.0) vs 145/9 (20.0)",
-        "result": "England won by 26 runs",
-        "format": "T20",
-        "competition": "England tour of India",
-        "venue": "Niranjan Shah Stadium, Rajkot",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1439901"
-      }
-    ],
+    "matches": [],
     "source": "Filtered exact-ground men's T20/T20I/IT20 records"
   },
   "bigballsdata_player_history_target_key": "India|Sri Lanka|2026-12-22",
@@ -206,79 +67,949 @@
     "cleaned_at": "2026-12-22T18:48:43.188095+00:00"
   },
   "xi_last_checked_at": "2026-12-22T08:58:09.368Z",
-  "h2h_last_5": [
-    {
-      "date": "2026-10-01",
-      "teams": "India vs Sri Lanka",
-      "score": "169/7 (20.0) vs 45/10 (9.5)",
-      "result": "India won by 124 runs",
-      "venue": "Korogi Sports Park",
-      "format": "T20",
-      "competition": "Asian Games Men's Cricket Competition",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1552777"
-    },
-    {
-      "date": "2025-09-26",
-      "teams": "India vs Sri Lanka",
-      "score": "3/0 (0.1) vs 2/2 (0.5)",
-      "result": "tie",
-      "venue": "Dubai International Cricket Stadium",
-      "format": "T20",
-      "competition": "Men's T20 Asia Cup",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1496937"
-    },
-    {
-      "date": "2024-07-30",
-      "teams": "India vs Sri Lanka",
-      "score": "4/0 (0.1) vs 2/2 (0.3)",
-      "result": "tie",
-      "venue": "Pallekele International Cricket Stadium",
-      "format": "T20",
-      "competition": "India tour of Sri Lanka",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1442989"
-    },
-    {
-      "date": "2024-07-28",
-      "teams": "Sri Lanka vs India",
-      "score": "161/9 (20.0) vs 81/3 (6.3)",
-      "result": "India won by 7 wickets",
-      "venue": "Pallekele International Cricket Stadium",
-      "format": "T20",
-      "competition": "India tour of Sri Lanka",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1442988"
-    },
-    {
-      "date": "2024-07-27",
-      "teams": "India vs Sri Lanka",
-      "score": "213/7 (20.0) vs 170/10 (19.2)",
-      "result": "India won by 43 runs",
-      "venue": "Pallekele International Cricket Stadium",
-      "format": "T20",
-      "competition": "India tour of Sri Lanka",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1442987"
-    }
-  ],
+  "h2h_last_5": [],
   "venue_last_10_checked_at": "2026-12-22T14:12:37.419Z",
   "cricket_australia_player_history_scorecards_failed": 0,
-  "google_discovered_venue_checked_at": "2026-12-22T18:36:21.084371+00:00",
+  "google_discovered_venue_checked_at": "2026-12-22T20:53:19.282966+00:00",
   "google_discovered_venue_status": "unavailable",
-  "cricsheet_history_checked_at": "2026-12-22T18:34:28.691595+00:00",
+  "target_match": {
+    "team_1": "India",
+    "team_2": "Sri Lanka",
+    "date": "2026-12-22",
+    "time": "19:00 IST",
+    "venue": "Niranjan Shah Stadium, Rajkot, India",
+    "format": "T20",
+    "competition": "Sri Lanka in India 2026/27 — 1st T20I",
+    "cricbuzz_match_id": "151646",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/151646/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026",
+    "sources": [
+      "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
+    ]
+  },
+  "teams": [
+    {
+      "name": "India",
+      "players": [
+        {
+          "name": "Shreyas Iyer",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Abhishek Sharma",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Vaibhav Sooryavanshi",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Tilak Varma",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Axar Patel",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Shahbaz Ahmed",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Naman Dhir",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Shivam Dube",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Ishan Kishan",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Prabhsimran Singh",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Varun Chakaravarthy",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Arshdeep Singh",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Prince Yadav",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Mohammed Siraj",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Gurnoor Brar",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        }
+      ],
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "squad_checked_at": "2026-12-22T20:51:57.782289+00:00"
+    },
+    {
+      "name": "Sri Lanka",
+      "players": [
+        {
+          "name": "Kusal Mendis",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Pathum Nissanka",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Lahiru Udara",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Sineth Jayawardena",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Kamindu Mendis",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Chamindu Wickramasinghe",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Dasun Shanaka",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [
+            {
+              "date": "2026-07-10",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40150",
+              "match_id": "ca_fixture_40150",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 3,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 0,
+                "economy": 13
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40150"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40146",
+              "match_id": "ca_fixture_40146",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 16,
+                "balls": 14,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 114.29,
+                "dismissal": "b: Dian Forrester"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 4,
+                "economy": 6.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40146"
+              ]
+            },
+            {
+              "date": "2026-07-03",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40142",
+              "match_id": "ca_fixture_40142",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 11,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 137.5,
+                "dismissal": "run out (Tajinder Singh)"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 0,
+                "economy": 5.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40142"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139",
+              "match_id": "ca_fixture_40139",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 58,
+                "balls": 23,
+                "fours": 5,
+                "sixes": 5,
+                "strike_rate": 252.17,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40136",
+              "match_id": "ca_fixture_40136",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 14,
+                "balls": 11,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 127.27,
+                "dismissal": "c: Matt Short b: Brody Couch"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 36,
+                "wickets": 2,
+                "economy": 13.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40136"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40134",
+              "match_id": "ca_fixture_40134",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "c&b: Marco Jansen"
+              },
+              "bowling": {
+                "overs": "1",
+                "maidens": 0,
+                "runs": 6,
+                "wickets": 0,
+                "economy": 6
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40134"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131",
+              "match_id": "ca_fixture_40131",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 14,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 200,
+                "dismissal": "c: Unmukt Chand b: Shadley van Schalkwyk"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 59,
+                "wickets": 2,
+                "economy": 14.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131"
+              ]
+            },
+            {
+              "date": "2026-06-20",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40128",
+              "match_id": "ca_fixture_40128",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 36,
+                "balls": 12,
+                "fours": 2,
+                "sixes": 4,
+                "strike_rate": 300,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 44,
+                "wickets": 3,
+                "economy": 11
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40128"
+              ]
+            },
+            {
+              "date": "2026-06-19",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40126",
+              "match_id": "ca_fixture_40126",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 0,
+                "economy": 10.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40126"
+              ]
+            }
+          ],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 9,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Janith Liyanage",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Vijayakanth Viyaskanth",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Tharindu Rathnayake",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Maheesh Theekshana",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Dushmantha Chameera",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Binura Fernando",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [
+            {
+              "date": "2026-07-15",
+              "opponent": "Surrey Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39064",
+              "match_id": "ca_fixture_39064",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 2,
+                "economy": 9
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39064"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Yorkshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39054",
+              "match_id": "ca_fixture_39054",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 42,
+                "wickets": 1,
+                "economy": 14
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39054"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Leicestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39052",
+              "match_id": "ca_fixture_39052",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 2,
+                "economy": 7
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39052"
+              ]
+            }
+          ],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 3,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Nuwan Thushara",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        },
+        {
+          "name": "Eshan Malinga",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_target_records": 10,
+          "history_verified_records": 0,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-22T20:51:59.763097+00:00",
+          "history_sources_checked": [
+            "Cricsheet match archives",
+            "Cricket Australia official scorecards"
+          ]
+        }
+      ],
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "squad_checked_at": "2026-12-22T20:51:57.782289+00:00"
+    }
+  ],
+  "squad_source": {
+    "source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+    "status": "published_match_squads",
+    "fixture_key": "India|Sri Lanka|2026-12-22",
+    "checked_at": "2026-12-22T20:51:57.782289+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
+  },
+  "official_playing_xi": {
+    "status": "unconfirmed",
+    "target_match_key": "India|Sri Lanka|2026-12-22",
+    "source": null,
+    "announced_at": null,
+    "teams": {},
+    "retrieval_provider": "Awaiting independently verified official XI"
+  },
+  "live_state": {
+    "dismissed_players": [],
+    "last_updated": null,
+    "source": "",
+    "match_id": ""
+  },
+  "research_refresh": {
+    "target_match_key": "India|Sri Lanka|2026-12-22",
+    "refreshed_at": "2026-12-22T20:53:19.442140+00:00"
+  },
+  "published_squads": {
+    "source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+    "status": "published_match_squads",
+    "fixture_key": "India|Sri Lanka|2026-12-22",
+    "checked_at": "2026-12-22T20:51:57.782289+00:00",
+    "teams": {
+      "India": [
+        "Shreyas Iyer",
+        "Abhishek Sharma",
+        "Vaibhav Sooryavanshi",
+        "Tilak Varma",
+        "Axar Patel",
+        "Shahbaz Ahmed",
+        "Naman Dhir",
+        "Shivam Dube",
+        "Ishan Kishan",
+        "Prabhsimran Singh",
+        "Varun Chakaravarthy",
+        "Arshdeep Singh",
+        "Prince Yadav",
+        "Mohammed Siraj",
+        "Gurnoor Brar"
+      ],
+      "Sri Lanka": [
+        "Kusal Mendis",
+        "Pathum Nissanka",
+        "Lahiru Udara",
+        "Sineth Jayawardena",
+        "Kamindu Mendis",
+        "Chamindu Wickramasinghe",
+        "Dasun Shanaka",
+        "Janith Liyanage",
+        "Vijayakanth Viyaskanth",
+        "Tharindu Rathnayake",
+        "Maheesh Theekshana",
+        "Dushmantha Chameera",
+        "Binura Fernando",
+        "Nuwan Thushara",
+        "Eshan Malinga"
+      ]
+    }
+  },
+  "cricsheet_history_checked_at": "2026-12-22T20:51:59.763097+00:00",
   "cricsheet_history_version": 15,
-  "cricsheet_archives_checked": 1,
-  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-22T18:34:59.463417+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-22T18:36:19.420680+00:00",
+  "cricsheet_history_target_key": "India|Sri Lanka|2026-12-22",
+  "cricsheet_archives_checked": 0,
+  "cricket_australia_player_history_checked_at": "2026-12-22T20:53:18.084154+00:00",
   "cricket_australia_player_history_version": 2,
+  "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-22",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-22T18:36:19.420680+00:00",
+      "checked_at": "2026-12-22T20:53:18.084154+00:00",
       "competition_ids": [
         "3185",
         "4499",
@@ -293,9 +1024,9 @@
       "provider_version": 2
     }
   },
-  "bigballsdata_player_history_checked_at": "2026-12-22T18:36:19.764854+00:00",
+  "bigballsdata_player_history_checked_at": "2026-12-22T20:53:18.228172+00:00",
   "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-22T18:36:20.834397+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T20:53:19.097086+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5
 }
