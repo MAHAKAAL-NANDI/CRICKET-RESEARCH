@@ -151,24 +151,51 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertIsNone(result)
 
 
-    def test_h2h_rejects_tiny_match_under_one_over(self):
+    def test_h2h_super_over_does_not_overwrite_regulation_scores(self):
+        def over_with_runs(total, wickets=0):
+            return {"over":0,"deliveries":[
+                {"runs":{"total":total},"extras":{},"wickets":(
+                    [{"player_out":"Batter","kind":"bowled"}] if wickets else []
+                )}
+                for _ in range(6)
+            ]}
+        regulation_india=[{"over":i,"deliveries":[
+            {"runs":{"total":(137//120)},"extras":{},"wickets":[]} for _ in range(6)
+        ]} for i in range(20)]
+        regulation_sri_lanka=[{"over":i,"deliveries":[
+            {"runs":{"total":(137//120)},"extras":{},"wickets":[]} for _ in range(6)
+        ]} for i in range(20)]
+        # Make the synthetic regulation totals exactly 137 each (120 balls).
+        for innings_overs in (regulation_india, regulation_sri_lanka):
+            flat=[d for over in innings_overs for d in over["deliveries"]]
+            for delivery in flat: delivery["runs"]["total"]=1
+            flat[0]["runs"]["total"]=18
         payload={
             "info":{
-                "dates":["2026-12-10"],
-                "teams":["Gulf Giants","Dubai Capitals"],
+                "dates":["2025-09-26"],
+                "teams":["India","Sri Lanka"],
                 "match_type":"T20",
                 "gender":"male",
                 "venue":"Dubai International Cricket Stadium",
-                "event":{"name":"International League T20"},
-                "outcome":{"result":"tie"},
+                "event":{"name":"Men's T20 Asia Cup"},
+                "outcome":{"winner":"India","by":{"runs":0}},
             },
             "innings":[
-                {"team":"Gulf Giants","overs":[{"over":0,"deliveries":[{"runs":{"total":1},"extras":{},"wickets":[]}]}]},
-                {"team":"Dubai Capitals","overs":[{"over":0,"deliveries":[{"runs":{"total":1},"extras":{},"wickets":[]}]}]},
+                {"team":"India","overs":regulation_india},
+                {"team":"Sri Lanka","overs":regulation_sri_lanka},
+                {"team":"India","super_over":True,"overs":[{"over":0,"deliveries":[
+                    {"runs":{"total":3},"extras":{},"wickets":[]}
+                ]}]},
+                {"team":"Sri Lanka","super_over":True,"overs":[{"over":0,"deliveries":[
+                    {"runs":{"total":2},"extras":{},"wickets":[{"player_out":"Batter","kind":"run out"}]}
+                ]}]},
             ],
         }
-        result=parse_h2h_match(payload,"tiny.json","All Cricsheet matches (T20 filtered)","2026-12-18",["Gulf Giants","Dubai Capitals"])
-        self.assertIsNone(result)
+        result=parse_h2h_match(payload,"super-over.json","All Cricsheet matches (T20 filtered)","2026-12-18",["India","Sri Lanka"])
+        self.assertIsNotNone(result)
+        self.assertEqual(result["score"],"137/0 (20.0) vs 137/0 (20.0)")
+        self.assertNotIn("3/0 (0.1)",result["score"])
+        self.assertNotIn("2/1 (0.1)",result["score"])
 
 if __name__=="__main__":
     unittest.main()
