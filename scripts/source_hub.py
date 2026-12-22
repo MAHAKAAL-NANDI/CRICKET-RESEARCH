@@ -98,7 +98,9 @@ def build_hub(data):
             sources = [{"provider": provider, "url": url}]
         else:
             sources = []
-        if record_type in ("match", "player_appearance"):
+        if record_type == "team_form":
+            key = ("team_form", str(item.get("date") or ""), _norm(item.get("team")), _norm(item.get("opponent")))
+        elif record_type in ("match", "player_appearance"):
             key = _match_key(item)
             if record_type == "player_appearance":
                 player_key = _norm(entity or item.get("player") or item.get("player_name"))
@@ -153,7 +155,7 @@ def build_hub(data):
                 enriched["teams"] = str(team) + " vs " + str(enriched.get("opponent"))
             if not enriched.get("score") and enriched.get("opponent_score"):
                 enriched["score"] = str(enriched.get("score") or "") + " vs " + str(enriched.get("opponent_score"))
-            add("match", enriched, "team_last_5")
+            add("team_form", enriched, "team_last_5")
 
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
