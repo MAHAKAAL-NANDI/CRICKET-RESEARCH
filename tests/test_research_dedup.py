@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match, is_t20_match
+from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
 
@@ -15,6 +15,25 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertTrue(is_t20_match({"match_type":"T20","gender":"male"}))
         self.assertFalse(is_t20_match({"match_type":"ODI","gender":"male"}))
         self.assertFalse(is_t20_match({"match_type":"T20","gender":"female"}))
+
+    def test_ground_history_accepts_only_mens_target_t20_at_ground(self):
+        base_info={
+            "dates":["2026-12-10"],
+            "teams":["Sydney Sixers","Sydney Thunder"],
+            "match_type":"T20",
+            "gender":"male",
+            "venue":"Sydney Cricket Ground",
+            "event":{"name":"BBL"},
+            "outcome":{"winner":"Sydney Sixers","by":{"runs":12}},
+        }
+        payload={"info":base_info,"innings":[
+            {"team":"Sydney Sixers","overs":[{"over":0,"deliveries":[{"runs":{"total":5},"extras":{},"wickets":[]} for _ in range(6)]}]},
+            {"team":"Sydney Thunder","overs":[{"over":0,"deliveries":[{"runs":{"total":3},"extras":{},"wickets":[]} for _ in range(6)]}]},
+        ]}
+        self.assertIsNotNone(parse_ground_match(payload,"match.json","archive","2026-12-22","SCG"))
+        for match_type,gender in (("Test","male"),("ODI","male"),("T20","female")):
+            rejected={"info":dict(base_info,match_type=match_type,gender=gender),"innings":payload["innings"]}
+            self.assertIsNone(parse_ground_match(rejected,"match.json","archive","2026-12-22","SCG"))
 
     def test_player_history_collapses_same_date_opponent_and_merges_missing_stats(self):
         records=[
