@@ -1,0 +1,48 @@
+import importlib.util
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "fetch_google_discovered_venue.py"
+SPEC = importlib.util.spec_from_file_location("google_venue", MODULE_PATH)
+google_venue = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(google_venue)
+
+
+class GoogleDiscoveredVenueTests(unittest.TestCase):
+    def test_google_url_rejects_non_primecaptain_and_extracts_redirect(self):
+        self.assertEqual(google_venue.clean_google_url("https://example.com/x"), "")
+        self.assertEqual(
+            google_venue.clean_google_url("/url?q=https%3A%2F%2Fprimecaptain.com%2Fcricket%2Frecords%2Fvenues-grounds%2Ffoo%2F"),
+            "https://primecaptain.com/cricket/records/venues-grounds/foo/",
+        )
+
+    def test_collect_rows_requires_both_innings_and_excludes_target_date(self):
+        results = """
+        <table><tr><th>Team 1</th><th>Team 2</th><th>Winner</th><th>Margin</th><th>Ground</th><th>Match Date</th></tr>
+        <tr><td>India</td><td>Sri Lanka</td><td>India</td><td>91 runs</td><td>Rajkot</td><td>Jan 7, 2023</td></tr>
+        <tr><td>India</td><td>England</td><td>England</td><td>26 runs</td><td>Rajkot</td><td>Jan 28, 2025</td></tr>
+        </table>
+        """
+        totals = """
+        <table><tr><th>Team</th><th>Score</th><th>Overs</th><th>Opposition</th><th>Match Date</th></tr>
+        <tr><td>India</td><td>228/5</td><td>20.0</td><td>v Sri Lanka</td><td>Jan 7, 2023</td></tr>
+        <tr><td>Sri Lanka</td><td>137</td><td>16.4</td><td>v India</td><td>Jan 7, 2023</td></tr>
+        <tr><td>England</td><td>171/9</td><td>20.0</td><td>v India</td><td>Jan 28, 2025</td></tr>
+        <tr><td>India</td><td>145/9</td><td>20.0</td><td>v England</td><td>Jan 28, 2025</td></tr>
+        </table>
+        """
+        with patch.object(google_venue, "fetch", side_effect=[results, totals]):
+            rows = google_venue.collect_rows("https://primecaptain.com/results", "https://primecaptain.com/totals", "Niranjan Shah Stadium, Rajkot, India", "2026-12-22")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["score"], "228/5 (20.0) vs 137 (16.4)")
+        self.assertEqual(rows[0]["result"], "India won by 91 runs")
+        self.assertEqual(rows[1]["date"], "2025-01-28")
+        with patch.object(google_venue, "fetch", side_effect=[results, totals]):
+            rows_before_2024 = google_venue.collect_rows("https://primecaptain.com/results", "https://primecaptain.com/totals", "Niranjan Shah Stadium, Rajkot, India", "2024-01-01")
+        self.assertEqual(len(rows_before_2024), 1)
+        self.assertEqual(rows_before_2024[0]["date"], "2023-01-07")
+
+
+if __name__ == "__main__":
+    unittest.main()
