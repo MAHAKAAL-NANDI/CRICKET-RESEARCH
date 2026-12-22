@@ -268,7 +268,7 @@ def query_hub(hub, record_types=None, sections=None, providers=None, player=None
             continue
         if provider_set and not provider_set.intersection(row.get("source_providers") or []):
             continue
-        if player and _norm(row.get("player") or row.get("data", {}).get("player")) != _norm(player):
+        if player and _norm(row.get("player") or row.get("data", {}).get("player") or row.get("data", {}).get("name")) != _norm(player):
             continue
         if venue and _norm(venue) not in _norm(row.get("data", {}).get("venue")):
             continue
