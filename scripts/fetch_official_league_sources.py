@@ -76,7 +76,7 @@ def collect(data,get=fetch):
  return len(records),errors
 def main():
  data=json.loads(DATA.read_text(encoding="utf-8")); count,errors=collect(data)
- DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+ DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print("Official BBL/BPL/SA20 structured fixture records: "+str(count))
  for e in errors: print("Warning: "+e,file=sys.stderr)
  return 0
