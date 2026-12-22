@@ -112,6 +112,12 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(SOURCE_REGISTRY["cricstats"]["lineage"], "cricsheet_plus_wikipedia")
         self.assertEqual(SOURCE_REGISTRY["cricketwise"]["lineage"], "cricsheet_derived")
 
+    def test_official_xi_name_match_requires_complete_name_boundaries(self):
+        from verify_official_board_xi import visible_name_match
+        self.assertTrue(visible_name_match("Playing XI: Ann Smith and John Doe", "Ann Smith"))
+        self.assertFalse(visible_name_match("Playing XI: Annette Smith and John Doe", "Ann Smith"))
+        self.assertFalse(visible_name_match("Playing XI: John Doe", "Ann Smith"))
+
     def test_official_xi_verifier_accepts_all_registered_board_domains(self):
         from verify_official_board_xi import valid_official_url
         for url in (
