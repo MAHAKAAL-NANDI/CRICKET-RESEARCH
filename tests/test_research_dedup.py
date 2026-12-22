@@ -30,7 +30,7 @@ class ResearchDedupTests(unittest.TestCase):
             {"team":"Sydney Sixers","overs":[{"over":0,"deliveries":[{"runs":{"total":5},"extras":{},"wickets":[]} for _ in range(6)]}]},
             {"team":"Sydney Thunder","overs":[{"over":0,"deliveries":[{"runs":{"total":3},"extras":{},"wickets":[]} for _ in range(6)]}]},
         ]}
-        self.assertIsNotNone(parse_ground_match(payload,"match.json","archive","2026-12-22","SCG"))
+        self.assertIsNotNone(parse_ground_match(payload,"match.json","archive","2026-12-22","Sydney Cricket Ground"))
         for match_type,gender in (("Test","male"),("ODI","male"),("T20","female")):
             rejected={"info":dict(base_info,match_type=match_type,gender=gender),"innings":payload["innings"]}
             self.assertIsNone(parse_ground_match(rejected,"match.json","archive","2026-12-22","SCG"))
