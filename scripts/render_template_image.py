@@ -142,7 +142,7 @@ def h2h():
         [r for r in all_rows
          if sorted(norm(side) for side in str(r.get("teams") or "").split(" vs "))==target_pair],
         key=lambda r:str(r.get("date") or ""),reverse=True
-    )[:5] or (DATA.get("h2h_last_5") or [])[:5]
+    )[:5] or [r for r in (DATA.get("h2h_last_5") or []) if is_completed_match_before_target(r, MATCH.get("date"))][:5]
     for i in range(5):
         rec=rows[i] if i<len(rows) else {}
         for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -172,7 +172,7 @@ def venue():
     rows=sorted(
         [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
         key=lambda r:str(r.get("date") or ""),reverse=True
-    )[:10] or (DATA.get("venue_last_10_matches") or [])[:10]
+    )[:10] or [r for r in (DATA.get("venue_last_10_matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])][:10]
     parsed=[]
     month_names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
     for r in rows:
@@ -247,10 +247,10 @@ def ground():
     sample=(DATA.get("same_ground_last_5") or {})
     venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
     shared_ground=sorted(
-        [r for r in shared_rows() if venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
+        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
         key=lambda r:str(r.get("date") or ""),reverse=True
     )
-    rows=(shared_ground[:5] if len(shared_ground)>=5 else (sample.get("matches") or [])[:5])
+    fallback_ground=[r for r in (sample.get("matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])]\n    rows=(shared_ground[:5] if len(shared_ground)>=5 else fallback_ground[:5])
     if not sample.get("verified") or not rows:
         fit(x+w/2,y+116,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
         return
