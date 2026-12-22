@@ -85,7 +85,7 @@ def sa20_embedded_matches(page, wanted):
  found=[]
  for chunk in chunks[1:]:
   def field(name):
-   m=re.search(r'\\\\?"'+re.escape(name)+r'\\\\?":\\\\?"([^"\\\\]*)',chunk)
+   m=re.search(re.escape(name)+r'\\\\?":\\\\?"([^"\\\\]*)',chunk)
    return m.group(1) if m else None
   season=field("comp_season") or field("season")
   t1=field("team1_name"); t2=field("team2_name")
