@@ -71,6 +71,8 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(_infer_provider("https://developer.sportradar.com/cricket/reference/cricket-overview"), "sportradar")
         self.assertEqual(_infer_provider("https://www.cricketapi.com/v5/graphql/docs"), "roanuz")
         self.assertEqual(_infer_provider("https://stats.acscricket.com/cgi-bin/search.cgi"), "acs_online_records")
+        self.assertEqual(_infer_provider("https://opencricketapi.com/v1/players/player_cs_abc"), "opencricket")
+        self.assertEqual(SOURCE_REGISTRY["opencricket"]["integration"], "active_optional")
         self.assertEqual(SOURCE_REGISTRY["acs_online_records"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
