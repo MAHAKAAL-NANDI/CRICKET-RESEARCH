@@ -18,12 +18,18 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ALLOWED_HOSTS = (
-    "icc-cricket.com", "bcci.tv", "ecb.co.uk", "cricket.com.au",
-    "cricket.co.za", "pcb.com.pk", "windiescricket.com", "srilankacricket.lk",
-    "bcb.bd", "bcb.com.bd", "nzcricket.co.nz", "cricketireland.ie",
-    "afghanistancricket.net", "zimcricket.org", "gulfgiants.com",
-    "dubaicapitals.com", "ilt20.ae", "perthscorchers.com.au",
-    "hobarthurricanes.com.au",
+    # International governing body and national boards.
+    "icc-cricket.com", "bcci.tv", "ecb.co.uk", "pcb.com.pk",
+    "cricket.co.za", "nzc.nz", "windiescricket.com",
+    "tigercricket.com.bd", "srilankacricket.lk", "cricket.af",
+    "cricketireland.ie", "afghanistancricket.net", "zimcricket.org",
+    "kncb.nl", "hkcricket.org", "cricketnepal.org.np", "cricketmalaysia.com",
+    "cricketnamibia.com", "cricketscotland.com", "emiratescricket.com",
+    "usacricket.org", "ugandacricket.com",
+    # Official franchise/competition sites already supported by the project.
+    "cricket.com.au", "bigbash.com.au", "bplt20.com.bd", "sa20.co.za", "bcb.bd", "bcb.com.bd", "nzcricket.co.nz",
+    "gulfgiants.com", "dubaicapitals.com", "ilt20.ae",
+    "perthscorchers.com.au", "hobarthurricanes.com.au",
 )
 
 class VisibleText(HTMLParser):
@@ -61,6 +67,15 @@ def valid_timestamp(value):
 def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
+
+def visible_name_match(visible_text, player_name):
+    """Match a complete normalized name, not a substring of another name."""
+    text = re.sub(r"[^a-z0-9]+", " ", str(visible_text or "").casefold()).strip()
+    name = re.sub(r"[^a-z0-9]+", " ", str(player_name or "").casefold()).strip()
+    if not name:
+        return False
+    return re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", text) is not None
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -89,14 +104,17 @@ def main():
         with urllib.request.urlopen(request, timeout=30) as response:
             if response.status != 200:
                 raise RuntimeError("HTTP " + str(response.status))
+            final_url = response.geturl()
+            if not valid_official_url(final_url):
+                raise RuntimeError("Redirect left the approved official-board host allowlist")
             page = response.read().decode("utf-8", "replace")
     except Exception as exc:
         print("Official ICC/board page fetch unavailable; XI remains unconfirmed: " + str(exc), file=sys.stderr)
         return 0
     parser = VisibleText()
     parser.feed(page)
-    text = norm(" ".join(parser.parts))
-    absent = [name for team in expected for name in teams[team] if norm(name) not in text]
+    text = " ".join(parser.parts)
+    absent = [name for team in expected for name in teams[team] if not visible_name_match(text, name)]
     if absent:
         print("Official page did not visibly verify all 22 candidate names; XI remains unconfirmed. Missing names: " + ", ".join(absent[:8]))
         return 0

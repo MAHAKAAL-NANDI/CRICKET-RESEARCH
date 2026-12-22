@@ -165,6 +165,13 @@ jobs:
         timeout-minutes: 2
         continue-on-error: true
         run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Supplement player career profiles from free OpenCricket Starter API
+        if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 6
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "22"
+        run: python scripts/fetch_opencricket_profiles.py
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
         run: |
@@ -209,6 +216,15 @@ jobs:
           fi
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
+      - name: Collect official BBL BPL and SA20 fixture sources
+        if: steps.refresh.outputs.refresh == 'true'
+        continue-on-error: true
+        run: |
+          if ! python scripts/fetch_official_league_sources.py; then
+            echo "::warning::Official league source collection unavailable; existing verified data remains unchanged."
+          fi
+      - name: Build central shared cricket source hub
+        run: python scripts/source_hub.py
       - name: Verify official XI and player research completeness
         id: readiness
         env:

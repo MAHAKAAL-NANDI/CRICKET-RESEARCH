@@ -6,9 +6,21 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
+HUB_PATH=ROOT/"output"/"source_hub.json"
+HUB=json.loads(HUB_PATH.read_text(encoding="utf-8")) if HUB_PATH.is_file() else None
+def shared_rows(record_type="match", sections=None, player=None):
+    if not HUB:
+        return []
+    filters={"record_types":[record_type]}
+    if sections:
+        filters["sections"]=sections
+    if player:
+        filters["player"]=player
+    return [row.get("data",{}) for row in query_hub(HUB,**filters)]
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
 if len(TEAMS)!=2:
     raise SystemExit("Render blocked: exactly two teams are required.")
@@ -106,7 +118,9 @@ def bowls(p):
     return f"{m.group(1)}-{m.group(2)}" if m else (str(wk or 0) if runs is None else f"{wk or 0}-{runs}")
 def hist(player):
     seen={}
-    for r in player.get("recent_matches") or []:
+    shared=shared_rows("player_appearance",player=player.get("name"))
+    source_rows=shared or (player.get("recent_matches") or [])
+    for r in source_rows:
         k=(str(r.get("date") or ""),norm(r.get("opponent")))
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
@@ -123,7 +137,13 @@ def h2h():
     x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
-    rows=(DATA.get("h2h_last_5") or [])[:5]
+    all_rows=[r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date'))]
+    target_pair=sorted((norm(A["name"]),norm(B["name"])))
+    rows=sorted(
+        [r for r in all_rows
+         if sorted(norm(side) for side in str(r.get("teams") or "").split(" vs "))==target_pair],
+        key=lambda r:str(r.get("date") or ""),reverse=True
+    )[:5] or [r for r in (DATA.get("h2h_last_5") or []) if is_completed_match_before_target(r, MATCH.get("date"))][:5]
     for i in range(5):
         rec=rows[i] if i<len(rows) else {}
         for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -135,7 +155,15 @@ def form():
     half=(w-10)//2; x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
-        rows=((DATA.get("team_last_5") or {}).get(team) or [])[:5]
+        rows=sorted(
+            [r for r in shared_rows("team_form",sections=["team_last_5"])
+             if norm(r.get("team"))==norm(team) and is_completed_team_form_before_target(r, MATCH.get("date"))],
+            key=lambda r:str(r.get("date") or ""),reverse=True
+        )[:5] or sorted(
+            [r for r in ((DATA.get("team_last_5") or {}).get(team) or [])
+             if is_completed_team_form_before_target(r, MATCH.get("date"))],
+            key=lambda r:str(r.get("date") or ""),reverse=True
+        )[:5]
         for i in range(5):
             r=rows[i] if i<len(rows) else {}; yy=y+51+i*19
             cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,8,False,INK,"left")
@@ -146,7 +174,11 @@ def venue():
     x,y,w,h=LX,SY+158,LW,198
     panel(x,y,w,h)
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
-    rows=(DATA.get("venue_last_10_matches") or [])[:10]
+    venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
+    rows=sorted(
+        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
+        key=lambda r:str(r.get("date") or ""),reverse=True
+    )[:10] or [r for r in (DATA.get("venue_last_10_matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])][:10]
     parsed=[]
     month_names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
     for r in rows:
@@ -219,7 +251,13 @@ def ground():
     x,y,w,h=RX2,SY+158,LW,198
     panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
     sample=(DATA.get("same_ground_last_5") or {})
-    rows=(sample.get("matches") or [])[:5]
+    venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
+    shared_ground=sorted(
+        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
+        key=lambda r:str(r.get("date") or ""),reverse=True
+    )
+    fallback_ground=[r for r in (sample.get("matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])]
+    rows=(shared_ground[:5] if len(shared_ground)>=5 else fallback_ground[:5])
     if not sample.get("verified") or not rows:
         fit(x+w/2,y+116,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
         return
@@ -305,6 +343,15 @@ def players(team,x,y,h,headcolor):
         yy+=22
         for p in group:
             records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
+            profile_rows=shared_rows("player_profile",player=p.get("name"))
+            profile=profile_rows[0] if profile_rows else {}
+            career=profile.get("opencricket_career") or {}
+            career_format=career.get("T20") or career.get("T20I") or {}
+            career_bat=career_format.get("batting") or {}
+            career_bowl=career_format.get("bowling") or {}
+            career_label=""
+            if career_bat or career_bowl:
+                career_label=f" • T20 CAREER {career_bat.get(chr(114)+chr(117)+chr(110)+chr(115), 0)}R/{career_bowl.get(chr(119)+chr(105)+chr(99)+chr(107)+chr(101)+chr(116)+chr(115), 0)}W"
             cell(x+4,yy,namew,rh,p.get("name",""),bg,19,True,INK,"left")
             coverage=sum(
                 1 for record in records
@@ -313,7 +360,7 @@ def players(team,x,y,h,headcolor):
                         (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
                 and (bool(record.get("batting")) or bool(record.get("bowling")))
             )
-            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED",bg,11,False,"#53677d","left")
+            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED{career_label}",bg,11,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
                 cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,13,True)
                 for j in range(10):
