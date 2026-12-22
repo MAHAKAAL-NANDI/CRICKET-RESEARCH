@@ -7,9 +7,11 @@ ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=ROOT/"data"/"fixture.json"
 DATA=ROOT/"data"/"research.json"
 def norm(value): return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
-def player_record(name,prior=None):
+def player_record(name,prior=None,role_info=None):
     row=dict(prior or {}); row["name"]=name
-    row.setdefault("role","Batsmen"); row.setdefault("batting",{}); row.setdefault("bowling",{})
+    role_info=role_info or {"role":"Unverified","verified":False}
+    row["role"]=role_info["role"]; row["role_verified"]=role_info["verified"]
+    row.setdefault("batting",{}); row.setdefault("bowling",{})
     row.setdefault("recent_matches",[]); row.setdefault("history_required_records",10)
     return row
 def main():
@@ -24,6 +26,12 @@ def main():
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
         if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
         squad_names[name]=roster
+    role_config=fixture.get("player_roles") or {}; role_maps={}
+    for team in names:
+        role_maps[team]={}
+        for role,players in (role_config.get(team) or {}).items():
+            for player in players:
+                role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
     data=json.loads(DATA.read_text(encoding="utf-8")); old_match=data.get("target_match") or {}
     old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
@@ -45,14 +53,14 @@ def main():
             prior_players={norm(p.get("name")):p for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name")}
             roster=[str(n).strip() for n in (prior_xi.get("teams") or {}).get(name,[])] if xi_confirmed else squad_names[name]
             if xi_confirmed and (len(roster)!=11 or len({norm(n) for n in roster})!=11): raise SystemExit(f"Fixture loader: confirmed XI for {name} is not exactly 11 unique names.")
-            merged=[player_record(n,prior_players.get(norm(n))) for n in roster]
+            merged=[player_record(n,prior_players.get(norm(n)),role_maps[name].get(norm(n))) for n in roster]
             if not xi_confirmed:
                 existing={norm(p.get("name")) for p in merged}
-                merged.extend(player_record(str(p.get("name") or "").strip(),p) for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name") and norm(p.get("name")) not in existing)
+                merged.extend(player_record(str(p.get("name") or "").strip(),p,role_maps[name].get(norm(p.get("name")))) for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name") and norm(p.get("name")) not in existing)
             team_records.append({"name":name,"players":merged})
         data["teams"]=team_records
     else:
-        data["teams"]=[{"name":name,"players":[player_record(player) for player in squad_names[name]]} for name in names]
+        data["teams"]=[{"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in squad_names[name]]} for name in names]
         data["squad_source"]={"status":"published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),
             "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
         for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
