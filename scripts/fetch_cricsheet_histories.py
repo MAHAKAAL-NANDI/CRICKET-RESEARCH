@@ -172,7 +172,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
-    if not is_target_gender(info) or not date or date >= target_date:
+    if not is_target_format(info) or not date or date >= target_date:
         return {}
 
     teams = info.get("teams") or []
