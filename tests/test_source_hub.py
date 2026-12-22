@@ -151,6 +151,19 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(len(calls), 2)
         self.assertIn("opencricket_profile", data["teams"][0]["players"][0])
+        data["teams"][0]["players"][0]["opencricket_profile"] = {
+            "career": {"T20": {"batting": {"runs": 900}, "bowling": {"wickets": 20}}},
+            "matches": 42,
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_1",
+            "sources": [
+                {"provider": "opencricket", "url": "https://opencricketapi.com/v1/players/player_cs_1"},
+                {"provider": "cricsheet", "url": "https://cricsheet.org/"},
+            ],
+        }
+        indexed = query_hub(build_hub(data), record_types=["player_profile"], providers=["opencricket"])
+        self.assertEqual(len(indexed), 1)
+        self.assertEqual(indexed[0]["data"]["opencricket_career"]["T20"]["batting"]["runs"], 900)
+        self.assertIn("cricsheet", indexed[0]["source_providers"])
 
     def test_hub_does_not_mutate_legacy_section_payloads(self):
         data = self.sample()
