@@ -231,25 +231,47 @@ def players(team,x,y,h,headcolor):
     yy+=24
     selected=team["players"] if partial_squad_report else team["players"][:11]
     categories=("Batsman","All rounder","Bowler")
-    def normalize_role(role):
+    def normalize_role(role, verified=True):
+        if verified is False:
+            return "Role unverified"
         r=re.sub(r"[^a-z]+"," ",str(role or "").casefold()).strip()
         if any(k in r for k in ("all round","allround")): return "All rounder"
         if any(k in r for k in ("bowl","spinner","pace","fast bowler")): return "Bowler"
         if any(k in r for k in ("bat","batter","batsman","opening")): return "Batsman"
         return "Role unverified"
     def player_strength(player, role):
+        # Compare rates per actual batting/bowling appearance, not raw totals
+        # that unfairly reward players with more recorded matches.
         matches=hist(player)
-        runs=sum(int((m.get("batting") or {}).get("runs") or 0) for m in matches)
-        wickets=sum(int((m.get("bowling") or {}).get("wickets") or 0) for m in matches)
-        if role=="Bowler": return (wickets, runs)
-        if role=="All rounder": return (runs + wickets*20, runs, wickets)
-        return (runs, wickets)
+        batting=[m.get("batting") or {} for m in matches
+                 if (m.get("batting") or {}).get("runs") is not None
+                 and (m.get("batting") or {}).get("status") != "did_not_bat"]
+        bowling=[m.get("bowling") or {} for m in matches
+                 if (m.get("bowling") or {}).get("wickets") is not None
+                 and (m.get("bowling") or {}).get("status") != "did_not_bowl"]
+        runs=sum(int(x.get("runs") or 0) for x in batting)
+        balls=sum(int(x.get("balls") or 0) for x in batting)
+        wickets=sum(int(x.get("wickets") or 0) for x in bowling)
+        batting_average=runs/len(batting) if batting else 0
+        strike_rate=(100*runs/balls) if balls else 0
+        bowling_balls=0
+        for item in bowling:
+            raw=str(item.get("overs") or "0")
+            m=re.match(r"^(\\d+)(?:\\.(\\d))?$",raw)
+            if m:
+                bowling_balls += int(m.group(1))*6 + int(m.group(2) or 0)
+        bowling_runs=sum(int(x.get("runs") or 0) for x in bowling)
+        economy=(bowling_runs/(bowling_balls/6)) if bowling_balls else 99
+        wicket_rate=wickets/len(bowling) if bowling else 0
+        if role=="Bowler": return (wicket_rate*20-economy, wicket_rate, -economy)
+        if role=="All rounder": return (batting_average + wicket_rate*20-economy*0.5, batting_average, wicket_rate)
+        return (batting_average + strike_rate*0.05, batting_average, strike_rate)
     ordered=[]
     for category in categories:
-        group=[p for p in selected if normalize_role(p.get("role"))==category]
+        group=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))==category]
         group.sort(key=lambda p:player_strength(p,category),reverse=True)
         ordered.extend((category,p) for p in group)
-    unknown=[p for p in selected if normalize_role(p.get("role"))=="Role unverified"]
+    unknown=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))=="Role unverified"]
     if unknown:
         ordered.extend(("Role unverified",p) for p in unknown)
     nonempty_groups=sum(1 for category in categories+("Role unverified",) if any(label==category for label,_ in ordered))
@@ -266,8 +288,14 @@ def players(team,x,y,h,headcolor):
         for p in group:
             records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
             cell(x+4,yy,namew,rh,p.get("name",""),bg,9,True,INK,"left")
-            coverage=int(p.get("history_verified_records",len(records)))
-            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 VERIFIED",bg,7,False,"#53677d","left")
+            coverage=sum(
+                1 for record in records
+                if record.get("match_id")
+                and any(str(source).startswith("https://") for source in
+                        (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
+                and (bool(record.get("batting")) or bool(record.get("bowling")))
+            )
+            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED",bg,7,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
                 cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,8,True)
                 for j in range(10):
