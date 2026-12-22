@@ -360,7 +360,8 @@ def main():
             ["Date", "Opponent", "Team score", "Opponent score", "Result", "Source"],
             sorted(
                 [item for item in (shared_rows("team_last_5", "team_form") or data.get("team_last_5", {}).get(team_name, []))
-                 if not item.get("team") or item.get("team") == team_name],
+                 if (not item.get("team") or item.get("team") == team_name)
+                 and is_completed_team_form_before_target(item, match.get("date"))],
                 key=lambda item: str(item.get("date") or ""), reverse=True
             ),
             ["date", "opponent", "score", "opponent_score", "result", "source"],
