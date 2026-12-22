@@ -12,6 +12,8 @@ SPEC.loader.exec_module(google_venue)
 class GoogleDiscoveredVenueTests(unittest.TestCase):
     def test_google_url_rejects_non_primecaptain_and_extracts_redirect(self):
         self.assertEqual(google_venue.clean_google_url("https://example.com/x"), "")
+        self.assertEqual(google_venue.clean_google_url("https://www.cricinfo.com/records/ground/team-match-results/foo"), "https://www.cricinfo.com/records/ground/team-match-results/foo")
+        self.assertEqual(google_venue.clean_google_url("https://cricinfo.com.evil.example/x"), "")
         self.assertEqual(
             google_venue.clean_google_url("/url?q=https%3A%2F%2Fprimecaptain.com%2Fcricket%2Frecords%2Fvenues-grounds%2Ffoo%2F"),
             "https://primecaptain.com/cricket/records/venues-grounds/foo/",
@@ -37,6 +39,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[0]["score"], "228/5 (20.0) vs 137 (16.4)")
         self.assertEqual(rows[0]["result"], "India won by 91 runs")
+        self.assertEqual(rows[0]["format"], "T20I")
         self.assertEqual(rows[1]["date"], "2025-01-28")
         with patch.object(google_venue, "fetch", side_effect=[results, totals]):
             rows_before_2024 = google_venue.collect_rows("https://primecaptain.com/results", "https://primecaptain.com/totals", "Niranjan Shah Stadium, Rajkot, India", "2024-01-01")
