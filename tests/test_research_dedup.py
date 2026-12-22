@@ -151,5 +151,24 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertIsNone(result)
 
 
+    def test_h2h_rejects_tiny_match_under_one_over(self):
+        payload={
+            "info":{
+                "dates":["2026-12-10"],
+                "teams":["Gulf Giants","Dubai Capitals"],
+                "match_type":"T20",
+                "gender":"male",
+                "venue":"Dubai International Cricket Stadium",
+                "event":{"name":"International League T20"},
+                "outcome":{"result":"tie"},
+            },
+            "innings":[
+                {"team":"Gulf Giants","overs":[{"over":0,"deliveries":[{"runs":{"total":1},"extras":{},"wickets":[]}]}]},
+                {"team":"Dubai Capitals","overs":[{"over":0,"deliveries":[{"runs":{"total":1},"extras":{},"wickets":[]}]}]},
+            ],
+        }
+        result=parse_h2h_match(payload,"tiny.json","All Cricsheet matches (T20 filtered)","2026-12-18",["Gulf Giants","Dubai Capitals"])
+        self.assertIsNone(result)
+
 if __name__=="__main__":
     unittest.main()
