@@ -339,6 +339,15 @@ def players(team,x,y,h,headcolor):
         yy+=22
         for p in group:
             records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
+            profile_rows=shared_rows("player_profile",player=p.get("name"))
+            profile=profile_rows[0] if profile_rows else {}
+            career=profile.get("opencricket_career") or {}
+            career_format=career.get("T20") or career.get("T20I") or {}
+            career_bat=career_format.get("batting") or {}
+            career_bowl=career_format.get("bowling") or {}
+            career_label=""
+            if career_bat or career_bowl:
+                career_label=f" • T20 CAREER {career_bat.get(chr(114)+chr(117)+chr(110)+chr(115), 0)}R/{career_bowl.get(chr(119)+chr(105)+chr(99)+chr(107)+chr(101)+chr(116)+chr(115), 0)}W"
             cell(x+4,yy,namew,rh,p.get("name",""),bg,19,True,INK,"left")
             coverage=sum(
                 1 for record in records
@@ -347,7 +356,7 @@ def players(team,x,y,h,headcolor):
                         (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
                 and (bool(record.get("batting")) or bool(record.get("bowling")))
             )
-            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED",bg,11,False,"#53677d","left")
+            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED{career_label}",bg,11,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
                 cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,13,True)
                 for j in range(10):
