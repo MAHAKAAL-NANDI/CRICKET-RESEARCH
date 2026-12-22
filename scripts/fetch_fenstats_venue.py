@@ -132,7 +132,9 @@ def main():
                 records.append({"date":date,"teams":teams,"score":first+" vs "+second,"result":result,
                     "venue":venue,"format":"T20","competition":"T20 matches at venue",
                     "source":url,"match_id":"fenstats:"+date+":"+teams})
-            break
+            # Continue through the wider 20-match table as well. The first 10
+            # window can include rain-cut/no-result games; older fully scored
+            # men's T20s may be needed to complete the verified sample.
         if not records:
             raise RuntimeError("FenStats venue page did not expose a parseable recent T20 scorecard table.")
     except Exception as exc:
