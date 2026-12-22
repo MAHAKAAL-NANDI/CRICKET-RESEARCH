@@ -47,5 +47,57 @@
       "Tom Rogers",
       "Callum Stow"
     ]
+  },
+  "player_roles": {
+    "Sydney Sixers": {
+      "Batsman": [
+        "Oliver Davies",
+        "Josh Philippe",
+        "Tim Seifert",
+        "Lachlan Shaw",
+        "Jordan Silk"
+      ],
+      "All rounder": [
+        "Jack Edwards",
+        "Joel Davies",
+        "Hayden Kerr",
+        "Jake Scott"
+      ],
+      "Bowler": [
+        "Sean Abbott",
+        "Jafer Chohan",
+        "Ben Dwarshuis",
+        "Fergus O'Neill"
+      ],
+      "Unverified": [
+        "Bryce Jackson"
+      ]
+    },
+    "Melbourne Renegades": {
+      "Batsman": [
+        "Jonny Bairstow",
+        "Josh Brown",
+        "Harry Dixon",
+        "Jake Fraser-McGurk",
+        "Caleb Jewell",
+        "Chris Lynn",
+        "Ollie Peake"
+      ],
+      "All rounder": [
+        "Michael Bracewell",
+        "Ben Manenti",
+        "Will Sutherland"
+      ],
+      "Bowler": [
+        "Michael Archer",
+        "Jason Behrendorff",
+        "Brendan Doggett",
+        "Sam Elliott",
+        "Matt Hennig",
+        "Mustafizur Rahman",
+        "Tom Rogers",
+        "Callum Stow"
+      ]
+    }
   }
-}
+}\n
