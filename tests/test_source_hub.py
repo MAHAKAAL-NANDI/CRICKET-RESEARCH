@@ -77,6 +77,18 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(SOURCE_REGISTRY["acs_online_records"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
+        self.assertEqual(_infer_provider("https://www.cricmetric.com/player-stats/"), "cricmetric")
+        self.assertEqual(_infer_provider("https://www.cricket.com/"), "cricket_com")
+        self.assertEqual(_infer_provider("https://www.wisden.com/cricket-news/"), "wisden")
+        self.assertEqual(_infer_provider("https://www.bbc.com/sport/cricket"), "bbc_sport_cricket")
+        self.assertEqual(_infer_provider("https://www.skysports.com/cricket"), "sky_sports_cricket")
+        self.assertEqual(_infer_provider("https://www.icc.tv/"), "icc_tv")
+        self.assertEqual(_infer_provider("https://www.youtube.com/@Cricket"), "cricket_channel")
+        self.assertEqual(_infer_provider("https://www.youtube.com/@Cricket/videos"), "cricket_channel")
+        self.assertEqual(_infer_provider("https://www.youtube.com/@fakecricket"), "other")
+        for source in ("cricmetric", "cricket_com", "wisden", "bbc_sport_cricket",
+                       "sky_sports_cricket", "icc_tv", "cricket_channel"):
+            self.assertEqual(SOURCE_REGISTRY[source]["integration"], "candidate")
         self.assertEqual(_infer_provider("https://api.cricketdatabase.com/v1/players/joe-root/stats"), "cricket_database")
         self.assertEqual(_infer_provider("https://github.com/patilamay/cricstats"), "cricstats")
         self.assertEqual(_infer_provider("https://cricketwise.org/data-sources/"), "cricketwise")
