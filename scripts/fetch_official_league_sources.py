@@ -78,6 +78,26 @@ def bbl_cards(page, wanted):
   found.append({"teams":teams.group(1)+" vs "+teams.group(2),"date":date.group(1) if date else None,
    "venue":venue_text,"source_url":href.group(1),"match_label":decoded})
  return found
+def sa20_embedded_matches(page, wanted):
+ """Parse escaped SA20 fixture payload blocks, filtering exact teams and current season."""
+ raw=unescape(getattr(page,"raw",""))
+ chunks=re.split(r'\\\\?"match_id\\\\?":\\\\?"',raw)
+ found=[]
+ for chunk in chunks[1:]:
+  def field(name):
+   m=re.search(r'\\\\?"'+re.escape(name)+r'\\\\?":\\\\?"([^"\\\\]*)',chunk)
+   return m.group(1) if m else None
+  season=field("comp_season") or field("season")
+  t1=field("team1_name"); t2=field("team2_name")
+  date=field("start_date"); venue=field("ground_name")
+  mid=chunk.split('"',1)[0].split("\\\\",1)[0]
+  if not t1 or not t2 or not date: continue
+  if not wanted.issubset({norm(t1),norm(t2)}): continue
+  target_year=date[:4]
+  if season and target_year not in season: continue
+  found.append({"teams":t1+" vs "+t2,"date":date,"venue":venue,
+    "source_url":"https://www.sa20.co.za/matches/fixtures","match_id":mid})
+ return found
 def collect(data,get=fetch):
  m=data.get("target_match") or {}; wanted={norm(m.get("team_1")),norm(m.get("team_2"))}-{""}
  if len(wanted)!=2: print("No complete target fixture; skipped."); return 0,[]
@@ -93,6 +113,14 @@ def collect(data,get=fetch):
       "venue":card["venue"],"result":None,"source":source,"source_url":source,
       "sources":[{"provider":"bbl","url":source},{"provider":"cricket_australia","url":url}],
       "verification_status":"official_fixture_listing","competition":"BBL",
+      "checked_at":datetime.now(timezone.utc).isoformat()})
+   # SA20 fixture records from the official embedded payload; exact teams/date only.
+   if provider=="sa20":
+    for card in sa20_embedded_matches(page,wanted):
+     records.append({"record_type":"match","teams":card["teams"],"date":card["date"],
+      "venue":card["venue"],"result":None,"source":url,"source_url":url,
+      "sources":[{"provider":"sa20","url":url}],"match_id":card["match_id"],
+      "verification_status":"official_fixture_listing","competition":"SA20",
       "checked_at":datetime.now(timezone.utc).isoformat()})
    # SA20 and any BPL pages with structured data: accept only exact target fixture competitors.
    for block in page.jsonld:
