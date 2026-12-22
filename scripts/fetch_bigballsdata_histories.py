@@ -355,9 +355,19 @@ def main():
         return 0
     target_key = "|".join(str(target.get(key) or "") for key in ("team_1", "team_2", "date"))
     force = os.environ.get("FORCE_HISTORY_REFRESH", "").casefold() == "true"
-    if cooldown_active(data, target_key, force=force):
-        print("BigBallsData scorecard collection is in its six-hour success / twenty-minute retry cooldown.")
+    history_gaps=any(
+        sum(1 for row in (p.get("recent_matches") or [])[:10]
+            if row.get("match_id")
+            and any(str(src).startswith("https://") for src in (list(row.get("sources") or [])+[row.get("source")]))
+            and isinstance(row.get("batting"),dict) and row.get("batting")
+            and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
+        for team in data.get("teams",[])[:2] for p in team.get("players",[]) if p.get("name")
+    )
+    if cooldown_active(data, target_key, force=force) and not history_gaps:
+        print("BigBallsData scorecard histories are complete; six-hour cooldown applies.")
         return 0
+    if history_gaps and cooldown_active(data, target_key, force=force):
+        print("Incomplete player histories detected; bypassing BigBallsData cooldown for a repair attempt.")
     data["bigballsdata_player_history_target_key"] = target_key
     # A previous success timestamp must not suppress retries after this attempt fails.
     data.pop("bigballsdata_player_history_checked_at", None)
