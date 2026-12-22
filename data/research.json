@@ -271,10 +271,11 @@
     "venue": "Niranjan Shah Stadium, Rajkot, India",
     "format": "T20",
     "competition": "Sri Lanka in India 2026/27 — 1st T20I",
-    "cricbuzz_match_id": "",
+    "cricbuzz_match_id": "151646",
     "sources": [
       "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
-    ]
+    ],
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/151646/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026"
   },
   "teams": [
     {
@@ -584,7 +585,7 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 2,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -638,7 +639,7 @@
                 "maidens": 0,
                 "runs": 13,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1107,7 +1108,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 1,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1134,7 +1135,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1234,7 +1235,7 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1257,7 +1258,7 @@
                 "maidens": 0,
                 "runs": 63,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1376,7 +1377,7 @@
                 "maidens": 0,
                 "runs": 6,
                 "wickets": 0,
-                "economy": 36.0
+                "economy": 36
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1426,7 +1427,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 2,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1449,7 +1450,7 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 2,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1476,7 +1477,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 0,
-                "economy": 16.0
+                "economy": 16
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1499,7 +1500,7 @@
                 "maidens": 0,
                 "runs": 39,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1791,7 +1792,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 0,
-                "economy": 16.0
+                "economy": 16
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1841,7 +1842,7 @@
                 "maidens": 0,
                 "runs": 7,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1887,7 +1888,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1968,7 +1969,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2045,7 +2046,7 @@
                 "maidens": 0,
                 "runs": 40,
                 "wickets": 2,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2072,7 +2073,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2679,7 +2680,7 @@
                 "maidens": 0,
                 "runs": 40,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2821,7 +2822,7 @@
                 "maidens": 0,
                 "runs": 52,
                 "wickets": 1,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2848,7 +2849,7 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 3,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2990,7 +2991,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3067,7 +3068,7 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3136,7 +3137,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 1,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3205,7 +3206,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 1,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3370,7 +3371,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 2,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3458,7 +3459,7 @@
                 "maidens": 0,
                 "runs": 42,
                 "wickets": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4332,7 +4333,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4359,7 +4360,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4432,7 +4433,7 @@
                 "maidens": 0,
                 "runs": 42,
                 "wickets": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4643,7 +4644,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4881,7 +4882,7 @@
                 "maidens": 0,
                 "runs": 9,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5000,7 +5001,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 1,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5140,7 +5141,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 2,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5244,7 +5245,7 @@
                 "maidens": 0,
                 "runs": 48,
                 "wickets": 1,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5455,7 +5456,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5478,7 +5479,7 @@
                 "maidens": 0,
                 "runs": 27,
                 "wickets": 2,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5762,7 +5763,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5908,7 +5909,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -6177,7 +6178,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -6250,12 +6251,42 @@
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "official_playing_xi": {
-    "status": "unconfirmed",
+    "status": "confirmed",
     "target_match_key": "India|Sri Lanka|2026-12-22",
-    "source": null,
+    "source": "https://www.cricbuzz.com/cricket-match-squads/151646/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026",
+    "source_type": "live_scorecard",
     "announced_at": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
+    "observed_at": "2026-12-22T14:06:48.078Z",
+    "teams": {
+      "India": [
+        "Vaibhav Sooryavanshi",
+        "Abhishek Sharma",
+        "Ishan Kishan",
+        "Shreyas Iyer",
+        "Tilak Varma",
+        "Naman Dhir",
+        "Shivam Dube",
+        "Axar Patel",
+        "Arshdeep Singh",
+        "Varun Chakaravarthy",
+        "Prince Yadav"
+      ],
+      "Sri Lanka": [
+        "Pathum Nissanka",
+        "Lahiru Udara",
+        "Kusal Mendis",
+        "Kamindu Mendis",
+        "Janith Liyanage",
+        "Dasun Shanaka",
+        "Chamindu Wickramasinghe",
+        "Tharindu Ratnayake",
+        "Maheesh Theekshana",
+        "Eshan Malinga",
+        "Nuwan Thushara"
+      ]
+    },
+    "verification_method": "Verified from the exact Cricbuzz match-squads page's explicit Playing XI panel; exactly 11 player-profile entries matched each fixture-bound published squad.",
+    "retrieval_provider": "Cricbuzz live match-centre Playing XI panel"
   },
   "live_state": {
     "dismissed_players": [],
