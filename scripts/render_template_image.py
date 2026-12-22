@@ -224,7 +224,7 @@ def ground():
 # Player table panels at right side
 RX,RW=574,544
 def players(team,x,y,h,headcolor):
-    panel(x,y,RW,h); bar(x+3,y+3,RW-6,32,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) - ACCORDING (BEST TO NEXT)',headcolor,13)
+    panel(x,y,RW,h); bar(x+3,y+3,RW-6,32,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS) (11) • HISTORY COVERAGE /10',headcolor,13)
     yy=y+35; namew=132; typew=42; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,24,"PLAYER",NAVY,10,True,WHITE);cell(x+4+namew,yy,typew,24,"TYPE",NAVY,9,True,WHITE)
     for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,24,str(j+1),NAVY,9,True,WHITE)

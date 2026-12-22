@@ -18,6 +18,28 @@ def venue_match_key(record):
     return date,tuple(sorted(scores))
 
 
+def validate_player_history_coverage(player):
+    """Keep a ten-match target while allowing honest, sourced partial coverage."""
+    name=str(player.get("name") or "Unknown player")
+    try:
+        required=int(player.get("history_required_records",10))
+    except (TypeError,ValueError):
+        return False, f"invalid history_required_records for {name}."
+    if required != 10:
+        return False, f"{name} must retain the ten-match history target."
+    records=player.get("recent_matches") or []
+    if len(records)>10:
+        return False, f"{name} has more than ten retained history records."
+    status=str(player.get("history_status") or "")
+    if len(records)<10:
+        if status not in ("partial_verified_history","no_verified_records_in_checked_sources"):
+            return False, f"{name} has partial history without an explicit coverage status."
+        if not player.get("history_checked_at") or not player.get("history_sources_checked"):
+            return False, f"{name} has partial history without recorded source checks."
+    elif status and status != "complete_last_10":
+        return False, f"{name} has ten records but an inconsistent history status."
+    return True, ""
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     # Research completeness is independent of delivery timing. A completed
@@ -48,28 +70,10 @@ def main():
         if len(declared)!=11 or set(declared)!=set(names):
             raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
         for player in players:
-            # Use the collector's explicit per-player target rather than demanding
-            # fabricated career totals. The source collector may lower the 10-match
-            # target only after recording which sources were checked and the
-            # player's verified coverage status.
-            required_raw=player.get("history_required_records",10)
-            try:
-                required=int(required_raw)
-            except (TypeError,ValueError):
-                raise SystemExit(f"Report blocked: invalid history_required_records for {player['name']}.")
-            if required<0 or required>10:
-                raise SystemExit(f"Report blocked: history_required_records for {player['name']} must be between 0 and 10.")
-            history_status=str(player.get("history_status") or "")
-            if required < 10:
-                if history_status not in ("partial_verified_history","no_verified_records_in_checked_sources"):
-                    raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without an explicit coverage status.")
-                if not player.get("history_checked_at") or not player.get("history_sources_checked"):
-                    raise SystemExit(f"Report blocked: {player['name']} has a reduced history target without recorded source checks.")
-            elif history_status and history_status != "complete_last_10":
-                raise SystemExit(f"Report blocked: {player['name']} has 10 records but an inconsistent history status.")
+            history_ok, history_reason=validate_player_history_coverage(player)
+            if not history_ok:
+                raise SystemExit("Report blocked: "+history_reason)
             records=player.get("recent_matches") or []
-            if len(records)!=required:
-                raise SystemExit(f"Report blocked: {player['name']} has {len(records)} sourced recent records; {required} are required by the player-history target.")
             seen_ids=set()
             for idx,record in enumerate(records):
                 match_id=str(record.get("match_id") or "").strip()
