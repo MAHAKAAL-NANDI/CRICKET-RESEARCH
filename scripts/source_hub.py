@@ -55,6 +55,14 @@ SOURCE_REGISTRY = {
     "emirates_cricket": {"url": "https://www.emiratescricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     "usa_cricket": {"url": "https://usacricket.org/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     "uganda_cricket": {"url": "https://www.ugandacricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    # Free/open web statistics, news and broadcaster/channel sources (candidate adapters).
+    "cricmetric": {"url": "https://www.cricmetric.com/", "record_types": ["player_profile", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "public_statistics"},
+    "cricket_com": {"url": "https://www.cricket.com/", "record_types": ["match", "player_profile", "player_appearance", "squad", "playing_xi"], "integration": "candidate", "tier": "public_statistics"},
+    "wisden": {"url": "https://www.wisden.com/", "record_types": ["match", "player_profile", "squad"], "integration": "candidate", "tier": "cricket_media"},
+    "bbc_sport_cricket": {"url": "https://www.bbc.com/sport/cricket", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "cricket_media"},
+    "sky_sports_cricket": {"url": "https://www.skysports.com/cricket", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "cricket_broadcaster"},
+    "icc_tv": {"url": "https://www.icc.tv/", "record_types": ["match", "video", "broadcast"], "integration": "candidate", "tier": "official_cricket_channel"},
+    "cricket_channel": {"url": "https://www.youtube.com/@Cricket", "record_types": ["video", "broadcast", "match"], "integration": "candidate", "tier": "cricket_channel"},
     # Independent statistical archives and licensed data APIs.
     "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
     "opencricket": {"url": "https://opencricketapi.com/", "record_types": ["player_profile", "match"], "integration": "active_optional", "tier": "free_api", "monthly_limit": 1000},
@@ -120,6 +128,7 @@ def _infer_provider(url):
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
         ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
         ("cricketireland.ie", "cricket_ireland"), ("kncb.nl", "kncb"), ("hkcricket.org", "cricket_hong_kong"), ("cricketnepal.org.np", "cricket_nepal"), ("cricketmalaysia.com", "cricket_malaysia"), ("cricketnamibia.com", "cricket_namibia"), ("cricketscotland.com", "cricket_scotland"), ("emiratescricket.com", "emirates_cricket"), ("usacricket.org", "usa_cricket"), ("ugandacricket.com", "uganda_cricket"), ("opencricketapi.com", "opencricket"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
+        ("cricmetric.com", "cricmetric"), ("cricket.com", "cricket_com"), ("wisden.com", "wisden"), ("bbc.com", "bbc_sport_cricket"), ("skysports.com", "sky_sports_cricket"), ("icc.tv", "icc_tv"), ("youtube.com", "cricket_channel"),
         ("cricketarchive.com", "cricketarchive"), ("cricketdatabase.com", "cricket_database"), ("cricketwise.org", "cricketwise"), ("sportradar.com", "sportradar"),
         ("cricketapi.com", "roanuz"), ("api-sports.io", "api_sports"),
     )
