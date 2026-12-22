@@ -6129,16 +6129,14 @@
   "xi_last_checked_at": "2026-12-22T08:58:09.368Z",
   "live_state": {
     "dismissed_players": [
-      "Harry Dixon",
-      "Jake Fraser-McGurk",
-      "Jonny Bairstow",
-      "Josh Brown"
+      "Josh Brown",
+      "Jake Fraser-McGurk"
     ],
-    "last_updated": "2026-12-22T09:18:44.527714+00:00",
-    "source": "Cricbuzz public match-centre scorecard 167490",
+    "last_updated": "2026-12-22T09:22:00+00:00",
+    "source": "Live match-thread scorecard corroboration: Melbourne Renegades 177/2 at 13.2 overs; wickets confirmed for Josh Brown and Jake Fraser-McGurk",
     "match_id": "167490",
     "match_status": "live",
-    "correction_note": "Previous three-dismissal snapshot was stale/incorrect; user confirmed only one wicket had fallen."
+    "correction_note": "Replaced contradictory four-name Cricbuzz snapshot with the two dismissals supported by the live innings wicket total and match-thread wicket entries."
   },
   "image_preview_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
