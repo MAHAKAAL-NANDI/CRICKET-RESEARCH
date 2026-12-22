@@ -126,6 +126,7 @@ def scorecard_teams(payload):
         if not team_name:
             continue
         bucket = result.setdefault(team_name, {})
+        dismissed_in_innings = set()
         for batter in entries:
             if not isinstance(batter, dict):
                 continue
@@ -137,6 +138,7 @@ def scorecard_teams(payload):
             } and "retired hurt" not in description
             if name and confirmed:
                 bucket[name] = {"name": name, "status": "out"}
+                dismissed_in_innings.add(name)
 
         # Cricbuzz scorecards expose the innings wicket total separately from
         # batter rows. Reject contradictory snapshots instead of removing too
@@ -148,9 +150,9 @@ def scorecard_teams(payload):
                 wicket_total = int(wicket_value)
             except (TypeError, ValueError):
                 raise RuntimeError("Cricbuzz scorecard has an invalid innings wicket total")
-            if wicket_total < len(bucket):
+            if wicket_total < len(dismissed_in_innings):
                 raise RuntimeError(
-                    f"Cricbuzz dismissal rows ({len(bucket)}) exceed innings wickets ({wicket_total}) "
+                    f"Cricbuzz dismissal rows ({len(dismissed_in_innings)}) exceed innings wickets ({wicket_total}) "
                     f"for {team_name}; refusing this snapshot"
                 )
     return [{"name": team, "players": list(players.values())}
