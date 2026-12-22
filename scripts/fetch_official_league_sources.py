@@ -80,19 +80,22 @@ def bbl_cards(page, wanted):
  return found
 def sa20_embedded_matches(page, wanted):
  """Parse escaped SA20 fixture payload blocks, filtering exact teams and current season."""
- raw=unescape(getattr(page,"raw",""))
- chunks=re.split(r'\\\\?"match_id\\\\?":\\\\?"',raw)
+ raw=getattr(page,"raw","")
+ # Serialized payloads contain multiple levels of escaped quotes. Removing
+ # escape slashes exposes JSON-style key/value text for conservative extraction.
+ clean=re.sub(r"\\\\+", "", unescape(raw))
+ chunks=re.split(r'"match_id"\\s*:\\s*"',clean)
  found=[]
  for chunk in chunks[1:]:
   def field(name):
-   m=re.search(re.escape(name)+r'\\\\?":\\\\?"([^"\\\\]*)',chunk)
+   m=re.search(r'"'+re.escape(name)+r'"\\s*:\\s*"([^"]*)"',chunk)
    return m.group(1) if m else None
+  mid=chunk.split('"',1)[0]
   season=field("comp_season") or field("season")
   t1=field("team1_name"); t2=field("team2_name")
   date=field("start_date"); venue=field("ground_name")
-  mid=chunk.split('"',1)[0].split("\\\\",1)[0]
   if not t1 or not t2 or not date: continue
-  if not wanted.issubset({norm(t1),norm(t2)}): continue
+  if wanted!={norm(t1),norm(t2)}: continue
   target_year=date[:4]
   if season and target_year not in season: continue
   found.append({"teams":t1+" vs "+t2,"date":date,"venue":venue,
