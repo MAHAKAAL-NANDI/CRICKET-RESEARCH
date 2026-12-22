@@ -294,7 +294,7 @@
       ]
     }
   ],
-  "bigballsdata_player_history_attempted_at": "2026-12-22T14:50:44.045661+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-22T14:56:30.836981+00:00",
   "bigballsdata_player_history_version": 1,
   "xi_source_status": "confirmed_from_official_live_scorecard",
   "bigballsdata_player_history_scorecards_fetched": 0,
@@ -3380,7 +3380,7 @@
         }
       ],
       "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-22T14:50:39.380275+00:00"
+      "squad_checked_at": "2026-12-22T14:56:00.203481+00:00"
     },
     {
       "name": "Sri Lanka",
@@ -5934,14 +5934,14 @@
         }
       ],
       "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-22T14:50:39.380275+00:00"
+      "squad_checked_at": "2026-12-22T14:56:00.203481+00:00"
     }
   ],
   "squad_source": {
     "source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
     "status": "official_playing_xi",
     "fixture_key": "India|Sri Lanka|2026-12-22",
-    "checked_at": "2026-12-22T14:50:39.380275+00:00",
+    "checked_at": "2026-12-22T14:56:00.203481+00:00",
     "note": "Verified XI retained; squad extras removed."
   },
   "official_playing_xi": {
@@ -5998,13 +5998,13 @@
   },
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-22",
-    "refreshed_at": "2026-12-22T14:50:50.954146+00:00"
+    "refreshed_at": "2026-12-22T14:56:38.467650+00:00"
   },
   "published_squads": {
     "source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-22",
-    "checked_at": "2026-12-22T14:50:39.380275+00:00",
+    "checked_at": "2026-12-22T14:56:00.203481+00:00",
     "teams": {
       "India": [
         "Shreyas Iyer",
@@ -6047,7 +6047,7 @@
   "cricsheet_history_target_key": "India|Sri Lanka|2026-12-22",
   "cricsheet_archives_checked": 1,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-22T14:45:12.302180+00:00",
+  "team_last_5_checked_at": "2026-12-22T14:56:30.627831+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-22T14:09:06Z",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-22",
@@ -6071,13 +6071,13 @@
     }
   },
   "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-22T14:50:45.351861+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T14:56:32.050943+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
   "venue_last_10_checked_at": "2026-12-22T14:12:37.419Z",
   "cricket_australia_player_history_fixtures_checked": 201,
   "cricket_australia_player_history_scorecards_failed": 0,
-  "google_discovered_venue_checked_at": "2026-12-22T14:50:45.593495+00:00",
+  "google_discovered_venue_checked_at": "2026-12-22T14:56:32.255640+00:00",
   "google_discovered_venue_status": "unavailable",
   "image_delivery": {
     "target_match_key": "India|Sri Lanka|2026-12-22",
@@ -6088,5 +6088,5 @@
     "payload_sha256": "48b797634daddafcf456f6cd6b9e74e4fccf76f760386f0c7974a0696c510363",
     "workflow_run_id": "51085936112"
   },
-  "bigballsdata_player_history_checked_at": "2026-12-22T14:50:44.220959+00:00"
+  "bigballsdata_player_history_checked_at": "2026-12-22T14:56:30.912007+00:00"
 }
