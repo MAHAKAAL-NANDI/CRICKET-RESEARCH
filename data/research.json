@@ -5913,11 +5913,11 @@
   "image_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "final_xi",
-    "sent_at": "2026-12-22T11:38:35.335527+00:00",
+    "sent_at": "2026-12-22T11:57:36.030109+00:00",
     "status": "telegram_confirmed",
     "telegram_message_id": 83,
-    "payload_sha256": "b14ed98a6b19a48365b08b3e0737c13a726ef6dbea5db3f167d6a4a4ed8cc0f6",
-    "workflow_run_id": "51047436850"
+    "payload_sha256": "4062fca3cdd1e30a4357c09230bda9531b479c9ffc00b60a9de66847e75dec87",
+    "workflow_run_id": "51051053862"
   },
   "fenstats_venue_version": 5,
   "cricket_australia_player_history_checked_at": "2026-12-22T11:57:20.980353+00:00",
