@@ -39,6 +39,7 @@ on:
       - "scripts/fetch_fenstats_venue.py"
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_bigballsdata_api.py"
+      - "scripts/check_cricketdatabase_api.py"
       - "scripts/fetch_bigballsdata_histories.py"
       - "scripts/persist_research_data.py"
       - "scripts/report_spec.py"
