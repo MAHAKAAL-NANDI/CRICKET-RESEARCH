@@ -30,6 +30,7 @@ jobs:
   poll-dismissals:
     outputs:
       newly_out: ${{ steps.poll.outputs.newly_out }}
+      snapshot_changed: ${{ steps.poll.outputs.snapshot_changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
