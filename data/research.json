@@ -138,11 +138,160 @@
       "teams": "England vs India",
       "score": "171/9 (20.0) vs 145/9 (20.0)",
       "result": "England won by 26 runs",
+      "format": "T20I",
+      "competition": "England tour of India 2025",
+      "source": "https://www.auction200.com/match/t20i/2025/1439901/",
+      "match_id": "auction200:t20i:1439901",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.auction200.com/match/t20i/2025/1439901/",
+      "sources": [
+        "https://www.auction200.com/match/t20i/2025/1439901/"
+      ]
+    },
+    {
+      "date": "2024-12-05",
+      "teams": "Rajasthan vs Bengal",
+      "score": "153/9 (20.0) vs 154/3 (18.3)",
+      "result": "Bengal won by 7 wickets",
       "format": "T20",
-      "competition": "England tour of India",
-      "venue": "Niranjan Shah Stadium, Rajkot",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1439901"
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-rajasthan-84834/scorecard",
+      "match_id": "ipl:smat:84834",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-rajasthan-84834/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-rajasthan-84834/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-05",
+      "teams": "Mizoram vs Hyderabad (India)",
+      "score": "123/10 (18.3) vs 127/0 (11.4)",
+      "result": "Hyderabad (India) won by 10 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-mizoram-84841/scorecard",
+      "match_id": "ipl:smat:84841",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-mizoram-84841/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-mizoram-84841/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-05",
+      "teams": "Bihar vs Madhya Pradesh",
+      "score": "117/9 (20.0) vs 118/2 (17.3)",
+      "result": "Madhya Pradesh won by 8 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-madhya-pradesh-84835/scorecard",
+      "match_id": "ipl:smat:84835",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-madhya-pradesh-84835/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-madhya-pradesh-84835/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-03",
+      "teams": "Meghalaya vs Mizoram",
+      "score": "111/8 (20.0) vs 112/4 (17.2)",
+      "result": "Mizoram won by 6 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/meghalaya-vs-mizoram-84825/scorecard",
+      "match_id": "ipl:smat:84825",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/meghalaya-vs-mizoram-84825/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/meghalaya-vs-mizoram-84825/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-03",
+      "teams": "Rajasthan vs Punjab",
+      "score": "161/9 (20.0) vs 162/5 (17.4)",
+      "result": "Punjab won by 5 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/punjab-vs-rajasthan-84826/scorecard",
+      "match_id": "ipl:smat:84826",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/punjab-vs-rajasthan-84826/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/punjab-vs-rajasthan-84826/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-03",
+      "teams": "Madhya Pradesh vs Hyderabad (India)",
+      "score": "178/8 (20.0) vs 171/9 (20.0)",
+      "result": "Madhya Pradesh won by 7 runs",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-madhya-pradesh-84823/scorecard",
+      "match_id": "ipl:smat:84823",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-madhya-pradesh-84823/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-madhya-pradesh-84823/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-03",
+      "teams": "Bihar vs Bengal",
+      "score": "147/6 (20.0) vs 150/1 (14.0)",
+      "result": "Bengal won by 9 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-bihar-84816/scorecard",
+      "match_id": "ipl:smat:84816",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-bihar-84816/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-bihar-84816/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-01",
+      "teams": "Bihar vs Mizoram",
+      "score": "199/2 (20.0) vs 96/10 (15.0)",
+      "result": "Bihar won by 103 runs",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-mizoram-84801/scorecard",
+      "match_id": "ipl:smat:84801",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-mizoram-84801/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-mizoram-84801/scorecard"
+      ]
+    },
+    {
+      "date": "2024-12-01",
+      "teams": "Punjab vs Hyderabad (India)",
+      "score": "196/6 (20.0) vs 189/10 (20.0)",
+      "result": "Punjab won by 7 runs",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy 2024",
+      "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-punjab-84806/scorecard",
+      "match_id": "ipl:smat:84806",
+      "venue": "Niranjan Shah Stadium, Rajkot, India",
+      "gender": "male",
+      "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-punjab-84806/scorecard",
+      "sources": [
+        "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-punjab-84806/scorecard"
+      ]
     }
   ],
   "bigballsdata_player_history_attempted_at": "2026-12-22T13:31:06.674971+00:00",
@@ -171,26 +320,103 @@
   "alert_refresh_requested_at": "2026-12-22T09:26:45+00:00",
   "bigballsdata_player_history_unavailable_scorecards": 0,
   "same_ground_last_5": {
-    "verified": false,
+    "verified": true,
     "matches": [
       {
         "date": "2025-01-28",
         "teams": "England vs India",
         "score": "171/9 (20.0) vs 145/9 (20.0)",
         "result": "England won by 26 runs",
+        "format": "T20I",
+        "competition": "England tour of India 2025",
+        "source": "https://www.auction200.com/match/t20i/2025/1439901/",
+        "match_id": "auction200:t20i:1439901",
+        "venue": "Niranjan Shah Stadium, Rajkot, India",
+        "gender": "male",
+        "source_url": "https://www.auction200.com/match/t20i/2025/1439901/",
+        "sources": [
+          "https://www.auction200.com/match/t20i/2025/1439901/"
+        ]
+      },
+      {
+        "date": "2024-12-05",
+        "teams": "Rajasthan vs Bengal",
+        "score": "153/9 (20.0) vs 154/3 (18.3)",
+        "result": "Bengal won by 7 wickets",
         "format": "T20",
-        "competition": "England tour of India",
-        "venue": "Niranjan Shah Stadium, Rajkot",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1439901"
+        "competition": "Syed Mushtaq Ali Trophy 2024",
+        "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-rajasthan-84834/scorecard",
+        "match_id": "ipl:smat:84834",
+        "venue": "Niranjan Shah Stadium, Rajkot, India",
+        "gender": "male",
+        "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-rajasthan-84834/scorecard",
+        "sources": [
+          "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bengal-vs-rajasthan-84834/scorecard"
+        ]
+      },
+      {
+        "date": "2024-12-05",
+        "teams": "Mizoram vs Hyderabad (India)",
+        "score": "123/10 (18.3) vs 127/0 (11.4)",
+        "result": "Hyderabad (India) won by 10 wickets",
+        "format": "T20",
+        "competition": "Syed Mushtaq Ali Trophy 2024",
+        "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-mizoram-84841/scorecard",
+        "match_id": "ipl:smat:84841",
+        "venue": "Niranjan Shah Stadium, Rajkot, India",
+        "gender": "male",
+        "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-mizoram-84841/scorecard",
+        "sources": [
+          "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/hyderabad-india-vs-mizoram-84841/scorecard"
+        ]
+      },
+      {
+        "date": "2024-12-05",
+        "teams": "Bihar vs Madhya Pradesh",
+        "score": "117/9 (20.0) vs 118/2 (17.3)",
+        "result": "Madhya Pradesh won by 8 wickets",
+        "format": "T20",
+        "competition": "Syed Mushtaq Ali Trophy 2024",
+        "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-madhya-pradesh-84835/scorecard",
+        "match_id": "ipl:smat:84835",
+        "venue": "Niranjan Shah Stadium, Rajkot, India",
+        "gender": "male",
+        "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-madhya-pradesh-84835/scorecard",
+        "sources": [
+          "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/bihar-vs-madhya-pradesh-84835/scorecard"
+        ]
+      },
+      {
+        "date": "2024-12-03",
+        "teams": "Meghalaya vs Mizoram",
+        "score": "111/8 (20.0) vs 112/4 (17.2)",
+        "result": "Mizoram won by 6 wickets",
+        "format": "T20",
+        "competition": "Syed Mushtaq Ali Trophy 2024",
+        "source": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/meghalaya-vs-mizoram-84825/scorecard",
+        "match_id": "ipl:smat:84825",
+        "venue": "Niranjan Shah Stadium, Rajkot, India",
+        "gender": "male",
+        "source_url": "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/meghalaya-vs-mizoram-84825/scorecard",
+        "sources": [
+          "https://www.ipl.com/matches/syed-mushtaq-ali-trophy-129336/meghalaya-vs-mizoram-84825/scorecard"
+        ]
       }
     ],
-    "source": "Filtered exact-ground men's T20/T20I/IT20 records"
+    "source": "Same verified exact-ground sample as the latest-ten venue panel; latest five matches overall."
   },
   "bigballsdata_player_history_target_key": "India|Sri Lanka|2026-12-22",
   "bigballsdata_player_history_matches_checked": 0,
   "alert_refresh_reason": "Explicit user-requested in-place refresh of the existing Telegram match report; do not create a duplicate message.",
-  "ground_stats": {},
+  "ground_stats": {
+    "sample_count": 10,
+    "average_first_innings": 155.6,
+    "average_second_innings": 142.4,
+    "highest_innings_score": 199,
+    "lowest_innings_score": 96,
+    "highest_successful_chase": 162,
+    "lowest_successful_defence": 171
+  },
   "instructions": {
     "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
     "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
@@ -6368,9 +6594,10 @@
       "provider_version": 2
     }
   },
-  "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
+  "venue_last_10_source": "IPL.com Syed Mushtaq Ali Trophy 2024 venue scorecards plus Auction200 T20I scorecard; exact Niranjan Shah Stadium, Rajkot; latest completed matches before target fixture.",
   "fenstats_venue_checked_at": "2026-12-22T13:31:08.054219+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
-  "bigballsdata_player_history_checked_at": "2026-12-22T13:31:06.899464+00:00"
+  "bigballsdata_player_history_checked_at": "2026-12-22T13:31:06.899464+00:00",
+  "venue_last_10_checked_at": "2026-12-22T14:12:37.419Z"
 }
