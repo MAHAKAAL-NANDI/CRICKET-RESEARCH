@@ -37,6 +37,7 @@ on:
       - "scripts/fetch_tigzig_odi_histories.py"
       - "scripts/fetch_match_squads.py"
       - "scripts/fetch_fenstats_venue.py"
+      - "scripts/fetch_opencricket_research.py"
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_bigballsdata_api.py"
       - "scripts/fetch_bigballsdata_histories.py"
@@ -223,6 +224,15 @@ jobs:
         run: |
           if ! python scripts/fetch_fenstats_venue.py; then
             echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
+          fi
+      - name: Supplement section histories from OpenCricket API
+        if: steps.refresh.outputs.refresh == 'true'
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          FORCE_OPENCRICKET_REFRESH: ${{ github.event.inputs.force_refresh }}
+        run: |
+          if ! python scripts/fetch_opencricket_research.py; then
+            echo "::warning::OpenCricket section fallback failed; existing verified section records are retained and strict readiness validation remains active."
           fi
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
