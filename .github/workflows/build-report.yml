@@ -165,6 +165,13 @@ jobs:
         timeout-minutes: 2
         continue-on-error: true
         run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Supplement player career profiles from free OpenCricket Starter API
+        if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 6
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "22"
+        run: python scripts/fetch_opencricket_profiles.py
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
         run: |
