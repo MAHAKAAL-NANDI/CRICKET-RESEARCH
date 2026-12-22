@@ -152,8 +152,6 @@ def scorecard_teams(payload):
                     f"Cricbuzz dismissal rows ({len(bucket)}) exceed innings wickets ({wicket_total}) "
                     f"for {team_name}; refusing this snapshot"
                 )
-    if len(result) < 2:
-        raise RuntimeError("Cricbuzz scorecard did not contain both batting teams; refusing partial snapshot")
     return [{"name": team, "players": list(players.values())}
             for team, players in result.items()]
 
