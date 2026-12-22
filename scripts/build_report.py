@@ -15,12 +15,14 @@ SOURCE = ROOT / "data" / "research.json"
 DEST = ROOT / "output" / "cricket_research_report.xlsx"
 NAVY, PALE, WHITE, GREY = "17365D", "EAF1F8", "FFFFFF", "666666"
 EDGE = Side(style="thin", color="B7C9D6")
-ROLE_ORDER = ("Batsman", "All rounder", "Bowler")
+ROLE_ORDER = ("Batsman", "All rounder", "Bowler", "Unverified")
 
 def clean(x):
     return "" if x is None else x
 
-def role_group(role):
+def role_group(role, verified=True):
+    if verified is False:
+        return "Unverified"
     r = " ".join(re.sub(r"[^a-z]+", " ", str(role or "").casefold()).split())
     if any(k in r for k in ("all round", "allround")):
         return "All rounder"
@@ -28,7 +30,7 @@ def role_group(role):
         return "Bowler"
     if any(k in r for k in ("bat", "batter", "batsman", "opening")):
         return "Batsman"
-    return "Batsman"
+    return "Unverified"
 
 def normalize_player_name(name):
     """Normalize names for exact dismissal matching without fuzzy substitutions."""
@@ -214,7 +216,7 @@ def main():
             players = [
                 p for p in team.get("players", [])
                 if p.get("name")
-                and role_group(p.get("role")) == group
+                and role_group(p.get("role"), p.get("role_verified", True)) == group
                 and not is_dismissed(p, dismissed_names)
             ]
             grouped.append(players[:11])
