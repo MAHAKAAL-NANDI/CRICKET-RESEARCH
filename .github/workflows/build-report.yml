@@ -407,7 +407,28 @@ jobs:
                   result = json.loads(response.read().decode("utf-8"))
           except urllib.error.HTTPError as exc:
               detail = exc.read().decode("utf-8", errors="replace")[:1200]
-              raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
+              # Telegram returns HTTP 400 when editMessageMedia is asked to
+              # replace a message with byte-for-byte identical content. That
+              # means the existing alert is already current, not that delivery
+              # failed. Treat only this exact no-op response as success.
+              try:
+                  error_payload = json.loads(detail)
+              except (TypeError, ValueError):
+                  error_payload = {}
+              description = str(error_payload.get("description") or "").casefold()
+              if (
+                  edit_existing
+                  and exc.code == 400
+                  and description.startswith("bad request: message is not modified")
+              ):
+                  status = 200
+                  result = {
+                      "ok": True,
+                      "result": {"message_id": int(os.environ.get("EXISTING_MESSAGE_ID", "0"))},
+                  }
+                  print("Telegram report is already current; no edit was necessary.")
+              else:
+                  raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
           message = result.get("result") or {}
           message_id = message.get("message_id")
           if edit_existing:
