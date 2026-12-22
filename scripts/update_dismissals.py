@@ -39,15 +39,21 @@ def canonical(value):
 def collect_confirmed_out(scorecard):
     if str(scorecard.get("match_status", "")).casefold() not in {"live", "in_progress"}:
         raise ValueError("Refusing to apply dismissals unless match_status is live/in_progress.")
+    scorecard_teams = scorecard.get("teams", [])
+    if not isinstance(scorecard_teams, list) or not scorecard_teams:
+        raise ValueError("Refusing to update dismissals from an empty/incomplete scorecard.")
     names = set()
-    for team in scorecard.get("teams", []):
-        for player in team.get("players", []):
+    seen_teams = {norm(team.get("name")) for team in scorecard_teams if team.get("name")}
+    expected_teams = {norm(team.get("name")) for team in []}
+    for team in scorecard_teams:
+        players = team.get("players")
+        if not isinstance(players, list) or not players:
+            raise ValueError("Refusing to update dismissals: a scorecard team has no player status rows.")
+        for player in players:
             if str(player.get("status", "")).casefold() == "out":
                 name = canonical(player.get("name"))
                 if name:
                     names.add(name)
-    if not names:
-        return set()
     return names
 
 
@@ -63,13 +69,14 @@ def apply_dismissals(research, scorecard):
     if unknown:
         raise ValueError("Dismissed names not found in the registered playing XI: " + ", ".join(unknown))
     state = research.setdefault("live_state", {})
-    existing = {canonical(x): x for x in state.get("dismissed_players", []) if canonical(x)}
-    newly_confirmed = confirmed - set(existing)
-    if not newly_confirmed:
-        return []
-    for key in newly_confirmed:
-        existing[key] = registered[key]
-    state["dismissed_players"] = sorted(existing.values(), key=lambda x: norm(x))
+    # The incoming scorecard is a complete current snapshot, not an incremental
+    # event list. Replace stale dismissals so a corrected feed can restore players.
+    newly_confirmed = confirmed - {
+        canonical(x) for x in state.get("dismissed_players", []) if canonical(x)
+    }
+    state["dismissed_players"] = sorted(
+        (registered[key] for key in confirmed), key=lambda x: norm(x)
+    )
     state["last_updated"] = datetime.now(timezone.utc).isoformat()
     state["source"] = scorecard.get("source") or "normalized live scorecard"
     return sorted(registered[k] for k in newly_confirmed)
