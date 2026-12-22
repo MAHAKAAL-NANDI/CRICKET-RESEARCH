@@ -196,7 +196,7 @@
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T12:07:19.412778+00:00",
+    "checked_at": "2026-12-22T12:09:46.125852+00:00",
     "teams": {
       "Sydney Sixers": [
         "Tim Seifert",
@@ -344,15 +344,14 @@
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
     "status": "official_playing_xi",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T12:07:19.412778+00:00",
+    "checked_at": "2026-12-22T12:09:46.125852+00:00",
     "note": "Verified XI retained; squad extras removed."
   },
-  "bigballsdata_player_history_checked_at": "2026-12-22T12:09:06.316828+00:00",
-  "bigballsdata_player_history_attempted_at": "2026-12-22T12:09:05.060031+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-22T12:10:56.059589+00:00",
   "bigballsdata_player_history_version": 1,
-  "fenstats_venue_checked_at": "2026-12-22T12:09:08.941557+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T12:10:58.685632+00:00",
   "xi_source_status": "confirmed_from_official_live_scorecard",
-  "team_last_5_checked_at": "2026-12-22T12:07:54.116998+00:00",
+  "team_last_5_checked_at": "2026-12-22T12:10:11.959410+00:00",
   "bigballsdata_player_history_scorecards_fetched": 0,
   "sources": [
     "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
@@ -361,7 +360,7 @@
   ],
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T12:09:12.587790+00:00"
+    "refreshed_at": "2026-12-22T12:11:03.981559+00:00"
   },
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
@@ -416,7 +415,7 @@
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-22T12:09:04.950873+00:00",
+      "checked_at": "2026-12-22T12:10:55.982758+00:00",
       "competition_ids": [
         "3185",
         "4499",
@@ -431,7 +430,7 @@
       "provider_version": 2
     }
   },
-  "cricket_australia_player_history_checked_at": "2026-12-22T12:09:04.950873+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-22T12:10:55.982758+00:00",
   "image_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "final_xi",
@@ -3606,7 +3605,7 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T12:07:19.412778+00:00"
+      "squad_checked_at": "2026-12-22T12:09:46.125852+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -6082,7 +6081,7 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T12:07:19.412778+00:00"
+      "squad_checked_at": "2026-12-22T12:09:46.125852+00:00"
     }
   ],
   "bigballsdata_player_history_matches_checked": 0,
@@ -6162,5 +6161,6 @@
       "source": "https://cricsheet.org/downloads/all_json.zip",
       "match_id": "1324641"
     }
-  ]
+  ],
+  "bigballsdata_player_history_checked_at": "2026-12-22T12:10:56.359265+00:00"
 }
