@@ -297,11 +297,11 @@ def is_completed_match_before_target(record, target_date):
         return False
     if record_day >= target_day:
         return False
-    teams = re.split(r"\\s+vs\\.?\\s+", str(record.get("teams") or ""), flags=re.I)
-    scores = re.split(r"\\s+vs\\.?\\s+", str(record.get("score") or ""), flags=re.I)
-    if len(teams) != 2 or not all(str(team).strip() for team in teams):
+    teams = str(record.get("teams") or "").lower().split(" vs ")
+    scores = str(record.get("score") or "").lower().split(" vs ")
+    if len(teams) != 2 or not all(team.strip() for team in teams):
         return False
-    if len(scores) != 2 or not all(re.match(r"\\s*\\d+", part) for part in scores):
+    if len(scores) != 2 or not all(part.lstrip()[:1].isdigit() for part in scores):
         return False
     return bool(str(record.get("result") or "").strip())
 
