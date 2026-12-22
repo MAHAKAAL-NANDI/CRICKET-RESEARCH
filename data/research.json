@@ -1,17 +1,29 @@
 {
-  "live_state": {
-    "dismissed_players": [
-      "Harry Dixon",
-      "Jake Fraser-McGurk",
-      "Jonny Bairstow",
-      "Josh Brown"
+  "bigballsdata_player_history_checked_at": "2026-12-22T09:19:35.771795+00:00",
+  "selected_fixture": {
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "fixture_id": "Sydney Sixers-Melbourne Renegades-2026-12-22",
+    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
+    "source_urls": [
+      "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips"
     ],
-    "last_updated": "2026-12-22T09:18:44.527714+00:00",
-    "source": "Cricbuzz public match-centre scorecard 167490",
-    "match_id": "167490",
-    "match_status": "live",
-    "correction_note": "Previous three-dismissal snapshot was stale/incorrect; user confirmed only one wicket had fallen."
+    "checked_at": "2026-12-21T09:27:49.071387+00:00"
   },
+  "fenstats_venue_version": 5,
+  "last_completed_fixture_cleanup": {
+    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
+    "completed_status": "complete",
+    "completion_source": "https://www.cricbuzz.com/api/mcenter/comm/179465",
+    "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
+  },
+  "cricsheet_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+  "cricsheet_history_checked_at": "2026-12-22T06:24:56.480760+00:00",
+  "sources": [
+    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
+    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
+    "https://www.windiescricket.com/fixtures/comp_id/9591/"
+  ],
+  "cricket_australia_player_history_version": 2,
   "same_ground_last_5": {
     "verified": true,
     "source": "Filtered exact-ground men's T20/T20I/IT20 records",
@@ -159,350 +171,6 @@
       ]
     }
   },
-  "published_squads": {
-    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-    "status": "published_match_squads",
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T09:16:23.578302+00:00",
-    "teams": {
-      "Sydney Sixers": [
-        "Tim Seifert",
-        "Oliver Davies",
-        "Josh Philippe",
-        "Lachlan Shaw",
-        "Jack Edwards",
-        "Jordan Silk",
-        "Joel Davies",
-        "Ben Dwarshuis",
-        "Chris Jordan",
-        "Sean Abbott",
-        "Jafer Chohan"
-      ],
-      "Melbourne Renegades": [
-        "Josh Brown",
-        "Jake Fraser-McGurk",
-        "Harry Dixon",
-        "Jonny Bairstow",
-        "Michael Bracewell",
-        "Will Sutherland",
-        "Ben Manenti",
-        "Tom Rogers",
-        "Sam Elliott",
-        "Matt Hennig",
-        "Callum Stow"
-      ]
-    }
-  },
-  "xi_last_checked_at": "2026-12-22T08:58:09.368Z",
-  "team_last_5_checked_at": "2026-12-22T09:17:01.237261+00:00",
-  "bigballsdata_player_history_series": "Big Bash League",
-  "research_refresh": {
-    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T09:18:01.723283+00:00"
-  },
-  "venue_last_10_matches": [
-    {
-      "date": "2026-11-29",
-      "teams": "England vs Australia",
-      "score": "181/7 (20.0) vs 174/7 (20.0)",
-      "result": "England won by 7 runs",
-      "format": "T20",
-      "competition": "England tour of Australia",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1528709"
-    },
-    {
-      "date": "2026-01-23",
-      "teams": "Sydney Sixers vs Hobart Hurricanes",
-      "score": "198/8 (20.0) vs 141/10 (17.2)",
-      "result": "Sydney Sixers won by 57 runs",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493280"
-    },
-    {
-      "date": "2026-01-16",
-      "teams": "Sydney Thunder vs Sydney Sixers",
-      "score": "189/6 (20.0) vs 191/5 (17.2)",
-      "result": "Sydney Sixers won by 5 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493274"
-    },
-    {
-      "date": "2025-12-26",
-      "teams": "Sydney Sixers vs Melbourne Stars",
-      "score": "144/10 (20.0) vs 145/3 (17.3)",
-      "result": "Melbourne Stars won by 7 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493248"
-    },
-    {
-      "date": "2025-12-17",
-      "teams": "Sydney Sixers vs Adelaide Strikers",
-      "score": "159/9 (20.0) vs 160/7 (19.2)",
-      "result": "Adelaide Strikers won by 3 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493241"
-    },
-    {
-      "date": "2025-01-24",
-      "teams": "SIX Sixers vs THU Thunder",
-      "score": "151/7 (20.0) vs 157/6 (18.5)",
-      "result": "Thunder won by 4 wickets",
-      "venue": "Sydney Cricket Ground, Sydney",
-      "format": "T20",
-      "competition": "T20 matches at venue",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2025-01-24:SIX Sixers vs THU Thunder"
-    },
-    {
-      "date": "2025-01-11",
-      "teams": "SIX Sixers vs SCO Scorchers",
-      "score": "220/3 (20.0) vs 206/7 (20.0)",
-      "result": "Sixers won by 14 runs",
-      "venue": "Sydney Cricket Ground, Sydney",
-      "format": "T20",
-      "competition": "T20 matches at venue",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2025-01-11:SIX Sixers vs SCO Scorchers"
-    },
-    {
-      "date": "2024-12-26",
-      "teams": "Melbourne Stars vs Sydney Sixers",
-      "score": "194/9 (20.0) vs 198/2 (18.1)",
-      "result": "Sydney Sixers won by 8 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://www.cricket.com.au/matches/CA%3A20891/melbourne-stars-men-sydney-sixers-men-kfc-bbl-14",
-      "match_id": "CA:20891"
-    },
-    {
-      "date": "2024-12-16",
-      "teams": "Melbourne Renegades vs Sydney Sixers",
-      "score": "169/7 (20.0) vs 172/6 (18.3)",
-      "result": "Sydney Sixers won by 5 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1443058"
-    },
-    {
-      "date": "2024-11-16",
-      "teams": "Australia vs Pakistan",
-      "score": "147/9 (20.0) vs 134/10 (19.4)",
-      "result": "Australia won by 13 runs",
-      "format": "T20",
-      "competition": "Pakistan tour of Australia",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1426553"
-    }
-  ],
-  "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
-  "cricket_australia_player_history_version": 2,
-  "bigballsdata_player_history_matches_checked": 0,
-  "bigballsdata_player_history_attempted_at": "2026-12-22T09:17:52.635824+00:00",
-  "team_last_5": {
-    "Sydney Sixers": [
-      {
-        "date": "2026-12-19",
-        "opponent": "Sydney Thunder",
-        "score": "163/7 (17.0)",
-        "opponent_score": "163/6 (17.0)",
-        "result": "Lost",
-        "venue": "ENGIE Stadium, Sydney",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545503"
-      },
-      {
-        "date": "2026-12-15",
-        "opponent": "Brisbane Heat",
-        "score": "225/4 (20.0)",
-        "opponent_score": "169/10 (18.4)",
-        "result": "Won",
-        "venue": "Brisbane Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545499"
-      },
-      {
-        "date": "2026-01-25",
-        "opponent": "Perth Scorchers",
-        "score": "132/10 (20.0)",
-        "opponent_score": "133/4 (17.3)",
-        "result": "Lost",
-        "venue": "Perth Stadium",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493281"
-      },
-      {
-        "date": "2026-01-23",
-        "opponent": "Hobart Hurricanes",
-        "score": "198/8 (20.0)",
-        "opponent_score": "141/10 (17.2)",
-        "result": "Won",
-        "venue": "Sydney Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493280"
-      },
-      {
-        "date": "2026-01-20",
-        "opponent": "Perth Scorchers",
-        "score": "99/10 (15.0)",
-        "opponent_score": "147/9 (20.0)",
-        "result": "Lost",
-        "venue": "Perth Stadium",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493278"
-      }
-    ],
-    "Melbourne Renegades": [
-      {
-        "date": "2026-12-12",
-        "opponent": "Perth Scorchers",
-        "score": "163/6 (20.0)",
-        "opponent_score": "164/6 (17.3)",
-        "result": "Lost",
-        "venue": "MA Chidambaram Stadium",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545498"
-      },
-      {
-        "date": "2026-01-17",
-        "opponent": "Adelaide Strikers",
-        "score": "99/10 (16.5)",
-        "opponent_score": "100/2 (11.5)",
-        "result": "Lost",
-        "venue": "Adelaide Oval",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493275"
-      },
-      {
-        "date": "2026-01-15",
-        "opponent": "Perth Scorchers",
-        "score": "169/8 (20.0)",
-        "opponent_score": "219/7 (20.0)",
-        "result": "Lost",
-        "venue": "Marvel Stadium, Melbourne",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493273"
-      },
-      {
-        "date": "2026-01-12",
-        "opponent": "Sydney Thunder",
-        "score": "170/8 (20.0)",
-        "opponent_score": "140/6 (15.2)",
-        "result": "Lost",
-        "venue": "ENGIE Stadium, Sydney",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493270"
-      },
-      {
-        "date": "2026-01-10",
-        "opponent": "Melbourne Stars",
-        "score": "166/7 (20.0)",
-        "opponent_score": "170/2 (15.5)",
-        "result": "Lost",
-        "venue": "Marvel Stadium, Melbourne",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493267"
-      }
-    ]
-  },
-  "fenstats_venue_version": 5,
-  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "fenstats_venue_checked_at": "2026-12-22T09:17:55.813070+00:00",
-  "official_playing_xi": {
-    "status": "confirmed",
-    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-    "source_type": "official_live_scorecard",
-    "announced_at": null,
-    "observed_at": "2026-12-22T08:58:09.368Z",
-    "teams": {
-      "Sydney Sixers": [
-        "Tim Seifert",
-        "Oliver Davies",
-        "Josh Philippe",
-        "Lachlan Shaw",
-        "Jack Edwards",
-        "Jordan Silk",
-        "Joel Davies",
-        "Ben Dwarshuis",
-        "Chris Jordan",
-        "Sean Abbott",
-        "Jafer Chohan"
-      ],
-      "Melbourne Renegades": [
-        "Josh Brown",
-        "Jake Fraser-McGurk",
-        "Harry Dixon",
-        "Jonny Bairstow",
-        "Michael Bracewell",
-        "Will Sutherland",
-        "Ben Manenti",
-        "Tom Rogers",
-        "Sam Elliott",
-        "Matt Hennig",
-        "Callum Stow"
-      ]
-    },
-    "excluded_players": {
-      "Sydney Sixers": [
-        {
-          "name": "Jake Scott",
-          "reason": "Cricket Australia marks him as the designated fielder; excluded from the 11-player XI."
-        }
-      ]
-    },
-    "retrieval_provider": "Cricket Australia official live scorecard API"
-  },
-  "cricsheet_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "target_match": {
-    "team_1": "Sydney Sixers",
-    "team_2": "Melbourne Renegades",
-    "date": "2026-12-22",
-    "time": "13:45 IST",
-    "venue": "Sydney Cricket Ground, Sydney",
-    "format": "T20",
-    "competition": "KFC BBL|16, Match 9",
-    "cricbuzz_match_id": "167490",
-    "sources": [
-      "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
-    ]
-  },
-  "cricsheet_history_version": 15,
-  "last_completed_fixture_cleanup": {
-    "fixture_key": "West Indies Women|Pakistan Women|2026-12-20",
-    "completed_status": "complete",
-    "completion_source": "https://www.cricbuzz.com/api/mcenter/comm/179465",
-    "cleaned_at": "2026-12-21T01:33:10.016892+00:00"
-  },
-  "cricket_australia_player_history_checked_at": "2026-12-22T09:17:52.532554+00:00",
-  "bigballsdata_player_history_checked_at": "2026-12-22T09:17:52.938346+00:00",
   "image_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "final_xi",
@@ -512,6 +180,11 @@
     "payload_sha256": "19febc7c84a01228a686573283b79d36a372c4b3183fd2d24ac8a13359f9d354",
     "workflow_run_id": "51018327162"
   },
+  "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+  "fenstats_venue_status": "unavailable",
+  "cricket_australia_player_history_checked_at": "2026-12-22T09:19:35.443658+00:00",
+  "team_last_5_checked_at": "2026-12-22T09:17:01.237261+00:00",
+  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "teams": [
     {
       "name": "Sydney Sixers",
@@ -3526,7 +3199,7 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T09:16:23.578302+00:00"
+      "squad_checked_at": "2026-12-22T09:18:33.670573+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -6002,10 +5675,219 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T09:16:23.578302+00:00"
+      "squad_checked_at": "2026-12-22T09:18:33.670573+00:00"
     }
   ],
-  "bigballsdata_player_history_version": 1,
+  "xi_source_status": "confirmed_from_official_live_scorecard",
+  "instructions": {
+    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
+    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
+    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
+    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
+    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
+    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
+  },
+  "live_state": {
+    "dismissed_players": [
+      "Harry Dixon",
+      "Jake Fraser-McGurk",
+      "Jonny Bairstow",
+      "Josh Brown"
+    ],
+    "last_updated": "2026-12-22T09:18:44.527714+00:00",
+    "source": "Cricbuzz public match-centre scorecard 167490",
+    "match_id": "167490",
+    "match_status": "live",
+    "correction_note": "Previous three-dismissal snapshot was stale/incorrect; user confirmed only one wicket had fallen."
+  },
+  "ground_stats": {},
+  "venue_last_10_matches": [
+    {
+      "date": "2026-11-29",
+      "teams": "England vs Australia",
+      "score": "181/7 (20.0) vs 174/7 (20.0)",
+      "result": "England won by 7 runs",
+      "format": "T20",
+      "competition": "England tour of Australia",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1528709"
+    },
+    {
+      "date": "2026-01-23",
+      "teams": "Sydney Sixers vs Hobart Hurricanes",
+      "score": "198/8 (20.0) vs 141/10 (17.2)",
+      "result": "Sydney Sixers won by 57 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493280"
+    },
+    {
+      "date": "2026-01-16",
+      "teams": "Sydney Thunder vs Sydney Sixers",
+      "score": "189/6 (20.0) vs 191/5 (17.2)",
+      "result": "Sydney Sixers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493274"
+    },
+    {
+      "date": "2025-12-26",
+      "teams": "Sydney Sixers vs Melbourne Stars",
+      "score": "144/10 (20.0) vs 145/3 (17.3)",
+      "result": "Melbourne Stars won by 7 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493248"
+    },
+    {
+      "date": "2025-12-17",
+      "teams": "Sydney Sixers vs Adelaide Strikers",
+      "score": "159/9 (20.0) vs 160/7 (19.2)",
+      "result": "Adelaide Strikers won by 3 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493241"
+    },
+    {
+      "date": "2025-01-24",
+      "teams": "SIX Sixers vs THU Thunder",
+      "score": "151/7 (20.0) vs 157/6 (18.5)",
+      "result": "Thunder won by 4 wickets",
+      "venue": "Sydney Cricket Ground, Sydney",
+      "format": "T20",
+      "competition": "T20 matches at venue",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2025-01-24:SIX Sixers vs THU Thunder"
+    },
+    {
+      "date": "2025-01-11",
+      "teams": "SIX Sixers vs SCO Scorchers",
+      "score": "220/3 (20.0) vs 206/7 (20.0)",
+      "result": "Sixers won by 14 runs",
+      "venue": "Sydney Cricket Ground, Sydney",
+      "format": "T20",
+      "competition": "T20 matches at venue",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2025-01-11:SIX Sixers vs SCO Scorchers"
+    },
+    {
+      "date": "2024-12-26",
+      "teams": "Melbourne Stars vs Sydney Sixers",
+      "score": "194/9 (20.0) vs 198/2 (18.1)",
+      "result": "Sydney Sixers won by 8 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://www.cricket.com.au/matches/CA%3A20891/melbourne-stars-men-sydney-sixers-men-kfc-bbl-14",
+      "match_id": "CA:20891"
+    },
+    {
+      "date": "2024-12-16",
+      "teams": "Melbourne Renegades vs Sydney Sixers",
+      "score": "169/7 (20.0) vs 172/6 (18.3)",
+      "result": "Sydney Sixers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443058"
+    },
+    {
+      "date": "2024-11-16",
+      "teams": "Australia vs Pakistan",
+      "score": "147/9 (20.0) vs 134/10 (19.4)",
+      "result": "Australia won by 13 runs",
+      "format": "T20",
+      "competition": "Pakistan tour of Australia",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1426553"
+    }
+  ],
+  "cricsheet_history_version": 15,
+  "archive_previous_target": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Sydney Sixers",
+    "date": "2026-12-19",
+    "time": "13:45 IST",
+    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
+    "competition": "KFC Big Bash League 2026-27 — Match 6",
+    "format": "T20",
+    "cricbuzz_match_id": "167467",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+    ],
+    "cricbuzz_series_id": 12048,
+    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
+  },
+  "squad_source": {
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "status": "official_playing_xi",
+    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
+    "note": "Verified XI retained; squad extras removed.",
+    "checked_at": "2026-12-22T09:18:33.670573+00:00"
+  },
+  "bigballsdata_player_history_series": "Big Bash League",
+  "research_refresh": {
+    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "refreshed_at": "2026-12-22T09:19:43.238401+00:00"
+  },
+  "official_playing_xi": {
+    "status": "confirmed",
+    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
+    "source_type": "official_live_scorecard",
+    "announced_at": null,
+    "observed_at": "2026-12-22T08:58:09.368Z",
+    "teams": {
+      "Sydney Sixers": [
+        "Tim Seifert",
+        "Oliver Davies",
+        "Josh Philippe",
+        "Lachlan Shaw",
+        "Jack Edwards",
+        "Jordan Silk",
+        "Joel Davies",
+        "Ben Dwarshuis",
+        "Chris Jordan",
+        "Sean Abbott",
+        "Jafer Chohan"
+      ],
+      "Melbourne Renegades": [
+        "Josh Brown",
+        "Jake Fraser-McGurk",
+        "Harry Dixon",
+        "Jonny Bairstow",
+        "Michael Bracewell",
+        "Will Sutherland",
+        "Ben Manenti",
+        "Tom Rogers",
+        "Sam Elliott",
+        "Matt Hennig",
+        "Callum Stow"
+      ]
+    },
+    "excluded_players": {
+      "Sydney Sixers": [
+        {
+          "name": "Jake Scott",
+          "reason": "Cricket Australia marks him as the designated fielder; excluded from the 11-player XI."
+        }
+      ]
+    },
+    "retrieval_provider": "Cricket Australia official live scorecard API"
+  },
+  "cricsheet_archives_checked": 1,
   "h2h_last_5": [
     {
       "date": "2026-01-01",
@@ -6063,73 +5945,150 @@
       "match_id": "1324641"
     }
   ],
-  "bigballsdata_player_history_scorecards_fetched": 0,
-  "archive_previous_target": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Sydney Sixers",
-    "date": "2026-12-19",
-    "time": "13:45 IST",
-    "venue": "Sydney Showground Stadium (ENGIE Stadium), Sydney, Australia",
-    "competition": "KFC Big Bash League 2026-27 — Match 6",
-    "format": "T20",
-    "cricbuzz_match_id": "167467",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167467/syt-vs-sys-6th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/matches/CA%3A40724/sydney-thunder-men-sydney-sixers-men-kfc-bbl-16"
+  "bigballsdata_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+  "bigballsdata_player_history_invalid_scorecards": 0,
+  "team_last_5": {
+    "Sydney Sixers": [
+      {
+        "date": "2026-12-19",
+        "opponent": "Sydney Thunder",
+        "score": "163/7 (17.0)",
+        "opponent_score": "163/6 (17.0)",
+        "result": "Lost",
+        "venue": "ENGIE Stadium, Sydney",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545503"
+      },
+      {
+        "date": "2026-12-15",
+        "opponent": "Brisbane Heat",
+        "score": "225/4 (20.0)",
+        "opponent_score": "169/10 (18.4)",
+        "result": "Won",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545499"
+      },
+      {
+        "date": "2026-01-25",
+        "opponent": "Perth Scorchers",
+        "score": "132/10 (20.0)",
+        "opponent_score": "133/4 (17.3)",
+        "result": "Lost",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493281"
+      },
+      {
+        "date": "2026-01-23",
+        "opponent": "Hobart Hurricanes",
+        "score": "198/8 (20.0)",
+        "opponent_score": "141/10 (17.2)",
+        "result": "Won",
+        "venue": "Sydney Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493280"
+      },
+      {
+        "date": "2026-01-20",
+        "opponent": "Perth Scorchers",
+        "score": "99/10 (15.0)",
+        "opponent_score": "147/9 (20.0)",
+        "result": "Lost",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493278"
+      }
     ],
-    "cricbuzz_series_id": 12048,
-    "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
+    "Melbourne Renegades": [
+      {
+        "date": "2026-12-12",
+        "opponent": "Perth Scorchers",
+        "score": "163/6 (20.0)",
+        "opponent_score": "164/6 (17.3)",
+        "result": "Lost",
+        "venue": "MA Chidambaram Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545498"
+      },
+      {
+        "date": "2026-01-17",
+        "opponent": "Adelaide Strikers",
+        "score": "99/10 (16.5)",
+        "opponent_score": "100/2 (11.5)",
+        "result": "Lost",
+        "venue": "Adelaide Oval",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493275"
+      },
+      {
+        "date": "2026-01-15",
+        "opponent": "Perth Scorchers",
+        "score": "169/8 (20.0)",
+        "opponent_score": "219/7 (20.0)",
+        "result": "Lost",
+        "venue": "Marvel Stadium, Melbourne",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493273"
+      },
+      {
+        "date": "2026-01-12",
+        "opponent": "Sydney Thunder",
+        "score": "170/8 (20.0)",
+        "opponent_score": "140/6 (15.2)",
+        "result": "Lost",
+        "venue": "ENGIE Stadium, Sydney",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493270"
+      },
+      {
+        "date": "2026-01-10",
+        "opponent": "Melbourne Stars",
+        "score": "166/7 (20.0)",
+        "opponent_score": "170/2 (15.5)",
+        "result": "Lost",
+        "venue": "Marvel Stadium, Melbourne",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493267"
+      }
+    ]
   },
-  "fenstats_venue_status": "unavailable",
-  "cricsheet_archives_checked": 1,
+  "xi_last_checked_at": "2026-12-22T08:58:09.368Z",
   "sections_refresh_source": {
     "player_history": {
-      "primary": "Cricsheet match archives",
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "provider_version": 2,
+      "scorecards_failed": 0,
+      "tours_source": null,
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-22T09:17:52.532554+00:00",
+      "primary": "Cricsheet match archives",
+      "fixtures_checked": 201,
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
       "competition_ids": [
         "3185",
         "4499",
         "4597",
         "4691"
       ],
-      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 201,
-      "scorecards_failed": 0,
-      "provider_version": 2
+      "checked_at": "2026-12-22T09:19:35.443658+00:00"
     }
   },
+  "bigballsdata_player_history_version": 1,
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
     "Gulf Giants": 5
   },
-  "instructions": {
-    "player_recent_matches": "Up to 10 completed matches before target_match.date, newest first.",
-    "ground_recent_matches": "Up to 10 completed matches at the exact target venue before target_match.date, newest first.",
-    "player_match_fields": "date, opponent, competition, venue, batting {runs, balls, fours, sixes, dismissal}, bowling {overs, maidens, runs, wickets, economy}, source",
-    "integrity": "Use null or empty string when unavailable. Never estimate or fabricate figures.",
-    "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
-    "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
-  },
-  "xi_source_status": "confirmed_from_official_live_scorecard",
-  "selected_fixture": {
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "fixture_id": "Sydney Sixers-Melbourne Renegades-2026-12-22",
-    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-    "source_urls": [
-      "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips"
-    ],
-    "checked_at": "2026-12-21T09:27:49.071387+00:00"
-  },
-  "sources": [
-    "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
-    "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
-    "https://www.windiescricket.com/fixtures/comp_id/9591/"
-  ],
-  "cricsheet_history_checked_at": "2026-12-22T06:24:56.480760+00:00",
-  "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+  "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
   "image_preview_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "squad_preview",
@@ -6139,15 +6098,56 @@
     "payload_sha256": "71cb203e526f765411193e6c3c4bbea8c94b6b4eba3f6e1478093fecdfb237c5",
     "workflow_run_id": "51013468150"
   },
-  "bigballsdata_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "squad_source": {
-    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-    "status": "official_playing_xi",
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T09:16:23.578302+00:00",
-    "note": "Verified XI retained; squad extras removed."
+  "target_match": {
+    "team_1": "Sydney Sixers",
+    "team_2": "Melbourne Renegades",
+    "date": "2026-12-22",
+    "time": "13:45 IST",
+    "venue": "Sydney Cricket Ground, Sydney",
+    "format": "T20",
+    "competition": "KFC BBL|16, Match 9",
+    "cricbuzz_match_id": "167490",
+    "sources": [
+      "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
+    ]
   },
-  "ground_stats": {},
-  "bigballsdata_player_history_unavailable_scorecards": 0,
-  "bigballsdata_player_history_invalid_scorecards": 0
+  "fenstats_venue_checked_at": "2026-12-22T09:19:38.442990+00:00",
+  "bigballsdata_player_history_scorecards_fetched": 0,
+  "bigballsdata_player_history_attempted_at": "2026-12-22T09:19:35.543851+00:00",
+  "published_squads": {
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "status": "published_match_squads",
+    "teams": {
+      "Sydney Sixers": [
+        "Tim Seifert",
+        "Oliver Davies",
+        "Josh Philippe",
+        "Lachlan Shaw",
+        "Jack Edwards",
+        "Jordan Silk",
+        "Joel Davies",
+        "Ben Dwarshuis",
+        "Chris Jordan",
+        "Sean Abbott",
+        "Jafer Chohan"
+      ],
+      "Melbourne Renegades": [
+        "Josh Brown",
+        "Jake Fraser-McGurk",
+        "Harry Dixon",
+        "Jonny Bairstow",
+        "Michael Bracewell",
+        "Will Sutherland",
+        "Ben Manenti",
+        "Tom Rogers",
+        "Sam Elliott",
+        "Matt Hennig",
+        "Callum Stow"
+      ]
+    },
+    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
+    "checked_at": "2026-12-22T09:18:33.670573+00:00"
+  },
+  "bigballsdata_player_history_matches_checked": 0,
+  "bigballsdata_player_history_unavailable_scorecards": 0
 }
