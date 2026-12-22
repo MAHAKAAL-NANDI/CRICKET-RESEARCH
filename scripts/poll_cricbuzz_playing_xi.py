@@ -9,6 +9,71 @@ DATA=ROOT/"data"/"research.json"
 BASE="https://www.cricbuzz.com/api/mcenter/v1"
 UA="Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 
+class PlayingXIHTMLParser(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
+    """Read only player-profile links inside Cricbuzz's explicit Playing XI section."""
+    def __init__(self):
+        super().__init__()
+        self.in_heading=False
+        self.heading=[]
+        self.in_playing_xi=False
+        self.in_profile=False
+        self.profile=[]
+        self.names=[]
+
+    def handle_starttag(self, tag, attrs):
+        attrs=dict(attrs)
+        if tag in ("h1","h2","h3","h4"):
+            self.in_heading=True
+            self.heading=[]
+        elif tag=="a" and self.in_playing_xi and "/profiles/" in str(attrs.get("href") or ""):
+            self.in_profile=True
+            self.profile=[]
+
+    def handle_data(self, data):
+        if self.in_heading:
+            self.heading.append(data)
+        if self.in_profile:
+            self.profile.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("h1","h2","h3","h4") and self.in_heading:
+            heading=" ".join(" ".join(self.heading).casefold().split())
+            if heading=="playing xi":
+                self.in_playing_xi=True
+            elif heading in {"bench","support staff","supporting staff"}:
+                self.in_playing_xi=False
+            self.in_heading=False
+        elif tag=="a" and self.in_profile:
+            parts=[" ".join(x.split()) for x in self.profile if x.strip()]
+            if parts:
+                self.names.append(parts[0])
+            self.in_profile=False
+            self.profile=[]
+
+def scorecard_xis(page, data, expected):
+    parser=PlayingXIHTMLParser()
+    parser.feed(page)
+    candidates=parser.names
+    rosters={
+        str(team.get("name") or ""): [str(p.get("name") or "") for p in team.get("players",[]) if p.get("name")]
+        for team in (data.get("teams") or [])
+    }
+    selected={}
+    for team in expected:
+        roster={norm(name):name for name in rosters.get(team,[])}
+        found=[]
+        for candidate in candidates:
+            clean=re.sub(r"\s*\([^)]*\)","",candidate).strip()
+            key=norm(clean)
+            if key in roster and roster[key] not in found:
+                found.append(roster[key])
+        if len(found)!=11:
+            return {}, f"{team}: found {len(found)}/11 roster-matched players in explicit Playing XI section"
+        selected[team]=found
+    if len({norm(n) for team in expected for n in selected[team]})!=22:
+        return {}, "Playing XI contains duplicate names across teams"
+    return selected, ""
+
 def get_json(url):
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/json,text/plain,*/*"})
     with urllib.request.urlopen(req,timeout=20) as response:
@@ -135,6 +200,33 @@ def main():
     if not re.fullmatch(r"\d{4,}",match_id):
         print("No Cricbuzz match ID for this fixture; retaining full published squads.")
         return 0
+
+    # Prefer the rendered match-centre page's explicit Playing XI panel. This
+    # avoids depending on undocumented match-centre JSON shape/category labels.
+    scorecard_url=str(match.get("cricbuzz_match_url") or f"https://www.cricbuzz.com/cricket-match-squads/{match_id}/")
+    try:
+        request=urllib.request.Request(scorecard_url,headers={"User-Agent":UA,"Accept":"text/html,application/xhtml+xml"})
+        with urllib.request.urlopen(request,timeout=25) as response:
+            if response.status!=200: raise RuntimeError("HTTP "+str(response.status))
+            page=response.read().decode("utf-8","replace")
+        selected,why=scorecard_xis(page,data,expected)
+        if selected:
+            observed=datetime.now(timezone.utc).isoformat()
+            data["official_playing_xi"]={
+                "status":"confirmed","target_match_key":key,"source":scorecard_url,
+                "source_type":"live_scorecard","announced_at":None,"observed_at":observed,
+                "teams":selected,
+                "verification_method":"Fetched Cricbuzz match-squads page and extracted exactly 11 roster-matched player-profile links per team from its explicit Playing XI section.",
+                "retrieval_provider":"Cricbuzz live match-centre Playing XI panel"
+            }
+            data.pop("official_playing_xi_candidate",None)
+            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+            set_confirmed_output(True)
+            print("Confirmed both 11-player XIs from the explicit Cricbuzz Playing XI panel; full squads will be trimmed.")
+            return 0
+        print("Cricbuzz page fetched but explicit XI panel was incomplete: "+why+"; trying match-centre JSON.")
+    except Exception as exc:
+        print("Cricbuzz HTML scorecard poll unavailable: "+str(exc)+"; trying match-centre JSON.")
     teams_url=f"{BASE}/{match_id}/teams"
     info_url=f"{BASE}/{match_id}"
     try:
