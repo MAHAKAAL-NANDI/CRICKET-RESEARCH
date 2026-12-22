@@ -135,7 +135,7 @@ def _infer_provider(url):
     path = (urlsplit(str(url)).path or "").casefold()
     if host == "github.com" and path.startswith("/patilamay/cricstats"):
         return "cricstats"
-    if host in ("youtube.com", "www.youtube.com") and path.startswith("/@Cricket"):
+    if host in ("youtube.com", "www.youtube.com") and path.startswith("/@cricket"):
         return "cricket_channel"
     return next((name for domain, name in mapping if host == domain or host.endswith("." + domain)), "other")
 
