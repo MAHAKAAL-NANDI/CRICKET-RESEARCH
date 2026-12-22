@@ -178,7 +178,10 @@ def collect_rows(results_url, totals_url, venue, target_date):
         innings.setdefault((date, frozenset((team.casefold(), opponent.casefold()))), {})[team.casefold()] = score + " (" + overs + ")"
 
     output = []
-    target_ground = " ".join(str(venue or "").split(",")[0].casefold().split())
+    venue_parts = [part.strip().casefold() for part in str(venue or "").split(",") if part.strip()]
+    # PrimeCaptain lists the ground's city in its result table; the Google-discovered
+    # page URL is already bound to the full ground slug.
+    target_ground = " ".join((venue_parts[1] if len(venue_parts) > 1 else venue_parts[0]).split())
     for row in result_rows:
         if max(ri.values()) >= len(row):
             continue
