@@ -16,6 +16,12 @@ on:
         description: "Force full source refresh even if recent research exists"
         required: false
         type: boolean
+        default: true
+      live_refresh:
+        description: "Update this fixture's existing Telegram report in place after kickoff"
+        required: false
+        type: boolean
+        default: false
   push:
     paths:
       - "data/research.json"
@@ -263,7 +269,7 @@ jobs:
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
-          LIVE_REFRESH: ${{ inputs.live_refresh }}
+          LIVE_REFRESH: ${{ inputs.live_refresh || github.event.inputs.live_refresh }}
         run: |
           python - <<'PY'
           import json, os, re
@@ -275,26 +281,30 @@ jobs:
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           final_ready = os.environ.get("FINAL_READY") == "true"
           delivery_key = "image_delivery" if final_ready else "image_preview_delivery"
+          receipts = [data.get("image_delivery") or {}, data.get("image_preview_delivery") or {}]
           sent = data.get(delivery_key) or {}
           expected_stage = "final_xi" if final_ready else "squad_preview"
           expected_status = "telegram_confirmed" if final_ready else "telegram_preview_confirmed"
-          message_id = sent.get("telegram_message_id")
-          existing_page = (
-              bool(sent.get("sent_at"))
-              and sent.get("target_match_key") == key
-              and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
-          )
-          # Notify only once for each report milestone: first squad preview and first verified XI.
+          def valid_receipt(receipt):
+              mid = receipt.get("telegram_message_id")
+              return (
+                  bool(receipt.get("sent_at")) and receipt.get("target_match_key") == key
+                  and isinstance(mid, int) and not isinstance(mid, bool) and mid > 0
+              )
+          existing = next((r for r in receipts if valid_receipt(r)), {})
+          existing_page = bool(existing)
+          message_id = existing.get("telegram_message_id")
           verified_receipt = (
-              bool(sent.get("sent_at"))
-              and sent.get("target_match_key") == key
-              and sent.get("report_stage") == expected_stage
+              valid_receipt(sent) and sent.get("report_stage") == expected_stage
               and sent.get("status") == expected_status
-              and isinstance(message_id, int) and not isinstance(message_id, bool) and message_id > 0
           )
-          should_send = not verified_receipt
-          if verified_receipt:
+          live_refresh = os.environ.get("LIVE_REFRESH", "").casefold() == "true"
+          edit_existing = live_refresh and existing_page
+          should_send = edit_existing or not verified_receipt
+          if verified_receipt and not edit_existing:
               print("This report-stage milestone already has a Telegram receipt; skipping repeat.")
+          elif edit_existing:
+              print("Explicit live refresh: updating the existing Telegram message in place.")
           else:
               print("First Telegram notification for this report-stage milestone.")
           time_match = re.match(r"^\s*(\d{1,2}:\d{2})", str(match.get("time") or ""))
@@ -303,9 +313,10 @@ jobs:
               if datetime.now(ZoneInfo("Asia/Kolkata")) >= start:
                   should_send = False
                   print("Match start time has passed; withholding first-time image delivery.")
-          print("Report already delivered for this match." if not should_send else "First delivery required for this match.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
+              out.write("edit=" + ("true" if edit_existing and should_send else "false") + "\n")
+              out.write("existing_message_id=" + (str(message_id) if edit_existing and should_send else "") + "\n")
           PY
       - name: Build A3 landscape Excel report
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
@@ -340,6 +351,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          EDIT_EXISTING: ${{ steps.delivery.outputs.edit }}
+          EXISTING_MESSAGE_ID: ${{ steps.delivery.outputs.existing_message_id }}
         run: |
           python - <<'PY'
           import json, os, urllib.request
@@ -356,15 +369,19 @@ jobs:
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
           boundary = "----NandiCricketReportBoundary"
-          if os.environ.get("FINAL_READY") == "true":
-              caption = ""
+          caption = ""
+          edit_existing = os.environ.get("EDIT_EXISTING") == "true"
+          fields = [("chat_id", chat_id.encode())]
+          if edit_existing:
+              message_id = int(os.environ.get("EXISTING_MESSAGE_ID", "0"))
+              if message_id <= 0:
+                  raise SystemExit("Refusing live refresh without the recorded Telegram message_id.")
+              media = json.dumps({"type": "photo", "media": "attach://photo", "caption": caption})
+              fields.extend([("message_id", str(message_id).encode()), ("media", media.encode())])
+              endpoint = "editMessageMedia"
           else:
-              caption = ""
-          # Send a fresh Telegram photo message whenever the delivery gate detects
-          # a changed report payload. Editing an existing message does not reliably
-          # generate a push notification for the user.
-          fields = [("chat_id", chat_id.encode()), ("caption", caption.encode())]
-          endpoint = "sendPhoto"
+              fields.append(("caption", caption.encode()))
+              endpoint = "sendPhoto"
           body = bytearray()
           for key, value in fields:
               body.extend(f"--{boundary}\r\n".encode())
@@ -393,9 +410,11 @@ jobs:
               raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
           message = result.get("result") or {}
           message_id = message.get("message_id")
+          if edit_existing:
+              message_id = int(os.environ.get("EXISTING_MESSAGE_ID", "0"))
           if status != 200 or result.get("ok") is not True or not isinstance(message_id, int) or message_id <= 0:
-              raise SystemExit("Telegram did not confirm a fresh image message delivery.")
-          print("Sent a fresh Telegram match alert notification.")
+              raise SystemExit("Telegram did not confirm the report image send/edit.")
+          print("Updated the existing Telegram report in place." if edit_existing else "Sent the first Telegram match alert notification.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("message_id=" + str(message_id) + "\n")
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
