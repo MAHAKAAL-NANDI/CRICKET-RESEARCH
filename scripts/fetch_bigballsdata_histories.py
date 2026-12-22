@@ -89,6 +89,9 @@ def extract_rows(payload, *keys):
 def competition_series(competition):
     value = str(competition or "").casefold()
     aliases = (
+        (("t20i", "twenty20 international"), "T20I Cricket"),
+        (("odi", "one day international"), "ODI Cricket"),
+        (("test cricket", "test match"), "Test Cricket"),
         (("wbbl", "women's big bash", "womens big bash"), "Women's Big Bash League"),
         (("bbl", "big bash"), "Big Bash League"),
         (("ipl", "indian premier"), "IPL"),
