@@ -133,7 +133,7 @@ def scorecard_teams(payload):
             out_desc = batter.get("outDesc") or batter.get("dismissal") or ""
             description = str(out_desc).strip().casefold()
             confirmed = bool(description) and description not in {
-                "not out", "did not bat", "dnb", "yet to bat"
+                "not out", "batting", "did not bat", "dnb", "yet to bat"
             } and "retired hurt" not in description
             if name and confirmed:
                 bucket[name] = {"name": name, "status": "out"}
