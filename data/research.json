@@ -14,9 +14,9 @@
     "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
     "https://www.windiescricket.com/fixtures/comp_id/9591/"
   ],
-  "fenstats_venue_checked_at": "2026-12-22T05:54:27.516775+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T06:04:12.177264+00:00",
   "cricsheet_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "team_last_5_checked_at": "2026-12-22T05:54:23.761784+00:00",
+  "team_last_5_checked_at": "2026-12-22T06:04:09.391219+00:00",
   "bigballsdata_player_history_invalid_scorecards": 0,
   "team_last_5": {
     "Sydney Sixers": [
@@ -206,7 +206,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T05:54:00.906296+00:00",
+    "checked_at": "2026-12-22T06:03:11.069315+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
@@ -277,7 +277,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T05:54:00.906296+00:00",
+    "checked_at": "2026-12-22T06:03:11.069315+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "target_match": {
@@ -408,28 +408,6 @@
       "venue": "Sydney Cricket Ground",
       "source": "https://www.cricket.com.au/matches/CA%3A20891/melbourne-stars-men-sydney-sixers-men-kfc-bbl-14",
       "match_id": "CA:20891"
-    },
-    {
-      "date": "2024-12-16",
-      "teams": "Melbourne Renegades vs Sydney Sixers",
-      "score": "169/7 (20.0) vs 172/5 (18.3)",
-      "result": "Sydney Sixers won by 5 wickets",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://www.cricket.com.au/matches/CA%3A20865/sydney-sixers-men-melbourne-renegades-men-kfc-bbl-14",
-      "match_id": "CA:20865"
-    },
-    {
-      "date": "2024-11-16",
-      "teams": "Australia vs Pakistan",
-      "score": "147/9 (20.0) vs 134/10 (19.4)",
-      "result": "Australia won by 13 runs",
-      "format": "T20I",
-      "competition": "Australia v Pakistan T20Is",
-      "venue": "Sydney Cricket Ground",
-      "source": "https://www.cricket.com.au/matches/CA%3A19845/australia-men-pakistan-men-2nd-t20i",
-      "match_id": "CA:19845"
     }
   ],
   "teams": [
@@ -4067,7 +4045,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T05:54:00.906296+00:00"
+      "squad_checked_at": "2026-12-22T06:03:11.069315+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -8460,7 +8438,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T05:54:00.906296+00:00"
+      "squad_checked_at": "2026-12-22T06:03:11.069315+00:00"
     }
   ],
   "cricket_australia_team_form_counts": {
@@ -8468,9 +8446,10 @@
     "Gulf Giants": 5
   },
   "bigballsdata_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "cricsheet_history_checked_at": "2026-12-22T05:47:11.501135+00:00",
+  "cricsheet_history_checked_at": "2026-12-22T06:03:42.396168+00:00",
   "bigballsdata_player_history_checked_at": "2026-12-22T05:38:52.788266+00:00",
   "same_ground_last_5": {
+    "verified": true,
     "source": "Filtered exact-ground men's T20/T20I/IT20 records",
     "matches": [
       {
@@ -8614,14 +8593,13 @@
           "source": "https://cricsheet.org/downloads/all_json.zip"
         }
       ]
-    },
-    "verified": true
+    }
   },
   "cricket_australia_player_history_version": 2,
   "fenstats_venue_status": "unavailable",
   "ground_stats": {},
   "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "cricsheet_history_version": 12,
+  "cricsheet_history_version": 13,
   "cricsheet_archives_checked": 1,
   "live_state": {
     "dismissed_players": [],
@@ -8632,9 +8610,9 @@
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T05:54:27.657767+00:00"
+    "refreshed_at": "2026-12-22T06:04:12.343787+00:00"
   },
-  "venue_last_10_source": "Official Cricket Australia match centres supplemented with Cricsheet and FenStats; exact-ground men's T20/T20I rows, capped at 20 overs per innings.",
+  "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
   "official_playing_xi": {
     "status": "unconfirmed",
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
