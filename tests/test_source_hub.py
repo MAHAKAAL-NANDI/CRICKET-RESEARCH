@@ -62,6 +62,15 @@ class CentralSourceHubTests(unittest.TestCase):
         row = query_hub(hub, record_types=["match"], sections=["h2h_last_5"])[0]
         self.assertEqual(row["verification_status"], "unverified")
 
+    def test_additional_first_party_and_api_providers_are_classified(self):
+        from source_hub import _infer_provider, SOURCE_REGISTRY
+        self.assertEqual(_infer_provider("https://www.bcci.tv/international/"), "bcci")
+        self.assertEqual(_infer_provider("https://www.ecb.co.uk/england/"), "ecb")
+        self.assertEqual(_infer_provider("https://developer.sportradar.com/cricket/reference/cricket-overview"), "sportradar")
+        self.assertEqual(_infer_provider("https://www.cricketapi.com/v5/graphql/docs"), "roanuz")
+        self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
+        self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
+
     def test_hub_does_not_mutate_legacy_section_payloads(self):
         data = self.sample()
         before = repr(data)
