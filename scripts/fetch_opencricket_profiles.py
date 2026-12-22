@@ -57,7 +57,12 @@ def profile_record(player_name, payload, endpoint_url):
     licence = meta.get("licence")
     sources = [{"provider": "opencricket", "url": endpoint_url}]
     if source_url.startswith("https://"):
-        sources.append({"provider": str(meta.get("source") or "").casefold(), "url": source_url, "licence": licence})
+        source_name = str(meta.get("source") or "").casefold()
+        source_provider = {"cricsheet": "cricsheet", "espn": "espncricinfo"}.get(source_name, "")
+        source_entry = {"url": source_url, "licence": licence}
+        if source_provider:
+            source_entry["provider"] = source_provider
+        sources.append(source_entry)
     return {
         "name": data.get("name"),
         "full_name": data.get("full_name"),
