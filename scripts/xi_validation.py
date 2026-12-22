@@ -22,6 +22,7 @@ ALLOWED_HOSTS = (
     "cricketireland.ie",
     "afghanistancricket.net",
     "zimcricket.org",
+    "cricbuzz.com",
 )
 
 def normalized_name(value):
@@ -63,7 +64,7 @@ def validate_official_xi(data, now=None):
     if not valid_source_url(xi.get("source")):
         return False, "XI source must be an HTTPS URL on an approved cricket or official-team domain."
     timestamp = xi.get("announced_at")
-    if not timestamp and xi.get("source_type") == "official_live_scorecard" and valid_source_url(xi.get("source")):
+    if not timestamp and xi.get("source_type") in {"official_live_scorecard", "live_scorecard"} and valid_source_url(xi.get("source")):
         timestamp = xi.get("observed_at")
     if not valid_announcement_timestamp(timestamp, now=now):
         return False, "XI announcement/official-scorecard observation time must be a valid timezone-aware timestamp and not be in the future."
