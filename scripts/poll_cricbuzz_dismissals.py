@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -156,6 +157,119 @@ def scorecard_teams(payload):
             for team, players in result.items()]
 
 
+
+def cricket_australia_scorecard_teams(match, research, cricbuzz_match_id):
+    """Use the fixture-bound Cricket Australia scorecard if Cricbuzz is contradictory."""
+    fixture_id = ""
+    source_url = ""
+    for source in match.get("sources") or []:
+        try:
+            parsed = urllib.parse.urlparse(str(source))
+            query = urllib.parse.parse_qs(parsed.query)
+            candidate = (query.get("fixtureId") or [""])[0]
+            if parsed.hostname == "apiv2.cricket.com.au" and parsed.path.endswith("/views/scorecard") and candidate.isdigit():
+                fixture_id, source_url = candidate, str(source)
+                break
+        except (TypeError, ValueError):
+            continue
+    if not fixture_id:
+        raise RuntimeError("No fixture-bound Cricket Australia scorecard URL is recorded for this match.")
+
+    url = (
+        "https://apiv2.cricket.com.au/web/views/scorecard?"
+        + urllib.parse.urlencode({"fixtureId": fixture_id, "jsconfig": "eccn:true", "format": "json"})
+    )
+    card = fetch_json(url)
+    fixture = card.get("fixture") or {}
+    returned_id = str(fixture.get("id") or fixture_id)
+    if returned_id != fixture_id:
+        raise RuntimeError("Cricket Australia returned a different fixture ID.")
+
+    def team_name(side):
+        value = fixture.get(side + "Team")
+        if isinstance(value, dict):
+            value = value.get("displayName") or value.get("name") or value.get("fullName")
+        return str(value or fixture.get(side + "TeamName") or fixture.get(side + "TeamShortName") or "").strip()
+
+    team_ids = {
+        str(fixture.get("homeTeamId") or ""): team_name("home"),
+        str(fixture.get("awayTeamId") or ""): team_name("away"),
+    }
+    team_ids = {key: value for key, value in team_ids.items() if key and value}
+    expected = {
+        normalize_team(research.get("target_match", {}).get("team_1")),
+        normalize_team(research.get("target_match", {}).get("team_2")),
+    }
+    if len(team_ids) != 2 or {normalize_team(value) for value in team_ids.values()} != expected:
+        raise RuntimeError("Cricket Australia scorecard teams do not exactly match the active fixture.")
+
+    player_names = {
+        str(player.get("id")): str(player.get("displayName") or player.get("name") or player.get("fullName") or "").strip()
+        for player in (card.get("players") or [])
+        if isinstance(player, dict) and player.get("id") is not None
+    }
+    innings = fixture.get("innings") or []
+    if not isinstance(innings, list) or not innings:
+        raise RuntimeError("Cricket Australia scorecard has no innings; refusing dismissal update.")
+
+    dismissed_by_team = {normalize_team(value): set() for value in team_ids.values()}
+    batting_rows = 0
+    for inning in innings:
+        if not isinstance(inning, dict):
+            continue
+        batting_team = team_ids.get(str(inning.get("battingTeamId") or ""))
+        rows = inning.get("batsmen") or inning.get("batting") or []
+        if not batting_team or not isinstance(rows, list):
+            raise RuntimeError("Cricket Australia scorecard has an unrecognized innings structure.")
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            batting_rows += 1
+            player = player_names.get(str(row.get("playerId") or ""), "")
+            description = str(row.get("dismissalText") or row.get("dismissal") or row.get("howOut") or "").strip()
+            normalized_description = re.sub(r"[^a-z0-9]+", " ", description.casefold()).strip()
+            if not player or not normalized_description:
+                continue
+            if normalized_description in {"not out", "did not bat", "dnb", "yet to bat", "retired hurt"} or "retired hurt" in normalized_description:
+                continue
+            dismissed_by_team[normalize_team(batting_team)].add(player)
+
+    if batting_rows == 0:
+        raise RuntimeError("Cricket Australia scorecard contains no batter rows; refusing dismissal update.")
+
+    from update_dismissals import canonical
+    registered_by_team = {}
+    for team in research.get("teams", [])[:2]:
+        key = normalize_team(team.get("name"))
+        registered_by_team[key] = {
+            canonical(player.get("name")): str(player.get("name"))
+            for player in team.get("players", [])
+            if player.get("name")
+        }
+
+    normalized_teams = []
+    for team_key in expected:
+        registered = registered_by_team.get(team_key) or {}
+        if not registered:
+            raise RuntimeError("Registered playing-XI players are missing for a Cricket Australia team.")
+        unknown = dismissed_by_team.get(team_key, set()) - set(registered)
+        if unknown:
+            raise RuntimeError("Cricket Australia dismissed names are not in the registered XI: " + ", ".join(sorted(unknown)))
+        normalized_teams.append({
+            "name": next(name for name in team_ids.values() if normalize_team(name) == team_key),
+            "players": [
+                {"name": registered_name, "status": "out" if canonical_name in dismissed_by_team.get(team_key, set()) else "not_out"}
+                for canonical_name, registered_name in registered.items()
+            ],
+        })
+
+    source = (
+        "Cricket Australia official scorecard fixtureId=" + fixture_id
+        + "; Cricbuzz match " + str(cricbuzz_match_id)
+        + "; " + source_url
+    )
+    return normalized_teams, source
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--match-id", default=os.getenv("CRICBUZZ_MATCH_ID", "").strip())
@@ -199,14 +313,19 @@ def main():
         print(json.dumps({"status": "not_live_or_unrecognized", "provider_status": status}))
         return 0
 
-    scorecard = fetch_json(f"{BASE}/scorecard/{args.match_id}")
-    teams = scorecard_teams(scorecard)
-    if not teams:
-        raise RuntimeError("Cricbuzz scorecard contained no recognizable batting innings; no changes made.")
+    try:
+        scorecard = fetch_json(f"{BASE}/scorecard/{args.match_id}")
+        teams = scorecard_teams(scorecard)
+        if not teams:
+            raise RuntimeError("Cricbuzz scorecard contained no recognizable batting innings.")
+        score_source = f"Cricbuzz public match-centre scorecard {args.match_id}"
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as cricbuzz_error:
+        print("Cricbuzz scorecard unavailable or contradictory (" + str(cricbuzz_error) + "); trying the fixture-bound official Cricket Australia scorecard.")
+        teams, score_source = cricket_australia_scorecard_teams(match, research, args.match_id)
 
     normalized = {
         "match_status": "live",
-        "source": f"Cricbuzz public match-centre scorecard {args.match_id}",
+        "source": score_source,
         "teams": teams,
     }
     # The script directory is on sys.path when this file is executed directly.
