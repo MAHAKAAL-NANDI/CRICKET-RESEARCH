@@ -97,7 +97,7 @@ def sa20_embedded_matches(page, wanted):
   if not t1 or not t2 or not date: continue
   if wanted!={norm(t1),norm(t2)}: continue
   target_year=date[:4]
-  if season and target_year not in season: continue
+  if season and target_year not in season and target_year[-2:] not in season: continue
   found.append({"teams":t1+" vs "+t2,"date":date,"venue":venue,
     "source_url":"https://www.sa20.co.za/matches/fixtures","match_id":mid})
  return found
