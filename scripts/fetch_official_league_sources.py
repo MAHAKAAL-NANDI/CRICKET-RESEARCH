@@ -62,22 +62,19 @@ def bbl_cards(page, wanted):
  """Parse rendered Cricket Australia fixture cards; never infer a result or XI."""
  raw=getattr(page,"raw","")
  found=[]
- # Card anchor contains an accessible, fixture-specific team/date label.
- for match in re.finditer(r'<a\\b(?=[^>]*class=["\\'][^"\\']*o-match-card__link)[^>]*>',raw,re.I):
+ for match in re.finditer(r"""<a\\b(?=[^>]*class=["'][^"']*o-match-card__link)[^>]*>""",raw,re.I):
   tag=match.group(0)
-  href=re.search(r'href=["\\']([^"\\']+)["\\']',tag,re.I)
-  label=re.search(r'aria-label=["\\']([^"\\']+)["\\']',tag,re.I)
+  href=re.search(r"""href=["']([^"']+)["']""",tag,re.I)
+  label=re.search(r"""aria-label=["']([^"']+)["']""",tag,re.I)
   if not href or not label: continue
   decoded=unescape(label.group(1))
-  teams=re.match(r'(.+?)\\s+versus\\s+(.+?)\\.\\s',decoded,re.I)
-  date=re.search(r'match starts on (.+?)(?: at |$)',decoded,re.I)
+  teams=re.match(r"(.+?)\\s+versus\\s+(.+?)\\.\\s",decoded,re.I)
+  date=re.search(r"match starts on (.+?)(?: at |$)",decoded,re.I)
   if not teams or not wanted.issubset({norm(teams.group(1)),norm(teams.group(2))}): continue
   tail=raw[match.end():]
-  card=re.split(r'</li>',tail,maxsplit=1,flags=re.I)[0]
-  plain=re.sub(r'<[^>]+>',' ',card)
-  plain=" ".join(unescape(plain).split())
-  venue=re.search(r'o-match-card__match-details-location[^>]*>(.*?)</span>',card,re.I|re.S)
-  venue_text=" ".join(re.sub(r'<[^>]+>',' ',venue.group(1)).split()) if venue else None
+  card=re.split(r"</li>",tail,maxsplit=1,flags=re.I)[0]
+  venue=re.search(r"""o-match-card__match-details-location[^>]*>(.*?)</span>""",card,re.I|re.S)
+  venue_text=" ".join(re.sub(r"<[^>]+>"," ",venue.group(1)).split()) if venue else None
   found.append({"teams":teams.group(1)+" vs "+teams.group(2),"date":date.group(1) if date else None,
    "venue":venue_text,"source_url":href.group(1),"match_label":decoded})
  return found
