@@ -46,6 +46,11 @@ class ProfileLinkParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "a" and self.href is not None:
             name = " ".join(" ".join(self.parts).split())
+            name = re.sub(r"\s*\([^)]*\)", "", name).strip()
+            for suffix in ("Batting Allrounder", "Bowling Allrounder", "WK-Batter", "Batter", "Bowler"):
+                if name.casefold().endswith(suffix.casefold()):
+                    name = name[:-len(suffix)].strip()
+                    break
             match = re.search(r"/profiles/(\d+)/([^/?#]+)", self.href)
             if name and match:
                 self.links.append((name, match.group(1), match.group(2)))

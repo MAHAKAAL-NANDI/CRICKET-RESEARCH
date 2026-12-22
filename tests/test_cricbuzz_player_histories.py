@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from fetch_cricbuzz_player_histories import parse_rows, record_key
+from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkParser
 
 
 class CricbuzzPlayerHistoryTests(unittest.TestCase):
@@ -39,6 +39,16 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(w["bowling"]["wickets"], 1)
         self.assertEqual(w["bowling"]["runs"], 45)
         self.assertEqual(w["bowling"]["overs"], "4")
+
+    def test_profile_link_parser_removes_role_suffixes(self):
+        html = """
+        <a href="https://www.cricbuzz.com/profiles/10940/kamindu-mendis">Kamindu Mendis <span>Batting Allrounder</span></a>
+        <a href="https://www.cricbuzz.com/profiles/18515/tharindu-ratnayake">Tharindu Ratnayake Bowling Allrounder</a>
+        """
+        parser = ProfileLinkParser()
+        parser.feed(html)
+        self.assertEqual(parser.links[0][0], "Kamindu Mendis")
+        self.assertEqual(parser.links[1][0], "Tharindu Ratnayake")
 
     def test_record_key_is_stable(self):
         a = {"date": "2026-11-01", "opponent": "NZ", "format": "T20I", "venue": "Hamilton"}
