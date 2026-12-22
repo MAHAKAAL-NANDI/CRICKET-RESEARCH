@@ -246,11 +246,13 @@ def main():
         unique.setdefault((date, teams, scores), item)
     ordered = sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
     data["venue_last_10_matches"] = ordered
-    data["same_ground_last_5"] = {
+    same = data.get("same_ground_last_5") or {}
+    same.update({
         "verified": len(ordered) >= 5,
         "matches": ordered[:5],
         "source": "Google-discovered PrimeCaptain men's T20I venue match results and innings totals; merged with independently verified exact-ground rows.",
-    }
+    })
+    data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["google_discovered_venue_status"] = "success" if len(fresh) else "partial"
     data["google_discovered_venue_source_urls"] = [results_url, totals_url]
