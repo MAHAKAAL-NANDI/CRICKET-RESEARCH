@@ -62,10 +62,14 @@ def _match_key(record):
     if match_id:
         return ("id", match_id)
     teams = sorted(_norm(x) for x in re.split(r"\s+vs\.?\s+", str(record.get("teams") or "")) if _norm(x))
-    scores = sorted(re.findall(r"\d+", str(record.get("score") or "")))
+    scores = []
+    for part in re.split(r"\s+vs\.?\s+", str(record.get("score") or ""), flags=re.I):
+        found = re.match(r"\s*(\d+)", part)
+        if found:
+            scores.append(found.group(1))
     date = str(record.get("date") or "")
-    if date and len(teams) == 2 and len(scores) >= 2:
-        return ("scorecard", date, tuple(teams), tuple(scores[:2]))
+    if date and len(teams) == 2 and len(scores) == 2:
+        return ("scorecard", date, tuple(teams), tuple(sorted(scores)))
     # Keep weakly identified records distinct rather than accidentally merging.
     return ("record", date, _norm(record.get("teams")), _norm(record.get("opponent")), _norm(record.get("venue")), _source_url(record))
 
