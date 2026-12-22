@@ -1,138 +1,32 @@
 {
   "target_match": {
-    "team_1": "Sydney Sixers",
-    "team_2": "Melbourne Renegades",
+    "team_1": "India",
+    "team_2": "Sri Lanka",
     "date": "2026-12-22",
-    "time": "13:45 IST",
-    "venue": "Sydney Cricket Ground, Sydney",
+    "time": "19:00 IST",
+    "venue": "Niranjan Shah Stadium, Rajkot, India",
     "format": "T20",
-    "competition": "KFC BBL|16, Match 9",
-    "cricbuzz_match_id": "167490"
+    "competition": "Sri Lanka in India 2026/27 — 1st T20I"
   },
-  "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
+  "squad_source": "https://www.cricbuzz.com/cricket-series/11913/sri-lanka-tour-of-india-2026/matches",
   "squads": {
-    "Sydney Sixers": [
-      "Tim Seifert",
-      "Oliver Davies",
-      "Josh Philippe",
-      "Lachlan Shaw",
-      "Jack Edwards",
-      "Jordan Silk",
-      "Joel Davies",
-      "Ben Dwarshuis",
-      "Chris Jordan",
-      "Sean Abbott",
-      "Jafer Chohan"
-    ],
-    "Melbourne Renegades": [
-      "Josh Brown",
-      "Jake Fraser-McGurk",
-      "Harry Dixon",
-      "Jonny Bairstow",
-      "Michael Bracewell",
-      "Will Sutherland",
-      "Ben Manenti",
-      "Tom Rogers",
-      "Sam Elliott",
-      "Matt Hennig",
-      "Callum Stow"
-    ]
+    "India": [],
+    "Sri Lanka": []
   },
   "player_roles": {
-    "Sydney Sixers": {
-      "Batsman": [
-        "Oliver Davies",
-        "Josh Philippe",
-        "Tim Seifert",
-        "Lachlan Shaw",
-        "Jordan Silk"
-      ],
-      "All rounder": [
-        "Jack Edwards",
-        "Joel Davies",
-        "Hayden Kerr",
-        "Jake Scott"
-      ],
-      "Bowler": [
-        "Sean Abbott",
-        "Jafer Chohan",
-        "Ben Dwarshuis",
-        "Fergus O'Neill"
-      ],
-      "Unverified": [
-        "Bryce Jackson"
-      ]
-    },
-    "Melbourne Renegades": {
-      "Batsman": [
-        "Jonny Bairstow",
-        "Josh Brown",
-        "Harry Dixon",
-        "Jake Fraser-McGurk",
-        "Caleb Jewell",
-        "Chris Lynn",
-        "Ollie Peake"
-      ],
-      "All rounder": [
-        "Michael Bracewell",
-        "Ben Manenti",
-        "Will Sutherland"
-      ],
-      "Bowler": [
-        "Michael Archer",
-        "Jason Behrendorff",
-        "Brendan Doggett",
-        "Sam Elliott",
-        "Matt Hennig",
-        "Mustafizur Rahman",
-        "Tom Rogers",
-        "Callum Stow"
-      ]
-    }
+    "India": {},
+    "Sri Lanka": {}
   },
   "official_playing_xi": {
-    "status": "confirmed",
-    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-    "source_type": "official_live_scorecard",
+    "status": "pending",
+    "target_match_key": "India|Sri Lanka|2026-12-22",
+    "source": "",
+    "source_type": "",
     "announced_at": null,
-    "observed_at": "2026-12-22T08:58:09.368Z",
+    "observed_at": null,
     "teams": {
-      "Sydney Sixers": [
-        "Tim Seifert",
-        "Oliver Davies",
-        "Josh Philippe",
-        "Lachlan Shaw",
-        "Jack Edwards",
-        "Jordan Silk",
-        "Joel Davies",
-        "Ben Dwarshuis",
-        "Chris Jordan",
-        "Sean Abbott",
-        "Jafer Chohan"
-      ],
-      "Melbourne Renegades": [
-        "Josh Brown",
-        "Jake Fraser-McGurk",
-        "Harry Dixon",
-        "Jonny Bairstow",
-        "Michael Bracewell",
-        "Will Sutherland",
-        "Ben Manenti",
-        "Tom Rogers",
-        "Sam Elliott",
-        "Matt Hennig",
-        "Callum Stow"
-      ]
-    },
-    "excluded_players": {
-      "Sydney Sixers": [
-        {
-          "name": "Jake Scott",
-          "reason": "Cricket Australia marks him as the designated fielder; excluded from the 11-player XI."
-        }
-      ]
-    },
-    "retrieval_provider": "Cricket Australia official live scorecard API"
+      "India": [],
+      "Sri Lanka": []
+    }
   }
 }
