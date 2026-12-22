@@ -10,7 +10,7 @@
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-22T00:25:28.325788+00:00",
+      "checked_at": "2026-12-22T07:10:15.657479+00:00",
       "competition_ids": [
         "3185",
         "4499",
@@ -43,7 +43,7 @@
   "cricsheet_history_version": 15,
   "bigballsdata_player_history_attempted_at": "2026-12-22T05:38:52.333200+00:00",
   "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "team_last_5_checked_at": "2026-12-22T06:25:20.303204+00:00",
+  "team_last_5_checked_at": "2026-12-22T07:09:05.944176+00:00",
   "cricket_australia_player_history_version": 2,
   "selected_fixture": {
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
@@ -76,13 +76,17 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "fenstats_venue_checked_at": "2026-12-22T06:25:23.037685+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T07:10:18.381683+00:00",
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
     "Gulf Giants": 5
   },
   "fenstats_venue_version": 5,
   "published_squads": {
+    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
+    "status": "published_match_squads",
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "checked_at": "2026-12-22T07:08:38.353129+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
@@ -120,14 +124,10 @@
         "Tom Rogers",
         "Callum Stow"
       ]
-    },
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "status": "published_match_squads",
-    "checked_at": "2026-12-22T06:24:28.101313+00:00",
-    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips"
+    }
   },
   "cricsheet_history_checked_at": "2026-12-22T06:24:56.480760+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-22T07:10:15.657479+00:00",
   "venue_last_10_matches": [
     {
       "date": "2026-11-29",
@@ -241,8 +241,8 @@
     }
   ],
   "research_refresh": {
-    "refreshed_at": "2026-12-22T06:25:26.785334+00:00",
-    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22"
+    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "refreshed_at": "2026-12-22T07:10:22.790166+00:00"
   },
   "venue_last_10_source": "Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs",
   "last_completed_fixture_cleanup": {
@@ -255,11 +255,11 @@
   "cricsheet_archives_checked": 1,
   "ground_stats": {},
   "squad_source": {
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
-    "checked_at": "2026-12-22T06:24:28.101313+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI.",
-    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips"
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "checked_at": "2026-12-22T07:08:38.353129+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "bigballsdata_player_history_series": "Big Bash League",
   "bigballsdata_player_history_checked_at": "2026-12-22T05:38:52.788266+00:00",
@@ -715,7 +715,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -791,7 +791,8 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 100
               },
               "bowling": {
                 "overs": "2.0",
@@ -801,8 +802,10 @@
                 "economy": 9.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39064"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-12",
@@ -818,7 +821,8 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 50
               },
               "bowling": {
                 "overs": "2.0",
@@ -828,8 +832,10 @@
                 "economy": 9.5
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39055"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-10",
@@ -851,8 +857,10 @@
                 "economy": 7.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39051"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-08",
@@ -874,8 +882,10 @@
                 "economy": 8.67
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39039"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-04",
@@ -891,7 +901,8 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "stumped"
+                "dismissal": "stumped",
+                "strike_rate": 40
               },
               "bowling": {
                 "overs": "4.0",
@@ -901,8 +912,10 @@
                 "economy": 9.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39030"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-06-05",
@@ -924,8 +937,10 @@
                 "economy": 15.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38993"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-06-03",
@@ -947,8 +962,10 @@
                 "economy": 4.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38990"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-05-29",
@@ -964,7 +981,8 @@
                 "balls": 6,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "run out"
+                "dismissal": "run out",
+                "strike_rate": 50
               },
               "bowling": {
                 "overs": "3.1",
@@ -974,15 +992,17 @@
                 "economy": 9.16
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38981"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             }
           ],
           "history_required_records": 10,
           "cricsheet_canonical_name": "SA Abbott",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1193,7 +1213,8 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 100
               },
               "bowling": {
                 "overs": "4.0",
@@ -1203,8 +1224,10 @@
                 "economy": 7.5
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39009"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-06-07",
@@ -1220,7 +1243,8 @@
                 "balls": 9,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught and bowled"
+                "dismissal": "caught and bowled",
+                "strike_rate": 77.78
               },
               "bowling": {
                 "overs": "4.0",
@@ -1230,8 +1254,10 @@
                 "economy": 7.75
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39003"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-06-05",
@@ -1253,15 +1279,17 @@
                 "economy": 6.8
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38992"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             }
           ],
           "history_required_records": 10,
           "cricsheet_canonical_name": "JA Chohan",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1541,7 +1569,7 @@
           "cricsheet_canonical_name": "JD Davies",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1792,7 +1820,7 @@
           "cricsheet_canonical_name": "O Davies",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2063,7 +2091,8 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 50
               },
               "bowling": {
                 "overs": "4.0",
@@ -2073,15 +2102,17 @@
                 "economy": 7.75
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40159"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             }
           ],
           "history_required_records": 10,
           "cricsheet_canonical_name": "BJ Dwarshuis",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2162,7 +2193,8 @@
                 "balls": 25,
                 "fours": 1,
                 "sixes": 1,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 108
               },
               "bowling": {
                 "overs": "3.0",
@@ -2172,8 +2204,10 @@
                 "economy": 4.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23786"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-01",
@@ -2195,8 +2229,10 @@
                 "economy": 13.33
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23780"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-17",
@@ -2212,7 +2248,8 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 50
               },
               "bowling": {
                 "overs": "2.2",
@@ -2222,8 +2259,10 @@
                 "economy": 9.86
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23766"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-06-03",
@@ -2353,7 +2392,7 @@
           "cricsheet_canonical_name": "H Kerr",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2396,7 +2435,8 @@
                 "balls": 6,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 100
               },
               "bowling": {
                 "overs": "2.0",
@@ -2406,8 +2446,10 @@
                 "economy": 9.5
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23770"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-15",
@@ -2429,8 +2471,10 @@
                 "economy": 14.33
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23764"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-01-18",
@@ -2649,7 +2693,7 @@
           "cricsheet_canonical_name": "F O'Neill",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2824,14 +2868,17 @@
                 "balls": 20,
                 "fours": 2,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 155
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39039"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-04",
@@ -2847,14 +2894,17 @@
                 "balls": 11,
                 "fours": 3,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 136.36
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39030"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-01",
@@ -2870,14 +2920,17 @@
                 "balls": 30,
                 "fours": 5,
                 "sixes": 4,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 203.33
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39021"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-06-26",
@@ -2893,21 +2946,24 @@
                 "balls": 28,
                 "fours": 10,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 185.71
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39012"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             }
           ],
           "history_required_records": 10,
           "cricsheet_canonical_name": "JR Philippe",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3215,7 +3271,7 @@
           "cricsheet_canonical_name": "TL Seifert",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3466,7 +3522,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3539,14 +3595,17 @@
                 "balls": 20,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 85
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23789"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-05",
@@ -3562,14 +3621,17 @@
                 "balls": 10,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 60
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23786"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-01",
@@ -3587,8 +3649,10 @@
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23780"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-26",
@@ -3604,14 +3668,17 @@
                 "balls": 13,
                 "fours": 2,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 92.31
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23773"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-20",
@@ -3629,8 +3696,10 @@
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23769"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-17",
@@ -3646,14 +3715,17 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23766"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-01-24",
@@ -3706,7 +3778,7 @@
           "cricsheet_canonical_name": "JC Silk",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3714,7 +3786,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T06:24:28.101313+00:00"
+      "squad_checked_at": "2026-12-22T07:08:38.353129+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -3765,7 +3837,8 @@
                 "balls": 28,
                 "fours": 2,
                 "sixes": 3,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 135.71
               },
               "bowling": {
                 "overs": "1.0",
@@ -3775,8 +3848,10 @@
                 "economy": 11.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23800"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-15",
@@ -3792,7 +3867,8 @@
                 "balls": 4,
                 "fours": 1,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 150
               },
               "bowling": {
                 "overs": "4.0",
@@ -3802,8 +3878,10 @@
                 "economy": 11.75
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23798"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-12",
@@ -3819,7 +3897,8 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "run out"
+                "dismissal": "run out",
+                "strike_rate": 100
               },
               "bowling": {
                 "overs": "3.0",
@@ -3829,8 +3908,10 @@
                 "economy": 8.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23795"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-10",
@@ -3846,7 +3927,8 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 40
               },
               "bowling": {
                 "overs": "2.0",
@@ -3856,8 +3938,10 @@
                 "economy": 7.5
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23792"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-07",
@@ -3873,7 +3957,8 @@
                 "balls": 18,
                 "fours": 0,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 83.33
               },
               "bowling": {
                 "overs": "3.2",
@@ -3883,8 +3968,10 @@
                 "economy": 8.4
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23788"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-04",
@@ -3900,7 +3987,8 @@
                 "balls": 7,
                 "fours": 0,
                 "sixes": 2,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 271.43
               },
               "bowling": {
                 "overs": "4.0",
@@ -3910,8 +3998,10 @@
                 "economy": 8.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23784"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-01",
@@ -3927,7 +4017,8 @@
                 "balls": 4,
                 "fours": 1,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 150
               },
               "bowling": {
                 "overs": "4.0",
@@ -3937,8 +4028,10 @@
                 "economy": 6.75
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23780"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-29",
@@ -3954,7 +4047,8 @@
                 "balls": 20,
                 "fours": 2,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 85
               },
               "bowling": {
                 "overs": "2.0",
@@ -3964,8 +4058,10 @@
                 "economy": 13.0
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23777"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-21",
@@ -3981,7 +4077,8 @@
                 "balls": 11,
                 "fours": 2,
                 "sixes": 0,
-                "dismissal": "lbw"
+                "dismissal": "lbw",
+                "strike_rate": 118.18
               },
               "bowling": {
                 "overs": "2.5",
@@ -3991,15 +4088,17 @@
                 "economy": 11.65
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23770"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             }
           ],
           "history_required_records": 10,
           "cricsheet_canonical_name": "W Sutherland",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4260,14 +4359,17 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 25
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39065"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-07-12",
@@ -4283,21 +4385,24 @@
                 "balls": 27,
                 "fours": 4,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 118.52
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39054"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             }
           ],
           "history_required_records": 10,
           "cricsheet_canonical_name": "JM Bairstow",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4570,7 +4675,7 @@
           "cricsheet_canonical_name": "JP Behrendorff",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4844,7 +4949,7 @@
           "cricsheet_canonical_name": "MG Bracewell",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5121,7 +5226,7 @@
           "cricsheet_canonical_name": "J Brown",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5533,7 +5638,7 @@
           "cricsheet_canonical_name": "B Doggett",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5806,14 +5911,17 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught and bowled"
+                "dismissal": "caught and bowled",
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23800"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-15",
@@ -5829,14 +5937,17 @@
                 "balls": 18,
                 "fours": 2,
                 "sixes": 5,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 233.33
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23798"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-12",
@@ -5852,14 +5963,17 @@
                 "balls": 9,
                 "fours": 2,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 211.11
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23795"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-10",
@@ -5875,14 +5989,17 @@
                 "balls": 14,
                 "fours": 0,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 121.43
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23792"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-07",
@@ -5898,21 +6015,24 @@
                 "balls": 12,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 66.67
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23788"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             }
           ],
           "history_required_records": 10,
           "cricsheet_canonical_name": "J Fraser-McGurk",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5981,14 +6101,17 @@
                 "balls": 15,
                 "fours": 3,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 166.67
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39004"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-05-31",
@@ -6004,14 +6127,17 @@
                 "balls": 14,
                 "fours": 3,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 100
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38984"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-05-29",
@@ -6027,14 +6153,17 @@
                 "balls": 9,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 44.44
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38977"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-05-27",
@@ -6050,14 +6179,17 @@
                 "balls": 35,
                 "fours": 6,
                 "sixes": 1,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 165.71
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38974"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-05-24",
@@ -6073,14 +6205,17 @@
                 "balls": 16,
                 "fours": 3,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 125
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38967"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-05-22",
@@ -6096,14 +6231,17 @@
                 "balls": 10,
                 "fours": 1,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 110
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=38959"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-17",
@@ -6119,14 +6257,17 @@
                 "balls": 13,
                 "fours": 1,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "dismissal": "bowled",
+                "strike_rate": 107.69
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23800"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-12",
@@ -6142,14 +6283,17 @@
                 "balls": 3,
                 "fours": 1,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 133.33
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23795"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-10",
@@ -6165,14 +6309,17 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23792"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-07-18",
@@ -6202,7 +6349,7 @@
           "cricsheet_canonical_name": "CP Jewell",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6477,7 +6624,7 @@
           "cricsheet_canonical_name": "CA Lynn",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6743,7 +6890,7 @@
           "cricsheet_canonical_name": "BAD Manenti",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6769,14 +6916,17 @@
                 "balls": 6,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 66.67
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40127"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-07",
@@ -6792,14 +6942,17 @@
                 "balls": 30,
                 "fours": 4,
                 "sixes": 1,
-                "dismissal": "Not out"
+                "dismissal": "Not out",
+                "strike_rate": 140
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23788"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-04",
@@ -6815,14 +6968,17 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 1,
-                "dismissal": "run out"
+                "dismissal": "run out",
+                "strike_rate": 200
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23784"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2026-01-01",
@@ -6838,14 +6994,17 @@
                 "balls": 14,
                 "fours": 0,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 92.86
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23780"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-29",
@@ -6861,14 +7020,17 @@
                 "balls": 22,
                 "fours": 2,
                 "sixes": 1,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 131.82
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23777"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-21",
@@ -6884,14 +7046,17 @@
                 "balls": 13,
                 "fours": 2,
                 "sixes": 0,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 107.69
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23770"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-12-15",
@@ -6907,14 +7072,17 @@
                 "balls": 29,
                 "fours": 6,
                 "sixes": 3,
-                "dismissal": "caught"
+                "dismissal": "caught",
+                "strike_rate": 203.45
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
+                "https://cricsheet.org/downloads/all_json.zip",
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23764"
+              ],
+              "source_name": "Cricket Australia official scorecard"
             },
             {
               "date": "2025-01-18",
@@ -7192,7 +7360,7 @@
           "cricsheet_canonical_name": "Mustafizur Rahman",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -7440,57 +7608,51 @@
               "source_name": "Cricket Australia official scorecard"
             },
             {
-              "date": "2025-07-09",
-              "opponent": "Sussex",
-              "competition": "Vitality Blast Men",
-              "venue": "The County Ground, Hove",
+              "date": "2026-01-21",
+              "opponent": "Hobart Hurricanes Men",
+              "competition": "KFC BBL|15",
+              "venue": "Bellerive Oval",
               "format": "T20",
-              "gender": "male",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1460846",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23804",
+              "match_id": "ca_fixture_23804",
+              "source_name": "Cricket Australia official scorecard",
               "batting": {
-                "runs": 0,
-                "balls": 1,
+                "runs": 4,
+                "balls": 6,
                 "fours": 0,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "strike_rate": 66.67,
+                "dismissal": "b: Riley Meredith"
               },
               "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 9,
-                "wickets": 1,
-                "economy": 4.5
+                "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23804"
               ]
             },
             {
-              "date": "2025-07-06",
-              "opponent": "Glamorgan",
-              "competition": "Vitality Blast Men",
-              "venue": "Sophia Gardens, Cardiff",
+              "date": "2026-01-17",
+              "opponent": "Perth Scorchers Men",
+              "competition": "KFC BBL|15",
+              "venue": "Optus Stadium",
               "format": "T20",
-              "gender": "male",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1460836",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23801",
+              "match_id": "ca_fixture_23801",
+              "source_name": "Cricket Australia official scorecard",
               "batting": {
-                "runs": 11,
-                "balls": 7,
-                "fours": 1,
-                "sixes": 1,
-                "dismissal": "caught"
+                "runs": 8,
+                "balls": 4,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 200,
+                "dismissal": "c: Mahli Beardman b: Cooper Connolly"
               },
               "bowling": {
-                "overs": "3.0",
-                "maidens": 0,
-                "runs": 46,
-                "wickets": 0,
-                "economy": 15.33
+                "status": "did_not_bowl"
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23801"
               ]
             }
           ],
@@ -7498,7 +7660,7 @@
           "cricsheet_canonical_name": "TS Rogers",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T00:25:28.325788+00:00",
+          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -7700,7 +7862,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T06:24:28.101313+00:00"
+      "squad_checked_at": "2026-12-22T07:08:38.353129+00:00"
     }
   ],
   "h2h_last_5": [
