@@ -18,12 +18,15 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ALLOWED_HOSTS = (
-    "icc-cricket.com", "bcci.tv", "ecb.co.uk", "cricket.com.au",
-    "cricket.co.za", "pcb.com.pk", "windiescricket.com", "srilankacricket.lk",
-    "bcb.bd", "bcb.com.bd", "nzcricket.co.nz", "cricketireland.ie",
-    "afghanistancricket.net", "zimcricket.org", "gulfgiants.com",
-    "dubaicapitals.com", "ilt20.ae", "perthscorchers.com.au",
-    "hobarthurricanes.com.au",
+    # International governing body and national boards.
+    "icc-cricket.com", "bcci.tv", "ecb.co.uk", "pcb.com.pk",
+    "cricket.co.za", "nzc.nz", "windiescricket.com",
+    "tigercricket.com.bd", "srilankacricket.lk", "cricket.af",
+    "cricketireland.ie", "afghanistancricket.net", "zimcricket.org",
+    # Official franchise/competition sites already supported by the project.
+    "cricket.com.au", "bcb.bd", "bcb.com.bd", "nzcricket.co.nz",
+    "gulfgiants.com", "dubaicapitals.com", "ilt20.ae",
+    "perthscorchers.com.au", "hobarthurricanes.com.au",
 )
 
 class VisibleText(HTMLParser):
