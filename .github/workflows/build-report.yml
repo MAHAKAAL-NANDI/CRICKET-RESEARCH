@@ -209,6 +209,8 @@ jobs:
           fi
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
+      - name: Build central shared cricket source hub
+        run: python scripts/source_hub.py
       - name: Verify official XI and player research completeness
         id: readiness
         env:
