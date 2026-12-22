@@ -6079,11 +6079,11 @@
   "image_delivery": {
     "target_match_key": "India|Sri Lanka|2026-12-22",
     "report_stage": "final_xi",
-    "sent_at": "2026-12-22T14:28:32.209066+00:00",
+    "sent_at": "2026-12-22T14:45:24.553629+00:00",
     "status": "telegram_confirmed",
     "telegram_message_id": 84,
-    "payload_sha256": "9b50fd7a3c3f6053319e5de2f0deefdd298ec28b40bccb15a00d9c21eb40a332",
-    "workflow_run_id": "51082027542"
+    "payload_sha256": "48b797634daddafcf456f6cd6b9e74e4fccf76f760386f0c7974a0696c510363",
+    "workflow_run_id": "51085936112"
   },
   "bigballsdata_player_history_checked_at": "2026-12-22T14:45:12.715898+00:00"
 }
