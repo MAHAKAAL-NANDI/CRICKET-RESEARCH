@@ -197,5 +197,40 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertNotIn("3/0 (0.1)",result["score"])
         self.assertNotIn("2/1 (0.1)",result["score"])
 
+    def test_team_form_parser_ignores_super_over_innings(self):
+        from fetch_team_last_5_cricsheet import parse_match
+        payload = {
+            "info": {
+                "dates": ["2025-09-26"],
+                "teams": ["India", "Sri Lanka"],
+                "match_type": "T20",
+                "gender": "male",
+                "outcome": {"result": "tie"},
+            },
+            "innings": [
+                {"team": "India", "overs": [{"over": 0, "deliveries": [
+                    {"runs": {"total": 4}, "extras": {}, "wickets": []}
+                    for _ in range(6)
+                ]}]},
+                {"team": "Sri Lanka", "overs": [{"over": 0, "deliveries": [
+                    {"runs": {"total": 4}, "extras": {}, "wickets": []}
+                    for _ in range(6)
+                ]}]},
+                {"team": "India", "super_over": True, "overs": [{"over": 0, "deliveries": [
+                    {"runs": {"total": 3}, "extras": {}, "wickets": []}
+                ]}]},
+                {"team": "Sri Lanka", "super_over": True, "overs": [{"over": 0, "deliveries": [
+                    {"runs": {"total": 2}, "extras": {}, "wickets": [
+                        {"player_out": "Batter", "kind": "run out"}
+                    ]}
+                ]}]},
+            ],
+        }
+        parsed = parse_match(payload)
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed["scores"]["India"], {"runs": 24, "wickets": 0, "overs": "1.0"})
+        self.assertEqual(parsed["scores"]["Sri Lanka"], {"runs": 24, "wickets": 0, "overs": "1.0"})
+
+
 if __name__=="__main__":
     unittest.main()
