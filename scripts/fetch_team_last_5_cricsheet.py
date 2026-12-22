@@ -30,6 +30,9 @@ def parse_match(payload):
     if not date or len(sides)!=2 or not is_t20(info): return None
     scores={}
     for innings in payload.get("innings") or []:
+        # Ignore Super Over innings so they cannot replace regulation scores.
+        if innings.get("super_over") is True:
+            continue
         team=str(innings.get("team") or "")
         if team not in sides: continue
         runs=wickets=legal=0
