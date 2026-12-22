@@ -16,18 +16,38 @@ DATA = ROOT / "data" / "research.json"
 HUB_OUTPUT = ROOT / "output" / "source_hub.json"
 HUB_VERSION = 1
 
-# Existing source adapters and future adapters register here. A provider is not
-# restricted to one section: its records enter the same searchable collection.
+# This is a source catalogue, not a claim that every provider is already fetched.
+# "active" means a collector already exists in this repository; "candidate" means
+# a documented source to add through a dedicated adapter after access is tested.
 SOURCE_REGISTRY = {
-    "cricsheet": {"url": "https://cricsheet.org/", "record_types": ["match", "player_appearance"]},
-    "espncricinfo": {"url": "https://www.espncricinfo.com/", "record_types": ["match", "player_appearance", "player_profile"]},
-    "cricbuzz": {"url": "https://www.cricbuzz.com/", "record_types": ["match", "player_appearance", "squad", "playing_xi"]},
-    "cricket_australia": {"url": "https://www.cricket.com.au/", "record_types": ["match", "player_appearance", "squad", "playing_xi"]},
-    "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"]},
-    "fenstats": {"url": "https://fenstats.in/", "record_types": ["match", "venue_stats"]},
-    "tigzig": {"url": "https://tigzig.com/", "record_types": ["player_appearance"]},
-    "google_discovered": {"url": "https://www.google.com/", "record_types": ["match"]},
-    "official_board": {"url": "https://www.icc-cricket.com/", "record_types": ["squad", "playing_xi"]},
+    # Existing repository collectors
+    "cricsheet": {"url": "https://cricsheet.org/", "record_types": ["match", "player_appearance"], "integration": "active"},
+    "espncricinfo": {"url": "https://www.espncricinfo.com/", "record_types": ["match", "player_appearance", "player_profile"], "integration": "active"},
+    "cricbuzz": {"url": "https://www.cricbuzz.com/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
+    "cricket_australia": {"url": "https://www.cricket.com.au/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
+    "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"], "integration": "active"},
+    "fenstats": {"url": "https://fenstats.in/", "record_types": ["match", "venue_stats"], "integration": "active"},
+    "tigzig": {"url": "https://tigzig.com/", "record_types": ["player_appearance"], "integration": "active"},
+    "google_discovered": {"url": "https://www.google.com/", "record_types": ["match"], "integration": "active_discovery_only"},
+    # First-party governing bodies and national boards: strongest for squads/XI,
+    # team announcements, fixtures and official match reports.
+    "icc": {"url": "https://www.icc-cricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "bcci": {"url": "https://www.bcci.tv/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "ecb": {"url": "https://www.ecb.co.uk/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "pcb": {"url": "https://www.pcb.com.pk/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "csa": {"url": "https://cricket.co.za/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "nzc": {"url": "https://www.nzc.nz/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "cwi": {"url": "https://www.windiescricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "bcb": {"url": "https://www.tigercricket.com.bd/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "slc": {"url": "https://srilankacricket.lk/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "acb": {"url": "https://cricket.af/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    "cricket_ireland": {"url": "https://www.cricketireland.ie/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
+    # Independent statistical archives and licensed data APIs.
+    "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
+    "cricketarchive": {"url": "https://cricketarchive.com/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "licensed_archive"},
+    "sportradar": {"url": "https://developer.sportradar.com/cricket/reference/cricket-overview", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "paid_api"},
+    "roanuz": {"url": "https://www.cricketapi.com/v5/graphql/docs", "record_types": ["match", "player_appearance", "player_profile", "squad", "playing_xi"], "integration": "candidate", "tier": "paid_api"},
+    "api_sports": {"url": "https://www.api-sports.io/documentation/cricket/v1", "record_types": ["match", "player_appearance", "player_profile"], "integration": "candidate", "tier": "paid_api"},
 }
 
 def _norm(value):
@@ -54,7 +74,22 @@ def _infer_provider(url):
         ("fenstats.in", "fenstats"),
         ("tigzig", "tigzig"),
         ("google.", "google_discovered"),
-        ("icc-cricket.com", "official_board"),
+        ("icc-cricket.com", "icc"),
+        ("bcci.tv", "bcci"),
+        ("ecb.co.uk", "ecb"),
+        ("pcb.com.pk", "pcb"),
+        ("cricket.co.za", "csa"),
+        ("nzc.nz", "nzc"),
+        ("windiescricket.com", "cwi"),
+        ("tigercricket.com.bd", "bcb"),
+        ("srilankacricket.lk", "slc"),
+        ("cricket.af", "acb"),
+        ("cricketireland.ie", "cricket_ireland"),
+        ("howstat.com", "howstat"),
+        ("cricketarchive.com", "cricketarchive"),
+        ("sportradar.com", "sportradar"),
+        ("cricketapi.com", "roanuz"),
+        ("api-sports.io", "api_sports"),
     )
     return next((name for token, name in mapping if token in host), "other")
 
