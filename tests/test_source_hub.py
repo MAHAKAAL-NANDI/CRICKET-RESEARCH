@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from source_hub import build_hub, query_hub
+from unittest.mock import patch
+import fetch_opencricket_profiles as opencricket
 
 
 class CentralSourceHubTests(unittest.TestCase):
@@ -108,6 +110,47 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(_infer_provider("https://notbcci.tv.example.com/fake"), "other")
         self.assertEqual(_infer_provider("https://bcci.tv.attacker.example/fake"), "other")
         self.assertEqual(_infer_provider("https://news.bcci.tv/article"), "bcci")
+
+
+    def test_opencricket_profile_requires_exact_name_and_preserves_underlying_sources(self):
+        profile = {
+            "data": {
+                "name": "Player One", "matches": 42, "career": {"T20": {"batting": {"runs": 900}, "bowling": {"wickets": 20}}},
+                "recent_matches": [],
+            },
+            "meta": {"source": "Cricsheet", "source_url": "https://cricsheet.org/downloads/all_json.zip", "licence": "ODC-By 1.0"},
+        }
+        record = opencricket.profile_record("Player One", profile, "https://opencricketapi.com/v1/players/player_cs_abc")
+        self.assertEqual(record["matches"], 42)
+        self.assertEqual(record["career"]["T20"]["batting"]["runs"], 900)
+        self.assertEqual({x["provider"] for x in record["sources"]}, {"opencricket", "cricsheet"})
+        self.assertIsNone(opencricket.profile_record("Player Two", profile, "https://opencricketapi.com/v1/players/player_cs_abc"))
+
+    def test_opencricket_search_requires_unique_exact_player_match(self):
+        rows = [
+            {"type": "player", "id": "player_cs_1", "name": "Player One"},
+            {"type": "player", "id": "player_cs_2", "name": "Player One Jr"},
+        ]
+        self.assertEqual(opencricket.exact_player_id(rows, "Player One"), "player_cs_1")
+        self.assertIsNone(opencricket.exact_player_id(rows + [rows[0]], "Player One"))
+
+    def test_opencricket_collector_skips_ambiguous_names_and_stores_verified_profile(self):
+        data = {"teams": [{"name": "A", "players": [{"name": "Player One"}]}]}
+        calls = []
+        def fake_get(path, key, params=None):
+            calls.append((path, params))
+            if path == "/search":
+                return {"data": [{"type": "player", "id": "player_cs_1", "name": "Player One"}]}, {}, "search"
+            return ({
+                "data": {"name": "Player One", "matches": 1, "career": {"T20": {"batting": {}, "bowling": {}}}},
+                "meta": {"source": "Cricsheet", "source_url": "https://cricsheet.org/", "licence": "ODC-By 1.0"},
+            }, {}, "https://opencricketapi.com/v1/players/player_cs_1")
+        with patch.object(opencricket.time, "sleep"):
+            updated, errors = opencricket.collect(data, "test-key", max_players=1, get=fake_get)
+        self.assertEqual(updated, 1)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(calls), 2)
+        self.assertIn("opencricket_profile", data["teams"][0]["players"][0])
 
     def test_hub_does_not_mutate_legacy_section_payloads(self):
         data = self.sample()
