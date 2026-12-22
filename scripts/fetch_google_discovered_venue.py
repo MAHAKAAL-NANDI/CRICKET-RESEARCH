@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
-ALLOWED_HOST = "primecaptain.com"
+ALLOWED_HOSTS = {"primecaptain.com", "www.primecaptain.com", "cricinfo.com", "www.cricinfo.com"}
 
 
 class PageParser(HTMLParser):
@@ -68,28 +68,28 @@ class PageParser(HTMLParser):
             self.anchor_text = []
 
 
-def clean_google_url(href):
+def clean_google_url(href, allowed_hosts=None):
     if not href:
         return ""
     if href.startswith("/url?"):
         query = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
         href = (query.get("q") or query.get("url") or [""])[0]
     parsed = urlparse(href)
-    if parsed.scheme != "https" or (parsed.hostname or "").casefold().rstrip(".") != ALLOWED_HOST:
+    if parsed.scheme != "https" or (parsed.hostname or "").casefold().rstrip(".") not in (allowed_hosts or ALLOWED_HOSTS):
         return ""
     return href.split("#", 1)[0]
 
 
-def discover_primecaptain_url(query, venue_slug):
+def discover_source_url(query, venue_slug, allowed_hosts):
     url = "https://www.google.com/search?" + urllib.parse.urlencode({"q": query, "num": "10"})
     html = fetch(url)
     parser = PageParser()
     parser.feed(html)
     for href, label in parser.links:
-        candidate = clean_google_url(href)
+        candidate = clean_google_url(href, allowed_hosts)
         if candidate and venue_slug.casefold() in candidate.casefold():
             return candidate
-    raise RuntimeError("Google did not return a matching PrimeCaptain venue record page.")
+    raise RuntimeError("Google did not return a matching approved venue record page.")
 
 
 def fetch(url):
@@ -151,7 +151,7 @@ def venue_slug(venue):
     return aliases.get(base, re.sub(r"[^a-z0-9]+", "-", base).strip("-"))
 
 
-def collect_rows(results_url, totals_url, venue, target_date):
+def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I"):
     results_html, totals_html = fetch(results_url), fetch(totals_url)
     rp, tp = PageParser(), PageParser()
     rp.feed(results_html)
@@ -204,9 +204,9 @@ def collect_rows(results_url, totals_url, venue, target_date):
         output.append({
             "date": date, "teams": team1 + " vs " + team2,
             "score": score1 + " vs " + score2, "result": result,
-            "format": "T20I", "gender": "men", "competition": "Men's Twenty20 Internationals",
+            "format": match_format, "gender": "men", "competition": "Men's T20 matches" if match_format == "T20" else "Men's Twenty20 Internationals",
             "venue": venue, "source": results_url, "source_url": totals_url,
-            "match_id": "primecaptain:" + date + ":" + team1 + ":" + team2,
+            "match_id": ("cricinfo" if "cricinfo.com" in results_url else "primecaptain") + ":" + date + ":" + team1 + ":" + team2,
         })
     return output
 
