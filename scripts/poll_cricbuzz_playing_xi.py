@@ -63,7 +63,7 @@ def scorecard_xis(page, data, expected):
         roster={norm(name):name for name in rosters.get(team,[])}
         found=[]
         for candidate in candidates:
-            clean=re.sub(r"\\s*\\([^)]*\\)","",candidate).strip()
+            clean=re.sub(r"\s*\([^)]*\)","",candidate).strip()
             key=norm(clean)
             if key in roster and roster[key] not in found:
                 found.append(roster[key])
