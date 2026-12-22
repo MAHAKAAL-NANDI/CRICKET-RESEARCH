@@ -1,5 +1,9 @@
 import unittest
-from scripts.poll_cricbuzz_dismissals import bind_live_snapshot, extract_status, is_live_status, scorecard_teams
+from unittest.mock import patch
+from scripts.poll_cricbuzz_dismissals import (
+    bind_live_snapshot, cricket_australia_scorecard_teams, extract_status,
+    is_live_status, scorecard_teams,
+)
 
 
 class CricbuzzAdapterTests(unittest.TestCase):
@@ -46,6 +50,72 @@ class CricbuzzAdapterTests(unittest.TestCase):
     def test_unexpected_scorecard_shape_fails_closed(self):
         with self.assertRaises(RuntimeError):
             scorecard_teams({"scoreCard": "unexpected"})
+
+
+    def test_official_cricket_australia_fallback_uses_fixture_bound_dismissals(self):
+        match = {"sources": [
+            "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
+        ]}
+        research = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B"},
+            "teams": [
+                {"name": "Team A", "players": [{"name": "Alpha"}, {"name": "Beta"}]},
+                {"name": "Team B", "players": [{"name": "Gamma"}]},
+            ],
+        }
+        card = {
+            "fixture": {
+                "id": 40727, "homeTeamId": 1, "awayTeamId": 2,
+                "homeTeam": {"name": "Team A"}, "awayTeam": {"name": "Team B"},
+                "innings": [
+                    {"battingTeamId": 1, "batsmen": [
+                        {"playerId": 10, "dismissalText": "c Keeper b Bowler"},
+                        {"playerId": 11, "dismissalText": ""},
+                    ]},
+                    {"battingTeamId": 2, "batsmen": [
+                        {"playerId": 12, "dismissalText": "not out"},
+                    ]},
+                ],
+            },
+            "players": [
+                {"id": 10, "displayName": "Alpha"},
+                {"id": 11, "displayName": "Beta"},
+                {"id": 12, "displayName": "Gamma"},
+            ],
+        }
+        with patch("scripts.poll_cricbuzz_dismissals.fetch_json", return_value=card):
+            teams, source = cricket_australia_scorecard_teams(match, research, "123456")
+        self.assertIn("Cricket Australia official scorecard", source)
+        self.assertEqual(teams[0]["players"], [
+            {"name": "Alpha", "status": "out"},
+            {"name": "Beta", "status": "not_out"},
+        ])
+        self.assertEqual(teams[1]["players"], [
+            {"name": "Gamma", "status": "not_out"},
+        ])
+
+    def test_official_fallback_rejects_wrong_fixture_teams(self):
+        match = {"sources": [
+            "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
+        ]}
+        research = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B"},
+            "teams": [
+                {"name": "Team A", "players": [{"name": "Alpha"}]},
+                {"name": "Team B", "players": [{"name": "Gamma"}]},
+            ],
+        }
+        card = {
+            "fixture": {
+                "id": 40727, "homeTeamId": 1, "awayTeamId": 2,
+                "homeTeam": {"name": "Wrong A"}, "awayTeam": {"name": "Wrong B"},
+                "innings": [{"battingTeamId": 1, "batsmen": [{"playerId": 10, "dismissalText": "caught"}]}],
+            },
+            "players": [{"id": 10, "displayName": "Alpha"}],
+        }
+        with patch("scripts.poll_cricbuzz_dismissals.fetch_json", return_value=card):
+            with self.assertRaises(RuntimeError):
+                cricket_australia_scorecard_teams(match, research, "123456")
 
 
 if __name__ == "__main__":
