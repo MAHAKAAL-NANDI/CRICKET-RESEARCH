@@ -6082,11 +6082,11 @@
   "image_delivery": {
     "target_match_key": "India|Sri Lanka|2026-12-22",
     "report_stage": "final_xi",
-    "sent_at": "2026-12-22T14:45:24.553629+00:00",
+    "sent_at": "2026-12-22T14:56:40.060388+00:00",
     "status": "telegram_confirmed",
     "telegram_message_id": 84,
-    "payload_sha256": "48b797634daddafcf456f6cd6b9e74e4fccf76f760386f0c7974a0696c510363",
-    "workflow_run_id": "51085936112"
+    "payload_sha256": "9fd31a008d33b7078de16d5ed7ceafbdbbf1d99a8c88b6547cd25e1bf99def4d",
+    "workflow_run_id": "51088400143"
   },
   "bigballsdata_player_history_checked_at": "2026-12-22T14:56:30.912007+00:00"
 }
