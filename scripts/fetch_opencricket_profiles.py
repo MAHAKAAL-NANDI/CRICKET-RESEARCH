@@ -96,6 +96,7 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
     for name, player in unique[:max_players]:
         try:
             search_payload, _, _ = get("/search", key, {"q": name, "type": "player", "limit": 10})
+            time.sleep(6.1)
             player_id = exact_player_id((search_payload.get("data") or []), name)
             if not player_id:
                 errors.append(name + ": no unique exact-name player match")
@@ -107,7 +108,7 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
                 continue
             player["opencricket_profile"] = record
             updated += 1
-            # Stay below the published 10 requests/minute Starter limit.
+            # Keep every request below the published 10/minute Starter limit.
             time.sleep(6.1)
         except urllib.error.HTTPError as exc:
             errors.append(name + ": HTTP " + str(exc.code))
