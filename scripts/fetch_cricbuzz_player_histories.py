@@ -20,6 +20,11 @@ def norm(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
 
 
+def profile_norm(value):
+    key = norm(value)
+    return {"tharindurathnayake": "tharinduratnayake"}.get(key, key)
+
+
 class ProfileLinkParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -93,7 +98,7 @@ def profile_map(scorecard_url):
     parser.feed(fetch(scorecard_url))
     result = {}
     for name, player_id, slug in parser.links:
-        result.setdefault(norm(name), (player_id, slug))
+        result.setdefault(profile_norm(name), (player_id, slug))
     return result
 
 
@@ -247,15 +252,26 @@ def main():
         print("Cricbuzz profile-link discovery unavailable: " + str(exc))
         return 0
     before_date = target_date
+    xi = data.get("official_playing_xi") or {}
+    if str(xi.get("status") or "").casefold() != "confirmed":
+        print("Cricbuzz player-history supplement skipped: official XI is not confirmed.")
+        return 0
+    xi_teams = xi.get("teams") or {}
     changed = 0
     missing_profiles = []
     for team in data.get("teams") or []:
+        team_name = str(team.get("name") or "")
+        canonical_xi = {profile_norm(n): str(n).strip() for n in xi_teams.get(team_name, [])}
         for player in team.get("players") or []:
+            name = str(player.get("name") or "").strip()
+            canonical_name = canonical_xi.get(profile_norm(name))
+            if not canonical_name:
+                continue
+            player["name"] = canonical_name
             existing = player.get("recent_matches") or []
             if len(existing) >= 10:
                 continue
-            name = str(player.get("name") or "").strip()
-            profile = profiles.get(norm(name))
+            profile = profiles.get(profile_norm(name))
             if not profile:
                 missing_profiles.append(name)
                 continue

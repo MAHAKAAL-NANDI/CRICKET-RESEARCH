@@ -31,6 +31,7 @@ on:
       - "scripts/validate_research_ready.py"
       - "scripts/validate_squad_preview.py"
       - "scripts/poll_cricbuzz_playing_xi.py"
+      - "scripts/fetch_cricbuzz_player_histories.py"
       - "scripts/verify_official_board_xi.py"
       - "scripts/fetch_cricsheet_histories.py"
       - "scripts/fetch_team_last_5_cricsheet.py"
