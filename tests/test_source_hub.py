@@ -41,6 +41,16 @@ class CentralSourceHubTests(unittest.TestCase):
             }],
         }
 
+    def test_workbook_xi_validation_requires_exact_fixture_and_distinct_eleven_names(self):
+        from build_report import verified_xi_names
+        key = "A|B|2026-12-24"
+        names = ["Player " + str(i) for i in range(11)]
+        xi = {"status": "confirmed", "target_match_key": key, "teams": {"A": names}}
+        self.assertEqual(len(verified_xi_names(xi, "A", key)), 11)
+        xi["teams"]["A"] = names[:10] + [names[0]]
+        self.assertIsNone(verified_xi_names(xi, "A", key))
+        self.assertIsNone(verified_xi_names(xi, "A", "wrong-fixture"))
+
     def test_same_fixture_is_one_record_reused_by_multiple_sections_and_sources(self):
         hub = build_hub(self.sample())
         matches = query_hub(hub, record_types=["match"])
