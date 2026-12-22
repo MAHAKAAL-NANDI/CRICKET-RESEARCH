@@ -130,22 +130,30 @@ def scorecard_teams(payload):
                 continue
             name = batter.get("batName") or batter.get("name") or batter.get("playerName")
             out_desc = batter.get("outDesc") or batter.get("dismissal") or ""
-            is_out = batter.get("isOut")
-            # A non-empty dismissal description is the primary evidence. Do not
-            # infer a dismissal from innings wicket count or a batter leaving crease.
             description = str(out_desc).strip().casefold()
-            # Retired hurt is not a dismissal, even if the provider's boolean
-            # flag is inconsistent. An explicit dismissal description wins.
-            if "retired hurt" in description:
-                confirmed = False
-            else:
-                confirmed = bool(description) and description not in {
-                    "not out", "did not bat", "dnb", "yet to bat"
-                }
-                # isOut can remain true in stale Cricbuzz payload rows after a
-                # batter is back at the crease; require a current explicit dismissal text.
+            confirmed = bool(description) and description not in {
+                "not out", "did not bat", "dnb", "yet to bat"
+            } and "retired hurt" not in description
             if name and confirmed:
                 bucket[name] = {"name": name, "status": "out"}
+
+        # Cricbuzz scorecards expose the innings wicket total separately from
+        # batter rows. Reject contradictory snapshots instead of removing too
+        # many players from the active list.
+        score_details = innings.get("scoreDetails") or {}
+        wicket_value = score_details.get("wickets", score_details.get("wkts"))
+        if wicket_value is not None:
+            try:
+                wicket_total = int(wicket_value)
+            except (TypeError, ValueError):
+                raise RuntimeError("Cricbuzz scorecard has an invalid innings wicket total")
+            if wicket_total < len(bucket):
+                raise RuntimeError(
+                    f"Cricbuzz dismissal rows ({len(bucket)}) exceed innings wickets ({wicket_total}) "
+                    f"for {team_name}; refusing this snapshot"
+                )
+    if len(result) < 2:
+        raise RuntimeError("Cricbuzz scorecard did not contain both batting teams; refusing partial snapshot")
     return [{"name": team, "players": list(players.values())}
             for team, players in result.items()]
 
