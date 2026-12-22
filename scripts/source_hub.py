@@ -303,7 +303,10 @@ def is_completed_match_before_target(record, target_date):
         return False
     if len(scores) != 2 or not all(part.lstrip()[:1].isdigit() for part in scores):
         return False
-    return bool(str(record.get("result") or "").strip())
+    result = " ".join(str(record.get("result") or "").casefold().split())
+    if not result or result in {"scheduled", "upcoming", "fixture", "not started", "yet to begin", "live", "in progress"}:
+        return False
+    return True
 
 
 def query_hub(hub, record_types=None, sections=None, providers=None, player=None, venue=None, limit=None):
