@@ -6,7 +6,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
-from source_hub import query_hub, is_completed_match_before_target
+from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 HUB_PATH=ROOT/"output"/"source_hub.json"
