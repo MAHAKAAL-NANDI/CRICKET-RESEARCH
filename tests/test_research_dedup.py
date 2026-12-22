@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
 from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match
-from fetch_fenstats_venue import apply_filtered_rows
+from fetch_fenstats_venue import apply_filtered_rows, innings_within_t20_limit
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
 
@@ -31,7 +31,30 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertTrue(data["same_ground_last_5"]["verified"])
         self.assertEqual(result[0]["date"],"2025-01-11")
 
-    def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self):
+    def test_fenstats_only_accepts_first_t20_table_rows_and_caps_innings_at_20_overs(self):
+        self.assertTrue(innings_within_t20_limit("165/5 (20.0) vs 160/8 (19.4)"))
+        self.assertFalse(innings_within_t20_limit("384 (97.3) vs 567 (133.5)"))
+        self.assertFalse(innings_within_t20_limit("170/4 (20.1) vs 160/8 (20.0)"))
+        data={"venue_last_10_matches":[
+            {"date":"2026-01-04","teams":"ENG England vs AUS Australia",
+             "score":"384 (97.3) vs 567 (133.5)","result":"Australia won",
+             "venue":"Sydney Cricket Ground","format":"T20",
+             "source":"https://fenstats.in/venue/sydney-cricket-ground"},
+            {"date":"2025-10-25","teams":"Team A vs Team B",
+             "score":"250 (50.0) vs 200 (40.0)","result":"Team A won",
+             "venue":"Sydney Cricket Ground","format":"T20",
+             "source":"https://fenstats.in/venue/sydney-cricket-ground"},
+        ]}
+        rows=[{"date":"2025-01-03","teams":"Team C vs Team D",
+               "score":"300 (50.0) vs 280 (48.0)","result":"Team C won",
+               "venue":"Sydney Cricket Ground","format":"T20",
+               "source":"https://fenstats.in/venue/sydney-cricket-ground"}]
+        result=apply_filtered_rows(data,"Sydney Cricket Ground",rows)
+        self.assertEqual(result,[])
+        self.assertEqual(data["same_ground_last_5"]["matches"],[])
+        self.assertFalse(data["same_ground_last_5"]["verified")
+
+    def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self)
         self.assertTrue(is_t20_match({"match_type":"T20","gender":"male"}))
         self.assertFalse(is_t20_match({"match_type":"ODI","gender":"male"}))
         self.assertFalse(is_t20_match({"match_type":"T20","gender":"female"}))
