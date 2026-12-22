@@ -6515,10 +6515,15 @@
     "retrieval_provider": "Cricbuzz live match-centre Playing XI panel"
   },
   "live_state": {
-    "dismissed_players": [],
-    "last_updated": null,
-    "source": "",
-    "match_id": ""
+    "dismissed_players": [
+      "Kamindu Mendis",
+      "Kusal Mendis",
+      "Pathum Nissanka"
+    ],
+    "last_updated": "2026-12-22T14:27:06.936804+00:00",
+    "source": "Cricbuzz public match-centre scorecard 151646",
+    "match_id": "151646",
+    "match_status": "live"
   },
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-22",
