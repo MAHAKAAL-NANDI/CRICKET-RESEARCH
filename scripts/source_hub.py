@@ -136,6 +136,12 @@ def build_hub(data):
         for row in rows or []:
             enriched = dict(row)
             enriched.setdefault("team", team)
+            # Convert the team-form orientation to the common scorecard shape so
+            # this same match can be reused by H2H/venue/player research.
+            if not enriched.get("teams") and enriched.get("opponent"):
+                enriched["teams"] = str(team) + " vs " + str(enriched.get("opponent"))
+            if not enriched.get("score") and enriched.get("opponent_score"):
+                enriched["score"] = str(enriched.get("score") or "") + " vs " + str(enriched.get("opponent_score"))
             add("match", enriched, "team_last_5")
 
     for team in data.get("teams") or []:
