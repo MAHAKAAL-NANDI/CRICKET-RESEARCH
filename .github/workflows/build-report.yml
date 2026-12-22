@@ -87,6 +87,8 @@ jobs:
         env:
           CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
         run: python scripts/poll_cricbuzz_playing_xi.py
+      - name: Enforce men's T20/T20I player-history format
+        run: python scripts/enforce_t20_histories.py
       - name: Check whether full research refresh is due
         id: refresh
         env:
@@ -214,6 +216,8 @@ jobs:
           if ! python scripts/fetch_fenstats_venue.py; then
             echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
           fi
+      - name: Mark reduced verified T20 history targets
+        run: python scripts/enforce_t20_histories.py --mark
       - name: Verify official XI and player research completeness
         id: readiness
         env:
