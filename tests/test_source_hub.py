@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from source_hub import build_hub, query_hub, is_completed_match_before_target
+from source_hub import build_hub, query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 from unittest.mock import patch
 import fetch_opencricket_profiles as opencricket
 import fetch_official_league_sources as official_leagues
@@ -349,6 +349,17 @@ class CentralSourceHubTests(unittest.TestCase):
         wrong = {official_leagues.norm("Sunrisers Eastern Cape"), official_leagues.norm("Paarl Royals")}
         self.assertEqual(official_leagues.sa20_embedded_matches(Page(), wrong), [])
 
+
+    def test_team_form_gate_accepts_completed_prior_rows_without_match_schema(self):
+        target = "2026-12-24"
+        completed = {"date": "2026-12-20", "opponent": "B", "score": "160/5",
+                     "opponent_score": "155/8", "result": "W"}
+        self.assertTrue(is_completed_team_form_before_target(completed, target))
+        self.assertFalse(is_completed_team_form_before_target(dict(completed, date=target), target))
+        self.assertFalse(is_completed_team_form_before_target(dict(completed, date="2026-12-25"), target))
+        self.assertFalse(is_completed_team_form_before_target(dict(completed, result="Scheduled"), target))
+        self.assertFalse(is_completed_team_form_before_target(dict(completed, opponent_score=""), target))
+        self.assertFalse(is_completed_team_form_before_target(dict(completed, date="bad-date"), target))
 
 if __name__ == "__main__":
     unittest.main()
