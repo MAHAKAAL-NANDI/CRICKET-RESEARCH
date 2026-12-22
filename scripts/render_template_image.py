@@ -6,7 +6,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
-from source_hub import query_hub
+from source_hub import query_hub, is_completed_match_before_target
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 HUB_PATH=ROOT/"output"/"source_hub.json"
@@ -136,7 +136,7 @@ def h2h():
     x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
-    all_rows=shared_rows()
+    all_rows=[r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date'))]
     target_pair=sorted((norm(A["name"]),norm(B["name"])))
     rows=sorted(
         [r for r in all_rows
@@ -170,7 +170,7 @@ def venue():
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
     rows=sorted(
-        [r for r in shared_rows() if venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
+        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
         key=lambda r:str(r.get("date") or ""),reverse=True
     )[:10] or (DATA.get("venue_last_10_matches") or [])[:10]
     parsed=[]
