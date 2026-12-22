@@ -142,8 +142,8 @@ def scorecard_teams(payload):
                 confirmed = bool(description) and description not in {
                     "not out", "did not bat", "dnb", "yet to bat"
                 }
-                if is_out is True:
-                    confirmed = True
+                # isOut can remain true in stale Cricbuzz payload rows after a
+                # batter is back at the crease; require a current explicit dismissal text.
             if name and confirmed:
                 bucket[name] = {"name": name, "status": "out"}
     return [{"name": team, "players": list(players.values())}
@@ -218,12 +218,12 @@ def main():
     snapshot_changed = previous_dismissals != current_dismissals
     # Persist both new wickets and corrections/restorations from a complete snapshot.
     if snapshot_changed:
-        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as output:
-            output.write("newly_out=" + json.dumps(newly_out, ensure_ascii=False) + "\\n")
-            output.write("snapshot_changed=" + ("true" if snapshot_changed else "false") + "\\n")
+            output.write("newly_out=" + json.dumps(newly_out, ensure_ascii=False) + "\n")
+            output.write("snapshot_changed=" + ("true" if snapshot_changed else "false") + "\n")
     print(json.dumps({
         "provider": "Cricbuzz unofficial public endpoints",
         "match_id": args.match_id,
