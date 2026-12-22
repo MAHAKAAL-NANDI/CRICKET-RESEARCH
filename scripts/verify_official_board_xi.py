@@ -23,6 +23,9 @@ ALLOWED_HOSTS = (
     "cricket.co.za", "nzc.nz", "windiescricket.com",
     "tigercricket.com.bd", "srilankacricket.lk", "cricket.af",
     "cricketireland.ie", "afghanistancricket.net", "zimcricket.org",
+    "kncb.nl", "hkcricket.org", "cricketnepal.org.np", "cricketmalaysia.com",
+    "cricketnamibia.com", "cricketscotland.com", "emiratescricket.com",
+    "usacricket.org", "ugandacricket.com",
     # Official franchise/competition sites already supported by the project.
     "cricket.com.au", "bcb.bd", "bcb.com.bd", "nzcricket.co.nz",
     "gulfgiants.com", "dubaicapitals.com", "ilt20.ae",
