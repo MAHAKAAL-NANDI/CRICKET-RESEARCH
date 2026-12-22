@@ -52,6 +52,10 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertFalse(is_completed_match_before_target(scheduled, target))
         self.assertFalse(is_completed_match_before_target(incomplete, target))
         self.assertFalse(is_completed_match_before_target(completed, "bad-date"))
+        # A scorecard with a placeholder result must not qualify for historical samples.
+        self.assertFalse(is_completed_match_before_target(dict(completed, result="Scheduled"), target))
+        # A future date must remain excluded even if the feed already supplies scores.
+        self.assertFalse(is_completed_match_before_target(dict(completed, date="2026-12-25"), target))
 
     def test_redirect_destination_must_remain_on_approved_official_domain(self):
         from verify_official_board_xi import valid_official_url
