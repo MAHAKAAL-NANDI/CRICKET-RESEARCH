@@ -7,10 +7,30 @@ sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
 from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match
+from fetch_fenstats_venue import apply_filtered_rows
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
 
 class ResearchDedupTests(unittest.TestCase):
+    def test_fenstats_venue_merges_wider_window_to_complete_ten_verified_rows(self):
+        rows=[]
+        for day in range(1,12):
+            rows.append({
+                "date":f"2025-01-{day:02d}",
+                "teams":f"Team {day} vs Opponent {day}",
+                "score":f"{150+day}/5 (20.0) vs {140+day}/7 (20.0)",
+                "result":f"Team {day} won by {day} runs",
+                "venue":"Sydney Cricket Ground",
+                "format":"T20",
+                "source":"https://fenstats.in/venue/sydney-cricket-ground",
+            })
+        data={"venue_last_10_matches":rows[:9]}
+        result=apply_filtered_rows(data,"Sydney Cricket Ground",rows[9:])
+        self.assertEqual(len(result),10)
+        self.assertEqual(len(data["same_ground_last_5"]["matches"]),5)
+        self.assertTrue(data["same_ground_last_5"]["verified"])
+        self.assertEqual(result[0]["date"],"2025-01-11")
+
     def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self):
         self.assertTrue(is_t20_match({"match_type":"T20","gender":"male"}))
         self.assertFalse(is_t20_match({"match_type":"ODI","gender":"male"}))
