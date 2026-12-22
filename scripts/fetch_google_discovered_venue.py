@@ -261,7 +261,7 @@ def main():
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["google_discovered_venue_status"] = "success" if len(fresh) else "partial"
+    data["google_discovered_venue_status"] = "success" if len(ordered) == 10 else "partial"
     data["google_discovered_venue_source_urls"] = [results_url, totals_url]
     print("Google-discovered " + source_name + " supplied " + str(len(fresh)) + " verified venue scorecards; exact-ground sample now " + str(len(ordered)) + "/10; same-ground last five verified=" + str(data["same_ground_last_5"]["verified"]))
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
