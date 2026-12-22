@@ -40,6 +40,8 @@ on:
       - "scripts/fetch_cricket_australia_histories.py"
       - "scripts/check_bigballsdata_api.py"
       - "scripts/check_cricketdatabase_api.py"
+      - "scripts/check_cricketdata_org_api.py"
+      - "scripts/check_roanuz_cricket_api.py"
       - "scripts/fetch_bigballsdata_histories.py"
       - "scripts/persist_research_data.py"
       - "scripts/report_spec.py"
@@ -77,6 +79,21 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test dismissal logic
         run: python -m unittest discover -s tests -v
+      - name: Verify optional CricketData.org API key
+        env:
+          CRICKETDATA_ORG_API_KEY: ${{ secrets.CRICKETDATA_ORG_API_KEY }}
+        run: |
+          if ! python scripts/check_cricketdata_org_api.py; then
+            echo "::warning::CricketData.org API key check failed. This provider is not used for historical/player/venue sections."
+          fi
+      - name: Verify optional Roanuz Cricket API credentials
+        env:
+          ROANUZ_CRICKET_PROJECT_KEY: ${{ secrets.ROANUZ_CRICKET_PROJECT_KEY }}
+          ROANUZ_CRICKET_API_KEY: ${{ secrets.ROANUZ_CRICKET_API_KEY }}
+        run: |
+          if ! python scripts/check_roanuz_cricket_api.py; then
+            echo "::warning::Roanuz authentication check failed. No Roanuz data will be used this run."
+          fi
       - name: Verify optional Cricket Database API key
         env:
           CRICKET_DATABASE_API_KEY: ${{ secrets.CRICKET_DATABASE_API_KEY }}
