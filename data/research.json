@@ -43,7 +43,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T08:23:47.290971+00:00",
+    "checked_at": "2026-12-22T08:37:34.306808+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "fenstats_venue_status": "unavailable",
@@ -75,11 +75,11 @@
     "cricbuzz_series_id": 12048,
     "note": "Stale Thailand vs Philippines target and Telegram preview receipt removed from active research state; tracked fixture canonicalized to Abu Dhabi Knight Riders vs Gulf Giants."
   },
-  "team_last_5_checked_at": "2026-12-22T08:12:13.450334+00:00",
+  "team_last_5_checked_at": "2026-12-22T08:37:57.566330+00:00",
   "bigballsdata_player_history_invalid_scorecards": 0,
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T08:23:57.299328+00:00"
+    "refreshed_at": "2026-12-22T08:38:00.316244+00:00"
   },
   "bigballsdata_player_history_checked_at": "2026-12-22T05:38:52.788266+00:00",
   "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
@@ -99,7 +99,7 @@
       "players": [
         {
           "name": "Jack Edwards",
-          "role": "Batsmen",
+          "role": "All rounder",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -386,11 +386,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Sean Abbott",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -673,11 +674,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Jafer Chohan",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -960,11 +962,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Joel Davies",
-          "role": "Batsmen",
+          "role": "All rounder",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -1240,11 +1243,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Oliver Davies",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -1491,11 +1495,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Ben Dwarshuis",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -1783,11 +1788,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Hayden Kerr",
-          "role": "Batsmen",
+          "role": "All rounder",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -2063,11 +2069,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Bryce Jackson",
-          "role": "Batsmen",
+          "role": "Unverified",
           "batting": {},
           "bowling": {},
           "recent_matches": [],
@@ -2080,11 +2087,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": false,
           "history_status": "no_verified_records_in_checked_sources"
         },
         {
           "name": "Fergus O'Neill",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -2364,11 +2372,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Josh Philippe",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -2634,11 +2643,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Jake Scott",
-          "role": "Batsmen",
+          "role": "All rounder",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -2689,11 +2699,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": true,
           "history_status": "partial_verified_history"
         },
         {
           "name": "Tim Seifert",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -2942,11 +2953,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Lachlan Shaw",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -3193,11 +3205,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Jordan Silk",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -3449,18 +3462,19 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T08:23:47.290971+00:00"
+      "squad_checked_at": "2026-12-22T08:37:34.306808+00:00"
     },
     {
       "name": "Melbourne Renegades",
       "players": [
         {
           "name": "Will Sutherland",
-          "role": "Batsmen",
+          "role": "All rounder",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -3769,11 +3783,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Michael Archer",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -3817,11 +3832,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": true,
           "history_status": "partial_verified_history"
         },
         {
           "name": "Jonny Bairstow",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -4073,11 +4089,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Jason Behrendorff",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -4346,11 +4363,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Michael Bracewell",
-          "role": "Batsmen",
+          "role": "All rounder",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -4620,11 +4638,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Josh Brown",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -4897,11 +4916,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Harry Dixon",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -5031,11 +5051,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": true,
           "history_status": "partial_verified_history"
         },
         {
           "name": "Brendan Doggett",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -5309,11 +5330,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Sam Elliott",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -5438,11 +5460,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": true,
           "history_status": "partial_verified_history"
         },
         {
           "name": "Jake Fraser-McGurk",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -5703,11 +5726,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Matt Hennig",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -5746,11 +5770,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": true,
           "history_status": "partial_verified_history"
         },
         {
           "name": "Caleb Jewell",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -6020,11 +6045,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Chris Lynn",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -6295,11 +6321,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Ben Manenti",
-          "role": "Batsmen",
+          "role": "All rounder",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -6561,11 +6588,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Ollie Peake",
-          "role": "Batsmen",
+          "role": "Batsman",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -6784,11 +6812,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": true,
           "history_status": "partial_verified_history"
         },
         {
           "name": "Mustafizur Rahman",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -7031,11 +7060,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Tom Rogers",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -7331,11 +7361,12 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
-          ]
+          ],
+          "role_verified": true
         },
         {
           "name": "Callum Stow",
-          "role": "Batsmen",
+          "role": "Bowler",
           "batting": {},
           "bowling": {},
           "recent_matches": [
@@ -7525,11 +7556,12 @@
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
+          "role_verified": true,
           "history_status": "partial_verified_history"
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T08:23:47.290971+00:00"
+      "squad_checked_at": "2026-12-22T08:37:34.306808+00:00"
     }
   ],
   "live_state": {
@@ -7552,7 +7584,7 @@
     "player_order": "Within each role group, list players in assessed best-to-next-best order. Preserve that order in the Excel report. Do not add numeric rank labels.",
     "live_dismissal_rule": "Remove a player from the active best-to-next-best comparison list when an official live scorecard confirms dismissal. Match names exactly after case/whitespace normalization; do not fuzzy-match. Preserve the player's playing-XI identity and historical records. The live monitor must update live_state.dismissed_players and trigger a report rebuild."
   },
-  "fenstats_venue_checked_at": "2026-12-22T08:23:52.427588+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T08:38:00.140002+00:00",
   "bigballsdata_player_history_scorecards_fetched": 0,
   "same_ground_last_5": {
     "verified": true,
@@ -7999,7 +8031,7 @@
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T08:23:47.290971+00:00",
+    "checked_at": "2026-12-22T08:37:34.306808+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
