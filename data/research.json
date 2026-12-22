@@ -4,7 +4,7 @@
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
     "status": "official_playing_xi",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T11:36:45.761633+00:00",
+    "checked_at": "2026-12-22T11:46:33.898963+00:00",
     "note": "Verified XI retained; squad extras removed."
   },
   "h2h_last_5": [
@@ -68,7 +68,7 @@
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T11:36:45.761633+00:00",
+    "checked_at": "2026-12-22T11:46:33.898963+00:00",
     "teams": {
       "Sydney Sixers": [
         "Tim Seifert",
@@ -3112,7 +3112,7 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T11:36:45.761633+00:00"
+      "squad_checked_at": "2026-12-22T11:46:33.898963+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -5588,11 +5588,11 @@
         }
       ],
       "squad_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
-      "squad_checked_at": "2026-12-22T11:36:45.761633+00:00"
+      "squad_checked_at": "2026-12-22T11:46:33.898963+00:00"
     }
   ],
   "bigballsdata_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-  "bigballsdata_player_history_attempted_at": "2026-12-22T11:38:23.152442+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-22T11:47:59.654018+00:00",
   "target_match": {
     "team_1": "Sydney Sixers",
     "team_2": "Melbourne Renegades",
@@ -5909,7 +5909,7 @@
     ]
   },
   "cricsheet_history_checked_at": "2026-12-22T06:24:56.480760+00:00",
-  "fenstats_venue_checked_at": "2026-12-22T11:38:26.405425+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T11:48:04.202806+00:00",
   "image_delivery": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
     "report_stage": "final_xi",
@@ -5920,7 +5920,7 @@
     "workflow_run_id": "51047436850"
   },
   "fenstats_venue_version": 5,
-  "cricket_australia_player_history_checked_at": "2026-12-22T11:38:23.041793+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-22T11:47:59.551184+00:00",
   "same_ground_last_5": {
     "verified": true,
     "source": "Filtered exact-ground men's T20/T20I/IT20 records",
@@ -6070,7 +6070,7 @@
   },
   "bigballsdata_player_history_scorecards_fetched": 0,
   "bigballsdata_player_history_unavailable_scorecards": 0,
-  "team_last_5_checked_at": "2026-12-22T11:37:23.872644+00:00",
+  "team_last_5_checked_at": "2026-12-22T11:47:11.830358+00:00",
   "sources": [
     "https://www.cricbuzz.com/live-cricket-scorecard/179465/wiw-vs-pakw-3rd-odi-pakistan-women-tour-of-west-indies-2026",
     "https://www.pcb.com.pk/tournament-reports.php?action=tournament_matches&sort_by=date_start&sort_order=desc&tournament_id=1484",
@@ -6086,7 +6086,7 @@
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-22T11:38:23.041793+00:00",
+      "checked_at": "2026-12-22T11:47:59.551184+00:00",
       "competition_ids": [
         "3185",
         "4499",
@@ -6122,7 +6122,7 @@
   "bigballsdata_player_history_matches_checked": 0,
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "refreshed_at": "2026-12-22T11:38:33.816180+00:00"
+    "refreshed_at": "2026-12-22T11:48:08.746042+00:00"
   },
   "cricket_australia_player_history_version": 2,
   "xi_last_checked_at": "2026-12-22T08:58:09.368Z",
@@ -6162,5 +6162,5 @@
   "bigballsdata_player_history_series": "Big Bash League",
   "alert_refresh_requested_at": "2026-12-22T09:26:45+00:00",
   "alert_refresh_reason": "Explicit user-requested in-place refresh of the existing Telegram match report; do not create a duplicate message.",
-  "bigballsdata_player_history_checked_at": "2026-12-22T11:38:23.793559+00:00"
+  "bigballsdata_player_history_checked_at": "2026-12-22T11:48:00.088749+00:00"
 }
