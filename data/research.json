@@ -5661,14 +5661,13 @@
   },
   "live_state": {
     "dismissed_players": [
-      "Harry Dixon",
-      "Jake Fraser-McGurk",
       "Josh Brown"
     ],
-    "last_updated": "2026-12-22T08:23:08.478450+00:00",
-    "source": "Cricbuzz public match-centre scorecard 167490",
+    "last_updated": "2026-12-22T09:16:00+00:00",
+    "source": "manual correction from user-observed live score; awaiting next provider snapshot",
     "match_id": "167490",
-    "match_status": "live"
+    "match_status": "live",
+    "correction_note": "Previous three-dismissal snapshot was stale/incorrect; user confirmed only one wicket had fallen."
   },
   "cricsheet_history_version": 15,
   "same_ground_last_5": {
