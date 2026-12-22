@@ -47,6 +47,33 @@ class CricbuzzAdapterTests(unittest.TestCase):
             "players": [{"name": "Batter A", "status": "out"}],
         }])
 
+    def test_wicket_total_is_checked_per_innings_not_team_cumulative(self):
+        def innings(names, wickets):
+            return {
+                "batTeamDetails": {
+                    "batTeamName": "Example XI",
+                    "batsmenData": {
+                        str(index): {"batName": name, "outDesc": "c Keeper b Bowler"}
+                        for index, name in enumerate(names, 1)
+                    },
+                },
+                "scoreDetails": {"wickets": wickets},
+            }
+
+        payload = {
+            "scoreCard": [
+                innings(["Player A", "Player B", "Player C", "Player D", "Player E"], 5),
+                innings(["Player F", "Player G"], 2),
+            ]
+        }
+        teams = scorecard_teams(payload)
+        self.assertEqual(len(teams), 1)
+        self.assertEqual(len(teams[0]["players"]), 7)
+        self.assertEqual(
+            {player["name"] for player in teams[0]["players"]},
+            {"Player A", "Player B", "Player C", "Player D", "Player E", "Player F", "Player G"},
+        )
+
     def test_unexpected_scorecard_shape_fails_closed(self):
         with self.assertRaises(RuntimeError):
             scorecard_teams({"scoreCard": "unexpected"})
