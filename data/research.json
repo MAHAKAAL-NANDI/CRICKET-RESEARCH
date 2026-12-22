@@ -129,17 +129,17 @@
     ]
   },
   "squad_source": {
-    "note": "Published squads for this exact fixture; not the official playing XI.",
-    "status": "published_match_squads",
     "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
+    "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T08:48:59.844636+00:00"
+    "checked_at": "2026-12-22T08:50:41.780997+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-22T07:10:15.657479+00:00",
+      "checked_at": "2026-12-22T08:51:50.401992+00:00",
       "competition_ids": [
         "3185",
         "4499",
@@ -156,8 +156,8 @@
   },
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "research_refresh": {
-    "refreshed_at": "2026-12-22T08:49:42.857884+00:00",
-    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22"
+    "target_match_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "refreshed_at": "2026-12-22T08:51:56.519979+00:00"
   },
   "venue_last_10_matches": [
     {
@@ -566,7 +566,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -854,7 +854,7 @@
           "cricsheet_canonical_name": "SA Abbott",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1142,7 +1142,7 @@
           "cricsheet_canonical_name": "JA Chohan",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1423,7 +1423,7 @@
           "cricsheet_canonical_name": "JD Davies",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1675,7 +1675,7 @@
           "cricsheet_canonical_name": "O Davies",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1968,7 +1968,7 @@
           "cricsheet_canonical_name": "BJ Dwarshuis",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2249,7 +2249,7 @@
           "cricsheet_canonical_name": "H Kerr",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2552,7 +2552,7 @@
           "cricsheet_canonical_name": "F O'Neill",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2823,7 +2823,7 @@
           "cricsheet_canonical_name": "JR Philippe",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3133,7 +3133,7 @@
           "cricsheet_canonical_name": "TL Seifert",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3385,7 +3385,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3642,7 +3642,7 @@
           "cricsheet_canonical_name": "JC Silk",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3651,7 +3651,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T08:48:59.844636+00:00"
+      "squad_checked_at": "2026-12-22T08:50:41.780997+00:00"
     },
     {
       "name": "Melbourne Renegades",
@@ -3963,7 +3963,7 @@
           "cricsheet_canonical_name": "W Sutherland",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4269,7 +4269,7 @@
           "cricsheet_canonical_name": "JM Bairstow",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4543,7 +4543,7 @@
           "cricsheet_canonical_name": "JP Behrendorff",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4818,7 +4818,7 @@
           "cricsheet_canonical_name": "MG Bracewell",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5096,7 +5096,7 @@
           "cricsheet_canonical_name": "J Brown",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5510,7 +5510,7 @@
           "cricsheet_canonical_name": "B Doggett",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5906,7 +5906,7 @@
           "cricsheet_canonical_name": "J Fraser-McGurk",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6225,7 +6225,7 @@
           "cricsheet_canonical_name": "CP Jewell",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6501,7 +6501,7 @@
           "cricsheet_canonical_name": "CA Lynn",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6768,7 +6768,7 @@
           "cricsheet_canonical_name": "BAD Manenti",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -7240,7 +7240,7 @@
           "cricsheet_canonical_name": "Mustafizur Rahman",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -7541,7 +7541,7 @@
           "cricsheet_canonical_name": "TS Rogers",
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+          "history_checked_at": "2026-12-22T08:51:50.401992+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -7745,7 +7745,7 @@
         }
       ],
       "squad_source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-      "squad_checked_at": "2026-12-22T08:48:59.844636+00:00"
+      "squad_checked_at": "2026-12-22T08:50:41.780997+00:00"
     }
   ],
   "cricket_australia_player_history_target_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
@@ -7761,6 +7761,10 @@
   "bigballsdata_player_history_invalid_scorecards": 0,
   "bigballsdata_player_history_checked_at": "2026-12-22T05:38:52.788266+00:00",
   "published_squads": {
+    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
+    "status": "published_match_squads",
+    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
+    "checked_at": "2026-12-22T08:50:41.780997+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
@@ -7798,17 +7802,13 @@
         "Tom Rogers",
         "Callum Stow"
       ]
-    },
-    "status": "published_match_squads",
-    "source": "https://www.beforeyoubet.com.au/big-bash-league-bbl16-sixers-vs-renegades-betting-tips",
-    "fixture_key": "Sydney Sixers|Melbourne Renegades|2026-12-22",
-    "checked_at": "2026-12-22T08:48:59.844636+00:00"
+    }
   },
   "cricket_australia_team_form_counts": {
     "Abu Dhabi Knight Riders": 5,
     "Gulf Giants": 5
   },
-  "cricket_australia_player_history_checked_at": "2026-12-22T07:10:15.657479+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-22T08:51:50.401992+00:00",
   "cricsheet_history_checked_at": "2026-12-22T06:24:56.480760+00:00",
   "h2h_last_5": [
     {
@@ -8050,7 +8050,7 @@
     "workflow_run_id": "51013468150"
   },
   "bigballsdata_player_history_attempted_at": "2026-12-22T05:38:52.333200+00:00",
-  "fenstats_venue_checked_at": "2026-12-22T08:49:42.602313+00:00",
+  "fenstats_venue_checked_at": "2026-12-22T08:51:56.347257+00:00",
   "live_state": {
     "dismissed_players": [
       "Harry Dixon",
