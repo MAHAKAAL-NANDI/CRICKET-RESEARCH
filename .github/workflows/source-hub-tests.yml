@@ -5,6 +5,8 @@ on:
     paths:
       - "scripts/source_hub.py"
       - "scripts/build_report.py"
+      - "scripts/verify_official_board_xi.py"
+      - "scripts/render_template_image.py"
       - "tests/test_source_hub.py"
       - ".github/workflows/source-hub-tests.yml"
   push:
