@@ -26,6 +26,9 @@ SOURCE_REGISTRY = {
     "espncricinfo": {"url": "https://www.espncricinfo.com/", "record_types": ["match", "player_appearance", "player_profile"], "integration": "active"},
     "cricbuzz": {"url": "https://www.cricbuzz.com/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
     "cricket_australia": {"url": "https://www.cricket.com.au/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
+    "bbl": {"url": "https://www.bigbash.com.au/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
+    "bpl": {"url": "https://www.bplt20.com.bd/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
+    "sa20": {"url": "https://www.sa20.co.za/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
     "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"], "integration": "active"},
     "fenstats": {"url": "https://fenstats.in/", "record_types": ["match", "venue_stats"], "integration": "active"},
     "tigzig": {"url": "https://tigzig.com/", "record_types": ["player_appearance"], "integration": "active"},
@@ -109,7 +112,7 @@ def _infer_provider(url):
         return "other"
     mapping = (
         ("cricsheet.org", "cricsheet"), ("espncricinfo.com", "espncricinfo"),
-        ("cricbuzz.com", "cricbuzz"), ("cricket.com.au", "cricket_australia"),
+        ("cricbuzz.com", "cricbuzz"), ("cricket.com.au", "cricket_australia"), ("bigbash.com.au", "bbl"), ("bplt20.com.bd", "bpl"), ("sa20.co.za", "sa20"),
         ("bigballsdata.com", "bigballsdata"), ("fenstats.in", "fenstats"),
         ("tigzig.com", "tigzig"), ("google.com", "google_discovered"),
         ("icc-cricket.com", "icc"), ("bcci.tv", "bcci"), ("ecb.co.uk", "ecb"),
