@@ -304,10 +304,10 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         self.assertIsNotNone(row)
         self.assertIn("West Indies vs Pakistan", row["teams"])
 
-    def test_venue_history_includes_other_formats_and_genders(self):
+    def test_venue_history_accepts_only_target_format_and_gender(self):
         payload = {
             "info": {
-                "dates": ["2026-01-01"], "match_type": "T20", "gender": "male",
+                "dates": ["2026-01-01"], "match_type": "ODI", "gender": "female",
                 "teams": ["West Indies", "Pakistan"],
                 "outcome": {"winner": "West Indies", "by": {"runs": 10}},
                 "venue": "Windsor Park",
@@ -322,7 +322,7 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
             "2026-02-01", "Windsor Park"
         )
         self.assertIsNotNone(row)
-        self.assertEqual(row["format"], "T20")
+        self.assertEqual(row["format"], "ODI")
 
     def test_player_history_includes_other_womens_formats(self):
         payload = {
