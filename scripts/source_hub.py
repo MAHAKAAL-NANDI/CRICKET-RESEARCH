@@ -309,6 +309,27 @@ def is_completed_match_before_target(record, target_date):
     return True
 
 
+def is_completed_team_form_before_target(record, target_date):
+    """Team-form gate: prior date, opponent, separate scores and completed result."""
+    try:
+        record_day = date.fromisoformat(str(record.get("date") or "")[:10])
+        target_day = date.fromisoformat(str(target_date or "")[:10])
+    except (ValueError, TypeError):
+        return False
+    if record_day >= target_day or not str(record.get("opponent") or "").strip():
+        return False
+    own_score = str(record.get("score") or "").strip()
+    opponent_score = str(record.get("opponent_score") or "").strip()
+    if not own_score or not opponent_score:
+        return False
+    if not re.match(r"^\\d", own_score) or not re.match(r"^\\d", opponent_score):
+        return False
+    result = " ".join(str(record.get("result") or "").casefold().split())
+    if not result or result in {"scheduled", "upcoming", "fixture", "not started", "yet to begin", "live", "in progress", "—", "-"}:
+        return False
+    return True
+
+
 def query_hub(hub, record_types=None, sections=None, providers=None, player=None, venue=None, limit=None):
     """Return shared records; combine filters, allowing cross-section reuse."""
     types = set(record_types or [])
