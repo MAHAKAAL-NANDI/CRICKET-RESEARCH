@@ -14,15 +14,27 @@ if str(t.get("format")).upper() == "T20":
                     if str(r.get("format")).upper() in ("T20", "T20I")
                     and r.get("gender") != "female"][:10]
             p["recent_matches"] = rows
+            # Never lower the ten-appearance requirement to make an incomplete
+            # player look complete. Missing appearances remain explicit gaps.
+            p["history_target_records"] = 10
             p["history_required_records"] = 10
-            p.pop("history_status", None)
-            if mark and len(rows) < 10:
-                sources = ["Cricsheet match archives"]
-                if d.get("cricket_australia_player_history_target_key") == key:
-                    sources.append("Cricket Australia official scorecards")
-                p["history_required_records"] = len(rows)
-                p["history_status"] = ("partial_verified_history" if rows
-                                       else "no_verified_records_in_checked_sources")
+            sourced = [
+                r for r in rows
+                if r.get("match_id")
+                and any(str(src).startswith("https://") for src in
+                        (list(r.get("sources") or []) + [r.get("source")]))
+                and isinstance(r.get("batting"), dict) and r.get("batting")
+                and isinstance(r.get("bowling"), dict) and r.get("bowling")
+            ]
+            p["history_verified_records"] = min(10, len(sourced))
+            if mark:
+                p["history_status"] = (
+                    "complete_last_10" if len(sourced) >= 10
+                    else "partial_verified_history" if sourced
+                    else "no_verified_records_in_checked_sources"
+                )
                 p["history_checked_at"] = checked
-                p["history_sources_checked"] = sources
+                p["history_sources_checked"] = ["Cricsheet match archives"]
+                if d.get("cricket_australia_player_history_target_key") == key:
+                    p["history_sources_checked"].append("Cricket Australia official scorecards")
     P.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
