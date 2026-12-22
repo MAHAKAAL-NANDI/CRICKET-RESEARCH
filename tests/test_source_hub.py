@@ -7,6 +7,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from source_hub import build_hub, query_hub
 from unittest.mock import patch
 import fetch_opencricket_profiles as opencricket
+import fetch_official_league_sources as official_leagues
 
 
 class CentralSourceHubTests(unittest.TestCase):
@@ -197,6 +198,36 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(len(indexed), 1)
         self.assertEqual(indexed[0]["data"]["opencricket_career"]["T20"]["batting"]["runs"], 900)
         self.assertIn("cricsheet", indexed[0]["source_providers"])
+
+    def test_official_league_collector_keeps_only_fixture_matched_structured_events(self):
+        class FakePage:
+            text = []
+            jsonld = [{"@type": "SportsEvent", "name": "A vs B", "startDate": "2026-12-24",
+                       "homeTeam": {"@type": "SportsTeam", "name": "A"},
+                       "awayTeam": {"@type": "SportsTeam", "name": "B"},
+                       "location": {"name": "Ground"}}]
+        calls = []
+        def fake_fetch(url):
+            calls.append(url)
+            return FakePage()
+        data = {"target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-24"}}
+        count, errors = official_leagues.collect(data, get=fake_fetch)
+        self.assertEqual(count, 3)
+        self.assertEqual(errors, [])
+        self.assertTrue(all(row["verification_status"] == "official_page_structured_event"
+                            for row in data["official_league_records"]))
+        hub = build_hub(data)
+        self.assertEqual(len(query_hub(hub, record_types=["match"], providers=["bbl"])), 1)
+
+    def test_official_league_collector_does_not_invent_match_without_structured_data(self):
+        class EmptyPage:
+            text = ["A", "B", "Fixtures"]
+            jsonld = []
+        data = {"target_match": {"team_1": "A", "team_2": "B"}}
+        count, errors = official_leagues.collect(data, get=lambda url: EmptyPage())
+        self.assertEqual(count, 0)
+        self.assertEqual(data["official_league_records"], [])
+        self.assertEqual(data["official_league_sources_status"], "no_structured_fixture_data")
 
     def test_hub_does_not_mutate_legacy_section_payloads(self):
         data = self.sample()
