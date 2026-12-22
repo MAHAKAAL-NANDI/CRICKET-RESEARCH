@@ -139,9 +139,18 @@ def annotate_coverage(data, checked_at):
         checked_sources.append("Cricket Australia official scorecards")
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
-            count=min(10,len(player.get("recent_matches") or []))
+            rows=player.get("recent_matches") or []
+            verified=[]
+            for row in rows:
+                sources=list(row.get("sources") or [])
+                if row.get("source"): sources.append(row.get("source"))
+                sourced=bool(row.get("match_id")) and any(str(src).startswith("https://") for src in sources)
+                batting=row.get("batting"); bowling=row.get("bowling")
+                if sourced and isinstance(batting,dict) and batting and isinstance(bowling,dict) and bowling:
+                    verified.append(row)
+            count=min(10,len(verified))
             player["history_target_records"]=10
-            player["history_required_records"]=count
+            player["history_required_records"]=10
             player["history_verified_records"]=count
             player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
             player["history_checked_at"]=checked_at
@@ -163,14 +172,22 @@ def main():
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
-    if data.get("cricket_australia_player_history_version")==2 and last_key==target_key and last_check:
+    history_gaps=any(
+        sum(1 for row in (p.get("recent_matches") or [])[:10]
+            if p.get("name") and row.get("match_id")
+            and any(str(src).startswith("https://") for src in (list(row.get("sources") or [])+[row.get("source")]))
+            and isinstance(row.get("batting"),dict) and row.get("batting")
+            and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
+        for team in data.get("teams",[])[:2] for p in team.get("players",[])
+    )
+    if data.get("cricket_australia_player_history_version")==2 and last_key==target_key and last_check and not history_gaps:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
             if datetime.now(timezone.utc)-checked < timedelta(hours=6):
                 annotate_coverage(data,last_check)
-                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-                print("Cricket Australia player scorecards are in the six-hour retry window for this fixture.")
+                DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+                print("Cricket Australia player scorecards are complete; six-hour retry cooldown applies.")
                 return 0
         except ValueError:
             pass
