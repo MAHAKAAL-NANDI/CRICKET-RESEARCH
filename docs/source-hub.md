@@ -8,6 +8,9 @@ The collectors remain responsible for fetching and parsing providers. Existing c
 - SA20: https://www.sa20.co.za/ is catalogued as the official Betway SA20 source for fixtures, teams, league announcements and player content.
 - BBL fixture-card extraction and SA20 structured fixture extraction are wired into the refresh. BPL remains a first-party candidate whose current page may be unavailable (bandwidth-limit response); the collector records no data when it cannot verify a fixture. These adapters do not yet supply full scorecards, squads, player histories or confirmed XIs. The official XI verifier accepts the league domains, but a playing XI is confirmed only when the exact fixture page visibly contains all 22 names and a fixture-specific announcement timestamp is supplied. Board/team sources remain useful as independent corroboration.
 
+## Additional cricket media and channel sources
+The source registry includes Cricmetric and Cricket.com as statistics candidates; Wisden, BBC Sport Cricket and Sky Sports Cricket as cricket coverage candidates; and ICC.tv plus the named Cricket YouTube channel as video/broadcast discovery candidates. These are catalogued for potential adapters and source attribution, not claimed as active fetchers. Video/channel metadata is not treated as scorecard evidence; playing XI confirmation remains restricted to fixture-specific first-party text with the full XI and announcement timestamp.
+
 ## Pipeline
 
 1. Each provider collector fetches scorecards, player appearances, squad/XI data, or venue statistics.
