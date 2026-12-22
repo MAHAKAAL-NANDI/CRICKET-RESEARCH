@@ -8,6 +8,7 @@ query interface so any report section can reuse records from any source.
 import hashlib
 import json
 import re
+from datetime import date
 from urllib.parse import urlsplit
 from collections import defaultdict
 from pathlib import Path
@@ -286,6 +287,24 @@ def build_hub(data):
         "record_count": len(ordered),
         "provider_count": len({p for row in ordered for p in row["source_providers"]}),
     }
+
+def is_completed_match_before_target(record, target_date):
+    """Exclude scheduled/undated rows; accept only dated scorecards with a result before fixture day."""
+    try:
+        record_day = date.fromisoformat(str(record.get("date") or "")[:10])
+        target_day = date.fromisoformat(str(target_date or "")[:10])
+    except (ValueError, TypeError):
+        return False
+    if record_day >= target_day:
+        return False
+    teams = re.split(r"\\s+vs\\.?\\s+", str(record.get("teams") or ""), flags=re.I)
+    scores = re.split(r"\\s+vs\\.?\\s+", str(record.get("score") or ""), flags=re.I)
+    if len(teams) != 2 or not all(str(team).strip() for team in teams):
+        return False
+    if len(scores) != 2 or not all(re.match(r"\\s*\\d+", part) for part in scores):
+        return False
+    return bool(str(record.get("result") or "").strip())
+
 
 def query_hub(hub, record_types=None, sections=None, providers=None, player=None, venue=None, limit=None):
     """Return shared records; combine filters, allowing cross-section reuse."""
