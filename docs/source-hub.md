@@ -2,6 +2,12 @@
 
 The collectors remain responsible for fetching and parsing providers. Existing collectors write their normal section payloads to `data/research.json`; the shared hub indexes those records in one place after collection. `SOURCE_REGISTRY` also catalogs additional first-party boards and specialist data services for future adapters. A catalogue entry is not proof that a provider is currently fetched.
 
+## Official franchise-league sources
+- BBL: https://www.bigbash.com.au/ is catalogued as the official Big Bash League source for fixtures, teams, match information and player content.
+- BPL: https://www.bplt20.com.bd/ is catalogued as the official Bangladesh Premier League source for fixtures, teams, match centre and player content.
+- SA20: https://www.sa20.co.za/ is catalogued as the official Betway SA20 source for fixtures, teams, league announcements and player content.
+- All three are first-party league candidates, not yet automatic collectors. The official XI verifier accepts their HTTPS domains, but a playing XI is confirmed only when the exact fixture page visibly contains all 22 names and a fixture-specific announcement timestamp is supplied. Board/team sources remain useful as independent corroboration.
+
 ## Pipeline
 
 1. Each provider collector fetches scorecards, player appearances, squad/XI data, or venue statistics.
