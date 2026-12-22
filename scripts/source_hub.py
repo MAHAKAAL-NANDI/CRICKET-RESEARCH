@@ -45,6 +45,7 @@ SOURCE_REGISTRY = {
     "cricket_ireland": {"url": "https://www.cricketireland.ie/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
     # Independent statistical archives and licensed data APIs.
     "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
+    "acs_online_records": {"url": "https://acscricket.com/?page_id=5580", "record_types": ["match", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "free_public_records"},
     "cricketarchive": {"url": "https://cricketarchive.com/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "licensed_archive"},
     "sportradar": {"url": "https://developer.sportradar.com/cricket/reference/cricket-overview", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "paid_api"},
     "roanuz": {"url": "https://www.cricketapi.com/v5/graphql/docs", "record_types": ["match", "player_appearance", "player_profile", "squad", "playing_xi"], "integration": "candidate", "tier": "paid_api"},
@@ -102,7 +103,7 @@ def _infer_provider(url):
         ("pcb.com.pk", "pcb"), ("cricket.co.za", "csa"), ("nzc.nz", "nzc"),
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
         ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
-        ("cricketireland.ie", "cricket_ireland"), ("howstat.com", "howstat"),
+        ("cricketireland.ie", "cricket_ireland"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
         ("cricketarchive.com", "cricketarchive"), ("sportradar.com", "sportradar"),
         ("cricketapi.com", "roanuz"), ("api-sports.io", "api_sports"),
     )
