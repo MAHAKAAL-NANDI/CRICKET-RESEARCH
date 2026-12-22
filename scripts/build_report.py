@@ -41,6 +41,17 @@ def is_dismissed(player, dismissed_names):
     player_name = normalize_player_name(player.get("name"))
     return bool(player_name) and player_name in dismissed_names
 
+
+def verified_xi_names(xi, team_name, match_key):
+    """Return XI names only when fixture binding and exact 11-name uniqueness hold."""
+    if str(xi.get("status", "")).casefold() != "confirmed" or xi.get("target_match_key") != match_key:
+        return None
+    names = xi.get("teams", {}).get(str(team_name or ""), [])
+    normalized = [normalize_player_name(name) for name in names]
+    if len(names) != 11 or any(not name for name in normalized) or len(set(normalized)) != 11:
+        return None
+    return set(normalized)
+
 def unique_recent_matches(records):
     """Collapse provider duplicates by one player appearance per date/opponent."""
     unique = {}
@@ -152,17 +163,10 @@ def main():
         cutoff_reached = local_now >= start - timedelta(minutes=10)
     except NameError:
         cutoff_reached = False
-    xi_is_verified = (
-        str(xi.get("status", "")).casefold() == "confirmed"
-        and xi.get("target_match_key") == match_key
-        and all(len(xi.get("teams", {}).get(str(t.get("name") or ""), [])) == 11
-                for t in teams[:2])
-    )
+    xi_names = {str(t.get("name") or ""): verified_xi_names(xi, str(t.get("name") or ""), match_key)
+                for t in teams[:2]}
+    xi_is_verified = len(teams[:2]) == 2 and all(names is not None for names in xi_names.values())
     if cutoff_reached and xi_is_verified:
-        xi_names = {
-            str(t.get("name") or ""): {normalize_player_name(n) for n in xi.get("teams", {}).get(str(t.get("name") or ""), [])}
-            for t in teams[:2]
-        }
         for team in teams[:2]:
             team_name = str(team.get("name") or "")
             team["players"] = [p for p in team.get("players", [])
