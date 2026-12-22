@@ -408,6 +408,28 @@
       "venue": "Sydney Cricket Ground",
       "source": "https://www.cricket.com.au/matches/CA%3A20891/melbourne-stars-men-sydney-sixers-men-kfc-bbl-14",
       "match_id": "CA:20891"
+    },
+    {
+      "date": "2024-12-16",
+      "teams": "Melbourne Renegades vs Sydney Sixers",
+      "score": "169/7 (20.0) vs 172/5 (18.3)",
+      "result": "Sydney Sixers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://www.cricket.com.au/matches/CA%3A20865/sydney-sixers-men-melbourne-renegades-men-kfc-bbl-14",
+      "match_id": "CA:20865"
+    },
+    {
+      "date": "2024-11-16",
+      "teams": "Australia vs Pakistan",
+      "score": "147/9 (20.0) vs 134/10 (19.4)",
+      "result": "Australia won by 13 runs",
+      "format": "T20I",
+      "competition": "Pakistan tour of Australia",
+      "venue": "Sydney Cricket Ground",
+      "source": "https://www.cricket.com.au/matches/CA%3A19845/australia-men-pakistan-men-2nd-t20i",
+      "match_id": "CA:19845"
     }
   ],
   "teams": [
