@@ -1,0 +1,73 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from source_hub import build_hub, query_hub
+
+
+class CentralSourceHubTests(unittest.TestCase):
+    def sample(self):
+        return {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-24"},
+            "h2h_last_5": [{
+                "date": "2026-12-01", "teams": "A vs B", "score": "160/5 vs 155/8",
+                "result": "A won by 5 runs", "source": "https://cricsheet.org/downloads/all_json.zip",
+                "match_id": "match-1",
+            }],
+            "venue_last_10_matches": [{
+                "date": "2026-12-01", "teams": "A vs B", "score": "160/5 vs 155/8",
+                "result": "A won by 5 runs", "venue": "Ground X",
+                "source": "https://fenstats.in/venue/ground-x", "match_id": "match-1",
+            }],
+            "same_ground_last_5": {"verified": True, "matches": [{
+                "date": "2026-12-01", "teams": "A vs B", "score": "160/5 vs 155/8",
+                "result": "A won by 5 runs", "venue": "Ground X",
+                "source": "https://fenstats.in/venue/ground-x", "match_id": "match-1",
+            }]},
+            "team_last_5": {"A": [], "B": []},
+            "teams": [{
+                "name": "A", "players": [{
+                    "name": "Player One", "role": "Batter", "recent_matches": [{
+                        "date": "2026-11-30", "opponent": "B", "match_id": "match-2",
+                        "source": "https://www.espncricinfo.com/series/x/scorecard/2",
+                        "batting": {"runs": 40}, "bowling": {"status": "did_not_bowl"},
+                    }],
+                }],
+            }],
+        }
+
+    def test_same_fixture_is_one_record_reused_by_multiple_sections_and_sources(self):
+        hub = build_hub(self.sample())
+        matches = query_hub(hub, record_types=["match"])
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(set(matches[0]["sections"]), {
+            "h2h_last_5", "venue_last_10_matches", "same_ground_last_5"
+        })
+        self.assertEqual(set(matches[0]["source_providers"]), {"cricsheet", "fenstats"})
+
+    def test_any_section_can_query_shared_provider_records(self):
+        hub = build_hub(self.sample())
+        # Player appearance is available through the same shared query interface.
+        rows = query_hub(hub, record_types=["player_appearance"], providers=["espncricinfo"])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["player"], "Player One")
+        self.assertEqual(rows[0]["data"]["batting"]["runs"], 40)
+
+    def test_unprovenanced_records_are_not_marked_source_present(self):
+        data = self.sample()
+        data["h2h_last_5"][0].pop("source")
+        hub = build_hub(data)
+        row = query_hub(hub, record_types=["match"], sections=["h2h_last_5"])[0]
+        self.assertEqual(row["verification_status"], "unverified")
+
+    def test_hub_does_not_mutate_legacy_section_payloads(self):
+        data = self.sample()
+        before = repr(data)
+        build_hub(data)
+        self.assertEqual(repr(data), before)
+
+
+if __name__ == "__main__":
+    unittest.main()
