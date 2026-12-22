@@ -205,6 +205,9 @@ def build_hub(data):
         if rid not in section_index[section]:
             section_index[section].append(rid)
 
+    for row in data.get("official_league_records") or []:
+        add(str(row.get("record_type") or "match"), row, "official_league_sources", row.get("player"))
+
     for section in ("h2h_last_5", "venue_last_10_matches"):
         for row in data.get(section) or []:
             add("match", row, section)
