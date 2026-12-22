@@ -79,6 +79,15 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(_infer_provider("https://api.cricketdatabase.com/v1/players/joe-root/stats"), "cricket_database")
         self.assertEqual(_infer_provider("https://github.com/patilamay/cricstats"), "cricstats")
         self.assertEqual(_infer_provider("https://cricketwise.org/data-sources/"), "cricketwise")
+        self.assertEqual(_infer_provider("https://www.kncb.nl/en/news/example"), "kncb")
+        self.assertEqual(_infer_provider("https://www.hkcricket.org/news/example"), "cricket_hong_kong")
+        self.assertEqual(_infer_provider("https://cricketnepal.org.np/news/example"), "cricket_nepal")
+        self.assertEqual(_infer_provider("https://www.cricketmalaysia.com/news/example"), "cricket_malaysia")
+        self.assertEqual(_infer_provider("https://www.cricketnamibia.com/news/example"), "cricket_namibia")
+        self.assertEqual(_infer_provider("https://www.cricketscotland.com/news/example"), "cricket_scotland")
+        self.assertEqual(_infer_provider("https://www.emiratescricket.com/news/example"), "emirates_cricket")
+        self.assertEqual(_infer_provider("https://usacricket.org/news/example"), "usa_cricket")
+        self.assertEqual(_infer_provider("https://www.ugandacricket.com/news/example"), "uganda_cricket")
         self.assertEqual(SOURCE_REGISTRY["cricket_database"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["cricket_database"]["daily_limit"], 50)
         self.assertEqual(SOURCE_REGISTRY["cricstats"]["lineage"], "cricsheet_plus_wikipedia")
@@ -98,6 +107,15 @@ class CentralSourceHubTests(unittest.TestCase):
             "https://srilankacricket.lk/news/example",
             "https://cricket.af/news/example",
             "https://www.cricketireland.ie/news/example",
+            "https://www.kncb.nl/en/news/example",
+            "https://www.hkcricket.org/news/example",
+            "https://cricketnepal.org.np/news/example",
+            "https://www.cricketmalaysia.com/news/example",
+            "https://www.cricketnamibia.com/news/example",
+            "https://www.cricketscotland.com/news/example",
+            "https://www.emiratescricket.com/news/example",
+            "https://usacricket.org/news/example",
+            "https://www.ugandacricket.com/news/example",
         ):
             with self.subTest(url=url):
                 self.assertTrue(valid_official_url(url))
