@@ -103,12 +103,15 @@ def main():
     hub_path = ROOT / "output" / "source_hub.json"
     hub = json.loads(hub_path.read_text(encoding="utf-8")) if hub_path.is_file() else None
 
-    def shared_rows(section, record_type="match"):
+    def shared_rows(section=None, record_type="match", player=None):
         if not hub:
             return []
-        return [item.get("data", {}) for item in query_hub(
-            hub, record_types=[record_type], sections=[section]
-        )]
+        filters = {"record_types": [record_type]}
+        if section:
+            filters["sections"] = [section]
+        if player:
+            filters["player"] = player
+        return [item.get("data", {}) for item in query_hub(hub, **filters)]
 
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
@@ -247,8 +250,7 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                shared_history = query_hub(hub, record_types=["player_appearance"], player=p.get("name")) if hub else []
-                history_rows = [item.get("data", {}) for item in shared_history] if shared_history else p.get("recent_matches", [])
+                history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
                 matches = unique_recent_matches(history_rows)[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
@@ -270,7 +272,12 @@ def main():
         ws.cell(row, j, h)
     style_range(ws, row, row, 1, 8, header_rows=(row,))
     header_row = row
-    venue_rows = shared_rows("venue_last_10_matches") or data.get("venue_last_10_matches", [])
+    all_match_rows = shared_rows()
+    target_venue = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
+    venue_rows = [
+        item for item in all_match_rows
+        if target_venue and target_venue in " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+    ] or data.get("venue_last_10_matches", [])
     venue_rows = sorted(venue_rows, key=lambda item: str(item.get("date") or ""), reverse=True)
     for i, item in enumerate(venue_rows[:10], 1):
         row += 1
@@ -344,8 +351,12 @@ def main():
     add_result_table(
         "HEAD-TO-HEAD — LAST 5 MEETINGS",
         ["Date", "Teams", "Score", "Result", "Venue", "Source"],
-        sorted(shared_rows("h2h_last_5") or data.get("h2h_last_5", []),
-               key=lambda item: str(item.get("date") or ""), reverse=True),
+        sorted(
+            [item for item in all_match_rows
+             if sorted(" ".join(side.casefold().split()) for side in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
+             == sorted(" ".join(str(name).casefold().split()) for name in team_names[:2])],
+            key=lambda item: str(item.get("date") or ""), reverse=True
+        )[:5] or data.get("h2h_last_5", []),
         ["date", "teams", "score", "result", "venue", "source"],
     )
 
