@@ -146,6 +146,14 @@ def collect(data,get=fetch):
   key=(row.get("competition"),norm(row.get("teams")),str(row.get("date") or "")[:10])
   unique.setdefault(key,row)
  records=list(unique.values())
+ # If every official endpoint failed, retain the last verified snapshot instead of
+ # replacing it with an empty list. A successful fetch with no matching fixture
+ # is different: it is a valid empty result for the current target.
+ if not records and len(errors)==len(SITES):
+  retained=data.get("official_league_records") or []
+  data["official_league_sources_status"]="refresh_failed_retained_previous" if retained else "unavailable"
+  data["official_league_sources_checked_at"]=datetime.now(timezone.utc).isoformat()
+  return len(retained),errors
  data["official_league_records"]=records
  data["official_league_sources_checked_at"]=datetime.now(timezone.utc).isoformat()
  data["official_league_sources_status"]="records_found" if records else "no_structured_fixture_data"
