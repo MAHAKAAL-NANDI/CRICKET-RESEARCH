@@ -1,12 +1,19 @@
+import io
+import json
+import os
 import sys
+import tempfile
 import unittest
+import zipfile
+from datetime import datetime, timezone
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm
+from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows
 from fetch_fenstats_venue import apply_filtered_rows, innings_within_t20_limit
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
@@ -230,6 +237,94 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertIsNotNone(parsed)
         self.assertEqual(parsed["scores"]["India"], {"runs": 24, "wickets": 0, "overs": "1.0"})
         self.assertEqual(parsed["scores"]["Sri Lanka"], {"runs": 24, "wickets": 0, "overs": "1.0"})
+
+
+
+def _innings(team, runs, super_over=False):
+    innings={"team":team,"overs":[{"over":0,"deliveries":[{"runs":{"total":runs},"extras":{},"wickets":[]}]}]}
+    if super_over:
+        innings["super_over"]=True
+    return innings
+
+
+def _tied_match():
+    return {
+        "info":{"dates":["2025-09-26"],"teams":["India","Sri Lanka"],"match_type":"T20","gender":"male",
+                "venue":"Dubai International Cricket Stadium","outcome":{"result":"tie"}},
+        "innings":[_innings("India",150),_innings("Sri Lanka",150),
+                   _innings("India",3,True),_innings("Sri Lanka",2,True)],
+    }
+
+
+def _h2h_row(score, match_id="m1", date="2025-09-26", teams="India vs Sri Lanka",
+             source="https://cricsheet.org/downloads/all_json.zip"):
+    return {"date":date,"teams":teams,"score":score,"result":"tie","match_id":match_id,"source":source}
+
+
+STALE="3/0 (0.1) vs 2/0 (0.1)"
+REGULATION="150/0 (0.1) vs 150/0 (0.1)"
+
+
+class ForceRefreshWorkflowTests(unittest.TestCase):
+    def step(self, script):
+        text=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        return next(block for block in text.split("\n      - name: ") if "scripts/"+script in block)
+
+    def test_each_history_collector_receives_the_force_value_it_checks(self):
+        self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh == 'true' && '1' || '' }}",
+                      self.step("fetch_cricsheet_histories.py"))
+        self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh }}\n",
+                      self.step("fetch_bigballsdata_histories.py"))
+
+
+class CricsheetRefreshRunTests(unittest.TestCase):
+    def run_collector(self, force):
+        import fetch_cricsheet_histories as collector
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,"w") as archive:
+            archive.writestr("m1.json",json.dumps(_tied_match()))
+        data={
+            "target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22","format":"T20",
+                            "venue":"Dubai International Cricket Stadium"},
+            "teams":[],"h2h_last_5":[_h2h_row(STALE)],
+            "cricsheet_history_version":15,"cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",
+            "cricsheet_history_checked_at":datetime.now(timezone.utc).isoformat(),
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"research.json"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with patch.object(collector,"DATA",path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), patch.object(collector,"fetch_register_rows",return_value=[]), patch.object(collector,"fetch_archive",return_value=buffer.getvalue()) as fetch, patch.dict(os.environ,{"FORCE_HISTORY_REFRESH":force}):
+                collector.main()
+            return fetch.called, json.loads(path.read_text(encoding="utf-8"))
+
+    def test_without_force_the_cooldown_skips_download(self):
+        fetched,_=self.run_collector("")
+        self.assertFalse(fetched)
+
+    def test_force_bypasses_cooldown_and_replaces_stale_rows_in_short_sample(self):
+        fetched,data=self.run_collector("1")
+        self.assertTrue(fetched)
+        self.assertEqual([row["score"] for row in data["h2h_last_5"]],[REGULATION])
+        self.assertEqual([row["score"] for row in data["venue_last_10_matches"]],[REGULATION])
+
+
+class SuperOverAndH2HDedupTests(unittest.TestCase):
+    def test_venue_score_ignores_super_over(self):
+        row=parse_ground_match(_tied_match(),"m1.json","archive","2026-12-22","Dubai International Cricket Stadium")
+        self.assertEqual(row["score"],REGULATION)
+
+    def test_fresh_row_replaces_stale_rows_from_any_source(self):
+        stored=[_h2h_row(STALE),_h2h_row(STALE,"",source="https://example.com/card",teams="Sri Lanka vs India")]
+        self.assertEqual(merge_h2h_rows(stored,[_h2h_row(REGULATION)]),[_h2h_row(REGULATION)])
+
+    def test_stored_duplicates_collapse_to_the_regulation_score(self):
+        stored=[_h2h_row(STALE),_h2h_row(REGULATION)]
+        self.assertEqual(merge_h2h_rows(stored,[]),[_h2h_row(REGULATION)])
+
+    def test_same_day_double_header_keeps_both_matches(self):
+        found=[_h2h_row(REGULATION,"m1"),_h2h_row("120/4 (20.0) vs 121/3 (18.0)","m2")]
+        self.assertEqual(len(merge_h2h_rows([],found)),2)
+
 
 
 if __name__=="__main__":
