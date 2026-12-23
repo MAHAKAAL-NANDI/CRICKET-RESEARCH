@@ -76,6 +76,16 @@ def visible_name_match(visible_text, player_name):
         return False
     return re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", text) is not None
 
+
+def page_confirms_playing_xi(visible_text, team_names):
+    """Require an explicit XI heading and both fixture teams on the official page."""
+    text = str(visible_text or "")
+    has_xi_heading = re.search(
+        r"\b(?:playing\s+(?:xi|11)|starting\s+(?:xi|11)|confirmed\s+(?:xi|11))\b",
+        text, re.I,
+    ) is not None
+    return has_xi_heading and all(visible_name_match(text, team) for team in team_names)
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -114,6 +124,9 @@ def main():
     parser = VisibleText()
     parser.feed(page)
     text = " ".join(parser.parts)
+    if not page_confirms_playing_xi(text, expected):
+        print("Official page does not visibly identify a Playing XI for both target teams; XI remains unconfirmed.")
+        return 0
     absent = [name for team in expected for name in teams[team] if not visible_name_match(text, name)]
     if absent:
         print("Official page did not visibly verify all 22 candidate names; XI remains unconfirmed. Missing names: " + ", ".join(absent[:8]))
