@@ -6,6 +6,8 @@ on:
       - feat/central-source-hub
     paths:
       - .github/workflows/research-only.yml
+      - scripts/validate_squad_preview.py
+      - scripts/calculate_venue_sample_stats.py
   workflow_dispatch:
     inputs:
       force_refresh:
