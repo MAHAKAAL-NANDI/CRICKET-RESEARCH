@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Remove the active fixture bundle only after an exact Cricbuzz terminal status."""
+"""Purge all fixture-linked research after an exact Cricbuzz terminal status."""
+import hashlib
 import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 DATA = Path("data/research.json")
-TERMINAL = {
-    "complete", "completed", "result", "match tied", "tied",
-    "drawn", "abandoned", "no result", "cancelled", "canceled",
-}
+TERMINAL = {"complete", "completed", "result", "match tied", "tied", "drawn",
+            "abandoned", "no result", "cancelled", "canceled"}
 
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+
+
+def fixture_token(fixture_key):
+    return hashlib.sha256(str(fixture_key).encode("utf-8")).hexdigest()
 
 
 def cleanup(data):
@@ -27,33 +30,22 @@ def cleanup(data):
     source = str(live.get("status_source") or "").strip()
     expected_source = f"https://www.cricbuzz.com/api/mcenter/comm/{match_id}"
     verified = (
-        bool(key.strip("|"))
-        and bool(match_id)
-        and polled_id == match_id
-        and source == expected_source
-        and status == "completed"
+        bool(key.strip("|")) and bool(match_id) and polled_id == match_id
+        and source == expected_source and status == "completed"
         and provider_status in TERMINAL
     )
     if not verified:
         return False, "No exact, fixture-bound Cricbuzz terminal status; nothing deleted."
 
-    # Remove only active fixture state. Reusable player histories, rolling form,
-    # H2H and venue samples remain available for future fixtures.
-    for field in (
-        "target_match", "teams", "official_playing_xi", "published_squads",
-        "squad_source", "live_state", "image_delivery", "image_preview_delivery",
-        "report_delivery", "prematch_alert", "research_refresh",
-        "research_source_map", "cricket_australia_player_history_target_key",
-        "cricsheet_history_target_key",
-    ):
-        data.pop(field, None)
+    token = fixture_token(key)
+    # Do not retain match details, player histories, scores, source URLs,
+    # Betfair volume, or reusable match research after terminal cleanup.
+    data.clear()
     data["last_completed_fixture_cleanup"] = {
-        "fixture_key": key,
-        "completed_status": provider_status,
-        "completion_source": source,
+        "fixture_token": token,
         "cleaned_at": datetime.now(timezone.utc).isoformat(),
     }
-    return True, f"Removed active fixture bundle for {key}; shared historical research retained."
+    return True, "Purged all fixture-linked research; only an opaque repeat-delivery token remains."
 
 
 def main():
