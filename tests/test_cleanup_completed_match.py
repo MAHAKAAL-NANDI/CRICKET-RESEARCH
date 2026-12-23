@@ -1,5 +1,5 @@
 import unittest
-from scripts.cleanup_completed_match import cleanup, fixture_token
+from scripts.cleanup_completed_match import cleanup
 
 
 class CompletedMatchCleanupTests(unittest.TestCase):
@@ -37,15 +37,7 @@ class CompletedMatchCleanupTests(unittest.TestCase):
         data = self.fixture("completed", "Complete")
         changed, _ = cleanup(data)
         self.assertTrue(changed)
-        self.assertEqual(set(data), {"last_completed_fixture_cleanup"})
-        marker = data["last_completed_fixture_cleanup"]
-        self.assertEqual(set(marker), {"fixture_token", "cleaned_at"})
-        self.assertEqual(marker["fixture_token"], fixture_token("Team A|Team B|2026-12-20"))
-        self.assertNotIn("Team A", repr(data))
-        self.assertNotIn("Team B", repr(data))
-        self.assertNotIn("2026-12-20", repr(data))
-        self.assertNotIn("123456", repr(data))
-        self.assertNotIn("12345", repr(data))
+        self.assertEqual(data, {})
 
     def test_pending_result_text_is_not_terminal(self):
         data = self.fixture("completed", "Result pending")
