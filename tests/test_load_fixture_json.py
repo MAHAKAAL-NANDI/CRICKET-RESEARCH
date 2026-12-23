@@ -49,6 +49,22 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             saved=json.loads((root/"data"/"research.json").read_text(encoding="utf-8"))
             self.assertEqual(saved,research)
 
+
+    def test_per_team_official_squad_sources_are_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            fixture=self.fixture()
+            fixture["squad_sources"]={
+                "Team A":"https://board-a.example/squad",
+                "Team B":"https://board-b.example/squad"
+            }
+            self.prepare(root,fixture,{})
+            loaded=self.run_loader(root)
+            sources={team["name"]:team["squad_source"] for team in loaded["teams"]}
+            self.assertEqual(sources["Team A"],"https://board-a.example/squad")
+            self.assertEqual(sources["Team B"],"https://board-b.example/squad")
+            self.assertEqual(loaded["squad_source"]["sources"],fixture["squad_sources"])
+
     def test_loader_twice_preserves_research_and_verified_xi(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.prepare(root,self.fixture(),self.research())
