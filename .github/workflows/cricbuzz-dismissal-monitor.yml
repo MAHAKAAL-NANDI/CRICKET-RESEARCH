@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: nandi-cricket-dismissal-monitor
@@ -20,6 +21,7 @@ jobs:
     outputs:
       newly_out: ${{ steps.poll.outputs.newly_out }}
       snapshot_changed: ${{ steps.poll.outputs.snapshot_changed }}
+      cleaned: ${{ steps.cleanup.outputs.cleaned }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -84,6 +86,16 @@ jobs:
         id: cleanup
         if: steps.match.outputs.skip != 'true'
         run: python scripts/cleanup_completed_match.py
+      - name: Purge fixture file, generated reports, and retained report artifacts
+        if: steps.cleanup.outputs.cleaned == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f data/fixture.json output/research.json output/source_hub.json \
+            output/cricket_match_analysis.png output/cricket_research_report.xlsx
+          for artifact_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq '.artifacts[] | select(.name == "cricket-match-analysis-image" or .name == "cricket-research-a3-landscape-excel" or .name == "nandi-live-cricket-comparison") | .id'); do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
+          done
       - name: Check whether a complete official-XI report is ready
         id: readiness
         if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true'
@@ -103,7 +115,7 @@ jobs:
           if ! git diff --quiet -- data/research.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/research.json
+            git add -A
             git commit -m "Update official XI and live dismissal state"
             git push origin HEAD:refs/heads/main
           fi
@@ -118,7 +130,7 @@ jobs:
 
   refresh-existing-telegram-page:
     needs: poll-dismissals
-    if: needs.poll-dismissals.outputs.snapshot_changed == 'true' || github.event_name == 'push'
+    if: needs.poll-dismissals.outputs.cleaned != 'true' && (needs.poll-dismissals.outputs.snapshot_changed == 'true' || github.event_name == 'push')
     uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@main
     with:
       live_refresh: true
