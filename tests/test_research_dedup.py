@@ -290,6 +290,7 @@ class CricsheetRefreshRunTests(unittest.TestCase):
             "teams":[],"h2h_last_5":[_h2h_row(STALE)],
             "cricsheet_history_version":15,"cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",
             "cricsheet_history_checked_at":datetime.now(timezone.utc).isoformat(),
+            "cricsheet_archives_checked":1,
         }
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/"research.json"
@@ -350,6 +351,59 @@ class DiagnosticLogTests(unittest.TestCase):
         self.assertNotIn("regulation score",output.getvalue())
         self.assertIn("result=not available",output.getvalue())
 
+
+class CricsheetDownloadFailureTests(unittest.TestCase):
+    def run_collector(self, data, **fetch_behaviour):
+        import fetch_cricsheet_histories as collector
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"research.json"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with patch.object(collector,"DATA",path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), \
+                 patch.object(collector,"fetch_register_rows",return_value=[]), \
+                 patch.object(collector,"fetch_archive",**fetch_behaviour) as fetch, \
+                 patch.dict(os.environ,{"FORCE_HISTORY_REFRESH":""}), redirect_stdout(io.StringIO()):
+                collector.main()
+            return fetch.called, json.loads(path.read_text(encoding="utf-8"))
+
+    def data(self, **extra):
+        return {"target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22"},"teams":[],
+                "cricsheet_history_version":15,
+                "cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",**extra}
+
+    def test_failed_download_starts_no_cooldown_and_is_retried(self):
+        failure=RuntimeError("non-ZIP response")
+        _,saved=self.run_collector(self.data(),side_effect=failure)
+        self.assertNotIn("cricsheet_history_checked_at",saved)
+        self.assertEqual(saved["cricsheet_archives_checked"],0)
+        self.assertTrue(self.run_collector(saved,side_effect=failure)[0])
+
+    def test_earlier_failed_attempt_does_not_hold_a_cooldown(self):
+        old=self.data(cricsheet_history_checked_at=datetime.now(timezone.utc).isoformat(),cricsheet_archives_checked=0)
+        self.assertTrue(self.run_collector(old,side_effect=RuntimeError("down"))[0])
+
+    def test_archive_without_matches_is_not_a_success(self):
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,"w") as archive:
+            archive.writestr("README.txt","empty")
+        _,saved=self.run_collector(self.data(),return_value=buffer.getvalue())
+        self.assertNotIn("cricsheet_history_checked_at",saved)
+
+    def test_zip_with_only_an_empty_json_object_starts_no_cooldown(self):
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,"w") as archive:
+            archive.writestr("empty.json","{}")
+        _,saved=self.run_collector(self.data(),return_value=buffer.getvalue())
+        self.assertNotIn("cricsheet_history_checked_at",saved)
+        self.assertEqual(saved["cricsheet_archives_checked"],0)
+
+    def test_html_response_is_rejected(self):
+        import fetch_cricsheet_histories as collector
+        class Page(io.BytesIO):
+            status=200
+            headers={"Content-Type":"text/html"}
+        with patch.object(collector.urllib.request,"urlopen",return_value=Page(b"<!DOCTYPE html>")):
+            with self.assertRaisesRegex(RuntimeError,"non-ZIP response .HTTP 200, Content-Type text/html"):
+                collector.fetch_archive("all_json.zip")
 
 if __name__=="__main__":
     unittest.main()
