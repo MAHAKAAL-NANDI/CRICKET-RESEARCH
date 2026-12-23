@@ -159,6 +159,9 @@ jobs:
           PY
       - name: Fill player histories from Cricsheet archives
         if: steps.refresh.outputs.refresh == 'true'
+        env:
+          # This collector expects "1"; the BigBallsData collector expects "true".
+          FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh }}
         run: python scripts/fetch_cricsheet_histories.py
       - name: Supplement incomplete T20/T20I player histories from Cricbuzz profiles
         if: steps.refresh.outputs.refresh == 'true'
