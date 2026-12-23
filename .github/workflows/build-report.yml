@@ -303,12 +303,8 @@ jobs:
               and sent.get("status") == expected_status
           )
           live_refresh = os.environ.get("LIVE_REFRESH", "").casefold() == "true"
-          from scripts.delivery_guard import fixture_was_completed
-          already_completed_fixture = fixture_was_completed(data, key)
-          edit_existing = live_refresh and existing_page and not already_completed_fixture
-          should_send = (edit_existing or not verified_receipt) and not already_completed_fixture
-          if already_completed_fixture:
-              print("This exact fixture is marked completed and cleaned; suppressing repeat Telegram delivery.")
+          edit_existing = live_refresh and existing_page
+          should_send = edit_existing or not verified_receipt
           if verified_receipt and not edit_existing:
               print("This report-stage milestone already has a Telegram receipt; skipping repeat.")
           elif edit_existing:
