@@ -7,6 +7,7 @@ player-name matches are accepted; missing records remain missing, never guessed.
 """
 import io
 import csv
+import http.client
 import json
 import os
 import re
@@ -470,9 +471,11 @@ def fetch_archive(slug):
         })
     with urllib.request.urlopen(request, timeout=180) as response:
         raw = response.read()
-    if not raw.startswith(b"PK\x03\x04"):
-        preview = raw[:140].decode("utf-8", "replace").replace("\n", " ")
-        raise RuntimeError("Cricsheet returned a non-ZIP response (likely edge protection): " + preview)
+        status = getattr(response, "status", "unknown")
+        content_type = response.headers.get("Content-Type", "unknown")
+    if not zipfile.is_zipfile(io.BytesIO(raw)):
+        raise RuntimeError(f"Cricsheet returned a non-ZIP response (HTTP {status}, "
+                           f"Content-Type {content_type}, {len(raw)} bytes)")
     return raw
 
 
@@ -546,7 +549,9 @@ def main():
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
     same_version = data.get("cricsheet_history_version") == 15 and data.get("cricsheet_history_target_key") == target_key
-    if same_version and last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    # A cooldown recorded without any readable archive must not block a retry.
+    last_download_ok = bool(data.get("cricsheet_archives_checked"))
+    if same_version and last_check and last_download_ok and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
@@ -571,6 +576,7 @@ def main():
             archive_name, slug = futures[future]
             try:
                 raw = future.result()
+                matches_read = 0
                 with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                     for filename in archive.namelist():
                         if not filename.lower().endswith(".json"):
@@ -579,6 +585,10 @@ def main():
                             payload = json.loads(archive.read(filename).decode("utf-8"))
                         except (UnicodeDecodeError, json.JSONDecodeError):
                             continue
+                        if not (isinstance(payload, dict) and isinstance(payload.get("info"), dict)
+                                and payload["info"] and isinstance(payload.get("innings"), list)):
+                            continue
+                        matches_read += 1
                         matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
                         for key, record in matches.items():
                             found[key].append(record)
@@ -588,9 +598,12 @@ def main():
                         h2h_record = parse_h2h_match(payload, filename, archive_name, target_date, target_teams)
                         if h2h_record:
                             h2h_found.append(h2h_record)
+                if not matches_read:
+                    raise RuntimeError("ZIP contained no readable match files")
                 archive_successes += 1
                 print("Read Cricsheet archive: " + archive_name)
-            except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError) as exc:
+            except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError,
+                    http.client.HTTPException) as exc:
                 print("Cricsheet archive unavailable (" + archive_name + "): " + str(exc), file=sys.stderr)
 
     for key, player in player_by_key.items():
@@ -647,9 +660,15 @@ def main():
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
-    data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 15
-    data["cricsheet_history_target_key"] = target_key
+    # Only a successful, validated download starts the six-hour cooldown.
+    if archive_successes:
+        data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
+        data["cricsheet_history_version"] = 15
+        data["cricsheet_history_target_key"] = target_key
+    else:
+        data.pop("cricsheet_history_checked_at", None)
+        print("::warning::No Cricsheet archive could be downloaded and read; no cooldown started. "
+              "Readiness checks still apply.")
     data["cricsheet_archives_checked"] = archive_successes
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
