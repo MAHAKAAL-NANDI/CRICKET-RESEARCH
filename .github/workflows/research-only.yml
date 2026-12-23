@@ -1,6 +1,11 @@
 name: Research Only - Full Cricket Data Validation
 
 on:
+  push:
+    branches:
+      - feat/central-source-hub
+    paths:
+      - .github/workflows/research-only.yml
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -42,7 +47,7 @@ jobs:
         run: python scripts/verify_official_board_xi.py
       - name: Collect Cricsheet player, H2H, venue and same-ground research
         env:
-          FORCE_HISTORY_REFRESH: ${{ inputs.force_refresh && '1' || '' }}
+          FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
         run: python scripts/fetch_cricsheet_histories.py
       - name: Collect both teams' last-five overall form
         run: python scripts/fetch_team_last_5_cricsheet.py
@@ -67,7 +72,7 @@ jobs:
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
-          FORCE_HISTORY_REFRESH: ${{ inputs.force_refresh }}
+          FORCE_HISTORY_REFRESH: ${{ github.event_name == 'push' || inputs.force_refresh }}
         run: python scripts/fetch_bigballsdata_histories.py
       - name: Supplement exact-ground venue sample from FenStats
         continue-on-error: true
