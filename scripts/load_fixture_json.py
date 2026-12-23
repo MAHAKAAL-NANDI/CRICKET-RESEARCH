@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply data/fixture.json while preserving research for the same active fixture."""
-import json, re
+import hashlib, json, re
 from pathlib import Path
 from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parents[1]
@@ -22,6 +22,10 @@ def main():
     if not all(names) or names[0]==names[1] or not date or not time or not venue: raise SystemExit("Fixture loader: target_match is missing team/date/time/venue fields.")
     if not source.startswith("https://"): raise SystemExit("Fixture loader: squad_source must be an HTTPS source URL.")
     key="|".join([names[0],names[1],date]); squad_names={}
+    data=json.loads(DATA.read_text(encoding="utf-8"))
+    completed=(data.get("last_completed_fixture_cleanup") or {}).get("fixture_token")
+    if completed and completed == hashlib.sha256(key.encode("utf-8")).hexdigest():
+        raise SystemExit("Fixture loader: this exact fixture was already completed and purged; refusing to restore its match data.")
     for name in names:
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
         if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
@@ -32,7 +36,7 @@ def main():
         for role,players in (role_config.get(team) or {}).items():
             for player in players:
                 role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
-    data=json.loads(DATA.read_text(encoding="utf-8")); old_match=data.get("target_match") or {}
+    old_match=data.get("target_match") or {}
     old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
