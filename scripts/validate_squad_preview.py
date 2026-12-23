@@ -59,10 +59,17 @@ def validate_sections(data, expected):
     same = data.get("same_ground_last_5") or {}
     if same.get("verified") is not True:
         raise SystemExit("Squad preview blocked: same-ground last-five sample is not verified.")
-    same_by_team = same.get("by_team") or {}
+    same_matches = same.get("matches") or []
+    require_records(same_matches, 5, "same-ground last five matches overall", ("date", "teams", "score", "result", "venue", "source"))
+    same_keys = [venue_key(row) for row in same_matches[:5]]
+    if any(key is None for key in same_keys) or len(set(same_keys)) != 5:
+        raise SystemExit("Squad preview blocked: same-ground last-five sample must contain five unique, parseable scorecards.")
+
+    # The report's same-ground panel is the five most recent fixtures at this
+    # ground overall, regardless of which teams played them. It is not a
+    # requirement that either target team individually has five appearances.
     for team in expected:
         require_records(forms.get(team) or [], 5, f"{team} overall form", ("date", "opponent", "score", "opponent_score", "result", "source"))
-        require_records(same_by_team.get(team) or [], 5, f"{team} same-ground form", ("date", "opponent", "score", "opponent_score", "result", "source"))
 
 
 def main():

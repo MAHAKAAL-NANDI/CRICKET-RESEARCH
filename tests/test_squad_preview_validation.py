@@ -48,7 +48,12 @@ class SquadPreviewValidationTests(unittest.TestCase):
             "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
             "same_ground_last_5": {
                 "verified": True,
-                "by_team": {n: form_rows(n, "Ground Opponent ") for n in names}
+                "matches": [
+                    {"date": f"2026-09-{i:02d}", "teams": f"Venue Side {i} vs Venue Opp {i}",
+                     "score": f"{150+i}/5 (20.0) vs {140+i}/8 (20.0)",
+                     "result": f"Venue Side {i} won by 10 runs", "venue": "Ground", "source": source}
+                    for i in range(1, 6)
+                ]
             }
         }
 
