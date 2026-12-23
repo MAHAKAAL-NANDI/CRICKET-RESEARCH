@@ -24,6 +24,7 @@ def main():
     team_sources={team:str(squad_sources.get(team) or source).strip() for team in names}
     if any(not value.startswith("https://") for value in team_sources.values()): raise SystemExit("Fixture loader: each team squad source must be HTTPS.")
     key="|".join([names[0],names[1],date]); squad_names={}
+    data=json.loads(DATA.read_text(encoding="utf-8"))
     for name in names:
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
         if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
