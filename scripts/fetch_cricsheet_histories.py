@@ -440,6 +440,28 @@ def merge_h2h_rows(stored, found):
     return sorted((row for rows in merged.values() for row in rows.values()),
                   key=lambda row:str(row.get("date") or ""),reverse=True)
 
+def log_match_rows(label, rows, parsed_rows):
+    """Print diagnostic lines for saved rows; this never changes the data.
+
+    Only rows parsed in this run are known to exclude Super Overs, so only
+    their scores are labelled as regulation scores.
+    """
+    def clean(value):
+        return " ".join(str(value or "").split()) or "not available"
+
+    for row in rows:
+        teams=str(row.get("teams") or "").split(" vs ")
+        scores=str(row.get("score") or "").split(" vs ")
+        if len(teams)==2 and len(scores)==2:
+            score="; ".join(f"{clean(team)} {clean(value)}" for team,value in zip(teams,scores))
+        else:
+            score=clean(row.get("score"))
+        verified=any(row is parsed for parsed in parsed_rows)
+        kind="regulation score" if verified else "stored score, NOT re-verified in this run"
+        print(f"[{label}] date={clean(row.get('date'))} | teams={clean(row.get('teams'))} | "
+              f"{kind}: {score} | result={clean(row.get('result'))} | match_id={clean(row.get('match_id'))}")
+
+
 def fetch_archive(slug):
     url = BASE_URL + slug
     request = urllib.request.Request(url, headers={
@@ -581,6 +603,7 @@ def main():
     # Save even a short sample, otherwise stale rows would stay in the file.
     data["h2h_last_5"]=h2h_ordered[:5]
     print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
+    log_match_rows("H2H", data["h2h_last_5"], h2h_found)
 
     # Fill the exact-ground last-ten sample from sourced ball-by-ball archives.
     old_venue = data.get("venue_last_10_matches") or []
@@ -623,6 +646,7 @@ def main():
                                       "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
+    log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
     data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["cricsheet_history_version"] = 15
     data["cricsheet_history_target_key"] = target_key
