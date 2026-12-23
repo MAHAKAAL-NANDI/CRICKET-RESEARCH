@@ -312,6 +312,9 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
         return None
     scores = {}
     for innings in payload.get("innings") or []:
+        # Super Over innings must never overwrite the regulation scorecard.
+        if innings.get("super_over") is True:
+            continue
         team = innings.get("team") or ""
         runs = 0
         wickets = 0
@@ -388,6 +391,54 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
         "source":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),"match_id":Path(filename).stem,
     }
 
+
+
+
+def merge_h2h_rows(stored, found):
+    """Merge H2H rows by match identity (date and team pair), never by score.
+
+    Rows parsed in this run replace every stored row for the same date and teams.
+    Distinct Cricsheet match IDs are kept apart, so same-day double-headers survive.
+    """
+    def score_numbers(row):
+        numbers=[]
+        for part in str(row.get("score") or "").split(" vs "):
+            hit=re.match(r"\s*(\d+)",part)
+            if hit:
+                numbers.append(int(hit.group(1)))
+        return numbers
+
+    def identity(row):
+        sides=tuple(sorted(norm(side) for side in str(row.get("teams") or "").split(" vs ")))
+        if not row.get("date") or len(sides)!=2 or len(score_numbers(row))!=2:
+            return None
+        return str(row.get("date")),sides
+
+    def cricsheet_id(row):
+        if "cricsheet.org" not in str(row.get("source") or "").casefold():
+            return ""
+        return str(row.get("match_id") or "")
+
+    merged={}
+    for row in found:
+        if identity(row):
+            merged.setdefault(identity(row),{}).setdefault(cricsheet_id(row),row)
+
+    older={}
+    for row in stored:
+        if identity(row) and identity(row) not in merged:
+            older.setdefault(identity(row),[]).append(row)
+    for key,rows in older.items():
+        # Prefer identified Cricsheet rows, then the fuller (regulation) score.
+        rows.sort(key=lambda row:(not cricsheet_id(row),-sum(score_numbers(row))))
+        by_id={}
+        for row in rows:
+            if cricsheet_id(row) or not by_id:
+                by_id.setdefault(cricsheet_id(row),row)
+        merged[key]=by_id
+
+    return sorted((row for rows in merged.values() for row in rows.values()),
+                  key=lambda row:str(row.get("date") or ""),reverse=True)
 
 def fetch_archive(slug):
     url = BASE_URL + slug
@@ -525,22 +576,10 @@ def main():
         player["recent_matches"] = combined
         print(player.get("name", key) + ": " + str(len(combined)) + "/10 sourced records after Cricsheet.")
 
-    # Replace duplicate provider H2H rows with unique exact-fixture Cricsheet matches.
-    def h2h_key(item):
-        score_nums=[]
-        for part in str(item.get("score") or "").split(" vs "):
-            match=re.match(r"\s*(\d+)",part)
-            if match: score_nums.append(int(match.group(1)))
-        teams_norm=tuple(sorted(norm(side) for side in str(item.get("teams") or "").split(" vs ")))
-        if len(score_nums)!=2 or len(teams_norm)!=2 or not item.get("date"): return None
-        return str(item.get("date")),teams_norm,tuple(sorted(score_nums))
-    h2h_unique={}
-    for item in sorted((data.get("h2h_last_5") or [])+h2h_found,key=lambda x:0 if "cricsheet.org" in str(x.get("source") or "").casefold() else 1):
-        key=h2h_key(item)
-        if key: h2h_unique.setdefault(key,item)
-    h2h_ordered=sorted(h2h_unique.values(),key=lambda x:x.get("date") or "",reverse=True)
-    if len(h2h_ordered)>=5:
-        data["h2h_last_5"]=h2h_ordered[:5]
+    # Replace duplicate and stale H2H rows with one row per match.
+    h2h_ordered=merge_h2h_rows(data.get("h2h_last_5") or [], h2h_found)
+    # Save even a short sample, otherwise stale rows would stay in the file.
+    data["h2h_last_5"]=h2h_ordered[:5]
     print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
 
     # Fill the exact-ground last-ten sample from sourced ball-by-ball archives.
