@@ -459,3 +459,17 @@ class CricsheetSuperOverPlayerStatsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OfficialPlayingXIHeadingTests(unittest.TestCase):
+    def test_official_page_must_explicitly_label_playing_xi_for_both_teams(self):
+        from verify_official_board_xi import page_confirms_playing_xi
+        self.assertTrue(page_confirms_playing_xi(
+            "India vs Sri Lanka — Playing XI: Player One Player Two", ["India", "Sri Lanka"]))
+        self.assertFalse(page_confirms_playing_xi(
+            "India vs Sri Lanka — Squad: Player One Player Two", ["India", "Sri Lanka"]))
+        self.assertFalse(page_confirms_playing_xi(
+            "India Playing XI: Player One Player Two", ["India", "Sri Lanka"]))
+
+if __name__ == "__main__":
+    unittest.main()
