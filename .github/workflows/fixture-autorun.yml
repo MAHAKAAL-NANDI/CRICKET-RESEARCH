@@ -1,0 +1,14 @@
+name: Research and report when a fixture is added
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/fixture.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    uses: ./.github/workflows/build-report.yml
+    secrets: inherit

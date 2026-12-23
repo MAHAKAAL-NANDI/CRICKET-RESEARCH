@@ -60,10 +60,9 @@ except (ValueError,IndexError):
 if dismissal_snapshot_fresh:
     dismissed={player_key(n) for n in live_state.get("dismissed_players",[]) if player_key(n)}
     for team in TEAMS:
-        team_dismissed=[p.get("name") for p in team.get("players",[]) if player_key(p.get("name")) in dismissed]
-        # Keep the complete official XI in the player-history tables.
-        # Dismissals are live match state, not grounds to remove players from the XI.
-        print(f"Live dismissal status: {len(team_dismissed)} confirmed dismissed player(s) for {team.get('name')}; retaining all {len(team.get('players',[]))} official XI rows.")
+        listed=team.get("players",[])
+        team["players"]=[p for p in listed if player_key(p.get("name")) not in dismissed]
+        print(f"Live dismissal status: removed {len(listed)-len(team['players'])} dismissed player(s) for {team.get('name')}.")
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
 # Keep the square two-column report, but give the player tables substantially more room.
