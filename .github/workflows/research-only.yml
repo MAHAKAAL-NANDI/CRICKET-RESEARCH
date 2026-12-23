@@ -8,6 +8,7 @@ on:
       - .github/workflows/research-only.yml
       - scripts/validate_squad_preview.py
       - scripts/calculate_venue_sample_stats.py
+      - tests/test_squad_preview_validation.py
   workflow_dispatch:
     inputs:
       force_refresh:
