@@ -42,23 +42,38 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Resolve match ID
+      - name: Load the active fixture from the repository fixture file
+        run: python scripts/load_fixture_json.py
+      - name: Resolve match ID from the active fixture
         id: match
         env:
           INPUT_MATCH_ID: ${{ github.event.inputs.match_id }}
           CONFIGURED_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
         run: |
-          MATCH_ID="${INPUT_MATCH_ID:-$CONFIGURED_MATCH_ID}"
-          if [ -z "$MATCH_ID" ]; then
-            MATCH_ID="$(python -c 'import json; print(json.load(open("data/research.json")).get("target_match", {}).get("cricbuzz_match_id", ""))')"
+          FIXTURE_MATCH_ID="$(python -c 'import json; print(json.load(open("data/research.json")).get("target_match", {}).get("cricbuzz_match_id", ""))')"
+          # The fixture file is the source of truth. A repository variable is only
+          # a fallback for legacy fixtures that do not yet carry a match ID.
+          MATCH_ID="$FIXTURE_MATCH_ID"
+          if [ -n "$INPUT_MATCH_ID" ]; then
+            if [ -n "$FIXTURE_MATCH_ID" ] && [ "$INPUT_MATCH_ID" != "$FIXTURE_MATCH_ID" ]; then
+              echo "Manual match ID does not match the active fixture; refusing to poll the wrong match." >&2
+              exit 1
+            fi
+            MATCH_ID="$INPUT_MATCH_ID"
+          elif [ -z "$MATCH_ID" ]; then
+            MATCH_ID="$CONFIGURED_MATCH_ID"
           fi
           if [ -z "$MATCH_ID" ]; then
-            echo "No match ID configured. Set repository variable CRICBUZZ_MATCH_ID or run this workflow manually with a match ID."
+            echo "No Cricbuzz match ID is attached to the active fixture. Update data/fixture.json; no stale match will be polled."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           elif ! [[ "$MATCH_ID" =~ ^[0-9]{4,}$ ]]; then
             echo "Invalid Cricbuzz match ID." >&2
             exit 1
           else
+            echo "Resolved active fixture Cricbuzz match ID: $MATCH_ID"
+            if [ -n "$CONFIGURED_MATCH_ID" ] && [ "$CONFIGURED_MATCH_ID" != "$MATCH_ID" ]; then
+              echo "::warning::Ignoring stale CRICBUZZ_MATCH_ID repository variable; active fixture ID takes precedence."
+            fi
             echo "match_id=$MATCH_ID" >> "$GITHUB_OUTPUT"
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
