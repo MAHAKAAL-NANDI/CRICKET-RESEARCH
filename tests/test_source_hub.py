@@ -363,3 +363,21 @@ class CentralSourceHubTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OfficialLeagueFailureRetentionTests(unittest.TestCase):
+    def test_all_official_endpoint_failures_retain_previous_records(self):
+        previous = [{"record_type": "match", "teams": "A vs B", "date": "2026-12-24",
+                     "source": "https://www.bigbash.com.au/matches/1"}]
+        data = {"target_match": {"team_1": "A", "team_2": "B"},
+                "official_league_records": previous}
+        def fail(url):
+            raise OSError("temporarily unavailable")
+        count, errors = official_leagues.collect(data, get=fail)
+        self.assertEqual(count, 1)
+        self.assertEqual(len(errors), 3)
+        self.assertEqual(data["official_league_records"], previous)
+        self.assertEqual(data["official_league_sources_status"], "refresh_failed_retained_previous")
+
+if __name__ == "__main__":
+    unittest.main()
