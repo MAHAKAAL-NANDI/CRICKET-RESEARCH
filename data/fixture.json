@@ -1,0 +1,76 @@
+{
+  "target_match": {
+    "team_1": "India",
+    "team_2": "Sri Lanka",
+    "date": "2026-12-24",
+    "time": "19:00 IST",
+    "venue": "Barabati Stadium, Cuttack, India",
+    "format": "T20I",
+    "competition": "Sri Lanka in India 2026/27 — 2nd T20I",
+    "cricbuzz_match_id": "151657",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
+    "bcci_match_id": "237266",
+    "sources": [
+      "https://www.bcci.tv/matches/237266/More",
+      "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+    ]
+  },
+  "squad_source": "https://www.bcci.tv/matches/237266/More/squads",
+  "squad_sources": {
+    "India": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+    "Sri Lanka": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+  },
+  "squads": {
+    "India": [
+      "Abhishek Sharma",
+      "Vaibhav Sooryavanshi",
+      "Tilak Varma",
+      "Shreyas Iyer",
+      "Axar Patel",
+      "Shahbaz Ahmed",
+      "Naman Dhir",
+      "Shivam Dube",
+      "Ishan Kishan",
+      "Prabhsimran Singh",
+      "Varun Chakaravarthy",
+      "Arshdeep Singh",
+      "Prince Yadav",
+      "Mohammed Siraj",
+      "Gurnoor Brar"
+    ],
+    "Sri Lanka": [
+      "Kusal Mendis",
+      "Pathum Nissanka",
+      "Lahiru Udara",
+      "Sineth Jayawardena",
+      "Kamindu Mendis",
+      "Chamindu Wickramasinghe",
+      "Dasun Shanaka",
+      "Janith Liyanage",
+      "Vijayakanth Viyaskanth",
+      "Tharindu Rathnayake",
+      "Maheesh Theekshana",
+      "Dushmantha Chameera",
+      "Binura Fernando",
+      "Nuwan Thushara",
+      "Eshan Malinga"
+    ]
+  },
+  "player_roles": {
+    "India": {},
+    "Sri Lanka": {}
+  },
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "India|Sri Lanka|2026-12-24",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {
+      "India": [],
+      "Sri Lanka": []
+    }
+  }
+}
