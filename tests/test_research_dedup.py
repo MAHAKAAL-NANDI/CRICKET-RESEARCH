@@ -407,3 +407,32 @@ class CricsheetDownloadFailureTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+class TeamFormGenderMetadataTests(unittest.TestCase):
+    def test_team_form_rejects_missing_gender_metadata(self):
+        from fetch_team_last_5_cricsheet import parse_match
+        payload = {
+            "info": {
+                "dates": ["2026-12-10"],
+                "teams": ["India", "Sri Lanka"],
+                "match_type": "T20",
+                "outcome": {"result": "tie"},
+            },
+            "innings": [],
+        }
+        self.assertIsNone(parse_match(payload))
+
+    def test_team_form_rejects_opposite_gender_metadata(self):
+        from fetch_team_last_5_cricsheet import parse_match
+        payload = {
+            "info": {
+                "dates": ["2026-12-10"],
+                "teams": ["India", "Sri Lanka"],
+                "match_type": "T20",
+                "gender": "female",
+                "outcome": {"result": "tie"},
+            },
+            "innings": [],
+        }
+        self.assertIsNone(parse_match(payload))
