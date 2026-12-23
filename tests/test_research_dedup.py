@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 import zipfile
 from datetime import datetime, timezone
 from unittest.mock import patch
@@ -325,6 +326,29 @@ class SuperOverAndH2HDedupTests(unittest.TestCase):
         found=[_h2h_row(REGULATION,"m1"),_h2h_row("120/4 (20.0) vs 121/3 (18.0)","m2")]
         self.assertEqual(len(merge_h2h_rows([],found)),2)
 
+
+
+class DiagnosticLogTests(unittest.TestCase):
+    def test_run_logs_regulation_scores_for_h2h_and_venue(self):
+        output=io.StringIO()
+        with redirect_stdout(output):
+            CricsheetRefreshRunTests("run_collector").run_collector("1")
+        lines=[line for line in output.getvalue().splitlines() if line.startswith(("[H2H]","[VENUE]"))]
+        self.assertEqual(len(lines),2)
+        for line in lines:
+            self.assertIn("date=2025-09-26 | teams=India vs Sri Lanka",line)
+            self.assertIn("regulation score: India 150/0 (0.1); Sri Lanka 150/0 (0.1) | result=tie",line)
+            self.assertNotIn("3/0",line)
+
+    def test_stored_rows_are_not_labelled_as_regulation_scores(self):
+        from fetch_cricsheet_histories import log_match_rows
+        row={"date":"2025-09-26","teams":"India vs Sri Lanka","score":STALE}
+        output=io.StringIO()
+        with redirect_stdout(output):
+            log_match_rows("H2H",[row],[dict(row)])
+        self.assertIn("stored score, NOT re-verified in this run",output.getvalue())
+        self.assertNotIn("regulation score",output.getvalue())
+        self.assertIn("result=not available",output.getvalue())
 
 
 if __name__=="__main__":
