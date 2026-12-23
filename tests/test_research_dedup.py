@@ -436,3 +436,26 @@ class TeamFormGenderMetadataTests(unittest.TestCase):
             "innings": [],
         }
         self.assertIsNone(parse_match(payload))
+
+
+class CricsheetSuperOverPlayerStatsTests(unittest.TestCase):
+    def test_player_figures_exclude_super_over_deliveries(self):
+        from fetch_cricsheet_histories import parse_cricsheet_match
+        payload = {
+            "info": {"dates": ["2026-12-01"], "gender": "male", "match_type": "T20",
+                     "teams": ["A", "B"], "players": {"A": ["Player One"], "B": ["Player Two"]}},
+            "innings": [
+                {"team": "A", "overs": [{"over": 0, "deliveries": [
+                    {"batter": "Player One", "bowler": "Player Two", "runs": {"batter": 10, "total": 10}}
+                ]}]},
+                {"team": "A", "super_over": True, "overs": [{"over": 0, "deliveries": [
+                    {"batter": "Player One", "bowler": "Player Two", "runs": {"batter": 2, "total": 2}}
+                ]}]},
+            ],
+        }
+        result = parse_cricsheet_match(payload, "match.json", "All Cricsheet matches (target format filtered)",
+                                       "2026-12-02", {"player one": "Player One"})
+        self.assertEqual(result["player one"]["batting"]["runs"], 10)
+
+if __name__ == "__main__":
+    unittest.main()
