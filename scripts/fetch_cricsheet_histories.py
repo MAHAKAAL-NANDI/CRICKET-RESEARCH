@@ -211,6 +211,9 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
         has_bowled = False
 
         for inn in innings:
+            # Super Over deliveries are not part of a player's regulation-match figures.
+            if inn.get("super_over") is True:
+                continue
             for over in inn.get("overs") or []:
                 over_bowler_runs = {}
                 over_bowler_legal = {}
