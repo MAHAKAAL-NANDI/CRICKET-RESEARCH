@@ -263,8 +263,10 @@ def build_hub(data):
 
     published = data.get("published_squads") or {}
     for team_name, names in (published.get("teams") or {}).items():
+        team_source = (published.get("sources") or {}).get(team_name) or published.get("source") or (data.get("squad_source") or {}).get("source")
+        source_rows = [{"provider": "official_board", "url": team_source}] if team_source else []
         add("squad", {"team": team_name, "players": names,
-                      "source": published.get("source") or (data.get("squad_source") or {}).get("source"),
+                      "source": team_source, "sources": source_rows,
                       "fixture_key": published.get("fixture_key")}, "squads")
     xi = data.get("official_playing_xi") or {}
     for team_name, names in (xi.get("teams") or {}).items():
