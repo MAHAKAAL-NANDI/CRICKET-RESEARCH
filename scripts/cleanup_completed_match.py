@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Purge all fixture-linked research after an exact Cricbuzz terminal status."""
-import hashlib
 import json
 import re
 from datetime import datetime, timezone
@@ -13,10 +12,6 @@ TERMINAL = {"complete", "completed", "result", "match tied", "tied", "drawn",
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
-
-
-def fixture_token(fixture_key):
-    return hashlib.sha256(str(fixture_key).encode("utf-8")).hexdigest()
 
 
 def cleanup(data):
@@ -37,15 +32,10 @@ def cleanup(data):
     if not verified:
         return False, "No exact, fixture-bound Cricbuzz terminal status; nothing deleted."
 
-    token = fixture_token(key)
-    # Do not retain match details, player histories, scores, source URLs,
-    # Betfair volume, or reusable match research after terminal cleanup.
+    # No fixture key, hash, score, player history, source URL, Betfair volume,
+    # or match-specific marker is retained after verified terminal cleanup.
     data.clear()
-    data["last_completed_fixture_cleanup"] = {
-        "fixture_token": token,
-        "cleaned_at": datetime.now(timezone.utc).isoformat(),
-    }
-    return True, "Purged all fixture-linked research; only an opaque repeat-delivery token remains."
+    return True, "Purged all fixture-linked research; no match data or identifier was retained."
 
 
 def main():
