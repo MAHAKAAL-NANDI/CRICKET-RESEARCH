@@ -7,6 +7,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import fetch_cricbuzz_player_histories as histories
 import poll_cricbuzz_playing_xi as playing_xi
+from player_name_aliases import canonical_player_name
 
 FULL = "Thomas Stewart Rogers"
 
@@ -14,6 +15,10 @@ FULL = "Thomas Stewart Rogers"
 class TomRogersAliasTests(unittest.TestCase):
     def test_history_lookup(self):
         self.assertEqual(histories.profile_norm(FULL), histories.profile_norm("Tom Rogers"))
+
+    def test_icc_player_names_match_published_squad_spellings(self):
+        self.assertEqual(canonical_player_name("Shahbaz Ahamad"), canonical_player_name("Shahbaz Ahmed"))
+        self.assertEqual(canonical_player_name("Tharindu Ratnayake"), canonical_player_name("Tharindu Rathnayake"))
 
     def test_playing_xi_keeps_squad_display_name(self):
         first = ["Tom Rogers"] + [f"A{i}" for i in range(10)]
