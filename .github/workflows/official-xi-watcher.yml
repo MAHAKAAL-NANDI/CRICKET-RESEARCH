@@ -57,7 +57,7 @@ jobs:
           try:
               kickoff=datetime.strptime(str(match.get("date"))+" "+str(match.get("time","").split()[0]),"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               now=datetime.now(ZoneInfo("Asia/Kolkata"))
-              active=kickoff-timedelta(minutes=90) <= now <= kickoff+timedelta(hours=5)
+              active=kickoff-timedelta(hours=6) <= now <= kickoff+timedelta(hours=5)
           except Exception:
               active=False
           print("XI watch window active="+str(active))
