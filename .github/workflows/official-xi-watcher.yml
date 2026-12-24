@@ -40,13 +40,19 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Stage selected match slot
+        id: stage
         env:
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
           python scripts/match_slot.py stage
+          if ! grep -q '^active=true' "$GITHUB_OUTPUT"; then
+            echo "No fixture configured in selected slot; XI watcher will safely skip."
+            exit 0
+          fi
           python scripts/load_fixture_json.py
       - name: Check whether the selected fixture is in its XI-watch window
         id: window
+        if: steps.stage.outputs.active == 'true'
         run: |
           python - <<'PY'
           import json, os
