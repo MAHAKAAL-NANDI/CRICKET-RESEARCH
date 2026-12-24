@@ -1,5 +1,6 @@
 import unittest
-from scripts.bcci_scorecard_xi import parse_scorecard_xi, discover_official_xi
+from unittest.mock import patch
+from scripts.bcci_scorecard_xi import parse_scorecard_xi, discover_official_xi, _scorecard_gid
 
 
 def fixture_payload(date="2026-12-24", count=11):
