@@ -46,14 +46,14 @@ def main():
         if valid:
             print("Official XI confirmed for the exact fixture on attempt " + str(attempt) + ".")
             if os.environ.get("GITHUB_OUTPUT"):
-                with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                    output.write("confirmed=true\\n")
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                    output.write("confirmed=true\n")
             return 0
         if time.monotonic() >= deadline:
             print("No verified official XI yet; retaining the published squad preview only. " + reason)
-            if __import__("os").environ.get("GITHUB_OUTPUT"):
-                with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                    output.write("confirmed=false\\n")
+            if os.environ.get("GITHUB_OUTPUT"):
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                    output.write("confirmed=false\n")
             return 0
         print("Official XI not published/verified yet; polling again in " + str(interval) + " seconds.")
         time.sleep(interval)
