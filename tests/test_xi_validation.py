@@ -52,6 +52,11 @@ class OfficialXIValidationTests(unittest.TestCase):
         xi["announced_at"]="2026-12-19T10:00:00+00:00"
         self.assertFalse(validate_official_xi(data)[0])
 
+    def test_verifier_supported_official_boards_are_allowed_by_shared_validation(self):
+        for host in ("tigercricket.com.bd", "cricket.af", "hkcricket.org", "cricketnepal.org.np", "cricketmalaysia.com", "cricketnamibia.com", "cricketscotland.com", "emiratescricket.com", "usacricket.org", "ugandacricket.com", "kncb.nl", "bcb.bd"):
+            with self.subTest(host=host):
+                self.assertTrue(valid_source_url("https://www." + host + "/fixture"))
+
     def test_tom_rogers_and_full_cricbuzz_name_normalize_identically(self):
         from scripts.xi_validation import normalized_name
         self.assertEqual(normalized_name("Tom Rogers"), normalized_name("Thomas Stewart Rogers"))
