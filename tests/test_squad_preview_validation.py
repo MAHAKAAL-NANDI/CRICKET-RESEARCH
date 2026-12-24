@@ -97,6 +97,28 @@ class SquadPreviewValidationTests(unittest.TestCase):
     def test_accepts_roster_preview_when_every_player_has_verified_history_coverage(self):
         self.validate(self.sample())
 
+    def test_accepts_explicitly_deferred_histories_before_official_xi(self):
+        data = self.sample()
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"] = []
+                player["history_status"] = "pending_official_xi"
+                player["history_checked_at"] = "2026-12-24T10:00:00+00:00"
+                player["history_sources_checked"] = ["Deferred until official XI is confirmed"]
+                player["history_verified_records"] = 0
+        self.validate(data)
+
+    def test_rejects_pending_history_without_explicit_deferral_source(self):
+        data = self.sample()
+        player = data["teams"][0]["players"][0]
+        player["recent_matches"] = []
+        player["history_status"] = "pending_official_xi"
+        player["history_checked_at"] = "2026-12-24T10:00:00+00:00"
+        player["history_sources_checked"] = ["Cricsheet match archives"]
+        player["history_verified_records"] = 0
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
     def test_rejects_player_with_no_history_coverage_audit(self):
         data = self.sample()
         del data["teams"][1]["players"][7]["history_sources_checked"]
