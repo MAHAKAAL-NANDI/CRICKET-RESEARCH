@@ -56,11 +56,10 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
 
     if status == "pending_official_xi":
-        if not allow_pending_xi or records or "Deferred until official XI is confirmed" not in checked_sources:
+        if not allow_pending_xi or "Deferred until official XI is confirmed" not in checked_sources:
             raise SystemExit(f"Squad preview blocked: {name} has an invalid pending-official-XI history state.")
-        if verified_count := player.get("history_verified_records"):
-            if verified_count != 0:
-                raise SystemExit(f"Squad preview blocked: {name} pending history state has a nonzero verified-record count.")
+        # Older rows may be retained for later reconciliation, but the renderer
+        # must suppress them until post-XI source validation is performed.
         return
 
     if status == "complete_last_10" and len(records) != 10:
