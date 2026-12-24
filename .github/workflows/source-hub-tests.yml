@@ -1,0 +1,35 @@
+name: Central Source Hub Tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/source_hub.py"
+      - "scripts/build_report.py"
+      - "scripts/verify_official_board_xi.py"
+      - "scripts/render_template_image.py"
+      - "tests/test_source_hub.py"
+      - ".github/workflows/source-hub-tests.yml"
+  push:
+    branches:
+      - "feat/central-source-hub"
+    paths:
+      - "scripts/source_hub.py"
+      - "scripts/build_report.py"
+      - "tests/test_source_hub.py"
+      - ".github/workflows/source-hub-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  source-hub-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install workbook test dependency
+        run: python -m pip install "openpyxl>=3.1,<4"
+      - name: Run central source hub tests
+        run: python -m unittest tests/test_source_hub.py -v

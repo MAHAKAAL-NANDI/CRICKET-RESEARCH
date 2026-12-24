@@ -9,6 +9,7 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
+from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "research.json"
@@ -39,6 +40,17 @@ def normalize_player_name(name):
 def is_dismissed(player, dismissed_names):
     player_name = normalize_player_name(player.get("name"))
     return bool(player_name) and player_name in dismissed_names
+
+
+def verified_xi_names(xi, team_name, match_key):
+    """Return XI names only when fixture binding and exact 11-name uniqueness hold."""
+    if str(xi.get("status", "")).casefold() != "confirmed" or xi.get("target_match_key") != match_key:
+        return None
+    names = xi.get("teams", {}).get(str(team_name or ""), [])
+    normalized = [normalize_player_name(name) for name in names]
+    if len(names) != 11 or any(not name for name in normalized) or len(set(normalized)) != 11:
+        return None
+    return set(normalized)
 
 def unique_recent_matches(records):
     """Collapse provider duplicates by one player appearance per date/opponent."""
@@ -99,6 +111,19 @@ def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    hub_path = ROOT / "output" / "source_hub.json"
+    hub = json.loads(hub_path.read_text(encoding="utf-8")) if hub_path.is_file() else None
+
+    def shared_rows(section=None, record_type="match", player=None):
+        if not hub:
+            return []
+        filters = {"record_types": [record_type]}
+        if section:
+            filters["sections"] = [section]
+        if player:
+            filters["player"] = player
+        return [item.get("data", {}) for item in query_hub(hub, **filters)]
+
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
     live_state = data.get("live_state", {})
@@ -138,17 +163,16 @@ def main():
         cutoff_reached = local_now >= start - timedelta(minutes=10)
     except NameError:
         cutoff_reached = False
-    xi_is_verified = (
-        str(xi.get("status", "")).casefold() == "confirmed"
-        and xi.get("target_match_key") == match_key
-        and all(len(xi.get("teams", {}).get(str(t.get("name") or ""), [])) == 11
-                for t in teams[:2])
-    )
+    xi_names = {str(t.get("name") or ""): verified_xi_names(xi, str(t.get("name") or ""), match_key)
+                for t in teams[:2]}
+    xi_is_verified = len(teams[:2]) == 2 and all(names is not None for names in xi_names.values())
     if cutoff_reached and xi_is_verified:
-        xi_names = {
-            str(t.get("name") or ""): {normalize_player_name(n) for n in xi.get("teams", {}).get(str(t.get("name") or ""), [])}
-            for t in teams[:2]
-        }
+        xi_is_verified = all(
+            len({normalize_player_name(p.get("name")) for p in team.get("players", [])
+                 if normalize_player_name(p.get("name"))} & xi_names.get(str(team.get("name") or ""), set())) == 11
+            for team in teams[:2]
+        )
+    if cutoff_reached and xi_is_verified:
         for team in teams[:2]:
             team_name = str(team.get("name") or "")
             team["players"] = [p for p in team.get("players", [])
@@ -219,7 +243,7 @@ def main():
                 and role_group(p.get("role"), p.get("role_verified", True)) == group
                 and not is_dismissed(p, dismissed_names)
             ]
-            grouped.append(players[:11])
+            grouped.append(players)
 
         max_players = max((len(p) for p in grouped), default=0)
         if max_players == 0:
@@ -236,12 +260,19 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                matches = unique_recent_matches(p.get("recent_matches", []))[:10]
+                if p.get("history_status") == "pending_official_xi":
+                    history_rows = []
+                else:
+                    history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
+                matches = unique_recent_matches(history_rows)[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
                     ws.cell(subrow, base+1, label)
                     for k in range(10):
-                        ws.cell(subrow, base+2+k, match_value(matches[k], kind) if k < len(matches) else "")
+                        value = match_value(matches[k], kind) if k < len(matches) else ""
+                        if not matches and p.get("history_status") == "pending_official_xi":
+                            value = "Pending official XI — player history refresh is deferred"
+                        ws.cell(subrow, base+2+k, value)
             row += 2
         style_range(ws, row - max_players*2, row-1, 1, 24)
 
@@ -257,7 +288,21 @@ def main():
         ws.cell(row, j, h)
     style_range(ws, row, row, 1, 8, header_rows=(row,))
     header_row = row
-    for i, item in enumerate(data.get("venue_last_10_matches", [])[:10], 1):
+    all_match_rows = [item for item in shared_rows() if is_completed_match_before_target(item, match.get('date'))]
+    target_venue = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
+    venue_rows = [
+        item for item in all_match_rows
+        if target_venue and target_venue in " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+    ]
+    # The section-shaped fallback must obey the same completed-before-target gate
+    # as hub records; otherwise a missing hub could leak scheduled future fixtures.
+    if not venue_rows:
+        venue_rows = [item for item in (data.get("venue_last_10_matches") or [])
+                      if is_completed_match_before_target(item, match.get('date'))]
+        venue_rows = [item for item in venue_rows
+                      if target_venue and target_venue in " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())]
+    venue_rows = sorted(venue_rows, key=lambda item: str(item.get("date") or ""), reverse=True)
+    for i, item in enumerate(venue_rows[:10], 1):
         row += 1
         vals = [i, item.get("date"), item.get("teams"), item.get("score"), item.get("competition"), item.get("result"), item.get("format"), item.get("source"), item.get("venue")]
         for j, v in enumerate(vals, 1):
@@ -273,26 +318,64 @@ def main():
         c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
         c.fill = PatternFill("solid", fgColor=NAVY)
         row += 1
-        stats_rows = [
-            ("ILT20 all-time matches", ground_stats.get("ilt20_all_time", {}).get("matches")),
-            ("ILT20 all-time average 1st innings", ground_stats.get("ilt20_all_time", {}).get("average_first_innings")),
-            ("ILT20 all-time average 2nd innings", ground_stats.get("ilt20_all_time", {}).get("average_second_innings")),
-            ("ILT20 2026 matches", ground_stats.get("ilt20_2026", {}).get("matches")),
-            ("ILT20 2026 average 1st innings", ground_stats.get("ilt20_2026", {}).get("average_first_innings")),
-            ("ILT20 2026 average 2nd innings", ground_stats.get("ilt20_2026", {}).get("average_second_innings")),
-            ("ILT20 2026 chasing wins", ground_stats.get("ilt20_2026", {}).get("chasing_wins")),
-            ("ILT20 2026 chase win rate", ground_stats.get("chasing_win_rate_ilt20_2026")),
-            ("Wicket share — pace", ground_stats.get("pace_wicket_share")),
-            ("Wicket share — spin", ground_stats.get("spin_wicket_share")),
-            ("Average powerplay runs", ground_stats.get("t20_phase_average_runs", {}).get("powerplay")),
-            ("Average middle-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("middle")),
-            ("Average death-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("death")),
-        ]
+        if ground_stats.get("sample_size") is not None:
+            stats_rows = [
+                ("Sample size", ground_stats.get("sample_size")),
+                ("Average 1st innings", ground_stats.get("average_first_innings")),
+                ("Average 2nd innings", ground_stats.get("average_second_innings")),
+                ("Highest innings", ground_stats.get("highest_innings")),
+                ("Lowest completed innings", ground_stats.get("lowest_completed_innings")),
+                ("Highest successful chase", ground_stats.get("highest_successful_chase")),
+                ("Lowest successful defence", ground_stats.get("lowest_successful_defence")),
+                ("Sample note", ground_stats.get("note")),
+            ]
+        else:
+            stats_rows = [
+                ("ILT20 all-time matches", ground_stats.get("ilt20_all_time", {}).get("matches")),
+                ("ILT20 all-time average 1st innings", ground_stats.get("ilt20_all_time", {}).get("average_first_innings")),
+                ("ILT20 all-time average 2nd innings", ground_stats.get("ilt20_all_time", {}).get("average_second_innings")),
+                ("ILT20 2026 matches", ground_stats.get("ilt20_2026", {}).get("matches")),
+                ("ILT20 2026 average 1st innings", ground_stats.get("ilt20_2026", {}).get("average_first_innings")),
+                ("ILT20 2026 average 2nd innings", ground_stats.get("ilt20_2026", {}).get("average_second_innings")),
+                ("ILT20 2026 chasing wins", ground_stats.get("ilt20_2026", {}).get("chasing_wins")),
+                ("ILT20 2026 chase win rate", ground_stats.get("chasing_win_rate_ilt20_2026")),
+                ("Wicket share — pace", ground_stats.get("pace_wicket_share")),
+                ("Wicket share — spin", ground_stats.get("spin_wicket_share")),
+                ("Average powerplay runs", ground_stats.get("t20_phase_average_runs", {}).get("powerplay")),
+                ("Average middle-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("middle")),
+                ("Average death-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("death")),
+            ]
         for label, value in stats_rows:
             ws.cell(row, 1, label)
             ws.cell(row, 2, clean(value))
             row += 1
         style_range(ws, row - len(stats_rows), row - 1, 1, 2)
+        row += 1
+
+    # Keep the dedicated five-match same-ground panel separate from the last-ten
+    # venue sample; these are different sections in the required report layout.
+    same_ground = data.get("same_ground_last_5") or {}
+    same_ground_rows = same_ground.get("matches") or []
+    if same_ground_rows:
+        add_same_title = f"SAME GROUND — LAST 5 MATCHES | {clean(match.get('venue'))}"
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=8)
+        c = ws.cell(row, 1, add_same_title)
+        c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
+        c.fill = PatternFill("solid", fgColor=NAVY)
+        row += 1
+        same_headers = ["No.", "Date", "Teams", "Score", "Competition", "Result", "Format", "Source"]
+        for j, h in enumerate(same_headers, 1):
+            ws.cell(row, j, h)
+        style_range(ws, row, row, 1, len(same_headers), header_rows=(row,))
+        same_header_row = row
+        for i, item in enumerate(same_ground_rows[:5], 1):
+            row += 1
+            vals = [i, item.get("date"), item.get("teams"), item.get("score"),
+                    item.get("competition"), item.get("result"), item.get("format"), item.get("source")]
+            for j, value in enumerate(vals, 1):
+                ws.cell(row, j, clean(value))
+        if row > same_header_row:
+            style_range(ws, same_header_row + 1, row, 1, len(same_headers))
         row += 1
 
     # Recent team form and head-to-head results, with source URLs.
@@ -319,13 +402,24 @@ def main():
         add_result_table(
             f"{team_name.upper()} — LAST 5 COMPLETED MATCHES",
             ["Date", "Opponent", "Team score", "Opponent score", "Result", "Source"],
-            data.get("team_last_5", {}).get(team_name, []),
+            sorted(
+                [item for item in (shared_rows("team_last_5", "team_form") or data.get("team_last_5", {}).get(team_name, []))
+                 if (not item.get("team") or item.get("team") == team_name)
+                 and is_completed_team_form_before_target(item, match.get("date"))],
+                key=lambda item: str(item.get("date") or ""), reverse=True
+            ),
             ["date", "opponent", "score", "opponent_score", "result", "source"],
         )
     add_result_table(
         "HEAD-TO-HEAD — LAST 5 MEETINGS",
         ["Date", "Teams", "Score", "Result", "Venue", "Source"],
-        data.get("h2h_last_5", []),
+        sorted(
+            [item for item in all_match_rows
+             if sorted(" ".join(side.casefold().split()) for side in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
+             == sorted(" ".join(str(name).casefold().split()) for name in team_names[:2])],
+            key=lambda item: str(item.get("date") or ""), reverse=True
+        )[:5] or [item for item in (data.get("h2h_last_5") or [])
+                  if is_completed_match_before_target(item, match.get('date'))][:5],
         ["date", "teams", "score", "result", "venue", "source"],
     )
 

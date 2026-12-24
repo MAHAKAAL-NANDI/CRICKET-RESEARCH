@@ -21,6 +21,10 @@ class CompletedMatchCleanupTests(unittest.TestCase):
             },
             "team_last_5": {"Team A": [{"date": "2026-12-19"}]},
             "h2h_last_5": [{"date": "2026-12-01"}],
+            "venue_last_10_matches": [{"date": "2026-12-01", "score": "100 vs 99"}],
+            "same_ground_last_5": {"matches": [{"date": "2026-12-01"}]},
+            "betfair_volume": 12345,
+            "archive_previous_target": {"team_1": "Team A", "team_2": "Team B"},
         }
 
     def test_live_match_is_never_deleted(self):
@@ -29,15 +33,11 @@ class CompletedMatchCleanupTests(unittest.TestCase):
         self.assertFalse(changed)
         self.assertIn("target_match", data)
 
-    def test_completed_match_bundle_is_removed_but_shared_research_survives(self):
+    def test_completed_match_purges_all_match_research(self):
         data = self.fixture("completed", "Complete")
         changed, _ = cleanup(data)
         self.assertTrue(changed)
-        for key in ("target_match", "teams", "official_playing_xi", "published_squads", "image_preview_delivery", "live_state"):
-            self.assertNotIn(key, data)
-        self.assertEqual(data["team_last_5"]["Team A"][0]["date"], "2026-12-19")
-        self.assertEqual(data["h2h_last_5"][0]["date"], "2026-12-01")
-        self.assertEqual(data["last_completed_fixture_cleanup"]["fixture_key"], "Team A|Team B|2026-12-20")
+        self.assertEqual(data, {})
 
     def test_pending_result_text_is_not_terminal(self):
         data = self.fixture("completed", "Result pending")

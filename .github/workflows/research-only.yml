@@ -1,0 +1,240 @@
+name: Research Only - Full Cricket Data Validation
+# Delivery policy: Telegram requires final official-XI readiness; squad previews stay internal.
+
+on:
+  push:
+    branches:
+      - feat/central-source-hub
+    paths:
+      - .github/workflows/research-only.yml
+      - .github/workflows/build-report.yml
+      - scripts/persist_research_data.py
+      - .github/workflows/send-squad-preview.yml
+      - .github/workflows/cricbuzz-dismissal-monitor.yml
+      - scripts/validate_squad_preview.py
+      - scripts/verify_official_board_xi.py
+      - scripts/cricket_australia_xi.py
+      - scripts/poll_official_xi.py
+      - tests/test_cricket_australia_xi.py
+      - tests/test_research_dedup.py
+      - tests/test_source_hub.py
+      - scripts/fetch_fenstats_venue.py
+      - scripts/fetch_google_discovered_venue.py
+      - scripts/fetch_match_squads.py
+      - scripts/build_report.py
+      - scripts/fetch_cricsheet_histories.py
+      - scripts/fetch_opencricket_profiles.py
+      - tests/test_player_name_aliases.py
+      - scripts/player_name_aliases.py
+      - tests/test_opencricket_research.py
+      - scripts/fetch_opencricket_research.py
+      - tests/test_official_board_xi_verifier.py
+      - tests/test_opencricket_profiles.py
+      - scripts/fetch_team_last_5_cricsheet.py
+      - scripts/match_slot.py
+      - scripts/load_fixture_json.py
+      - scripts/validate_research_ready.py
+      - tests/test_player_history_readiness.py
+      - tests/test_player_history_coverage.py
+      - tests/test_load_fixture_json.py
+      - tests/test_fenstats_venue.py
+      - tests/test_google_discovered_venue.py
+      - scripts/calculate_venue_sample_stats.py
+      - tests/test_squad_preview_validation.py
+      - tests/test_match_slots.py
+      - data/fixture.json
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Force fresh Cricsheet and source collection"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nandi-cricket-research-only
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        slot: ["1"]
+    env:
+      MATCH_SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Validate manual squad-preview workflow YAML
+        run: |
+          ruby -e 'require "yaml"; %w[.github/workflows/send-squad-preview.yml .github/workflows/cricbuzz-dismissal-monitor.yml].each { |path| YAML.load_file(path, aliases: true); puts "#{path} YAML syntax is valid." }'
+      - name: Run repository tests
+        run: python -m unittest discover -s tests -v
+      - name: Stage this match slot
+        run: python scripts/match_slot.py stage
+      - name: Load exact active fixture and published squads
+        run: |
+          python scripts/load_fixture_json.py
+          if ! python scripts/fetch_match_squads.py; then
+            echo "::warning::Published squad collector failed; keeping the fixture squads."
+          fi
+      - name: Poll official playing XI after toss (up to five minutes for Big Bash)
+        id: xi_poll
+        continue-on-error: true
+        run: python scripts/poll_official_xi.py --timeout-seconds 300 --interval-seconds 30
+      - name: Collect Cricsheet player, H2H, venue and same-ground research
+        env:
+          FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
+        run: python scripts/fetch_cricsheet_histories.py
+      - name: Collect both teams' last-five overall form
+        run: |
+          if ! python scripts/fetch_team_last_5_cricsheet.py; then
+            echo "::warning::Cricsheet team-form archive unavailable; continuing to independent research collectors. Missing records remain blocked by strict readiness validation."
+          fi
+      - name: Refresh shared match panels from OpenCricket Starter
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_DETAILS: "20"
+        run: |
+          if ! python scripts/fetch_opencricket_research.py; then
+            echo "::warning::OpenCricket shared-panel fallback unavailable; strict readiness validation remains active."
+          fi
+      - name: Supplement player histories from Cricbuzz
+        if: steps.xi_poll.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Supplement player profiles from OpenCricket
+        if: steps.xi_poll.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "5"
+        run: python scripts/fetch_opencricket_profiles.py
+      - name: Supplement player histories from Cricket Australia
+        if: steps.xi_poll.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/fetch_cricket_australia_histories.py
+      - name: Supplement player histories from BigBallsData
+        if: steps.xi_poll.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+          FORCE_HISTORY_REFRESH: ${{ github.event_name == 'push' || inputs.force_refresh }}
+        run: python scripts/fetch_bigballsdata_histories.py
+      - name: Supplement exact-ground venue sample from FenStats
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/fetch_fenstats_venue.py
+      - name: Supplement exact-ground venue sample from discovered scorecards
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/fetch_google_discovered_venue.py
+      - name: Calculate and require venue sample metrics before report validation
+        run: python scripts/calculate_venue_sample_stats.py
+      - name: Normalize T20 player history requirements and source hub
+        run: |
+          python scripts/enforce_t20_histories.py --mark
+          python scripts/source_hub.py
+      - name: Recheck official XI from Cricket Australia scorecard before final validation
+        id: xi_finalize
+        continue-on-error: true
+        run: |
+          python scripts/verify_official_board_xi.py
+          python - <<'PY'
+          import json, subprocess
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          valid, reason = validate_official_xi(data)
+          import os
+          if valid:
+              subprocess.run(["python", "scripts/fetch_match_squads.py"], check=True)
+              print("Verified XI applied; squad extras removed before readiness validation.")
+              value = "true"
+          else:
+              print("XI still unconfirmed; preserving published squads for preview only: " + reason)
+              value = "false"
+          if os.environ.get("GITHUB_OUTPUT"):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("confirmed=" + value + "\n")
+          PY
+      - name: Refresh player histories if XI arrived during research collection
+        if: steps.xi_poll.outputs.confirmed != 'true' && steps.xi_finalize.outputs.confirmed == 'true'
+        timeout-minutes: 20
+        env:
+          FORCE_HISTORY_REFRESH: "1"
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "5"
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+        run: |
+          python scripts/fetch_cricsheet_histories.py || echo "::warning::Cricsheet player-history refresh failed; strict readiness validation remains in force."
+          python scripts/fetch_cricbuzz_player_histories.py || echo "::warning::Cricbuzz player-history refresh failed."
+          python scripts/fetch_opencricket_profiles.py || echo "::warning::OpenCricket player-history refresh failed."
+          python scripts/fetch_cricket_australia_histories.py || echo "::warning::Cricket Australia player-history refresh failed."
+          python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
+      - name: Validate final XI readiness
+        id: final
+        continue-on-error: true
+        run: python scripts/validate_research_ready.py
+      - name: Validate published-squad preview readiness
+        id: preview
+        if: steps.final.outcome != 'success'
+        run: python scripts/validate_squad_preview.py
+      - name: Build and validate exact-format preview
+        if: steps.final.outcome == 'success' || steps.preview.outcome == 'success'
+        run: |
+          python scripts/build_report.py
+          python scripts/render_template_image.py
+          python scripts/validate_rendered_report.py
+      - name: Upload research data and preview artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cricket-research-only-results-${{ matrix.slot }}
+          path: |
+            data/fixture.json
+            data/research.json
+            output/source_hub.json
+            output/venue_last10_stats.json
+            output/cricket_match_analysis.png
+            output/cricket_research_report.xlsx
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Publish readiness summary
+        if: always()
+        run: |
+          echo "## Research-only run, match slot ${{ matrix.slot }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Telegram delivery: chained workflow sends only after full official-XI readiness" >> "$GITHUB_STEP_SUMMARY"
+          echo "- PR merge or publishing: not performed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Final XI validation: ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Squad preview validation: ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+  deliver:
+    needs: research
+    if: needs.research.result == 'success'
+    uses: ./.github/workflows/build-report.yml
+    with:
+      slot: "1"
+    secrets: inherit

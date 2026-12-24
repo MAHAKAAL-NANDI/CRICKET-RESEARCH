@@ -7,6 +7,7 @@ player-name matches are accepted; missing records remain missing, never guessed.
 """
 import io
 import csv
+import http.client
 import json
 import os
 import re
@@ -210,6 +211,9 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
         has_bowled = False
 
         for inn in innings:
+            # Super Over deliveries are not part of a player's regulation-match figures.
+            if inn.get("super_over") is True:
+                continue
             for over in inn.get("overs") or []:
                 over_bowler_runs = {}
                 over_bowler_legal = {}
@@ -312,6 +316,9 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
         return None
     scores = {}
     for innings in payload.get("innings") or []:
+        # Super Over innings must never overwrite the regulation scorecard.
+        if innings.get("super_over") is True:
+            continue
         team = innings.get("team") or ""
         runs = 0
         wickets = 0
@@ -389,6 +396,76 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
     }
 
 
+
+
+def merge_h2h_rows(stored, found):
+    """Merge H2H rows by match identity (date and team pair), never by score.
+
+    Rows parsed in this run replace every stored row for the same date and teams.
+    Distinct Cricsheet match IDs are kept apart, so same-day double-headers survive.
+    """
+    def score_numbers(row):
+        numbers=[]
+        for part in str(row.get("score") or "").split(" vs "):
+            hit=re.match(r"\s*(\d+)",part)
+            if hit:
+                numbers.append(int(hit.group(1)))
+        return numbers
+
+    def identity(row):
+        sides=tuple(sorted(norm(side) for side in str(row.get("teams") or "").split(" vs ")))
+        if not row.get("date") or len(sides)!=2 or len(score_numbers(row))!=2:
+            return None
+        return str(row.get("date")),sides
+
+    def cricsheet_id(row):
+        if "cricsheet.org" not in str(row.get("source") or "").casefold():
+            return ""
+        return str(row.get("match_id") or "")
+
+    merged={}
+    for row in found:
+        if identity(row):
+            merged.setdefault(identity(row),{}).setdefault(cricsheet_id(row),row)
+
+    older={}
+    for row in stored:
+        if identity(row) and identity(row) not in merged:
+            older.setdefault(identity(row),[]).append(row)
+    for key,rows in older.items():
+        # Prefer identified Cricsheet rows, then the fuller (regulation) score.
+        rows.sort(key=lambda row:(not cricsheet_id(row),-sum(score_numbers(row))))
+        by_id={}
+        for row in rows:
+            if cricsheet_id(row) or not by_id:
+                by_id.setdefault(cricsheet_id(row),row)
+        merged[key]=by_id
+
+    return sorted((row for rows in merged.values() for row in rows.values()),
+                  key=lambda row:str(row.get("date") or ""),reverse=True)
+
+def log_match_rows(label, rows, parsed_rows):
+    """Print diagnostic lines for saved rows; this never changes the data.
+
+    Only rows parsed in this run are known to exclude Super Overs, so only
+    their scores are labelled as regulation scores.
+    """
+    def clean(value):
+        return " ".join(str(value or "").split()) or "not available"
+
+    for row in rows:
+        teams=str(row.get("teams") or "").split(" vs ")
+        scores=str(row.get("score") or "").split(" vs ")
+        if len(teams)==2 and len(scores)==2:
+            score="; ".join(f"{clean(team)} {clean(value)}" for team,value in zip(teams,scores))
+        else:
+            score=clean(row.get("score"))
+        verified=any(row is parsed for parsed in parsed_rows)
+        kind="regulation score" if verified else "stored score, NOT re-verified in this run"
+        print(f"[{label}] date={clean(row.get('date'))} | teams={clean(row.get('teams'))} | "
+              f"{kind}: {score} | result={clean(row.get('result'))} | match_id={clean(row.get('match_id'))}")
+
+
 def fetch_archive(slug):
     url = BASE_URL + slug
     request = urllib.request.Request(url, headers={
@@ -397,9 +474,11 @@ def fetch_archive(slug):
         })
     with urllib.request.urlopen(request, timeout=180) as response:
         raw = response.read()
-    if not raw.startswith(b"PK\x03\x04"):
-        preview = raw[:140].decode("utf-8", "replace").replace("\n", " ")
-        raise RuntimeError("Cricsheet returned a non-ZIP response (likely edge protection): " + preview)
+        status = getattr(response, "status", "unknown")
+        content_type = response.headers.get("Content-Type", "unknown")
+    if not zipfile.is_zipfile(io.BytesIO(raw)):
+        raise RuntimeError(f"Cricsheet returned a non-ZIP response (HTTP {status}, "
+                           f"Content-Type {content_type}, {len(raw)} bytes)")
     return raw
 
 
@@ -447,6 +526,12 @@ def main():
         print("No target match date configured; safely skipping Cricsheet history refresh.")
         return 0
 
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    xi_verified, xi_reason = validate_official_xi(data)
+
     players_to_resolve = []
     for team in data.get("teams", [])[:2]:
         for player in team.get("players", []):
@@ -457,6 +542,9 @@ def main():
             required=int(player.get("history_required_records",10))
             if name and len(unique_keys) < required:
                 players_to_resolve.append(player)
+    if not xi_verified:
+        print("Official XI is not confirmed; skipping player-history updates for published squad names. " + xi_reason)
+        players_to_resolve = []
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -472,8 +560,12 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = data.get("cricsheet_history_version") == 15 and data.get("cricsheet_history_target_key") == target_key
-    if same_version and last_check and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    same_version = (data.get("cricsheet_history_version") == 15 and
+                    data.get("cricsheet_history_target_key") == target_key and
+                    data.get("cricsheet_history_xi_verified") is xi_verified)
+    # A cooldown recorded without any readable archive must not block a retry.
+    last_download_ok = bool(data.get("cricsheet_archives_checked"))
+    if same_version and last_check and last_download_ok and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
@@ -498,6 +590,7 @@ def main():
             archive_name, slug = futures[future]
             try:
                 raw = future.result()
+                matches_read = 0
                 with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                     for filename in archive.namelist():
                         if not filename.lower().endswith(".json"):
@@ -506,6 +599,10 @@ def main():
                             payload = json.loads(archive.read(filename).decode("utf-8"))
                         except (UnicodeDecodeError, json.JSONDecodeError):
                             continue
+                        if not (isinstance(payload, dict) and isinstance(payload.get("info"), dict)
+                                and payload["info"] and isinstance(payload.get("innings"), list)):
+                            continue
+                        matches_read += 1
                         matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
                         for key, record in matches.items():
                             found[key].append(record)
@@ -515,9 +612,12 @@ def main():
                         h2h_record = parse_h2h_match(payload, filename, archive_name, target_date, target_teams)
                         if h2h_record:
                             h2h_found.append(h2h_record)
+                if not matches_read:
+                    raise RuntimeError("ZIP contained no readable match files")
                 archive_successes += 1
                 print("Read Cricsheet archive: " + archive_name)
-            except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError) as exc:
+            except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError,
+                    http.client.HTTPException) as exc:
                 print("Cricsheet archive unavailable (" + archive_name + "): " + str(exc), file=sys.stderr)
 
     for key, player in player_by_key.items():
@@ -525,23 +625,12 @@ def main():
         player["recent_matches"] = combined
         print(player.get("name", key) + ": " + str(len(combined)) + "/10 sourced records after Cricsheet.")
 
-    # Replace duplicate provider H2H rows with unique exact-fixture Cricsheet matches.
-    def h2h_key(item):
-        score_nums=[]
-        for part in str(item.get("score") or "").split(" vs "):
-            match=re.match(r"\s*(\d+)",part)
-            if match: score_nums.append(int(match.group(1)))
-        teams_norm=tuple(sorted(norm(side) for side in str(item.get("teams") or "").split(" vs ")))
-        if len(score_nums)!=2 or len(teams_norm)!=2 or not item.get("date"): return None
-        return str(item.get("date")),teams_norm,tuple(sorted(score_nums))
-    h2h_unique={}
-    for item in sorted((data.get("h2h_last_5") or [])+h2h_found,key=lambda x:0 if "cricsheet.org" in str(x.get("source") or "").casefold() else 1):
-        key=h2h_key(item)
-        if key: h2h_unique.setdefault(key,item)
-    h2h_ordered=sorted(h2h_unique.values(),key=lambda x:x.get("date") or "",reverse=True)
-    if len(h2h_ordered)>=5:
-        data["h2h_last_5"]=h2h_ordered[:5]
+    # Replace duplicate and stale H2H rows with one row per match.
+    h2h_ordered=merge_h2h_rows(data.get("h2h_last_5") or [], h2h_found)
+    # Save even a short sample, otherwise stale rows would stay in the file.
+    data["h2h_last_5"]=h2h_ordered[:5]
     print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
+    log_match_rows("H2H", data["h2h_last_5"], h2h_found)
 
     # Fill the exact-ground last-ten sample from sourced ball-by-ball archives.
     old_venue = data.get("venue_last_10_matches") or []
@@ -560,12 +649,15 @@ def main():
     # enforces ten unique rows; withholding partial data caused useful records
     # to disappear while the archive/source gap was being repaired.
     data["venue_last_10_matches"] = merged_venue[:10]
-    if len(ground_found) >= 5:
+    same_ground_rows = merged_venue[:5] if len(merged_venue) >= 5 else sorted(
+        ground_found, key=lambda x: x.get("date") or "", reverse=True
+    )[:5]
+    if len(same_ground_rows) >= 5:
         teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
         by_team = {}
         for team in teams:
             rows = []
-            for item in sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True):
+            for item in same_ground_rows:
                 sides = str(item.get("teams") or "").split(" vs ")
                 if len(sides) != 2 or norm(team) not in [norm(s) for s in sides]:
                     continue
@@ -581,13 +673,21 @@ def main():
                     break
             by_team[team] = rows
         data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground all-format ball-by-ball archives",
-                                      "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
+                                      "matches": same_ground_rows[:5],
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
-    data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["cricsheet_history_version"] = 15
-    data["cricsheet_history_target_key"] = target_key
+    log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
+    # Only a successful, validated download starts the six-hour cooldown.
+    if archive_successes:
+        data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
+        data["cricsheet_history_version"] = 15
+        data["cricsheet_history_target_key"] = target_key
+    else:
+        data.pop("cricsheet_history_checked_at", None)
+        print("::warning::No Cricsheet archive could be downloaded and read; no cooldown started. "
+              "Readiness checks still apply.")
     data["cricsheet_archives_checked"] = archive_successes
+    data["cricsheet_history_xi_verified"] = xi_verified
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     incomplete = []

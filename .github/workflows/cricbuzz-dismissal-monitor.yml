@@ -1,25 +1,41 @@
 name: Cricbuzz Live Dismissal Monitor
 
 on:
+  workflow_call:
+    inputs:
+      slot:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
+      slot:
+        description: "Match slot: 1 or 2"
+        required: false
+        type: string
+        default: "1"
       match_id:
-        description: "Cricbuzz match ID (digits from the match URL)"
-        required: true
+        description: "Optional Cricbuzz match ID override"
+        required: false
         type: string
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: nandi-cricket-dismissal-monitor
+  group: nandi-cricket-dismissal-monitor-${{ inputs.slot || '1' }}
   cancel-in-progress: false
+
+env:
+  MATCH_SLOT: ${{ inputs.slot || '1' }}
 
 jobs:
   poll-dismissals:
     outputs:
       newly_out: ${{ steps.poll.outputs.newly_out }}
       snapshot_changed: ${{ steps.poll.outputs.snapshot_changed }}
+      cleaned: ${{ steps.cleanup.outputs.cleaned }}
+      xi_newly_confirmed: ${{ steps.xi_state.outputs.previously_confirmed == 'false' && steps.xi.outputs.confirmed == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -37,17 +53,28 @@ jobs:
       - name: Check out the active report branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Stage this match slot
+        id: slot
+        run: python3 scripts/match_slot.py stage
+      - name: Load active fixture into research state
+        if: steps.slot.outputs.active == 'true'
+        run: python scripts/load_fixture_json.py
       - name: Resolve match ID
         id: match
         env:
-          INPUT_MATCH_ID: ${{ github.event.inputs.match_id }}
-          CONFIGURED_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
+          SLOT_ACTIVE: ${{ steps.slot.outputs.active }}
+          INPUT_MATCH_ID: ${{ inputs.match_id || github.event.inputs.match_id }}
+          CONFIGURED_MATCH_ID: ${{ (inputs.slot || '1') == '1' && vars.CRICBUZZ_MATCH_ID || '' }}
         run: |
+          if [ "$SLOT_ACTIVE" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           MATCH_ID="${INPUT_MATCH_ID:-$CONFIGURED_MATCH_ID}"
           if [ -z "$MATCH_ID" ]; then
             MATCH_ID="$(python -c 'import json; print(json.load(open("data/research.json")).get("target_match", {}).get("cricbuzz_match_id", ""))')"
@@ -65,15 +92,67 @@ jobs:
       - name: Install Python dependencies
         if: steps.match.outputs.skip != 'true'
         run: python -m pip install -r requirements.txt
+      - name: Check whether this fixture already had a verified XI
+        id: xi_state
+        if: steps.match.outputs.skip != 'true'
+        run: |
+          python - <<'PY'
+          import json, os
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          confirmed, reason = validate_official_xi(data)
+          value = "true" if confirmed else "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("previously_confirmed=" + value + "\n")
+              output.write("newly_confirmed=false\n")
+          print("XI was already verified before this poll." if confirmed else "No verified XI existed before this poll: " + reason)
+          PY
       - name: Detect explicitly confirmed official playing XIs
         id: xi
         if: steps.match.outputs.skip != 'true'
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
-        run: python scripts/poll_cricbuzz_playing_xi.py
+        run: |
+          python scripts/poll_cricbuzz_playing_xi.py
+          # Cricbuzz is a discovery source only; accept the XI only after the
+          # official board/ICC or approved Cricket Australia scorecard verifier.
+          python scripts/verify_official_board_xi.py
+          python - <<'PY'
+          import json, os
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          confirmed, reason = validate_official_xi(data)
+          before = os.environ.get("XI_PREVIOUSLY_CONFIRMED", "false") == "true"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("confirmed=" + ("true" if confirmed else "false") + "\n")
+          print("Verified XI is available for this exact fixture." if confirmed else "XI remains unverified: " + reason)
+          PY
+      - name: Apply official XI and remove all extra squad names
+        if: steps.xi.outputs.confirmed == 'true'
+        run: python scripts/fetch_match_squads.py
       - name: Fetch primary T20 player histories from Cricsheet archives
         if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Supplement official-XI player histories from Cricbuzz
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Supplement official-XI histories from Cricket Australia
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/fetch_cricket_australia_histories.py
+      - name: Supplement official-XI histories from BigBallsData
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+        run: python scripts/fetch_bigballsdata_histories.py
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
@@ -84,6 +163,16 @@ jobs:
         id: cleanup
         if: steps.match.outputs.skip != 'true'
         run: python scripts/cleanup_completed_match.py
+      - name: Purge fixture file, generated reports, and retained report artifacts
+        if: steps.cleanup.outputs.cleaned == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f output/research.json output/source_hub.json \
+            output/cricket_match_analysis.png output/cricket_research_report.xlsx
+          for artifact_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq ".artifacts[] | select(.name == \"cricket-match-analysis-image-$MATCH_SLOT\" or .name == \"cricket-research-a3-landscape-excel-$MATCH_SLOT\" or .name == \"nandi-live-cricket-comparison-$MATCH_SLOT\") | .id"); do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
+          done
       - name: Check whether a complete official-XI report is ready
         id: readiness
         if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true'
@@ -99,27 +188,25 @@ jobs:
         run: python scripts/build_report.py
       - name: Commit confirmed dismissal state and completion cleanup
         if: steps.match.outputs.skip != 'true'
-        run: |
-          if ! git diff --quiet -- data/research.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/research.json
-            git commit -m "Update official XI and live dismissal state"
-            git push origin HEAD:refs/heads/main
-          fi
+        env:
+          MATCH_CLEANED: ${{ steps.cleanup.outputs.cleaned }}
+        run: python scripts/persist_research_data.py
       - name: Upload current comparison workbook
         if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true' && steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: nandi-live-cricket-comparison
+          name: nandi-live-cricket-comparison-${{ env.MATCH_SLOT }}
           path: output/cricket_research_report.xlsx
           if-no-files-found: error
           retention-days: 7
 
   refresh-existing-telegram-page:
     needs: poll-dismissals
-    if: needs.poll-dismissals.outputs.snapshot_changed == 'true' || github.event_name == 'push'
-    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@main
+    if: needs.poll-dismissals.outputs.cleaned != 'true' && (needs.poll-dismissals.outputs.snapshot_changed == 'true' || needs.poll-dismissals.outputs.xi_newly_confirmed == 'true' || github.event_name == 'push')
+    uses: ./.github/workflows/build-report.yml
     with:
-      live_refresh: true
+      # The builder edits an existing preview only after final XI readiness passes.
+      # Do not force an edit of a still-incomplete preview.
+      live_refresh: false
+      slot: ${{ inputs.slot || '1' }}
     secrets: inherit

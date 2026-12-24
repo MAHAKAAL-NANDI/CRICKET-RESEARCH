@@ -8,6 +8,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         shutil.copy2(LOADER,root/"scripts"/"load_fixture_json.py")
         shutil.copy2(REPO_ROOT/"scripts"/"fetch_match_squads.py",root/"scripts"/"fetch_match_squads.py")
         shutil.copy2(REPO_ROOT/"scripts"/"xi_validation.py",root/"scripts"/"xi_validation.py")
+        shutil.copy2(REPO_ROOT/"scripts"/"player_name_aliases.py",root/"scripts"/"player_name_aliases.py")
         (root/"data"/"fixture.json").write_text(json.dumps(fixture),encoding="utf-8")
         (root/"data"/"research.json").write_text(json.dumps(research),encoding="utf-8")
     def run_loader(self,root):
@@ -30,6 +31,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             "cricsheet_history_checked_at":"2026-12-20T10:00:00+00:00","fenstats_venue_checked_at":"2026-12-20T10:00:00+00:00",
             "cricket_australia_h2h_records_found":20,"fenstats_venue_status":"unavailable","espncricinfo_direct_success_count":0,
             "image_delivery":{"target_match_key":"Team A|Team B|2099-12-20","sent_at":"2026-12-20T10:00:00+00:00"}}
+
     def test_loader_twice_preserves_research_and_verified_xi(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.prepare(root,self.fixture(),self.research())
@@ -58,6 +60,35 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertFalse(players["Team A"]["A3"]["role_verified"])
             self.assertTrue(players["Team A"]["A0"]["role_verified"])
 
+    def test_icc_match_centre_url_survives_fixture_loading(self):
+        fixture = self.fixture()
+        icc_url = "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"
+        fixture["target_match"]["icc_match_url"] = icc_url
+        fixture["target_match"]["sources"] = [icc_url]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.prepare(root, fixture, {})
+            loaded = self.run_loader(root)
+            self.assertEqual(loaded["target_match"]["icc_match_url"], icc_url)
+            self.assertIn(icc_url, loaded["target_match"]["sources"])
+
+    def test_fixture_bound_official_xi_is_imported_and_squad_extras_trimmed(self):
+        fixture=self.fixture()
+        fixture["official_playing_xi"]={
+            "status":"confirmed","target_match_key":"Team A|Team B|2099-12-20",
+            "source":"https://www.bcci.tv/matches/example/scorecard",
+            "source_type":"official_live_scorecard","announced_at":None,
+            "observed_at":"2026-12-24T08:00:00+00:00",
+            "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]},
+            "verification_method":"Official board scorecard lists both XIs."
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,{})
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["official_playing_xi"]["status"],"confirmed")
+            self.assertEqual(loaded["official_playing_xi"]["teams"],fixture["official_playing_xi"]["teams"])
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[11,11])
+            self.assertEqual({team["name"]: [p["name"] for p in team["players"]] for team in loaded["teams"]},fixture["official_playing_xi"]["teams"])
     def test_new_fixture_clears_collector_cache_and_old_research(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture(); fixture["target_match"]["date"]="2099-12-21"; fixture["squad_source"]="https://board.example/new-match"
@@ -66,4 +97,5 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
             self.assertNotIn("cricsheet_history_checked_at",loaded); self.assertNotIn("fenstats_venue_checked_at",loaded); self.assertNotIn("image_delivery",loaded)
             self.assertNotIn("cricket_australia_h2h_records_found",loaded); self.assertNotIn("fenstats_venue_status",loaded); self.assertNotIn("espncricinfo_direct_success_count",loaded)
+
 if __name__=="__main__": unittest.main()

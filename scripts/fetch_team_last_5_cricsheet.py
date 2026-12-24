@@ -17,7 +17,9 @@ TARGET_GENDER="male"
 def is_t20(info):
     typ=norm(info.get("match_type"))
     gender=norm(info.get("gender"))
-    if gender and gender not in (TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"): return False
+    # Match the strict provenance policy used by player-history and venue collectors:
+    # absent gender metadata is not evidence that a scorecard belongs to the target group.
+    if gender not in (TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"): return False
     if TARGET_FORMAT in ("ODI","WODI"): return typ in ("odi","one day international","one day") or "one day international" in typ
     if TARGET_FORMAT in ("TEST","WTEST"): return typ in ("test","tests") or "test" in typ
     return "t20" in typ

@@ -158,7 +158,16 @@ def annotate_coverage(data, checked_at):
 
 
 def main():
-    data=json.loads(DATA.read_text(encoding="utf-8")); target=data.get("target_match") or {}; target_date=str(target.get("date") or "")
+    data=json.loads(DATA.read_text(encoding="utf-8"))
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    xi_verified, xi_reason = validate_official_xi(data)
+    if not xi_verified:
+        print("Cricket Australia player-history collection deferred until first-party official XI verification: " + xi_reason)
+        return 0
+    target=data.get("target_match") or {}; target_date=str(target.get("date") or "")
     if str(target.get("format") or "").upper() in {"ODI","WODI"} and "women" in str(target.get("team_1") or "").casefold():
         checked=datetime.now(timezone.utc).isoformat()
         data["cricket_australia_player_history_checked_at"]=checked

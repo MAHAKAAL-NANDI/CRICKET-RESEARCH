@@ -6,7 +6,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 OUT = Path(__file__).resolve().parents[1] / "output" / "venue_last10_stats.json"
-SCORE_RE = re.compile(r"^\s*(\d+)(?:/\d+)?\s*$")
+SCORE_RE = re.compile(r"^\s*(\d+)(?:/\d+)?(?:\s*\(\s*\d+(?:\.\d)?\s*\))?\s*$")
 
 
 def score_value(value):

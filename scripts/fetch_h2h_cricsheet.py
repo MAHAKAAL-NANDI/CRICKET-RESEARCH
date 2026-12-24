@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Collect the five most recent exact-fixture head-to-head scorecards from Cricsheet."""
+import io
+import json
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+from fetch_team_last_5_cricsheet import norm, parse_match
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+ARCHIVE_URL = "https://cricsheet.org/downloads/all_json.zip"
+
+
+def collect_h2h(data, archive_bytes):
+    match = data.get("target_match") or {}
+    team_a = str(match.get("team_1") or "").strip()
+    team_b = str(match.get("team_2") or "").strip()
+    target_date = str(match.get("date") or "")
+    if not team_a or not team_b or norm(team_a) == norm(team_b) or not target_date:
+        raise ValueError("Target fixture teams/date are incomplete or invalid.")
+
+    fmt = str(match.get("format") or "T20").upper()
+    gender = "female" if "women" in team_a.casefold() else "male"
+    # Reuse the strict Cricsheet format/gender parser used by the team-form collector.
+    import fetch_team_last_5_cricsheet as team_form
+    team_form.TARGET_FORMAT = fmt
+    team_form.TARGET_GENDER = gender
+
+    matches = []
+    with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
+        for filename in archive.namelist():
+            if not filename.lower().endswith(".json"):
+                continue
+            try:
+                payload = json.loads(archive.read(filename).decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                continue
+            parsed = parse_match(payload)
+            if not parsed or parsed["date"] >= target_date:
+                continue
+            sides = parsed["teams"]
+            actual_a = next((s for s in sides if norm(s) == norm(team_a)), None)
+            actual_b = next((s for s in sides if norm(s) == norm(team_b)), None)
+            if not actual_a or not actual_b:
+                continue
+            score_a, score_b = parsed["scores"][actual_a], parsed["scores"][actual_b]
+            score = (
+                f'{score_a["runs"]}/{score_a["wickets"]} ({score_a["overs"]})'
+                f' vs {score_b["runs"]}/{score_b["wickets"]} ({score_b["overs"]})'
+            )
+            matches.append({
+                "date": parsed["date"],
+                "teams": f"{team_a} vs {team_b}",
+                "score": score,
+                "result": parsed["result"],
+                "venue": parsed.get("venue") or "",
+                "competition": parsed.get("competition") or "",
+                "format": fmt,
+                "gender": gender,
+                "match_id": Path(filename).stem,
+                "source": ARCHIVE_URL,
+            })
+
+    unique = {}
+    for row in sorted(matches, key=lambda item: item["date"], reverse=True):
+        unique.setdefault((row["date"], row["match_id"]), row)
+    data["h2h_last_5"] = list(unique.values())[:5]
+    data["h2h_source"] = ARCHIVE_URL
+    data["h2h_checked_at"] = datetime.now(timezone.utc).isoformat()
+    return len(data["h2h_last_5"])
+
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    req = urllib.request.Request(ARCHIVE_URL, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
+        "Accept": "*/*",
+    })
+    with urllib.request.urlopen(req, timeout=90) as response:
+        raw = response.read()
+    if not raw.startswith(b"PK\x03\x04"):
+        raise SystemExit("Cricsheet H2H response was not a ZIP archive.")
+    count = collect_h2h(data, raw)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Exact H2H: {count}/5 sourced scorecards.")
+    if count < 5:
+        print("H2H sample incomplete; strict report readiness remains blocked.")
+
+
+if __name__ == "__main__":
+    main()

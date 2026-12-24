@@ -2,21 +2,34 @@
   "target_match": {
     "team_1": "India",
     "team_2": "Sri Lanka",
-    "date": "2026-12-22",
+    "date": "2026-12-24",
     "time": "19:00 IST",
-    "venue": "Niranjan Shah Stadium, Rajkot, India",
-    "format": "T20",
-    "competition": "Sri Lanka in India 2026/27 — 1st T20I",
-    "cricbuzz_match_id": "151646",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/151646/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026"
+    "venue": "Barabati Stadium, Cuttack, India",
+    "format": "T20I",
+    "competition": "Sri Lanka in India 2026/27 — 2nd T20I",
+    "cricbuzz_match_id": "151657",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
+    "bcci_match_id": "237266",
+    "sources": [
+      "https://www.bcci.tv/matches/237266/More",
+      "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
+      "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"
+    ],
+    "bcci_match_url": "https://www.bcci.tv/matches/0a730b9a-7b9e-4b07-a4d8-8a1986606856/More/match-details",
+    "icc_match_url": "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"
   },
-  "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+  "squad_source": "https://www.bcci.tv/matches/237266/More/squads",
+  "squad_sources": {
+    "India": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+    "Sri Lanka": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+  },
   "squads": {
     "India": [
-      "Shreyas Iyer",
       "Abhishek Sharma",
       "Vaibhav Sooryavanshi",
       "Tilak Varma",
+      "Shreyas Iyer",
       "Axar Patel",
       "Shahbaz Ahmed",
       "Naman Dhir",
@@ -53,7 +66,7 @@
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "India|Sri Lanka|2026-12-22",
+    "target_match_key": "India|Sri Lanka|2026-12-24",
     "source": "",
     "source_type": "",
     "announced_at": null,
@@ -62,5 +75,6 @@
       "India": [],
       "Sri Lanka": []
     }
-  }
+  },
+  "xi_check_trigger": "2026-12-24T08:43:00Z"
 }

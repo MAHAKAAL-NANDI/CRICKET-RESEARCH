@@ -92,3 +92,11 @@ Run the sample calculator with:
 python scripts/calculate_venue_sample_stats.py
 ```
 It validates that ten score pairs are available and writes `output/venue_last10_stats.json`. Missing or unparsable score pairs fail closed rather than producing guessed metrics. This helper computes a separate JSON summary for validation. The square PNG renderer now integrates these six metrics into the reference-layout venue panel.
+
+
+## Two matches per day
+
+- Match 1: `data/fixture.json`. Match 2: `data/match2/fixture.json` (same format).
+- Each match has its own research data, Telegram receipt, artifacts and completion cleanup.
+- Telegram sends/edits require repository variable `TELEGRAM_ALERTS_ENABLED=true` and a fully validated official-XI report; squad previews are never sent.
+- The two monitor slots run independently every five minutes after this workflow is merged to the default branch.

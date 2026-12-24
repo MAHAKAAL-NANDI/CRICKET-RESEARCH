@@ -1,0 +1,25 @@
+name: Squad Preview Delivery (Disabled)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Fixture slot (delivery is disabled for previews)"
+        required: false
+        type: choice
+        options:
+          - "1"
+          - "2"
+
+permissions:
+  contents: read
+
+jobs:
+  disabled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce final-report-only Telegram policy
+        run: |
+          echo "Squad-preview Telegram delivery is disabled."
+          echo "Only a complete, verified official-XI report may be sent to Telegram."
+          echo "Published squads may be rendered as internal artifacts, but no preview message is sent."

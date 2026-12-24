@@ -1,0 +1,63 @@
+import sys
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+from validate_research_ready import validate_player_history_coverage
+
+class PlayerHistoryReadinessTests(unittest.TestCase):
+    def test_empty_history_is_not_complete_even_if_sources_were_checked(self):
+        player = {
+            "name": "Example Player",
+            "history_required_records": 10,
+            "recent_matches": [],
+            "history_status": "no_verified_records_in_checked_sources",
+            "history_checked_at": "2026-12-24T08:00:00+00:00",
+            "history_sources_checked": ["Cricsheet", "OpenCricket"],
+        }
+        valid, reason = validate_player_history_coverage(player)
+        self.assertFalse(valid)
+        self.assertIn("no verified player-history records", reason)
+
+    def test_sourced_partial_history_remains_explicitly_accepted(self):
+        player = {
+            "name": "Example Player",
+            "history_required_records": 10,
+            "recent_matches": [{"match_id": "m1"}],
+            "history_status": "partial_verified_history",
+            "history_checked_at": "2026-12-24T08:00:00+00:00",
+            "history_sources_checked": ["Cricsheet"],
+        }
+        valid, reason = validate_player_history_coverage(player)
+        self.assertTrue(valid, reason)
+
+    def test_verified_no_prior_appearances_can_be_explicitly_recorded(self):
+        player = {
+            "name": "Debutant",
+            "history_required_records": 10,
+            "recent_matches": [],
+            "history_status": "no_prior_appearances_confirmed",
+            "history_checked_at": "2026-12-24T08:00:00+00:00",
+            "history_sources_checked": ["Official board player profile"],
+        }
+        valid, reason = validate_player_history_coverage(player)
+        self.assertTrue(valid, reason)
+
+    def test_every_supplemental_history_collector_uses_first_party_xi_validation(self):
+        root = Path(__file__).resolve().parents[1]
+        paths = [
+            "scripts/fetch_cricbuzz_player_histories.py",
+            "scripts/fetch_opencricket_profiles.py",
+            "scripts/fetch_bigballsdata_histories.py",
+            "scripts/fetch_cricket_australia_histories.py",
+            "scripts/fetch_tigzig_odi_histories.py",
+        ]
+        for relative in paths:
+            with self.subTest(collector=relative):
+                source = (root / relative).read_text(encoding="utf-8")
+                self.assertIn("validate_official_xi", source)
+                self.assertTrue("if not xi_verified" in source or "if not xi_confirmed" in source)
+
+if __name__ == "__main__":
+    unittest.main()

@@ -60,6 +60,14 @@ class DismissalTests(unittest.TestCase):
         self.assertEqual(apply_dismissals(self.research, scorecard), ["Mac Wright"])
         self.assertEqual(self.research["live_state"]["dismissed_players"], ["Mac Wright"])
 
+    def test_cricbuzz_thomas_stewart_rogers_matches_registered_tom_rogers(self):
+        self.research["teams"][0]["players"] = [{"name": "Tom Rogers"}]
+        scorecard = {"match_status": "live", "source": "test-feed", "teams": [
+            {"name": "A", "players": [{"name": "Thomas Stewart Rogers", "status": "out"}]}
+        ]}
+        self.assertEqual(apply_dismissals(self.research, scorecard), ["Tom Rogers"])
+        self.assertEqual(self.research["live_state"]["dismissed_players"], ["Tom Rogers"])
+
     def test_not_out_is_not_removed(self):
         scorecard = {"match_status": "live", "teams": [
             {"players": [{"name": "Alpha", "status": "batting"}]}

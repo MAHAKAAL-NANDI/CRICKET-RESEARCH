@@ -21,11 +21,15 @@ def main():
     date = str(target.get("date") or "").strip()
     key = "|".join(expected + [date])
     source = str(fixture.get("squad_source") or "").strip()
+    squad_sources = fixture.get("squad_sources") or {}
     squads = fixture.get("squads") or {}
     if not all(expected) or expected[0] == expected[1] or not date:
         raise SystemExit("Fixture squad loader: data/fixture.json has no valid target fixture.")
     if not source.startswith("https://"):
         raise SystemExit("Fixture squad loader: squad_source must be an HTTPS source.")
+    team_sources = {team: str(squad_sources.get(team) or source).strip() for team in expected}
+    if any(not value.startswith("https://") for value in team_sources.values()):
+        raise SystemExit("Fixture squad loader: each team squad source must be HTTPS.")
     for team in expected:
         names = [str(name).strip() for name in squads.get(team, []) if str(name).strip()]
         if len(names) < 11 or len({norm(name) for name in names}) != len(names):
@@ -94,12 +98,30 @@ def main():
             old.setdefault("bowling", {})
             old.setdefault("recent_matches", [])
             old.setdefault("history_required_records", 10)
+            if xi_confirmed and old.get("history_status") == "pending_official_xi":
+                # Rows retained during the squad preview were not validated for
+                # this XI. Clear them so post-XI collectors rebuild verified history.
+                old["recent_matches"] = []
+                old["batting"] = {}
+                old["bowling"] = {}
+                for field in ("history_status", "history_checked_at", "history_sources_checked",
+                              "history_verified_records", "history_deferred_record_count"):
+                    old.pop(field, None)
+            elif not xi_confirmed:
+                # No player history is presented as researched until the official
+                # XI is confirmed. Retain old rows for reconciliation, but mark
+                # every squad member's history as deferred and suppress it in preview.
+                old["history_status"] = "pending_official_xi"
+                old["history_checked_at"] = checked
+                old["history_sources_checked"] = ["Deferred until official XI is confirmed"]
+                old["history_deferred_record_count"] = len(old.get("recent_matches") or [])
+                old.pop("history_verified_records", None)
             players.append(old)
-        output.append({"name": team, "players": players, "squad_source": source, "squad_checked_at": checked})
+        output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_checked_at": checked})
 
     data["teams"] = output
     data["squad_source"] = {
-        "source": source,
+        "source": source, "sources": team_sources,
         "status": "official_playing_xi" if xi_confirmed else "published_match_squads",
         "fixture_key": key,
         "checked_at": checked,
@@ -107,7 +129,7 @@ def main():
                 "Published squads for this exact fixture; not the official playing XI."
     }
     data["published_squads"] = {
-        "source": source, "status": "published_match_squads",
+        "source": source, "sources": team_sources, "status": "published_match_squads",
         "fixture_key": key, "checked_at": checked,
         "teams": {team: [str(n).strip() for n in squads[team] if str(n).strip()] for team in expected}
     }

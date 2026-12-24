@@ -1,0 +1,24 @@
+name: Research and report when a fixture is added
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/fixture.json", "data/match2/fixture.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  report-slot-1:
+    if: contains(toJSON(github.event.commits), 'data/fixture.json')
+    uses: ./.github/workflows/build-report.yml
+    with:
+      slot: "1"
+    secrets: inherit
+
+  report-slot-2:
+    if: contains(toJSON(github.event.commits), 'data/match2/fixture.json')
+    uses: ./.github/workflows/build-report.yml
+    with:
+      slot: "2"
+    secrets: inherit

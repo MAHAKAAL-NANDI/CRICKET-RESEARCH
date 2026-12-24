@@ -1,12 +1,20 @@
+import io
+import json
+import os
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+import zipfile
+from datetime import datetime, timezone
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm
+from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows
 from fetch_fenstats_venue import apply_filtered_rows, innings_within_t20_limit
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
@@ -232,5 +240,237 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertEqual(parsed["scores"]["Sri Lanka"], {"runs": 24, "wickets": 0, "overs": "1.0"})
 
 
+
+def _innings(team, runs, super_over=False):
+    innings={"team":team,"overs":[{"over":0,"deliveries":[{"runs":{"total":runs},"extras":{},"wickets":[]}]}]}
+    if super_over:
+        innings["super_over"]=True
+    return innings
+
+
+def _tied_match():
+    return {
+        "info":{"dates":["2025-09-26"],"teams":["India","Sri Lanka"],"match_type":"T20","gender":"male",
+                "venue":"Dubai International Cricket Stadium","outcome":{"result":"tie"}},
+        "innings":[_innings("India",150),_innings("Sri Lanka",150),
+                   _innings("India",3,True),_innings("Sri Lanka",2,True)],
+    }
+
+
+def _h2h_row(score, match_id="m1", date="2025-09-26", teams="India vs Sri Lanka",
+             source="https://cricsheet.org/downloads/all_json.zip"):
+    return {"date":date,"teams":teams,"score":score,"result":"tie","match_id":match_id,"source":source}
+
+
+STALE="3/0 (0.1) vs 2/0 (0.1)"
+REGULATION="150/0 (0.1) vs 150/0 (0.1)"
+
+
+class ForceRefreshWorkflowTests(unittest.TestCase):
+    def step(self, script):
+        text=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        return next(block for block in text.split("\n      - name: ") if "scripts/"+script in block)
+
+    def test_each_history_collector_receives_the_force_value_it_checks(self):
+        self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh == 'true' && '1' || '' }}",
+                      self.step("fetch_cricsheet_histories.py"))
+        self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh }}\n",
+                      self.step("fetch_bigballsdata_histories.py"))
+
+
+class CricsheetRefreshRunTests(unittest.TestCase):
+    def run_collector(self, force):
+        import fetch_cricsheet_histories as collector
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,"w") as archive:
+            archive.writestr("m1.json",json.dumps(_tied_match()))
+        data={
+            "target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22","format":"T20",
+                            "venue":"Dubai International Cricket Stadium"},
+            "teams":[],"h2h_last_5":[_h2h_row(STALE)],
+            "cricsheet_history_version":15,"cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",
+            "cricsheet_history_xi_verified":False,
+            "cricsheet_history_checked_at":datetime.now(timezone.utc).isoformat(),
+            "cricsheet_archives_checked":1,
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"research.json"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with patch.object(collector,"DATA",path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), patch.object(collector,"fetch_register_rows",return_value=[]), patch.object(collector,"fetch_archive",return_value=buffer.getvalue()) as fetch, patch.dict(os.environ,{"FORCE_HISTORY_REFRESH":force}):
+                collector.main()
+            return fetch.called, json.loads(path.read_text(encoding="utf-8"))
+
+    def test_without_force_the_cooldown_skips_download(self):
+        fetched,_=self.run_collector("")
+        self.assertFalse(fetched)
+
+    def test_force_bypasses_cooldown_and_replaces_stale_rows_in_short_sample(self):
+        fetched,data=self.run_collector("1")
+        self.assertTrue(fetched)
+        self.assertEqual([row["score"] for row in data["h2h_last_5"]],[REGULATION])
+        self.assertEqual([row["score"] for row in data["venue_last_10_matches"]],[REGULATION])
+
+
+class SuperOverAndH2HDedupTests(unittest.TestCase):
+    def test_venue_score_ignores_super_over(self):
+        row=parse_ground_match(_tied_match(),"m1.json","archive","2026-12-22","Dubai International Cricket Stadium")
+        self.assertEqual(row["score"],REGULATION)
+
+    def test_fresh_row_replaces_stale_rows_from_any_source(self):
+        stored=[_h2h_row(STALE),_h2h_row(STALE,"",source="https://example.com/card",teams="Sri Lanka vs India")]
+        self.assertEqual(merge_h2h_rows(stored,[_h2h_row(REGULATION)]),[_h2h_row(REGULATION)])
+
+    def test_stored_duplicates_collapse_to_the_regulation_score(self):
+        stored=[_h2h_row(STALE),_h2h_row(REGULATION)]
+        self.assertEqual(merge_h2h_rows(stored,[]),[_h2h_row(REGULATION)])
+
+    def test_same_day_double_header_keeps_both_matches(self):
+        found=[_h2h_row(REGULATION,"m1"),_h2h_row("120/4 (20.0) vs 121/3 (18.0)","m2")]
+        self.assertEqual(len(merge_h2h_rows([],found)),2)
+
+
+
+class DiagnosticLogTests(unittest.TestCase):
+    def test_run_logs_regulation_scores_for_h2h_and_venue(self):
+        output=io.StringIO()
+        with redirect_stdout(output):
+            CricsheetRefreshRunTests("run_collector").run_collector("1")
+        lines=[line for line in output.getvalue().splitlines() if line.startswith(("[H2H]","[VENUE]"))]
+        self.assertEqual(len(lines),2)
+        for line in lines:
+            self.assertIn("date=2025-09-26 | teams=India vs Sri Lanka",line)
+            self.assertIn("regulation score: India 150/0 (0.1); Sri Lanka 150/0 (0.1) | result=tie",line)
+            self.assertNotIn("3/0",line)
+
+    def test_stored_rows_are_not_labelled_as_regulation_scores(self):
+        from fetch_cricsheet_histories import log_match_rows
+        row={"date":"2025-09-26","teams":"India vs Sri Lanka","score":STALE}
+        output=io.StringIO()
+        with redirect_stdout(output):
+            log_match_rows("H2H",[row],[dict(row)])
+        self.assertIn("stored score, NOT re-verified in this run",output.getvalue())
+        self.assertNotIn("regulation score",output.getvalue())
+        self.assertIn("result=not available",output.getvalue())
+
+
+class CricsheetDownloadFailureTests(unittest.TestCase):
+    def run_collector(self, data, **fetch_behaviour):
+        import fetch_cricsheet_histories as collector
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"research.json"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with patch.object(collector,"DATA",path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), \
+                 patch.object(collector,"fetch_register_rows",return_value=[]), \
+                 patch.object(collector,"fetch_archive",**fetch_behaviour) as fetch, \
+                 patch.dict(os.environ,{"FORCE_HISTORY_REFRESH":""}), redirect_stdout(io.StringIO()):
+                collector.main()
+            return fetch.called, json.loads(path.read_text(encoding="utf-8"))
+
+    def data(self, **extra):
+        return {"target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22"},"teams":[],
+                "cricsheet_history_version":15,
+                "cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",**extra}
+
+    def test_failed_download_starts_no_cooldown_and_is_retried(self):
+        failure=RuntimeError("non-ZIP response")
+        _,saved=self.run_collector(self.data(),side_effect=failure)
+        self.assertNotIn("cricsheet_history_checked_at",saved)
+        self.assertEqual(saved["cricsheet_archives_checked"],0)
+        self.assertTrue(self.run_collector(saved,side_effect=failure)[0])
+
+    def test_earlier_failed_attempt_does_not_hold_a_cooldown(self):
+        old=self.data(cricsheet_history_checked_at=datetime.now(timezone.utc).isoformat(),cricsheet_archives_checked=0)
+        self.assertTrue(self.run_collector(old,side_effect=RuntimeError("down"))[0])
+
+    def test_archive_without_matches_is_not_a_success(self):
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,"w") as archive:
+            archive.writestr("README.txt","empty")
+        _,saved=self.run_collector(self.data(),return_value=buffer.getvalue())
+        self.assertNotIn("cricsheet_history_checked_at",saved)
+
+    def test_zip_with_only_an_empty_json_object_starts_no_cooldown(self):
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,"w") as archive:
+            archive.writestr("empty.json","{}")
+        _,saved=self.run_collector(self.data(),return_value=buffer.getvalue())
+        self.assertNotIn("cricsheet_history_checked_at",saved)
+        self.assertEqual(saved["cricsheet_archives_checked"],0)
+
+    def test_html_response_is_rejected(self):
+        import fetch_cricsheet_histories as collector
+        class Page(io.BytesIO):
+            status=200
+            headers={"Content-Type":"text/html"}
+        with patch.object(collector.urllib.request,"urlopen",return_value=Page(b"<!DOCTYPE html>")):
+            with self.assertRaisesRegex(RuntimeError,"non-ZIP response .HTTP 200, Content-Type text/html"):
+                collector.fetch_archive("all_json.zip")
+
 if __name__=="__main__":
+    unittest.main()
+
+
+class TeamFormGenderMetadataTests(unittest.TestCase):
+    def test_team_form_rejects_missing_gender_metadata(self):
+        from fetch_team_last_5_cricsheet import parse_match
+        payload = {
+            "info": {
+                "dates": ["2026-12-10"],
+                "teams": ["India", "Sri Lanka"],
+                "match_type": "T20",
+                "outcome": {"result": "tie"},
+            },
+            "innings": [],
+        }
+        self.assertIsNone(parse_match(payload))
+
+    def test_team_form_rejects_opposite_gender_metadata(self):
+        from fetch_team_last_5_cricsheet import parse_match
+        payload = {
+            "info": {
+                "dates": ["2026-12-10"],
+                "teams": ["India", "Sri Lanka"],
+                "match_type": "T20",
+                "gender": "female",
+                "outcome": {"result": "tie"},
+            },
+            "innings": [],
+        }
+        self.assertIsNone(parse_match(payload))
+
+
+class CricsheetSuperOverPlayerStatsTests(unittest.TestCase):
+    def test_player_figures_exclude_super_over_deliveries(self):
+        from fetch_cricsheet_histories import parse_cricsheet_match
+        payload = {
+            "info": {"dates": ["2026-12-01"], "gender": "male", "match_type": "T20",
+                     "teams": ["A", "B"], "players": {"A": ["Player One"], "B": ["Player Two"]}},
+            "innings": [
+                {"team": "A", "overs": [{"over": 0, "deliveries": [
+                    {"batter": "Player One", "bowler": "Player Two", "runs": {"batter": 10, "total": 10}}
+                ]}]},
+                {"team": "A", "super_over": True, "overs": [{"over": 0, "deliveries": [
+                    {"batter": "Player One", "bowler": "Player Two", "runs": {"batter": 2, "total": 2}}
+                ]}]},
+            ],
+        }
+        result = parse_cricsheet_match(payload, "match.json", "All Cricsheet matches (target format filtered)",
+                                       "2026-12-02", {"player one": "Player One"})
+        self.assertEqual(result["player one"]["batting"]["runs"], 10)
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class OfficialPlayingXIHeadingTests(unittest.TestCase):
+    def test_official_page_must_explicitly_label_playing_xi_for_both_teams(self):
+        from verify_official_board_xi import page_confirms_playing_xi
+        self.assertTrue(page_confirms_playing_xi(
+            "India vs Sri Lanka — Playing XI: Player One Player Two", ["India", "Sri Lanka"]))
+        self.assertFalse(page_confirms_playing_xi(
+            "India vs Sri Lanka — Squad: Player One Player Two", ["India", "Sri Lanka"]))
+        self.assertFalse(page_confirms_playing_xi(
+            "India Playing XI: Player One Player Two", ["India", "Sri Lanka"]))
+
+if __name__ == "__main__":
     unittest.main()

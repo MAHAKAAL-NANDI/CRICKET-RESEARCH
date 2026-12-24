@@ -18,10 +18,13 @@ def main():
     fixture=json.loads(FIXTURE.read_text(encoding="utf-8")); target=fixture.get("target_match") or {}
     names=[str(target.get("team_1") or "").strip(),str(target.get("team_2") or "").strip()]
     date=str(target.get("date") or "").strip(); time=str(target.get("time") or "").strip(); venue=str(target.get("venue") or "").strip()
-    squads=fixture.get("squads") or {}; source=str(fixture.get("squad_source") or "").strip()
+    squads=fixture.get("squads") or {}; source=str(fixture.get("squad_source") or "").strip(); squad_sources=fixture.get("squad_sources") or {}
     if not all(names) or names[0]==names[1] or not date or not time or not venue: raise SystemExit("Fixture loader: target_match is missing team/date/time/venue fields.")
     if not source.startswith("https://"): raise SystemExit("Fixture loader: squad_source must be an HTTPS source URL.")
+    team_sources={team:str(squad_sources.get(team) or source).strip() for team in names}
+    if any(not value.startswith("https://") for value in team_sources.values()): raise SystemExit("Fixture loader: each team squad source must be HTTPS.")
     key="|".join([names[0],names[1],date]); squad_names={}
+    data=json.loads(DATA.read_text(encoding="utf-8"))
     for name in names:
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
         if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
@@ -32,8 +35,18 @@ def main():
         for role,players in (role_config.get(team) or {}).items():
             for player in players:
                 role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
-    data=json.loads(DATA.read_text(encoding="utf-8")); old_match=data.get("target_match") or {}
+    old_match=data.get("target_match") or {}
     old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
+    fixture_xi=fixture.get("official_playing_xi") or {}
+    if fixture_xi.get("target_match_key")==key:
+        data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
+            "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
+            "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
+            "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
+            "icc_match_url":str(target.get("icc_match_url") or ""),
+            "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
+        data["official_playing_xi"]=fixture_xi
+        same_fixture=True
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
@@ -42,11 +55,14 @@ def main():
         xi_confirmed=False
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
         "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
-        "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),"sources":[source]}
+        "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
+        "bcci_match_id":str(target.get("bcci_match_id") or ""),"bcci_match_url":str(target.get("bcci_match_url") or ""),
+        "icc_match_url":str(target.get("icc_match_url") or ""),
+        "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
     if same_fixture:
         prior_squad=data.get("squad_source") or {}
         data["squad_source"]={**prior_squad,"status":"published_match_squads","fixture_key":key,"source":source,
-            "checked_at":prior_squad.get("checked_at") or datetime.now(timezone.utc).isoformat(),
+            "checked_at":prior_squad.get("checked_at") or datetime.now(timezone.utc).isoformat(),"sources":team_sources,
             "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
         team_records=[]
         for name in names:
@@ -57,11 +73,11 @@ def main():
             if not xi_confirmed:
                 existing={norm(p.get("name")) for p in merged}
                 merged.extend(player_record(str(p.get("name") or "").strip(),p,role_maps[name].get(norm(p.get("name")))) for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name") and norm(p.get("name")) not in existing)
-            team_records.append({"name":name,"players":merged})
+            team_records.append({"name":name,"players":merged,"squad_source":team_sources[name]})
         data["teams"]=team_records
     else:
         data["teams"]=[{"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in squad_names[name]]} for name in names]
-        data["squad_source"]={"status":"published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),
+        data["squad_source"]={"status":"published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
             "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
         for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
             data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})

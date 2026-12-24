@@ -7,6 +7,15 @@ from xi_validation import validate_official_xi
 
 DATA=Path("data/research.json")
 
+def norm_team(value):
+    return " ".join(str(value or "").casefold().split())
+
+
+def secure_source(record):
+    source=record.get("source_url") or record.get("source")
+    return isinstance(source,str) and source.startswith("https://")
+
+
 def venue_match_key(record):
     """Stable fixture key across provider labels, IDs, and innings order."""
     date=str(record.get("date") or "")
@@ -32,8 +41,10 @@ def validate_player_history_coverage(player):
         return False, f"{name} has more than ten retained history records."
     status=str(player.get("history_status") or "")
     if len(records)<10:
-        if status not in ("partial_verified_history","no_verified_records_in_checked_sources"):
-            return False, f"{name} has partial history without an explicit coverage status."
+        if not records and status != "no_prior_appearances_confirmed":
+            return False, f"{name} has no verified player-history records; the player panel is incomplete."
+        if status not in ("partial_verified_history","no_prior_appearances_confirmed"):
+            return False, f"{name} has partial history without an explicit verified coverage status."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} has partial history without recorded source checks."
     elif status and status != "complete_last_10":
@@ -49,10 +60,14 @@ def main():
     if not xi_verified:
         raise SystemExit("Report blocked: official playing XI is not verified for this exact fixture. " + xi_reason)
     target_match=data.get("target_match") or {}
+    target_date=str(target_match.get("date") or "")
+    target_sides={norm_team(target_match.get("team_1")),norm_team(target_match.get("team_2"))}
+    if len(target_sides)!=2 or not target_date:
+        raise SystemExit("Report blocked: target fixture identity/date is incomplete.")
     target_format=str(target_match.get("format") or "T20").upper()
     target_gender="female" if "women" in str(target_match.get("team_1") or "").casefold() else "male"
-    accepted_formats={"ODI","T20","T20I","TEST","WODI","WTEST"} if target_gender=="female" else {"ODI","T20","T20I","TEST"}
-    target_format_aliases={"ODI","WODI"} if target_format in {"ODI","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
+    accepted_formats={"ODI","ODM","T20","T20I","TEST","WODI","WTEST"} if target_gender=="female" else {"ODI","ODM","T20","T20I","TEST"}
+    target_format_aliases={"ODI","ODM","WODI"} if target_format in {"ODI","ODM","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
     xi=data.get("official_playing_xi") or {}
     xi_teams=xi.get("teams") or {}
     teams=data.get("teams",[])
@@ -79,7 +94,7 @@ def main():
                 match_id=str(record.get("match_id") or "").strip()
                 record_format=str(record.get("format") or "").upper()
                 source=record.get("source_url") or record.get("source")
-                if not match_id or not record.get("date") or not source or not str(source).startswith("https://"):
+                if not match_id or not record.get("date") or str(record.get("date")) >= target_date or not source or not str(source).startswith("https://"):
                     raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
                 if record_format not in accepted_formats:
                     raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has unsupported format "+(record_format or "unlabelled")+".")
@@ -103,8 +118,8 @@ def main():
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
     venue_keys=[]
     for record in venue[:10]:
-        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")):
-            raise SystemExit("Report blocked: venue match record is missing a required sourced field.")
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or str(record.get("date")) >= target_date or not secure_source(record):
+            raise SystemExit("Report blocked: venue match record is missing a required sourced field, HTTPS provenance, or predates no target fixture.")
         key=venue_match_key(record)
         if key is None:
             raise SystemExit("Report blocked: venue scoreline cannot be parsed into two innings totals.")
@@ -149,8 +164,10 @@ def main():
             match=re.match(r"\s*(\d+)",part)
             if match: score_nums.append(int(match.group(1)))
         sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(record.get("teams") or "").split(" vs ")))
-        if len(score_nums)!=2 or len(sides)!=2 or not record.get("date"):
-            raise SystemExit("Report blocked: H2H record score or team labels are unparseable.")
+        if len(score_nums)!=2 or len(sides)!=2 or not record.get("date") or str(record.get("date")) >= target_date:
+            raise SystemExit("Report blocked: H2H record score/date or team labels are unparseable or not pre-match.")
+        if set(sides)!=target_sides:
+            raise SystemExit("Report blocked: H2H sample contains a fixture other than the exact target-team matchup.")
         h2h_keys.append((str(record.get("date")),sides,tuple(sorted(score_nums))))
     if len(set(h2h_keys))<5:
         raise SystemExit("Report blocked: H2H last-five panel contains duplicate fixtures; five unique sourced meetings are required.")
@@ -160,14 +177,19 @@ def main():
         records=(data.get("team_last_5") or {}).get(team.get("name"),[]) or []
         if len(records)<5:
             raise SystemExit(f"Report blocked: {team.get('name')} overall-form panel has {len(records)}/5 matches.")
+        form_keys=set()
         for record in records[:5]:
-            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")):
-                raise SystemExit(f"Report blocked: incomplete overall-form record for {team.get('name')}.")
+            if not all(record.get(k) for k in ("date","opponent","score","opponent_score","result","source")) or str(record.get("date")) >= target_date or not secure_source(record):
+                raise SystemExit(f"Report blocked: incomplete, unsourced, or non-pre-match overall-form record for {team.get('name')}.")
+            key=(str(record.get("date")),norm_team(record.get("opponent")))
+            if key in form_keys or not key[1] or key[1]==norm_team(team.get("name")):
+                raise SystemExit(f"Report blocked: duplicate or invalid opponent in overall-form records for {team.get('name')}.")
+            form_keys.add(key)
     # This panel is the five latest matches at this venue overall, not five
     # appearances by each finalist (which may not have five there).
     for record in (same.get("matches") or [])[:5]:
-        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")):
-            raise SystemExit("Report blocked: incomplete same-ground venue match record.")
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or str(record.get("date")) >= target_date or not secure_source(record):
+            raise SystemExit("Report blocked: incomplete, unsourced, or non-pre-match same-ground venue record.")
     for record in h2h[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","source")):
             raise SystemExit("Report blocked: incomplete head-to-head record.")

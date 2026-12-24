@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Optional free-tier OpenCricket player career-profile supplement.
+
+Starter limits are 1,000 requests/month and 10/minute. This collector is
+strictly bounded to the current fixture's published squad/players, uses only
+the Starter search/profile endpoints, and never requests paid live or delivery
+endpoints. API key is supplied via OPENCRICKET_API_KEY.
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+BASE = "https://opencricketapi.com/v1"
+SOURCE = "OpenCricket API"
+MAX_PLAYERS = max(1, min(int(os.getenv("OPENCRICKET_MAX_PLAYERS", "5")), 22))
+
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
+def api_get(path, key, params=None):
+    url = BASE + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    # OpenCricket's documented authentication contract is Bearer, not X-API-Key.
+    request = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + key,
+        "Accept": "application/json",
+        "User-Agent": "NandiCricketResearch/1.0",
+    })
+    with urllib.request.urlopen(request, timeout=25) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+        return payload, dict(response.headers.items()), url
+
+
+def search_rows(payload):
+    """Accept the documented data envelope without assuming list-only responses."""
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for key in ("results", "items", "players"):
+            rows = data.get(key)
+            if isinstance(rows, list):
+                return rows
+    return []
+
+
+def exact_player_id(results, player_name):
+    wanted = norm(player_name)
+    exact = [
+        row for row in results
+        if isinstance(row, dict) and row.get("type") == "player"
+        and norm(row.get("name")) == wanted and row.get("id")
+    ]
+    return exact[0]["id"] if len(exact) == 1 else None
+
+
+def profile_record(player_name, payload, endpoint_url):
+    data = payload.get("data") or {}
+    meta = payload.get("meta") or {}
+    if norm(data.get("name")) != norm(player_name) or not isinstance(data.get("career"), dict):
+        return None
+    source_url = str(meta.get("source_url") or "").strip()
+    licence = meta.get("licence")
+    sources = [{"provider": "opencricket", "url": endpoint_url}]
+    if source_url.startswith("https://"):
+        source_name = str(meta.get("source") or "").casefold()
+        source_provider = {"cricsheet": "cricsheet", "espn": "espncricinfo"}.get(source_name, "")
+        source_entry = {"url": source_url, "licence": licence}
+        if source_provider:
+            source_entry["provider"] = source_provider
+        sources.append(source_entry)
+    return {
+        "name": data.get("name"),
+        "full_name": data.get("full_name"),
+        "matches": data.get("matches"),
+        "first_date": data.get("first_date"),
+        "last_date": data.get("last_date"),
+        "career": data.get("career"),
+        "recent_matches": data.get("recent_matches") or [],
+        "registry_id": data.get("registry_id"),
+        "source": SOURCE,
+        "source_url": endpoint_url,
+        "sources": sources,
+        "source_licence": licence,
+        "source_note": meta.get("source_note") or meta.get("note"),
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
+    # Player career/profile research is deferred until a first-party XI for this
+    # exact fixture passes the shared provenance validator.
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    xi_confirmed, xi_reason = validate_official_xi(data)
+    if not xi_confirmed:
+        reason = "Deferred until official XI is verified: " + xi_reason
+        data["opencricket_profile_status"] = "deferred_until_official_xi"
+        data["opencricket_profiles_updated"] = 0
+        data["opencricket_profile_errors"] = [reason]
+        return 0, [reason]
+
+    target = data.get("target_match") or {}
+    target_key = "|".join(str(target.get(k) or "") for k in ("team_1", "team_2", "date"))
+    batch = data.get("opencricket_profile_batch") or {}
+    prior_names = list(batch.get("player_names") or []) if batch.get("target_match_key") == target_key else []
+    prior_names.extend(
+        str(player.get("name") or "")
+        for team in (data.get("teams") or [])
+        for player in (team.get("players") or [])
+        if player.get("opencricket_profile")
+    )
+    attempted = {norm(name) for name in prior_names if norm(name)}
+    force_refresh = os.getenv("OPENCRICKET_FORCE_REFRESH", "").strip() == "1"
+    remaining = max(0, int(max_players) - len(attempted))
+    if force_refresh:
+        remaining = max(1, int(max_players))
+    if remaining <= 0 and not force_refresh:
+        data["opencricket_profile_status"] = "fixture_quota_capped"
+        return 0, ["Skipped: this fixture has already used its five-player OpenCricket profile allowance."]
+
+    updated = 0
+    errors = []
+    team_players = []
+    for team in data.get("teams") or []:
+        group = []
+        for player in team.get("players") or []:
+            name = str(player.get("name") or "").strip()
+            if name and not player.get("opencricket_profile") and norm(name) not in attempted:
+                group.append((name, player))
+        team_players.append(group)
+
+    # Round-robin both teams so the small Starter quota is not spent on one squad.
+    seen = set()
+    unique = []
+    while any(team_players):
+        for group in team_players:
+            if not group:
+                continue
+            name, player = group.pop(0)
+            k = norm(name)
+            if k and k not in seen:
+                seen.add(k)
+                unique.append((name, player))
+    selected = unique[:remaining]
+    selected_names = [name for name, _ in selected]
+    batch_names = list(dict.fromkeys(prior_names + selected_names))
+    data["opencricket_profile_batch"] = {
+        "target_match_key": target_key, "player_names": batch_names,
+        "requested_players": len(batch_names),
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "request_count": int(batch.get("request_count") or 0),
+    }
+
+    last_request = [0.0]
+    request_count = [0]
+    def rate_limited_get(path, params=None):
+        elapsed = time.monotonic() - last_request[0] if last_request[0] else 6.1
+        if last_request[0] and elapsed < 6.1:
+            time.sleep(6.1 - elapsed)
+        try:
+            return get(path, key, params)
+        finally:
+            last_request[0] = time.monotonic()
+            request_count[0] += 1
+
+    for name, player in selected:
+        try:
+            search_payload, _, _ = rate_limited_get("/search", {"q": name, "type": "player", "limit": 10})
+            player_id = exact_player_id(search_rows(search_payload), name)
+            if not player_id:
+                errors.append(name + ": no unique exact-name player match")
+                continue
+            profile_payload, _, profile_url = rate_limited_get("/players/" + urllib.parse.quote(player_id, safe="_-"))
+            record = profile_record(name, profile_payload, profile_url)
+            if not record:
+                errors.append(name + ": profile response did not match requested player")
+                continue
+            player["opencricket_profile"] = record
+            updated += 1
+        except urllib.error.HTTPError as exc:
+            errors.append(name + ": HTTP " + str(exc.code))
+            if exc.code == 429:
+                break
+        except Exception as exc:
+            errors.append(name + ": " + str(exc)[:180])
+    data["opencricket_profile_batch"]["request_count"] = int(batch.get("request_count") or 0) + request_count[0]
+    data["opencricket_profile_batch"]["checked_at"] = datetime.now(timezone.utc).isoformat()
+    data["opencricket_profile_status"] = "success" if updated else ("partial" if errors else "no_new_profiles")
+    data["opencricket_profiles_updated"] = updated
+    data["opencricket_profiles_checked_at"] = datetime.now(timezone.utc).isoformat()
+    data["opencricket_profile_errors"] = errors[:10]
+    return updated, errors
+
+
+def main():
+    key = os.getenv("OPENCRICKET_API_KEY", "").strip()
+    if not key:
+        print("OPENCRICKET_API_KEY is not configured; optional free source skipped.")
+        return 0
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    updated, errors = collect(data, key)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("OpenCricket free Starter profile records added: " + str(updated))
+    for error in errors[:5]:
+        print("Warning: " + error, file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
