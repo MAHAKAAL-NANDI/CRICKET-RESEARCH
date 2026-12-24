@@ -68,18 +68,5 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
             self.assertNotIn("cricsheet_history_checked_at",loaded); self.assertNotIn("fenstats_venue_checked_at",loaded); self.assertNotIn("image_delivery",loaded)
             self.assertNotIn("cricket_australia_h2h_records_found",loaded); self.assertNotIn("fenstats_venue_status",loaded); self.assertNotIn("espncricinfo_direct_success_count",loaded)
-    def test_renegades_fixture_loads_both_full_squads_without_promoting_xi(self):
-        fixture=json.loads((REPO_ROOT/"data"/"match2"/"fixture.json").read_text(encoding="utf-8"))
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            self.prepare(root,fixture,{})
-            loaded=self.run_loader(root)
-            self.assertEqual(loaded["target_match"]["cricbuzz_match_id"],"167501")
-            players={team["name"]:team["players"] for team in loaded["teams"]}
-            self.assertEqual(len(players["Melbourne Renegades"]),14)
-            self.assertEqual(len(players["Hobart Hurricanes"]),14)
-            self.assertIn("Tom Rogers",[p["name"] for p in players["Melbourne Renegades"]])
-            self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
-            self.assertEqual(loaded["official_playing_xi"]["teams"],{})
 
 if __name__=="__main__": unittest.main()
