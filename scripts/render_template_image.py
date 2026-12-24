@@ -348,7 +348,10 @@ def players(team,x,y,h,headcolor):
         cell(x+4,yy,RW-8,22,category.upper()+" • BEST TO NEXT" if category in categories else category.upper(),headcolor,13,True,WHITE,"left")
         yy+=22
         for p in group:
-            records=hist(p); bg=PALE if stripe%2==0 else WHITE; stripe+=1
+            # Before the official XI, show every published squad name but never
+            # leak stale/partial player statistics into the preview.
+            records=[] if partial_squad_report else hist(p)
+            bg=PALE if stripe%2==0 else WHITE; stripe+=1
             profile_rows=shared_rows("player_profile",player=p.get("name"))
             profile=profile_rows[0] if profile_rows else {}
             career=profile.get("opencricket_career") or {}
@@ -366,12 +369,17 @@ def players(team,x,y,h,headcolor):
                         (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
                 and (bool(record.get("batting")) or bool(record.get("bowling")))
             )
-            cell(x+4,yy+rh,namew,rh,f"{coverage}/10 SOURCED{career_label}",bg,11,False,"#53677d","left")
+            history_label=("HISTORY PENDING • OFFICIAL XI AWAITED" if partial_squad_report
+                            else f"{coverage}/10 SOURCED{career_label}")
+            cell(x+4,yy+rh,namew,rh,history_label,bg,10,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
                 cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,13,True)
                 for j in range(10):
-                    value=(kind(records[j]) or "—") if j<min(10,len(records)) else ("N/R" if j>=len(records) else "—")
-                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,16,True)
+                    if partial_squad_report:
+                        value="PENDING XI"
+                    else:
+                        value=(kind(records[j]) or "—") if j<min(10,len(records)) else ("N/R" if j>=len(records) else "—")
+                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,11 if partial_squad_report else 16,True)
             yy+=rh*2
     return yy+10
 # draw panels
