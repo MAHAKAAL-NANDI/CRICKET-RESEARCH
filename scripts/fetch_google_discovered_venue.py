@@ -222,49 +222,71 @@ def main():
     slug = venue_slug(venue)
     if not venue or not target_date or not slug:
         raise SystemExit("Google-discovered venue source: target venue/date missing.")
-    source_name = 'ESPNcricinfo mens T20'
-    try:
-        results_url = discover_source_url('site:cricinfo.com/records/ground/team-match-results/ ' + slug + ' T20s Match results', slug, {'cricinfo.com', 'www.cricinfo.com'})
-        if '/team-match-results/' not in results_url:
-            raise RuntimeError('Google result was not an ESPNcricinfo ground match-results page.')
-        totals_url = results_url.replace('/team-match-results/', '/team-highest-innings-totals/')
-        fresh = collect_rows(results_url, totals_url, venue, target_date, 'T20')
-    except Exception as espn_error:
-        source_name = 'PrimeCaptain mens T20I'
+
+    fresh = []
+    failures = []
+    # The required venue panel is the ten most recent matches at this ground,
+    # irrespective of format. Barabati has too few T20Is to satisfy a T20-only
+    # query, so collect ODI and T20I scorecards independently and merge by date.
+    formats = [
+        ("ODI", "One-Day Internationals"),
+        ("T20I", "Twenty20 Internationals"),
+    ]
+    for match_format, label in formats:
         try:
-            results_url = discover_primecaptain_url('site:primecaptain.com/cricket/records/venues-grounds/ ' + slug + ' Twenty20 Internationals Match results', slug)
-            totals_url = discover_primecaptain_url('site:primecaptain.com/cricket/records/venues-grounds/ ' + slug + ' Twenty20 Internationals Highest totals', slug)
-            fresh = collect_rows(results_url, totals_url, venue, target_date, 'T20I')
+            results_url = discover_primecaptain_url(
+                f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Match results",
+                slug,
+            )
+            totals_url = discover_primecaptain_url(
+                f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Team Highest Innings Totals",
+                slug,
+            )
+            rows = collect_rows(results_url, totals_url, venue, target_date, match_format)
+            fresh.extend(rows)
+            print(f"PrimeCaptain {match_format}: collected {len(rows)} verified exact-ground scorecards.")
         except Exception as exc:
-            data['google_discovered_venue_checked_at'] = datetime.now(timezone.utc).isoformat()
-            data['google_discovered_venue_status'] = 'unavailable'
-            DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-            print('Google-discovered venue sources unavailable: ESPNcricinfo: ' + str(espn_error) + '; PrimeCaptain: ' + str(exc), file=sys.stderr)
-            raise SystemExit(1)
+            failures.append(f"{match_format}: {exc}")
+            print(f"PrimeCaptain {match_format} venue source unavailable: {exc}", file=sys.stderr)
 
     merged = list(data.get("venue_last_10_matches") or []) + fresh
     unique = {}
     for item in merged:
         date = str(item.get("date") or "")
-        teams = frozenset(x.strip().casefold() for x in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
-        scores = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in re.split(r"\s+vs\s+", str(item.get("score") or ""), flags=re.I) if re.match(r"^\s*\d+", part)))
-        if not date or len(teams) != 2 or len(scores) != 2:
+        teams = frozenset(x.strip().casefold() for x in re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), flags=re.I))
+        scores = tuple(sorted(re.findall(r"^\\s*(\\d+)", part)[0] for part in re.split(r"\\s+vs\\s+", str(item.get("score") or ""), flags=re.I) if re.match(r"^\\s*\\d+", part)))
+        source = item.get("source_url") or item.get("source")
+        if not date or date >= target_date or len(teams) != 2 or len(scores) != 2 or not valid_source(source):
             continue
         unique.setdefault((date, teams, scores), item)
     ordered = sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
     data["venue_last_10_matches"] = ordered
+
     same = data.get("same_ground_last_5") or {}
     same.update({
         "verified": len(ordered) >= 5,
         "matches": ordered[:5],
-        "source": "Google-discovered " + source_name + " venue match results and innings totals; merged with independently verified exact-ground rows.",
+        "source": "PrimeCaptain exact-ground ODI and T20I match-results and innings scorecards, merged with independently verified exact-ground records.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["google_discovered_venue_status"] = "success" if len(ordered) == 10 else "partial"
-    data["google_discovered_venue_source_urls"] = [results_url, totals_url]
-    print("Google-discovered " + source_name + " supplied " + str(len(fresh)) + " verified venue scorecards; exact-ground sample now " + str(len(ordered)) + "/10; same-ground last five verified=" + str(data["same_ground_last_5"]["verified"]))
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    data["google_discovered_venue_source_urls"] = sorted({
+        str(row.get("source") or "") for row in fresh if row.get("source")
+    } | {
+        str(row.get("source_url") or "") for row in fresh if row.get("source_url")
+    })
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    print(f"Verified all-format exact-ground sample: {len(ordered)}/10.")
+    if failures:
+        print("Venue source warnings: " + "; ".join(failures), file=sys.stderr)
+    if len(ordered) < 10:
+        raise SystemExit("Exact-ground all-format sample remains incomplete; strict report delivery stays blocked.")
+
+
+def valid_source(value):
+    parsed = urlparse(str(value or ""))
+    return parsed.scheme == "https" and bool(parsed.netloc)
 
 
 if __name__ == "__main__":
