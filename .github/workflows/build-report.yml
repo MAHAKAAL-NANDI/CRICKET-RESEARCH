@@ -421,7 +421,7 @@ jobs:
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub') && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: ((github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true') || (github.ref == 'refs/heads/feat/central-source-hub' && inputs.slot == '1')) && steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
