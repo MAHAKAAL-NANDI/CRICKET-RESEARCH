@@ -32,11 +32,11 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         </table>
         """
         totals = """
-        <table><tr><th>Team</th><th>Score</th><th>Overs</th><th>Opposition</th><th>Match Date</th></tr>
-        <tr><td>India</td><td>228/5</td><td>20.0</td><td>v Sri Lanka</td><td>Jan 7, 2023</td></tr>
-        <tr><td>Sri Lanka</td><td>137</td><td>16.4</td><td>v India</td><td>Jan 7, 2023</td></tr>
-        <tr><td>England</td><td>171/9</td><td>20.0</td><td>v India</td><td>Jan 28, 2025</td></tr>
-        <tr><td>India</td><td>145/9</td><td>20.0</td><td>v England</td><td>Jan 28, 2025</td></tr>
+        <table><tr><th>Team</th><th>Score</th><th>Overs</th><th>Inns</th><th>Opposition</th><th>Match Date</th></tr>
+        <tr><td>India</td><td>228/5</td><td>20.0</td><td>1</td><td>v Sri Lanka</td><td>Jan 7, 2023</td></tr>
+        <tr><td>Sri Lanka</td><td>137</td><td>16.4</td><td>2</td><td>v India</td><td>Jan 7, 2023</td></tr>
+        <tr><td>England</td><td>171/9</td><td>20.0</td><td>2</td><td>v India</td><td>Jan 28, 2025</td></tr>
+        <tr><td>India</td><td>145/9</td><td>20.0</td><td>1</td><td>v England</td><td>Jan 28, 2025</td></tr>
         </table>
         """
         with patch.object(google_venue, "fetch", side_effect=[results, totals]):
