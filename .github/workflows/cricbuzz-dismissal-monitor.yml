@@ -174,7 +174,7 @@ jobs:
           mid=valid_receipts[-1].get("telegram_message_id") if valid_receipts else None
           valid=mid is not None
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-              out.write("message_id="+(str(mid) if valid else "")+"\\n")
+              out.write("message_id="+(str(mid) if valid else "")+"\n")
           print("Found fixture-bound Telegram message receipt." if valid else "No fixture-bound Telegram message receipt; nothing to delete remotely.")
           PY
       - name: Delete active fixture data after verified completion
