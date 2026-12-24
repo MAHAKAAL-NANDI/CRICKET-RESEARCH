@@ -153,6 +153,13 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
+    def test_rejects_venue_sample_without_any_completed_match(self):
+        data = self.sample()
+        for row in data["venue_last_10_matches"]:
+            row["result"] = "No result"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
     def test_rejects_missing_team_overall_form(self):
         data = self.sample()
         data["team_last_5"]["Team B"].pop()
