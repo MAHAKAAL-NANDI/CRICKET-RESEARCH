@@ -58,7 +58,7 @@ jobs:
               active=False
           print("XI watch window active="+str(active))
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-              out.write("active="+("true" if active else "false")+"\\n")
+              out.write("active="+("true" if active else "false")+"\n")
           PY
       - name: Verify exact-fixture XI from ICC or official board
         id: verify
@@ -75,7 +75,7 @@ jobs:
           ok,reason=validate_official_xi(data)
           print(("Official XI verified: " if ok else "Official XI not verified: ")+reason)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-              out.write("confirmed="+("true" if ok else "false")+"\\n")
+              out.write("confirmed="+("true" if ok else "false")+"\n")
           PY
       - name: Persist verified XI to active fixture branch
         if: steps.verify.outputs.confirmed == 'true'
