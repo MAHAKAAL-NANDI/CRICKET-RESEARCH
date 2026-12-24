@@ -63,18 +63,33 @@ jobs:
           from zoneinfo import ZoneInfo
           match=json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match",{})
           try:
-              kickoff=datetime.strptime(str(match.get("date"))+" "+str(match.get("time","").split()[0]),"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+              date_text=str(match.get("date","")).strip()
+              time_text=str(match.get("time","")).strip().upper()
+              # Parse the full scheduled time, including AM/PM. Do not truncate
+              # at the first whitespace: doing so incorrectly interpreted e.g.
+              # "1:45 PM IST" as 01:45 instead of 13:45.
+              time_text=time_text.replace(" IST","").replace(" UTC","").strip()
+              kickoff=None
+              for fmt in ("%Y-%m-%d %I:%M %p","%Y-%m-%d %H:%M"):
+                  try:
+                      kickoff=datetime.strptime(date_text+" "+time_text,fmt).replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+                      break
+                  except ValueError:
+                      pass
+              if kickoff is None:
+                  raise ValueError("Unsupported fixture date/time format: "+date_text+" "+time_text)
               now=datetime.now(ZoneInfo("Asia/Kolkata"))
-              # Mandatory activation begins exactly one hour before kickoff and
+              # Mandatory activation begins one hour before local kickoff and
               # continues through the post-kickoff XI verification window.
               watch_start=kickoff-timedelta(hours=1)
               active=watch_start <= now <= kickoff+timedelta(hours=5)
-              # Run the squad/report preview on quarter-hour boundaries only
-              # during the pre-match hour, until official XI is confirmed.
+              # Pre-match preview cadence remains quarter-hourly while watcher
+              # is active before kickoff and official XI is still unconfirmed.
               pre_match=watch_start <= now < kickoff and now.minute % 15 == 0
-          except Exception:
+          except Exception as exc:
               active=False
               pre_match=False
+              print("Could not parse fixture kickoff; watcher safely disabled: "+str(exc))
           print("XI watcher activation boundary="+str(watch_start if 'watch_start' in locals() else "unavailable"))
           print("XI watch window active="+str(active)+"; pre-match preview window active="+str(pre_match))
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
