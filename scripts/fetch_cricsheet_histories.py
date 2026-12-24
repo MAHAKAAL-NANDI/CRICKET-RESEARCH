@@ -542,9 +542,15 @@ def main():
             required=int(player.get("history_required_records",10))
             if name and len(unique_keys) < required:
                 players_to_resolve.append(player)
+    # Prefetch sourced archive history for the complete published squads while
+    # XI is pending. Report readiness remains gated; after the official XI is
+    # confirmed, fetch_match_squads.py keeps only the verified 22 members.
+    squad_cap = max(22, min(int(os.getenv("CRICSHEET_PREFETCH_MAX_PLAYERS", "30")), 44))
+    if len(players_to_resolve) > squad_cap:
+        print("Full-squad history prefetch capped safely at " + str(squad_cap) + " player records.")
+        players_to_resolve = players_to_resolve[:squad_cap]
     if not xi_verified:
-        print("Official XI is not confirmed; skipping player-history updates for published squad names. " + xi_reason)
-        players_to_resolve = []
+        print("Official XI pending; prefetching Cricsheet archive histories for published squad members. Final report remains blocked. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)

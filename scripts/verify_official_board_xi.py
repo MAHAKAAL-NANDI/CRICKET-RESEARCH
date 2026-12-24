@@ -77,6 +77,107 @@ def visible_name_match(visible_text, player_name):
     return re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", text) is not None
 
 
+class RenderedBoardXIParser(HTMLParser):
+    """Extract XI names from rendered HTML team panels, not page-wide name mentions."""
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = {"tag": "root", "attrs": {}, "children": [], "text": []}
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = {"tag": tag, "attrs": dict(attrs), "children": [], "text": []}
+        self.stack[-1]["children"].append(node)
+        if tag not in self.VOID:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, 0, -1):
+            if self.stack[index]["tag"] == tag:
+                del self.stack[index:]
+                return
+
+    def handle_data(self, data):
+        if self.stack:
+            self.stack[-1]["text"].append(data)
+
+    @staticmethod
+    def node_text(node):
+        parts = list(node.get("text") or [])
+        for child in node.get("children") or []:
+            parts.append(RenderedBoardXIParser.node_text(child))
+        return " ".join(" ".join(parts).split())
+
+    @staticmethod
+    def classes(node):
+        return set(str((node.get("attrs") or {}).get("class") or "").casefold().split())
+
+    def walk(self, node):
+        yield node
+        for child in node.get("children") or []:
+            yield from self.walk(child)
+
+    def names_in_panel(self, panel):
+        names = []
+        for node in self.walk(panel):
+            classes = self.classes(node)
+            tag = node.get("tag")
+            href = str((node.get("attrs") or {}).get("href") or "").casefold()
+            name_class = bool(classes & {
+                "player-name", "playername", "player_name", "xi-player",
+                "lineup-player", "squad-player-name", "playing-xi-player",
+            })
+            player_link = tag == "a" and ("/player" in href or "/players/" in href or "player" in classes)
+            if not (name_class or player_link):
+                continue
+            name = self.node_text(node)
+            name = re.sub(r"\s*\((?:c|vc|wk|captain|wicketkeeper)\)", "", name, flags=re.I).strip()
+            if name and name not in names:
+                names.append(name)
+        return names
+
+    def extract_team_xi(self, expected_teams):
+        output = {team: [] for team in expected_teams}
+        xi_classes = {
+            "playing-xi", "playingxi", "playing-11", "playing11", "xi-list",
+            "playing-xi-list", "lineup", "team-lineup", "starting-xi",
+        }
+        for node in self.walk(self.root):
+            classes = self.classes(node)
+            text = self.node_text(node)
+            explicit_container = bool(classes & xi_classes)
+            explicit_heading = re.search(
+                r"\b(?:playing\s*(?:xi|11)|starting\s*(?:xi|11)|confirmed\s*(?:xi|11))\b",
+                text, re.I,
+            )
+            if not explicit_container and not (explicit_heading and any("team" in token for token in classes)):
+                continue
+            names = self.names_in_panel(node)
+            if len(names) != 11:
+                continue
+            for team in expected_teams:
+                if visible_name_match(text, team) and not output[team]:
+                    output[team] = names
+        return output
+
+
+def extract_rendered_board_xi(page, expected_teams):
+    parser = RenderedBoardXIParser()
+    parser.feed(page)
+    teams = parser.extract_team_xi(expected_teams)
+    if any(len(teams.get(team) or []) != 11 for team in expected_teams):
+        return None
+    if any(len({norm(name) for name in teams[team]}) != 11 for team in expected_teams):
+        return None
+    return teams
+
+
 def page_confirms_playing_xi(visible_text, team_names):
     """Require an explicit XI heading and both fixture teams on the official page."""
     text = str(visible_text or "")
@@ -240,6 +341,24 @@ def discover_icc_official_xi(match, data, fetcher=fetch_official_page):
     }
 
 
+def fixture_board_candidate(match, candidate=None):
+    """Resolve an approved BCCI scorecard URL bound to the active fixture."""
+    key = "|".join(str(match.get(field) or "") for field in ("team_1", "team_2", "date"))
+    candidate = dict(candidate or {})
+    if candidate.get("target_match_key") == key and candidate.get("source"):
+        return candidate
+    source = str(match.get("bcci_match_url") or match.get("board_scorecard_url") or "").strip()
+    if not source or not valid_official_url(source):
+        return None
+    host = (urlparse(source).hostname or "").casefold()
+    if host != "bcci.tv" and not host.endswith(".bcci.tv"):
+        return None
+    return {
+        "target_match_key": key, "source": source,
+        "source_type": "official_live_scorecard", "announced_at": None, "teams": {},
+    }
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -272,15 +391,19 @@ def main():
         print("ICC official match-centre XI discovery unavailable: " + str(exc), file=sys.stderr)
 
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-    candidate = data.get("official_playing_xi_candidate") or {}
-    if candidate.get("target_match_key") != key:
-        print("No ICC/board XI candidate bound to the active fixture; no changes.")
+    candidate = fixture_board_candidate(match, data.get("official_playing_xi_candidate"))
+    if not candidate or candidate.get("target_match_key") != key:
+        print("No approved fixture-bound official board scorecard URL is configured; XI remains unconfirmed.")
         return 0
     source = candidate.get("source") or candidate.get("source_url")
     announced_at = candidate.get("announced_at")
+    source_type = str(candidate.get("source_type") or "")
     teams = candidate.get("teams") or {}
-    if not valid_official_url(source) or not valid_timestamp(announced_at):
-        print("Official-page candidate lacks an approved HTTPS board domain or explicit timezone-aware announcement timestamp; XI remains unconfirmed.")
+    if not valid_official_url(source) or (announced_at and not valid_timestamp(announced_at)):
+        print("Official-page candidate lacks an approved HTTPS board domain or a valid explicit announcement timestamp; XI remains unconfirmed.")
+        return 0
+    if not announced_at and source_type not in {"official_live_scorecard", "live_scorecard"}:
+        print("XI candidate has no explicit announcement time and is not an official live scorecard; XI remains unconfirmed.")
         return 0
     expected = (str(match.get("team_1") or ""), str(match.get("team_2") or ""))
     for team in expected:
@@ -309,17 +432,53 @@ def main():
     if not page_confirms_playing_xi(text, expected):
         print("Official page does not visibly identify a Playing XI for both target teams; XI remains unconfirmed.")
         return 0
-    absent = [name for team in expected for name in teams[team] if not visible_name_match(text, name)]
-    if absent:
-        print("Official page did not visibly verify all 22 candidate names; XI remains unconfirmed. Missing names: " + ", ".join(absent[:8]))
+    extracted = extract_rendered_board_xi(page, expected)
+    if not extracted:
+        print("Official page contains no unambiguous rendered team-panel XI of exactly 11 players per side; XI remains unconfirmed.")
         return 0
+
+    try:
+        from scripts.player_name_aliases import canonical_player_name
+    except ImportError:
+        from player_name_aliases import canonical_player_name
+    roster_lookup = {}
+    for roster_team in data.get("teams") or []:
+        roster_name = str(roster_team.get("name") or "")
+        roster_lookup[roster_name] = {}
+        for player in roster_team.get("players") or []:
+            roster_player_name = str(player.get("name") or "").strip()
+            canonical = canonical_player_name(roster_player_name)
+            if canonical:
+                roster_lookup[roster_name].setdefault(canonical, []).append(roster_player_name)
+
+    confirmed = {}
+    for team in expected:
+        resolved = []
+        for page_name in extracted[team]:
+            canonical = canonical_player_name(page_name)
+            candidates = roster_lookup.get(team, {}).get(canonical, [])
+            if len(candidates) != 1:
+                print("Rendered board XI player did not uniquely match the published squad for " + team + ": " + page_name)
+                return 0
+            resolved.append(candidates[0])
+        if len(resolved) != 11 or len({canonical_player_name(name) for name in resolved}) != 11:
+            print("Rendered board XI failed exact roster uniqueness for " + team + "; XI remains unconfirmed.")
+            return 0
+        supplied = [str(name).strip() for name in teams.get(team) or [] if str(name).strip()]
+        if supplied and {canonical_player_name(name) for name in supplied} != {canonical_player_name(name) for name in resolved}:
+            print("Configured XI candidate disagrees with rendered board XI for " + team + "; XI remains unconfirmed.")
+            return 0
+        confirmed[team] = resolved
+
     data["official_playing_xi"] = {
         "status": "confirmed",
         "target_match_key": key,
-        "source": source,
+        "source": final_url,
+        "source_type": source_type or "official_live_scorecard",
         "announced_at": announced_at,
-        "teams": {team: list(teams[team]) for team in expected},
-        "verification_method": "Fetched approved official ICC/board webpage; all 22 names matched visible page text.",
+        "observed_at": datetime.now(timezone.utc).isoformat(),
+        "teams": confirmed,
+        "verification_method": "Rendered official board team panels; explicit XI section, exactly 11 names per side, roster-canonical matching and optional candidate cross-check.",
         "verified_at": datetime.now(timezone.utc).isoformat(),
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

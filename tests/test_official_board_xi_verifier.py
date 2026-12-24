@@ -105,5 +105,43 @@ class OfficialBoardVerifierTests(unittest.TestCase):
                  "icc_match_url": "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"}
         self.assertIsNone(verifier.discover_icc_official_xi(match, data, fetcher=lambda url: (page, url)))
 
+    def test_extracts_rendered_team_panel_xi_without_candidate_player_arrays(self):
+        teams = {
+            "India": [f"India Player {i}" for i in range(1, 12)],
+            "Sri Lanka": [f"Sri Lanka Player {i}" for i in range(1, 12)],
+        }
+        def panel(team, names):
+            players = "".join(
+                f'<a class="player-name" href="/players/{i}">{name}</a>'
+                for i, name in enumerate(names, 1)
+            )
+            return f'<section class="team-panel playing-xi"><h3 class="team-name">{team}</h3><label>Playing XI</label>{players}</section>'
+        page = panel("India", teams["India"]) + panel("Sri Lanka", teams["Sri Lanka"])
+        self.assertEqual(verifier.extract_rendered_board_xi(page, ["India", "Sri Lanka"]), teams)
+
+    def test_rejects_rendered_board_panel_with_only_ten_names(self):
+        page = '<section class="team-panel playing-xi"><h3>India</h3><label>Playing XI</label>' + "".join(
+            f'<a class="player-name" href="/players/{i}">Player {i}</a>' for i in range(1, 11)
+        ) + '</section>'
+        self.assertIsNone(verifier.extract_rendered_board_xi(page, ["India", "Sri Lanka"]))
+
+    def test_discovers_bcci_fixture_scorecard_when_candidate_arrays_are_absent(self):
+        match = {
+            "team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-24",
+            "bcci_match_url": "https://www.bcci.tv/matches/abc/match-details",
+        }
+        candidate = verifier.fixture_board_candidate(match)
+        self.assertEqual(candidate["target_match_key"], "India|Sri Lanka|2026-12-24")
+        self.assertEqual(candidate["source"], match["bcci_match_url"])
+        self.assertEqual(candidate["source_type"], "official_live_scorecard")
+        self.assertEqual(candidate["teams"], {})
+
+    def test_rejects_non_bcci_automatic_fixture_scorecard(self):
+        match = {
+            "team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-24",
+            "bcci_match_url": "https://www.cricbuzz.com/scorecard",
+        }
+        self.assertIsNone(verifier.fixture_board_candidate(match))
+
 if __name__ == "__main__":
     unittest.main()
