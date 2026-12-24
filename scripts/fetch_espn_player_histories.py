@@ -19,15 +19,15 @@ DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SOURCE_LABEL = "ESPNcricinfo player match-history and scorecard links"
 PROFILE_IDS = {
-    "rileykingsell": "1451790",
-    "brycejackson": "1337529",
-    "fergusoneill": "1304286",
-    "coreyrocchiccioli": "1205981",
-    "jakescott": "1512023",
-    "lachlanhearne": "1170468",
-    "callumvidler": "1357426",
-    "olipatterson": "1451793",
-    "thomasbalkin": "1356604",
+    "rileykingsell": ("1451790", "riley-kingsell"),
+    "brycejackson": ("1337529", "bryce-jackson"),
+    "fergusoneill": ("1304286", "fergus-o-neill"),
+    "coreyrocchiccioli": ("1205981", "corey-rocchiccioli"),
+    "jakescott": ("1512023", "jake-scott"),
+    "lachlanhearne": ("1170468", "lachlan-hearne"),
+    "callumvidler": ("1357426", "callum-vidler"),
+    "olipatterson": ("1451793", "oli-patterson"),
+    "thomasbalkin": ("1356604", "thomas-balkin"),
 }
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
@@ -59,18 +59,15 @@ class MatchTableParser(HTMLParser):
         elif tag in {"td", "th"} and self.row is not None:
             self.cell = {"text": [], "href": ""}
         elif tag == "a" and self.cell is not None:
-            self.anchor = attrs.get("href") or ""
+            self.cell["href"] = self.cell.get("href") or (attrs.get("href") or "")
 
     def handle_data(self, data):
         if self.cell is not None and data.strip():
             self.cell["text"].append(data.strip())
 
     def handle_endtag(self, tag):
-        if tag == "a":
-            self.anchor = None
-        elif tag in {"td", "th"} and self.cell is not None and self.row is not None:
+        if tag in {"td", "th"} and self.cell is not None and self.row is not None:
             self.cell["value"] = " ".join(self.cell.pop("text"))
-            self.cell["href"] = self.anchor or self.cell.get("href", "")
             self.row.append(self.cell)
             self.cell = None
         elif tag == "tr" and self.row is not None and self.table is not None:
@@ -167,6 +164,12 @@ def to_record(row, target_date, player_name, player_id):
         return None
     raw_format = " ".join(str(row.get("format") or "").upper().split())
     fmt = FORMAT_ALIASES.get(raw_format)
+    if not fmt and raw_format.startswith("TEST"):
+        fmt = "TEST"
+    if not fmt and raw_format.startswith("YTEST"):
+        fmt = "TEST"
+    if not fmt and raw_format.startswith("YODI"):
+        fmt = "ODI"
     if not fmt:
         return None
 
@@ -191,7 +194,7 @@ def to_record(row, target_date, player_name, player_id):
         "source": url,
         "source_name": SOURCE_LABEL,
         "match_id": "espn_scorecard:" + match.group(1),
-        "player_profile": f"https://www.cricinfo.com/cricketers/{player_name.lower().replace(' ', '-')}-{player_id}/matches",
+        "player_profile": f"https://www.cricinfo.com/ci/content/player/{player_id}.html",
         "batting": batting,
         "bowling": bowling,
         "sources": [url],
@@ -200,7 +203,7 @@ def to_record(row, target_date, player_name, player_id):
 
 def record_key(record):
     return (str(record.get("date") or ""), norm(record.get("opponent")),
-            str(record.get("format") or "").upper(), str(record.get("match_id") or ""))
+            str(record.get("format") or "").upper())
 
 
 def main():
@@ -218,11 +221,12 @@ def main():
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             name = str(player.get("name") or "").strip()
-            player_id = PROFILE_IDS.get(norm(name))
+            profile = PROFILE_IDS.get(norm(name))
             existing = player.get("recent_matches") or []
-            if not name or not player_id or len(existing) >= 10:
+            if not name or not profile or len(existing) >= 10:
                 continue
-            profile_url = f"https://www.cricinfo.com/cricketers/{name.lower().replace(' ', '-')}-{player_id}/matches"
+            player_id, slug = profile
+            profile_url = f"https://www.cricinfo.com/cricketers/{slug}-{player_id}/matches"
             try:
                 rows = rows_from_html(fetch(profile_url))
             except Exception as exc:
