@@ -17,6 +17,7 @@ on:
       - tests/test_research_dedup.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
+      - scripts/fetch_match_squads.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
