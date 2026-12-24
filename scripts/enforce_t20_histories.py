@@ -2,6 +2,7 @@
 """Normalize T20/T20I histories only for players in the exact confirmed XI."""
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 P = Path("data/research.json")
@@ -42,13 +43,15 @@ def confirmed_xi_names(data):
 
 
 def clear_history(player):
-    """Remove all pre-XI history rows and coverage metadata from a squad member."""
+    """Suppress squad histories until official XI is confirmed, with explicit audit metadata."""
     player["recent_matches"] = []
-    for field in (
-        "history_target_records", "history_required_records", "history_verified_records",
-        "history_status", "history_checked_at", "history_sources_checked", "history_coverage_note",
-    ):
-        player.pop(field, None)
+    player["history_target_records"] = 10
+    player["history_required_records"] = 10
+    player["history_verified_records"] = 0
+    player["history_status"] = "pending_official_xi"
+    player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+    player["history_sources_checked"] = ["Deferred until official XI is confirmed"]
+    player.pop("history_coverage_note", None)
 
 
 def normalize_histories(data, mark=False, checked=None):
