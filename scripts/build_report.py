@@ -260,7 +260,10 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
+                if p.get("history_status") == "pending_official_xi":
+                    history_rows = []
+                else:
+                    history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
                 matches = unique_recent_matches(history_rows)[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
