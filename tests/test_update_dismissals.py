@@ -98,6 +98,18 @@ class DismissalTests(unittest.TestCase):
         apply_dismissals(self.research, scorecard)
         self.assertEqual(self.research["live_state"]["dismissed_players"], ["Alpha"])
 
+    def test_live_provider_snapshot_never_restores_prior_dismissal(self):
+        self.research["live_state"]["dismissed_players"] = ["Beta"]
+        scorecard = {"match_status": "live", "teams": [
+            {"name": "A", "players": [
+                {"name": "Alpha", "status": "out"},
+                {"name": "Beta", "status": "not_out"}
+            ]},
+            {"name": "B", "players": [{"name": "Gamma", "status": "not_out"}]}
+        ]}
+        self.assertEqual(apply_dismissals(self.research, scorecard, preserve_existing=True), ["Alpha"])
+        self.assertEqual(self.research["live_state"]["dismissed_players"], ["Alpha", "Beta"])
+
     def test_empty_scorecard_does_not_clear_existing_dismissals(self):
         self.research["live_state"]["dismissed_players"] = ["Beta"]
         with self.assertRaises(ValueError):
