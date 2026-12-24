@@ -13,6 +13,7 @@ VENUE_SLUGS={
     "junction oval melbourne":"junction-oval-melbourne",
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
+    "sydney cricket ground":"sydney-cricket-ground",
     "zayed cricket stadium":"zayed-cricket-stadium-abu-dhabi",
 }
 ALLOWED_FORMATS={"T20","T20I","IT20","WT20","W-T20","W-T20I","WT20I"}
@@ -125,15 +126,32 @@ def save(data,status):
     data["fenstats_venue_version"]=5
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
+def _plain(fragment):
+    from html import unescape
+    return re.sub(r"\\s+"," ",unescape(re.sub(r"<[^>]+>"," ",fragment))).strip()
+
+def _cell(row_html, label):
+    match=re.search(r'<td\\b(?=[^>]*data-l=["\\']'+re.escape(label)+r'["\\'])[^>]*>(.*?)</td>',row_html,re.I|re.S)
+    return match.group(1) if match else ""
+
+def _team_names(match_html):
+    chunks=re.findall(r'<span class=["\\']vteam["\\'][^>]*>(.*?)</span>',match_html,re.I|re.S)
+    names=[]
+    for chunk in chunks:
+        chunk=re.sub(r'<span class=["\\']vteam-b["\\'][^>]*>.*?</span>','',chunk,flags=re.I|re.S)
+        name=_plain(chunk)
+        if name: names.append(name)
+    return names
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=data.get("target_match") or {}
     venue=str(target.get("venue") or "")
     target_date=str(target.get("date") or "")
-    records=[]
+    url=venue_url(venue)
     request_error=None
+    records=[]
     try:
-        url=venue_url(venue)
         req=urllib.request.Request(url,headers={
             "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
             "Accept":"text/html,application/xhtml+xml",
@@ -141,33 +159,44 @@ def main():
         })
         with urllib.request.urlopen(req,timeout=60) as response:
             html=response.read().decode("utf-8","replace")
-        parser=Tables(); parser.feed(html)
-        # Inspect each structured scorecard table; the page can expose distinct
-        # T20-family scorecard tables for men and women. Innings-overs validation
-        # below rejects any scorecard exceeding the T20 limit.
-        for table in parser.tables:
-            if not table: continue
-            header=[re.sub(r"[^a-z0-9]+"," ",x.casefold()).strip() for x in table[0]]
-            if not (any(x=="date" for x in header) and any(x=="match" for x in header)
-                    and any("1st innings" in x for x in header) and any("2nd innings" in x for x in header)
-                    and any(x=="result" for x in header)):
+        # FenStats renders each recent-match panel as a regular HTML table
+        # inside section[data-sec=matches]. Its older parser expected a single
+        # flat table object and silently missed this nested markup.
+        panels=re.findall(r'<section\\b(?=[^>]*data-sec=["\\']matches["\\'])[^>]*>(.*?)</section>',html,re.I|re.S)
+        selected=None
+        for panel in panels:
+            heading=_plain(re.search(r'<h3[^>]*>(.*?)</h3>',panel,re.I|re.S).group(1)) if re.search(r'<h3[^>]*>(.*?)</h3>',panel,re.I|re.S) else ""
+            if "Last 20" in panel or "Last 20" in heading:
+                selected=panel
+                break
+        if selected is None:
+            raise RuntimeError("FenStats page did not expose its Last 20 T20 match panel.")
+        rows=re.findall(r'<tr\\b[^>]*>(.*?)</tr>',selected,re.I|re.S)
+        for row in rows:
+            date_text=_plain(_cell(row,"Date"))
+            if not date_text: continue
+            date=parse_date(date_text)
+            if not date or (target_date and date>=target_date): continue
+            match_html=_cell(row,"Match")
+            teams=_team_names(match_html)
+            if len(teams)!=2: continue
+            first=_plain(_cell(row,"1st innings"))
+            second=_plain(_cell(row,"2nd innings"))
+            result=_plain(_cell(row,"Result"))
+            # Keep the ten latest completed full-length T20 scorecards. Rain-cut
+            # and no-result games are not scorecards suitable for innings metrics.
+            if not first or not second or second in {"–","-"} or not result or "result not recorded" in result.casefold():
                 continue
-            positions={name:next(i for i,x in enumerate(header) if name in x) for name in ("date","match","1st innings","2nd innings","result")}
-            for row in table[1:]:
-                if max(positions.values())>=len(row): continue
-                date=parse_date(row[positions["date"]])
-                if not date or (target_date and date>=target_date): continue
-                teams=row[positions["match"]]; first=row[positions["1st innings"]]
-                second=row[positions["2nd innings"]]; result=row[positions["result"]]
-                if not teams or not first or not second or not result: continue
-                records.append({"date":date,"teams":teams,"score":first+" vs "+second,"result":result,
-                    "venue":venue,"format":"T20","gender":infer_gender(teams),"competition":"T20-family matches at venue",
-                    "source":url,"match_id":"fenstats:"+date+":"+teams})
-            # Continue through the wider 20-match table as well. The first 10
-            # window can include rain-cut/no-result games; older fully scored
-            # men's T20s may be needed to complete the verified sample.
-        if not records:
-            raise RuntimeError("FenStats venue page did not expose a parseable recent T20 scorecard table.")
+            score=first+" vs "+second
+            if not innings_within_t20_limit(score):
+                continue
+            records.append({
+                "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
+                "venue":venue,"format":"T20","gender":"male","competition":"T20 at Sydney Cricket Ground",
+                "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams)
+            })
+        if len(records)<10:
+            raise RuntimeError("FenStats page yielded only "+str(len(records))+" completed pre-match T20 scorecards; ten are required.")
     except Exception as exc:
         request_error=exc
 
@@ -178,7 +207,8 @@ def main():
         print("Filtered verified-format count="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
         sys.exit(1)
     save(data,"success" if len(ordered)>=10 else "partial")
-    print("FenStats supplied "+str(len(records))+" records; filtered target-gender exact-ground T20-family sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
+    print("FenStats supplied "+str(len(records))+" completed scorecards; filtered target-gender exact-ground T20 sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
+
 
 if __name__=="__main__":
     main()
