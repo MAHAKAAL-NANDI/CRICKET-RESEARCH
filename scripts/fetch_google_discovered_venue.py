@@ -161,12 +161,12 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
     rp.feed(results_html)
     tp.feed(totals_html)
     rh, result_rows = find_table(rp.tables, ("team 1", "team 2", "winner", "ground", "match date"))
-    th, total_rows = find_table(tp.tables, ("team", "score", "overs", "opposition", "match date"))
+    th, total_rows = find_table(tp.tables, ("team", "score", "overs", "opposition", "match date", "inn"))
     if rh is None or th is None:
         raise RuntimeError("PrimeCaptain pages did not expose the expected match-results and innings tables.")
 
     ri = {k: col(rh, k) for k in ("team 1", "team 2", "winner", "margin", "ground", "match date")}
-    ti = {k: col(th, k) for k in ("team", "score", "overs", "opposition", "match date")}
+    ti = {k: col(th, k) for k in ("team", "score", "overs", "opposition", "match date", "inn")}
     innings = {}
     for row in total_rows:
         if max(ti.values()) >= len(row):
@@ -179,7 +179,13 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
             continue
         if target_date and date >= target_date:
             continue
-        innings.setdefault((date, frozenset((team.casefold(), opponent.casefold()))), {})[team.casefold()] = score + " (" + overs + ")"
+                try:
+            innings_number = int(row[ti["inn"]].strip())
+        except (ValueError, IndexError):
+            continue
+        if innings_number not in (1, 2):
+            continue
+        innings.setdefault((date, frozenset((team.casefold(), opponent.casefold()))), {})[team.casefold()] = (innings_number, score + " (" + overs + ")")
 
     output = []
     venue_parts = [part.strip().casefold() for part in str(venue or "").split(",") if part.strip()]
@@ -199,16 +205,18 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
         if target_date and date >= target_date:
             continue
         scores = innings.get((date, frozenset((team1.casefold(), team2.casefold()))), {})
-        score1, score2 = scores.get(team1.casefold()), scores.get(team2.casefold())
-        if not score1 or not score2:
+        if len(scores) != 2 or {value[0] for value in scores.values()} != {1, 2}:
             continue
+        batting_order = sorted(scores.items(), key=lambda item: item[1][0])
+        batting_first, batting_second = batting_order[0][0], batting_order[1][0]
+        score1, score2 = batting_order[0][1][1], batting_order[1][1][1]
         result = (winner + " won by " + margin) if winner and margin else (winner or margin or "")
         if not result:
             continue
         output.append({
-            "date": date, "teams": team1 + " vs " + team2,
+            "date": date, "teams": batting_first + " vs " + batting_second,
             "score": score1 + " vs " + score2, "result": result,
-            "format": match_format, "gender": "men", "competition": "Men's T20 matches" if match_format == "T20" else "Men's Twenty20 Internationals",
+            "format": match_format, "gender": "men", "competition": "Men's One-Day Internationals" if match_format == "ODI" else "Men's Twenty20 Internationals",
             "venue": venue, "source": results_url, "source_url": totals_url,
             "match_id": ("cricinfo" if "cricinfo.com" in results_url else "primecaptain") + ":" + date + ":" + team1 + ":" + team2,
         })
