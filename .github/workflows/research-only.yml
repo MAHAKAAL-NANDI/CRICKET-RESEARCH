@@ -18,6 +18,7 @@ on:
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
+      - scripts/load_fixture_json.py
       - tests/test_fenstats_venue.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
