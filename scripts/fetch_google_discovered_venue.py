@@ -165,6 +165,7 @@ def venue_slug(venue):
     aliases = {
         "niranjan shah stadium": "ind-niranjan-shah-stadium-rajkot",
         "saurashtra cricket association stadium": "ind-niranjan-shah-stadium-rajkot",
+        "barabati stadium": "ind-barabati-stadium-cuttack",
         "sharjah cricket stadium": "uae-sharjah-cricket-stadium-sharjah",
     }
     return aliases.get(base, re.sub(r"[^a-z0-9]+", "-", base).strip("-"))
