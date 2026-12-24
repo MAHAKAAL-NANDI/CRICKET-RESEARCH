@@ -9,13 +9,16 @@ permissions:
   contents: write
 
 jobs:
-  report:
-    strategy:
-      fail-fast: false
-      matrix:
-        slot: ["1", "2"]
-    if: (matrix.slot == '1' && contains(toJSON(github.event.commits), 'data/fixture.json')) || (matrix.slot == '2' && contains(toJSON(github.event.commits), 'data/match2/fixture.json'))
+  report-slot-1:
+    if: contains(toJSON(github.event.commits), 'data/fixture.json')
     uses: ./.github/workflows/build-report.yml
     with:
-      slot: ${{ matrix.slot }}
+      slot: "1"
+    secrets: inherit
+
+  report-slot-2:
+    if: contains(toJSON(github.event.commits), 'data/match2/fixture.json')
+    uses: ./.github/workflows/build-report.yml
+    with:
+      slot: "2"
     secrets: inherit
