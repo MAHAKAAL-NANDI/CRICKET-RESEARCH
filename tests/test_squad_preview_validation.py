@@ -109,7 +109,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
 
     def test_rejects_duplicate_history_match_ids(self):
         data = self.sample()
-        data["teams"][0]["players"][4]["recent_matches"][0]["match_id"] = data["teams"][0]["players"][3]["recent_matches"][0]["match_id"]
+        player = data["teams"][0]["players"][4]
+        duplicate = dict(player["recent_matches"][0])
+        duplicate["date"] = "2026-10-01"
+        player["recent_matches"].append(duplicate)
+        player["history_verified_records"] = 2
         with self.assertRaises(SystemExit):
             self.validate(data)
 
