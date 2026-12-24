@@ -81,5 +81,6 @@
     }
   },
   "squad_snapshot_as_of": "2026-12-25",
-  "venue_source_refresh_as_of": "2026-12-25"
+  "venue_source_refresh_as_of": "2026-12-25",
+  "research_pipeline_revision": "1c766a01c1dc0d069ac3688656371e7f68ff6709"
 }
