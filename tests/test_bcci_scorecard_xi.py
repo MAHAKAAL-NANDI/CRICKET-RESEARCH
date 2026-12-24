@@ -28,6 +28,23 @@ class BCCIScorecardXITests(unittest.TestCase):
     def setUp(self):
         self.match={"team_1":"India","team_2":"Sri Lanka","date":"2026-12-24",
                     "bcci_match_url":"https://www.bcci.tv/matches/0a730b9a-7b9e-4b07-a4d8-8a1986606856/More"}
+    def test_numeric_bcci_route_resolves_canonical_uuid_from_page_metadata(self):
+        canonical = "https://www.bcci.tv/matches/0a730b9a-7b9e-4b07-a4d8-8a1986606856/More"
+        html = b'<html><head><link rel="canonical" href="' + canonical.encode() + b'"></head></html>'
+        class Response:
+            status = 200
+            def geturl(self):
+                return "https://www.bcci.tv/matches/237266/More"
+            def read(self):
+                return html
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+        with patch("scripts.bcci_scorecard_xi.urllib.request.urlopen", return_value=Response()):
+            gid = _scorecard_gid("https://www.bcci.tv/matches/237266/More", lambda url: (fixture_payload(), url))
+        self.assertEqual(gid, "0a730b9a-7b9e-4b07-a4d8-8a1986606856")
+
     def test_scorecard_combines_batting_and_did_not_bat_to_exact_eleven(self):
         result=parse_scorecard_xi(fixture_payload(),self.match)
         self.assertIsNotNone(result)
