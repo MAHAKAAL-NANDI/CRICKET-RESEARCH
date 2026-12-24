@@ -70,7 +70,7 @@ jobs:
         env:
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
-          python scripts/verify_official_board_xi.py || true
+          python scripts/verify_official_board_xi.py
           python - <<'PY'
           import json, os
           from pathlib import Path
