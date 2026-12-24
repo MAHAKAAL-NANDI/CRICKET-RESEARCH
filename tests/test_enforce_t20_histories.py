@@ -1,5 +1,5 @@
 import unittest
-from enforce_t20_histories import normalize_histories, target_gender
+from enforce_t20_histories import normalize_histories, target_gender\nfrom validate_research_ready import fixture_gender
 
 
 class T20HistoryGenderTests(unittest.TestCase):
