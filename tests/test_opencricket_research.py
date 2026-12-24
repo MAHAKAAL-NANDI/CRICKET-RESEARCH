@@ -37,6 +37,10 @@ class OpenCricketSharedResearchTests(unittest.TestCase):
         ]
         self.assertIsNone(research.exact_entity_id(rows, "India", "team"))
 
+    def test_venue_resolution_uses_exact_city_when_api_name_has_city_suffix(self):
+        rows = [{"type": "venue", "id": "venue1", "name": "Barabati Stadium, Cuttack", "city": "Cuttack"}]
+        self.assertEqual(research.exact_entity_id(rows, "Barabati Stadium", "venue", "Cuttack"), "venue1")
+
     def test_starter_api_populates_all_shared_match_panels(self):
         team1_id, team2_id, venue_id = "team_cs_india", "team_cs_sri-lanka", "venue_cs_barabati"
         india_rows = [
