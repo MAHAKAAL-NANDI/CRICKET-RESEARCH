@@ -98,15 +98,20 @@ def main():
             old.setdefault("bowling", {})
             old.setdefault("recent_matches", [])
             old.setdefault("history_required_records", 10)
-            if xi_confirmed:
-                if old.get("history_status") == "pending_official_xi":
-                    for field in ("history_status", "history_checked_at", "history_sources_checked", "history_verified_records"):
-                        old.pop(field, None)
-            elif not old.get("recent_matches") and not old.get("history_status"):
+            if xi_confirmed and old.get("history_status") == "pending_official_xi":
+                # Rows retained during the squad preview were not validated for
+                # this XI. Clear them so post-XI collectors rebuild verified history.
+                old["recent_matches"] = []
+                old["batting"] = {}
+                old["bowling"] = {}
+                for field in ("history_status", "history_checked_at", "history_sources_checked",
+                              "history_verified_records", "history_deferred_record_count"):
+                    old.pop(field, None)
+            elif not xi_confirmed and not old.get("history_status"):
                 old["history_status"] = "pending_official_xi"
                 old["history_checked_at"] = checked
                 old["history_sources_checked"] = ["Deferred until official XI is confirmed"]
-                old["history_verified_records"] = 0
+                old["history_deferred_record_count"] = len(old.get("recent_matches") or [])
             players.append(old)
         output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_checked_at": checked})
 
