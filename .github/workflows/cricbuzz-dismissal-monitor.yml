@@ -35,7 +35,7 @@ jobs:
       newly_out: ${{ steps.poll.outputs.newly_out }}
       snapshot_changed: ${{ steps.poll.outputs.snapshot_changed }}
       cleaned: ${{ steps.cleanup.outputs.cleaned }}
-      xi_newly_confirmed: ${{ steps.xi_state.outputs.newly_confirmed == 'false' && steps.xi.outputs.confirmed == 'true' }}
+      xi_newly_confirmed: ${{ steps.xi_state.outputs.previously_confirmed == 'false' && steps.xi.outputs.confirmed == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
