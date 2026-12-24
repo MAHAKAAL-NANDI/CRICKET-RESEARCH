@@ -89,6 +89,22 @@ def page_confirms_playing_xi(visible_text, team_names):
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
+
+    # Prefer the fixture-bound Cricket Australia live scorecard API. Unlike
+    # squad/news pages, it exposes the actual match participant roster after
+    # the toss, including team IDs and the twelfth-man flag.
+    try:
+        from cricket_australia_xi import discover_official_xi
+        ca_xi = discover_official_xi(match)
+        if ca_xi:
+            data["official_playing_xi"] = ca_xi
+            data.pop("official_playing_xi_candidate", None)
+            DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print("Cricket Australia official scorecard confirmed both 11-player XIs for this exact fixture.")
+            return 0
+        print("Cricket Australia scorecard has not exposed exactly 11 players per team yet; checking configured board candidate.")
+    except Exception as exc:
+        print("Cricket Australia XI discovery unavailable; checking configured board candidate: " + str(exc), file=sys.stderr)
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     candidate = data.get("official_playing_xi_candidate") or {}
     if candidate.get("target_match_key") != key:
