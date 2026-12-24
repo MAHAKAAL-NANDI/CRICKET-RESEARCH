@@ -271,10 +271,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "O Davies"
+          "cricsheet_canonical_name": "O Davies",
+          "history_verified_records": 10
         },
         {
           "name": "Jordan Silk",
@@ -508,10 +508,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "JC Silk"
+          "cricsheet_canonical_name": "JC Silk",
+          "history_verified_records": 10
         },
         {
           "name": "Steven Smith",
@@ -757,10 +757,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "SPD Smith"
+          "cricsheet_canonical_name": "SPD Smith",
+          "history_verified_records": 10
         },
         {
           "name": "Josh Philippe",
@@ -1002,10 +1002,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "JR Philippe"
+          "cricsheet_canonical_name": "JR Philippe",
+          "history_verified_records": 10
         },
         {
           "name": "Tim Seifert",
@@ -1251,10 +1251,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "TL Seifert"
+          "cricsheet_canonical_name": "TL Seifert",
+          "history_verified_records": 10
         },
         {
           "name": "Jack Edwards",
@@ -1537,10 +1537,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "H Kerr"
+          "cricsheet_canonical_name": "H Kerr",
+          "history_verified_records": 10
         },
         {
           "name": "Chris Jordan",
@@ -1806,10 +1806,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "CJ Jordan"
+          "cricsheet_canonical_name": "CJ Jordan",
+          "history_verified_records": 10
         },
         {
           "name": "Sean Abbott",
@@ -2071,10 +2071,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "SA Abbott"
+          "cricsheet_canonical_name": "SA Abbott",
+          "history_verified_records": 10
         },
         {
           "name": "Ben Dwarshuis",
@@ -2356,10 +2356,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "BJ Dwarshuis"
+          "cricsheet_canonical_name": "BJ Dwarshuis",
+          "history_verified_records": 10
         },
         {
           "name": "Fergus O Neill",
@@ -2511,10 +2511,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 5,
           "history_target_records": 10,
-          "history_verified_records": 5,
-          "cricsheet_canonical_name": "CJ Rocchiccioli"
+          "cricsheet_canonical_name": "CJ Rocchiccioli",
+          "history_verified_records": 5
         },
         {
           "name": "Riley Kingsell",
@@ -2531,8 +2531,8 @@
           ],
           "history_deferred_record_count": 0,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "R Kingsell"
+          "cricsheet_canonical_name": "R Kingsell",
+          "history_verified_records": 0
         },
         {
           "name": "Lachlan Shaw",
@@ -2824,10 +2824,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "JA Chohan"
+          "cricsheet_canonical_name": "JA Chohan",
+          "history_verified_records": 10
         },
         {
           "name": "Joel Davies",
@@ -3101,10 +3101,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "JD Davies"
+          "cricsheet_canonical_name": "JD Davies",
+          "history_verified_records": 10
         },
         {
           "name": "Bryce Jackson",
@@ -3121,12 +3121,12 @@
           ],
           "history_deferred_record_count": 0,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "cricsheet_canonical_name": "BA Jackson"
+          "cricsheet_canonical_name": "BA Jackson",
+          "history_verified_records": 0
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-24T20:17:15.522542+00:00"
+      "squad_checked_at": "2026-12-24T20:31:47.909312+00:00"
     },
     {
       "name": "Brisbane Heat",
@@ -3399,10 +3399,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "XC Bartlett"
+          "cricsheet_canonical_name": "XC Bartlett",
+          "history_verified_records": 10
         },
         {
           "name": "Max Bryant",
@@ -3648,10 +3648,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "M Bryant"
+          "cricsheet_canonical_name": "M Bryant",
+          "history_verified_records": 10
         },
         {
           "name": "Tom Curran",
@@ -3933,10 +3933,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "TK Curran"
+          "cricsheet_canonical_name": "TK Curran",
+          "history_verified_records": 10
         },
         {
           "name": "Lachlan Hearne",
@@ -3998,10 +3998,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 2,
           "history_target_records": 10,
-          "history_verified_records": 2,
-          "cricsheet_canonical_name": "LD Hearne"
+          "cricsheet_canonical_name": "LD Hearne",
+          "history_verified_records": 2
         },
         {
           "name": "Spencer Johnson",
@@ -4264,10 +4264,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "UT Khawaja"
+          "cricsheet_canonical_name": "UT Khawaja",
+          "history_verified_records": 10
         },
         {
           "name": "Matthew Kuhnemann",
@@ -4541,10 +4541,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "MP Kuhnemann"
+          "cricsheet_canonical_name": "MP Kuhnemann",
+          "history_verified_records": 10
         },
         {
           "name": "Nathan McSweeney",
@@ -4794,10 +4794,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "NA McSweeney"
+          "cricsheet_canonical_name": "NA McSweeney",
+          "history_verified_records": 10
         },
         {
           "name": "Michael Neser",
@@ -5071,10 +5071,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "MG Neser"
+          "cricsheet_canonical_name": "MG Neser",
+          "history_verified_records": 10
         },
         {
           "name": "Matt Renshaw",
@@ -5332,10 +5332,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "MT Renshaw"
+          "cricsheet_canonical_name": "MT Renshaw",
+          "history_verified_records": 10
         },
         {
           "name": "Callum Vidler",
@@ -5424,10 +5424,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 3,
           "history_target_records": 10,
-          "history_verified_records": 3,
-          "cricsheet_canonical_name": "CA Vidler"
+          "cricsheet_canonical_name": "CA Vidler",
+          "history_verified_records": 3
         },
         {
           "name": "Hugh Weibgen",
@@ -5669,10 +5669,10 @@
           "history_sources_checked": [
             "Cricsheet match archives"
           ],
-          "history_deferred_record_count": 0,
+          "history_deferred_record_count": 10,
           "history_target_records": 10,
-          "history_verified_records": 10,
-          "cricsheet_canonical_name": "HD Weibgen"
+          "cricsheet_canonical_name": "HD Weibgen",
+          "history_verified_records": 10
         },
         {
           "name": "Marnus Labuschagne",
@@ -5812,7 +5812,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-24T20:17:15.522542+00:00"
+      "squad_checked_at": "2026-12-24T20:31:47.909312+00:00"
     }
   ],
   "squad_source": {
@@ -5823,7 +5823,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-24T20:17:15.522542+00:00",
+    "checked_at": "2026-12-24T20:31:47.909312+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "h2h_last_5": [
@@ -6138,7 +6138,7 @@
   },
   "same_ground_last_5": {
     "verified": true,
-    "source": "FenStats SCG Last 20 T20 match panel",
+    "source": "PrimeCaptain exact-ground ODI and T20I match-results and innings scorecards, merged with independently verified exact-ground records.",
     "matches": [
       {
         "date": "2026-11-29",
@@ -6256,12 +6256,16 @@
     "note": "Ten newest completed men's T20 scorecards at Sydney Cricket Ground before 26 Dec 2026; rain-cut/no-result match excluded. Source: FenStats SCG venue page."
   },
   "official_playing_xi": {
-    "status": "unconfirmed",
+    "status": "pending",
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "source": null,
+    "source": "",
+    "source_type": "",
     "announced_at": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
+    "observed_at": null,
+    "teams": {
+      "Sydney Sixers": [],
+      "Brisbane Heat": []
+    }
   },
   "live_state": {
     "dismissed_players": [],
@@ -6271,7 +6275,7 @@
   },
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "refreshed_at": "2026-12-24T20:19:13.283576+00:00"
+    "refreshed_at": "2026-12-24T20:35:33.746664+00:00"
   },
   "selected_fixture": {
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
@@ -6290,7 +6294,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-24T20:17:15.522542+00:00",
+    "checked_at": "2026-12-24T20:31:47.909312+00:00",
     "teams": {
       "Sydney Sixers": [
         "Oliver Davies",
@@ -6347,17 +6351,17 @@
     "Deferred until official XI is verified: XI status is not confirmed."
   ],
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-24T20:18:22.665487+00:00",
+  "team_last_5_checked_at": "2026-12-24T20:32:26.720133+00:00",
   "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
-  "h2h_checked_at": "2026-12-24T20:18:49.993075+00:00",
-  "venue_last_10_source": "FenStats SCG Last 20 T20 match panel; ten newest completed men's T20 scorecards before 2026-12-26; rain-cut/no-result row excluded; fetched 2026-12-25.",
-  "fenstats_venue_checked_at": "2026-12-25",
-  "fenstats_venue_status": "seeded_verified_snapshot",
+  "h2h_checked_at": "2026-12-24T20:34:58.353685+00:00",
+  "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
+  "fenstats_venue_checked_at": "2026-12-24T20:35:24.124842+00:00",
+  "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
-  "google_discovered_venue_checked_at": "2026-12-24T20:19:10.094744+00:00",
-  "google_discovered_venue_status": "partial",
+  "google_discovered_venue_checked_at": "2026-12-24T20:35:24.396604+00:00",
+  "google_discovered_venue_status": "success",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-24T20:19:13.063275+00:00",
+  "official_league_sources_checked_at": "2026-12-24T20:35:27.581813+00:00",
   "official_league_sources_status": "no_structured_fixture_data"
 }
