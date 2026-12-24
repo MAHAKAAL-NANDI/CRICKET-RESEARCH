@@ -2,6 +2,7 @@
 """Poll first-party XI sources briefly after a manual research workflow starts."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -44,7 +45,7 @@ def main():
         valid, reason = validate_official_xi(current)
         if valid:
             print("Official XI confirmed for the exact fixture on attempt " + str(attempt) + ".")
-            if __import__("os").environ.get("GITHUB_OUTPUT"):
+            if os.environ.get("GITHUB_OUTPUT"):
                 with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                     output.write("confirmed=true\\n")
             return 0
