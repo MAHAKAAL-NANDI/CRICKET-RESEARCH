@@ -156,12 +156,14 @@ jobs:
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
+        continue-on-error: true
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
         run: python scripts/poll_cricbuzz_dismissals.py
       - name: Poll FanCode authorized live dismissal feed
         id: fancode
         if: steps.match.outputs.skip != 'true'
+        continue-on-error: true
         env:
           FANCODE_MATCH_DATA_URL: ${{ vars.FANCODE_MATCH_DATA_URL }}
           FANCODE_API_TOKEN: ${{ secrets.FANCODE_API_TOKEN }}
@@ -169,6 +171,7 @@ jobs:
       - name: Poll Sportmonks Cricket API v2 live wicket feed
         id: sportmonks
         if: steps.match.outputs.skip != 'true'
+        continue-on-error: true
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: python scripts/poll_sportmonks_dismissals.py
