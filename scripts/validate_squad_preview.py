@@ -65,10 +65,10 @@ def validate_player_history(player, target_date, target_format, target_gender):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
 
     if target_gender == "female":
-        accepted_formats = {"ODI", "T20", "T20I", "TEST", "WODI", "WTEST"}
+        accepted_formats = {"ODI", "ODM", "T20", "T20I", "TEST", "WODI", "WTEST"}
     else:
         accepted_formats = {"ODI", "T20", "T20I", "TEST"}
-    target_aliases = {"ODI", "WODI"} if target_format in {"ODI", "WODI"} else (
+    target_aliases = {"ODI", "ODM", "WODI"} if target_format in {"ODI", "ODM", "WODI"} else (
         {"TEST", "WTEST"} if target_format in {"TEST", "WTEST"} else {"T20", "T20I"}
     )
     seen = set()
