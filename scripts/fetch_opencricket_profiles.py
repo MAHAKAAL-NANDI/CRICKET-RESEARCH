@@ -125,8 +125,11 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
         if player.get("opencricket_profile")
     )
     attempted = {norm(name) for name in prior_names if norm(name)}
+    force_refresh = os.getenv("OPENCRICKET_FORCE_REFRESH", "").strip() == "1"
     remaining = max(0, int(max_players) - len(attempted))
-    if remaining <= 0 and os.getenv("OPENCRICKET_FORCE_REFRESH", "").strip() != "1":
+    if force_refresh:
+        remaining = max(1, int(max_players))
+    if remaining <= 0 and not force_refresh:
         data["opencricket_profile_status"] = "fixture_quota_capped"
         return 0, ["Skipped: this fixture has already used its five-player OpenCricket profile allowance."]
 
@@ -169,10 +172,11 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
         elapsed = time.monotonic() - last_request[0] if last_request[0] else 6.1
         if last_request[0] and elapsed < 6.1:
             time.sleep(6.1 - elapsed)
-        result = get(path, key, params)
-        last_request[0] = time.monotonic()
-        request_count[0] += 1
-        return result
+        try:
+            return get(path, key, params)
+        finally:
+            last_request[0] = time.monotonic()
+            request_count[0] += 1
 
     for name, player in selected:
         try:
