@@ -21,42 +21,12 @@
     ]
   },
   "official_playing_xi": {
-    "status": "confirmed",
+    "status": "unconfirmed",
     "target_match_key": "India|Sri Lanka|2026-12-24",
-    "source": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
-    "source_type": "live_scorecard",
+    "source": null,
     "announced_at": null,
-    "observed_at": "2026-12-24T15:11:22.210891+00:00",
-    "teams": {
-      "India": [
-        "Vaibhav Sooryavanshi",
-        "Abhishek Sharma",
-        "Ishan Kishan",
-        "Shreyas Iyer",
-        "Tilak Varma",
-        "Naman Dhir",
-        "Shivam Dube",
-        "Axar Patel",
-        "Arshdeep Singh",
-        "Varun Chakaravarthy",
-        "Prince Yadav"
-      ],
-      "Sri Lanka": [
-        "Lahiru Udara",
-        "Sineth Jayawardena",
-        "Kusal Mendis",
-        "Kamindu Mendis",
-        "Janith Liyanage",
-        "Dasun Shanaka",
-        "Tharindu Rathnayake",
-        "Vijayakanth Viyaskanth",
-        "Eshan Malinga",
-        "Dushmantha Chameera",
-        "Nuwan Thushara"
-      ]
-    },
-    "verification_method": "Fetched Cricbuzz match-squads page and extracted exactly 11 roster-matched player-profile links per team from its explicit Playing XI section.",
-    "retrieval_provider": "Cricbuzz live match-centre Playing XI panel"
+    "teams": {},
+    "note": "Waiting for an approved first-party board, ICC, or official-team XI source."
   },
   "squad_source": {
     "source": "https://www.bcci.tv/matches/237266/More/squads",
@@ -67,7 +37,7 @@
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
     "checked_at": "2026-12-24T15:11:20.894172+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "teams": [
     {
@@ -2269,8 +2239,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-24T15:11:20.894172+00:00"
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
     },
     {
       "name": "Sri Lanka",
@@ -3083,8 +3052,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
-      "squad_checked_at": "2026-12-24T15:11:20.894172+00:00"
+      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
     }
   ],
   "published_squads": {
@@ -3583,15 +3551,53 @@
     "dismissed_players": [
       "Abhishek Sharma",
       "Axar Patel",
+      "Ishan Kishan",
       "Naman Dhir",
       "Shivam Dube",
       "Shreyas Iyer",
       "Tilak Varma",
       "Vaibhav Sooryavanshi"
     ],
-    "last_updated": "2026-12-24T15:10:00.869538+00:00",
+    "last_updated": "2026-12-24T15:19:46.321982+00:00",
     "source": "Cricbuzz public match-centre scorecard 151657",
     "match_id": "151657",
     "match_status": "live"
+  },
+  "official_playing_xi_candidate": {
+    "status": "candidate_unverified",
+    "target_match_key": "India|Sri Lanka|2026-12-24",
+    "source": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
+    "announced_at": null,
+    "observed_at": "2026-12-24T15:19:43.255099+00:00",
+    "teams": {
+      "India": [
+        "Vaibhav Sooryavanshi",
+        "Abhishek Sharma",
+        "Ishan Kishan",
+        "Shreyas Iyer",
+        "Tilak Varma",
+        "Naman Dhir",
+        "Shivam Dube",
+        "Axar Patel",
+        "Arshdeep Singh",
+        "Varun Chakaravarthy",
+        "Prince Yadav"
+      ],
+      "Sri Lanka": [
+        "Lahiru Udara",
+        "Sineth Jayawardena",
+        "Kusal Mendis",
+        "Kamindu Mendis",
+        "Janith Liyanage",
+        "Dasun Shanaka",
+        "Tharindu Rathnayake",
+        "Vijayakanth Viyaskanth",
+        "Eshan Malinga",
+        "Dushmantha Chameera",
+        "Nuwan Thushara"
+      ]
+    },
+    "retrieval_provider": "Cricbuzz live match-centre Playing XI panel",
+    "note": "Third-party Cricbuzz Playing XI observation; not accepted as first-party official confirmation."
   }
 }
