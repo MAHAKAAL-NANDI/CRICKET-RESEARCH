@@ -194,8 +194,8 @@ def main():
         output_path = os.getenv("GITHUB_OUTPUT")
         if output_path:
             with open(output_path, "a", encoding="utf-8") as output:
-                output.write("snapshot_changed=false\\n")
-                output.write("newly_out=[]\\n")
+                output.write("snapshot_changed=false\n")
+                output.write("newly_out=[]\n")
         print(json.dumps(result, ensure_ascii=False))
         return 0
     # Resolve via live endpoint rather than hardcoding provider-specific IDs.
