@@ -66,6 +66,23 @@ class OpenCricketProfileTests(unittest.TestCase):
     def test_search_rows_rejects_unexpected_shapes(self):
         self.assertEqual(MODULE.search_rows({"data": {"unexpected": []}}), [])
 
+    def test_profile_collection_is_deferred_until_official_xi_is_verified(self):
+        data = {
+            "target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-24"},
+            "teams": [{"name": "India", "players": [{"name": "Test Player"}]}],
+        }
+        calls = []
+
+        def forbidden_request(*args, **kwargs):
+            calls.append((args, kwargs))
+            raise AssertionError("API must not be called before official XI verification")
+
+        updated, errors = MODULE.collect(data, "secret-key", get=forbidden_request)
+        self.assertEqual(updated, 0)
+        self.assertTrue(errors)
+        self.assertEqual(calls, [])
+        self.assertEqual(data["opencricket_profile_status"], "deferred_until_official_xi")
+
 
 if __name__ == "__main__":
     unittest.main()
