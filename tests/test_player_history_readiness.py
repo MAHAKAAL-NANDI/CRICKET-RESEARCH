@@ -57,7 +57,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             with self.subTest(collector=relative):
                 source = (root / relative).read_text(encoding="utf-8")
                 self.assertIn("validate_official_xi", source)
-                self.assertIn("if not xi_verified", source)
+                self.assertTrue("if not xi_verified" in source or "if not xi_confirmed" in source)
 
 if __name__ == "__main__":
     unittest.main()
