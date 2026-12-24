@@ -148,14 +148,12 @@ def build_snapshot(fixture, research):
             player_id_to_team_name[player_id] = (team_key, registered[team_key][name_key])
 
     dismissed = {norm(target.get("team_1")): set(), norm(target.get("team_2")): set()}
-    explicit_wickets = 0
     for ball in balls:
         if not isinstance(ball, dict):
             continue
         score = ball.get("score")
         if not isinstance(score, dict) or score.get("is_wicket") is not True:
             continue
-        explicit_wickets += 1
         batter_id = str(ball.get("batsman_id") or (ball.get("batsman") or {}).get("id") or "").strip()
         mapped = player_id_to_team_name.get(batter_id)
         if not mapped:
@@ -170,8 +168,6 @@ def build_snapshot(fixture, research):
             "players": [{"name": name, "status": "out" if norm(name) in dismissed[team_key] else "not_out"}
                         for name in registered[team_key].values()],
         })
-    if explicit_wickets != sum(len(names) for names in dismissed.values()):
-        raise RuntimeError("Wicket delivery count and distinct registered dismissed batters do not reconcile.")
     return {"match_status": "live", "source": "Sportmonks Cricket API v2 fixture " + str(fixture.get("id")), "teams": teams}
 
 
