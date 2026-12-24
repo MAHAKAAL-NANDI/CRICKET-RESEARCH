@@ -7,6 +7,11 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+
+try:
+    from scripts.player_name_aliases import canonical_player_name
+except ImportError:  # Support direct execution from the scripts directory.
+    from player_name_aliases import canonical_player_name
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +26,7 @@ def norm(value):
 
 
 def profile_norm(value):
-    key = norm(value)
+    key = canonical_player_name(value)
     return {"tharindurathnayake": "tharinduratnayake"}.get(key, key)
 
 
