@@ -1,0 +1,37 @@
+"""Tom Rogers' common and expanded provider names must resolve consistently."""
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import fetch_cricbuzz_player_histories as histories
+import poll_cricbuzz_playing_xi as playing_xi
+
+FULL = "Thomas Stewart Rogers"
+
+
+class TomRogersAliasTests(unittest.TestCase):
+    def test_history_lookup(self):
+        self.assertEqual(histories.profile_norm(FULL), histories.profile_norm("Tom Rogers"))
+
+    def test_playing_xi_keeps_squad_display_name(self):
+        first = ["Tom Rogers"] + [f"A{i}" for i in range(10)]
+        second = [f"B{i}" for i in range(11)]
+        data = {"teams": [{"name": "A", "players": [{"name": n} for n in first]},
+                          {"name": "B", "players": [{"name": n} for n in second]}]}
+
+        class Page:
+            names = [FULL] + first[1:] + second
+            def feed(self, page):
+                pass
+
+        with patch.object(playing_xi, "PlayingXIHTMLParser", Page):
+            selected, why = playing_xi.scorecard_xis("", data, ["A", "B"])
+        self.assertEqual(why, "")
+        self.assertIn("Tom Rogers", selected["A"])
+        self.assertNotIn(FULL, selected["A"])
+
+
+if __name__ == "__main__":
+    unittest.main()
