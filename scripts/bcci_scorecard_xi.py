@@ -30,7 +30,14 @@ def _scorecard_gid(source_url, fetcher):
         return match.group(1)
     # Resolve older numeric match routes to BCCI's canonical UUID route.
     try:
-        _, final_url = fetcher(source_url)
+        request = urllib.request.Request(source_url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)",
+            "Accept": "text/html,application/xhtml+xml",
+        })
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if response.status != 200:
+                return ""
+            final_url = response.geturl()
     except Exception:
         return ""
     final = urlparse(final_url)
