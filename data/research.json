@@ -3353,5 +3353,14 @@
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-24",
     "refreshed_at": "2026-12-24T09:17:21.700263+00:00"
+  },
+  "squad_preview_delivery": {
+    "target_match_key": "India|Sri Lanka|2026-12-24",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-24T09:17:23.433220+00:00",
+    "status": "telegram_confirmed",
+    "telegram_message_id": 85,
+    "payload_sha256": "9f8ca395f297d5b0c144d35b28a51c11a5fb050878ec09a0683a029a5a64ec48",
+    "workflow_run_id": "51552297020"
   }
 }
