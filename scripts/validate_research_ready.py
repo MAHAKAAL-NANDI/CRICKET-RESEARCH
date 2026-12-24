@@ -22,7 +22,7 @@ def fixture_gender(match):
     if explicit in {"male","men","man"}: return "male"
     labels=" ".join(str(match.get(k) or "") for k in ("team_1","team_2","competition")).casefold()
     if any(token in labels for token in ("women","woman","female")): return "female"
-    if any(re.search(r"(?:^|\\s)w(?:$|\\s)",str(match.get(k) or ""),re.I) for k in ("team_1","team_2")): return "female"
+    if any(re.search(r"(?:^|\s)w(?:$|\s)",str(match.get(k) or ""),re.I) for k in ("team_1","team_2")): return "female"
     return "male"
 
 
