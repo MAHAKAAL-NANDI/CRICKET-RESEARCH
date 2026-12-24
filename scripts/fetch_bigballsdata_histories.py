@@ -344,6 +344,14 @@ def main():
         print("BIGBALLSDATA_API_KEY is not configured; scorecard collector skipped.")
         return 0
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    xi_verified, xi_reason = validate_official_xi(data)
+    if not xi_verified:
+        print("BigBallsData player-history collection deferred until first-party official XI verification: " + xi_reason)
+        return 0
     target = data.get("target_match") or {}
     target_date = str(target.get("date") or "").strip()
     if not target_date:
