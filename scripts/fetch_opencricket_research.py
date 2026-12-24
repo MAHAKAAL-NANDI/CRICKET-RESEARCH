@@ -252,6 +252,7 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
     last_call = [0.0]
     errors = []
     detail_cache = {}
+    detail_requests = [0]
 
     def call(path, params=None):
         nonlocal requests
@@ -283,9 +284,11 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
     except Exception as exc:
         return 0, ["OpenCricket shared research request failed: " + str(exc)[:180]]
 
-    team1_rows = recent_rows(rows_from(team1_list), target_date)
-    team2_rows = recent_rows(rows_from(team2_list), target_date)
+    team1_rows = [row for row in recent_rows(rows_from(team1_list), target_date) if team_matches(row, team1_id, team1)]
+    team2_rows = [row for row in recent_rows(rows_from(team2_list), target_date) if team_matches(row, team2_id, team2)]
     venue_rows = recent_rows(rows_from(venue_list), target_date)
+    venue_rows = [row for row in venue_rows if not isinstance(row.get("venue"), dict)
+                  or not row["venue"].get("id") or str(row["venue"].get("id")) == venue_id]
     h2h_candidates = [row for row in team1_rows if opponent_matches(row, team2_id, team2)]
     selected = team1_rows[:5] + team2_rows[:5] + h2h_candidates[:5] + venue_rows[:10]
     selected_by_id = {}
@@ -302,13 +305,14 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
         meta = {}
         endpoint = "https://opencricketapi.com/v1/matches/" + mid
         if not summary_has_totals(summary):
-            if requests >= 6 + MAX_DETAILS:
+            if detail_requests[0] >= MAX_DETAILS:
                 errors.append("OpenCricket detail-request cap reached; some panel rows remain incomplete.")
                 return None
             try:
                 payload, _, endpoint = call("/matches/" + mid)
+                detail_requests[0] += 1
                 summary = payload.get("data") if isinstance(payload, dict) else None
-                meta = payload.get("meta") or {} if isinstance(payload, dict) else {}
+                meta = (payload.get("meta") or {}) if isinstance(payload, dict) else {}
             except Exception as exc:
                 errors.append(mid + ": summary unavailable: " + str(exc)[:120])
                 return None
@@ -323,9 +327,6 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
 
     loaded = {}
     for mid, row in selected_by_id.items():
-        if len(loaded) >= MAX_DETAILS and not summary_has_totals(row):
-            errors.append("OpenCricket detail-request cap reached before all panels were complete.")
-            continue
         result = load_summary(row)
         if result:
             loaded[mid] = result
@@ -415,7 +416,9 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
                 team_rows.append({
                     "date": item.get("date"), "opponent": sides[1-idx],
                     "score": scores[idx], "opponent_score": scores[1-idx],
-                    "result": "Won" if team_name.casefold() in str(item.get("result") or "").casefold() and "won" in str(item.get("result") or "").casefold() else "Lost",
+                    "result": ("No Result" if "no result" in str(item.get("result") or "").casefold() else
+                               "Tied" if "tie" in str(item.get("result") or "").casefold() else
+                               "Won" if team_name.casefold() in str(item.get("result") or "").casefold() and "won" in str(item.get("result") or "").casefold() else "Lost"),
                     "source": item.get("source"),
                 })
             by_team[team_name] = team_rows[:5]
