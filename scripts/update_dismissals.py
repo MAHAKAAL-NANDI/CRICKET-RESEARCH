@@ -61,7 +61,7 @@ def collect_confirmed_out(scorecard):
     return names
 
 
-def apply_dismissals(research, scorecard):
+def apply_dismissals(research, scorecard, preserve_existing=False):
     confirmed = collect_confirmed_out(scorecard)
     registered = {}
     for team in research.get("teams", []):
@@ -73,13 +73,12 @@ def apply_dismissals(research, scorecard):
     if unknown:
         raise ValueError("Dismissed names not found in the registered playing XI: " + ", ".join(unknown))
     state = research.setdefault("live_state", {})
-    # The incoming scorecard is a complete current snapshot, not an incremental
-    # event list. Replace stale dismissals so a corrected feed can restore players.
-    newly_confirmed = confirmed - {
-        canonical(x) for x in state.get("dismissed_players", []) if canonical(x)
-    }
+    # Live provider polls are monotonic: a stale later feed must not restore a player already confirmed out.
+    previous = {canonical(x) for x in state.get("dismissed_players", []) if canonical(x)}
+    effective = (confirmed | previous) if preserve_existing else confirmed
+    newly_confirmed = effective - previous
     state["dismissed_players"] = sorted(
-        (registered[key] for key in confirmed), key=lambda x: norm(x)
+        (registered[key] for key in effective if key in registered), key=lambda x: norm(x)
     )
     state["last_updated"] = datetime.now(timezone.utc).isoformat()
     state["source"] = scorecard.get("source") or "normalized live scorecard"
