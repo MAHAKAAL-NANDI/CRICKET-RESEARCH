@@ -6,6 +6,8 @@ on:
       - feat/central-source-hub
     paths:
       - .github/workflows/research-only.yml
+      - .github/workflows/build-report.yml
+      - scripts/persist_research_data.py
       - .github/workflows/send-squad-preview.yml
       - scripts/validate_squad_preview.py
       - scripts/verify_official_board_xi.py
