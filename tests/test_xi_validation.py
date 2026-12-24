@@ -22,7 +22,9 @@ class OfficialXIValidationTests(unittest.TestCase):
     def test_accepts_approved_host_and_subdomain(self):
         self.assertTrue(valid_source_url("https://www.windiescricket.com/match"))
         self.assertTrue(valid_source_url("https://www.pcb.com.pk/series"))
-        self.assertTrue(valid_source_url("https://www.cricbuzz.com/match"))
+        self.assertTrue(valid_source_url("https://www.cricket.com.au/match"))
+        self.assertTrue(valid_source_url("https://www.hobarthurricanes.com.au/team"))
+        self.assertFalse(valid_source_url("https://www.cricbuzz.com/match"))
         self.assertFalse(valid_source_url("https://www.espncricinfo.com/series"))
 
     def test_requires_timezone_aware_non_future_timestamp(self):
@@ -42,16 +44,12 @@ class OfficialXIValidationTests(unittest.TestCase):
         xi["observed_at"]="2027-01-01T00:00:00+00:00"
         self.assertFalse(validate_official_xi(data)[0])
 
-    def test_cricbuzz_requires_explicit_live_scorecard_type_and_observation_time(self):
+    def test_rejects_third_party_cricbuzz_as_official_xi_source(self):
         data=self.valid_data()
         xi=data["official_playing_xi"]
         xi["source"]="https://www.cricbuzz.com/cricket-match-squads/151646/ind-vs-sl"
-        xi["announced_at"]=None
-        xi["observed_at"]="2026-12-19T10:05:00+00:00"
-        self.assertFalse(validate_official_xi(data)[0])
         xi["source_type"]="live_scorecard"
-        self.assertTrue(validate_official_xi(data)[0])
-        xi["observed_at"]="2027-01-01T00:00:00+00:00"
+        xi["announced_at"]="2026-12-19T10:00:00+00:00"
         self.assertFalse(validate_official_xi(data)[0])
 
     def test_tom_rogers_and_full_cricbuzz_name_normalize_identically(self):
