@@ -17,6 +17,7 @@ on:
       - scripts/poll_official_xi.py
       - tests/test_cricket_australia_xi.py
       - tests/test_research_dedup.py
+      - tests/test_source_hub.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
