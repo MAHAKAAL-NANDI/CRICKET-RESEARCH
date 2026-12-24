@@ -8,6 +8,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         shutil.copy2(LOADER,root/"scripts"/"load_fixture_json.py")
         shutil.copy2(REPO_ROOT/"scripts"/"fetch_match_squads.py",root/"scripts"/"fetch_match_squads.py")
         shutil.copy2(REPO_ROOT/"scripts"/"xi_validation.py",root/"scripts"/"xi_validation.py")
+        shutil.copy2(REPO_ROOT/"scripts"/"player_name_aliases.py",root/"scripts"/"player_name_aliases.py")
         (root/"data"/"fixture.json").write_text(json.dumps(fixture),encoding="utf-8")
         (root/"data"/"research.json").write_text(json.dumps(research),encoding="utf-8")
     def run_loader(self,root):
