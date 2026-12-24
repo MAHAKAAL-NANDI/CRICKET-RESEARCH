@@ -43,9 +43,26 @@ def api_get(path, key, params=None):
         return payload, dict(response.headers.items()), url
 
 
+def search_rows(payload):
+    """Accept the documented data envelope without assuming list-only responses."""
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for key in ("results", "items", "players"):
+            rows = data.get(key)
+            if isinstance(rows, list):
+                return rows
+    return []
+
+
 def exact_player_id(results, player_name):
     wanted = norm(player_name)
-    exact = [row for row in results if row.get("type") == "player" and norm(row.get("name")) == wanted and row.get("id")]
+    exact = [
+        row for row in results
+        if isinstance(row, dict) and row.get("type") == "player"
+        and norm(row.get("name")) == wanted and row.get("id")
+    ]
     return exact[0]["id"] if len(exact) == 1 else None
 
 
@@ -103,7 +120,7 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
         try:
             search_payload, _, _ = get("/search", key, {"q": name, "type": "player", "limit": 10})
             time.sleep(6.1)
-            player_id = exact_player_id((search_payload.get("data") or []), name)
+            player_id = exact_player_id(search_rows(search_payload), name)
             if not player_id:
                 errors.append(name + ": no unique exact-name player match")
                 continue
