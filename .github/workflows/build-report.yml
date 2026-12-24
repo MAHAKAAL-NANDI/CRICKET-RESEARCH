@@ -13,6 +13,11 @@ on:
         required: false
         type: boolean
         default: false
+      source_ref:
+        description: "Branch containing the reusable workflow code and research files"
+        required: false
+        type: string
+        default: "main"
   workflow_dispatch:
     inputs:
       slot:
@@ -49,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ inputs.source_ref || github.ref_name }}
       - id: slot
         run: python3 scripts/match_slot.py stage
 
@@ -60,7 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ inputs.source_ref || github.ref_name }}
       - name: Stage this match slot
         run: python3 scripts/match_slot.py stage
       - name: Verify selected match slot and print fixture identity

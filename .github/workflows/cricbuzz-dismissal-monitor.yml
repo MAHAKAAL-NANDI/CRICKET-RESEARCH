@@ -156,7 +156,6 @@ jobs:
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
-        continue-on-error: true
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
         run: python scripts/poll_cricbuzz_dismissals.py
@@ -197,10 +196,53 @@ jobs:
               out.write("newly_out=" + json.dumps(result, ensure_ascii=False) + "\n")
           print("Aggregated newly confirmed dismissals: " + json.dumps(result, ensure_ascii=False))
           PY
+      - name: Capture Telegram message ID before match-data purge
+        id: telegram_receipt
+        if: steps.match.outputs.skip != 'true'
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          match=data.get("target_match") or {}
+          key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
+          receipts=[data.get("image_delivery") or {}, data.get("squad_preview_delivery") or {}]
+          valid_receipts=[r for r in receipts if r.get("status")=="telegram_confirmed" and r.get("target_match_key")==key and isinstance(r.get("telegram_message_id"),int) and not isinstance(r.get("telegram_message_id"),bool) and r.get("telegram_message_id")>0]
+          mid=valid_receipts[-1].get("telegram_message_id") if valid_receipts else None
+          valid=mid is not None
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("message_id="+(str(mid) if valid else "")+"\n")
+          print("Found fixture-bound Telegram message receipt." if valid else "No fixture-bound Telegram message receipt; nothing to delete remotely.")
+          PY
       - name: Delete active fixture data after verified completion
         id: cleanup
         if: steps.match.outputs.skip != 'true'
         run: python scripts/cleanup_completed_match.py
+      - name: Delete the public Telegram match report after verified completion
+        id: telegram_delete
+        if: steps.cleanup.outputs.cleaned == 'true' && steps.telegram_receipt.outputs.message_id != ''
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_MESSAGE_ID: ${{ steps.telegram_receipt.outputs.message_id }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          token=os.environ.get("TELEGRAM_BOT_TOKEN","").strip()
+          chat=os.environ.get("TELEGRAM_CHAT_ID","").strip()
+          mid=os.environ.get("TELEGRAM_MESSAGE_ID","").strip()
+          if not token or not chat or not mid.isdigit():
+              raise SystemExit("Telegram deletion credentials or message ID are missing.")
+          payload=json.dumps({"chat_id":chat,"message_id":int(mid)}).encode()
+          req=urllib.request.Request(f"https://api.telegram.org/bot{token}/deleteMessage",data=payload,headers={"Content-Type":"application/json"},method="POST")
+          opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+          with opener.open(req,timeout=30) as response:
+              result=json.loads(response.read().decode("utf-8"))
+          if response.status!=200 or result.get("ok") is not True or result.get("result") is not True:
+              raise SystemExit("Telegram did not confirm deletion of the match report.")
+          print("Telegram confirmed public match report deletion.")
+          PY
       - name: Purge fixture file, generated reports, and retained report artifacts
         if: steps.cleanup.outputs.cleaned == 'true'
         env:
@@ -211,6 +253,11 @@ jobs:
           for artifact_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq ".artifacts[] | select(.name == \"cricket-match-analysis-image-$MATCH_SLOT\" or .name == \"cricket-research-a3-landscape-excel-$MATCH_SLOT\" or .name == \"nandi-live-cricket-comparison-$MATCH_SLOT\") | .id"); do
             gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
           done
+      - name: Fail after local purge if Telegram report deletion was not confirmed
+        if: steps.cleanup.outputs.cleaned == 'true' && steps.telegram_receipt.outputs.message_id != '' && steps.telegram_delete.outcome != 'success'
+        run: |
+          echo "Local match data and artifacts were purged, but Telegram did not confirm public report deletion." >&2
+          exit 1
       - name: Check whether a complete official-XI report is ready
         id: readiness
         if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true'
@@ -226,6 +273,7 @@ jobs:
         run: python scripts/build_report.py
       - name: Commit confirmed dismissal state and completion cleanup
         if: steps.match.outputs.skip != 'true'
+        continue-on-error: true
         env:
           MATCH_CLEANED: ${{ steps.cleanup.outputs.cleaned }}
         run: python scripts/persist_research_data.py
