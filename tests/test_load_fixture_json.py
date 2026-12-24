@@ -89,6 +89,20 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["official_playing_xi"]["teams"],fixture["official_playing_xi"]["teams"])
             self.assertEqual([len(team["players"]) for team in loaded["teams"]],[11,11])
             self.assertEqual({team["name"]: [p["name"] for p in team["players"]] for team in loaded["teams"]},fixture["official_playing_xi"]["teams"])
+    def test_same_teams_and_date_at_different_venue_clears_old_research(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); fixture=self.fixture()
+            fixture["target_match"]["venue"]="Different Ground"
+            fixture["squad_source"]="https://board.example/different-ground"
+            self.prepare(root,fixture,self.research())
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["target_match"]["venue"],"Different Ground")
+            self.assertEqual(loaded["h2h_last_5"],[])
+            self.assertEqual(loaded["venue_last_10_matches"],[])
+            self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
+            self.assertNotIn("cricsheet_history_checked_at",loaded)
+            self.assertNotIn("image_delivery",loaded)
+
     def test_new_fixture_clears_collector_cache_and_old_research(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture(); fixture["target_match"]["date"]="2099-12-21"; fixture["squad_source"]="https://board.example/new-match"
