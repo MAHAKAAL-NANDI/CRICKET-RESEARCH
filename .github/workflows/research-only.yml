@@ -21,6 +21,9 @@ on:
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
       - scripts/load_fixture_json.py
+      - scripts/validate_research_ready.py
+      - tests/test_player_history_readiness.py
+      - tests/test_load_fixture_json.py
       - tests/test_fenstats_venue.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
