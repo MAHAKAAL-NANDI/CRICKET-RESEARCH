@@ -77,8 +77,25 @@ def parse_scorecard_xi(payload, match):
     target_date = str(match.get("date") or "")
     start = str(header.get("startDateTimeUtc") or "")
     try:
-        actual_date = datetime.fromisoformat(start.replace("Z", "+00:00")).date().isoformat()
-    except (ValueError, TypeError):
+        start_stamp = datetime.fromisoformat(start.replace("Z", "+00:00"))
+        if start_stamp.tzinfo is None or start_stamp.utcoffset() is None:
+            return None
+        # Fixture dates are normally expressed in the venue's local calendar day.
+        # Honor an explicit IANA timezone first; otherwise map common timezone
+        # abbreviations from the configured match time (not the UTC date).
+        from zoneinfo import ZoneInfo
+        venue_timezone = str(match.get("timezone") or "").strip()
+        if not venue_timezone:
+            time_text = str(match.get("time") or "")
+            timezone_abbreviation = re.search(r"\\b(IST|UTC|GMT|AEST|AEDT|BST|CET|CEST)\\b", time_text, re.I)
+            timezone_map = {
+                "IST": "Asia/Kolkata", "UTC": "UTC", "GMT": "Etc/GMT",
+                "AEST": "Australia/Brisbane", "AEDT": "Australia/Sydney",
+                "BST": "Europe/London", "CET": "Europe/Paris", "CEST": "Europe/Paris",
+            }
+            venue_timezone = timezone_map.get(timezone_abbreviation.group(1).upper(), "UTC") if timezone_abbreviation else "UTC"
+        actual_date = start_stamp.astimezone(ZoneInfo(venue_timezone)).date().isoformat()
+    except (ValueError, TypeError, KeyError):
         actual_date = ""
     if actual_date != target_date:
         return None
