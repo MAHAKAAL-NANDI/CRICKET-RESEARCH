@@ -291,18 +291,28 @@ def main():
     header_row = row
     all_match_rows = [item for item in shared_rows() if is_completed_match_before_target(item, match.get('date'))]
     target_venue = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
-    venue_rows = [
-        item for item in all_match_rows
-        if target_venue and target_venue in " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+    # Merge source-hub scorecards with the independently collected venue panel.
+    # A partial hub result must never suppress the verified fallback sample.
+    venue_candidates = all_match_rows + [
+        item for item in (data.get("venue_last_10_matches") or [])
+        if is_completed_match_before_target(item, match.get('date'))
     ]
-    # The section-shaped fallback must obey the same completed-before-target gate
-    # as hub records; otherwise a missing hub could leak scheduled future fixtures.
-    if not venue_rows:
-        venue_rows = [item for item in (data.get("venue_last_10_matches") or [])
-                      if is_completed_match_before_target(item, match.get('date'))]
-        venue_rows = [item for item in venue_rows
-                      if target_venue and target_venue in " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())]
-    venue_rows = sorted(venue_rows, key=lambda item: str(item.get("date") or ""), reverse=True)
+    venue_by_key = {}
+    for item in venue_candidates:
+        row_venue = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+        if not target_venue or target_venue not in row_venue:
+            continue
+        score_parts = re.split(r"\\s+vs\\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
+        score_totals = []
+        for part in score_parts:
+            score_match = re.match(r"\\s*(\\d+)", part)
+            if score_match:
+                score_totals.append(int(score_match.group(1)))
+        if len(score_totals) != 2 or not item.get("date"):
+            continue
+        key = (str(item.get("date")), tuple(sorted(score_totals)))
+        venue_by_key.setdefault(key, item)
+    venue_rows = sorted(venue_by_key.values(), key=lambda item: str(item.get("date") or ""), reverse=True)
     for i, item in enumerate(venue_rows[:10], 1):
         row += 1
         vals = [i, item.get("date"), item.get("teams"), item.get("score"), item.get("competition"), item.get("result"), item.get("format"), item.get("source"), item.get("venue")]
