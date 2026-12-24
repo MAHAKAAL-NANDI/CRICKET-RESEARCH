@@ -66,7 +66,10 @@ def normalize_histories(data, mark=False, checked=None):
         allowed = (xi_names or {}).get(team_name)
         for player in team.get("players", []):
             player_name = " ".join(str(player.get("name") or "").casefold().split())
-            if not allowed or player_name not in allowed:
+            # Before toss, apply the same history checks to every published
+            # squad member. Once an exact official XI is verified, only those
+            # eleven remain in the staged team list and are normalized here.
+            if xi_names is not None and (not allowed or player_name not in allowed):
                 clear_history(player)
                 continue
             if not is_t20:
