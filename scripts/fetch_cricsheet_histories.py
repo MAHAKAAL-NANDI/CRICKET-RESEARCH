@@ -649,12 +649,15 @@ def main():
     # enforces ten unique rows; withholding partial data caused useful records
     # to disappear while the archive/source gap was being repaired.
     data["venue_last_10_matches"] = merged_venue[:10]
-    if len(ground_found) >= 5:
+    same_ground_rows = merged_venue[:5] if len(merged_venue) >= 5 else sorted(
+        ground_found, key=lambda x: x.get("date") or "", reverse=True
+    )[:5]
+    if len(same_ground_rows) >= 5:
         teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
         by_team = {}
         for team in teams:
             rows = []
-            for item in sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True):
+            for item in same_ground_rows:
                 sides = str(item.get("teams") or "").split(" vs ")
                 if len(sides) != 2 or norm(team) not in [norm(s) for s in sides]:
                     continue
@@ -670,7 +673,7 @@ def main():
                     break
             by_team[team] = rows
         data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground all-format ball-by-ball archives",
-                                      "matches": sorted(ground_found, key=lambda x: x.get("date") or "", reverse=True)[:5],
+                                      "matches": same_ground_rows[:5],
                                       "by_team": by_team}
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
