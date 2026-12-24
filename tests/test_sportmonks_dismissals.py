@@ -78,7 +78,7 @@ class SportmonksDismissalAdapterTests(unittest.TestCase):
                  patch.object(sportmonks, "fetch_json", side_effect=AssertionError("API must not be called")), \
                  patch.dict(os.environ, {"SPORTMONKS_API_TOKEN": "test-token", "GITHUB_OUTPUT": str(output_path)}):
                 self.assertEqual(sportmonks.main(), 0)
-            self.assertEqual(output_path.read_text(encoding="utf-8"), "snapshot_changed=false\\nnewly_out=[]\\n")
+            self.assertEqual(output_path.read_text(encoding="utf-8"), "snapshot_changed=false\nnewly_out=[]\n")
 
     def test_rejects_unverified_or_incomplete_lineup(self):
         fixture = dict(self.fixture, lineup=self.fixture["lineup"][:-1])
