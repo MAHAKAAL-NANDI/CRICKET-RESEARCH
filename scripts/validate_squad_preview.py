@@ -95,6 +95,10 @@ def validate_player_history(player, target_date, target_format, target_gender):
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] lacks batting or bowling figures/status.")
 
 
+def norm(value):
+    return " ".join(str(value or "").casefold().split())
+
+
 def venue_key(row):
     import re
     parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
@@ -111,18 +115,31 @@ def venue_key(row):
     return str(row["date"]), tuple(sorted(totals))
 
 
-def validate_sections(data, expected, target_date):
+def validate_sections(data, expected, target_date, target_venue, target_format):
+    expected_sides = {norm(team) for team in expected}
     h2h = data.get("h2h_last_5") or []
     require_records(h2h, 5, "head-to-head last five", ("date", "teams", "score", "result", "source"))
-    h2h_keys = [(str(r["date"]), str(r["teams"]).casefold(), str(r["score"])) for r in h2h[:5]]
+    h2h_keys = []
+    for row in h2h[:5]:
+        sides = tuple(sorted(norm(side) for side in str(row["teams"]).split(" vs ")))
+        if len(sides) != 2 or set(sides) != expected_sides:
+            raise SystemExit("Squad preview blocked: head-to-head includes a matchup other than the exact two target teams.")
+        h2h_keys.append((str(row["date"]), sides, str(row["score"])))
     if len(set(h2h_keys)) != 5 or any(str(r["date"]) >= target_date for r in h2h[:5]):
         raise SystemExit("Squad preview blocked: head-to-head sample must contain five unique pre-match records.")
 
     venue = data.get("venue_last_10_matches") or []
-    require_records(venue, 10, "exact-ground last ten", ("date", "teams", "score", "result", "venue", "source"))
+    require_records(venue, 10, "exact-ground last ten", ("date", "teams", "score", "result", "venue", "source", "format"))
     keys = [venue_key(row) for row in venue[:10]]
+    venue_name = norm(str(target_venue).split(",")[0])
+    format_aliases = {"ODI", "WODI"} if target_format in {"ODI", "WODI"} else (
+        {"TEST", "WTEST"} if target_format in {"TEST", "WTEST"} else {"T20", "T20I"}
+    )
     if any(key is None for key in keys) or len(set(keys)) != 10 or any(str(r["date"]) >= target_date for r in venue[:10]):
         raise SystemExit("Squad preview blocked: exact-ground last ten must contain ten unique, pre-match scorecards.")
+    if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
+           for row in venue[:10]):
+        raise SystemExit("Squad preview blocked: venue sample contains a different ground or match format.")
     completed_venue_rows = [
         row for row in venue[:10]
         if not any(tag in str(row.get("result") or "").casefold()
@@ -136,10 +153,13 @@ def validate_sections(data, expected, target_date):
     if same.get("verified") is not True:
         raise SystemExit("Squad preview blocked: same-ground last-five sample is not verified.")
     same_matches = same.get("matches") or []
-    require_records(same_matches, 5, "same-ground last five", ("date", "teams", "score", "result", "venue", "source"))
+    require_records(same_matches, 5, "same-ground last five", ("date", "teams", "score", "result", "venue", "source", "format"))
     same_keys = [venue_key(row) for row in same_matches[:5]]
     if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
         raise SystemExit("Squad preview blocked: same-ground last five must contain five unique, pre-match scorecards.")
+    if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
+           for row in same_matches[:5]):
+        raise SystemExit("Squad preview blocked: same-ground sample contains a different ground or match format.")
     for team in expected:
         rows = forms.get(team) or []
         require_records(rows, 5, f"{team} overall form", ("date", "opponent", "score", "opponent_score", "result", "source"))
@@ -194,7 +214,7 @@ def main():
         for player in players:
             validate_player_history(player, target_date, target_format, target_gender)
 
-    validate_sections(data, expected, target_date)
+    validate_sections(data, expected, target_date, match.get("venue") or "", target_format)
     print("Squad preview ready: every named squad member has a validated, sourced ten-match history coverage status; all six shared research panels are complete. NOT the official playing XI.")
 
 
