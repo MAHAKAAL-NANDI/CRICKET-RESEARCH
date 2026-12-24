@@ -73,7 +73,7 @@ def main():
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
-        xi_confirmed=fixture_identity_matches and validate_official_xi(data)[0]
+        xi_confirmed=(same_fixture or fixture_identity_matches) and validate_official_xi(data)[0]
     except Exception:
         xi_confirmed=False
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
