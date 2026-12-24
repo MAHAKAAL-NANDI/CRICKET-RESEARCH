@@ -182,7 +182,9 @@ jobs:
         if: steps.match.outputs.skip != 'true'
         run: python scripts/cleanup_completed_match.py
       - name: Delete the public Telegram match report after verified completion
+        id: telegram_delete
         if: steps.cleanup.outputs.cleaned == 'true' && steps.telegram_receipt.outputs.message_id != ''
+        continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -214,6 +216,11 @@ jobs:
           for artifact_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq ".artifacts[] | select(.name == \"cricket-match-analysis-image-$MATCH_SLOT\" or .name == \"cricket-research-a3-landscape-excel-$MATCH_SLOT\" or .name == \"nandi-live-cricket-comparison-$MATCH_SLOT\") | .id"); do
             gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
           done
+      - name: Fail after local purge if Telegram report deletion was not confirmed
+        if: steps.cleanup.outputs.cleaned == 'true' && steps.telegram_receipt.outputs.message_id != '' && steps.telegram_delete.outcome != 'success'
+        run: |
+          echo "Local match data and artifacts were purged, but Telegram did not confirm public report deletion." >&2
+          exit 1
       - name: Check whether a complete official-XI report is ready
         id: readiness
         if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true'
