@@ -12,9 +12,10 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             "recent_matches":[{} for _ in range(count)],
         }
 
-    def test_accepts_sourced_partial_history_without_lowering_target(self):
+    def test_rejects_partial_history_even_when_sources_were_checked(self):
         ok, reason=validate_player_history_coverage(self.player(5))
-        self.assertTrue(ok, reason)
+        self.assertFalse(ok)
+        self.assertIn("partial histories block report readiness", reason)
 
     def test_rejects_zero_records_even_after_sources_were_checked(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_verified_records_in_checked_sources"))
