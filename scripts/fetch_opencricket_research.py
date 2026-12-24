@@ -164,6 +164,11 @@ def merge_rows(existing, incoming, key_fn, limit):
     return sorted(merged.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:limit]
 
 
+def normalized_scoreline(value):
+    parts = re.split(r"\s+vs\s+", str(value or ""), maxsplit=1, flags=re.I)
+    return tuple(re.sub(r"\s*\([^)]*\)", "", part).strip() for part in parts)
+
+
 def team_form_result(summary, team_id, team_name):
     winner_id = str(summary.get("winner_id") or "")
     if winner_id:
@@ -392,7 +397,7 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
     def form_key(row):
         return (str(row.get("date") or ""), norm(row.get("opponent")), str(row.get("format") or ""))
     def h2h_key(row):
-        return (str(row.get("date") or ""), norm(row.get("teams")), norm(row.get("score")))
+        return (str(row.get("date") or ""), norm(row.get("teams")), normalized_scoreline(row.get("score")))
     def venue_key(row):
         return (str(row.get("date") or ""), norm(row.get("teams")), norm(row.get("score")))
 
