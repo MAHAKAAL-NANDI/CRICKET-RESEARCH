@@ -114,6 +114,22 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
         data["opencricket_profile_errors"] = [reason]
         return 0, [reason]
 
+    target = data.get("target_match") or {}
+    target_key = "|".join(str(target.get(k) or "") for k in ("team_1", "team_2", "date"))
+    batch = data.get("opencricket_profile_batch") or {}
+    prior_names = list(batch.get("player_names") or []) if batch.get("target_match_key") == target_key else []
+    prior_names.extend(
+        str(player.get("name") or "")
+        for team in (data.get("teams") or [])
+        for player in (team.get("players") or [])
+        if player.get("opencricket_profile")
+    )
+    attempted = {norm(name) for name in prior_names if norm(name)}
+    remaining = max(0, int(max_players) - len(attempted))
+    if remaining <= 0 and os.getenv("OPENCRICKET_FORCE_REFRESH", "").strip() != "1":
+        data["opencricket_profile_status"] = "fixture_quota_capped"
+        return 0, ["Skipped: this fixture has already used its five-player OpenCricket profile allowance."]
+
     updated = 0
     errors = []
     team_players = []
@@ -121,7 +137,7 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
         group = []
         for player in team.get("players") or []:
             name = str(player.get("name") or "").strip()
-            if name and not player.get("opencricket_profile"):
+            if name and not player.get("opencricket_profile") and norm(name) not in attempted:
                 group.append((name, player))
         team_players.append(group)
 
@@ -137,29 +153,49 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
             if k and k not in seen:
                 seen.add(k)
                 unique.append((name, player))
-    for name, player in unique[:max_players]:
+    selected = unique[:remaining]
+    selected_names = [name for name, _ in selected]
+    batch_names = list(dict.fromkeys(prior_names + selected_names))
+    data["opencricket_profile_batch"] = {
+        "target_match_key": target_key, "player_names": batch_names,
+        "requested_players": len(batch_names),
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "request_count": int(batch.get("request_count") or 0),
+    }
+
+    last_request = [0.0]
+    request_count = [0]
+    def rate_limited_get(path, params=None):
+        elapsed = time.monotonic() - last_request[0] if last_request[0] else 6.1
+        if last_request[0] and elapsed < 6.1:
+            time.sleep(6.1 - elapsed)
+        result = get(path, key, params)
+        last_request[0] = time.monotonic()
+        request_count[0] += 1
+        return result
+
+    for name, player in selected:
         try:
-            search_payload, _, _ = get("/search", key, {"q": name, "type": "player", "limit": 10})
-            time.sleep(6.1)
+            search_payload, _, _ = rate_limited_get("/search", {"q": name, "type": "player", "limit": 10})
             player_id = exact_player_id(search_rows(search_payload), name)
             if not player_id:
                 errors.append(name + ": no unique exact-name player match")
                 continue
-            profile_payload, _, profile_url = get("/players/" + urllib.parse.quote(player_id, safe="_-"), key)
+            profile_payload, _, profile_url = rate_limited_get("/players/" + urllib.parse.quote(player_id, safe="_-"))
             record = profile_record(name, profile_payload, profile_url)
             if not record:
                 errors.append(name + ": profile response did not match requested player")
                 continue
             player["opencricket_profile"] = record
             updated += 1
-            # Keep every request below the published 10/minute Starter limit.
-            time.sleep(6.1)
         except urllib.error.HTTPError as exc:
             errors.append(name + ": HTTP " + str(exc.code))
             if exc.code == 429:
                 break
         except Exception as exc:
             errors.append(name + ": " + str(exc)[:180])
+    data["opencricket_profile_batch"]["request_count"] = int(batch.get("request_count") or 0) + request_count[0]
+    data["opencricket_profile_batch"]["checked_at"] = datetime.now(timezone.utc).isoformat()
     data["opencricket_profile_status"] = "success" if updated else ("partial" if errors else "no_new_profiles")
     data["opencricket_profiles_updated"] = updated
     data["opencricket_profiles_checked_at"] = datetime.now(timezone.utc).isoformat()
