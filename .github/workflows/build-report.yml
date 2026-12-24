@@ -209,6 +209,12 @@ jobs:
           if ! python scripts/fetch_team_last_5_cricsheet.py; then
             echo "::warning::Cricsheet team-form archive unavailable; continuing to independent research collectors. Missing records remain blocked by strict readiness validation."
           fi
+      - name: Fill exact head-to-head last-five from Cricsheet
+        if: steps.refresh.outputs.refresh == 'true'
+        run: |
+          if ! python scripts/fetch_h2h_cricsheet.py; then
+            echo "::warning::Cricsheet H2H archive unavailable; existing verified H2H data is retained and strict readiness remains blocked."
+          fi
       - name: Fill incomplete women's ODI player histories from TigZig SQL API
         if: steps.refresh.outputs.refresh == 'true'
         run: |
