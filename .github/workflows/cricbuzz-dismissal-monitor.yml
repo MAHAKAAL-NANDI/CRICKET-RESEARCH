@@ -33,7 +33,7 @@ jobs:
   poll-dismissals:
     outputs:
       newly_out: ${{ steps.poll.outputs.newly_out }}
-      snapshot_changed: ${{ steps.poll.outputs.snapshot_changed == 'true' || steps.fancode.outputs.snapshot_changed == 'true' }}
+      snapshot_changed: ${{ steps.poll.outputs.snapshot_changed == 'true' || steps.fancode.outputs.snapshot_changed == 'true' || steps.sportmonks.outputs.snapshot_changed == 'true' }}
       cleaned: ${{ steps.cleanup.outputs.cleaned }}
       xi_newly_confirmed: ${{ steps.xi_state.outputs.previously_confirmed == 'false' && steps.xi.outputs.confirmed == 'true' }}
     runs-on: ubuntu-latest
@@ -166,6 +166,12 @@ jobs:
           FANCODE_MATCH_DATA_URL: ${{ vars.FANCODE_MATCH_DATA_URL }}
           FANCODE_API_TOKEN: ${{ secrets.FANCODE_API_TOKEN }}
         run: python scripts/poll_fancode_dismissals.py
+      - name: Poll Sportmonks Cricket API v2 live wicket feed
+        id: sportmonks
+        if: steps.match.outputs.skip != 'true'
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+        run: python scripts/poll_sportmonks_dismissals.py
       - name: Delete active fixture data after verified completion
         id: cleanup
         if: steps.match.outputs.skip != 'true'
