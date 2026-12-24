@@ -46,15 +46,30 @@ def main():
     if old_match_id and new_match_id and old_match_id != new_match_id:
         same_fixture=False
     fixture_xi=fixture.get("official_playing_xi") or {}
-    if fixture_xi.get("target_match_key")==key:
+    # A team/date key is not sufficient to import a saved XI. Accept it only
+    # when it is already bound to the unchanged research fixture, or when the
+    # XI payload explicitly carries the selected venue and provider match ID.
+    fixture_xi_venue=norm(fixture_xi.get("target_match_venue"))
+    fixture_xi_match_id=str(fixture_xi.get("target_match_id") or "").strip()
+    fixture_identity_matches=(
+        fixture_xi.get("target_match_key")==key
+        and (
+            same_fixture
+            or (
+                fixture_xi_venue==norm(venue)
+                and bool(new_match_id)
+                and fixture_xi_match_id==new_match_id
+            )
+        )
+    )
+    if fixture_identity_matches:
         data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
             "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
-            "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
+            "cricbuzz_match_id":new_match_id,"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
             "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
             "icc_match_url":str(target.get("icc_match_url") or ""),
             "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
         data["official_playing_xi"]=fixture_xi
-        same_fixture=True
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
