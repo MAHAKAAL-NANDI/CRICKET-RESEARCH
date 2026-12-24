@@ -13,23 +13,24 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: nandi-official-xi-watch-slot-1
-  cancel-in-progress: false
-
 jobs:
   poll:
+    # Each configured match slot is independently watched. Empty slots safely skip.
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ["1", "2"]
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs:
-      confirmed: ${{ steps.verify.outputs.confirmed }}
-      slot: ${{ steps.slot.outputs.value }}
-      active: ${{ steps.stage.outputs.active }}
-      pre_match: ${{ steps.window.outputs.pre_match }}
+    concurrency:
+      group: nandi-official-xi-watch-slot-${{ matrix.slot }}
+      cancel-in-progress: false
     steps:
       - name: Select active match slot
         id: slot
-        run: echo "value=1" >> "$GITHUB_OUTPUT"
+        env:
+          MATCH_SLOT: ${{ matrix.slot }}
+        run: echo "value=$MATCH_SLOT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
@@ -120,7 +121,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.json
+          MATCH_SLOT="${{ steps.slot.outputs.value }}" python - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          slot=os.environ["MATCH_SLOT"]
+          target=Path("data/research.json") if slot=="1" else Path("data/match2/research.json")
+          if slot not in {"1","2"}:
+              raise SystemExit("Invalid match slot")
+          target.parent.mkdir(parents=True,exist_ok=True)
+          shutil.copyfile("data/research.json",target)
+          print("Persisting verified XI to "+str(target))
+          PY
+          git add "$(python3 scripts/match_slot.py path)"
           if git diff --cached --quiet; then
             echo "Verified XI already persisted."
           else
@@ -128,22 +140,20 @@ jobs:
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
 
-  preview:
-    needs: poll
-    if: needs.poll.outputs.active == 'true' && needs.poll.outputs.pre_match == 'true' && needs.poll.outputs.confirmed != 'true'
-    uses: ./.github/workflows/build-report.yml
-    with:
-      slot: ${{ needs.poll.outputs.slot }}
-      live_refresh: false
-      source_ref: ${{ github.ref_name }}
-    secrets: inherit
+      - name: Dispatch complete squad preview for this fixture
+        if: steps.stage.outputs.active == 'true' && steps.window.outputs.pre_match == 'true' && steps.verify.outputs.confirmed != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MATCH_SLOT: ${{ steps.slot.outputs.value }}
+        run: |
+          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=false
+          echo "Dispatched validated-gate squad preview build for slot $MATCH_SLOT."
 
-  deliver:
-    needs: poll
-    if: needs.poll.outputs.confirmed == 'true'
-    uses: ./.github/workflows/build-report.yml
-    with:
-      slot: ${{ needs.poll.outputs.slot }}
-      live_refresh: false
-      source_ref: ${{ github.ref_name }}
-    secrets: inherit
+      - name: Dispatch final XI report build for this fixture
+        if: steps.stage.outputs.active == 'true' && steps.verify.outputs.confirmed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MATCH_SLOT: ${{ steps.slot.outputs.value }}
+        run: |
+          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=false
+          echo "Dispatched final-XI report build for slot $MATCH_SLOT."
