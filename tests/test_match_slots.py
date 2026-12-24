@@ -77,18 +77,19 @@ class MatchSlotTests(unittest.TestCase):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         self.assertNotIn("fetch_opencricket_profiles.py", monitor)
 
-    def test_telegram_delivery_requires_complete_official_xi_report_only(self):
+    def test_telegram_delivery_allows_validated_squad_preview_and_final_xi(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         step = text.split("- name: Send exact-format report image to Telegram")[1]
         condition = next(line for line in step.splitlines() if line.strip().startswith("if:"))
         self.assertIn("steps.readiness.outputs.ready == 'true'", condition)
-        self.assertNotIn("steps.squad_preview.outputs.ready == 'true'", condition)
+        self.assertIn("steps.squad_preview.outputs.ready == 'true'", condition)
         self.assertIn("steps.delivery.outputs.send == 'true'", condition)
-        self.assertIn('expected_stage = "final_xi"', text)
-        self.assertIn('if report_stage != "final_xi":', text)
+        self.assertIn('expected_stage = "final_xi" if final_ready else "squad_preview"', text)
+        self.assertIn('if report_stage not in {"final_xi", "squad_preview"}:', text)
         self.assertIn('report_stage = os.environ.get("REPORT_STAGE", "")', text)
         receipt = text.split("- name: Record confirmed Telegram report delivery")[1]
         self.assertIn("steps.readiness.outputs.ready == 'true'", receipt.splitlines()[1])
+        self.assertIn("steps.squad_preview.outputs.ready == 'true'", receipt.splitlines()[1])
         preview = (ROOT / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
         self.assertIn("Squad-preview Telegram delivery is disabled.", preview)
         self.assertNotIn("api.telegram.org", preview)
