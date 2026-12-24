@@ -9,11 +9,13 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 VENUE_SLUGS={
     "sharjah cricket stadium":"sharjah-cricket-stadium",
+    "junction oval":"junction-oval-melbourne",
+    "junction oval melbourne":"junction-oval-melbourne",
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "zayed cricket stadium":"zayed-cricket-stadium-abu-dhabi",
 }
-ALLOWED_FORMATS={"T20","T20I","IT20"}
+ALLOWED_FORMATS={"T20","T20I","IT20","WT20","W-T20","W-T20I","WT20I"}
 
 class Tables(HTMLParser):
     def __init__(self):
@@ -52,16 +54,13 @@ def parse_date(value):
         except ValueError: pass
     return ""
 
-def is_mens_exact_ground_t20(item, venue):
+def is_exact_ground_t20(item, venue):
     fmt=str(item.get("format") or "").strip().upper()
     row_venue=" ".join(str(item.get("venue") or "").casefold().split())
     target_ground=" ".join(str(venue or "").split(",")[0].casefold().split())
     if fmt not in ALLOWED_FORMATS or not target_ground or target_ground not in row_venue:
         return False
-    # Exclude women's records using available fixture/competition metadata.
-    text=" ".join(str(item.get(k) or "") for k in ("teams","competition","match","gender")).casefold()
-    if re.search(r"\b(women|woman|womens|wom\.?|\bwt20\b|\bwpl\b)\b",text):
-        return False
+    # Ground-wide sample includes T20-family matches at the venue by any teams/gender.
     return True
 
 def innings_runs(item):
@@ -87,7 +86,7 @@ def innings_within_t20_limit(score):
 
 def apply_filtered_rows(data, venue, fresh_records):
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
-    filtered=[item for item in merged if is_mens_exact_ground_t20(item,venue)
+    filtered=[item for item in merged if is_exact_ground_t20(item,venue)
               and innings_within_t20_limit(item.get("score"))]
     # Deduplicate by match date and innings runs (order-independent), retaining first source row.
     unique={}
@@ -98,11 +97,11 @@ def apply_filtered_rows(data, venue, fresh_records):
         unique.setdefault((date,runs),item)
     ordered=sorted(unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True)[:10]
     data["venue_last_10_matches"]=ordered
-    data["venue_last_10_source"]="Filtered exact-ground men's T20/T20I/IT20 records; deduplicated by date and innings runs"
+    data["venue_last_10_source"]="Filtered exact-ground T20-family records (all teams/genders); deduplicated by date and innings runs"
     same=data.get("same_ground_last_5") or {}
     same["matches"]=ordered[:5]
     same["verified"]=len(same["matches"])==5
-    same["source"]="Filtered exact-ground men's T20/T20I/IT20 records"
+    same["source"]="Filtered exact-ground T20-family records (all teams/genders)"
     data["same_ground_last_5"]=same
     return ordered
 
@@ -132,6 +131,7 @@ def main():
         # Inspect each structured scorecard table; the page can expose distinct
         # T20-family scorecard tables for men and women. Innings-overs validation
         # below rejects any scorecard exceeding the T20 limit.
+        for table in parser.tables:
             if not table: continue
             header=[re.sub(r"[^a-z0-9]+"," ",x.casefold()).strip() for x in table[0]]
             if not (any(x=="date" for x in header) and any(x=="match" for x in header)
@@ -147,7 +147,7 @@ def main():
                 second=row[positions["2nd innings"]]; result=row[positions["result"]]
                 if not teams or not first or not second or not result: continue
                 records.append({"date":date,"teams":teams,"score":first+" vs "+second,"result":result,
-                    "venue":venue,"format":"T20","competition":"T20 matches at venue",
+                    "venue":venue,"format":"T20","gender":"mixed","competition":"T20-family matches at venue",
                     "source":url,"match_id":"fenstats:"+date+":"+teams})
             # Continue through the wider 20-match table as well. The first 10
             # window can include rain-cut/no-result games; older fully scored
@@ -164,7 +164,7 @@ def main():
         print("Filtered verified-format count="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
         sys.exit(1)
     save(data,"success" if len(ordered)>=10 else "partial")
-    print("FenStats supplied "+str(len(records))+" records; filtered exact-ground men's T20 sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
+    print("FenStats supplied "+str(len(records))+" records; filtered exact-ground T20-family sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
 
 if __name__=="__main__":
     main()
