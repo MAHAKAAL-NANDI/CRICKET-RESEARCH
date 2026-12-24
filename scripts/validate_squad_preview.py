@@ -123,6 +123,13 @@ def validate_sections(data, expected, target_date):
     keys = [venue_key(row) for row in venue[:10]]
     if any(key is None for key in keys) or len(set(keys)) != 10 or any(str(r["date"]) >= target_date for r in venue[:10]):
         raise SystemExit("Squad preview blocked: exact-ground last ten must contain ten unique, pre-match scorecards.")
+    completed_venue_rows = [
+        row for row in venue[:10]
+        if not any(tag in str(row.get("result") or "").casefold()
+                   for tag in ("no result", "abandoned", "match abandoned"))
+    ]
+    if not completed_venue_rows:
+        raise SystemExit("Squad preview blocked: the venue sample has no completed innings for second-innings and score metrics.")
 
     forms = data.get("team_last_5") or {}
     same = data.get("same_ground_last_5") or {}
