@@ -266,7 +266,10 @@ def main():
                     ws.cell(subrow, base, clean(p.get("name")))
                     ws.cell(subrow, base+1, label)
                     for k in range(10):
-                        ws.cell(subrow, base+2+k, match_value(matches[k], kind) if k < len(matches) else "")
+                        value = match_value(matches[k], kind) if k < len(matches) else ""
+                        if not matches and p.get("history_status") == "pending_official_xi":
+                            value = "Pending official XI — player history refresh is deferred"
+                        ws.cell(subrow, base+2+k, value)
             row += 2
         style_range(ws, row - max_players*2, row-1, 1, 24)
 
