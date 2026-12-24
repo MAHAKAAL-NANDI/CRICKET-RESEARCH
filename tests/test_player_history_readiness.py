@@ -20,7 +20,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("no verified player-history records", reason)
 
-    def test_sourced_partial_history_remains_explicitly_accepted(self):
+    def test_sourced_partial_history_is_blocked(self):
         player = {
             "name": "Example Player",
             "history_required_records": 10,
@@ -30,7 +30,8 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             "history_sources_checked": ["Cricsheet"],
         }
         valid, reason = validate_player_history_coverage(player)
-        self.assertTrue(valid, reason)
+        self.assertFalse(valid)
+        self.assertIn("partial histories block report readiness", reason)
 
     def test_verified_no_prior_appearances_can_be_explicitly_recorded(self):
         player = {
@@ -40,6 +41,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             "history_status": "no_prior_appearances_confirmed",
             "history_checked_at": "2026-12-24T08:00:00+00:00",
             "history_sources_checked": ["Official board player profile"],
+            "history_no_appearances_evidence": [{"source_url":"https://example.com/player","source_name":"Official board player profile","finding":"Verified no prior appearances"}],
         }
         valid, reason = validate_player_history_coverage(player)
         self.assertTrue(valid, reason)

@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
     "complete_last_10",
-    "partial_verified_history",
+    "no_prior_appearances_confirmed",
 }
 
 
@@ -53,12 +53,17 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if not isinstance(checked_sources, list) or not checked_sources or not all(str(s).strip() for s in checked_sources):
         raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
 
-    if not records:
-        raise SystemExit(f"Squad preview blocked: {name} has no verified player-history records; a full-data squad report cannot be produced.")
-    if status == "complete_last_10" and len(records) != 10:
-        raise SystemExit(f"Squad preview blocked: {name} is marked complete without ten history records.")
-    if status == "partial_verified_history" and not 1 <= len(records) < 10:
-        raise SystemExit(f"Squad preview blocked: {name} has an inconsistent partial-history status.")
+    if status == "no_prior_appearances_confirmed":
+        evidence = player.get("history_no_appearances_evidence")
+        if records or not isinstance(evidence, list) or not evidence or not all(
+            isinstance(item, dict) and valid_https(item.get("source_url"))
+            and str(item.get("source_name") or "").strip()
+            and str(item.get("finding") or "").strip()
+            for item in evidence
+        ):
+            raise SystemExit(f"Squad preview blocked: {name} has no prior appearances without explicit HTTPS source evidence.")
+    elif len(records) != 10 or status != "complete_last_10":
+        raise SystemExit(f"Squad preview blocked: {name} has only {len(records)}/10 verified history records; partial histories block report readiness.")
     verified_count = player.get("history_verified_records")
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
