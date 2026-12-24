@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from fetch_h2h_cricsheet import collect_h2h
+from fetch_h2h_cricsheet import collect_h2h, has_complete_h2h
 
 
 def sample_match(date="2026-01-01"):
@@ -49,6 +49,7 @@ class H2HCollectorTests(unittest.TestCase):
                          ["2026-01-07", "2026-01-06", "2026-01-05", "2026-01-04", "2026-01-03"])
         self.assertTrue(all(row["teams"] == "Alpha vs Beta" for row in data["h2h_last_5"]))
         self.assertTrue(all(row["source"].startswith("https://") for row in data["h2h_last_5"]))
+        self.assertTrue(has_complete_h2h(data))
 
     def test_excludes_future_and_non_head_to_head_fixtures(self):
         prior = sample_match("2026-01-01")
@@ -62,6 +63,28 @@ class H2HCollectorTests(unittest.TestCase):
         count = collect_h2h(data, self.archive([prior, future, other]))
         self.assertEqual(count, 1)
         self.assertEqual(data["h2h_last_5"][0]["date"], "2026-01-01")
+        self.assertFalse(has_complete_h2h(data))
+
+    def test_cached_panel_must_be_exact_fixture_and_unique(self):
+        rows = [sample_match(f"2026-01-{day:02d}") for day in range(1, 6)]
+        data = {"target_match": {
+            "team_1": "Alpha", "team_2": "Beta", "date": "2026-02-01",
+            "format": "T20",
+        }}
+        collect_h2h(data, self.archive(rows))
+        self.assertTrue(has_complete_h2h(data))
+        data["target_match"]["team_2"] = "Gamma"
+        self.assertFalse(has_complete_h2h(data))
+
+    def test_cached_panel_rejects_duplicate_match_ids(self):
+        rows = [sample_match(f"2026-01-{day:02d}") for day in range(1, 6)]
+        data = {"target_match": {
+            "team_1": "Alpha", "team_2": "Beta", "date": "2026-02-01",
+            "format": "T20",
+        }}
+        collect_h2h(data, self.archive(rows))
+        data["h2h_last_5"][1]["match_id"] = data["h2h_last_5"][0]["match_id"]
+        self.assertFalse(has_complete_h2h(data))
 
 
 if __name__ == "__main__":
