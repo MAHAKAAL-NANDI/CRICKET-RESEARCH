@@ -244,6 +244,14 @@ def record_key(record):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    xi_verified, xi_reason = validate_official_xi(data)
+    if not xi_verified:
+        print("Cricbuzz player-history supplement skipped until first-party official XI verification: " + xi_reason)
+        return 0
     match = data.get("target_match") or {}
     if str(match.get("format") or "").upper() not in T20_FORMATS:
         print("Cricbuzz player-history supplement skipped: target is not men's T20/T20I.")
