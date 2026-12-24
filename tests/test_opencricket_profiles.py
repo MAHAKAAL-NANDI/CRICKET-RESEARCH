@@ -1,0 +1,64 @@
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+SPEC = importlib.util.spec_from_file_location(
+    "fetch_opencricket_profiles",
+    Path(__file__).resolve().parents[1] / "scripts" / "fetch_opencricket_profiles.py",
+)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class FakeResponse:
+    status = 200
+    headers = {"Content-Type": "application/json"}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def read(self):
+        return json.dumps({"data": [{"id": "player_cs_123", "name": "Test Player"}]}).encode()
+
+
+class OpenCricketProfileTests(unittest.TestCase):
+    def test_api_uses_documented_bearer_authorization(self):
+        captured = {}
+
+        def fake_urlopen(request, timeout):
+            captured["request"] = request
+            captured["timeout"] = timeout
+            return FakeResponse()
+
+        with patch.object(MODULE.urllib.request, "urlopen", side_effect=fake_urlopen):
+            payload, headers, url = MODULE.api_get("/search", "secret-key", {"q": "Test Player", "type": "player", "limit": 10})
+
+        request = captured["request"]
+        self.assertEqual(request.get_header("Authorization"), "Bearer secret-key")
+        self.assertIsNone(request.get_header("X-api-key"))
+        self.assertIn("/v1/search?", url)
+        self.assertEqual(payload["data"][0]["name"], "Test Player")
+        self.assertEqual(captured["timeout"], 25)
+
+    def test_exact_player_match_uses_stable_id(self):
+        rows = [
+            {"type": "player", "name": "Test Player", "id": "player_cs_123"},
+            {"type": "player", "name": "Test Player Jr", "id": "player_cs_456"},
+        ]
+        self.assertEqual(MODULE.exact_player_id(rows, "Test Player"), "player_cs_123")
+
+    def test_ambiguous_exact_matches_are_rejected(self):
+        rows = [
+            {"type": "player", "name": "Test Player", "id": "player_cs_123"},
+            {"type": "player", "name": "Test Player", "id": "player_cs_456"},
+        ]
+        self.assertIsNone(MODULE.exact_player_id(rows, "Test Player"))
+
+
+if __name__ == "__main__":
+    unittest.main()
