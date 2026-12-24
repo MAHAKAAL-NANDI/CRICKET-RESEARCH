@@ -33,7 +33,7 @@ jobs:
   poll-dismissals:
     outputs:
       newly_out: ${{ steps.poll.outputs.newly_out }}
-      snapshot_changed: ${{ steps.poll.outputs.snapshot_changed }}
+      snapshot_changed: ${{ steps.poll.outputs.snapshot_changed == 'true' || steps.fancode.outputs.snapshot_changed == 'true' }}
       cleaned: ${{ steps.cleanup.outputs.cleaned }}
       xi_newly_confirmed: ${{ steps.xi_state.outputs.previously_confirmed == 'false' && steps.xi.outputs.confirmed == 'true' }}
     runs-on: ubuntu-latest
@@ -159,6 +159,13 @@ jobs:
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
         run: python scripts/poll_cricbuzz_dismissals.py
+      - name: Poll FanCode authorized live dismissal feed
+        id: fancode
+        if: steps.match.outputs.skip != 'true'
+        env:
+          FANCODE_MATCH_DATA_URL: ${{ vars.FANCODE_MATCH_DATA_URL }}
+          FANCODE_API_TOKEN: ${{ secrets.FANCODE_API_TOKEN }}
+        run: python scripts/poll_fancode_dismissals.py
       - name: Delete active fixture data after verified completion
         id: cleanup
         if: steps.match.outputs.skip != 'true'
