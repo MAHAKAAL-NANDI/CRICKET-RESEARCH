@@ -98,6 +98,15 @@ def main():
             old.setdefault("bowling", {})
             old.setdefault("recent_matches", [])
             old.setdefault("history_required_records", 10)
+            if xi_confirmed:
+                if old.get("history_status") == "pending_official_xi":
+                    for field in ("history_status", "history_checked_at", "history_sources_checked", "history_verified_records"):
+                        old.pop(field, None)
+            elif not old.get("recent_matches") and not old.get("history_status"):
+                old["history_status"] = "pending_official_xi"
+                old["history_checked_at"] = checked
+                old["history_sources_checked"] = ["Deferred until official XI is confirmed"]
+                old["history_verified_records"] = 0
             players.append(old)
         output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_checked_at": checked})
 
