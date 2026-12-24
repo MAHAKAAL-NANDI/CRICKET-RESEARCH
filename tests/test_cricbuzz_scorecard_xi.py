@@ -64,7 +64,7 @@ class CricbuzzScorecardXITests(unittest.TestCase):
                 self.assertEqual(saved["official_playing_xi_candidate"]["status"], "candidate_unverified")
                 self.assertEqual(saved["official_playing_xi_candidate"]["teams"], selected)
                 self.assertFalse(validate_official_xi(saved)[0])
-                self.assertEqual(output_path.read_text(encoding="utf-8"), "confirmed=false\\n")
+                self.assertEqual(output_path.read_text(encoding="utf-8"), "confirmed=false\n")
             finally:
                 poll.DATA = original_data
                 if original_output is None:
