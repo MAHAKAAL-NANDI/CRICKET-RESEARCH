@@ -241,7 +241,6 @@ jobs:
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_PLAYERS: "5"
-          OPENCRICKET_MAX_PLAYERS: "22"
         run: python scripts/fetch_opencricket_profiles.py
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
