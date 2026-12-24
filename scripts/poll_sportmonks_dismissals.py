@@ -191,7 +191,7 @@ def main():
     scorecard = build_snapshot(fixture, research)
     from update_dismissals import apply_dismissals
     previous = sorted(norm(name) for name in (research.get("live_state") or {}).get("dismissed_players", []))
-    newly_out = apply_dismissals(research, scorecard)
+    newly_out = apply_dismissals(research, scorecard, preserve_existing=True)
     current = sorted(norm(name) for name in research.get("live_state", {}).get("dismissed_players", []))
     changed = previous != current
     if changed:
