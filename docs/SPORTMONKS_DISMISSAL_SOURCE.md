@@ -13,8 +13,8 @@ The scheduled dismissal monitor calls `scripts/poll_sportmonks_dismissals.py`. T
 
 Only explicit `balls[].score.is_wicket == true` events remove a player, using the delivery's `batsman_id` matched against the provider lineup. Unknown IDs, incomplete lineup, no exact fixture, stale/not-live fixture, missing ball feed, or provider errors fail closed. API tokens are not printed in logs.
 
-The source is integrated alongside the existing Cricbuzz and FanCode adapters. It does not bypass official-XI validation, full-report readiness, or alert delivery gates.
+The active dismissal monitor uses two adapters: Cricbuzz's public match-centre scorecard (with the fixture-bound Cricket Australia scorecard as its fallback) and Sportmonks Cricket API v2 when its API token is configured. FanCode is not used. Both adapters must bind to the selected fixture; live dismissal updates are rejected unless the exact official XI is verified and the registered player lists contain exactly those 11 names per team. The adapters do not bypass full-report readiness or alert-delivery gates.
 
 ## Validation limitation
 
-Unit tests exercise fixture binding and wicket mapping with representative response structures. CI success does not substitute for an authenticated live poll. Before relying on it, test against an actual authorized fixture and verify Sportmonks returns the expected relationship fields and wicket flags for the selected competition.
+Unit tests exercise fixture binding and wicket mapping with representative response structures. CI success does not substitute for an authenticated live poll. Before relying on Sportmonks, confirm that the repository secret `SPORTMONKS_API_TOKEN` is configured and test an actual authorized fixture. The workflow runs every five minutes for both configured match slots. A missing token is reported as `not_configured`; a provider error fails that adapter closed and does not authorize a guessed dismissal.
