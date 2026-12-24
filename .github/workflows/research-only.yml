@@ -22,6 +22,7 @@ on:
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
       - scripts/build_report.py
+      - scripts/render_template_image.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_opencricket_profiles.py
       - tests/test_player_name_aliases.py
