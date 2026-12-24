@@ -288,7 +288,7 @@ class CricsheetRefreshRunTests(unittest.TestCase):
             "target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22","format":"T20",
                             "venue":"Dubai International Cricket Stadium"},
             "teams":[],"h2h_last_5":[_h2h_row(STALE)],
-            "cricsheet_history_version":15,"cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",
+            "cricsheet_history_version":16,"cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",
             "cricsheet_history_xi_verified":False,
             "cricsheet_history_checked_at":datetime.now(timezone.utc).isoformat(),
             "cricsheet_archives_checked":1,
