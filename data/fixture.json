@@ -82,5 +82,7 @@
   },
   "squad_snapshot_as_of": "2026-12-25",
   "venue_source_refresh_as_of": "2026-12-25",
-  "research_pipeline_revision": "1c766a01c1dc0d069ac3688656371e7f68ff6709"
+  "research_pipeline_revision": "1c766a01c1dc0d069ac3688656371e7f68ff6709",
+  "report_refresh_requested_at": "2026-12-24T21:09:53.404Z",
+  "report_refresh_requested_by": "user_requested_full_published_squad_report"
 }
