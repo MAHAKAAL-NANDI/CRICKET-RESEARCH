@@ -122,6 +122,16 @@ def match_teams(match):
     return home, away
 
 
+def match_date(match):
+    """Read the provider's documented kickoff_utc field before legacy aliases."""
+    for key in ("kickoff_utc", "date", "starting_at", "start_time", "date_time", "game_date", "scheduled_at"):
+        value = match.get(key)
+        parsed = parse_date(value)
+        if parsed:
+            return parsed
+    return ""
+
+
 def is_finished(match):
     status = str(match.get("status") or match.get("state") or "").casefold()
     return any(word in status for word in ("finished", "complete", "result", "abandoned", "no result"))
@@ -210,7 +220,7 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
     home, away = match_teams(match)
     if not home or not away:
         return {}, "invalid"
-    date = parse_date(match.get("date") or match.get("starting_at") or match.get("start_time") or match.get("date_time"))
+    date = match_date(match)
     if not date or date >= target_date or not is_finished(match):
         return {}, "not_completed_or_outside_window"
     match_id = str(match.get("id") or match.get("match_id") or "").strip()
@@ -407,10 +417,10 @@ def main():
     for match in matches:
         if not isinstance(match, dict) or not is_finished(match) or not belongs_to_series(match, series_name):
             continue
-        date = parse_date(match.get("date") or match.get("starting_at") or match.get("start_time") or match.get("date_time"))
+        date = match_date(match)
         if date and date < target_date and (match.get("id") or match.get("match_id")):
             eligible.append(match)
-    eligible.sort(key=lambda row: parse_date(row.get("date") or row.get("starting_at") or row.get("start_time") or row.get("date_time")), reverse=True)
+    eligible.sort(key=lambda row: match_date(row), reverse=True)
 
     incoming_by_player = {id(player): [] for player in players_by_name.values()}
     fetched = unavailable = invalid = 0
