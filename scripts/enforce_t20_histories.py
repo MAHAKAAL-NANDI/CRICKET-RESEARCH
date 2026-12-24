@@ -19,7 +19,7 @@ def target_gender(match):
         return "female"
     # Abbreviated team naming convention, e.g. "India W" / "India Women".
     import re
-    if any(re.search(r"(?:^|\\s)w(?:$|\\s)", str(match.get(k) or ""), re.I) for k in ("team_1", "team_2")):
+    if any(re.search(r"(?:^|\s)w(?:$|\s)", str(match.get(k) or ""), re.I) for k in ("team_1", "team_2")):
         return "female"
     return "male"
 
