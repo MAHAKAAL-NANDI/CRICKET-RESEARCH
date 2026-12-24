@@ -139,6 +139,7 @@ def main():
     if output_path:
         with open(output_path, "a", encoding="utf-8") as output:
             output.write("snapshot_changed=" + ("true" if changed else "false") + "\n")
+            output.write("newly_out=" + json.dumps(newly_out, ensure_ascii=False) + "\n")
     print(json.dumps({"provider": "FanCode", "newly_confirmed_dismissals": newly_out,
                       "snapshot_changed": changed,
                       "dismissed_players": research.get("live_state", {}).get("dismissed_players", [])},
