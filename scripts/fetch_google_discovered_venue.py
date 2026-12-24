@@ -179,7 +179,7 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
             continue
         if target_date and date >= target_date:
             continue
-                try:
+        try:
             innings_number = int(row[ti["inn"]].strip())
         except (ValueError, IndexError):
             continue
