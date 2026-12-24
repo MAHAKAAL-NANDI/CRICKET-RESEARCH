@@ -115,6 +115,9 @@ jobs:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
         run: |
           python scripts/poll_cricbuzz_playing_xi.py
+          # Cricbuzz is a discovery source only; accept the XI only after the
+          # official board/ICC or approved Cricket Australia scorecard verifier.
+          python scripts/verify_official_board_xi.py
           python - <<'PY'
           import json, os
           from scripts.xi_validation import validate_official_xi
