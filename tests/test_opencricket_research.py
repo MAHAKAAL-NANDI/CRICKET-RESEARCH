@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 
 from pathlib import Path
 import sys
@@ -40,6 +41,34 @@ class OpenCricketSharedResearchTests(unittest.TestCase):
     def test_venue_resolution_uses_exact_city_when_api_name_has_city_suffix(self):
         rows = [{"type": "venue", "id": "venue1", "name": "Barabati Stadium, Cuttack", "city": "Cuttack"}]
         self.assertEqual(research.exact_entity_id(rows, "Barabati Stadium", "venue", "Cuttack"), "venue1")
+
+    def test_fresh_complete_panels_skip_duplicate_api_requests(self):
+        row = {"date": "2026-12-20", "teams": "India vs Sri Lanka", "score": "160/6 (20) vs 155/8 (20)",
+               "result": "India won by 5 runs", "source": "https://cricsheet.org/matches/example"}
+        form1 = {"date": "2026-12-20", "opponent": "Sri Lanka", "score": "160/6 (20)",
+                 "opponent_score": "155/8 (20)", "result": "Won", "source": row["source"]}
+        form2 = {"date": "2026-12-20", "opponent": "India", "score": "155/8 (20)",
+                 "opponent_score": "160/6 (20)", "result": "Lost", "source": row["source"]}
+        data = {
+            "target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-24",
+                             "venue": "Barabati Stadium, Cuttack, India"},
+            "h2h_last_5": [dict(row) for _ in range(5)],
+            "team_last_5": {"India": [dict(form1) for _ in range(5)], "Sri Lanka": [dict(form2) for _ in range(5)]},
+            "venue_last_10_matches": [dict(row) for _ in range(10)],
+            "same_ground_last_5": {"verified": True, "matches": [dict(row) for _ in range(5)]},
+            "opencricket_shared_research": {
+                "target_match_key": "India|Sri Lanka|2026-12-24", "status": "success",
+                "checked_at": datetime.now(timezone.utc).isoformat(),
+            },
+        }
+        calls = []
+        requests, errors = research.main_collect(
+            data, "test-key", get=lambda *args, **kwargs: calls.append((args, kwargs)),
+            sleep=lambda _: None,
+        )
+        self.assertEqual(requests, 0)
+        self.assertEqual(calls, [])
+        self.assertTrue(any("Skipped" in error for error in errors))
 
     def test_starter_api_populates_all_shared_match_panels(self):
         team1_id, team2_id, venue_id = "team_cs_india", "team_cs_sri-lanka", "venue_cs_barabati"
