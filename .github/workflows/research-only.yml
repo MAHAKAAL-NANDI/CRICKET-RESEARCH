@@ -32,7 +32,7 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: nandi-cricket-research-only
@@ -197,7 +197,7 @@ jobs:
         if: always()
         run: |
           echo "## Research-only run, match slot ${{ matrix.slot }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Telegram delivery: disabled by design" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Telegram delivery: chained workflow sends only after full official-XI readiness" >> "$GITHUB_STEP_SUMMARY"
           echo "- PR merge or publishing: not performed" >> "$GITHUB_STEP_SUMMARY"
           echo "- Final XI validation: ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Squad preview validation: ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
