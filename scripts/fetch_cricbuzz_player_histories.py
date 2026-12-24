@@ -19,6 +19,8 @@ DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I"}
+HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I"}
+KNOWN_PROFILE_LINKS = {"rileykingsell": ("1431003", "riley-kingsell"), "brycejackson": ("55587", "bryce-jackson")}
 
 
 def norm(value):
@@ -109,6 +111,8 @@ def profile_map(scorecard_url):
     result = {}
     for name, player_id, slug in parser.links:
         result.setdefault(profile_norm(name), (player_id, slug))
+    for name, profile in KNOWN_PROFILE_LINKS.items():
+        result.setdefault(name, profile)
     return result
 
 
@@ -141,8 +145,9 @@ def parse_rows(html, kind, before_date):
             continue
         if row[0].casefold() in {"score", "wickets"}:
             continue
-        fmt = row[2].strip().upper()
-        if fmt not in T20_FORMATS:
+        raw_format = " ".join(row[2].strip().upper().split())
+        fmt = HISTORY_FORMAT_ALIASES.get(raw_format)
+        if not fmt:
             continue
         date = parse_date(row[4])
         if not date or date >= before_date:
@@ -317,8 +322,8 @@ def main():
             )
             player["history_required_records"] = 10
             player["history_coverage_note"] = (
-                f"{len(ordered)} verified T20/T20I matches found; no records were padded."
-                if len(ordered) < 10 else "Latest ten verified T20/T20I matches."
+                f"{len(ordered)} verified cross-format scorecards found; no records were padded."
+                if len(ordered) < 10 else "Latest ten verified cross-format scorecards."
             )
             changed += 1
             print(f"{name}: {len(ordered)} Cricbuzz/combined T20 records.")
