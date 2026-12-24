@@ -26,7 +26,7 @@
     "source": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
     "source_type": "live_scorecard",
     "announced_at": null,
-    "observed_at": "2026-12-24T14:59:26.349978+00:00",
+    "observed_at": "2026-12-24T15:09:57.677929+00:00",
     "teams": {
       "India": [
         "Vaibhav Sooryavanshi",
@@ -67,7 +67,7 @@
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
     "checked_at": "2026-12-24T14:59:24.695776+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "teams": [
     {
@@ -2269,8 +2269,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-24T14:59:24.695776+00:00"
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
     },
     {
       "name": "Sri Lanka",
@@ -3083,8 +3082,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
-      "squad_checked_at": "2026-12-24T14:59:24.695776+00:00"
+      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
     }
   ],
   "published_squads": {
@@ -3582,12 +3580,14 @@
   "live_state": {
     "dismissed_players": [
       "Abhishek Sharma",
+      "Axar Patel",
+      "Naman Dhir",
       "Shivam Dube",
       "Shreyas Iyer",
       "Tilak Varma",
       "Vaibhav Sooryavanshi"
     ],
-    "last_updated": "2026-12-24T14:58:38.369011+00:00",
+    "last_updated": "2026-12-24T15:10:00.869538+00:00",
     "source": "Cricbuzz public match-centre scorecard 151657",
     "match_id": "151657",
     "match_status": "live"
