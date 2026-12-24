@@ -60,6 +60,18 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertFalse(players["Team A"]["A3"]["role_verified"])
             self.assertTrue(players["Team A"]["A0"]["role_verified"])
 
+    def test_icc_match_centre_url_survives_fixture_loading(self):
+        fixture = self.fixture()
+        icc_url = "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"
+        fixture["target_match"]["icc_match_url"] = icc_url
+        fixture["target_match"]["sources"] = [icc_url]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.prepare(root, fixture, {})
+            loaded = self.run_loader(root)
+            self.assertEqual(loaded["target_match"]["icc_match_url"], icc_url)
+            self.assertIn(icc_url, loaded["target_match"]["sources"])
+
     def test_fixture_bound_official_xi_is_imported_and_squad_extras_trimmed(self):
         fixture=self.fixture()
         fixture["official_playing_xi"]={
