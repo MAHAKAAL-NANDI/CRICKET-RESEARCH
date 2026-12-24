@@ -41,7 +41,7 @@
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
     "checked_at": "2026-12-24T10:27:07.028195+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "teams": [
     {
@@ -2243,8 +2243,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-24T10:27:07.028195+00:00"
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
     },
     {
       "name": "Sri Lanka",
@@ -3057,8 +3056,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
-      "squad_checked_at": "2026-12-24T10:27:07.028195+00:00"
+      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
     }
   ],
   "published_squads": {
