@@ -56,7 +56,7 @@ def validate_snapshot(payload, research):
     match = research.get("target_match") or {}
     expected_id = str(match.get("fancode_match_id") or "").strip()
     actual_id = str(payload.get("match_id") or payload.get("fixture_id") or "").strip()
-    if not expected_id or actual_id != expected_id:
+    if not actual_id or (expected_id and actual_id != expected_id):
         raise RuntimeError("FanCode fixture ID is absent or does not match the configured exact fixture.")
     expected_date = str(match.get("date") or "").strip()
     actual_date = str(payload.get("date") or payload.get("match_date") or "").strip()
