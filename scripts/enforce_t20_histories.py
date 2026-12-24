@@ -18,7 +18,7 @@ def target_gender(match):
     if any(token in labels for token in ("women", "woman", "female")):
         return "female"
     import re
-    if any(re.search(r"(?:^|\\s)w(?:$|\\s)", str(match.get(k) or ""), re.I) for k in ("team_1", "team_2")):
+    if any(re.search(r"(?:^|\s)w(?:$|\s)", str(match.get(k) or ""), re.I) for k in ("team_1", "team_2")):
         return "female"
     return "male"
 
@@ -104,7 +104,7 @@ def main():
         str((data.get("target_match") or {}).get(k) or "") for k in ("team_1", "team_2", "date")
     )
     normalize_histories(data, mark=mark, checked=checked)
-    P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
