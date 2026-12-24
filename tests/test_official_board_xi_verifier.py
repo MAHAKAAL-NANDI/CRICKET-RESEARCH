@@ -6,6 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import verify_official_board_xi as verifier
+from xi_validation import validate_official_xi
 
 class OfficialBoardVerifierTests(unittest.TestCase):
     def test_accepts_https_approved_board_host(self):
@@ -51,7 +52,7 @@ class OfficialBoardVerifierTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual([len(result["teams"][team]) for team in teams], [11, 11])
         self.assertEqual(result["source_type"], "official_live_scorecard")
-        self.assertTrue(verifier.validate_official_xi({"target_match": match, "official_playing_xi": result})[0])
+        self.assertTrue(validate_official_xi({"target_match": match, "official_playing_xi": result})[0])
 
     def test_icc_squad_list_is_not_mistaken_for_playing_xi(self):
         teams = {
