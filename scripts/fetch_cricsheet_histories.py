@@ -518,6 +518,15 @@ def main():
             ARCHIVES = [("Cricsheet Women ODI archive", "odis_female_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
         else:
             ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
+    elif TARGET_FORMAT in {"T20", "T20I"} and TARGET_GENDER == "male":
+        # Supplemental competition/format archives supplied by Cricsheet.
+        # IPL and men's T20 internationals are scanned alongside all_json;
+        # every record is still filtered by format, gender and cutoff date.
+        ARCHIVES = [
+            ("Cricsheet IPL archive", "ipl_json.zip"),
+            ("Cricsheet men's T20 archive", "t20s_male_json.zip"),
+            ("All Cricsheet matches (target format filtered)", "all_json.zip"),
+        ]
     target_date = str(target.get("date") or "").strip()
     if not target_date:
         # Fixture cleanup intentionally removes target_match after a completed
@@ -566,7 +575,7 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = (data.get("cricsheet_history_version") == 15 and
+    same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
     # A cooldown recorded without any readable archive must not block a retry.
@@ -686,7 +695,7 @@ def main():
     # Only a successful, validated download starts the six-hour cooldown.
     if archive_successes:
         data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-        data["cricsheet_history_version"] = 15
+        data["cricsheet_history_version"] = 16
         data["cricsheet_history_target_key"] = target_key
     else:
         data.pop("cricsheet_history_checked_at", None)
