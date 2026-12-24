@@ -378,7 +378,7 @@ def main():
         if bcci_xi:
             data["official_playing_xi"] = bcci_xi
             data.pop("official_playing_xi_candidate", None)
-            DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+            DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print("BCCI official scorecard API confirmed both 11-player XIs for this exact fixture.")
             return 0
         print("BCCI scorecard API does not yet expose verified 11-player lists; checking other official sources.")
