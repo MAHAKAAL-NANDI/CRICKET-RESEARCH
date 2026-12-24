@@ -1,6 +1,9 @@
 import unittest
+import io
+import urllib.error
+from unittest.mock import patch
 from scripts.update_dismissals import apply_dismissals
-from scripts.poll_cricbuzz_dismissals import validate_registered_official_xi
+from scripts.poll_cricbuzz_dismissals import validate_registered_official_xi, fetch_json
 
 
 class DismissalTests(unittest.TestCase):
@@ -71,6 +74,11 @@ class DismissalTests(unittest.TestCase):
         valid, reason = validate_registered_official_xi(research)
         self.assertFalse(valid)
         self.assertIn("not confirmed", reason)
+
+    def test_cricbuzz_http_204_is_treated_as_no_live_payload(self):
+        error = urllib.error.HTTPError("https://www.cricbuzz.com/api/mcenter/comm/12345", 204, "No Content", {}, io.BytesIO(b""))
+        with patch("scripts.poll_cricbuzz_dismissals.urllib.request.urlopen", side_effect=error):
+            self.assertEqual(fetch_json("https://www.cricbuzz.com/api/mcenter/comm/12345"), {})
 
     def test_confirmed_dismissal_is_recorded(self):
         scorecard = {
