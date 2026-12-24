@@ -302,10 +302,10 @@ def main():
         row_venue = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
         if not target_venue or target_venue not in row_venue:
             continue
-        score_parts = re.split(r"\\s+vs\\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
+        score_parts = re.split(r"\s+vs\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
         score_totals = []
         for part in score_parts:
-            score_match = re.match(r"\\s*(\\d+)", part)
+            score_match = re.match(r"\s*(\d+)", part)
             if score_match:
                 score_totals.append(int(score_match.group(1)))
         if len(score_totals) != 2 or not item.get("date"):
