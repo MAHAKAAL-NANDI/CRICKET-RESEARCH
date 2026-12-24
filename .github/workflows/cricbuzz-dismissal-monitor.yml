@@ -53,7 +53,7 @@ jobs:
       - name: Check out the active report branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -104,8 +104,8 @@ jobs:
           confirmed, reason = validate_official_xi(data)
           value = "true" if confirmed else "false"
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("previously_confirmed=" + value + "\\n")
-              output.write("newly_confirmed=false\\n")
+              output.write("previously_confirmed=" + value + "\n")
+              output.write("newly_confirmed=false\n")
           print("XI was already verified before this poll." if confirmed else "No verified XI existed before this poll: " + reason)
           PY
       - name: Detect explicitly confirmed official playing XIs
@@ -126,7 +126,7 @@ jobs:
           confirmed, reason = validate_official_xi(data)
           before = os.environ.get("XI_PREVIOUSLY_CONFIRMED", "false") == "true"
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("confirmed=" + ("true" if confirmed else "false") + "\\n")
+              output.write("confirmed=" + ("true" if confirmed else "false") + "\n")
           print("Verified XI is available for this exact fixture." if confirmed else "XI remains unverified: " + reason)
           PY
       - name: Apply official XI and remove all extra squad names
