@@ -105,15 +105,11 @@ def main():
                 for field in ("history_status", "history_checked_at", "history_sources_checked",
                               "history_verified_records", "history_deferred_record_count"):
                     old.pop(field, None)
-            elif not xi_confirmed:
-                # No player history is presented as researched until the official
-                # XI is confirmed. Retain old rows for reconciliation, but mark
-                # every squad member's history as deferred and suppress it in preview.
-                old["history_status"] = "pending_official_xi"
-                old["history_checked_at"] = checked
-                old["history_sources_checked"] = ["Deferred until official XI is confirmed"]
-                old["history_deferred_record_count"] = len(old.get("recent_matches") or [])
-                old.pop("history_verified_records", None)
+            # Published squad members are researched before the toss too.
+            # Preserve verified records and let source collectors populate the
+            # full squad. The renderer labels this as a squad, never an XI.
+            if not xi_confirmed:
+                old.pop("history_deferred_record_count", None)
             players.append(old)
         output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_checked_at": checked})
 

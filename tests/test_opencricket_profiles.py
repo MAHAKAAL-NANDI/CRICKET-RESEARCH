@@ -104,22 +104,23 @@ class OpenCricketProfileTests(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertEqual(data["opencricket_profile_status"], "fixture_quota_capped")
 
-    def test_profile_collection_is_deferred_until_official_xi_is_verified(self):
+    def test_profile_collection_includes_published_squad_before_official_xi(self):
         data = {
             "target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-24"},
             "teams": [{"name": "India", "players": [{"name": "Test Player"}]}],
         }
         calls = []
 
-        def forbidden_request(*args, **kwargs):
-            calls.append((args, kwargs))
-            raise AssertionError("API must not be called before official XI verification")
+        def empty_search(path, key, params):
+            calls.append((path, params))
+            return {"data": []}, {}, "https://api.opencricket.example/v1/search"
 
-        updated, errors = MODULE.collect(data, "secret-key", get=forbidden_request)
+        updated, errors = MODULE.collect(data, "secret-key", get=empty_search)
         self.assertEqual(updated, 0)
         self.assertTrue(errors)
-        self.assertEqual(calls, [])
-        self.assertEqual(data["opencricket_profile_status"], "deferred_until_official_xi")
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][1]["q"], "Test Player")
+        self.assertNotEqual(data.get("opencricket_profile_status"), "deferred_until_official_xi")
 
 
 if __name__ == "__main__":

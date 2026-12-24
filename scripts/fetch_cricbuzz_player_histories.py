@@ -250,8 +250,7 @@ def main():
         from xi_validation import validate_official_xi
     xi_verified, xi_reason = validate_official_xi(data)
     if not xi_verified:
-        print("Cricbuzz player-history supplement skipped until first-party official XI verification: " + xi_reason)
-        return 0
+        print("Cricbuzz player-history supplement will cover all published squad members before the toss: " + xi_reason)
     match = data.get("target_match") or {}
     if str(match.get("format") or "").upper() not in T20_FORMATS:
         print("Cricbuzz player-history supplement skipped: target is not men's T20/T20I.")
@@ -271,15 +270,16 @@ def main():
         return 0
     before_date = target_date
     xi = data.get("official_playing_xi") or {}
-    if str(xi.get("status") or "").casefold() != "confirmed":
-        print("Cricbuzz player-history supplement skipped: official XI is not confirmed.")
-        return 0
     xi_teams = xi.get("teams") or {}
     changed = 0
     missing_profiles = []
     for team in data.get("teams") or []:
         team_name = str(team.get("name") or "")
-        canonical_xi = {profile_norm(n): str(n).strip() for n in xi_teams.get(team_name, [])}
+        if xi_verified:
+            canonical_xi = {profile_norm(n): str(n).strip() for n in xi_teams.get(team_name, [])}
+        else:
+            canonical_xi = {profile_norm(p.get("name")): str(p.get("name") or "").strip()
+                            for p in (team.get("players") or []) if p.get("name")}
         for player in team.get("players") or []:
             name = str(player.get("name") or "").strip()
             canonical_name = canonical_xi.get(profile_norm(name))

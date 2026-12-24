@@ -100,20 +100,8 @@ def profile_record(player_name, payload, endpoint_url):
 
 
 def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
-    # Player career/profile research is deferred until a first-party XI for this
-    # exact fixture passes the shared provenance validator.
-    try:
-        from scripts.xi_validation import validate_official_xi
-    except ImportError:
-        from xi_validation import validate_official_xi
-    xi_confirmed, xi_reason = validate_official_xi(data)
-    if not xi_confirmed:
-        reason = "Deferred until official XI is verified: " + xi_reason
-        data["opencricket_profile_status"] = "deferred_until_official_xi"
-        data["opencricket_profiles_updated"] = 0
-        data["opencricket_profile_errors"] = [reason]
-        return 0, [reason]
-
+    # Career profiles are useful for the full published squad before toss;
+    # the later XI stage automatically narrows the retained player list.
     target = data.get("target_match") or {}
     target_key = "|".join(str(target.get(k) or "") for k in ("team_1", "team_2", "date"))
     batch = data.get("opencricket_profile_batch") or {}

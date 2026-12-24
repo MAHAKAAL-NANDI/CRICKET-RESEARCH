@@ -44,7 +44,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         valid, reason = validate_player_history_coverage(player)
         self.assertTrue(valid, reason)
 
-    def test_every_supplemental_history_collector_uses_first_party_xi_validation(self):
+    def test_supplemental_collectors_research_published_squads_before_xi(self):
         root = Path(__file__).resolve().parents[1]
         paths = [
             "scripts/fetch_cricbuzz_player_histories.py",
@@ -56,8 +56,9 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         for relative in paths:
             with self.subTest(collector=relative):
                 source = (root / relative).read_text(encoding="utf-8")
-                self.assertIn("validate_official_xi", source)
-                self.assertTrue("if not xi_verified" in source or "if not xi_confirmed" in source)
+                self.assertNotIn("deferred until first-party official XI verification", source.casefold())
+                self.assertNotIn("deferred_until_official_xi", source.casefold())
+                self.assertNotIn("return 0\n    target = data.get(\"target_match\")", source)
 
 if __name__ == "__main__":
     unittest.main()

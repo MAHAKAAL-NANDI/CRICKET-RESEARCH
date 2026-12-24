@@ -155,14 +155,8 @@ def merge(old,new):
     return sorted(records.values(),key=lambda x:str(x.get("date") or ""),reverse=True)[:10]
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
-    try:
-        from scripts.xi_validation import validate_official_xi
-    except ImportError:
-        from xi_validation import validate_official_xi
-    xi_verified, xi_reason = validate_official_xi(data)
-    if not xi_verified:
-        print("TigZig player-history collection deferred until first-party official XI verification: " + xi_reason)
-        return 0
+    # The collector researches every published squad member before toss;
+    # once the XI is verified, the squad loader reduces the list to eleven.
     target=data.get("target_match") or {}
     if str(target.get("format") or "").upper() not in {"ODI","WODI"} or "women" not in str(target.get("team_1") or "").casefold():
         print("TigZig collector supports Women's ODI only; skipped."); return 0

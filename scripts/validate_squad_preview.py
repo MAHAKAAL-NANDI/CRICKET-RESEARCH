@@ -10,8 +10,6 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "partial_verified_history",
-    "no_verified_records_in_checked_sources",
-    "pending_official_xi",
 }
 
 
@@ -55,19 +53,12 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if not isinstance(checked_sources, list) or not checked_sources or not all(str(s).strip() for s in checked_sources):
         raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
 
-    if status == "pending_official_xi":
-        if not allow_pending_xi or "Deferred until official XI is confirmed" not in checked_sources:
-            raise SystemExit(f"Squad preview blocked: {name} has an invalid pending-official-XI history state.")
-        # Older rows may be retained for later reconciliation, but the renderer
-        # must suppress them until post-XI source validation is performed.
-        return
-
+    if not records:
+        raise SystemExit(f"Squad preview blocked: {name} has no verified player-history records; a full-data squad report cannot be produced.")
     if status == "complete_last_10" and len(records) != 10:
         raise SystemExit(f"Squad preview blocked: {name} is marked complete without ten history records.")
     if status == "partial_verified_history" and not 1 <= len(records) < 10:
         raise SystemExit(f"Squad preview blocked: {name} has an inconsistent partial-history status.")
-    if status == "no_verified_records_in_checked_sources" and records:
-        raise SystemExit(f"Squad preview blocked: {name} has records but is marked as having none.")
     verified_count = player.get("history_verified_records")
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
@@ -183,9 +174,11 @@ def main():
     key = "|".join(expected + [target_date])
     try:
         time_text = str(match.get("time") or "").strip().split()[0]
-        datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        kickoff = datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
     except (ValueError, IndexError):
         raise SystemExit("Squad preview blocked: fixture date/time cannot be verified.")
+    if datetime.now(ZoneInfo("Asia/Kolkata")) >= kickoff:
+        raise SystemExit("Squad preview blocked: pre-toss squad reports are allowed only before scheduled match start; use the verified-XI/live refresh path.")
     if not all(expected) or expected[0].casefold() == expected[1].casefold() or not target_date:
         raise SystemExit("Squad preview blocked: target fixture identity is incomplete.")
 
@@ -223,7 +216,7 @@ def main():
             validate_player_history(player, target_date, target_format, target_gender, allow_pending_xi=True)
 
     validate_sections(data, expected, target_date, match.get("venue") or "", target_format)
-    print("Squad preview ready: every player history is either verified or explicitly deferred until official XI; all six shared research panels are complete. NOT the official playing XI.")
+    print("Squad preview ready: every published squad member has sourced player history and all shared research panels are complete. NOT the official playing XI.")
 
 
 if __name__ == "__main__":

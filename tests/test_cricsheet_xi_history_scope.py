@@ -32,8 +32,9 @@ class CricsheetXIHistoryScopeTests(unittest.TestCase):
         selected = official_xi_players(self.data, True)
         self.assertEqual([p["name"] for p in selected], ["Alpha Player 0", "Beta Player 0"])
 
-    def test_pending_or_unverified_xi_returns_no_players(self):
-        self.assertEqual(official_xi_players(self.data, False), [])
+    def test_pending_xi_collects_all_squad_players(self):
+        selected = official_xi_players(self.data, False)
+        self.assertEqual([p["name"] for p in selected], ["Alpha Player 0", "Alpha Reserve", "Beta Player 0", "Beta Reserve"])
         self.data["official_playing_xi"]["status"] = "pending"
         self.assertEqual(official_xi_players(self.data, True), [])
 

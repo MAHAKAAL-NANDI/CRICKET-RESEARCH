@@ -507,29 +507,34 @@ def merge_records(existing, incoming):
 
 
 def official_xi_players(data, xi_verified):
-    """Return only published-squad records whose names are in the exact confirmed XI."""
-    if not xi_verified:
-        return []
+    """Return incomplete player histories for all published squad members pre-XI,
+    then restrict collection to the exact verified XI after announcement."""
     match = data.get("target_match") or {}
-    match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-    xi = data.get("official_playing_xi") or {}
-    if str(xi.get("status") or "").casefold() != "confirmed" or xi.get("target_match_key") != match_key:
-        return []
-    xi_teams = xi.get("teams") or {}
+    allowed_by_team = None
+    if xi_verified:
+        match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+        xi = data.get("official_playing_xi") or {}
+        if str(xi.get("status") or "").casefold() != "confirmed" or xi.get("target_match_key") != match_key:
+            return []
+        xi_teams = xi.get("teams") or {}
+        allowed_by_team = {}
+        for team in data.get("teams", [])[:2]:
+            team_name = str(team.get("name") or "")
+            names = [norm(name) for name in xi_teams.get(team_name, [])]
+            if len(names) != 11 or len(set(names)) != 11 or any(not name for name in names):
+                return []
+            allowed_by_team[team_name] = set(names)
     selected = []
     for team in data.get("teams", [])[:2]:
         team_name = str(team.get("name") or "")
-        names = [norm(name) for name in xi_teams.get(team_name, [])]
-        if len(names) != 11 or len(set(names)) != 11 or any(not name for name in names):
-            return []
-        allowed = set(names)
+        allowed = allowed_by_team.get(team_name) if allowed_by_team is not None else None
         for player in team.get("players", []):
             name = str(player.get("name") or "").strip()
             records = player.get("recent_matches") or []
             unique_keys = {(str(row.get("date") or ""), norm(row.get("opponent"))) for row in records}
             unique_keys.discard(("", ""))
             required = int(player.get("history_required_records", 10))
-            if name and norm(name) in allowed and len(unique_keys) < required:
+            if name and (allowed is None or norm(name) in allowed) and len(unique_keys) < required:
                 selected.append(player)
     return selected
 
@@ -571,7 +576,7 @@ def main():
 
     players_to_resolve = official_xi_players(data, xi_verified)
     if not xi_verified:
-        print("Official XI pending; player-history collection is deferred. Published squads remain intact without player-history rows. " + xi_reason)
+        print("Official XI pending; collecting histories for every published squad member before the toss. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -586,7 +591,7 @@ def main():
         if xi_verified:
             print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
         else:
-            print("No verified official XI members yet; player histories are deferred while shared H2H and venue panels refresh.")
+            print("No incomplete published-squad player histories remain; shared H2H and venue panels will still refresh.")
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
