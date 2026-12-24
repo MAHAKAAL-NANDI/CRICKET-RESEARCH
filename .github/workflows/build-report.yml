@@ -3,6 +3,11 @@ name: Build and Deliver Exact-Format Cricket Report Image
 on:
   workflow_call:
     inputs:
+      slot:
+        description: "Match slot: 1 (data/) or 2 (data/match2/)"
+        required: false
+        type: string
+        default: "1"
       live_refresh:
         description: "Allow an in-place refresh after kickoff only when this fixture already has a Telegram page"
         required: false
@@ -10,6 +15,11 @@ on:
         default: false
   workflow_dispatch:
     inputs:
+      slot:
+        description: "Match slot: 1 (data/) or 2 (data/match2/)"
+        required: false
+        type: string
+        default: "1"
       force_refresh:
         description: "Force full source refresh even if recent research exists"
         required: false
@@ -25,16 +35,34 @@ permissions:
   contents: write
 
 concurrency:
-  group: nandi-cricket-report-builder
+  group: nandi-cricket-report-builder-${{ inputs.slot || '1' }}
   cancel-in-progress: false
 
+env:
+  MATCH_SLOT: ${{ inputs.slot || '1' }}
+
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      active: ${{ steps.slot.outputs.active }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: slot
+        run: python3 scripts/match_slot.py stage
+
   build:
+    needs: check
+    if: needs.check.outputs.active == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+      - name: Stage this match slot
+        run: python3 scripts/match_slot.py stage
       - name: Load active fixture from data/fixture.json
         run: python scripts/load_fixture_json.py
       - uses: actions/setup-python@v5
@@ -63,7 +91,7 @@ jobs:
       - name: Poll Cricbuzz live scorecard for confirmed playing XI
         id: playing_xi
         env:
-          CRICBUZZ_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
+          CRICBUZZ_MATCH_ID: ${{ (inputs.slot || '1') == '1' && vars.CRICBUZZ_MATCH_ID || '' }}
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Enforce men's T20/T20I player-history format
         run: python scripts/enforce_t20_histories.py
@@ -331,7 +359,7 @@ jobs:
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: cricket-match-analysis-image
+          name: cricket-match-analysis-image-${{ env.MATCH_SLOT }}
           path: output/cricket_match_analysis.png
           if-no-files-found: error
           retention-days: 14
@@ -339,14 +367,14 @@ jobs:
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: cricket-research-a3-landscape-excel
+          name: cricket-research-a3-landscape-excel-${{ env.MATCH_SLOT }}
           path: output/cricket_research_report.xlsx
           if-no-files-found: error
           retention-days: 14
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true'
+        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -424,6 +452,9 @@ jobs:
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
         run: python scripts/persist_research_data.py
+      - name: Restore active match slot after persistence
+        if: github.ref == 'refs/heads/main'
+        run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
         if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
         env:
@@ -459,7 +490,16 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.json
+          target="$(python3 scripts/match_slot.py path)"
+          if [ ! -f "$(dirname "$target")/fixture.json" ]; then
+            echo "Match was removed; no receipt stored."
+            exit 0
+          fi
+          if [ "$target" != data/research.json ]; then
+            cp data/research.json "$target"
+            git checkout -- data/research.json
+          fi
+          git add "$target"
           if git diff --cached --quiet; then
             exit 0
           fi
