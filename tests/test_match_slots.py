@@ -62,12 +62,15 @@ class MatchSlotTests(unittest.TestCase):
             self.assertEqual(self.files(), expected_files)
         self.assertEqual(self.published("data/research.json"), {})
 
-    def test_telegram_needs_a_fully_validated_report(self):
+    def test_telegram_allows_only_validated_squad_preview_or_final_xi(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         step = text.split("- name: Send exact-format report image to Telegram")[1]
         condition = next(line for line in step.splitlines() if line.strip().startswith("if:"))
         self.assertIn("steps.readiness.outputs.ready == 'true'", condition)
-        self.assertNotIn("squad_preview", condition)
+        self.assertIn("steps.squad_preview.outputs.ready == 'true'", condition)
+        self.assertIn("steps.delivery.outputs.send == 'true'", condition)
+        self.assertIn('expected_stage = "final_xi" if final_ready else "squad_preview"', text)
+        self.assertIn('report_stage = os.environ.get("REPORT_STAGE", "")', text)
 
 
 if __name__ == "__main__":
