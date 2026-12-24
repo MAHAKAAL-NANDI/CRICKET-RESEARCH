@@ -156,6 +156,7 @@ jobs:
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
+        continue-on-error: true
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
         run: python scripts/poll_cricbuzz_dismissals.py
