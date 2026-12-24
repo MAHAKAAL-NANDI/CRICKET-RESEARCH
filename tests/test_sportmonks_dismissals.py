@@ -1,5 +1,11 @@
+import json
+import os
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+import scripts.poll_sportmonks_dismissals as sportmonks
 from scripts.poll_sportmonks_dismissals import fixture_matches, resolve_fixture, build_snapshot
 
 
@@ -62,6 +68,17 @@ class SportmonksDismissalAdapterTests(unittest.TestCase):
         out_names = [p["name"] for p in result["teams"][0]["players"] if p["status"] == "out"]
         self.assertEqual(out_names, ["India Player 2"])
         self.assertEqual(result["teams"][1]["players"][0]["status"], "not_out")
+
+    def test_unverified_xi_skips_provider_without_failing_or_calling_api(self):
+        with tempfile.TemporaryDirectory() as directory:
+            research_path = Path(directory) / "research.json"
+            output_path = Path(directory) / "github_output"
+            research_path.write_text(json.dumps(self.research), encoding="utf-8")
+            with patch.object(sportmonks, "RESEARCH", research_path), \
+                 patch.object(sportmonks, "fetch_json", side_effect=AssertionError("API must not be called")), \
+                 patch.dict(os.environ, {"SPORTMONKS_API_TOKEN": "test-token", "GITHUB_OUTPUT": str(output_path)}):
+                self.assertEqual(sportmonks.main(), 0)
+            self.assertEqual(output_path.read_text(encoding="utf-8"), "snapshot_changed=false\\nnewly_out=[]\\n")
 
     def test_rejects_unverified_or_incomplete_lineup(self):
         fixture = dict(self.fixture, lineup=self.fixture["lineup"][:-1])
