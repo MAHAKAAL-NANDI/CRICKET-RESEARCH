@@ -354,7 +354,7 @@ jobs:
             echo "STAGE=final_xi" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "FINAL_XI_READY=true" | tee -a "$GITHUB_STEP_SUMMARY"
           elif [ "$PREVIEW_READY" = "true" ]; then
-            echo "STAGE=squad_preview" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "STAGE=squad_preview (artifact only; Telegram blocked)" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "STAGE=blocked" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -363,7 +363,7 @@ jobs:
           echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check if this match report has already been delivered
         id: delivery
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
           PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
@@ -444,7 +444,7 @@ jobs:
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true'
+        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -532,7 +532,7 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
         run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
-        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
+        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
