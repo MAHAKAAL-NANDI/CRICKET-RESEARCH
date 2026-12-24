@@ -254,6 +254,17 @@ jobs:
           if ! python scripts/fetch_h2h_cricsheet.py; then
             echo "::warning::Cricsheet H2H archive unavailable; existing verified H2H data is retained and strict readiness remains blocked."
           fi
+      - name: Supplement shared match panels from OpenCricket Starter API
+        if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_DETAILS: "20"
+        run: |
+          if ! python scripts/fetch_opencricket_research.py; then
+            echo "::warning::OpenCricket shared-panel fallback unavailable; strict H2H, form and venue validation remains active."
+          fi
       - name: Fill incomplete women's ODI player histories from TigZig SQL API
         if: steps.refresh.outputs.refresh == 'true'
         run: |
