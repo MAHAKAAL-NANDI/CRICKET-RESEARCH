@@ -32,8 +32,9 @@ def api_get(path, key, params=None):
     url = BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
+    # OpenCricket's documented authentication contract is Bearer, not X-API-Key.
     request = urllib.request.Request(url, headers={
-        "X-API-Key": key,
+        "Authorization": "Bearer " + key,
         "Accept": "application/json",
         "User-Agent": "NandiCricketResearch/1.0",
     })
