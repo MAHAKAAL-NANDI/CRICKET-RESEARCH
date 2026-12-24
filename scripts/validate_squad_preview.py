@@ -67,7 +67,7 @@ def validate_player_history(player, target_date, target_format, target_gender):
     if target_gender == "female":
         accepted_formats = {"ODI", "ODM", "T20", "T20I", "TEST", "WODI", "WTEST"}
     else:
-        accepted_formats = {"ODI", "T20", "T20I", "TEST"}
+        accepted_formats = {"ODI", "ODM", "T20", "T20I", "TEST"}
     target_aliases = {"ODI", "ODM", "WODI"} if target_format in {"ODI", "ODM", "WODI"} else (
         {"TEST", "WTEST"} if target_format in {"TEST", "WTEST"} else {"T20", "T20I"}
     )
