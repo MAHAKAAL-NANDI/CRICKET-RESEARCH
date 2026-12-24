@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 BASE = "https://opencricketapi.com/v1"
 SOURCE = "OpenCricket API"
-MAX_PLAYERS = max(1, min(int(os.getenv("OPENCRICKET_MAX_PLAYERS", "22")), 22))
+MAX_PLAYERS = max(1, min(int(os.getenv("OPENCRICKET_MAX_PLAYERS", "5")), 22))
 
 
 def norm(value):
@@ -116,20 +116,27 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
 
     updated = 0
     errors = []
-    players = []
+    team_players = []
     for team in data.get("teams") or []:
+        group = []
         for player in team.get("players") or []:
             name = str(player.get("name") or "").strip()
             if name and not player.get("opencricket_profile"):
-                players.append((name, player))
-    # Deduplicate names across both squads.
+                group.append((name, player))
+        team_players.append(group)
+
+    # Round-robin both teams so the small Starter quota is not spent on one squad.
     seen = set()
     unique = []
-    for name, player in players:
-        k = norm(name)
-        if k and k not in seen:
-            seen.add(k)
-            unique.append((name, player))
+    while any(team_players):
+        for group in team_players:
+            if not group:
+                continue
+            name, player = group.pop(0)
+            k = norm(name)
+            if k and k not in seen:
+                seen.add(k)
+                unique.append((name, player))
     for name, player in unique[:max_players]:
         try:
             search_payload, _, _ = get("/search", key, {"q": name, "type": "player", "limit": 10})
