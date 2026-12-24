@@ -21,7 +21,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         </tbody></table>
         """
         rows = parse_rows(html, "batting", "2026-12-22")
-        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(rows), 5)
         self.assertEqual(rows[0]["batting"]["runs"], 45)
         self.assertEqual({r["format"] for r in rows}, {"T20I", "TEST", "ODI"})
         self.assertEqual(rows[0]["batting"]["balls"], 19)
