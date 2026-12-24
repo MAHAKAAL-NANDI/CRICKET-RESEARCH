@@ -125,10 +125,18 @@ def discover_official_xi(target):
         return None
     feed, _ = get_json("/fixtures", {"year": year, "limit": 500})
     candidates = []
+    target_competition = str(target.get("competition") or "").casefold()
     for row in feed.get("fixtures") or []:
         if str(row.get("startDateTime") or "")[:10] != date:
             continue
         if row.get("isWomensMatch") is True:
+            continue
+        tour_name = str((row.get("tour") or {}).get("name") or "").casefold()
+        # Avoid querying unrelated Cricket Australia fixtures when a match is
+        # explicitly identified as a Big Bash fixture (or vice versa).
+        if "big bash" in target_competition and "big bash" not in tour_name:
+            continue
+        if "big bash" not in target_competition and "big bash" in tour_name:
             continue
         game = str(row.get("gameType") or "").casefold()
         if "t20" not in game and str(target.get("format") or "").upper() not in {"ODI", "T20", "T20I", "TEST"}:
