@@ -56,7 +56,8 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Validate manual squad-preview workflow YAML
-        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/send-squad-preview.yml", aliases: true); puts "Squad-preview workflow YAML syntax is valid."'
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/send-squad-preview.yml", aliases: true); puts "Squad-preview workflow YAML syntax is valid."'
       - name: Run repository tests
         run: python -m unittest discover -s tests -v
       - name: Stage this match slot
