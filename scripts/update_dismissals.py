@@ -15,6 +15,11 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    from scripts.player_name_aliases import canonical_player_name
+except ImportError:  # Support direct execution from the scripts directory.
+    from player_name_aliases import canonical_player_name
+
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "data" / "research.json"
 
@@ -23,17 +28,16 @@ def norm(value):
     return " ".join(str(value or "").casefold().split())
 
 
-# Cricbuzz may expand a commonly shortened player name in live scorecards.
-# This narrowly scoped canonical alias avoids fuzzy matching.
-ALIASES = {
-    "mitchell marsh": "mitch marsh",
-    # Cricbuzz scorecards sometimes expand Mac Wright to his registered full name.
-    "macalister wright": "mac wright",
-}
-
+# Keep historical exact aliases while sharing the Tom Rogers provider alias.
 def canonical(value):
     key = norm(value)
-    return ALIASES.get(key, key)
+    legacy_aliases = {
+        "mitchell marsh": "mitch marsh",
+        "macalister wright": "mac wright",
+    }
+    if key in legacy_aliases:
+        key = legacy_aliases[key]
+    return canonical_player_name(key)
 
 
 def collect_confirmed_out(scorecard):
