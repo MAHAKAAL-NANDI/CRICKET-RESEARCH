@@ -27,7 +27,15 @@ ALLOWED_HOSTS = (
     "cricketireland.ie",
     "afghanistancricket.net",
     "zimcricket.org",
-    "cricbuzz.com",
+    "cricket.com.au",
+    "bigbash.com.au",
+    "perthscorchers.com.au",
+    "hobarthurricanes.com.au",
+    "bplt20.com.bd",
+    "sa20.co.za",
+    "gulfgiants.com",
+    "dubaicapitals.com",
+    "ilt20.ae",
 )
 
 def normalized_name(value):
@@ -68,10 +76,6 @@ def validate_official_xi(data, now=None):
         return False, "XI target fixture key does not match."
     if not valid_source_url(xi.get("source")):
         return False, "XI source must be an HTTPS URL on an approved cricket or official-team domain."
-    source_host=(urlparse(str(xi.get("source") or "")).hostname or "").casefold().rstrip(".")
-    if source_host == "cricbuzz.com" or source_host.endswith(".cricbuzz.com"):
-        if xi.get("source_type") != "live_scorecard":
-            return False, "Cricbuzz evidence must be explicitly typed as a live scorecard, not a generic match-facts page or candidate."
     timestamp = xi.get("announced_at")
     if not timestamp and xi.get("source_type") in {"official_live_scorecard", "live_scorecard"} and valid_source_url(xi.get("source")):
         timestamp = xi.get("observed_at")
