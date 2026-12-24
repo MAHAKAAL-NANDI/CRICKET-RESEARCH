@@ -44,6 +44,13 @@ class FanCodeDismissalAdapterTests(unittest.TestCase):
             ["India Player 2"],
         )
 
+    def test_accepts_fixture_specific_feed_when_provider_id_is_not_preconfigured(self):
+        research = dict(self.research)
+        research["target_match"] = dict(self.research["target_match"])
+        research["target_match"].pop("fancode_match_id")
+        result = validate_snapshot(self.payload, research)
+        self.assertEqual(result["match_status"], "live")
+
     def test_rejects_fixture_id_mismatch(self):
         payload = dict(self.payload, match_id="fc-other")
         with self.assertRaisesRegex(RuntimeError, "fixture ID"):
