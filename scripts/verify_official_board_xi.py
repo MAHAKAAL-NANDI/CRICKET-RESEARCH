@@ -86,6 +86,160 @@ def page_confirms_playing_xi(visible_text, team_names):
     ) is not None
     return has_xi_heading and all(visible_name_match(text, team) for team in team_names)
 
+class ICCPlayingXIParser(HTMLParser):
+    """Read only ICC match-centre player links under an explicit Playing XI label."""
+    def __init__(self, team_names):
+        super().__init__(convert_charrefs=True)
+        self.team_lookup = {norm(name): name for name in team_names}
+        self.current_team = None
+        self.heading_parts = None
+        self.label_parts = None
+        self.anchor_parts = None
+        self.anchor_href = ""
+        self.playing_xi_section = False
+        self.players = {name: [] for name in team_names}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").split())
+        if tag == "h3" and "si-team-name" in classes:
+            self.heading_parts = []
+        elif tag == "label" and "si-title" in classes:
+            self.label_parts = []
+        elif tag == "a" and "si-player-name-wrap" in classes:
+            self.anchor_parts = []
+            self.anchor_href = attrs.get("href") or ""
+
+    def handle_data(self, data):
+        if self.heading_parts is not None:
+            self.heading_parts.append(data)
+        if self.label_parts is not None:
+            self.label_parts.append(data)
+        if self.anchor_parts is not None:
+            self.anchor_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "h3" and self.heading_parts is not None:
+            heading = " ".join(" ".join(self.heading_parts).split())
+            team = self.team_lookup.get(norm(heading))
+            if team:
+                self.current_team = team
+            self.heading_parts = None
+        elif tag == "label" and self.label_parts is not None:
+            label = " ".join(" ".join(self.label_parts).split())
+            self.playing_xi_section = re.search(
+                r"\b(?:playing\s*(?:xi|11)|starting\s*(?:xi|11)|confirmed\s*(?:xi|11))\b",
+                label, re.I,
+            ) is not None
+            self.label_parts = None
+        elif tag == "a" and self.anchor_parts is not None:
+            name = " ".join(" ".join(self.anchor_parts).split())
+            name = re.sub(r"\s*\((?:c|vc|wk|captain|wicketkeeper)\)", "", name, flags=re.I).strip()
+            href = self.anchor_href
+            host = (urlparse(href).hostname or "").casefold() if href else ""
+            if (self.playing_xi_section and self.current_team and name
+                    and (host == "icc-cricket.com" or host.endswith(".icc-cricket.com"))):
+                self.players[self.current_team].append(name)
+            self.anchor_parts = None
+            self.anchor_href = ""
+
+
+def icc_match_url(match):
+    candidates = [match.get("icc_match_url")]
+    candidates.extend(match.get("sources") or [])
+    for value in candidates:
+        url = str(value or "").strip()
+        if not url:
+            continue
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").casefold()
+        if (parsed.scheme == "https" and (host == "icc-cricket.com" or host.endswith(".icc-cricket.com"))
+                and re.match(r"^/matches/\d+/", parsed.path)):
+            return url
+    return ""
+
+
+def fetch_official_page(url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    with urllib.request.urlopen(request, timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError("HTTP " + str(response.status))
+        return response.read().decode("utf-8", "replace"), response.geturl()
+
+
+def discover_icc_official_xi(match, data, fetcher=fetch_official_page):
+    """Confirm XI only when ICC's exact-match page visibly labels 11 players per team."""
+    url = icc_match_url(match)
+    if not url or not valid_official_url(url):
+        return None
+    page, final_url = fetcher(url)
+    final_host = (urlparse(final_url).hostname or "").casefold()
+    if (not valid_official_url(final_url)
+            or not (final_host == "icc-cricket.com" or final_host.endswith(".icc-cricket.com"))):
+        return None
+
+    expected = (str(match.get("team_1") or ""), str(match.get("team_2") or ""))
+    date = str(match.get("date") or "")
+    visible = VisibleText()
+    visible.feed(page)
+    visible_text = " ".join(visible.parts)
+    try:
+        day = datetime.strptime(date, "%Y-%m-%d")
+        date_pattern = rf"\b{day.day}(?:st|nd|rd|th)?\s+{day.strftime('%B')}\s+{day.year}\b"
+    except ValueError:
+        return None
+    if (not all(visible_name_match(visible_text, team) for team in expected)
+            or not re.search(date_pattern, visible_text, re.I)
+            or not page_confirms_playing_xi(visible_text, expected)):
+        return None
+
+    parser = ICCPlayingXIParser(expected)
+    parser.feed(page)
+    try:
+        from scripts.player_name_aliases import canonical_player_name
+    except ImportError:
+        from player_name_aliases import canonical_player_name
+
+    roster_lookup = {}
+    for team in data.get("teams") or []:
+        team_name = str(team.get("name") or "")
+        roster_lookup[team_name] = {}
+        for player in team.get("players") or []:
+            name = str(player.get("name") or "").strip()
+            key = canonical_player_name(name)
+            if name and key:
+                roster_lookup[team_name].setdefault(key, []).append(name)
+
+    confirmed = {}
+    for team in expected:
+        resolved = []
+        for name in parser.players.get(team, []):
+            key = canonical_player_name(name)
+            candidates = roster_lookup.get(team, {}).get(key, [])
+            if len(candidates) != 1:
+                return None
+            resolved.append(candidates[0])
+        if len(resolved) != 11 or len({canonical_player_name(n) for n in resolved}) != 11:
+            return None
+        confirmed[team] = resolved
+
+    observed = datetime.now(timezone.utc).isoformat()
+    return {
+        "status": "confirmed",
+        "target_match_key": "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date")),
+        "source": final_url,
+        "source_type": "official_live_scorecard",
+        "announced_at": None,
+        "observed_at": observed,
+        "teams": confirmed,
+        "verification_method": "ICC official match centre: exact fixture date and teams matched; explicit Playing XI section contained exactly 11 roster-matched players per team.",
+        "verified_at": observed,
+    }
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -105,6 +259,18 @@ def main():
         print("Cricket Australia scorecard has not exposed exactly 11 players per team yet; checking configured board candidate.")
     except Exception as exc:
         print("Cricket Australia XI discovery unavailable; checking configured board candidate: " + str(exc), file=sys.stderr)
+    try:
+        icc_xi = discover_icc_official_xi(match, data)
+        if icc_xi:
+            data["official_playing_xi"] = icc_xi
+            data.pop("official_playing_xi_candidate", None)
+            DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print("ICC official match centre confirmed exactly 11 roster-matched players per team for this fixture.")
+            return 0
+        print("ICC match centre does not yet expose an explicit verified Playing XI for this exact fixture.")
+    except Exception as exc:
+        print("ICC official match-centre XI discovery unavailable: " + str(exc), file=sys.stderr)
+
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     candidate = data.get("official_playing_xi_candidate") or {}
     if candidate.get("target_match_key") != key:
