@@ -201,7 +201,7 @@ def main():
         if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or str(record.get("date")) >= target_date or not secure_source(record):
             raise SystemExit("Report blocked: incomplete, unsourced, or non-pre-match same-ground venue record.")
     for record in h2h[:5]:
-        if not all(record.get(k) for k in ("date","teams","score","result","source")):
-            raise SystemExit("Report blocked: incomplete head-to-head record.")
+        if not all(record.get(k) for k in ("date","teams","score","result","source")) or not secure_source(record):
+            raise SystemExit("Report blocked: incomplete head-to-head record or missing HTTPS provenance.")
     print("Research readiness confirmed: official XIs, player histories, venue last 10, same-ground last 5 and head-to-head last 5.")
 if __name__=="__main__": main()
