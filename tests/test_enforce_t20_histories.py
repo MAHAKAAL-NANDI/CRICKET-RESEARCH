@@ -53,6 +53,14 @@ class T20HistoryGenderTests(unittest.TestCase):
         self.assertEqual(len(xi_player["recent_matches"]), 10)
         self.assertEqual(reserve["recent_matches"], [])
 
+    def test_pending_xi_clears_histories_for_non_t20_format_too(self):
+        player = self.player("Squad Player", "male")
+        data = {"target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-26", "format": "ODI"},
+                "official_playing_xi": {"status": "pending"},
+                "teams": [{"name": "India", "players": [player]}, {"name": "Sri Lanka", "players": []}]}
+        normalize_histories(data)
+        self.assertEqual(player["recent_matches"], [])
+
     def test_explicit_fixture_gender_overrides_names(self):
         self.assertEqual(target_gender({"team_1": "India", "team_2": "Sri Lanka", "gender": "female"}), "female")
 
