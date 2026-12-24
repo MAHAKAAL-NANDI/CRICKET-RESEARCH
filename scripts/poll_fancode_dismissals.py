@@ -129,7 +129,7 @@ def main():
     scorecard = validate_snapshot(payload, research)
     from update_dismissals import apply_dismissals
     previous = sorted(normalize(name) for name in (research.get("live_state") or {}).get("dismissed_players", []))
-    newly_out = apply_dismissals(research, scorecard)
+    newly_out = apply_dismissals(research, scorecard, preserve_existing=True)
     current = sorted(normalize(name) for name in research.get("live_state", {}).get("dismissed_players", []))
     changed = previous != current
     if changed:
