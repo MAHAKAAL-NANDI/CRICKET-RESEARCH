@@ -10,6 +10,7 @@ class CricketAustraliaOfficialXITests(unittest.TestCase):
             "team_2": "Hobart Hurricanes",
             "date": "2026-12-24",
             "format": "T20",
+            "competition": "Big Bash League 2026-27 — 11th Match",
         }
         self.fixture = {
             "id": 40728,
@@ -47,7 +48,7 @@ class CricketAustraliaOfficialXITests(unittest.TestCase):
         card = {"fixture": dict(self.fixture, startDateTime="2026-12-25T08:15:00Z"), "players": self.players}
         self.assertIsNone(extract_official_xi(card, self.target, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728"))
         card = {"fixture": dict(self.fixture, id=99999), "players": self.players}
-        self.assertIsNone(extract_official_xi(card, self.target, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=99999"))
+        self.assertIsNone(extract_official_xi(card, self.target, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=99999", expected_fixture_id=40728))
 
     def test_rejects_missing_player_and_keeps_twelfth_man_out(self):
         card = {"fixture": self.fixture, "players": self.players[:-1]}
