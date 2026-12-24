@@ -58,7 +58,7 @@ def main():
         "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
         "bcci_match_id":str(target.get("bcci_match_id") or ""),"bcci_match_url":str(target.get("bcci_match_url") or ""),
         "icc_match_url":str(target.get("icc_match_url") or ""),
-        "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+[str(target.get("icc_match_url") or "")]))}
+        "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
     if same_fixture:
         prior_squad=data.get("squad_source") or {}
         data["squad_source"]={**prior_squad,"status":"published_match_squads","fixture_key":key,"source":source,
