@@ -52,7 +52,7 @@ jobs:
             exit 0
           fi
           python scripts/load_fixture_json.py
-      - name: Check whether the selected fixture is in its XI-watch window
+      - name: Check whether the selected fixture is in its mandatory XI-watch window
         id: window
         if: steps.stage.outputs.active == 'true'
         run: |
@@ -65,13 +65,17 @@ jobs:
           try:
               kickoff=datetime.strptime(str(match.get("date"))+" "+str(match.get("time","").split()[0]),"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               now=datetime.now(ZoneInfo("Asia/Kolkata"))
-              active=now <= kickoff+timedelta(hours=5)
-              # Full-squad research can start as soon as the fixture is selected;
-              # limit this heavier preview build to quarter-hour boundaries.
-              pre_match=now < kickoff and now.minute % 15 == 0
+              # Mandatory activation begins exactly one hour before kickoff and
+              # continues through the post-kickoff XI verification window.
+              watch_start=kickoff-timedelta(hours=1)
+              active=watch_start <= now <= kickoff+timedelta(hours=5)
+              # Run the squad/report preview on quarter-hour boundaries only
+              # during the pre-match hour, until official XI is confirmed.
+              pre_match=watch_start <= now < kickoff and now.minute % 15 == 0
           except Exception:
               active=False
               pre_match=False
+          print("XI watcher activation boundary="+str(watch_start if 'watch_start' in locals() else "unavailable"))
           print("XI watch window active="+str(active)+"; pre-match preview window active="+str(pre_match))
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("active="+("true" if active else "false")+"\n")
