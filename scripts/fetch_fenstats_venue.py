@@ -128,17 +128,18 @@ def save(data,status):
 
 def _plain(fragment):
     from html import unescape
-    return re.sub(r"\\s+"," ",unescape(re.sub(r"<[^>]+>"," ",fragment))).strip()
+    return re.sub(r"\s+"," ",unescape(re.sub(r"<[^>]+>"," ",fragment))).strip()
 
 def _cell(row_html, label):
-    match=re.search(r'<td\\b(?=[^>]*data-l=["\\']'+re.escape(label)+r'["\\'])[^>]*>(.*?)</td>',row_html,re.I|re.S)
+    pattern = r"""<td\b(?=[^>]*data-l=["']""" + re.escape(label) + r"""["'])[^>]*>(.*?)</td>"""
+    match=re.search(pattern,row_html,re.I|re.S)
     return match.group(1) if match else ""
 
 def _team_names(match_html):
-    chunks=re.findall(r'<span class=["\\']vteam["\\'][^>]*>(.*?)</span>',match_html,re.I|re.S)
+    chunks=re.findall(r"""<span class=["']vteam["'][^>]*>(.*?)</span>""",match_html,re.I|re.S)
     names=[]
     for chunk in chunks:
-        chunk=re.sub(r'<span class=["\\']vteam-b["\\'][^>]*>.*?</span>','',chunk,flags=re.I|re.S)
+        chunk=re.sub(r"""<span class=["']vteam-b["'][^>]*>.*?</span>""","",chunk,flags=re.I|re.S)
         name=_plain(chunk)
         if name: names.append(name)
     return names
@@ -159,32 +160,33 @@ def main():
         })
         with urllib.request.urlopen(req,timeout=60) as response:
             html=response.read().decode("utf-8","replace")
-        # FenStats renders each recent-match panel as a regular HTML table
-        # inside section[data-sec=matches]. Its older parser expected a single
-        # flat table object and silently missed this nested markup.
-        panels=re.findall(r'<section\\b(?=[^>]*data-sec=["\\']matches["\\'])[^>]*>(.*?)</section>',html,re.I|re.S)
+        # FenStats renders recent-match panels as HTML tables inside
+        # section[data-sec=matches]. Read the Last 20 panel and select the
+        # ten newest completed scorecards before the target fixture.
+        panels=re.findall(r"""<section\b(?=[^>]*data-sec=["']matches["'])[^>]*>(.*?)</section>""",html,re.I|re.S)
         selected=None
         for panel in panels:
-            heading=_plain(re.search(r'<h3[^>]*>(.*?)</h3>',panel,re.I|re.S).group(1)) if re.search(r'<h3[^>]*>(.*?)</h3>',panel,re.I|re.S) else ""
+            heading_match=re.search(r"<h3[^>]*>(.*?)</h3>",panel,re.I|re.S)
+            heading=_plain(heading_match.group(1)) if heading_match else ""
             if "Last 20" in panel or "Last 20" in heading:
                 selected=panel
                 break
         if selected is None:
             raise RuntimeError("FenStats page did not expose its Last 20 T20 match panel.")
-        rows=re.findall(r'<tr\\b[^>]*>(.*?)</tr>',selected,re.I|re.S)
+        rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
         for row in rows:
             date_text=_plain(_cell(row,"Date"))
             if not date_text: continue
             date=parse_date(date_text)
             if not date or (target_date and date>=target_date): continue
-            match_html=_cell(row,"Match")
-            teams=_team_names(match_html)
+            teams=_team_names(_cell(row,"Match"))
             if len(teams)!=2: continue
             first=_plain(_cell(row,"1st innings"))
             second=_plain(_cell(row,"2nd innings"))
             result=_plain(_cell(row,"Result"))
-            # Keep the ten latest completed full-length T20 scorecards. Rain-cut
-            # and no-result games are not scorecards suitable for innings metrics.
+            # Only complete innings can supply the required innings averages,
+            # highest chase and lowest defence; rain-cut/no-result fixtures are
+            # excluded and the search extends to the Last 20 panel.
             if not first or not second or second in {"–","-"} or not result or "result not recorded" in result.casefold():
                 continue
             score=first+" vs "+second
