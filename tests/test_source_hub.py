@@ -240,7 +240,22 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertIsNone(opencricket.exact_player_id(rows + [rows[0]], "Player One"))
 
     def test_opencricket_collector_skips_ambiguous_names_and_stores_verified_profile(self):
-        data = {"teams": [{"name": "A", "players": [{"name": "Player One"}]}]}
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-24"},
+            "official_playing_xi": {
+                "status": "confirmed",
+                "target_match_key": "A|B|2026-12-24",
+                "source": "https://www.bcci.tv/matches/example/scorecard",
+                "source_type": "official_live_scorecard",
+                "observed_at": "2026-12-24T09:00:00+00:00",
+                "announced_at": None,
+                "teams": {
+                    "A": ["Player One","A2","A3","A4","A5","A6","A7","A8","A9","A10","A11"],
+                    "B": ["B1","B2","B3","B4","B5","B6","B7","B8","B9","B10","B11"],
+                },
+            },
+            "teams": [{"name": "A", "players": [{"name": "Player One"}]}],
+        }
         calls = []
         def fake_get(path, key, params=None):
             calls.append((path, params))
