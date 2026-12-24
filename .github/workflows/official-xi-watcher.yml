@@ -10,7 +10,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: nandi-official-xi-watch-${{ inputs.slot || '1' }}
+  group: nandi-official-xi-watch-slot-1
   cancel-in-progress: false
 
 jobs:
@@ -41,8 +41,28 @@ jobs:
         run: |
           python scripts/match_slot.py stage
           python scripts/load_fixture_json.py
+      - name: Check whether the selected fixture is in its XI-watch window
+        id: window
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          match=json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match",{})
+          try:
+              kickoff=datetime.strptime(str(match.get("date"))+" "+str(match.get("time","").split()[0]),"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+              now=datetime.now(ZoneInfo("Asia/Kolkata"))
+              active=kickoff-timedelta(minutes=90) <= now <= kickoff+timedelta(hours=5)
+          except Exception:
+              active=False
+          print("XI watch window active="+str(active))
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("active="+("true" if active else "false")+"\\n")
+          PY
       - name: Verify exact-fixture XI from ICC or official board
         id: verify
+        if: steps.window.outputs.active == 'true'
         env:
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
