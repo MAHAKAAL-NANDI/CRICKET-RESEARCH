@@ -44,7 +44,7 @@ def main():
             "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
             "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
             "icc_match_url":str(target.get("icc_match_url") or ""),
-            "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+[str(target.get("icc_match_url") or "")]))}
+            "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
         data["official_playing_xi"]=fixture_xi
         same_fixture=True
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
