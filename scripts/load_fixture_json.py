@@ -73,7 +73,7 @@ def main():
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
-        xi_confirmed=same_fixture and validate_official_xi(data)[0]
+        xi_confirmed=fixture_identity_matches and validate_official_xi(data)[0]
     except Exception:
         xi_confirmed=False
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
@@ -99,12 +99,18 @@ def main():
             team_records.append({"name":name,"players":merged,"squad_source":team_sources[name]})
         data["teams"]=team_records
     else:
-        data["teams"]=[{"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in squad_names[name]]} for name in names]
-        data["squad_source"]={"status":"published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
-            "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
+        data["teams"]=[]
+        for name in names:
+            roster=[str(n).strip() for n in (prior_xi.get("teams") or {}).get(name,[])] if xi_confirmed else squad_names[name]
+            if xi_confirmed and (len(roster)!=11 or len({norm(n) for n in roster})!=11):
+                raise SystemExit(f"Fixture loader: confirmed XI for {name} is not exactly 11 unique names.")
+            data["teams"].append({"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in roster]})
+        data["squad_source"]={"status":"official_playing_xi" if xi_confirmed else "published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
+            "note":"Verified XI for this exact fixture; squad extras removed." if xi_confirmed else "Published match squads for this exact fixture; preview only, not the official playing XI."}
         for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
             data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
-        data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
+        if not xi_confirmed:
+            data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
         data.pop("official_playing_xi_candidate",None); data["live_state"]={"dismissed_players":[],"last_updated":None,"source":"","match_id":""}
         data["research_refresh"]={"target_match_key":"","refreshed_at":""}
         for field in ("espncricinfo_direct_checked_at","espncricinfo_direct_version","tigzig_odi_checked_at","tigzig_odi_version","cricsheet_archives_checked",
