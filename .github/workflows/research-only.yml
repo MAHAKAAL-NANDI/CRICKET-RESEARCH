@@ -106,6 +106,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/fetch_google_discovered_venue.py
+      - name: Calculate and require venue sample metrics before report validation
+        run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements and source hub
         run: |
           python scripts/enforce_t20_histories.py --mark
@@ -124,10 +126,6 @@ jobs:
           python scripts/build_report.py
           python scripts/render_template_image.py
           python scripts/validate_rendered_report.py
-      - name: Calculate venue sample metrics
-        if: always()
-        continue-on-error: true
-        run: python scripts/calculate_venue_sample_stats.py
       - name: Upload research data and preview artifacts
         if: always()
         uses: actions/upload-artifact@v4
