@@ -87,7 +87,7 @@ def parse_scorecard_xi(payload, match):
         venue_timezone = str(match.get("timezone") or "").strip()
         if not venue_timezone:
             time_text = str(match.get("time") or "")
-            timezone_abbreviation = re.search(r"\\b(IST|UTC|GMT|AEST|AEDT|BST|CET|CEST)\\b", time_text, re.I)
+            timezone_abbreviation = re.search(r"\b(IST|UTC|GMT|AEST|AEDT|BST|CET|CEST)\b", time_text, re.I)
             timezone_map = {
                 "IST": "Asia/Kolkata", "UTC": "UTC", "GMT": "Etc/GMT",
                 "AEST": "Australia/Brisbane", "AEDT": "Australia/Sydney",
