@@ -63,8 +63,49 @@ jobs:
           ref: ${{ github.ref_name }}
       - name: Stage this match slot
         run: python3 scripts/match_slot.py stage
+      - name: Verify selected match slot and print fixture identity
+        env:
+          SELECTED_SLOT: ${{ inputs.slot || '1' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          slot = os.environ["SELECTED_SLOT"]
+          if slot not in {"1", "2"}:
+              raise SystemExit(f"Invalid MATCH_SLOT={slot}; expected 1 or 2.")
+          source = Path("data") if slot == "1" else Path("data/match2")
+          expected = json.loads((source / "fixture.json").read_text(encoding="utf-8"))["target_match"]
+          staged = json.loads(Path("data/fixture.json").read_text(encoding="utf-8"))["target_match"]
+          keys = ("team_1", "team_2", "date", "venue")
+          mismatch = {key: (expected.get(key), staged.get(key)) for key in keys
+                      if str(expected.get(key) or "") != str(staged.get(key) or "")}
+          if mismatch:
+              raise SystemExit(f"Selected slot {slot} staging mismatch: {mismatch}")
+          print(f"VERIFIED_SLOT={slot}")
+          print("VERIFIED_FIXTURE=" + " vs ".join((staged["team_1"], staged["team_2"])))
+          print("VERIFIED_DATE=" + str(staged["date"]))
+          print("VERIFIED_VENUE=" + str(staged["venue"]))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write(f"### Verified match slot {slot}\\n")
+              summary.write(f"- Fixture: {staged['team_1']} vs {staged['team_2']}\\n")
+              summary.write(f"- Date: {staged['date']}\\n")
+              summary.write(f"- Venue: {staged['venue']}\\n")
+          PY
       - name: Load active fixture from data/fixture.json
         run: python scripts/load_fixture_json.py
+      - name: Bind Cricbuzz match ID from the selected fixture
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          match = json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match", {})
+          match_id = str(match.get("cricbuzz_match_id") or "").strip()
+          if not match_id.isdigit():
+              raise SystemExit("Selected fixture has no valid Cricbuzz match ID; refusing to poll a different match.")
+          with open(__import__("os").environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write("CRICBUZZ_MATCH_ID=" + match_id + "\\n")
+          print("Bound Cricbuzz polling to selected fixture ID " + match_id)
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -90,8 +131,6 @@ jobs:
         run: python scripts/verify_official_board_xi.py
       - name: Poll Cricbuzz live scorecard for confirmed playing XI
         id: playing_xi
-        env:
-          CRICBUZZ_MATCH_ID: ${{ (inputs.slot || '1') == '1' && vars.CRICBUZZ_MATCH_ID || '' }}
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Enforce men's T20/T20I player-history format
         run: python scripts/enforce_t20_histories.py
