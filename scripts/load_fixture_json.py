@@ -36,21 +36,44 @@ def main():
             for player in players:
                 role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
     old_match=data.get("target_match") or {}
-    old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
+    old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date"))
+    # Teams and date alone are not a unique fixture identity (double-headers,
+    # neutral venues and rescheduled matches can share them). Preserve research
+    # only when the venue and, when both are known, provider fixture ID also match.
+    same_fixture=(old_key==key and norm(old_match.get("venue"))==norm(venue))
+    old_match_id=str(old_match.get("cricbuzz_match_id") or "").strip()
+    new_match_id=str(target.get("cricbuzz_match_id") or "").strip()
+    if old_match_id and new_match_id and old_match_id != new_match_id:
+        same_fixture=False
     fixture_xi=fixture.get("official_playing_xi") or {}
-    if fixture_xi.get("target_match_key")==key:
+    # A team/date key is not sufficient to import a saved XI. Accept it only
+    # when it is already bound to the unchanged research fixture, or when the
+    # XI payload explicitly carries the selected venue and provider match ID.
+    fixture_xi_venue=norm(fixture_xi.get("target_match_venue"))
+    fixture_xi_match_id=str(fixture_xi.get("target_match_id") or "").strip()
+    fixture_identity_matches=(
+        fixture_xi.get("target_match_key")==key
+        and (
+            same_fixture
+            or (
+                fixture_xi_venue==norm(venue)
+                and bool(new_match_id)
+                and fixture_xi_match_id==new_match_id
+            )
+        )
+    )
+    if fixture_identity_matches:
         data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
             "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
-            "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
+            "cricbuzz_match_id":new_match_id,"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
             "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
             "icc_match_url":str(target.get("icc_match_url") or ""),
             "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
         data["official_playing_xi"]=fixture_xi
-        same_fixture=True
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
-        xi_confirmed=same_fixture and validate_official_xi(data)[0]
+        xi_confirmed=(same_fixture or fixture_identity_matches) and validate_official_xi(data)[0]
     except Exception:
         xi_confirmed=False
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
@@ -76,12 +99,18 @@ def main():
             team_records.append({"name":name,"players":merged,"squad_source":team_sources[name]})
         data["teams"]=team_records
     else:
-        data["teams"]=[{"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in squad_names[name]]} for name in names]
-        data["squad_source"]={"status":"published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
-            "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
+        data["teams"]=[]
+        for name in names:
+            roster=[str(n).strip() for n in (prior_xi.get("teams") or {}).get(name,[])] if xi_confirmed else squad_names[name]
+            if xi_confirmed and (len(roster)!=11 or len({norm(n) for n in roster})!=11):
+                raise SystemExit(f"Fixture loader: confirmed XI for {name} is not exactly 11 unique names.")
+            data["teams"].append({"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in roster]})
+        data["squad_source"]={"status":"official_playing_xi" if xi_confirmed else "published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
+            "note":"Verified XI for this exact fixture; squad extras removed." if xi_confirmed else "Published match squads for this exact fixture; preview only, not the official playing XI."}
         for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
             data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
-        data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
+        if not xi_confirmed:
+            data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
         data.pop("official_playing_xi_candidate",None); data["live_state"]={"dismissed_players":[],"last_updated":None,"source":"","match_id":""}
         data["research_refresh"]={"target_match_key":"","refreshed_at":""}
         for field in ("espncricinfo_direct_checked_at","espncricinfo_direct_version","tigzig_odi_checked_at","tigzig_odi_version","cricsheet_archives_checked",
