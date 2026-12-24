@@ -6245,7 +6245,16 @@
     },
     "source_url": "https://fenstats.in/venue/sydney-cricket-ground"
   },
-  "ground_stats": {},
+  "ground_stats": {
+    "sample_size": 10,
+    "average_first_innings": 175.2,
+    "average_second_innings": 167.8,
+    "highest_innings": "220/3",
+    "lowest_completed_innings": "134",
+    "highest_successful_chase": "198/2",
+    "lowest_successful_defence": "147/9",
+    "note": "Ten newest completed men's T20 scorecards at Sydney Cricket Ground before 26 Dec 2026; rain-cut/no-result match excluded. Source: FenStats SCG venue page."
+  },
   "official_playing_xi": {
     "status": "unconfirmed",
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
@@ -6342,7 +6351,7 @@
   "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
   "h2h_checked_at": "2026-12-24T20:18:49.993075+00:00",
   "venue_last_10_source": "FenStats SCG Last 20 T20 match panel; ten newest completed men's T20 scorecards before 2026-12-26; rain-cut/no-result row excluded; fetched 2026-12-25.",
-  "fenstats_venue_checked_at": "2026-12-25T00:00:00Z",
+  "fenstats_venue_checked_at": "2026-12-25",
   "fenstats_venue_status": "seeded_verified_snapshot",
   "fenstats_venue_version": 5,
   "google_discovered_venue_checked_at": "2026-12-24T20:19:10.094744+00:00",
