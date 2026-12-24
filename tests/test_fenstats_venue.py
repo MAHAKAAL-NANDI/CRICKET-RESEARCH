@@ -16,7 +16,7 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/junction-oval-melbourne",
         )
 
-    def test_t20_family_records_include_any_gender(self):
+    def test_venue_sample_excludes_opposite_gender_records(self):
         row = {
             "format": "WT20",
             "venue": "Junction Oval, Melbourne",
@@ -24,7 +24,12 @@ class FenStatsVenueTests(unittest.TestCase):
             "competition": "Women's Big Bash League",
             "score": "160/5 (20.0) vs 159/7 (20.0)",
         }
-        self.assertTrue(MODULE.is_exact_ground_t20(row, "Junction Oval, Melbourne, Australia"))
+        self.assertFalse(MODULE.is_exact_ground_t20(row, "Junction Oval, Melbourne, Australia", "male"))
+        self.assertTrue(MODULE.is_exact_ground_t20(row, "Junction Oval, Melbourne, Australia", "female"))
+
+    def test_target_gender_inferred_from_fixture_teams(self):
+        self.assertEqual(MODULE.target_gender({"team_1":"Stars Women","team_2":"Renegades Women"}), "female")
+        self.assertEqual(MODULE.target_gender({"team_1":"Melbourne Stars","team_2":"Hobart Hurricanes"}), "male")
 
     def test_overs_filter_rejects_innings_beyond_twenty_overs(self):
         self.assertFalse(MODULE.innings_within_t20_limit("200/4 (21.0) vs 100/3 (18.0)"))
