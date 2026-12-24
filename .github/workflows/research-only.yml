@@ -8,6 +8,9 @@ on:
       - .github/workflows/research-only.yml
       - .github/workflows/send-squad-preview.yml
       - scripts/validate_squad_preview.py
+      - scripts/verify_official_board_xi.py
+      - scripts/cricket_australia_xi.py
+      - tests/test_cricket_australia_xi.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_cricsheet_histories.py
@@ -117,6 +120,22 @@ jobs:
         run: |
           python scripts/enforce_t20_histories.py --mark
           python scripts/source_hub.py
+      - name: Recheck official XI from Cricket Australia scorecard before final validation
+        continue-on-error: true
+        run: |
+          python scripts/verify_official_board_xi.py
+          python - <<'PY'
+          import json, subprocess
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          valid, reason = validate_official_xi(data)
+          if valid:
+              subprocess.run(["python", "scripts/fetch_match_squads.py"], check=True)
+              print("Verified XI applied; squad extras removed before readiness validation.")
+          else:
+              print("XI still unconfirmed; preserving published squads for preview only: " + reason)
+          PY
       - name: Validate final XI readiness
         id: final
         continue-on-error: true
