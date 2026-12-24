@@ -16,13 +16,34 @@ class BigBallsDataHistoryTests(unittest.TestCase):
         self.players = {MODULE.norm(self.player["name"]): self.player}
         self.match = {
             "id": "match-123",
-            "date": "2026-01-10T00:00:00.000Z",
+            "kickoff_utc": "2026-01-10T00:00:00.000Z",
             "status": "finished",
             "league": "Big Bash League",
             "home": {"name": "Sydney Sixers"},
             "away": {"name": "Melbourne Renegades"},
             "venue": "Sydney Cricket Ground",
         }
+
+    def test_reads_documented_kickoff_utc_date(self):
+        self.assertEqual(MODULE.match_date(self.match), "2026-01-10")
+
+    def test_kickoff_utc_drives_scorecard_record_date(self):
+        payload = {
+            "data": {"innings": [{
+                "team": "Sydney Sixers",
+                "batting": [{
+                    "player_name": "Josh Philippe", "runs": 42, "balls": 27,
+                    "fours": 5, "sixes": 1, "strike_rate": "155.56",
+                }],
+                "bowling": [],
+            }]},
+            "meta": {"available": True},
+        }
+        records, status = MODULE.build_match_records(
+            self.match, payload, self.players, "2026-01-11", "Big Bash League"
+        )
+        self.assertEqual(status, "ok")
+        self.assertEqual(records[id(self.player)]["date"], "2026-01-10")
 
     def test_maps_bbl_competition(self):
         self.assertEqual(MODULE.competition_series("KFC BBL|16, Match 9"), "Big Bash League")
