@@ -25,7 +25,6 @@ on:
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
       - data/fixture.json
-      - data/match2/fixture.json
   workflow_dispatch:
     inputs:
       force_refresh:
