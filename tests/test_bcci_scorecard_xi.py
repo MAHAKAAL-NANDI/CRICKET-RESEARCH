@@ -55,6 +55,19 @@ class BCCIScorecardXITests(unittest.TestCase):
         self.assertEqual(result["announced_at"],None)
     def test_rejects_wrong_fixture_date(self):
         self.assertIsNone(parse_scorecard_xi(fixture_payload("2026-12-25"),self.match))
+
+    def test_fixture_date_uses_configured_local_timezone_not_utc_calendar_date(self):
+        match = dict(self.match, date="2026-12-25", time="01:30 IST")
+        payload = fixture_payload(date="2026-12-24")
+        payload["data"]["matchCentreHeader"]["startDateTimeUtc"] = "2026-12-24T20:00:00Z"
+        result = parse_scorecard_xi(payload, match)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["target_match_key"], "India|Sri Lanka|2026-12-25")
+
+    def test_rejects_naive_scorecard_start_timestamp(self):
+        payload = fixture_payload()
+        payload["data"]["matchCentreHeader"]["startDateTimeUtc"] = "2026-12-24T13:30:00"
+        self.assertIsNone(parse_scorecard_xi(payload, self.match))
     def test_rejects_ten_players_per_side(self):
         self.assertIsNone(parse_scorecard_xi(fixture_payload(count=10),self.match))
     def test_rejects_duplicate_player_names_with_different_ids(self):
