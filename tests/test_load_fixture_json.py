@@ -76,6 +76,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         fixture=self.fixture()
         fixture["official_playing_xi"]={
             "status":"confirmed","target_match_key":"Team A|Team B|2099-12-20",
+            "target_match_venue":"Ground","target_match_id":"12345",
             "source":"https://www.bcci.tv/matches/example/scorecard",
             "source_type":"official_live_scorecard","announced_at":None,
             "observed_at":"2026-12-24T08:00:00+00:00",
@@ -101,6 +102,26 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["venue_last_10_matches"],[])
             self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
             self.assertNotIn("cricsheet_history_checked_at",loaded)
+            self.assertNotIn("image_delivery",loaded)
+
+    def test_stale_fixture_xi_cannot_override_venue_mismatch(self):
+        fixture=self.fixture()
+        fixture["target_match"]["venue"]="Different Ground"
+        fixture["official_playing_xi"]={
+            "status":"confirmed","target_match_key":"Team A|Team B|2099-12-20",
+            "target_match_venue":"Ground","target_match_id":"12345",
+            "source":"https://www.bcci.tv/matches/example/scorecard",
+            "source_type":"official_live_scorecard","announced_at":None,
+            "observed_at":"2026-12-24T08:00:00+00:00",
+            "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]}
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,self.research())
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
+            self.assertEqual(loaded["teams"][0]["players"][0]["name"],"A0")
+            self.assertEqual(loaded["h2h_last_5"],[])
+            self.assertEqual(loaded["venue_last_10_matches"],[])
             self.assertNotIn("image_delivery",loaded)
 
     def test_new_fixture_clears_collector_cache_and_old_research(self):
