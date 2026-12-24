@@ -41,7 +41,10 @@ class T20HistoryGenderTests(unittest.TestCase):
                 "teams": [{"name": "India", "players": [player]}, {"name": "Sri Lanka", "players": []}]}
         normalize_histories(data)
         self.assertEqual(player["recent_matches"], [])
-        self.assertNotIn("history_status", player)
+        self.assertEqual(player["history_status"], "pending_official_xi")
+        self.assertEqual(player["history_required_records"], 10)
+        self.assertEqual(player["history_verified_records"], 0)
+        self.assertEqual(player["history_sources_checked"], ["Deferred until official XI is confirmed"])
 
     def test_non_xi_squad_member_history_is_cleared(self):
         xi_player = self.player("Confirmed Player", "male")
