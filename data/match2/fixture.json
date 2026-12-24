@@ -1,0 +1,43 @@
+{
+  "target_match": {
+    "team_1": "Melbourne Renegades",
+    "team_2": "Hobart Hurricanes",
+    "date": "2026-12-24",
+    "time": "13:45 IST",
+    "venue": "Junction Oval, Melbourne, Australia",
+    "format": "T20",
+    "competition": "Big Bash League 2026-27 — 11th Match",
+    "cricbuzz_match_id": "167501",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/167501/mlr-vs-hbh-11th-match-big-bash-league-2026-27"
+  },
+  "squad_source": "https://www.cricket.com.au/news/4627547/melbourne-renegades-v-hobart-hurricanes-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+  "squad_sources": {
+    "Melbourne Renegades": "https://www.cricket.com.au/news/4627547/melbourne-renegades-v-hobart-hurricanes-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "Hobart Hurricanes": "https://www.cricket.com.au/news/4627547/melbourne-renegades-v-hobart-hurricanes-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+  },
+  "squads": {
+    "Melbourne Renegades": ["Will Sutherland", "Michael Archer", "Jonny Bairstow", "Michael Bracewell", "Josh Brown", "Harry Dixon", "Sam Elliott", "Jake Fraser-McGurk", "Matt Hennig", "Caleb Jewell", "Ben Manenti", "Mustafizur Rahman", "Tom Rogers", "Callum Stow"],
+    "Hobart Hurricanes": ["Ben McDermott", "Marcus Bean", "Iain Carlisle", "Nikhil Chaudhary", "Tim David", "Cameron Gannon", "Nick Hobson", "Shai Hope", "Rishad Hossain", "Will Prestwidge", "Billy Stanlake", "Tim Ward", "Beau Webster", "Adam Zampa"]
+  },
+  "player_roles": {
+    "Melbourne Renegades": {
+      "Batter": ["Jonny Bairstow", "Josh Brown", "Jake Fraser-McGurk", "Caleb Jewell"],
+      "All rounder": ["Will Sutherland", "Michael Bracewell", "Harry Dixon", "Tom Rogers"],
+      "Bowler": ["Michael Archer", "Sam Elliott", "Matt Hennig", "Ben Manenti", "Mustafizur Rahman", "Callum Stow"]
+    },
+    "Hobart Hurricanes": {
+      "Batter": ["Ben McDermott", "Tim David", "Nick Hobson", "Shai Hope", "Tim Ward"],
+      "All rounder": ["Nikhil Chaudhary", "Rishad Hossain", "Beau Webster"],
+      "Bowler": ["Marcus Bean", "Iain Carlisle", "Cameron Gannon", "Will Prestwidge", "Billy Stanlake", "Adam Zampa"]
+    }
+  },
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "Melbourne Renegades|Hobart Hurricanes|2026-12-24",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {"Melbourne Renegades": [], "Hobart Hurricanes": []}
+  }
+}
