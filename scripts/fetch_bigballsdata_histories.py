@@ -106,6 +106,38 @@ def competition_series(competition):
     return re.sub(r"\s*(\|\s*\d+|,?\s*match\s+\d+).*", "", str(competition or ""), flags=re.I).strip()
 
 
+
+def build_players_by_name(players):
+    """Map exact names and uniquely matching first-initial aliases only.
+
+    Alias rules require an identical trailing token sequence and matching first
+    initial. Collisions are removed instead of being guessed.
+    """
+    grouped = {}
+    for player in players:
+        key = norm(player.get("name"))
+        if key:
+            grouped.setdefault(key, []).append(player)
+    exact = {key: rows[0] for key, rows in grouped.items() if len(rows) == 1}
+    aliases = {}
+    collisions = set()
+    for key, player in exact.items():
+        tokens = key.split()
+        if len(tokens) < 2 or len(tokens[0]) < 2:
+            continue
+        alias = " ".join([tokens[0][0], *tokens[1:]])
+        if alias == key:
+            continue
+        if alias in aliases and aliases[alias] is not player:
+            collisions.add(alias)
+        else:
+            aliases[alias] = player
+    for alias in collisions:
+        aliases.pop(alias, None)
+    # Exact full names take precedence over any generated alias.
+    aliases.update(exact)
+    return aliases
+
 def parse_date(value):
     text = str(value or "").strip()
     if not text:
@@ -215,6 +247,13 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
     if meta.get("available") is False:
         return {}, "unavailable"
     innings = data.get("innings")
+    # The provider's current reference describes scorecard as a stats envelope;
+    # its tutorial shows the innings list directly under data. Accept both
+    # documented shapes, but only when the nested innings is a real list.
+    if not isinstance(innings, list):
+        stats = data.get("stats")
+        if isinstance(stats, dict):
+            innings = stats.get("innings")
     if not isinstance(innings, list):
         return {}, "invalid"
     home, away = match_teams(match)
@@ -386,16 +425,9 @@ def main():
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     players = [player for team in data.get("teams", [])[:2] for player in team.get("players", []) if player.get("name")]
-    grouped_players = {}
-    for player in players:
-        key = norm(player.get("name"))
-        if key:
-            grouped_players.setdefault(key, []).append(player)
-    # Ambiguous duplicate roster names are not resolved by guesswork.
-    players_by_name = {
-        key: candidates[0] for key, candidates in grouped_players.items()
-        if len(candidates) == 1
-    }
+    # Exact full names plus uniquely corroborated first-initial aliases;
+    # duplicate or ambiguous names are deliberately not resolved by guesswork.
+    players_by_name = build_players_by_name(players)
     if not players_by_name:
         print("No unambiguous squad names are available for BigBallsData matching.")
         return 0
