@@ -30,7 +30,7 @@ jobs:
         run: echo "value=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
-          ref: feat/central-source-hub
+          ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
@@ -93,15 +93,15 @@ jobs:
             echo "Verified XI already persisted."
           else
             git commit -m "Persist verified official playing XI [skip ci]"
-            git push origin HEAD:feat/central-source-hub
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
 
   deliver:
     needs: poll
     if: needs.poll.outputs.confirmed == 'true'
-    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@feat/central-source-hub
+    uses: ./.github/workflows/build-report.yml
     with:
       slot: ${{ needs.poll.outputs.slot }}
       live_refresh: false
-      source_ref: feat/central-source-hub
+      source_ref: ${{ github.ref_name }}
     secrets: inherit

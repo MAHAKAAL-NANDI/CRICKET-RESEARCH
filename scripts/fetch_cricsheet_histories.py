@@ -518,6 +518,15 @@ def main():
             ARCHIVES = [("Cricsheet Women ODI archive", "odis_female_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
         else:
             ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
+    elif TARGET_FORMAT in {"T20", "T20I"} and TARGET_GENDER == "male":
+        # Supplemental competition/format archives supplied by Cricsheet.
+        # IPL and men's T20 internationals are scanned alongside all_json;
+        # every record is still filtered by format, gender and cutoff date.
+        ARCHIVES = [
+            ("Cricsheet IPL archive", "ipl_json.zip"),
+            ("Cricsheet men's T20 archive", "t20s_male_json.zip"),
+            ("All Cricsheet matches (target format filtered)", "all_json.zip"),
+        ]
     target_date = str(target.get("date") or "").strip()
     if not target_date:
         # Fixture cleanup intentionally removes target_match after a completed
@@ -542,9 +551,15 @@ def main():
             required=int(player.get("history_required_records",10))
             if name and len(unique_keys) < required:
                 players_to_resolve.append(player)
+    # Prefetch sourced archive history for the complete published squads while
+    # XI is pending. Report readiness remains gated; after the official XI is
+    # confirmed, fetch_match_squads.py keeps only the verified 22 members.
+    squad_cap = max(22, min(int(os.getenv("CRICSHEET_PREFETCH_MAX_PLAYERS", "30")), 44))
+    if len(players_to_resolve) > squad_cap:
+        print("Full-squad history prefetch capped safely at " + str(squad_cap) + " player records.")
+        players_to_resolve = players_to_resolve[:squad_cap]
     if not xi_verified:
-        print("Official XI is not confirmed; skipping player-history updates for published squad names. " + xi_reason)
-        players_to_resolve = []
+        print("Official XI pending; prefetching Cricsheet archive histories for published squad members. Final report remains blocked. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -560,7 +575,7 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = (data.get("cricsheet_history_version") == 15 and
+    same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
     # A cooldown recorded without any readable archive must not block a retry.
@@ -680,7 +695,7 @@ def main():
     # Only a successful, validated download starts the six-hour cooldown.
     if archive_successes:
         data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-        data["cricsheet_history_version"] = 15
+        data["cricsheet_history_version"] = 16
         data["cricsheet_history_target_key"] = target_key
     else:
         data.pop("cricsheet_history_checked_at", None)

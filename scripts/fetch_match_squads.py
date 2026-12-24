@@ -99,11 +99,9 @@ def main():
             old.setdefault("recent_matches", [])
             old.setdefault("history_required_records", 10)
             if xi_confirmed and old.get("history_status") == "pending_official_xi":
-                # Rows retained during the squad preview were not validated for
-                # this XI. Clear them so post-XI collectors rebuild verified history.
-                old["recent_matches"] = []
-                old["batting"] = {}
-                old["bowling"] = {}
+                # Preserve prefetch rows for the confirmed XI; squad extras are
+                # removed because selected now contains only the official 11.
+                # Strict history marking and source collectors revalidate coverage.
                 for field in ("history_status", "history_checked_at", "history_sources_checked",
                               "history_verified_records", "history_deferred_record_count"):
                     old.pop(field, None)
