@@ -143,5 +143,18 @@ class OfficialBoardVerifierTests(unittest.TestCase):
         }
         self.assertIsNone(verifier.fixture_board_candidate(match))
 
+    def test_extracts_player_names_from_image_alt_attributes(self):
+        def panel(team, names):
+            players = "".join(
+                f'<a href="/player/{i}"><img alt="{name}"/></a>'
+                for i, name in enumerate(names, 1)
+            )
+            return f'<section class="team-panel playing-xi"><h3>{team}</h3><label>Playing XI</label>{players}</section>'
+        page = panel("India", [f"India Player {i}" for i in range(1, 12)]) + panel(
+            "Sri Lanka", [f"Sri Lanka Player {i}" for i in range(1, 12)])
+        extracted = verifier.extract_rendered_board_xi(page, ["India", "Sri Lanka"])
+        self.assertEqual(len(extracted["India"]), 11)
+        self.assertEqual(len(extracted["Sri Lanka"]), 11)
+
 if __name__ == "__main__":
     unittest.main()

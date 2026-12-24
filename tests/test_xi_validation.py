@@ -70,6 +70,11 @@ class OfficialXIValidationTests(unittest.TestCase):
         data["official_playing_xi"]["target_match_key"]="other"
         self.assertFalse(validate_official_xi(data)[0])
 
+    def test_approved_bcci_scorecard_vendor_hosts_are_allowlisted(self):
+        self.assertTrue(valid_source_url("https://scores-bcci.epicon.in/domestic/match/1"))
+        self.assertTrue(valid_source_url("https://bccitv-widget.epicon.in/domestic/match/1"))
+        self.assertFalse(valid_source_url("https://random.epicon.in/match/1"))
+
 if __name__ == "__main__":
     unittest.main()
 

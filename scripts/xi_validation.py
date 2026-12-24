@@ -30,7 +30,7 @@ ALLOWED_HOSTS = (
     "cricket.com.au",
     "perthscorchers.com.au",
     "hobarthurricanes.com.au",
-    "bcci.tv",
+    "bcci.tv", "scores-bcci.epicon.in", "bccitv-widget.epicon.in",
     "ecb.co.uk",
     "cricket.co.za",
     "srilankacricket.lk",

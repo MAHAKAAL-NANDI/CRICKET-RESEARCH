@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ALLOWED_HOSTS = (
     # International governing body and national boards.
-    "icc-cricket.com", "bcci.tv", "ecb.co.uk", "pcb.com.pk",
+    "icc-cricket.com", "bcci.tv", "scores-bcci.epicon.in", "bccitv-widget.epicon.in", "ecb.co.uk", "pcb.com.pk",
     "cricket.co.za", "nzc.nz", "windiescricket.com",
     "tigercricket.com.bd", "srilankacricket.lk", "cricket.af",
     "cricketireland.ie", "afghanistancricket.net", "zimcricket.org",
@@ -110,6 +110,12 @@ class RenderedBoardXIParser(HTMLParser):
     @staticmethod
     def node_text(node):
         parts = list(node.get("text") or [])
+        attrs = node.get("attrs") or {}
+        # Board widgets may render player names in image alt text or labels.
+        for field in ("alt", "title", "aria-label", "data-name", "data-player-name"):
+            value = str(attrs.get(field) or "").strip()
+            if value:
+                parts.append(value)
         for child in node.get("children") or []:
             parts.append(RenderedBoardXIParser.node_text(child))
         return " ".join(" ".join(parts).split())
