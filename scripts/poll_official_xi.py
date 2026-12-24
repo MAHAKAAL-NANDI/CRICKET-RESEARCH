@@ -7,7 +7,10 @@ import sys
 import time
 from pathlib import Path
 
-from scripts.xi_validation import validate_official_xi
+try:
+    from scripts.xi_validation import validate_official_xi
+except ImportError:
+    from xi_validation import validate_official_xi
 
 DATA = Path("data/research.json")
 
