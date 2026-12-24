@@ -65,7 +65,7 @@ jobs:
       - name: Verify the source research run
         run: |
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > /tmp/source-run.json
-          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}/jobs" > /tmp/source-jobs.json
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}/jobs?per_page=100" > /tmp/source-jobs.json
           python - <<'PY'
           import json, os
           run = json.load(open("/tmp/source-run.json", encoding="utf-8"))
