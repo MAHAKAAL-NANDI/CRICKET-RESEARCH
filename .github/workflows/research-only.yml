@@ -26,6 +26,7 @@ on:
       - tests/test_player_history_coverage.py
       - tests/test_load_fixture_json.py
       - tests/test_fenstats_venue.py
+      - tests/test_google_discovered_venue.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
       - tests/test_match_slots.py
