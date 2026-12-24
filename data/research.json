@@ -37,7 +37,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
-    "checked_at": "2026-12-24T09:20:01.697492+00:00",
+    "checked_at": "2026-12-24T09:33:16.524328+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "teams": [
@@ -2271,7 +2271,7 @@
         }
       ],
       "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-24T09:20:01.697492+00:00"
+      "squad_checked_at": "2026-12-24T09:33:16.524328+00:00"
     },
     {
       "name": "Sri Lanka",
@@ -3115,7 +3115,7 @@
         }
       ],
       "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
-      "squad_checked_at": "2026-12-24T09:20:01.697492+00:00"
+      "squad_checked_at": "2026-12-24T09:33:16.524328+00:00"
     }
   ],
   "published_squads": {
@@ -3126,7 +3126,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
-    "checked_at": "2026-12-24T09:20:01.697492+00:00",
+    "checked_at": "2026-12-24T09:33:16.524328+00:00",
     "teams": {
       "India": [
         "Abhishek Sharma",
@@ -3425,9 +3425,9 @@
   "cricsheet_history_target_key": "India|Sri Lanka|2026-12-24",
   "cricsheet_archives_checked": 1,
   "cricsheet_history_xi_verified": false,
-  "opencricket_profile_status": "success",
-  "opencricket_profiles_updated": 1,
-  "opencricket_profiles_checked_at": "2026-12-24T09:22:57.359921+00:00",
+  "opencricket_profile_status": "partial",
+  "opencricket_profiles_updated": 0,
+  "opencricket_profiles_checked_at": "2026-12-24T09:36:16.715156+00:00",
   "opencricket_profile_errors": [
     "Vaibhav Sooryavanshi: no unique exact-name player match",
     "Shreyas Iyer: profile response did not match requested player",
@@ -3557,9 +3557,9 @@
     ]
   },
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-24T09:23:17.715893+00:00",
+  "team_last_5_checked_at": "2026-12-24T09:36:48.944631+00:00",
   "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
-  "h2h_checked_at": "2026-12-24T09:23:37.656742+00:00",
+  "h2h_checked_at": "2026-12-24T09:37:21.350976+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-24T09:17:09.652882+00:00",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-24",
@@ -3583,23 +3583,23 @@
     }
   },
   "bigballsdata_player_history_target_key": "India|Sri Lanka|2026-12-24",
-  "bigballsdata_player_history_attempted_at": "2026-12-24T09:23:37.866679+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-24T09:37:21.590481+00:00",
   "bigballsdata_player_history_series": "Sri Lanka in India 2026/27 — 2nd T20I",
   "bigballsdata_player_history_matches_checked": 0,
   "bigballsdata_player_history_version": 1,
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-24T09:23:39.005897+00:00",
+  "fenstats_venue_checked_at": "2026-12-24T09:37:22.921029+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
-  "google_discovered_venue_checked_at": "2026-12-24T09:23:39.235532+00:00",
+  "google_discovered_venue_checked_at": "2026-12-24T09:37:23.133466+00:00",
   "google_discovered_venue_status": "success",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-24T09:23:41.965167+00:00",
+  "official_league_sources_checked_at": "2026-12-24T09:37:26.693706+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-24",
-    "refreshed_at": "2026-12-24T09:23:45.363207+00:00"
+    "refreshed_at": "2026-12-24T09:37:32.018669+00:00"
   },
   "squad_preview_delivery": {
     "target_match_key": "India|Sri Lanka|2026-12-24",
@@ -3610,5 +3610,5 @@
     "payload_sha256": "9f8ca395f297d5b0c144d35b28a51c11a5fb050878ec09a0683a029a5a64ec48",
     "workflow_run_id": "51552297020"
   },
-  "bigballsdata_player_history_checked_at": "2026-12-24T09:23:37.962448+00:00"
+  "bigballsdata_player_history_checked_at": "2026-12-24T09:37:21.754433+00:00"
 }
