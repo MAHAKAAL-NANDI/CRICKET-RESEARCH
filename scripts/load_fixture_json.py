@@ -36,7 +36,15 @@ def main():
             for player in players:
                 role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
     old_match=data.get("target_match") or {}
-    old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
+    old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date"))
+    # Teams and date alone are not a unique fixture identity (double-headers,
+    # neutral venues and rescheduled matches can share them). Preserve research
+    # only when the venue and, when both are known, provider fixture ID also match.
+    same_fixture=(old_key==key and norm(old_match.get("venue"))==norm(venue))
+    old_match_id=str(old_match.get("cricbuzz_match_id") or "").strip()
+    new_match_id=str(target.get("cricbuzz_match_id") or "").strip()
+    if old_match_id and new_match_id and old_match_id != new_match_id:
+        same_fixture=False
     fixture_xi=fixture.get("official_playing_xi") or {}
     if fixture_xi.get("target_match_key")==key:
         data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
