@@ -97,13 +97,12 @@ def validate_player_history(player, target_date, target_format, target_gender):
 
 def venue_key(row):
     import re
-    import re
-    parts = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
     if len(parts) != 2:
         return None
     totals = []
     for part in parts:
-        match = re.match(r"\\s*(\\d+)", part)
+        match = re.match(r"\s*(\d+)", part)
         if not match:
             return None
         totals.append(int(match.group(1)))
