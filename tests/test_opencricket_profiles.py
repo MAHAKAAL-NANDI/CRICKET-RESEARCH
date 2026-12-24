@@ -59,6 +59,13 @@ class OpenCricketProfileTests(unittest.TestCase):
         ]
         self.assertIsNone(MODULE.exact_player_id(rows, "Test Player"))
 
+    def test_search_rows_accepts_wrapped_results(self):
+        payload = {"data": {"results": [{"type": "player", "name": "Test Player", "id": "player_cs_123"}]}}
+        self.assertEqual(MODULE.search_rows(payload)[0]["id"], "player_cs_123")
+
+    def test_search_rows_rejects_unexpected_shapes(self):
+        self.assertEqual(MODULE.search_rows({"data": {"unexpected": []}}), [])
+
 
 if __name__ == "__main__":
     unittest.main()
