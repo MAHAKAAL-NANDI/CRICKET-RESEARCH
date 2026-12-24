@@ -35,6 +35,7 @@ jobs:
       newly_out: ${{ steps.poll.outputs.newly_out }}
       snapshot_changed: ${{ steps.poll.outputs.snapshot_changed }}
       cleaned: ${{ steps.cleanup.outputs.cleaned }}
+      xi_newly_confirmed: ${{ steps.xi_state.outputs.newly_confirmed == 'false' && steps.xi.outputs.confirmed == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -91,15 +92,72 @@ jobs:
       - name: Install Python dependencies
         if: steps.match.outputs.skip != 'true'
         run: python -m pip install -r requirements.txt
+      - name: Check whether this fixture already had a verified XI
+        id: xi_state
+        if: steps.match.outputs.skip != 'true'
+        run: |
+          python - <<'PY'
+          import json, os
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          confirmed, reason = validate_official_xi(data)
+          value = "true" if confirmed else "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("previously_confirmed=" + value + "\\n")
+              output.write("newly_confirmed=false\\n")
+          print("XI was already verified before this poll." if confirmed else "No verified XI existed before this poll: " + reason)
+          PY
       - name: Detect explicitly confirmed official playing XIs
         id: xi
         if: steps.match.outputs.skip != 'true'
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
-        run: python scripts/poll_cricbuzz_playing_xi.py
+        run: |
+          python scripts/poll_cricbuzz_playing_xi.py
+          python - <<'PY'
+          import json, os
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          confirmed, reason = validate_official_xi(data)
+          before = os.environ.get("XI_PREVIOUSLY_CONFIRMED", "false") == "true"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("confirmed=" + ("true" if confirmed else "false") + "\\n")
+          print("Verified XI is available for this exact fixture." if confirmed else "XI remains unverified: " + reason)
+          PY
+      - name: Apply official XI and remove all extra squad names
+        if: steps.xi.outputs.confirmed == 'true'
+        run: python scripts/fetch_match_squads.py
       - name: Fetch primary T20 player histories from Cricsheet archives
         if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Supplement official-XI player histories from Cricbuzz
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Supplement official-XI career profiles from OpenCricket
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "22"
+        run: python scripts/fetch_opencricket_profiles.py
+      - name: Supplement official-XI histories from Cricket Australia
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/fetch_cricket_australia_histories.py
+      - name: Supplement official-XI histories from BigBallsData
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+        run: python scripts/fetch_bigballsdata_histories.py
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'
@@ -149,9 +207,11 @@ jobs:
 
   refresh-existing-telegram-page:
     needs: poll-dismissals
-    if: needs.poll-dismissals.outputs.cleaned != 'true' && (needs.poll-dismissals.outputs.snapshot_changed == 'true' || github.event_name == 'push')
+    if: needs.poll-dismissals.outputs.cleaned != 'true' && (needs.poll-dismissals.outputs.snapshot_changed == 'true' || needs.poll-dismissals.outputs.xi_newly_confirmed == 'true' || github.event_name == 'push')
     uses: ./.github/workflows/build-report.yml
     with:
-      live_refresh: true
+      # The builder edits an existing preview only after final XI readiness passes.
+      # Do not force an edit of a still-incomplete preview.
+      live_refresh: false
       slot: ${{ inputs.slot || '1' }}
     secrets: inherit
