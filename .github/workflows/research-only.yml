@@ -24,6 +24,10 @@ on:
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_opencricket_profiles.py
+      - tests/test_player_name_aliases.py
+      - scripts/player_name_aliases.py
+      - tests/test_opencricket_research.py
+      - scripts/fetch_opencricket_research.py
       - tests/test_official_board_xi_verifier.py
       - tests/test_opencricket_profiles.py
       - scripts/fetch_team_last_5_cricsheet.py
@@ -101,6 +105,16 @@ jobs:
         run: |
           if ! python scripts/fetch_team_last_5_cricsheet.py; then
             echo "::warning::Cricsheet team-form archive unavailable; continuing to independent research collectors. Missing records remain blocked by strict readiness validation."
+          fi
+      - name: Refresh shared match panels from OpenCricket Starter
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_DETAILS: "20"
+        run: |
+          if ! python scripts/fetch_opencricket_research.py; then
+            echo "::warning::OpenCricket shared-panel fallback unavailable; strict readiness validation remains active."
           fi
       - name: Supplement player histories from Cricbuzz
         if: steps.xi_poll.outputs.confirmed == 'true'
