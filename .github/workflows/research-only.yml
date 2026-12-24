@@ -9,6 +9,8 @@ on:
       - scripts/validate_squad_preview.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
+      - data/fixture.json
+      - data/match2/fixture.json
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -28,6 +30,12 @@ jobs:
   research:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ["1", "2"]
+    env:
+      MATCH_SLOT: ${{ matrix.slot }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,10 +49,14 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run repository tests
         run: python -m unittest discover -s tests -v
+      - name: Stage this match slot
+        run: python scripts/match_slot.py stage
       - name: Load exact active fixture and published squads
         run: |
           python scripts/load_fixture_json.py
-          python scripts/fetch_match_squads.py
+          if ! python scripts/fetch_match_squads.py; then
+            echo "::warning::Published squad collector failed; keeping the fixture squads."
+          fi
       - name: Verify official playing XI sources (pending is allowed for squad preview)
         continue-on-error: true
         run: python scripts/verify_official_board_xi.py
@@ -111,7 +123,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cricket-research-only-results
+          name: cricket-research-only-results-${{ matrix.slot }}
           path: |
             data/fixture.json
             data/research.json
@@ -124,7 +136,7 @@ jobs:
       - name: Publish readiness summary
         if: always()
         run: |
-          echo "## Research-only run" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Research-only run, match slot ${{ matrix.slot }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Telegram delivery: disabled by design" >> "$GITHUB_STEP_SUMMARY"
           echo "- PR merge or publishing: not performed" >> "$GITHUB_STEP_SUMMARY"
           echo "- Final XI validation: ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
