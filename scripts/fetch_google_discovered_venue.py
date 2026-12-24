@@ -19,6 +19,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ALLOWED_HOSTS = {"primecaptain.com", "www.primecaptain.com", "cricinfo.com", "www.cricinfo.com"}
 
+# Stable, directly verified PrimeCaptain pages for grounds where search-engine
+# discovery is unreliable. Keep the source pages explicit and format-specific.
+KNOWN_VENUE_RECORD_PAGES = {
+    "ind-barabati-stadium-cuttack": {
+        "ODI": (
+            "https://primecaptain.com/cricket/records/venues-grounds/ind-barabati-stadium-cuttack/one-day-internationals-30954/",
+            "https://primecaptain.com/cricket/records/venues-grounds/ind-barabati-stadium-cuttack/one-day-internationals-30966/",
+        ),
+        "T20I": (
+            "https://primecaptain.com/cricket/records/venues-grounds/ind-barabati-stadium-cuttack/twenty20-internationals-30955/",
+            "https://primecaptain.com/cricket/records/venues-grounds/ind-barabati-stadium-cuttack/twenty20-internationals-30967/",
+        ),
+    },
+}
+
 
 class PageParser(HTMLParser):
     def __init__(self):
@@ -242,14 +257,18 @@ def main():
     ]
     for match_format, label in formats:
         try:
-            results_url = discover_primecaptain_url(
-                f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Match results",
-                slug,
-            )
-            totals_url = discover_primecaptain_url(
-                f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Team Highest Innings Totals",
-                slug,
-            )
+            known_pages = KNOWN_VENUE_RECORD_PAGES.get(slug, {}).get(match_format)
+            if known_pages:
+                results_url, totals_url = known_pages
+            else:
+                results_url = discover_primecaptain_url(
+                    f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Match results",
+                    slug,
+                )
+                totals_url = discover_primecaptain_url(
+                    f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Team Highest Innings Totals",
+                    slug,
+                )
             rows = collect_rows(results_url, totals_url, venue, target_date, match_format)
             fresh.extend(rows)
             print(f"PrimeCaptain {match_format}: collected {len(rows)} verified exact-ground scorecards.")
