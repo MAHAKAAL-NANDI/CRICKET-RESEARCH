@@ -1,6 +1,7 @@
 """Two match slots must persist and delete independently."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -61,6 +62,19 @@ class MatchSlotTests(unittest.TestCase):
             self.run_script("2" if slot=="2" else "1", "scripts/persist_research_data.py", MATCH_CLEANED="true")
             self.assertEqual(self.files(), expected_files)
         self.assertEqual(self.published("data/research.json"), {})
+
+    def test_opencricket_profile_quota_is_capped_across_workflows(self):
+        for relative in (
+            ".github/workflows/build-report.yml",
+            ".github/workflows/research-only.yml",
+            ".github/workflows/cricbuzz-dismissal-monitor.yml",
+        ):
+            workflow = (ROOT / relative).read_text(encoding="utf-8")
+            values = [int(value) for value in re.findall(r'OPENCRICKET_MAX_PLAYERS:\\s*["\\']?(\\d+)', workflow)]
+            self.assertTrue(values, relative + " must configure the OpenCricket player cap")
+            self.assertTrue(all(value <= 5 for value in values), relative + " exceeds the Starter API budget")
+        profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
+        self.assertIn('OPENCRICKET_MAX_PLAYERS", "5"', profiles)
 
     def test_telegram_delivery_requires_complete_official_xi_report_only(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
