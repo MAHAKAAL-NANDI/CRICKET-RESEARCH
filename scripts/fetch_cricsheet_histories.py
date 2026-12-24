@@ -526,6 +526,12 @@ def main():
         print("No target match date configured; safely skipping Cricsheet history refresh.")
         return 0
 
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    xi_verified, xi_reason = validate_official_xi(data)
+
     players_to_resolve = []
     for team in data.get("teams", [])[:2]:
         for player in team.get("players", []):
@@ -536,6 +542,9 @@ def main():
             required=int(player.get("history_required_records",10))
             if name and len(unique_keys) < required:
                 players_to_resolve.append(player)
+    if not xi_verified:
+        print("Official XI is not confirmed; skipping player-history updates for published squad names. " + xi_reason)
+        players_to_resolve = []
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -551,7 +560,9 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = data.get("cricsheet_history_version") == 15 and data.get("cricsheet_history_target_key") == target_key
+    same_version = (data.get("cricsheet_history_version") == 15 and
+                    data.get("cricsheet_history_target_key") == target_key and
+                    data.get("cricsheet_history_xi_verified") is xi_verified)
     # A cooldown recorded without any readable archive must not block a retry.
     last_download_ok = bool(data.get("cricsheet_archives_checked"))
     if same_version and last_check and last_download_ok and os.getenv("FORCE_HISTORY_REFRESH") != "1":
@@ -673,6 +684,7 @@ def main():
         print("::warning::No Cricsheet archive could be downloaded and read; no cooldown started. "
               "Readiness checks still apply.")
     data["cricsheet_archives_checked"] = archive_successes
+    data["cricsheet_history_xi_verified"] = xi_verified
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     incomplete = []
