@@ -30,7 +30,7 @@ jobs:
         run: echo "value=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
-          ref: feat/central-source-hub
+          ref: fix/pr41-followup-integration
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
@@ -99,9 +99,9 @@ jobs:
   deliver:
     needs: poll
     if: needs.poll.outputs.confirmed == 'true'
-    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@feat/central-source-hub
+    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@fix/pr41-followup-integration
     with:
       slot: ${{ needs.poll.outputs.slot }}
       live_refresh: false
-      source_ref: feat/central-source-hub
+      source_ref: fix/pr41-followup-integration
     secrets: inherit
