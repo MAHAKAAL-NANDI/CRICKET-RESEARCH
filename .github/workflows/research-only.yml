@@ -22,6 +22,8 @@ on:
       - scripts/fetch_match_squads.py
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
+      - scripts/fetch_opencricket_profiles.py
+      - tests/test_opencricket_profiles.py
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
       - scripts/load_fixture_json.py
