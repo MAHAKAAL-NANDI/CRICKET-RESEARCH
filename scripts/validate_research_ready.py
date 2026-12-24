@@ -41,8 +41,10 @@ def validate_player_history_coverage(player):
         return False, f"{name} has more than ten retained history records."
     status=str(player.get("history_status") or "")
     if len(records)<10:
-        if status not in ("partial_verified_history","no_verified_records_in_checked_sources"):
-            return False, f"{name} has partial history without an explicit coverage status."
+        if not records and status != "no_prior_appearances_confirmed":
+            return False, f"{name} has no verified player-history records; the player panel is incomplete."
+        if status not in ("partial_verified_history","no_prior_appearances_confirmed"):
+            return False, f"{name} has partial history without an explicit verified coverage status."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} has partial history without recorded source checks."
     elif status and status != "complete_last_10":
