@@ -71,6 +71,11 @@ Only verified player and match data should be entered in `data/research.json`. R
 
 **Important:** Cricbuzz does not provide a supported public developer API. This free integration uses undocumented public website endpoints, which may change or block automated access. The monitor is experimental and is not considered operational until a live match test succeeds. The current template has blank XI names, so populate the verified playing XI before expecting dismissal updates.
 
+## FanCode source (authorized feed only)
+- A FanCode dismissal adapter has been added; it consumes only an owner-configured, authorized HTTPS feed and does not scrape FanCode webpages.
+- Setup, expected payload shape, exact-fixture checks, and activation requirements: see [FanCode dismissal source](docs/FANCODE_DISMISSAL_SOURCE.md).
+- FanCode source remains inactive until `FANCODE_MATCH_DATA_URL` is configured and a live end-to-end poll succeeds.
+
 ## Build
 ```bash
 python -m pip install -r requirements.txt

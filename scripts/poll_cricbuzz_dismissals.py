@@ -342,7 +342,7 @@ def main():
     previous_dismissals = sorted(
         str(name).casefold() for name in (research.get("live_state") or {}).get("dismissed_players", [])
     )
-    newly_out = apply_dismissals(research, normalized)
+    newly_out = apply_dismissals(research, normalized, preserve_existing=True)
     bind_live_snapshot(research, args.match_id)
     current_dismissals = sorted(
         str(name).casefold() for name in research.get("live_state", {}).get("dismissed_players", [])

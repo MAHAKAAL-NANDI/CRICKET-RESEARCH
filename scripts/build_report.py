@@ -142,7 +142,8 @@ def main():
             updated_at = updated_at.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
         match_id = str(match.get("cricbuzz_match_id") or "")
         source_text = str(live_state.get("source") or "")
-        snapshot_is_fresh = (local_now-updated_at.astimezone(ZoneInfo("Asia/Kolkata"))) <= timedelta(minutes=15) and bool(match_id) and match_id in source_text
+        fixture_binding = (str(live_state.get("cricbuzz_match_id") or "") == match_id) or (bool(match_id) and match_id in source_text)
+        snapshot_is_fresh = (local_now-updated_at.astimezone(ZoneInfo("Asia/Kolkata"))) <= timedelta(minutes=15) and bool(match_id) and fixture_binding
     except (ValueError, IndexError):
         match_started = False
         snapshot_is_fresh = False
