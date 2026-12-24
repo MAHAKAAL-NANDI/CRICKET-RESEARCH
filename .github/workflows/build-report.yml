@@ -394,7 +394,7 @@ jobs:
           elif edit_existing:
               print("Updating the existing Telegram squad preview with the confirmed XI report.")
           else:
-              print("Sending the validated full-squad preview to Telegram.")
+              print("Sending the first validated official-XI report to Telegram.")
           # A fully validated first-time report can be delivered after kickoff.
           # The strict readiness gate and receipt-based duplicate protection still apply.
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
