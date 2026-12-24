@@ -583,7 +583,10 @@ def main():
         player_by_key = {norm(p.get("name")): p for p in players_to_resolve}
 
     if not wanted:
-        print("Player histories already complete; Cricsheet will still refresh exact-ground venue history.")
+        if xi_verified:
+            print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
+        else:
+            print("No verified official XI members yet; player histories are deferred while shared H2H and venue panels refresh.")
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
