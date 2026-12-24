@@ -73,6 +73,7 @@ jobs:
             echo "::warning::Published squad collector failed; keeping the fixture squads."
           fi
       - name: Poll official playing XI after toss (up to five minutes for Big Bash)
+        id: xi_poll
         continue-on-error: true
         run: python scripts/poll_official_xi.py --timeout-seconds 300 --interval-seconds 30
       - name: Collect Cricsheet player, H2H, venue and same-ground research
@@ -85,10 +86,12 @@ jobs:
             echo "::warning::Cricsheet team-form archive unavailable; continuing to independent research collectors. Missing records remain blocked by strict readiness validation."
           fi
       - name: Supplement player histories from Cricbuzz
+        if: steps.xi_poll.outputs.confirmed == 'true'
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Supplement player profiles from OpenCricket
+        if: steps.xi_poll.outputs.confirmed == 'true'
         continue-on-error: true
         timeout-minutes: 2
         env:
@@ -96,10 +99,12 @@ jobs:
           OPENCRICKET_MAX_PLAYERS: "5"
         run: python scripts/fetch_opencricket_profiles.py
       - name: Supplement player histories from Cricket Australia
+        if: steps.xi_poll.outputs.confirmed == 'true'
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/fetch_cricket_australia_histories.py
       - name: Supplement player histories from BigBallsData
+        if: steps.xi_poll.outputs.confirmed == 'true'
         continue-on-error: true
         timeout-minutes: 5
         env:
@@ -122,6 +127,7 @@ jobs:
           python scripts/enforce_t20_histories.py --mark
           python scripts/source_hub.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
+        id: xi_finalize
         continue-on-error: true
         run: |
           python scripts/verify_official_board_xi.py
@@ -131,12 +137,33 @@ jobs:
           with open("data/research.json", encoding="utf-8") as handle:
               data = json.load(handle)
           valid, reason = validate_official_xi(data)
+          import os
           if valid:
               subprocess.run(["python", "scripts/fetch_match_squads.py"], check=True)
               print("Verified XI applied; squad extras removed before readiness validation.")
+              value = "true"
           else:
               print("XI still unconfirmed; preserving published squads for preview only: " + reason)
+              value = "false"
+          if os.environ.get("GITHUB_OUTPUT"):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("confirmed=" + value + "\\n")
           PY
+      - name: Refresh player histories if XI arrived during research collection
+        if: steps.xi_poll.outputs.confirmed != 'true' && steps.xi_finalize.outputs.confirmed == 'true'
+        timeout-minutes: 20
+        env:
+          FORCE_HISTORY_REFRESH: "1"
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "5"
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+        run: |
+          python scripts/fetch_cricsheet_histories.py || echo "::warning::Cricsheet player-history refresh failed; strict readiness validation remains in force."
+          python scripts/fetch_cricbuzz_player_histories.py || echo "::warning::Cricbuzz player-history refresh failed."
+          python scripts/fetch_opencricket_profiles.py || echo "::warning::OpenCricket player-history refresh failed."
+          python scripts/fetch_cricket_australia_histories.py || echo "::warning::Cricket Australia player-history refresh failed."
+          python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
       - name: Validate final XI readiness
         id: final
         continue-on-error: true
