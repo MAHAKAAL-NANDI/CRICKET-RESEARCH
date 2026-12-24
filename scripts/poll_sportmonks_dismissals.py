@@ -180,6 +180,24 @@ def main():
         raise RuntimeError("data/research.json not found.")
     research = json.loads(RESEARCH.read_text(encoding="utf-8"))
     target = research.get("target_match") or {}
+    # A squad or an unverified Cricbuzz-discovered XI is not sufficient for
+    # player-ID mapping. Skip this provider cleanly until official provenance
+    # and exactly 11 unique names per side have passed the shared XI gate.
+    from scripts.xi_validation import validate_official_xi
+    xi_confirmed, xi_reason = validate_official_xi(research)
+    if not xi_confirmed:
+        result = {
+            "status": "skipped",
+            "provider": "Sportmonks",
+            "reason": "Official playing XI is not verified for this exact fixture: " + xi_reason,
+        }
+        output_path = os.getenv("GITHUB_OUTPUT")
+        if output_path:
+            with open(output_path, "a", encoding="utf-8") as output:
+                output.write("snapshot_changed=false\\n")
+                output.write("newly_out=[]\\n")
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
     # Resolve via live endpoint rather than hardcoding provider-specific IDs.
     livescores = fetch_json("/livescores", token, {"include": "balls,lineup,venue,localteam,visitorteam"})
     fixture_id = resolve_fixture(livescores, target)
