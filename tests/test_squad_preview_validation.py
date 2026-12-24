@@ -31,19 +31,19 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 "batting": {"runs": 12},
                 "bowling": {"wickets": 1},
                 "history_required_records": 10,
-                "history_verified_records": 1,
-                "history_status": "partial_verified_history",
+                "history_verified_records": 10,
+                "history_status": "complete_last_10",
                 "history_checked_at": "2026-12-24T10:00:00+00:00",
                 "history_sources_checked": ["Cricsheet match archives"],
                 "recent_matches": [{
-                    "match_id": f"match-{index}",
-                    "date": "2026-11-01",
+                    "match_id": f"match-{index}-{record_index}",
+                    "date": f"2026-11-{record_index:02d}",
                     "format": "T20",
                     "gender": "male",
                     "source": source,
                     "batting": {"runs": 12, "balls": 10},
                     "bowling": {"overs": "2", "wickets": 1},
-                }],
+                } for record_index in range(1, 11)],
             }
 
         return {
