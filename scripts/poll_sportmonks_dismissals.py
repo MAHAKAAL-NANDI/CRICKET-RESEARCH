@@ -12,7 +12,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
@@ -171,6 +171,19 @@ def build_snapshot(fixture, research):
     return {"match_status": "live", "source": "Sportmonks Cricket API v2 fixture " + str(fixture.get("id")), "teams": teams}
 
 
+
+def heartbeat_due(previous_checked_at, now=None, interval_minutes=15):
+    """Persist provider health at a bounded cadence, not on every five-minute poll."""
+    now = now or datetime.now(IST)
+    try:
+        previous = datetime.fromisoformat(str(previous_checked_at or "").replace("Z", "+00:00"))
+        if previous.tzinfo is None or previous.utcoffset() is None:
+            return True
+        return now - previous.astimezone(now.tzinfo) >= timedelta(minutes=interval_minutes)
+    except (TypeError, ValueError, OverflowError):
+        return True
+
+
 def main():
     token = os.getenv("SPORTMONKS_API_TOKEN", "").strip()
     if not token:
@@ -209,13 +222,19 @@ def main():
     scorecard = build_snapshot(fixture, research)
     from update_dismissals import apply_dismissals
     previous = sorted(norm(name) for name in (research.get("live_state") or {}).get("dismissed_players", []))
+    previous_provider_check = (research.get("live_state") or {}).get("provider_checked_at")
     newly_out = apply_dismissals(research, scorecard, preserve_existing=True)
     current = sorted(norm(name) for name in research.get("live_state", {}).get("dismissed_players", []))
     changed = previous != current
-    if changed:
-        research["live_state"]["cricbuzz_match_id"] = str((research.get("target_match") or {}).get("cricbuzz_match_id") or "")
-        research["live_state"]["provider_checked_at"] = datetime.now(IST).isoformat()
-        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    checked_at = datetime.now(IST)
+    state = research.setdefault("live_state", {})
+    state["provider_name"] = "Sportmonks Cricket API v2"
+    state["provider_fixture_id"] = fixture_id
+    state["provider_checked_at"] = checked_at.isoformat()
+    # Keep a durable health timestamp even when there are no wickets, without
+    # creating a repository commit on every five-minute poll.
+    if changed or heartbeat_due(previous_provider_check, checked_at):
+        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as output:

@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import scripts.poll_sportmonks_dismissals as sportmonks
-from scripts.poll_sportmonks_dismissals import fixture_matches, resolve_fixture, build_snapshot
+from scripts.poll_sportmonks_dismissals import fixture_matches, resolve_fixture, build_snapshot, heartbeat_due
 
 
 class SportmonksDismissalAdapterTests(unittest.TestCase):
@@ -46,6 +46,15 @@ class SportmonksDismissalAdapterTests(unittest.TestCase):
                 {"batsman_id": 3, "score": {"is_wicket": False}},
             ],
         }
+
+    def test_provider_heartbeat_is_due_when_missing_or_stale(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)
+        self.assertTrue(heartbeat_due(None, now))
+        self.assertFalse(heartbeat_due((now - timedelta(minutes=5)).isoformat(), now))
+        self.assertTrue(heartbeat_due((now - timedelta(minutes=16)).isoformat(), now))
+        self.assertTrue(heartbeat_due("not-a-timestamp", now))
+        self.assertTrue(heartbeat_due(now.replace(tzinfo=None).isoformat(), now))
 
     def test_exact_fixture_matches_by_teams_local_date_and_ground(self):
         self.assertTrue(fixture_matches(self.fixture, self.target))

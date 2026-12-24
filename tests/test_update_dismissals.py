@@ -1,5 +1,9 @@
 import unittest
+import io
+import urllib.error
+from unittest.mock import patch
 from scripts.update_dismissals import apply_dismissals
+from scripts.poll_cricbuzz_dismissals import validate_registered_official_xi, fetch_json
 
 
 class DismissalTests(unittest.TestCase):
@@ -33,6 +37,48 @@ class DismissalTests(unittest.TestCase):
         }]}
         with self.assertRaises(RuntimeError):
             scorecard_teams(payload)
+
+    def test_cricbuzz_dismissal_gate_requires_verified_xi_and_exact_registered_players(self):
+        names_a = [f"Alpha Player {i}" for i in range(1, 12)]
+        names_b = [f"Beta Player {i}" for i in range(1, 12)]
+        research = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-24"},
+            "official_playing_xi": {
+                "status": "confirmed",
+                "target_match_key": "Team A|Team B|2026-12-24",
+                "source": "https://www.cricket.com.au/matches/CA:12345",
+                "announced_at": "2026-12-24T12:00:00+00:00",
+                "teams": {"Team A": names_a, "Team B": names_b},
+            },
+            "teams": [
+                {"name": "Team A", "players": [{"name": name} for name in names_a]},
+                {"name": "Team B", "players": [{"name": name} for name in names_b]},
+            ],
+        }
+        self.assertEqual(validate_registered_official_xi(research), (True, "Registered player lists match the verified official XIs."))
+
+        research["teams"][0]["players"].append({"name": "Reserve Player"})
+        valid, reason = validate_registered_official_xi(research)
+        self.assertFalse(valid)
+        self.assertIn("exactly 11", reason)
+
+    def test_cricbuzz_dismissal_gate_rejects_pending_xi(self):
+        research = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-24"},
+            "official_playing_xi": {"status": "pending"},
+            "teams": [
+                {"name": "Team A", "players": [{"name": "Squad Member"}]},
+                {"name": "Team B", "players": [{"name": "Squad Member 2"}]},
+            ],
+        }
+        valid, reason = validate_registered_official_xi(research)
+        self.assertFalse(valid)
+        self.assertIn("not confirmed", reason)
+
+    def test_cricbuzz_http_204_is_treated_as_no_live_payload(self):
+        error = urllib.error.HTTPError("https://www.cricbuzz.com/api/mcenter/comm/12345", 204, "No Content", {}, io.BytesIO(b""))
+        with patch("scripts.poll_cricbuzz_dismissals.urllib.request.urlopen", side_effect=error):
+            self.assertEqual(fetch_json("https://www.cricbuzz.com/api/mcenter/comm/12345"), {})
 
     def test_confirmed_dismissal_is_recorded(self):
         scorecard = {

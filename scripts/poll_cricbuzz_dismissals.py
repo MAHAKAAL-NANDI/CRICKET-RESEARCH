@@ -27,10 +27,21 @@ def fetch_json(url):
             "Accept": "application/json,text/plain,*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status} from Cricbuzz")
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            if response.status == 204:
+                return {}
+            if response.status != 200:
+                raise RuntimeError(f"HTTP {response.status} from Cricbuzz")
+            body = response.read()
+            return json.loads(body.decode("utf-8")) if body.strip() else {}
+    except urllib.error.HTTPError as exc:
+        # Cricbuzz sometimes answers an upcoming/non-live fixture with HTTP 204
+        # through urllib's HTTPError path. That means "no live payload", not a
+        # failed dismissal monitor; let the next provider run.
+        if exc.code == 204:
+            return {}
+        raise
 
 
 def dig(obj, *path):
@@ -54,6 +65,38 @@ def extract_status(live_payload):
 
 def normalize_team(value):
     return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+
+
+
+def validate_registered_official_xi(research):
+    """Require verified XI provenance and an exact registered 11-player list."""
+    from scripts.xi_validation import validate_official_xi, normalized_name
+
+    confirmed, reason = validate_official_xi(research)
+    if not confirmed:
+        return False, reason
+    match = research.get("target_match") or {}
+    xi = research.get("official_playing_xi") or {}
+    expected = {
+        normalize_team(team): {normalized_name(name) for name in (xi.get("teams") or {}).get(team, [])}
+        for team in (match.get("team_1"), match.get("team_2"))
+    }
+    actual = {}
+    for team in research.get("teams") or []:
+        team_key = normalize_team(team.get("name"))
+        players = team.get("players") or []
+        if not team_key or team_key in actual:
+            return False, "Registered team list is missing or duplicates a fixture team."
+        names = [normalized_name(player.get("name")) for player in players if isinstance(player, dict)]
+        if len(names) != 11 or any(not name for name in names) or len(set(names)) != 11:
+            return False, "Registered team list must contain exactly 11 unique named players."
+        actual[team_key] = set(names)
+    if set(actual) != set(expected):
+        return False, "Registered teams do not exactly match the verified fixture XI teams."
+    for team_key, names in expected.items():
+        if len(names) != 11 or actual.get(team_key) != names:
+            return False, "Registered players are not exactly the 11 verified official XI names."
+    return True, "Registered player lists match the verified official XIs."
 
 
 def extract_team_names(live_payload):
@@ -318,6 +361,18 @@ def main():
         return 0
     if not is_live_status(status):
         print(json.dumps({"status": "not_live_or_unrecognized", "provider_status": status}))
+        return 0
+
+    # Never apply a live dismissal against the published squad list. Require
+    # first-party XI provenance and registered rows matching exactly those 11.
+    xi_ready, xi_reason = validate_registered_official_xi(research)
+    if not xi_ready:
+        output_path = os.getenv("GITHUB_OUTPUT")
+        if output_path:
+            with open(output_path, "a", encoding="utf-8") as output:
+                output.write("newly_out=[]\\n")
+                output.write("snapshot_changed=false\\n")
+        print("Cricbuzz live dismissal update skipped: " + xi_reason)
         return 0
 
     try:
