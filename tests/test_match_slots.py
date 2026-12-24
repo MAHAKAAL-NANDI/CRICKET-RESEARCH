@@ -70,7 +70,7 @@ class MatchSlotTests(unittest.TestCase):
             ".github/workflows/cricbuzz-dismissal-monitor.yml",
         ):
             workflow = (ROOT / relative).read_text(encoding="utf-8")
-            values = [int(value) for value in re.findall(r'OPENCRICKET_MAX_PLAYERS:\\s*["\\']?(\\d+)', workflow)]
+            values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
             self.assertTrue(values, relative + " must configure the OpenCricket player cap")
             self.assertTrue(all(value <= 5 for value in values), relative + " exceeds the Starter API budget")
         profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
