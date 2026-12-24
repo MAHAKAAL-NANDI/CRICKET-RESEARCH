@@ -37,7 +37,7 @@
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
     "checked_at": "2026-12-24T16:00:55.949794+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "teams": [
     {
@@ -2239,8 +2239,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-24T16:00:55.949794+00:00"
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
     },
     {
       "name": "Sri Lanka",
@@ -3053,8 +3052,7 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
-      "squad_checked_at": "2026-12-24T16:00:55.949794+00:00"
+      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
     }
   ],
   "published_squads": {
@@ -3554,13 +3552,17 @@
       "Abhishek Sharma",
       "Axar Patel",
       "Ishan Kishan",
+      "Janith Liyanage",
+      "Kusal Mendis",
+      "Lahiru Udara",
       "Naman Dhir",
       "Shivam Dube",
       "Shreyas Iyer",
+      "Sineth Jayawardena",
       "Tilak Varma",
       "Vaibhav Sooryavanshi"
     ],
-    "last_updated": "2026-12-24T15:19:46.321982+00:00",
+    "last_updated": "2026-12-24T16:07:09.527845+00:00",
     "source": "Cricbuzz public match-centre scorecard 151657",
     "match_id": "151657",
     "match_status": "live"
@@ -3570,7 +3572,7 @@
     "target_match_key": "India|Sri Lanka|2026-12-24",
     "source": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
     "announced_at": null,
-    "observed_at": "2026-12-24T16:00:59.010113+00:00",
+    "observed_at": "2026-12-24T16:07:06.030686+00:00",
     "teams": {
       "India": [
         "Vaibhav Sooryavanshi",
