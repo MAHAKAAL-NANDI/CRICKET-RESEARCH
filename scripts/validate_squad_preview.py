@@ -132,9 +132,9 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     require_records(venue, 10, "exact-ground last ten", ("date", "teams", "score", "result", "venue", "source", "format"))
     keys = [venue_key(row) for row in venue[:10]]
     venue_name = norm(str(target_venue).split(",")[0])
-    format_aliases = {"ODI", "WODI"} if target_format in {"ODI", "WODI"} else (
-        {"TEST", "WTEST"} if target_format in {"TEST", "WTEST"} else {"T20", "T20I"}
-    )
+    # The venue panel is the last ten matches at this ground by any team,
+    # not a same-format-only sample. Preserve each row's actual format.
+    format_aliases = {"ODI", "ODM", "WODI", "T20", "T20I", "TEST", "WTEST"}
     if any(key is None for key in keys) or len(set(keys)) != 10 or any(str(r["date"]) >= target_date for r in venue[:10]):
         raise SystemExit("Squad preview blocked: exact-ground last ten must contain ten unique, pre-match scorecards.")
     if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
