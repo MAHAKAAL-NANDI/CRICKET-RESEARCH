@@ -10,6 +10,7 @@ on:
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_cricsheet_histories.py
+      - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
       - tests/test_fenstats_venue.py
       - scripts/calculate_venue_sample_stats.py
@@ -70,7 +71,10 @@ jobs:
           FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
         run: python scripts/fetch_cricsheet_histories.py
       - name: Collect both teams' last-five overall form
-        run: python scripts/fetch_team_last_5_cricsheet.py
+        run: |
+          if ! python scripts/fetch_team_last_5_cricsheet.py; then
+            echo "::warning::Cricsheet team-form archive unavailable; continuing to independent research collectors. Missing records remain blocked by strict readiness validation."
+          fi
       - name: Supplement player histories from Cricbuzz
         continue-on-error: true
         timeout-minutes: 3
