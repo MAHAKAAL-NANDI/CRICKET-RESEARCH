@@ -598,9 +598,20 @@ def main():
     same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
-    # A cooldown recorded without any readable archive must not block a retry.
+    # A previous run may have marked the squad histories as deferred before
+    # this pre-toss collection path existed. That stale deferral must not trigger
+    # the six-hour cooldown: give every published squad member one real source pass.
+    players = [p for team in data.get("teams", [])[:2] for p in team.get("players", []) if p.get("name")]
+    squad_history_unchecked = any(
+        str(p.get("history_status") or "") in {"", "pending_official_xi"}
+        or not p.get("history_checked_at")
+        or "Deferred until official XI is confirmed" in (p.get("history_sources_checked") or [])
+        for p in players
+    )
+    # A cooldown recorded without any readable archive or without an initial
+    # published-squad history pass must not block a retry.
     last_download_ok = bool(data.get("cricsheet_archives_checked"))
-    if same_version and last_check and last_download_ok and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    if same_version and last_check and last_download_ok and not squad_history_unchecked and os.getenv("FORCE_HISTORY_REFRESH") != "1":
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
