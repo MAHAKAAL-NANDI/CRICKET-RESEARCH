@@ -1,0 +1,91 @@
+name: Official XI Watcher - Active Cricket Fixture
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Match slot to watch"
+        required: false
+        type: choice
+        options: ["1", "2"]
+        default: "1"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: nandi-official-xi-watch-${{ inputs.slot || '1' }}
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      confirmed: ${{ steps.verify.outputs.confirmed }}
+      slot: ${{ steps.slot.outputs.value }}
+    steps:
+      - name: Select active branch and match slot
+        id: slot
+        run: |
+          echo "value=${{ inputs.slot || '1' }}" >> "$GITHUB_OUTPUT"
+          echo "branch=feat/central-source-hub" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/central-source-hub
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Stage selected match slot
+        env:
+          MATCH_SLOT: ${{ steps.slot.outputs.value }}
+        run: |
+          python scripts/match_slot.py stage
+          python scripts/load_fixture_json.py
+      - name: Verify exact-fixture XI from ICC or official board
+        id: verify
+        env:
+          MATCH_SLOT: ${{ steps.slot.outputs.value }}
+        run: |
+          python scripts/verify_official_board_xi.py || true
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from scripts.xi_validation import validate_official_xi
+          data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          ok,reason=validate_official_xi(data)
+          print(("Official XI verified: " if ok else "Official XI not verified: ")+reason)
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("confirmed="+("true" if ok else "false")+"\\n")
+          PY
+      - name: Persist verified XI to active fixture branch
+        if: steps.verify.outputs.confirmed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research.json
+          if git diff --cached --quiet; then
+            echo "Verified XI already persisted."
+          else
+            git commit -m "Persist verified official playing XI [skip ci]"
+            git push origin HEAD:feat/central-source-hub
+          fi
+
+  deliver:
+    needs: poll
+    if: needs.poll.outputs.confirmed == 'true'
+    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@feat/central-source-hub
+    with:
+      slot: ${{ needs.poll.outputs.slot }}
+      live_refresh: false
+    secrets: inherit
