@@ -161,6 +161,15 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
+    def test_accepts_exact_ground_history_across_multiple_formats(self):
+        data = self.sample()
+        formats = ["ODI", "T20I", "TEST", "T20", "WODI"] * 2
+        for row, match_format in zip(data["venue_last_10_matches"], formats):
+            row["format"] = match_format
+        for row, match_format in zip(data["same_ground_last_5"]["matches"], formats):
+            row["format"] = match_format
+        self.validate(data)
+
     def test_rejects_missing_head_to_head_section(self):
         data = self.sample()
         data["h2h_last_5"] = []
