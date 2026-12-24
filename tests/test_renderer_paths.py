@@ -101,6 +101,41 @@ class RendererPathTests(unittest.TestCase):
             self.assertIn("401/1", output)
             self.assertNotIn("402/1", output)
 
+    def test_venue_metrics_exclude_abandoned_second_innings(self):
+        namespace = self.render(False)
+        data = namespace["DATA"]
+        records = []
+        for i in range(9):
+            first = 100
+            second = 90 if i == 0 else 110 + i
+            result = "A won by 10 runs" if i == 0 else "B won by 5 wickets"
+            records.append({
+                "date": f"2026-12-{i+1:02d}", "teams": "A vs B",
+                "score": f"{first}/1 vs {second}/9", "result": result,
+                "venue": "Ground X, City", "source": "https://example.test/match"
+            })
+        records.append({
+            "date": "2026-12-20", "teams": "A vs B",
+            "score": "999/1 vs 28/0", "result": "No result",
+            "venue": "Ground X, City", "source": "https://example.test/abandoned"
+        })
+        data["venue_last_10_matches"] = records
+        texts = []
+        real = ImageDraw.ImageDraw.text
+
+        def record_text(draw, xy, text, *args, **kwargs):
+            texts.append(str(text))
+            return real(draw, xy, text, *args, **kwargs)
+
+        with patch.object(ImageDraw.ImageDraw, "text", record_text):
+            namespace["venue"]()
+        output = "\\n".join(texts)
+        self.assertIn("AVG 2ND: 111.8", output)
+        self.assertIn("HIGHEST: 118", output)
+        self.assertIn("LOWEST: 90", output)
+        self.assertIn("H. CHASE: 118", output)
+        self.assertIn("L. DEFENCE: 100", output)
+
     def test_workbook_builds(self):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
