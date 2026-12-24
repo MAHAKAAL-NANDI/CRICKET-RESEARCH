@@ -4,13 +4,6 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
-    inputs:
-      slot:
-        description: "Match slot to watch"
-        required: false
-        type: choice
-        options: ["1", "2"]
-        default: "1"
 
 permissions:
   contents: write
@@ -28,11 +21,9 @@ jobs:
       confirmed: ${{ steps.verify.outputs.confirmed }}
       slot: ${{ steps.slot.outputs.value }}
     steps:
-      - name: Select active branch and match slot
+      - name: Select active match slot
         id: slot
-        run: |
-          echo "value=${{ inputs.slot || '1' }}" >> "$GITHUB_OUTPUT"
-          echo "branch=feat/central-source-hub" >> "$GITHUB_OUTPUT"
+        run: echo "value=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: feat/central-source-hub
@@ -88,4 +79,5 @@ jobs:
     with:
       slot: ${{ needs.poll.outputs.slot }}
       live_refresh: false
+      source_ref: feat/central-source-hub
     secrets: inherit
