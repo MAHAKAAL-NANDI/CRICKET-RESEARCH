@@ -45,7 +45,73 @@ jobs:
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
           python scripts/match_slot.py stage
-          if [ "${{ steps.stage.outputs.active }}" = "true" ]; then
+          if grep -q '^active=true
+            python scripts/load_fixture_json.py
+          else
+            echo "No fixture configured in selected slot; XI watcher will safely skip."
+          fi
+      - name: Check whether the selected fixture is in its XI-watch window
+        id: window
+        if: steps.stage.outputs.active == 'true'
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          match=json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match",{})
+          try:
+              kickoff=datetime.strptime(str(match.get("date"))+" "+str(match.get("time","").split()[0]),"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+              now=datetime.now(ZoneInfo("Asia/Kolkata"))
+              active=kickoff-timedelta(hours=6) <= now <= kickoff+timedelta(hours=5)
+          except Exception:
+              active=False
+          print("XI watch window active="+str(active))
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("active="+("true" if active else "false")+"\n")
+          PY
+      - name: Verify exact-fixture XI from ICC or official board
+        id: verify
+        if: steps.window.outputs.active == 'true'
+        env:
+          MATCH_SLOT: ${{ steps.slot.outputs.value }}
+        run: |
+          python scripts/verify_official_board_xi.py
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from scripts.xi_validation import validate_official_xi
+          data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          ok,reason=validate_official_xi(data)
+          print(("Official XI verified: " if ok else "Official XI not verified: ")+reason)
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("confirmed="+("true" if ok else "false")+"\n")
+          PY
+      - name: Persist verified XI to active fixture branch
+        if: steps.verify.outputs.confirmed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research.json
+          if git diff --cached --quiet; then
+            echo "Verified XI already persisted."
+          else
+            git commit -m "Persist verified official playing XI [skip ci]"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          fi
+
+  deliver:
+    needs: poll
+    if: needs.poll.outputs.confirmed == 'true'
+    uses: ./.github/workflows/build-report.yml
+    with:
+      slot: ${{ needs.poll.outputs.slot }}
+      live_refresh: false
+      source_ref: ${{ github.ref_name }}
+    secrets: inherit
+ "$GITHUB_OUTPUT"; then
             python scripts/load_fixture_json.py
           else
             echo "No fixture configured in selected slot; XI watcher will safely skip."
