@@ -1,1 +1,3357 @@
-{}
+{
+  "target_match": {
+    "team_1": "India",
+    "team_2": "Sri Lanka",
+    "date": "2026-12-24",
+    "time": "19:00 IST",
+    "venue": "Barabati Stadium, Cuttack, India",
+    "format": "T20I",
+    "competition": "Sri Lanka in India 2026/27 — 2nd T20I",
+    "cricbuzz_match_id": "151657",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
+    "bcci_match_id": "237266",
+    "bcci_match_url": "https://www.bcci.tv/matches/0a730b9a-7b9e-4b07-a4d8-8a1986606856/More/match-details",
+    "sources": [
+      "https://www.bcci.tv/matches/237266/More/squads",
+      "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+    ]
+  },
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "India|Sri Lanka|2026-12-24",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {
+      "India": [],
+      "Sri Lanka": []
+    }
+  },
+  "squad_source": {
+    "source": "https://www.bcci.tv/matches/237266/More/squads",
+    "sources": {
+      "India": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "Sri Lanka": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+    },
+    "status": "published_match_squads",
+    "fixture_key": "India|Sri Lanka|2026-12-24",
+    "checked_at": "2026-12-24T09:11:33.415650+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
+  },
+  "teams": [
+    {
+      "name": "India",
+      "players": [
+        {
+          "name": "Abhishek Sharma",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "opencricket_profile": {
+            "name": "Abhishek Sharma",
+            "full_name": null,
+            "matches": 202,
+            "first_date": "2018-01-09",
+            "last_date": "2026-12-04",
+            "career": {
+              "T20": {
+                "batting": {
+                  "matches": 200,
+                  "innings": 194,
+                  "not_outs": 14,
+                  "runs": 5482,
+                  "balls": 3131,
+                  "fours": 513,
+                  "sixes": 347,
+                  "fifties": 32,
+                  "hundreds": 8,
+                  "ducks": 19,
+                  "highest": {
+                    "runs": 141,
+                    "balls": 55,
+                    "out": true,
+                    "match_id": "match_cs_1473464",
+                    "date": "2025-04-12"
+                  },
+                  "average": 30.46,
+                  "strike_rate": 175.09
+                },
+                "bowling": {
+                  "innings": 86,
+                  "balls": 1020,
+                  "runs": 1399,
+                  "wickets": 43,
+                  "maidens": 1,
+                  "dots": 326,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 3,
+                    "runs": 17,
+                    "match_id": "match_cs_1530061",
+                    "date": "2026-07-25"
+                  },
+                  "overs": "170",
+                  "average": 32.53,
+                  "economy": 8.23,
+                  "strike_rate": 23.72
+                }
+              },
+              "Multi-day": {
+                "batting": {
+                  "matches": 2,
+                  "innings": 4,
+                  "not_outs": 0,
+                  "runs": 156,
+                  "balls": 145,
+                  "fours": 21,
+                  "sixes": 5,
+                  "fifties": 1,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 83,
+                    "balls": 47,
+                    "out": true,
+                    "match_id": "match_espn_1333281",
+                    "date": "2023-01-10"
+                  },
+                  "average": 39,
+                  "strike_rate": 107.59
+                },
+                "bowling": {
+                  "innings": 2,
+                  "balls": 36,
+                  "runs": 24,
+                  "wickets": 0,
+                  "maidens": 1,
+                  "dots": 22,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 0,
+                    "runs": 4,
+                    "match_id": "match_espn_1333281",
+                    "date": "2023-01-10"
+                  },
+                  "overs": "6",
+                  "average": null,
+                  "economy": 4,
+                  "strike_rate": null
+                }
+              }
+            },
+            "recent_matches": [
+              {
+                "id": "match_cs_1546795",
+                "date": "2026-12-04",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Punjab",
+                  "Andhra"
+                ],
+                "result": "Andhra won by 5 wickets"
+              },
+              {
+                "id": "match_cs_1546794",
+                "date": "2026-12-02",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Punjab",
+                  "Mumbai"
+                ],
+                "result": "Punjab won by 70 runs"
+              },
+              {
+                "id": "match_cs_1546787",
+                "date": "2026-11-30",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Punjab",
+                  "Rajasthan"
+                ],
+                "result": "Rajasthan won by 8 wickets"
+              },
+              {
+                "id": "match_cs_1539436",
+                "date": "2026-11-01",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "India",
+                  "New Zealand"
+                ],
+                "result": "New Zealand won by 7 wickets"
+              },
+              {
+                "id": "match_cs_1539435",
+                "date": "2026-10-30",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 87 runs"
+              },
+              {
+                "id": "match_cs_1539434",
+                "date": "2026-10-27",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1539433",
+                "date": "2026-10-24",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 wickets"
+              },
+              {
+                "id": "match_cs_1539432",
+                "date": "2026-10-22",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 wickets"
+              },
+              {
+                "id": "match_cs_1529234",
+                "date": "2026-10-17",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "India",
+                  "West Indies"
+                ],
+                "result": "No result"
+              },
+              {
+                "id": "match_cs_1529233",
+                "date": "2026-10-14",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "West Indies",
+                  "India"
+                ],
+                "result": "West Indies won by 24 runs"
+              }
+            ],
+            "registry_id": "f29185a1",
+            "source": "OpenCricket API",
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_f29185a1",
+            "sources": [
+              {
+                "provider": "opencricket",
+                "url": "https://opencricketapi.com/v1/players/player_cs_f29185a1"
+              },
+              {
+                "url": "https://cricsheet.org",
+                "licence": "ODC-By 1.0"
+              }
+            ],
+            "source_licence": "ODC-By 1.0",
+            "source_note": "2 of 202 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
+            "checked_at": "2026-12-24T09:12:14.548528+00:00"
+          },
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Vaibhav Sooryavanshi",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Tilak Varma",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "opencricket_profile": {
+            "name": "Tilak Varma",
+            "full_name": null,
+            "matches": 174,
+            "first_date": "2019-02-28",
+            "last_date": "2026-11-01",
+            "career": {
+              "T20": {
+                "batting": {
+                  "matches": 156,
+                  "innings": 150,
+                  "not_outs": 40,
+                  "runs": 4272,
+                  "balls": 2930,
+                  "fours": 326,
+                  "sixes": 212,
+                  "fifties": 27,
+                  "hundreds": 3,
+                  "ducks": 8,
+                  "highest": {
+                    "runs": 120,
+                    "balls": 47,
+                    "out": false,
+                    "match_id": "match_cs_1449304",
+                    "date": "2024-11-15"
+                  },
+                  "average": 38.84,
+                  "strike_rate": 145.8
+                },
+                "bowling": {
+                  "innings": 18,
+                  "balls": 145,
+                  "runs": 170,
+                  "wickets": 7,
+                  "maidens": 0,
+                  "dots": 50,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 1,
+                    "runs": 1,
+                    "match_id": "match_cs_1496935",
+                    "date": "2025-09-24"
+                  },
+                  "overs": "24.1",
+                  "average": 24.29,
+                  "economy": 7.03,
+                  "strike_rate": 20.71
+                }
+              },
+              "One-day": {
+                "batting": {
+                  "matches": 8,
+                  "innings": 5,
+                  "not_outs": 0,
+                  "runs": 102,
+                  "balls": 120,
+                  "fours": 8,
+                  "sixes": 2,
+                  "fifties": 1,
+                  "hundreds": 0,
+                  "ducks": 2,
+                  "highest": {
+                    "runs": 54,
+                    "balls": 52,
+                    "out": true,
+                    "match_id": "match_cs_1461965",
+                    "date": "2025-08-07"
+                  },
+                  "average": 20.4,
+                  "strike_rate": 85
+                },
+                "bowling": {
+                  "innings": 2,
+                  "balls": 36,
+                  "runs": 23,
+                  "wickets": 1,
+                  "maidens": 1,
+                  "dots": 19,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 1,
+                    "runs": 17,
+                    "match_id": "match_cs_1461957",
+                    "date": "2025-08-05"
+                  },
+                  "overs": "6",
+                  "average": 23,
+                  "economy": 3.83,
+                  "strike_rate": 36
+                }
+              },
+              "ODI": {
+                "batting": {
+                  "matches": 5,
+                  "innings": 4,
+                  "not_outs": 1,
+                  "runs": 68,
+                  "balls": 119,
+                  "fours": 6,
+                  "sixes": 1,
+                  "fifties": 1,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 52,
+                    "balls": 77,
+                    "out": true,
+                    "match_id": "match_cs_1387602",
+                    "date": "2023-12-21"
+                  },
+                  "average": 22.67,
+                  "strike_rate": 57.14
+                },
+                "bowling": {
+                  "innings": 3,
+                  "balls": 60,
+                  "runs": 68,
+                  "wickets": 0,
+                  "maidens": 0,
+                  "dots": 27,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 0,
+                    "runs": 18,
+                    "match_id": "match_cs_1387601",
+                    "date": "2023-12-19"
+                  },
+                  "overs": "10",
+                  "average": null,
+                  "economy": 6.8,
+                  "strike_rate": null
+                }
+              },
+              "Multi-day": {
+                "batting": {
+                  "matches": 5,
+                  "innings": 8,
+                  "not_outs": 2,
+                  "runs": 525,
+                  "balls": 1245,
+                  "fours": 57,
+                  "sixes": 8,
+                  "fifties": 2,
+                  "hundreds": 3,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 116,
+                    "balls": 250,
+                    "out": false,
+                    "match_id": "match_espn_1546440",
+                    "date": "2026-08-30"
+                  },
+                  "average": 87.5,
+                  "strike_rate": 42.17
+                },
+                "bowling": {
+                  "innings": 5,
+                  "balls": 102,
+                  "runs": 69,
+                  "wickets": 0,
+                  "maidens": 2,
+                  "dots": 62,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 0,
+                    "runs": 0,
+                    "match_id": "match_cs_1461877",
+                    "date": "2025-07-29"
+                  },
+                  "overs": "17",
+                  "average": null,
+                  "economy": 4.06,
+                  "strike_rate": null
+                }
+              }
+            },
+            "recent_matches": [
+              {
+                "id": "match_cs_1539436",
+                "date": "2026-11-01",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "India",
+                  "New Zealand"
+                ],
+                "result": "New Zealand won by 7 wickets"
+              },
+              {
+                "id": "match_cs_1539435",
+                "date": "2026-10-30",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 87 runs"
+              },
+              {
+                "id": "match_cs_1539434",
+                "date": "2026-10-27",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1539433",
+                "date": "2026-10-24",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 wickets"
+              },
+              {
+                "id": "match_cs_1539432",
+                "date": "2026-10-22",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 wickets"
+              },
+              {
+                "id": "match_cs_1529234",
+                "date": "2026-10-17",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "India",
+                  "West Indies"
+                ],
+                "result": "No result"
+              },
+              {
+                "id": "match_cs_1529233",
+                "date": "2026-10-14",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "West Indies",
+                  "India"
+                ],
+                "result": "West Indies won by 24 runs"
+              },
+              {
+                "id": "match_cs_1529232",
+                "date": "2026-10-11",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "India",
+                  "West Indies"
+                ],
+                "result": "India won by 14 runs"
+              },
+              {
+                "id": "match_cs_1529231",
+                "date": "2026-10-09",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "India",
+                  "West Indies"
+                ],
+                "result": "West Indies won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1529230",
+                "date": "2026-10-06",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "West Indies",
+                  "India"
+                ],
+                "result": "India won by 8 wickets"
+              }
+            ],
+            "registry_id": "b0482a1d",
+            "source": "OpenCricket API",
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_b0482a1d",
+            "sources": [
+              {
+                "provider": "opencricket",
+                "url": "https://opencricketapi.com/v1/players/player_cs_b0482a1d"
+              },
+              {
+                "url": "https://cricsheet.org",
+                "licence": "ODC-By 1.0"
+              }
+            ],
+            "source_licence": "ODC-By 1.0",
+            "source_note": "6 of 174 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
+            "checked_at": "2026-12-24T09:12:35.501546+00:00"
+          },
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Shreyas Iyer",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Axar Patel",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Shahbaz Ahmed",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "opencricket_profile": {
+            "name": "Shahbaz Ahmed",
+            "full_name": null,
+            "matches": 103,
+            "first_date": "2019-02-24",
+            "last_date": "2026-11-14",
+            "career": {
+              "T20": {
+                "batting": {
+                  "matches": 94,
+                  "innings": 59,
+                  "not_outs": 16,
+                  "runs": 953,
+                  "balls": 761,
+                  "fours": 53,
+                  "sixes": 45,
+                  "fifties": 4,
+                  "hundreds": 0,
+                  "ducks": 3,
+                  "highest": {
+                    "runs": 60,
+                    "balls": 44,
+                    "out": false,
+                    "match_id": "match_cs_1175029",
+                    "date": "2019-03-09"
+                  },
+                  "average": 22.16,
+                  "strike_rate": 125.23
+                },
+                "bowling": {
+                  "innings": 81,
+                  "balls": 1285,
+                  "runs": 1767,
+                  "wickets": 55,
+                  "maidens": 0,
+                  "dots": 402,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 3,
+                    "runs": 7,
+                    "match_id": "match_cs_1254063",
+                    "date": "2021-04-14"
+                  },
+                  "overs": "214.1",
+                  "average": 32.13,
+                  "economy": 8.25,
+                  "strike_rate": 23.36
+                }
+              },
+              "Multi-day": {
+                "batting": {
+                  "matches": 3,
+                  "innings": 5,
+                  "not_outs": 0,
+                  "runs": 299,
+                  "balls": 450,
+                  "fours": 36,
+                  "sixes": 5,
+                  "fifties": 0,
+                  "hundreds": 1,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 167,
+                    "balls": 244,
+                    "out": true,
+                    "match_id": "match_espn_1546437",
+                    "date": "2026-08-23"
+                  },
+                  "average": 59.8,
+                  "strike_rate": 66.44
+                },
+                "bowling": {
+                  "innings": 5,
+                  "balls": 228,
+                  "runs": 115,
+                  "wickets": 4,
+                  "maidens": 5,
+                  "dots": 161,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 3,
+                    "runs": 20,
+                    "match_id": "match_espn_1546437",
+                    "date": "2026-08-23"
+                  },
+                  "overs": "38",
+                  "average": 28.75,
+                  "economy": 3.03,
+                  "strike_rate": 57
+                }
+              },
+              "One-day": {
+                "batting": {
+                  "matches": 3,
+                  "innings": 3,
+                  "not_outs": 0,
+                  "runs": 88,
+                  "balls": 105,
+                  "fours": 6,
+                  "sixes": 3,
+                  "fifties": 1,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 59,
+                    "balls": 66,
+                    "out": true,
+                    "match_id": "match_espn_1250924",
+                    "date": "2021-02-23"
+                  },
+                  "average": 29.33,
+                  "strike_rate": 83.81
+                },
+                "bowling": {
+                  "innings": 3,
+                  "balls": 180,
+                  "runs": 129,
+                  "wickets": 6,
+                  "maidens": 1,
+                  "dots": 84,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 3,
+                    "runs": 35,
+                    "match_id": "match_espn_1250980",
+                    "date": "2021-03-01"
+                  },
+                  "overs": "30",
+                  "average": 21.5,
+                  "economy": 4.3,
+                  "strike_rate": 30
+                }
+              },
+              "ODI": {
+                "batting": {
+                  "matches": 3,
+                  "innings": 1,
+                  "not_outs": 0,
+                  "runs": 0,
+                  "balls": 4,
+                  "fours": 0,
+                  "sixes": 0,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 1,
+                  "highest": {
+                    "runs": 0,
+                    "balls": 4,
+                    "out": true,
+                    "match_id": "match_cs_1340845",
+                    "date": "2022-12-04"
+                  },
+                  "average": 0,
+                  "strike_rate": 0
+                },
+                "bowling": {
+                  "innings": 3,
+                  "balls": 156,
+                  "runs": 125,
+                  "wickets": 3,
+                  "maidens": 0,
+                  "dots": 74,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 2,
+                    "runs": 32,
+                    "match_id": "match_cs_1327511",
+                    "date": "2022-10-11"
+                  },
+                  "overs": "26",
+                  "average": 41.67,
+                  "economy": 4.81,
+                  "strike_rate": 52
+                }
+              }
+            },
+            "recent_matches": [
+              {
+                "id": "match_cs_1546660",
+                "date": "2026-11-14",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Karnataka",
+                  "Bengal"
+                ],
+                "result": "Karnataka won by 19 runs"
+              },
+              {
+                "id": "match_espn_1546437",
+                "date": "2026-08-23",
+                "competition": "Duleep Trophy",
+                "teams": [
+                  "East Zone",
+                  "North East Zone"
+                ],
+                "result": "East Zone won by an innings and 210 runs"
+              },
+              {
+                "id": "match_cs_1529307",
+                "date": "2026-05-19",
+                "competition": "Indian Premier League",
+                "teams": [
+                  "Lucknow Super Giants",
+                  "Rajasthan Royals"
+                ],
+                "result": "Rajasthan Royals won by 7 wickets"
+              },
+              {
+                "id": "match_cs_1529302",
+                "date": "2026-05-15",
+                "competition": "Indian Premier League",
+                "teams": [
+                  "Chennai Super Kings",
+                  "Lucknow Super Giants"
+                ],
+                "result": "Lucknow Super Giants won by 7 wickets"
+              },
+              {
+                "id": "match_cs_1529296",
+                "date": "2026-05-10",
+                "competition": "Indian Premier League",
+                "teams": [
+                  "Lucknow Super Giants",
+                  "Chennai Super Kings"
+                ],
+                "result": "Chennai Super Kings won by 5 wickets"
+              },
+              {
+                "id": "match_cs_1529293",
+                "date": "2026-05-07",
+                "competition": "Indian Premier League",
+                "teams": [
+                  "Lucknow Super Giants",
+                  "Royal Challengers Bengaluru"
+                ],
+                "result": "Lucknow Super Giants won by 9 runs (D/L)"
+              },
+              {
+                "id": "match_cs_1527678",
+                "date": "2026-04-01",
+                "competition": "Indian Premier League",
+                "teams": [
+                  "Lucknow Super Giants",
+                  "Delhi Capitals"
+                ],
+                "result": "Delhi Capitals won by 6 wickets"
+              },
+              {
+                "id": "match_espn_1492523",
+                "date": "2026-02-15",
+                "competition": "Ranji Trophy",
+                "teams": [
+                  "Bengal",
+                  "Jammu & Kashmir"
+                ],
+                "result": "Jammu & Kashmir won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1473507",
+                "date": "2025-05-27",
+                "competition": "Indian Premier League",
+                "teams": [
+                  "Lucknow Super Giants",
+                  "Royal Challengers Bengaluru"
+                ],
+                "result": "Royal Challengers Bengaluru won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1473502",
+                "date": "2025-05-22",
+                "competition": "Indian Premier League",
+                "teams": [
+                  "Lucknow Super Giants",
+                  "Gujarat Titans"
+                ],
+                "result": "Lucknow Super Giants won by 33 runs"
+              }
+            ],
+            "registry_id": "f9e6e7ef",
+            "source": "OpenCricket API",
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_f9e6e7ef",
+            "sources": [
+              {
+                "provider": "opencricket",
+                "url": "https://opencricketapi.com/v1/players/player_cs_f9e6e7ef"
+              },
+              {
+                "url": "https://cricsheet.org",
+                "licence": "ODC-By 1.0"
+              }
+            ],
+            "source_licence": "ODC-By 1.0",
+            "source_note": "6 of 103 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
+            "checked_at": "2026-12-24T09:13:05.244655+00:00"
+          },
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Naman Dhir",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "opencricket_profile": {
+            "name": "Naman Dhir",
+            "full_name": null,
+            "matches": 70,
+            "first_date": "2023-01-03",
+            "last_date": "2026-12-04",
+            "career": {
+              "Multi-day": {
+                "batting": {
+                  "matches": 2,
+                  "innings": 4,
+                  "not_outs": 0,
+                  "runs": 172,
+                  "balls": 233,
+                  "fours": 23,
+                  "sixes": 4,
+                  "fifties": 0,
+                  "hundreds": 1,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 134,
+                    "balls": 185,
+                    "out": true,
+                    "match_id": "match_espn_1333262",
+                    "date": "2023-01-03"
+                  },
+                  "average": 43,
+                  "strike_rate": 73.82
+                },
+                "bowling": {
+                  "innings": 0,
+                  "balls": 0,
+                  "runs": 0,
+                  "wickets": 0,
+                  "maidens": 0,
+                  "dots": 0,
+                  "five_wickets": 0,
+                  "best": null,
+                  "overs": "0",
+                  "average": null,
+                  "economy": null,
+                  "strike_rate": null
+                }
+              },
+              "T20": {
+                "batting": {
+                  "matches": 60,
+                  "innings": 55,
+                  "not_outs": 11,
+                  "runs": 1126,
+                  "balls": 653,
+                  "fours": 98,
+                  "sixes": 66,
+                  "fifties": 3,
+                  "hundreds": 0,
+                  "ducks": 7,
+                  "highest": {
+                    "runs": 62,
+                    "balls": 28,
+                    "out": false,
+                    "match_id": "match_cs_1426305",
+                    "date": "2024-05-17"
+                  },
+                  "average": 25.59,
+                  "strike_rate": 172.43
+                },
+                "bowling": {
+                  "innings": 14,
+                  "balls": 172,
+                  "runs": 284,
+                  "wickets": 6,
+                  "maidens": 0,
+                  "dots": 51,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 3,
+                    "runs": 31,
+                    "match_id": "match_cs_1529230",
+                    "date": "2026-10-06"
+                  },
+                  "overs": "28.4",
+                  "average": 47.33,
+                  "economy": 9.91,
+                  "strike_rate": 28.67
+                }
+              },
+              "One-day": {
+                "batting": {
+                  "matches": 1,
+                  "innings": 1,
+                  "not_outs": 0,
+                  "runs": 23,
+                  "balls": 20,
+                  "fours": 3,
+                  "sixes": 0,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 23,
+                    "balls": 20,
+                    "out": true,
+                    "match_id": "match_espn_1492796",
+                    "date": "2026-01-13"
+                  },
+                  "average": 23,
+                  "strike_rate": 115
+                },
+                "bowling": {
+                  "innings": 0,
+                  "balls": 0,
+                  "runs": 0,
+                  "wickets": 0,
+                  "maidens": 0,
+                  "dots": 0,
+                  "five_wickets": 0,
+                  "best": null,
+                  "overs": "0",
+                  "average": null,
+                  "economy": null,
+                  "strike_rate": null
+                }
+              },
+              "ODI": {
+                "batting": {
+                  "matches": 7,
+                  "innings": 5,
+                  "not_outs": 1,
+                  "runs": 90,
+                  "balls": 95,
+                  "fours": 8,
+                  "sixes": 4,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 30,
+                    "balls": 21,
+                    "out": true,
+                    "match_id": "match_cs_1529229",
+                    "date": "2026-10-03"
+                  },
+                  "average": 22.5,
+                  "strike_rate": 94.74
+                },
+                "bowling": {
+                  "innings": 5,
+                  "balls": 135,
+                  "runs": 137,
+                  "wickets": 3,
+                  "maidens": 0,
+                  "dots": 51,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 1,
+                    "runs": 4,
+                    "match_id": "match_cs_1539441",
+                    "date": "2026-11-15"
+                  },
+                  "overs": "22.3",
+                  "average": 45.67,
+                  "economy": 6.09,
+                  "strike_rate": 45
+                }
+              }
+            },
+            "recent_matches": [
+              {
+                "id": "match_cs_1546795",
+                "date": "2026-12-04",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Punjab",
+                  "Andhra"
+                ],
+                "result": "Andhra won by 5 wickets"
+              },
+              {
+                "id": "match_cs_1546794",
+                "date": "2026-12-02",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Punjab",
+                  "Mumbai"
+                ],
+                "result": "Punjab won by 70 runs"
+              },
+              {
+                "id": "match_cs_1546787",
+                "date": "2026-11-30",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Punjab",
+                  "Rajasthan"
+                ],
+                "result": "Rajasthan won by 8 wickets"
+              },
+              {
+                "id": "match_cs_1546777",
+                "date": "2026-11-26",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Bihar",
+                  "Punjab"
+                ],
+                "result": "Punjab won by 4 wickets"
+              },
+              {
+                "id": "match_cs_1546759",
+                "date": "2026-11-24",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Saurashtra",
+                  "Punjab"
+                ],
+                "result": "Punjab won by 7 wickets"
+              },
+              {
+                "id": "match_cs_1546741",
+                "date": "2026-11-22",
+                "competition": "Syed Mushtaq Ali Trophy",
+                "teams": [
+                  "Punjab",
+                  "Jammu & Kashmir"
+                ],
+                "result": "Jammu & Kashmir won by 5 wickets"
+              },
+              {
+                "id": "match_cs_1539441",
+                "date": "2026-11-15",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "India",
+                  "New Zealand"
+                ],
+                "result": "India won by 22 runs"
+              },
+              {
+                "id": "match_cs_1539440",
+                "date": "2026-11-13",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 244 runs"
+              },
+              {
+                "id": "match_cs_1539438",
+                "date": "2026-11-07",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 runs (D/L)"
+              },
+              {
+                "id": "match_cs_1539437",
+                "date": "2026-11-04",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 5 wickets (D/L)"
+              }
+            ],
+            "registry_id": "fffa744b",
+            "source": "OpenCricket API",
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_fffa744b",
+            "sources": [
+              {
+                "provider": "opencricket",
+                "url": "https://opencricketapi.com/v1/players/player_cs_fffa744b"
+              },
+              {
+                "url": "https://cricsheet.org",
+                "licence": "ODC-By 1.0"
+              }
+            ],
+            "source_licence": "ODC-By 1.0",
+            "source_note": "6 of 70 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
+            "checked_at": "2026-12-24T09:13:19.209649+00:00"
+          },
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Shivam Dube",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Ishan Kishan",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "opencricket_profile": {
+            "name": "Ishan Kishan",
+            "full_name": null,
+            "matches": 266,
+            "first_date": "2016-04-11",
+            "last_date": "2026-12-19",
+            "career": {
+              "T20": {
+                "batting": {
+                  "matches": 226,
+                  "innings": 219,
+                  "not_outs": 14,
+                  "runs": 6462,
+                  "balls": 4413,
+                  "fours": 651,
+                  "sixes": 303,
+                  "fifties": 40,
+                  "hundreds": 5,
+                  "ducks": 18,
+                  "highest": {
+                    "runs": 113,
+                    "balls": 62,
+                    "out": false,
+                    "match_id": "match_cs_1157126",
+                    "date": "2019-02-24"
+                  },
+                  "average": 31.52,
+                  "strike_rate": 146.43
+                },
+                "bowling": {
+                  "innings": 1,
+                  "balls": 1,
+                  "runs": 4,
+                  "wickets": 0,
+                  "maidens": 0,
+                  "dots": 0,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 0,
+                    "runs": 4,
+                    "match_id": "match_cs_1473444",
+                    "date": "2025-03-27"
+                  },
+                  "overs": "0.1",
+                  "average": null,
+                  "economy": 24,
+                  "strike_rate": null
+                }
+              },
+              "Multi-day": {
+                "batting": {
+                  "matches": 5,
+                  "innings": 6,
+                  "not_outs": 1,
+                  "runs": 262,
+                  "balls": 359,
+                  "fours": 32,
+                  "sixes": 4,
+                  "fifties": 2,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 87,
+                    "balls": 98,
+                    "out": true,
+                    "match_id": "match_cs_1461863",
+                    "date": "2025-06-22"
+                  },
+                  "average": 52.4,
+                  "strike_rate": 72.98
+                },
+                "bowling": {
+                  "innings": 1,
+                  "balls": 6,
+                  "runs": 1,
+                  "wickets": 0,
+                  "maidens": 0,
+                  "dots": 5,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 0,
+                    "runs": 1,
+                    "match_id": "match_cs_1461866",
+                    "date": "2025-06-29"
+                  },
+                  "overs": "1",
+                  "average": null,
+                  "economy": 1,
+                  "strike_rate": null
+                }
+              },
+              "ODI": {
+                "batting": {
+                  "matches": 33,
+                  "innings": 29,
+                  "not_outs": 2,
+                  "runs": 1064,
+                  "balls": 1070,
+                  "fours": 108,
+                  "sixes": 35,
+                  "fifties": 8,
+                  "hundreds": 1,
+                  "ducks": 1,
+                  "highest": {
+                    "runs": 210,
+                    "balls": 131,
+                    "out": true,
+                    "match_id": "match_cs_1340847",
+                    "date": "2022-12-10"
+                  },
+                  "average": 39.41,
+                  "strike_rate": 99.44
+                },
+                "bowling": {
+                  "innings": 0,
+                  "balls": 0,
+                  "runs": 0,
+                  "wickets": 0,
+                  "maidens": 0,
+                  "dots": 0,
+                  "five_wickets": 0,
+                  "best": null,
+                  "overs": "0",
+                  "average": null,
+                  "economy": null,
+                  "strike_rate": null
+                }
+              },
+              "Test": {
+                "batting": {
+                  "matches": 2,
+                  "innings": 3,
+                  "not_outs": 2,
+                  "runs": 78,
+                  "balls": 91,
+                  "fours": 8,
+                  "sixes": 2,
+                  "fifties": 1,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 52,
+                    "balls": 34,
+                    "out": false,
+                    "match_id": "match_cs_1381213",
+                    "date": "2023-07-20"
+                  },
+                  "average": 78,
+                  "strike_rate": 85.71
+                },
+                "bowling": {
+                  "innings": 0,
+                  "balls": 0,
+                  "runs": 0,
+                  "wickets": 0,
+                  "maidens": 0,
+                  "dots": 0,
+                  "five_wickets": 0,
+                  "best": null,
+                  "overs": "0",
+                  "average": null,
+                  "economy": null,
+                  "strike_rate": null
+                }
+              }
+            },
+            "recent_matches": [
+              {
+                "id": "match_cs_1529237",
+                "date": "2026-12-19",
+                "competition": "Sri Lanka tour of India",
+                "teams": [
+                  "Sri Lanka",
+                  "India"
+                ],
+                "result": "India won by 9 wickets"
+              },
+              {
+                "id": "match_cs_1529236",
+                "date": "2026-12-16",
+                "competition": "Sri Lanka tour of India",
+                "teams": [
+                  "India",
+                  "Sri Lanka"
+                ],
+                "result": "India won by 96 runs"
+              },
+              {
+                "id": "match_cs_1529235",
+                "date": "2026-12-13",
+                "competition": "Sri Lanka tour of India",
+                "teams": [
+                  "India",
+                  "Sri Lanka"
+                ],
+                "result": "Sri Lanka won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1539441",
+                "date": "2026-11-15",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "India",
+                  "New Zealand"
+                ],
+                "result": "India won by 22 runs"
+              },
+              {
+                "id": "match_cs_1539440",
+                "date": "2026-11-13",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 244 runs"
+              },
+              {
+                "id": "match_cs_1539436",
+                "date": "2026-11-01",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "India",
+                  "New Zealand"
+                ],
+                "result": "New Zealand won by 7 wickets"
+              },
+              {
+                "id": "match_cs_1539435",
+                "date": "2026-10-30",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 87 runs"
+              },
+              {
+                "id": "match_cs_1539432",
+                "date": "2026-10-22",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 wickets"
+              },
+              {
+                "id": "match_cs_1529234",
+                "date": "2026-10-17",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "India",
+                  "West Indies"
+                ],
+                "result": "No result"
+              },
+              {
+                "id": "match_cs_1529233",
+                "date": "2026-10-14",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "West Indies",
+                  "India"
+                ],
+                "result": "West Indies won by 24 runs"
+              }
+            ],
+            "registry_id": "752f7486",
+            "source": "OpenCricket API",
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_752f7486",
+            "sources": [
+              {
+                "provider": "opencricket",
+                "url": "https://opencricketapi.com/v1/players/player_cs_752f7486"
+              },
+              {
+                "url": "https://cricsheet.org",
+                "licence": "ODC-By 1.0"
+              }
+            ],
+            "source_licence": "ODC-By 1.0",
+            "source_note": "6 of 266 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
+            "checked_at": "2026-12-24T09:13:41.056881+00:00"
+          },
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Prabhsimran Singh",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Varun Chakaravarthy",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Arshdeep Singh",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "opencricket_profile": {
+            "name": "Arshdeep Singh",
+            "full_name": null,
+            "matches": 240,
+            "first_date": "2019-04-16",
+            "last_date": "2026-12-13",
+            "career": {
+              "T20": {
+                "batting": {
+                  "matches": 211,
+                  "innings": 52,
+                  "not_outs": 26,
+                  "runs": 160,
+                  "balls": 171,
+                  "fours": 15,
+                  "sixes": 4,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 9,
+                  "highest": {
+                    "runs": 12,
+                    "balls": 7,
+                    "out": true,
+                    "match_id": "match_cs_1381217",
+                    "date": "2023-08-03"
+                  },
+                  "average": 6.15,
+                  "strike_rate": 93.57
+                },
+                "bowling": {
+                  "innings": 205,
+                  "balls": 4430,
+                  "runs": 6527,
+                  "wickets": 269,
+                  "maidens": 6,
+                  "dots": 1697,
+                  "five_wickets": 2,
+                  "best": {
+                    "wickets": 5,
+                    "runs": 32,
+                    "match_id": "match_cs_1254111",
+                    "date": "2021-09-21"
+                  },
+                  "overs": "738.2",
+                  "average": 24.26,
+                  "economy": 8.84,
+                  "strike_rate": 16.47
+                }
+              },
+              "ODI": {
+                "batting": {
+                  "matches": 21,
+                  "innings": 14,
+                  "not_outs": 4,
+                  "runs": 85,
+                  "balls": 71,
+                  "fours": 7,
+                  "sixes": 5,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 4,
+                  "highest": {
+                    "runs": 18,
+                    "balls": 17,
+                    "out": true,
+                    "match_id": "match_cs_1387601",
+                    "date": "2023-12-19"
+                  },
+                  "average": 8.5,
+                  "strike_rate": 119.72
+                },
+                "bowling": {
+                  "innings": 20,
+                  "balls": 1005,
+                  "runs": 919,
+                  "wickets": 33,
+                  "maidens": 8,
+                  "dots": 564,
+                  "five_wickets": 1,
+                  "best": {
+                    "wickets": 5,
+                    "runs": 37,
+                    "match_id": "match_cs_1387600",
+                    "date": "2023-12-17"
+                  },
+                  "overs": "167.3",
+                  "average": 27.85,
+                  "economy": 5.49,
+                  "strike_rate": 30.45
+                }
+              },
+              "Multi-day": {
+                "batting": {
+                  "matches": 8,
+                  "innings": 15,
+                  "not_outs": 5,
+                  "runs": 102,
+                  "balls": 114,
+                  "fours": 9,
+                  "sixes": 7,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 1,
+                  "highest": {
+                    "runs": 13,
+                    "balls": 33,
+                    "out": true,
+                    "match_id": "match_espn_1445833",
+                    "date": "2024-09-05"
+                  },
+                  "average": 10.2,
+                  "strike_rate": 89.47
+                },
+                "bowling": {
+                  "innings": 14,
+                  "balls": 1418,
+                  "runs": 795,
+                  "wickets": 21,
+                  "maidens": 52,
+                  "dots": 1039,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 3,
+                    "runs": 53,
+                    "match_id": "match_espn_1546438",
+                    "date": "2026-08-23"
+                  },
+                  "overs": "236.2",
+                  "average": 37.86,
+                  "economy": 3.36,
+                  "strike_rate": 67.52
+                }
+              }
+            },
+            "recent_matches": [
+              {
+                "id": "match_cs_1529235",
+                "date": "2026-12-13",
+                "competition": "Sri Lanka tour of India",
+                "teams": [
+                  "India",
+                  "Sri Lanka"
+                ],
+                "result": "Sri Lanka won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1539441",
+                "date": "2026-11-15",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "India",
+                  "New Zealand"
+                ],
+                "result": "India won by 22 runs"
+              },
+              {
+                "id": "match_cs_1539440",
+                "date": "2026-11-13",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 244 runs"
+              },
+              {
+                "id": "match_cs_1539438",
+                "date": "2026-11-07",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 runs (D/L)"
+              },
+              {
+                "id": "match_cs_1539437",
+                "date": "2026-11-04",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 5 wickets (D/L)"
+              },
+              {
+                "id": "match_cs_1539436",
+                "date": "2026-11-01",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "India",
+                  "New Zealand"
+                ],
+                "result": "New Zealand won by 7 wickets"
+              },
+              {
+                "id": "match_cs_1539435",
+                "date": "2026-10-30",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 87 runs"
+              },
+              {
+                "id": "match_cs_1539434",
+                "date": "2026-10-27",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1539433",
+                "date": "2026-10-24",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 wickets"
+              },
+              {
+                "id": "match_cs_1539432",
+                "date": "2026-10-22",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 wickets"
+              }
+            ],
+            "registry_id": "244048f6",
+            "source": "OpenCricket API",
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_244048f6",
+            "sources": [
+              {
+                "provider": "opencricket",
+                "url": "https://opencricketapi.com/v1/players/player_cs_244048f6"
+              },
+              {
+                "url": "https://cricsheet.org",
+                "licence": "ODC-By 1.0"
+              }
+            ],
+            "source_licence": "ODC-By 1.0",
+            "source_note": "3 of 240 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
+            "checked_at": "2026-12-24T09:14:09.856949+00:00"
+          },
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Prince Yadav",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Mohammed Siraj",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Gurnoor Brar",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "opencricket_profile": {
+            "name": "Gurnoor Brar",
+            "full_name": null,
+            "matches": 20,
+            "first_date": "2023-01-03",
+            "last_date": "2026-12-19",
+            "career": {
+              "Multi-day": {
+                "batting": {
+                  "matches": 3,
+                  "innings": 6,
+                  "not_outs": 0,
+                  "runs": 112,
+                  "balls": 93,
+                  "fours": 8,
+                  "sixes": 8,
+                  "fifties": 1,
+                  "hundreds": 0,
+                  "ducks": 3,
+                  "highest": {
+                    "runs": 64,
+                    "balls": 60,
+                    "out": true,
+                    "match_id": "match_espn_1333281",
+                    "date": "2023-01-10"
+                  },
+                  "average": 18.67,
+                  "strike_rate": 120.43
+                },
+                "bowling": {
+                  "innings": 6,
+                  "balls": 362,
+                  "runs": 272,
+                  "wickets": 8,
+                  "maidens": 7,
+                  "dots": 247,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 4,
+                    "runs": 88,
+                    "match_id": "match_espn_1546440",
+                    "date": "2026-08-30"
+                  },
+                  "overs": "60.2",
+                  "average": 34,
+                  "economy": 4.51,
+                  "strike_rate": 45.25
+                }
+              },
+              "T20": {
+                "batting": {
+                  "matches": 3,
+                  "innings": 1,
+                  "not_outs": 0,
+                  "runs": 7,
+                  "balls": 3,
+                  "fours": 0,
+                  "sixes": 1,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 7,
+                    "balls": 3,
+                    "out": true,
+                    "match_id": "match_espn_1492661",
+                    "date": "2025-12-16"
+                  },
+                  "average": 7,
+                  "strike_rate": 233.33
+                },
+                "bowling": {
+                  "innings": 3,
+                  "balls": 66,
+                  "runs": 110,
+                  "wickets": 6,
+                  "maidens": 0,
+                  "dots": 34,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 3,
+                    "runs": 23,
+                    "match_id": "match_espn_1492658",
+                    "date": "2025-12-14"
+                  },
+                  "overs": "11",
+                  "average": 18.33,
+                  "economy": 10,
+                  "strike_rate": 11
+                }
+              },
+              "One-day": {
+                "batting": {
+                  "matches": 1,
+                  "innings": 0,
+                  "not_outs": 0,
+                  "runs": 0,
+                  "balls": 0,
+                  "fours": 0,
+                  "sixes": 0,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": null,
+                  "average": null,
+                  "strike_rate": null
+                },
+                "bowling": {
+                  "innings": 1,
+                  "balls": 40,
+                  "runs": 27,
+                  "wickets": 2,
+                  "maidens": 1,
+                  "dots": 25,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 2,
+                    "runs": 27,
+                    "match_id": "match_espn_1492796",
+                    "date": "2026-01-13"
+                  },
+                  "overs": "6.4",
+                  "average": 13.5,
+                  "economy": 4.05,
+                  "strike_rate": 20
+                }
+              },
+              "ODI": {
+                "batting": {
+                  "matches": 12,
+                  "innings": 6,
+                  "not_outs": 2,
+                  "runs": 46,
+                  "balls": 57,
+                  "fours": 3,
+                  "sixes": 2,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 1,
+                  "highest": {
+                    "runs": 18,
+                    "balls": 14,
+                    "out": false,
+                    "match_id": "match_cs_1496581",
+                    "date": "2026-07-19"
+                  },
+                  "average": 11.5,
+                  "strike_rate": 80.7
+                },
+                "bowling": {
+                  "innings": 12,
+                  "balls": 663,
+                  "runs": 794,
+                  "wickets": 20,
+                  "maidens": 2,
+                  "dots": 312,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 4,
+                    "runs": 30,
+                    "match_id": "match_cs_1539438",
+                    "date": "2026-11-07"
+                  },
+                  "overs": "110.3",
+                  "average": 39.7,
+                  "economy": 7.19,
+                  "strike_rate": 33.15
+                }
+              },
+              "Test": {
+                "batting": {
+                  "matches": 1,
+                  "innings": 1,
+                  "not_outs": 0,
+                  "runs": 10,
+                  "balls": 46,
+                  "fours": 1,
+                  "sixes": 0,
+                  "fifties": 0,
+                  "hundreds": 0,
+                  "ducks": 0,
+                  "highest": {
+                    "runs": 10,
+                    "balls": 46,
+                    "out": true,
+                    "match_id": "match_cs_1539443",
+                    "date": "2026-11-27"
+                  },
+                  "average": 10,
+                  "strike_rate": 21.74
+                },
+                "bowling": {
+                  "innings": 2,
+                  "balls": 252,
+                  "runs": 155,
+                  "wickets": 2,
+                  "maidens": 4,
+                  "dots": 184,
+                  "five_wickets": 0,
+                  "best": {
+                    "wickets": 2,
+                    "runs": 78,
+                    "match_id": "match_cs_1539443",
+                    "date": "2026-11-27"
+                  },
+                  "overs": "42",
+                  "average": 77.5,
+                  "economy": 3.69,
+                  "strike_rate": 126
+                }
+              }
+            },
+            "recent_matches": [
+              {
+                "id": "match_cs_1529237",
+                "date": "2026-12-19",
+                "competition": "Sri Lanka tour of India",
+                "teams": [
+                  "Sri Lanka",
+                  "India"
+                ],
+                "result": "India won by 9 wickets"
+              },
+              {
+                "id": "match_cs_1529236",
+                "date": "2026-12-16",
+                "competition": "Sri Lanka tour of India",
+                "teams": [
+                  "India",
+                  "Sri Lanka"
+                ],
+                "result": "India won by 96 runs"
+              },
+              {
+                "id": "match_cs_1529235",
+                "date": "2026-12-13",
+                "competition": "Sri Lanka tour of India",
+                "teams": [
+                  "India",
+                  "Sri Lanka"
+                ],
+                "result": "Sri Lanka won by 6 wickets"
+              },
+              {
+                "id": "match_cs_1539443",
+                "date": "2026-11-27",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "Draw"
+              },
+              {
+                "id": "match_cs_1539440",
+                "date": "2026-11-13",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "New Zealand won by 244 runs"
+              },
+              {
+                "id": "match_cs_1539438",
+                "date": "2026-11-07",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 4 runs (D/L)"
+              },
+              {
+                "id": "match_cs_1539437",
+                "date": "2026-11-04",
+                "competition": "India tour of New Zealand",
+                "teams": [
+                  "New Zealand",
+                  "India"
+                ],
+                "result": "India won by 5 wickets (D/L)"
+              },
+              {
+                "id": "match_cs_1529229",
+                "date": "2026-10-03",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "India",
+                  "West Indies"
+                ],
+                "result": "West Indies won by 5 wickets"
+              },
+              {
+                "id": "match_cs_1529228",
+                "date": "2026-09-30",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "West Indies",
+                  "India"
+                ],
+                "result": "India won by 8 wickets"
+              },
+              {
+                "id": "match_cs_1529227",
+                "date": "2026-09-27",
+                "competition": "West Indies tour of India",
+                "teams": [
+                  "West Indies",
+                  "India"
+                ],
+                "result": "India won by 8 wickets"
+              }
+            ],
+            "registry_id": "99258814",
+            "source": "OpenCricket API",
+            "source_url": "https://opencricketapi.com/v1/players/player_cs_99258814",
+            "sources": [
+              {
+                "provider": "opencricket",
+                "url": "https://opencricketapi.com/v1/players/player_cs_99258814"
+              },
+              {
+                "url": "https://cricsheet.org",
+                "licence": "ODC-By 1.0"
+              }
+            ],
+            "source_licence": "ODC-By 1.0",
+            "source_note": "6 of 20 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
+            "checked_at": "2026-12-24T09:14:37.689408+00:00"
+          },
+          "history_target_records": 10,
+          "history_verified_records": 0
+        }
+      ],
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "squad_checked_at": "2026-12-24T09:11:33.415650+00:00"
+    },
+    {
+      "name": "Sri Lanka",
+      "players": [
+        {
+          "name": "Kusal Mendis",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Pathum Nissanka",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Lahiru Udara",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Sineth Jayawardena",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Kamindu Mendis",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Chamindu Wickramasinghe",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Dasun Shanaka",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [
+            {
+              "date": "2026-07-10",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40150",
+              "match_id": "ca_fixture_40150",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 3,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 0,
+                "economy": 13
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40150"
+              ]
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40146",
+              "match_id": "ca_fixture_40146",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 16,
+                "balls": 14,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 114.29,
+                "dismissal": "b: Dian Forrester"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 4,
+                "economy": 6.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40146"
+              ]
+            },
+            {
+              "date": "2026-07-03",
+              "opponent": "MI New York",
+              "competition": "Major League Cricket 2026",
+              "venue": "Knight Riders Cricket Field",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40142",
+              "match_id": "ca_fixture_40142",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 11,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 1,
+                "strike_rate": 137.5,
+                "dismissal": "run out (Tajinder Singh)"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 0,
+                "economy": 5.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40142"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139",
+              "match_id": "ca_fixture_40139",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 58,
+                "balls": 23,
+                "fours": 5,
+                "sixes": 5,
+                "strike_rate": 252.17,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40139"
+              ]
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "San Francisco Unicorns",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40136",
+              "match_id": "ca_fixture_40136",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 14,
+                "balls": 11,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 127.27,
+                "dismissal": "c: Matt Short b: Brody Couch"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 36,
+                "wickets": 2,
+                "economy": 13.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40136"
+              ]
+            },
+            {
+              "date": "2026-06-26",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Oakland-Alameda County Coliseum",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40134",
+              "match_id": "ca_fixture_40134",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "c&b: Marco Jansen"
+              },
+              "bowling": {
+                "overs": "1",
+                "maidens": 0,
+                "runs": 6,
+                "wickets": 0,
+                "economy": 6
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40134"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "Los Angeles Knight Riders",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131",
+              "match_id": "ca_fixture_40131",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 14,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 200,
+                "dismissal": "c: Unmukt Chand b: Shadley van Schalkwyk"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 59,
+                "wickets": 2,
+                "economy": 14.75
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40131"
+              ]
+            },
+            {
+              "date": "2026-06-20",
+              "opponent": "Washington Freedom",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40128",
+              "match_id": "ca_fixture_40128",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 36,
+                "balls": 12,
+                "fours": 2,
+                "sixes": 4,
+                "strike_rate": 300,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 44,
+                "wickets": 3,
+                "economy": 11
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40128"
+              ]
+            },
+            {
+              "date": "2026-06-19",
+              "opponent": "Texas Super Kings",
+              "competition": "Major League Cricket 2026",
+              "venue": "Grand Prairie Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40126",
+              "match_id": "ca_fixture_40126",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 0,
+                "economy": 10.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40126"
+              ]
+            }
+          ],
+          "history_required_records": 10,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 9
+        },
+        {
+          "name": "Janith Liyanage",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Vijayakanth Viyaskanth",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Tharindu Rathnayake",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Maheesh Theekshana",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Dushmantha Chameera",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Binura Fernando",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [
+            {
+              "date": "2026-07-15",
+              "opponent": "Surrey Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39064",
+              "match_id": "ca_fixture_39064",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 2,
+                "economy": 9
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39064"
+              ]
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Yorkshire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Headingley",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39054",
+              "match_id": "ca_fixture_39054",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 42,
+                "wickets": 1,
+                "economy": 14
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39054"
+              ]
+            },
+            {
+              "date": "2026-07-10",
+              "opponent": "Leicestershire Men",
+              "competition": "T20 Blast 2026 - Men",
+              "venue": "Trent Bridge",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39052",
+              "match_id": "ca_fixture_39052",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 28,
+                "wickets": 2,
+                "economy": 7
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=39052"
+              ]
+            }
+          ],
+          "history_required_records": 10,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 3
+        },
+        {
+          "name": "Nuwan Thushara",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        },
+        {
+          "name": "Eshan Malinga",
+          "role": "Unverified",
+          "role_verified": false,
+          "batting": {},
+          "bowling": {},
+          "recent_matches": [],
+          "history_required_records": 10,
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_sources_checked": [
+            "Cricsheet T20 archive",
+            "Cricket Australia official scorecards"
+          ],
+          "history_deferred_record_count": 0,
+          "history_target_records": 10,
+          "history_verified_records": 0
+        }
+      ],
+      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
+      "squad_checked_at": "2026-12-24T09:11:33.415650+00:00"
+    }
+  ],
+  "published_squads": {
+    "source": "https://www.bcci.tv/matches/237266/More/squads",
+    "sources": {
+      "India": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "Sri Lanka": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+    },
+    "status": "published_match_squads",
+    "fixture_key": "India|Sri Lanka|2026-12-24",
+    "checked_at": "2026-12-24T09:11:33.415650+00:00",
+    "teams": {
+      "India": [
+        "Abhishek Sharma",
+        "Vaibhav Sooryavanshi",
+        "Tilak Varma",
+        "Shreyas Iyer",
+        "Axar Patel",
+        "Shahbaz Ahmed",
+        "Naman Dhir",
+        "Shivam Dube",
+        "Ishan Kishan",
+        "Prabhsimran Singh",
+        "Varun Chakaravarthy",
+        "Arshdeep Singh",
+        "Prince Yadav",
+        "Mohammed Siraj",
+        "Gurnoor Brar"
+      ],
+      "Sri Lanka": [
+        "Kusal Mendis",
+        "Pathum Nissanka",
+        "Lahiru Udara",
+        "Sineth Jayawardena",
+        "Kamindu Mendis",
+        "Chamindu Wickramasinghe",
+        "Dasun Shanaka",
+        "Janith Liyanage",
+        "Vijayakanth Viyaskanth",
+        "Tharindu Rathnayake",
+        "Maheesh Theekshana",
+        "Dushmantha Chameera",
+        "Binura Fernando",
+        "Nuwan Thushara",
+        "Eshan Malinga"
+      ]
+    }
+  },
+  "h2h_last_5": [
+    {
+      "date": "2026-10-01",
+      "teams": "India vs Sri Lanka",
+      "score": "169/7 (20.0) vs 45/10 (9.5)",
+      "result": "India won by 124 runs",
+      "venue": "Korogi Sports Park",
+      "competition": "Asian Games Men's Cricket Competition",
+      "format": "T20I",
+      "gender": "male",
+      "match_id": "1552777",
+      "source": "https://cricsheet.org/downloads/all_json.zip"
+    },
+    {
+      "date": "2025-09-26",
+      "teams": "India vs Sri Lanka",
+      "score": "202/5 (20.0) vs 202/5 (20.0)",
+      "result": "tie",
+      "venue": "Dubai International Cricket Stadium",
+      "competition": "Men's T20 Asia Cup",
+      "format": "T20I",
+      "gender": "male",
+      "match_id": "1496937",
+      "source": "https://cricsheet.org/downloads/all_json.zip"
+    },
+    {
+      "date": "2024-07-30",
+      "teams": "India vs Sri Lanka",
+      "score": "137/9 (20.0) vs 137/8 (20.0)",
+      "result": "tie",
+      "venue": "Pallekele International Cricket Stadium",
+      "competition": "India tour of Sri Lanka",
+      "format": "T20I",
+      "gender": "male",
+      "match_id": "1442989",
+      "source": "https://cricsheet.org/downloads/all_json.zip"
+    },
+    {
+      "date": "2024-07-28",
+      "teams": "India vs Sri Lanka",
+      "score": "81/3 (6.3) vs 161/9 (20.0)",
+      "result": "India won by 7 wickets",
+      "venue": "Pallekele International Cricket Stadium",
+      "competition": "India tour of Sri Lanka",
+      "format": "T20I",
+      "gender": "male",
+      "match_id": "1442988",
+      "source": "https://cricsheet.org/downloads/all_json.zip"
+    },
+    {
+      "date": "2024-07-27",
+      "teams": "India vs Sri Lanka",
+      "score": "213/7 (20.0) vs 170/10 (19.2)",
+      "result": "India won by 43 runs",
+      "venue": "Pallekele International Cricket Stadium",
+      "competition": "India tour of Sri Lanka",
+      "format": "T20I",
+      "gender": "male",
+      "match_id": "1442987",
+      "source": "https://cricsheet.org/downloads/all_json.zip"
+    }
+  ],
+  "venue_last_10_matches": [
+    {
+      "date": "2025-12-09",
+      "teams": "India vs South Africa",
+      "score": "175/6 (20.0) vs 74/10 (12.3)",
+      "result": "India won by 101 runs",
+      "format": "T20",
+      "competition": "South Africa tour of India",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1479576"
+    },
+    {
+      "date": "2022-06-12",
+      "teams": "India vs South Africa",
+      "score": "148/6 (20.0) vs 149/6 (18.2)",
+      "result": "South Africa won by 4 wickets",
+      "format": "T20",
+      "competition": "South Africa tour of India",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1278688"
+    },
+    {
+      "date": "2019-03-02",
+      "teams": "Chhattisgarh vs Mizoram",
+      "score": "220/5 (20.0) vs 104/5 (20.0)",
+      "result": "Chhattisgarh won by 116 runs",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157203"
+    },
+    {
+      "date": "2019-03-02",
+      "teams": "Odisha vs Bengal",
+      "score": "108/9 (20.0) vs 111/2 (12.4)",
+      "result": "Bengal won by 8 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157205"
+    },
+    {
+      "date": "2019-02-28",
+      "teams": "Assam vs Haryana",
+      "score": "80/9 (15.0) vs 81/3 (8.4)",
+      "result": "Haryana won by 7 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157185"
+    },
+    {
+      "date": "2019-02-28",
+      "teams": "Karnataka vs Odisha",
+      "score": "155/9 (20.0) vs 104/10 (18.1)",
+      "result": "Karnataka won by 51 runs",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157187"
+    },
+    {
+      "date": "2019-02-27",
+      "teams": "Chhattisgarh vs Karnataka",
+      "score": "171/3 (20.0) vs 175/6 (19.2)",
+      "result": "Karnataka won by 4 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157169"
+    },
+    {
+      "date": "2019-02-27",
+      "teams": "Bengal vs Arunachal Pradesh",
+      "score": "234/6 (20.0) vs 127/4 (20.0)",
+      "result": "Bengal won by 107 runs",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157171"
+    },
+    {
+      "date": "2019-02-25",
+      "teams": "Assam vs Bengal",
+      "score": "162/5 (20.0) vs 136/9 (20.0)",
+      "result": "Assam won by 26 runs",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157151"
+    },
+    {
+      "date": "2019-02-25",
+      "teams": "Arunachal Pradesh vs Odisha",
+      "score": "75/10 (19.4) vs 76/2 (13.1)",
+      "result": "Odisha won by 8 wickets",
+      "format": "T20",
+      "competition": "Syed Mushtaq Ali Trophy",
+      "venue": "Barabati Stadium, Cuttack",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1157153"
+    }
+  ],
+  "same_ground_last_5": {
+    "verified": true,
+    "source": "PrimeCaptain exact-ground ODI and T20I match-results and innings scorecards, merged with independently verified exact-ground records.",
+    "matches": [
+      {
+        "date": "2025-12-09",
+        "teams": "India vs South Africa",
+        "score": "175/6 (20.0) vs 74/10 (12.3)",
+        "result": "India won by 101 runs",
+        "format": "T20",
+        "competition": "South Africa tour of India",
+        "venue": "Barabati Stadium, Cuttack",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1479576"
+      },
+      {
+        "date": "2022-06-12",
+        "teams": "India vs South Africa",
+        "score": "148/6 (20.0) vs 149/6 (18.2)",
+        "result": "South Africa won by 4 wickets",
+        "format": "T20",
+        "competition": "South Africa tour of India",
+        "venue": "Barabati Stadium, Cuttack",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1278688"
+      },
+      {
+        "date": "2019-03-02",
+        "teams": "Chhattisgarh vs Mizoram",
+        "score": "220/5 (20.0) vs 104/5 (20.0)",
+        "result": "Chhattisgarh won by 116 runs",
+        "format": "T20",
+        "competition": "Syed Mushtaq Ali Trophy",
+        "venue": "Barabati Stadium, Cuttack",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1157203"
+      },
+      {
+        "date": "2019-03-02",
+        "teams": "Odisha vs Bengal",
+        "score": "108/9 (20.0) vs 111/2 (12.4)",
+        "result": "Bengal won by 8 wickets",
+        "format": "T20",
+        "competition": "Syed Mushtaq Ali Trophy",
+        "venue": "Barabati Stadium, Cuttack",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1157205"
+      },
+      {
+        "date": "2019-02-28",
+        "teams": "Assam vs Haryana",
+        "score": "80/9 (15.0) vs 81/3 (8.4)",
+        "result": "Haryana won by 7 wickets",
+        "format": "T20",
+        "competition": "Syed Mushtaq Ali Trophy",
+        "venue": "Barabati Stadium, Cuttack",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1157185"
+      }
+    ],
+    "by_team": {
+      "India": [
+        {
+          "date": "2025-12-09",
+          "opponent": "South Africa",
+          "score": "175/6 (20.0)",
+          "opponent_score": "74/10 (12.3)",
+          "result": "Won",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2022-06-12",
+          "opponent": "South Africa",
+          "score": "148/6 (20.0)",
+          "opponent_score": "149/6 (18.2)",
+          "result": "Lost",
+          "source": "https://cricsheet.org/downloads/all_json.zip"
+        }
+      ],
+      "Sri Lanka": []
+    }
+  },
+  "cricsheet_history_checked_at": "2026-12-24T09:12:03.494873+00:00",
+  "cricsheet_history_version": 15,
+  "cricsheet_history_target_key": "India|Sri Lanka|2026-12-24",
+  "cricsheet_archives_checked": 1,
+  "cricsheet_history_xi_verified": false,
+  "opencricket_profile_status": "success",
+  "opencricket_profiles_updated": 7,
+  "opencricket_profiles_checked_at": "2026-12-24T09:14:59.852580+00:00",
+  "opencricket_profile_errors": [
+    "Vaibhav Sooryavanshi: no unique exact-name player match",
+    "Shreyas Iyer: profile response did not match requested player",
+    "Axar Patel: profile response did not match requested player",
+    "Shivam Dube: profile response did not match requested player",
+    "Prabhsimran Singh: profile response did not match requested player",
+    "Varun Chakaravarthy: no unique exact-name player match",
+    "Prince Yadav: no unique exact-name player match",
+    "Mohammed Siraj: no unique exact-name player match",
+    "Kusal Mendis: profile response did not match requested player",
+    "Pathum Nissanka: profile response did not match requested player"
+  ],
+  "team_last_5": {
+    "India": [
+      {
+        "date": "2026-11-01",
+        "opponent": "New Zealand",
+        "score": "191/8 (20.0)",
+        "opponent_score": "195/3 (18.0)",
+        "result": "Lost",
+        "venue": "Seddon Park, Hamilton",
+        "competition": "India tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1539436"
+      },
+      {
+        "date": "2026-10-30",
+        "opponent": "New Zealand",
+        "score": "172/9 (20.0)",
+        "opponent_score": "259/7 (20.0)",
+        "result": "Lost",
+        "venue": "Eden Park, Auckland",
+        "competition": "India tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1539435"
+      },
+      {
+        "date": "2026-10-27",
+        "opponent": "New Zealand",
+        "score": "199/4 (13.2)",
+        "opponent_score": "198/3 (20.0)",
+        "result": "Won",
+        "venue": "Hnry Stadium, Wellington",
+        "competition": "India tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1539434"
+      },
+      {
+        "date": "2026-10-24",
+        "opponent": "New Zealand",
+        "score": "181/6 (19.5)",
+        "opponent_score": "180/5 (20.0)",
+        "result": "Won",
+        "venue": "Hagley Oval, Christchurch",
+        "competition": "India tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1539433"
+      },
+      {
+        "date": "2026-10-22",
+        "opponent": "New Zealand",
+        "score": "230/6 (19.4)",
+        "opponent_score": "225/4 (20.0)",
+        "result": "Won",
+        "venue": "Hagley Oval, Christchurch",
+        "competition": "India tour of New Zealand",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1539432"
+      }
+    ],
+    "Sri Lanka": [
+      {
+        "date": "2026-10-13",
+        "opponent": "Pakistan",
+        "score": "172/2 (17.1)",
+        "opponent_score": "168/8 (20.0)",
+        "result": "Won",
+        "venue": "Rawalpindi Cricket Stadium",
+        "competition": "Sri Lanka tour of Pakistan",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1550710"
+      },
+      {
+        "date": "2026-10-11",
+        "opponent": "Pakistan",
+        "score": "133/7 (20.0)",
+        "opponent_score": "215/3 (20.0)",
+        "result": "Lost",
+        "venue": "Rawalpindi Cricket Stadium",
+        "competition": "Sri Lanka tour of Pakistan",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1550709"
+      },
+      {
+        "date": "2026-10-09",
+        "opponent": "Pakistan",
+        "score": "182/8 (20.0)",
+        "opponent_score": "187/6 (18.5)",
+        "result": "Lost",
+        "venue": "Rawalpindi Cricket Stadium",
+        "competition": "Sri Lanka tour of Pakistan",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1550708"
+      },
+      {
+        "date": "2026-10-03",
+        "opponent": "Bangladesh",
+        "score": "165/9 (20.0)",
+        "opponent_score": "102/10 (17.3)",
+        "result": "Won",
+        "venue": "Korogi Sports Park",
+        "competition": "Asian Games Men's Cricket Competition",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1552778"
+      },
+      {
+        "date": "2026-10-01",
+        "opponent": "India",
+        "score": "45/10 (9.5)",
+        "opponent_score": "169/7 (20.0)",
+        "result": "Lost",
+        "venue": "Korogi Sports Park",
+        "competition": "Asian Games Men's Cricket Competition",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1552777"
+      }
+    ]
+  },
+  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
+  "team_last_5_checked_at": "2026-12-24T09:15:25.868888+00:00",
+  "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
+  "h2h_checked_at": "2026-12-24T09:15:51.622761+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+  "cricket_australia_player_history_version": 2,
+  "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-24",
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-24T09:17:09.652882+00:00",
+      "competition_ids": [
+        "3185",
+        "4499",
+        "4597",
+        "4691"
+      ],
+      "fixtures_feed_source": "https://apiv2.cricket.com.au/web/fixtures?year=2026&isCompleted=true&limit=500&jsconfig=eccn%3Atrue&format=json",
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 203,
+      "scorecards_failed": 0,
+      "provider_version": 2
+    }
+  },
+  "bigballsdata_player_history_target_key": "India|Sri Lanka|2026-12-24",
+  "bigballsdata_player_history_attempted_at": "2026-12-24T09:17:09.751307+00:00",
+  "bigballsdata_player_history_checked_at": "2026-12-24T09:17:09.992940+00:00",
+  "bigballsdata_player_history_series": "Sri Lanka in India 2026/27 — 2nd T20I",
+  "bigballsdata_player_history_matches_checked": 0,
+  "bigballsdata_player_history_version": 1,
+  "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
+  "fenstats_venue_checked_at": "2026-12-24T09:17:11.087243+00:00",
+  "fenstats_venue_status": "unavailable",
+  "fenstats_venue_version": 5,
+  "google_discovered_venue_checked_at": "2026-12-24T09:17:11.657474+00:00",
+  "google_discovered_venue_status": "success",
+  "google_discovered_venue_source_urls": [],
+  "official_league_records": [],
+  "official_league_sources_checked_at": "2026-12-24T09:17:14.215910+00:00",
+  "official_league_sources_status": "no_structured_fixture_data",
+  "research_refresh": {
+    "target_match_key": "India|Sri Lanka|2026-12-24",
+    "refreshed_at": "2026-12-24T09:17:21.700263+00:00"
+  }
+}
