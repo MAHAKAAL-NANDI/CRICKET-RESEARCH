@@ -235,8 +235,8 @@ def venue():
     stats=[
         ("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",max(all_scores) if all_scores else "—"),
         ("LOWEST",min(all_scores) if all_scores else "—"),
-        ("H. CHASE",max(successful_chases) if successful_chases else "—"),
-        ("L. DEFENCE",min(defended) if defended else "—")
+        ("H. CHASE",max(successful_chases) if successful_chases else "NONE"),
+        ("L. DEFENCE",min(defended) if defended else "NONE")
     ]
     statw=(w-10)//3
     for i,(label,value) in enumerate(stats):
