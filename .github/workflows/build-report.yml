@@ -310,7 +310,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Official-XI report is not ready. A separately validated and clearly labelled squad preview may be delivered; final XI delivery remains blocked."
+            echo "::warning::Official-XI report is not ready. A squad preview may be rendered as an internal artifact only; Telegram delivery remains blocked."
           fi
       - name: Verify full-squad preview readiness
         id: squad_preview
@@ -343,7 +343,7 @@ jobs:
           echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check if this match report has already been delivered
         id: delivery
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
           LIVE_REFRESH: ${{ inputs.live_refresh || github.event.inputs.live_refresh || contains(github.event.head_commit.message, '[refresh-live]') }}
@@ -357,11 +357,13 @@ jobs:
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           final_ready = os.environ.get("FINAL_READY") == "true"
-          delivery_key = "image_delivery" if final_ready else "image_preview_delivery"
-          receipts = [data.get("image_delivery") or {}, data.get("image_preview_delivery") or {}]
+          if not final_ready:
+              raise SystemExit("Refusing Telegram delivery planning without final XI readiness.")
+          delivery_key = "image_delivery"
+          receipts = [data.get("image_delivery") or {}]
           sent = data.get(delivery_key) or {}
-          expected_stage = "final_xi" if final_ready else "squad_preview"
-          expected_status = "telegram_confirmed" if final_ready else "telegram_preview_confirmed"
+          expected_stage = "final_xi"
+          expected_status = "telegram_confirmed"
           def valid_receipt(receipt):
               mid = receipt.get("telegram_message_id")
               return (
@@ -383,7 +385,7 @@ jobs:
           elif edit_existing:
               print("Explicit live refresh: updating the existing Telegram message in place.")
           else:
-              print("First Telegram notification for this report-stage milestone.")
+              print("First Telegram match alert; final XI readiness is confirmed.")
           # A fully validated first-time report can be delivered after kickoff.
           # The strict readiness gate and receipt-based duplicate protection still apply.
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
@@ -437,6 +439,8 @@ jobs:
           research_path = Path("data/research.json")
           data = json.loads(research_path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
+          if os.environ.get("FINAL_READY") != "true":
+              raise SystemExit("Refusing Telegram send: final official-XI readiness is not confirmed.")
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
@@ -501,7 +505,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
-        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
+        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
@@ -514,8 +518,10 @@ jobs:
           data = json.loads(path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          field = "image_delivery" if os.environ.get("FINAL_READY") == "true" else "image_preview_delivery"
-          status = "telegram_confirmed" if field == "image_delivery" else "telegram_preview_confirmed"
+          if os.environ.get("FINAL_READY") != "true":
+              raise SystemExit("Refusing to record a Telegram receipt without final XI readiness.")
+          field = "image_delivery"
+          status = "telegram_confirmed"
           message_id = int(os.environ.get("MESSAGE_ID", "0"))
           if message_id <= 0:
               raise SystemExit("Refusing to persist delivery without Telegram message_id.")
@@ -524,7 +530,7 @@ jobs:
               raise SystemExit("Refusing to persist delivery without the sent report image.")
           data[field] = {
               "target_match_key": key,
-              "report_stage": "final_xi" if field == "image_delivery" else "squad_preview",
+              "report_stage": "final_xi",
               "sent_at": datetime.now(timezone.utc).isoformat(),
               "status": status,
               "telegram_message_id": message_id,
