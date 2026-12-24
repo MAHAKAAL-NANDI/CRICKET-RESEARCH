@@ -45,15 +45,15 @@ def _scorecard_gid(source_url, fetcher):
     # BCCI numeric match routes may not HTTP-redirect; the rendered page exposes
     # its canonical UUID route in rel=canonical / og:url instead.
     candidates = [final_url]
-    for tag in re.findall(r"<link\\b[^>]*>", html, re.I):
+    for tag in re.findall(r"<link\b[^>]*>", html, re.I):
         attrs = dict((key.casefold(), value) for key, value in re.findall(
-            r"""([a-zA-Z_:][-a-zA-Z0-9_:]*)\\s*=\\s*["']([^"']*)["']""", tag
+            r"""([a-zA-Z_:][-a-zA-Z0-9_:]*)\s*=\s*["']([^"']*)["']""", tag
         ))
         if "canonical" in str(attrs.get("rel", "")).casefold().split() and attrs.get("href"):
             candidates.append(attrs["href"])
-    for tag in re.findall(r"<meta\\b[^>]*>", html, re.I):
+    for tag in re.findall(r"<meta\b[^>]*>", html, re.I):
         attrs = dict((key.casefold(), value) for key, value in re.findall(
-            r"""([a-zA-Z_:][-a-zA-Z0-9_:]*)\\s*=\\s*["']([^"']*)["']""", tag
+            r"""([a-zA-Z_:][-a-zA-Z0-9_:]*)\s*=\s*["']([^"']*)["']""", tag
         ))
         if str(attrs.get("property", "")).casefold() == "og:url" and attrs.get("content"):
             candidates.append(attrs["content"])
