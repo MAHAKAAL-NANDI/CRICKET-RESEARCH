@@ -8,7 +8,7 @@ from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkP
 
 
 class CricbuzzPlayerHistoryTests(unittest.TestCase):
-    def test_batting_parser_keeps_only_pre_fixture_t20_formats(self):
+    def test_batting_parser_keeps_pre_fixture_cross_format_records(self):
         html = """
         <table><thead><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr></thead>
         <tbody>
@@ -16,11 +16,14 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         <tr><td>45(19)</td><td>NZ</td><td>T20I</td><td>Wellington</td><td>27 Oct 26</td><td>236.8</td><td>4</td><td>4</td></tr>
         <tr><td>20(22)</td><td>IND</td><td>ODI</td><td>Ahmedabad</td><td>19 Dec 26</td><td>90.9</td><td>0</td><td>1</td></tr>
         <tr><td>4(8)</td><td>NZ</td><td>T20I</td><td>Christchurch</td><td>24 Oct 26</td><td>50</td><td>0</td><td>0</td></tr>
+        <tr><td>12(18)</td><td>QLD</td><td>First Class</td><td>Sydney</td><td>03 Dec 26</td><td>66.7</td><td>1</td><td>0</td></tr>
+        <tr><td>7(9)</td><td>SA</td><td>List A</td><td>Adelaide</td><td>16 Nov 26</td><td>77.8</td><td>1</td><td>0</td></tr>
         </tbody></table>
         """
         rows = parse_rows(html, "batting", "2026-12-22")
-        self.assertEqual(len(rows), 2)
+        self.assertEqual(len(rows), 4)
         self.assertEqual(rows[0]["batting"]["runs"], 45)
+        self.assertEqual({r["format"] for r in rows}, {"T20I", "TEST", "ODI"})
         self.assertEqual(rows[0]["batting"]["balls"], 19)
         self.assertEqual(rows[0]["competition"], "India tour of New Zealand 2026")
 
