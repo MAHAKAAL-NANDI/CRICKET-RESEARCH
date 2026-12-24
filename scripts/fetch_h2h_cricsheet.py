@@ -36,14 +36,14 @@ def has_complete_h2h(data):
         return False
     seen = set()
     for row in rows[:5]:
-        sides = [norm(side) for side in re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)]
-        scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        sides = [norm(side) for side in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
+        scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
         match_id = str(row.get("match_id") or "").strip()
         source = str(row.get("source_url") or row.get("source") or "")
         if (
             len(sides) != 2 or set(sides) != expected
             or not row.get("date") or str(row.get("date")) >= target_date
-            or len(scores) != 2 or not all(re.match(r"^\\s*\\d+", part) for part in scores)
+            or len(scores) != 2 or not all(re.match(r"^\s*\d+", part) for part in scores)
             or not row.get("result") or not source.startswith("https://")
             or not match_id or match_id in seen
         ):
@@ -123,10 +123,10 @@ def main():
     })
     with urllib.request.urlopen(req, timeout=90) as response:
         raw = response.read()
-    if not raw.startswith(b"PK\\x03\\x04"):
+    if not raw.startswith(b"PK\x03\x04"):
         raise SystemExit("Cricsheet H2H response was not a ZIP archive.")
     count = collect_h2h(data, raw)
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Exact H2H: {count}/5 sourced scorecards.")
     if count < 5:
         print("H2H sample incomplete; strict report readiness remains blocked.")
