@@ -373,6 +373,18 @@ def main():
     # squad/news pages, it exposes the actual match participant roster after
     # the toss, including team IDs and the twelfth-man flag.
     try:
+        from bcci_scorecard_xi import discover_official_xi as discover_bcci_xi
+        bcci_xi = discover_bcci_xi(match, data)
+        if bcci_xi:
+            data["official_playing_xi"] = bcci_xi
+            data.pop("official_playing_xi_candidate", None)
+            DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+            print("BCCI official scorecard API confirmed both 11-player XIs for this exact fixture.")
+            return 0
+        print("BCCI scorecard API does not yet expose verified 11-player lists; checking other official sources.")
+    except Exception as exc:
+        print("BCCI official scorecard API XI discovery unavailable; continuing: " + str(exc), file=sys.stderr)
+    try:
         from cricket_australia_xi import discover_official_xi
         ca_xi = discover_official_xi(match)
         if ca_xi:
