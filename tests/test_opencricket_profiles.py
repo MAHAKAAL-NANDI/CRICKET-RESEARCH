@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -65,6 +66,43 @@ class OpenCricketProfileTests(unittest.TestCase):
 
     def test_search_rows_rejects_unexpected_shapes(self):
         self.assertEqual(MODULE.search_rows({"data": {"unexpected": []}}), [])
+
+    def test_profile_requests_are_capped_per_fixture_across_workflows(self):
+        india = [f"India Player {i}" for i in range(1, 12)]
+        sri_lanka = [f"Sri Lanka Player {i}" for i in range(1, 12)]
+        target = {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-24",
+                  "icc_match_url": "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"}
+        data = {
+            "target_match": target,
+            "teams": [
+                {"name": "India", "players": [{"name": name} for name in india]},
+                {"name": "Sri Lanka", "players": [{"name": name} for name in sri_lanka]},
+            ],
+            "official_playing_xi": {
+                "status": "confirmed",
+                "target_match_key": "India|Sri Lanka|2026-12-24",
+                "source": target["icc_match_url"],
+                "source_type": "official_live_scorecard",
+                "observed_at": datetime.now(timezone.utc).isoformat(),
+                "teams": {"India": india, "Sri Lanka": sri_lanka},
+            },
+            "opencricket_profile_batch": {
+                "target_match_key": "India|Sri Lanka|2026-12-24",
+                "player_names": ["India Player 1", "Sri Lanka Player 1", "India Player 2",
+                                 "Sri Lanka Player 2", "India Player 3"],
+                "requested_players": 5,
+                "request_count": 10,
+            },
+        }
+        calls = []
+        def forbidden_request(*args, **kwargs):
+            calls.append((args, kwargs))
+            raise AssertionError("The fixture profile allowance is already exhausted")
+        updated, errors = MODULE.collect(data, "secret-key", get=forbidden_request)
+        self.assertEqual(updated, 0)
+        self.assertTrue(any("five-player" in error for error in errors))
+        self.assertEqual(calls, [])
+        self.assertEqual(data["opencricket_profile_status"], "fixture_quota_capped")
 
     def test_profile_collection_is_deferred_until_official_xi_is_verified(self):
         data = {
