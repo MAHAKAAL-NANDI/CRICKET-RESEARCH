@@ -174,6 +174,30 @@ def set_confirmed_output(value):
         with open(output_path,"a",encoding="utf-8") as output:
             output.write("confirmed="+("true" if value else "false")+"\n")
 
+def store_unverified_candidate(data, selected, source_url, target_match_key, retrieval_provider):
+    """Persist third-party XI observations without promoting them to official XI."""
+    observed=datetime.now(timezone.utc).isoformat()
+    data["official_playing_xi_candidate"]={
+        "status":"candidate_unverified",
+        "target_match_key":target_match_key,
+        "source":source_url,
+        "announced_at":None,
+        "observed_at":observed,
+        "teams":selected,
+        "retrieval_provider":retrieval_provider,
+        "note":"Third-party Cricbuzz Playing XI observation; not accepted as first-party official confirmation."
+    }
+    data["official_playing_xi"]={
+        "status":"unconfirmed",
+        "target_match_key":target_match_key,
+        "source":None,
+        "announced_at":None,
+        "teams":{},
+        "note":"Waiting for an approved first-party board, ICC, or official-team XI source."
+    }
+    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    set_confirmed_output(False)
+
 def main():
     set_confirmed_output(False)
     data=json.loads(DATA.read_text(encoding="utf-8"))
@@ -216,18 +240,11 @@ def main():
             page=response.read().decode("utf-8","replace")
         selected,why=scorecard_xis(page,data,expected)
         if selected:
-            observed=datetime.now(timezone.utc).isoformat()
-            data["official_playing_xi"]={
-                "status":"confirmed","target_match_key":key,"source":scorecard_url,
-                "source_type":"live_scorecard","announced_at":None,"observed_at":observed,
-                "teams":selected,
-                "verification_method":"Fetched Cricbuzz match-squads page and extracted exactly 11 roster-matched player-profile links per team from its explicit Playing XI section.",
-                "retrieval_provider":"Cricbuzz live match-centre Playing XI panel"
-            }
-            data.pop("official_playing_xi_candidate",None)
-            DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-            set_confirmed_output(True)
-            print("Confirmed both 11-player XIs from the explicit Cricbuzz Playing XI panel; full squads will be trimmed.")
+            store_unverified_candidate(
+                data, selected, scorecard_url, key,
+                "Cricbuzz live match-centre Playing XI panel"
+            )
+            print("Cricbuzz displayed 11 players per team; stored as an unverified candidate only. Waiting for first-party XI confirmation; published squads remain unchanged.")
             return 0
         print("Cricbuzz page fetched but explicit XI panel was incomplete: "+why+"; trying match-centre JSON.")
     except Exception as exc:
