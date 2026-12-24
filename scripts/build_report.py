@@ -312,26 +312,64 @@ def main():
         c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
         c.fill = PatternFill("solid", fgColor=NAVY)
         row += 1
-        stats_rows = [
-            ("ILT20 all-time matches", ground_stats.get("ilt20_all_time", {}).get("matches")),
-            ("ILT20 all-time average 1st innings", ground_stats.get("ilt20_all_time", {}).get("average_first_innings")),
-            ("ILT20 all-time average 2nd innings", ground_stats.get("ilt20_all_time", {}).get("average_second_innings")),
-            ("ILT20 2026 matches", ground_stats.get("ilt20_2026", {}).get("matches")),
-            ("ILT20 2026 average 1st innings", ground_stats.get("ilt20_2026", {}).get("average_first_innings")),
-            ("ILT20 2026 average 2nd innings", ground_stats.get("ilt20_2026", {}).get("average_second_innings")),
-            ("ILT20 2026 chasing wins", ground_stats.get("ilt20_2026", {}).get("chasing_wins")),
-            ("ILT20 2026 chase win rate", ground_stats.get("chasing_win_rate_ilt20_2026")),
-            ("Wicket share — pace", ground_stats.get("pace_wicket_share")),
-            ("Wicket share — spin", ground_stats.get("spin_wicket_share")),
-            ("Average powerplay runs", ground_stats.get("t20_phase_average_runs", {}).get("powerplay")),
-            ("Average middle-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("middle")),
-            ("Average death-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("death")),
-        ]
+        if ground_stats.get("sample_size") is not None:
+            stats_rows = [
+                ("Sample size", ground_stats.get("sample_size")),
+                ("Average 1st innings", ground_stats.get("average_first_innings")),
+                ("Average 2nd innings", ground_stats.get("average_second_innings")),
+                ("Highest innings", ground_stats.get("highest_innings")),
+                ("Lowest completed innings", ground_stats.get("lowest_completed_innings")),
+                ("Highest successful chase", ground_stats.get("highest_successful_chase")),
+                ("Lowest successful defence", ground_stats.get("lowest_successful_defence")),
+                ("Sample note", ground_stats.get("note")),
+            ]
+        else:
+            stats_rows = [
+                ("ILT20 all-time matches", ground_stats.get("ilt20_all_time", {}).get("matches")),
+                ("ILT20 all-time average 1st innings", ground_stats.get("ilt20_all_time", {}).get("average_first_innings")),
+                ("ILT20 all-time average 2nd innings", ground_stats.get("ilt20_all_time", {}).get("average_second_innings")),
+                ("ILT20 2026 matches", ground_stats.get("ilt20_2026", {}).get("matches")),
+                ("ILT20 2026 average 1st innings", ground_stats.get("ilt20_2026", {}).get("average_first_innings")),
+                ("ILT20 2026 average 2nd innings", ground_stats.get("ilt20_2026", {}).get("average_second_innings")),
+                ("ILT20 2026 chasing wins", ground_stats.get("ilt20_2026", {}).get("chasing_wins")),
+                ("ILT20 2026 chase win rate", ground_stats.get("chasing_win_rate_ilt20_2026")),
+                ("Wicket share — pace", ground_stats.get("pace_wicket_share")),
+                ("Wicket share — spin", ground_stats.get("spin_wicket_share")),
+                ("Average powerplay runs", ground_stats.get("t20_phase_average_runs", {}).get("powerplay")),
+                ("Average middle-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("middle")),
+                ("Average death-overs runs", ground_stats.get("t20_phase_average_runs", {}).get("death")),
+            ]
         for label, value in stats_rows:
             ws.cell(row, 1, label)
             ws.cell(row, 2, clean(value))
             row += 1
         style_range(ws, row - len(stats_rows), row - 1, 1, 2)
+        row += 1
+
+    # Keep the dedicated five-match same-ground panel separate from the last-ten
+    # venue sample; these are different sections in the required report layout.
+    same_ground = data.get("same_ground_last_5") or {}
+    same_ground_rows = same_ground.get("matches") or []
+    if same_ground_rows:
+        add_same_title = f"SAME GROUND — LAST 5 MATCHES | {clean(match.get('venue'))}"
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=8)
+        c = ws.cell(row, 1, add_same_title)
+        c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
+        c.fill = PatternFill("solid", fgColor=NAVY)
+        row += 1
+        same_headers = ["No.", "Date", "Teams", "Score", "Competition", "Result", "Format", "Source"]
+        for j, h in enumerate(same_headers, 1):
+            ws.cell(row, j, h)
+        style_range(ws, row, row, 1, len(same_headers), header_rows=(row,))
+        same_header_row = row
+        for i, item in enumerate(same_ground_rows[:5], 1):
+            row += 1
+            vals = [i, item.get("date"), item.get("teams"), item.get("score"),
+                    item.get("competition"), item.get("result"), item.get("format"), item.get("source")]
+            for j, value in enumerate(vals, 1):
+                ws.cell(row, j, clean(value))
+        if row > same_header_row:
+            style_range(ws, same_header_row + 1, row, 1, len(same_headers))
         row += 1
 
     # Recent team form and head-to-head results, with source URLs.
