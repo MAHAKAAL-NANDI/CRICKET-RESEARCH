@@ -74,6 +74,10 @@ class MatchSlotTests(unittest.TestCase):
         self.assertIn('report_stage = os.environ.get("REPORT_STAGE", "")', text)
         receipt = text.split("- name: Record confirmed Telegram report delivery")[1]
         self.assertIn("steps.readiness.outputs.ready == 'true'", receipt.splitlines()[1])
+        preview = (ROOT / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
+        self.assertIn("Squad-preview Telegram delivery is disabled.", preview)
+        self.assertNotIn("api.telegram.org", preview)
+        self.assertNotIn("sendPhoto", preview)
 
 
 if __name__ == "__main__":
