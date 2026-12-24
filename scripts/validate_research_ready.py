@@ -16,6 +16,16 @@ def secure_source(record):
     return isinstance(source,str) and source.startswith("https://")
 
 
+def fixture_gender(match):
+    explicit=str(match.get("gender") or "").strip().casefold()
+    if explicit in {"female","women","woman"}: return "female"
+    if explicit in {"male","men","man"}: return "male"
+    labels=" ".join(str(match.get(k) or "") for k in ("team_1","team_2","competition")).casefold()
+    if any(token in labels for token in ("women","woman","female")): return "female"
+    if any(re.search(r"(?:^|\\s)w(?:$|\\s)",str(match.get(k) or ""),re.I) for k in ("team_1","team_2")): return "female"
+    return "male"
+
+
 def venue_match_key(record):
     """Stable fixture key across provider labels, IDs, and innings order."""
     date=str(record.get("date") or "")
@@ -65,7 +75,7 @@ def main():
     if len(target_sides)!=2 or not target_date:
         raise SystemExit("Report blocked: target fixture identity/date is incomplete.")
     target_format=str(target_match.get("format") or "T20").upper()
-    target_gender="female" if "women" in str(target_match.get("team_1") or "").casefold() else "male"
+    target_gender=fixture_gender(target_match)
     accepted_formats={"ODI","ODM","T20","T20I","TEST","WODI","WTEST"} if target_gender=="female" else {"ODI","ODM","T20","T20I","TEST"}
     target_format_aliases={"ODI","ODM","WODI"} if target_format in {"ODI","ODM","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
     xi=data.get("official_playing_xi") or {}
