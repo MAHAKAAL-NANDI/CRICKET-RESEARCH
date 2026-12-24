@@ -174,9 +174,11 @@ def main():
     key = "|".join(expected + [target_date])
     try:
         time_text = str(match.get("time") or "").strip().split()[0]
-        datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        kickoff = datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
     except (ValueError, IndexError):
         raise SystemExit("Squad preview blocked: fixture date/time cannot be verified.")
+    if datetime.now(ZoneInfo("Asia/Kolkata")) >= kickoff:
+        raise SystemExit("Squad preview blocked: pre-toss squad reports are allowed only before scheduled match start; use the verified-XI/live refresh path.")
     if not all(expected) or expected[0].casefold() == expected[1].casefold() or not target_date:
         raise SystemExit("Squad preview blocked: target fixture identity is incomplete.")
 
