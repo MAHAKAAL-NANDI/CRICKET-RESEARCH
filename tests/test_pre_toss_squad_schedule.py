@@ -8,19 +8,26 @@ class PreTossSquadScheduleTests(unittest.TestCase):
     def test_official_xi_watcher_schedules_pre_toss_preview(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 * * * *"', workflow)
-        self.assertIn('pre_match: ${{ steps.window.outputs.pre_match }}', workflow)
-        self.assertIn('pre_match=now < kickoff and now.minute % 15 == 0', workflow)
-        self.assertIn('active=now <= kickoff+timedelta(hours=5)', workflow)
-        preview = workflow.split("  preview:", 1)[1].split("  deliver:", 1)[0]
-        self.assertIn("needs.poll.outputs.pre_match == 'true'", preview)
-        self.assertIn("needs.poll.outputs.confirmed != 'true'", preview)
-        self.assertIn("uses: ./.github/workflows/build-report.yml", preview)
+        self.assertIn('out.write("pre_match="', workflow)
+        self.assertIn('pre_match=watch_start <= now < kickoff and now.minute % 15 == 0', workflow)
+        self.assertIn('active=watch_start <= now <= kickoff+timedelta(hours=5)', workflow)
+        self.assertIn("steps.window.outputs.pre_match == 'true'", workflow)
+        self.assertIn("steps.verify.outputs.confirmed != 'true'", workflow)
+        preview = workflow.split("      - name: Dispatch complete squad preview for this fixture", 1)[1]
+        self.assertIn("gh workflow run build-report.yml", preview)
+        self.assertIn('live_refresh=false', preview)
 
-    def test_final_xi_delivery_remains_separate_and_requires_verified_xi(self):
+    def test_final_xi_delivery_requires_verified_xi(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
-        deliver = workflow.split("  deliver:", 1)[1]
-        self.assertIn("needs.poll.outputs.confirmed == 'true'", deliver)
-        self.assertIn("uses: ./.github/workflows/build-report.yml", deliver)
+        final_dispatch = workflow.split("      - name: Dispatch final XI report build for this fixture", 1)[1]
+        self.assertIn("steps.verify.outputs.confirmed == 'true'", final_dispatch)
+        self.assertIn("gh workflow run build-report.yml", final_dispatch)
+        self.assertIn('live_refresh=false', final_dispatch)
+
+    def test_watch_activation_is_one_hour_before_kickoff(self):
+        workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
+        self.assertIn("watch_start=kickoff-timedelta(hours=1)", workflow)
+        self.assertIn('time_text.replace(" IST","").replace(" UTC","")', workflow)
 
 
 if __name__ == "__main__":
