@@ -10,6 +10,7 @@ on:
       - scripts/validate_squad_preview.py
       - scripts/verify_official_board_xi.py
       - scripts/cricket_australia_xi.py
+      - scripts/poll_official_xi.py
       - tests/test_cricket_australia_xi.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
@@ -71,9 +72,9 @@ jobs:
           if ! python scripts/fetch_match_squads.py; then
             echo "::warning::Published squad collector failed; keeping the fixture squads."
           fi
-      - name: Verify official playing XI sources (pending is allowed for squad preview)
+      - name: Poll official playing XI after toss (up to five minutes for Big Bash)
         continue-on-error: true
-        run: python scripts/verify_official_board_xi.py
+        run: python scripts/poll_official_xi.py --timeout-seconds 300 --interval-seconds 30
       - name: Collect Cricsheet player, H2H, venue and same-ground research
         env:
           FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
