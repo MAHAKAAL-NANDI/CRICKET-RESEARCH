@@ -37,6 +37,14 @@ def main():
                 role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
     old_match=data.get("target_match") or {}
     old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date")); same_fixture=(old_key==key)
+    fixture_xi=fixture.get("official_playing_xi") or {}
+    if fixture_xi.get("target_match_key")==key:
+        data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
+            "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
+            "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
+            "bcci_match_id":str(target.get("bcci_match_id") or ""), "sources":list(dict.fromkeys([source]+list(team_sources.values())))}
+        data["official_playing_xi"]=fixture_xi
+        same_fixture=True
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
