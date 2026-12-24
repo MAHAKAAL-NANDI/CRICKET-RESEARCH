@@ -102,7 +102,12 @@ def main():
                 if old.get("history_status") == "pending_official_xi":
                     for field in ("history_status", "history_checked_at", "history_sources_checked", "history_verified_records"):
                         old.pop(field, None)
-            elif not old.get("recent_matches") and not old.get("history_status"):
+            elif not old.get("history_status"):
+                # Unlabelled historical rows are not safe to present as verified.
+                # The preview explicitly defers player-history collection until XI.
+                old["recent_matches"] = []
+                old["batting"] = {}
+                old["bowling"] = {}
                 old["history_status"] = "pending_official_xi"
                 old["history_checked_at"] = checked
                 old["history_sources_checked"] = ["Deferred until official XI is confirmed"]
