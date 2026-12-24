@@ -14,6 +14,7 @@ class CricketAustraliaOfficialXITests(unittest.TestCase):
         self.fixture = {
             "id": 40728,
             "startDateTime": "2026-12-24T08:15:00Z",
+            "tossResult": "Melbourne Renegades won the toss and elected to field.",
             "homeTeam": {"id": 105, "name": "Melbourne Renegades Men"},
             "awayTeam": {"id": 110, "name": "Hobart Hurricanes Men"},
         }
