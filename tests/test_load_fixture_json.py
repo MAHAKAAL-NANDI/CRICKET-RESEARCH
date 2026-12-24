@@ -60,6 +60,23 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertFalse(players["Team A"]["A3"]["role_verified"])
             self.assertTrue(players["Team A"]["A0"]["role_verified"])
 
+    def test_fixture_bound_official_xi_is_imported_and_squad_extras_trimmed(self):
+        fixture=self.fixture()
+        fixture["official_playing_xi"]={
+            "status":"confirmed","target_match_key":"Team A|Team B|2099-12-20",
+            "source":"https://www.bcci.tv/matches/example/scorecard",
+            "source_type":"official_live_scorecard","announced_at":None,
+            "observed_at":"2026-12-24T08:00:00+00:00",
+            "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]},
+            "verification_method":"Official board scorecard lists both XIs."
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,{})
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["official_playing_xi"]["status"],"confirmed")
+            self.assertEqual(loaded["official_playing_xi"]["teams"],fixture["official_playing_xi"]["teams"])
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[11,11])
+            self.assertEqual({team["name"]: [p["name"] for p in team["players"]] for team in loaded["teams"]},fixture["official_playing_xi"]["teams"])
     def test_new_fixture_clears_collector_cache_and_old_research(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture(); fixture["target_match"]["date"]="2099-12-21"; fixture["squad_source"]="https://board.example/new-match"
