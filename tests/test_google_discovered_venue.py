@@ -10,6 +10,12 @@ SPEC.loader.exec_module(google_venue)
 
 
 class GoogleDiscoveredVenueTests(unittest.TestCase):
+    def test_barabati_stadium_resolves_to_known_exact_ground_records(self):
+        self.assertEqual(
+            google_venue.venue_slug("Barabati Stadium, Cuttack, India"),
+            "ind-barabati-stadium-cuttack",
+        )
+
     def test_google_url_rejects_non_primecaptain_and_extracts_redirect(self):
         self.assertEqual(google_venue.clean_google_url("https://example.com/x"), "")
         self.assertEqual(google_venue.clean_google_url("https://www.cricinfo.com/records/ground/team-match-results/foo"), "https://www.cricinfo.com/records/ground/team-match-results/foo")
