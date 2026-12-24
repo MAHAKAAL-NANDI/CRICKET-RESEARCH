@@ -1,13 +1,21 @@
 name: Cricbuzz Live Dismissal Monitor
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
+  workflow_call:
+    inputs:
+      slot:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
+      slot:
+        description: "Match slot: 1 or 2"
+        required: false
+        type: string
+        default: "1"
       match_id:
-        description: "Cricbuzz match ID (digits from the match URL)"
-        required: true
+        description: "Optional Cricbuzz match ID override"
+        required: false
         type: string
 
 permissions:
@@ -15,8 +23,11 @@ permissions:
   actions: write
 
 concurrency:
-  group: nandi-cricket-dismissal-monitor
+  group: nandi-cricket-dismissal-monitor-${{ inputs.slot || '1' }}
   cancel-in-progress: false
+
+env:
+  MATCH_SLOT: ${{ inputs.slot || '1' }}
 
 jobs:
   poll-dismissals:
@@ -46,12 +57,23 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Stage this match slot
+        id: slot
+        run: python3 scripts/match_slot.py stage
+      - name: Load active fixture into research state
+        if: steps.slot.outputs.active == 'true'
+        run: python scripts/load_fixture_json.py
       - name: Resolve match ID
         id: match
         env:
-          INPUT_MATCH_ID: ${{ github.event.inputs.match_id }}
-          CONFIGURED_MATCH_ID: ${{ vars.CRICBUZZ_MATCH_ID }}
+          SLOT_ACTIVE: ${{ steps.slot.outputs.active }}
+          INPUT_MATCH_ID: ${{ inputs.match_id || github.event.inputs.match_id }}
+          CONFIGURED_MATCH_ID: ${{ (inputs.slot || '1') == '1' && vars.CRICBUZZ_MATCH_ID || '' }}
         run: |
+          if [ "$SLOT_ACTIVE" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           MATCH_ID="${INPUT_MATCH_ID:-$CONFIGURED_MATCH_ID}"
           if [ -z "$MATCH_ID" ]; then
             MATCH_ID="$(python -c 'import json; print(json.load(open("data/research.json")).get("target_match", {}).get("cricbuzz_match_id", ""))')"
@@ -93,9 +115,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          rm -f data/fixture.json output/research.json output/source_hub.json \
+          rm -f output/research.json output/source_hub.json \
             output/cricket_match_analysis.png output/cricket_research_report.xlsx
-          for artifact_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq '.artifacts[] | select(.name == "cricket-match-analysis-image" or .name == "cricket-research-a3-landscape-excel" or .name == "nandi-live-cricket-comparison") | .id'); do
+          for artifact_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq ".artifacts[] | select(.name == \"cricket-match-analysis-image-$MATCH_SLOT\" or .name == \"cricket-research-a3-landscape-excel-$MATCH_SLOT\" or .name == \"nandi-live-cricket-comparison-$MATCH_SLOT\") | .id"); do
             gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
           done
       - name: Check whether a complete official-XI report is ready
@@ -113,19 +135,14 @@ jobs:
         run: python scripts/build_report.py
       - name: Commit confirmed dismissal state and completion cleanup
         if: steps.match.outputs.skip != 'true'
-        run: |
-          if ! git diff --quiet -- data/research.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -u
-            git commit -m "Update official XI and live dismissal state"
-            git push origin HEAD:refs/heads/main
-          fi
+        env:
+          MATCH_CLEANED: ${{ steps.cleanup.outputs.cleaned }}
+        run: python scripts/persist_research_data.py
       - name: Upload current comparison workbook
         if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true' && steps.readiness.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: nandi-live-cricket-comparison
+          name: nandi-live-cricket-comparison-${{ env.MATCH_SLOT }}
           path: output/cricket_research_report.xlsx
           if-no-files-found: error
           retention-days: 7
@@ -133,7 +150,8 @@ jobs:
   refresh-existing-telegram-page:
     needs: poll-dismissals
     if: needs.poll-dismissals.outputs.cleaned != 'true' && (needs.poll-dismissals.outputs.snapshot_changed == 'true' || github.event_name == 'push')
-    uses: MAHAKAAL-NANDI/CRICKET-RESEARCH/.github/workflows/build-report.yml@main
+    uses: ./.github/workflows/build-report.yml
     with:
       live_refresh: true
+      slot: ${{ inputs.slot || '1' }}
     secrets: inherit
