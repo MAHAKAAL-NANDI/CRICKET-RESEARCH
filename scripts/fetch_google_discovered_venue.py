@@ -253,8 +253,8 @@ def main():
     unique = {}
     for item in merged:
         date = str(item.get("date") or "")
-        teams = frozenset(x.strip().casefold() for x in re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), flags=re.I))
-        scores = tuple(sorted(re.findall(r"^\\s*(\\d+)", part)[0] for part in re.split(r"\\s+vs\\s+", str(item.get("score") or ""), flags=re.I) if re.match(r"^\\s*\\d+", part)))
+        teams = frozenset(x.strip().casefold() for x in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
+        scores = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in re.split(r"\s+vs\s+", str(item.get("score") or ""), flags=re.I) if re.match(r"^\s*\d+", part)))
         source = item.get("source_url") or item.get("source")
         if not date or date >= target_date or len(teams) != 2 or len(scores) != 2 or not valid_source(source):
             continue
@@ -276,7 +276,7 @@ def main():
     } | {
         str(row.get("source_url") or "") for row in fresh if row.get("source_url")
     })
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Verified all-format exact-ground sample: {len(ordered)}/10.")
     if failures:
         print("Venue source warnings: " + "; ".join(failures), file=sys.stderr)
