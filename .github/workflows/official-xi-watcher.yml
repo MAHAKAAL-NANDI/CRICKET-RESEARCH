@@ -24,6 +24,8 @@ jobs:
     outputs:
       confirmed: ${{ steps.verify.outputs.confirmed }}
       slot: ${{ steps.slot.outputs.value }}
+      active: ${{ steps.stage.outputs.active }}
+      pre_match: ${{ steps.window.outputs.pre_match }}
     steps:
       - name: Select active match slot
         id: slot
@@ -64,11 +66,14 @@ jobs:
               kickoff=datetime.strptime(str(match.get("date"))+" "+str(match.get("time","").split()[0]),"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               now=datetime.now(ZoneInfo("Asia/Kolkata"))
               active=kickoff-timedelta(hours=6) <= now <= kickoff+timedelta(hours=5)
+              pre_match=kickoff-timedelta(hours=6) <= now < kickoff
           except Exception:
               active=False
-          print("XI watch window active="+str(active))
+              pre_match=False
+          print("XI watch window active="+str(active)+"; pre-match preview window active="+str(pre_match))
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("active="+("true" if active else "false")+"\n")
+              out.write("pre_match="+("true" if pre_match else "false")+"\n")
           PY
       - name: Verify exact-fixture XI from ICC or official board
         id: verify
@@ -101,6 +106,16 @@ jobs:
             git commit -m "Persist verified official playing XI [skip ci]"
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
+
+  preview:
+    needs: poll
+    if: needs.poll.outputs.active == 'true' && needs.poll.outputs.pre_match == 'true' && needs.poll.outputs.confirmed != 'true'
+    uses: ./.github/workflows/build-report.yml
+    with:
+      slot: ${{ needs.poll.outputs.slot }}
+      live_refresh: false
+      source_ref: ${{ github.ref_name }}
+    secrets: inherit
 
   deliver:
     needs: poll
