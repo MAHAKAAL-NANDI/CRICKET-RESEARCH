@@ -576,7 +576,7 @@ def main():
 
     players_to_resolve = official_xi_players(data, xi_verified)
     if not xi_verified:
-        print("Official XI pending; player-history collection is deferred. Published squads remain intact without player-history rows. " + xi_reason)
+        print("Official XI pending; collecting histories for every published squad member before the toss. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -591,7 +591,7 @@ def main():
         if xi_verified:
             print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
         else:
-            print("No verified official XI members yet; player histories are deferred while shared H2H and venue panels refresh.")
+            print("No incomplete published-squad player histories remain; shared H2H and venue panels will still refresh.")
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
