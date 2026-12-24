@@ -65,7 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ inputs.source_ref || github.ref_name }}
       - name: Stage this match slot
         run: python3 scripts/match_slot.py stage
       - name: Verify selected match slot and print fixture identity
