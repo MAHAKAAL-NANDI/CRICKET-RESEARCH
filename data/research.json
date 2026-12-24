@@ -37,7 +37,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
-    "checked_at": "2026-12-24T09:52:41.939666+00:00",
+    "checked_at": "2026-12-24T10:01:11.516391+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "teams": [
@@ -52,11 +52,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "opencricket_profile": {
@@ -270,8 +269,7 @@
             "source_note": "2 of 202 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:12:14.548528+00:00"
           },
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Vaibhav Sooryavanshi",
@@ -281,15 +279,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Tilak Varma",
@@ -299,11 +295,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "opencricket_profile": {
@@ -601,8 +596,7 @@
             "source_note": "6 of 174 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:12:35.501546+00:00"
           },
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Shreyas Iyer",
@@ -612,15 +606,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Axar Patel",
@@ -630,15 +622,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Shahbaz Ahmed",
@@ -648,11 +638,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "opencricket_profile": {
@@ -950,8 +939,7 @@
             "source_note": "6 of 103 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:13:05.244655+00:00"
           },
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Naman Dhir",
@@ -961,11 +949,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "opencricket_profile": {
@@ -1253,8 +1240,7 @@
             "source_note": "6 of 70 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:13:19.209649+00:00"
           },
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Shivam Dube",
@@ -1264,15 +1250,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Ishan Kishan",
@@ -1282,11 +1266,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "opencricket_profile": {
@@ -1574,8 +1557,7 @@
             "source_note": "6 of 266 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:13:41.056881+00:00"
           },
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Prabhsimran Singh",
@@ -1585,15 +1567,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Varun Chakaravarthy",
@@ -1603,15 +1583,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Arshdeep Singh",
@@ -1621,11 +1599,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "opencricket_profile": {
@@ -1881,8 +1858,7 @@
             "source_note": "3 of 240 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:14:09.856949+00:00"
           },
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Prince Yadav",
@@ -1892,15 +1868,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Mohammed Siraj",
@@ -1910,15 +1884,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Gurnoor Brar",
@@ -1928,11 +1900,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "opencricket_profile": {
@@ -2266,12 +2237,11 @@
             "source_note": "6 of 20 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:14:37.689408+00:00"
           },
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         }
       ],
       "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-24T09:52:41.939666+00:00"
+      "squad_checked_at": "2026-12-24T10:01:11.516391+00:00"
     },
     {
       "name": "Sri Lanka",
@@ -2284,15 +2254,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Pathum Nissanka",
@@ -2302,15 +2270,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Lahiru Udara",
@@ -2320,15 +2286,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Sineth Jayawardena",
@@ -2338,11 +2302,10 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
           "history_target_records": 10,
@@ -2593,8 +2556,7 @@
             "source_licence": "ODC-By 1.0",
             "source_note": "4 of 52 matches come from ESPN; the rest from Cricsheet (ODC-By 1.0).",
             "checked_at": "2026-12-24T09:21:41.230068+00:00"
-          },
-          "history_verified_records": 0
+          }
         },
         {
           "name": "Kamindu Mendis",
@@ -2604,15 +2566,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Chamindu Wickramasinghe",
@@ -2622,15 +2582,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Dasun Shanaka",
@@ -2884,15 +2842,13 @@
             }
           ],
           "history_required_records": 10,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 9,
-          "history_target_records": 10,
-          "history_verified_records": 9
+          "history_target_records": 10
         },
         {
           "name": "Janith Liyanage",
@@ -2902,15 +2858,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Vijayakanth Viyaskanth",
@@ -2920,15 +2874,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Tharindu Rathnayake",
@@ -2938,15 +2890,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Maheesh Theekshana",
@@ -2956,15 +2906,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Dushmantha Chameera",
@@ -2974,15 +2922,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Binura Fernando",
@@ -3067,15 +3013,13 @@
             }
           ],
           "history_required_records": 10,
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 3,
-          "history_target_records": 10,
-          "history_verified_records": 3
+          "history_target_records": 10
         },
         {
           "name": "Nuwan Thushara",
@@ -3085,15 +3029,13 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         },
         {
           "name": "Eshan Malinga",
@@ -3103,19 +3045,17 @@
           "bowling": {},
           "recent_matches": [],
           "history_required_records": 10,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-24T09:17:09.652882+00:00",
+          "history_status": "pending_official_xi",
+          "history_checked_at": "2026-12-24T10:01:11.516391+00:00",
           "history_sources_checked": [
-            "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Deferred until official XI is confirmed"
           ],
           "history_deferred_record_count": 0,
-          "history_target_records": 10,
-          "history_verified_records": 0
+          "history_target_records": 10
         }
       ],
       "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
-      "squad_checked_at": "2026-12-24T09:52:41.939666+00:00"
+      "squad_checked_at": "2026-12-24T10:01:11.516391+00:00"
     }
   ],
   "published_squads": {
@@ -3126,7 +3066,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
-    "checked_at": "2026-12-24T09:52:41.939666+00:00",
+    "checked_at": "2026-12-24T10:01:11.516391+00:00",
     "teams": {
       "India": [
         "Abhishek Sharma",
@@ -3425,20 +3365,11 @@
   "cricsheet_history_target_key": "India|Sri Lanka|2026-12-24",
   "cricsheet_archives_checked": 1,
   "cricsheet_history_xi_verified": false,
-  "opencricket_profile_status": "partial",
+  "opencricket_profile_status": "deferred_until_official_xi",
   "opencricket_profiles_updated": 0,
   "opencricket_profiles_checked_at": "2026-12-24T09:55:43.879627+00:00",
   "opencricket_profile_errors": [
-    "Vaibhav Sooryavanshi: no unique exact-name player match",
-    "Shreyas Iyer: profile response did not match requested player",
-    "Axar Patel: profile response did not match requested player",
-    "Shivam Dube: profile response did not match requested player",
-    "Prabhsimran Singh: profile response did not match requested player",
-    "Varun Chakaravarthy: no unique exact-name player match",
-    "Prince Yadav: no unique exact-name player match",
-    "Mohammed Siraj: no unique exact-name player match",
-    "Kusal Mendis: profile response did not match requested player",
-    "Pathum Nissanka: profile response did not match requested player"
+    "Deferred until official XI is verified: XI status is not confirmed."
   ],
   "team_last_5": {
     "India": [
@@ -3588,18 +3519,18 @@
   "bigballsdata_player_history_matches_checked": 0,
   "bigballsdata_player_history_version": 1,
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-24T09:56:34.152136+00:00",
+  "fenstats_venue_checked_at": "2026-12-24T10:01:16.548780+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
-  "google_discovered_venue_checked_at": "2026-12-24T09:56:34.403443+00:00",
+  "google_discovered_venue_checked_at": "2026-12-24T10:01:16.795110+00:00",
   "google_discovered_venue_status": "success",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-24T09:56:36.952948+00:00",
+  "official_league_sources_checked_at": "2026-12-24T10:01:19.553911+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-24",
-    "refreshed_at": "2026-12-24T09:56:41.780970+00:00"
+    "refreshed_at": "2026-12-24T10:01:24.818493+00:00"
   },
   "squad_preview_delivery": {
     "target_match_key": "India|Sri Lanka|2026-12-24",
