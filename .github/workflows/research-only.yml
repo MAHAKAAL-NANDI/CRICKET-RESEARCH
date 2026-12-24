@@ -23,6 +23,7 @@ on:
       - scripts/load_fixture_json.py
       - scripts/validate_research_ready.py
       - tests/test_player_history_readiness.py
+      - tests/test_player_history_coverage.py
       - tests/test_load_fixture_json.py
       - tests/test_fenstats_venue.py
       - scripts/calculate_venue_sample_stats.py
