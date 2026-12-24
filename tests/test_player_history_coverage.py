@@ -16,8 +16,13 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         ok, reason=validate_player_history_coverage(self.player(5))
         self.assertTrue(ok, reason)
 
-    def test_accepts_zero_records_only_after_sources_were_checked(self):
+    def test_rejects_zero_records_even_after_sources_were_checked(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_verified_records_in_checked_sources"))
+        self.assertFalse(ok)
+        self.assertIn("no verified player-history records", reason)
+
+    def test_accepts_explicitly_confirmed_no_prior_appearances(self):
+        ok, reason=validate_player_history_coverage(self.player(0,"no_prior_appearances_confirmed"))
         self.assertTrue(ok, reason)
 
     def test_rejects_partial_history_without_source_check(self):
