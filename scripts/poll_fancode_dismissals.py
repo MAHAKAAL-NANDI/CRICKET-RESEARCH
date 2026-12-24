@@ -133,6 +133,7 @@ def main():
     current = sorted(normalize(name) for name in research.get("live_state", {}).get("dismissed_players", []))
     changed = previous != current
     if changed:
+        research["live_state"]["cricbuzz_match_id"] = str((research.get("target_match") or {}).get("cricbuzz_match_id") or "")
         research["live_state"]["provider_checked_at"] = datetime.now(timezone.utc).isoformat()
         RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
