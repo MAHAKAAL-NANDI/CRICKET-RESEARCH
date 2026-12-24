@@ -28,6 +28,7 @@ on:
       - tests/test_fenstats_venue.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
+      - tests/test_match_slots.py
       - data/fixture.json
   workflow_dispatch:
     inputs:
