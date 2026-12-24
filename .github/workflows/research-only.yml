@@ -1,4 +1,5 @@
 name: Research Only - Full Cricket Data Validation
+# Delivery policy: Telegram requires final official-XI readiness; squad previews stay internal.
 
 on:
   push:
