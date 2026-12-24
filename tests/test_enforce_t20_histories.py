@@ -34,17 +34,14 @@ class T20HistoryGenderTests(unittest.TestCase):
         self.assertEqual(target_gender(data["target_match"]), "female")
         self.assertEqual(len(data["teams"][0]["players"][0]["recent_matches"]), 10)
 
-    def test_pending_xi_clears_squad_histories(self):
+    def test_pending_xi_preserves_squad_histories_for_pre_toss_research(self):
         player = self.player("Squad Player", "male")
         data = {"target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-26", "format": "T20I"},
                 "official_playing_xi": {"status": "pending"},
                 "teams": [{"name": "India", "players": [player]}, {"name": "Sri Lanka", "players": []}]}
         normalize_histories(data)
-        self.assertEqual(player["recent_matches"], [])
-        self.assertEqual(player["history_status"], "pending_official_xi")
-        self.assertEqual(player["history_required_records"], 10)
-        self.assertEqual(player["history_verified_records"], 0)
-        self.assertEqual(player["history_sources_checked"], ["Deferred until official XI is confirmed"])
+        self.assertEqual(len(player["recent_matches"]), 10)
+        self.assertNotEqual(player.get("history_status"), "pending_official_xi")
 
     def test_non_xi_squad_member_history_is_cleared(self):
         xi_player = self.player("Confirmed Player", "male")
@@ -56,13 +53,13 @@ class T20HistoryGenderTests(unittest.TestCase):
         self.assertEqual(len(xi_player["recent_matches"]), 10)
         self.assertEqual(reserve["recent_matches"], [])
 
-    def test_pending_xi_clears_histories_for_non_t20_format_too(self):
+    def test_pending_xi_preserves_histories_for_non_t20_format_too(self):
         player = self.player("Squad Player", "male")
         data = {"target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-26", "format": "ODI"},
                 "official_playing_xi": {"status": "pending"},
                 "teams": [{"name": "India", "players": [player]}, {"name": "Sri Lanka", "players": []}]}
         normalize_histories(data)
-        self.assertEqual(player["recent_matches"], [])
+        self.assertEqual(len(player["recent_matches"]), 12)
 
     def test_explicit_fixture_gender_overrides_names(self):
         self.assertEqual(target_gender({"team_1": "India", "team_2": "Sri Lanka", "gender": "female"}), "female")
