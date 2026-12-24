@@ -1,5 +1,6 @@
 import unittest
-from scripts.cricket_australia_xi import extract_official_xi
+from unittest.mock import patch
+from scripts.cricket_australia_xi import extract_official_xi, discover_official_xi
 
 
 class CricketAustraliaOfficialXITests(unittest.TestCase):
@@ -54,6 +55,27 @@ class CricketAustraliaOfficialXITests(unittest.TestCase):
             "id": 999999, "teamId": 105, "displayName": "Twelfth Man", "isTwelthMan": True
         }]}
         self.assertIsNotNone(extract_official_xi(card, self.target, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728"))
+
+
+    @patch("scripts.cricket_australia_xi.get_json")
+    def test_discovers_exact_fixture_from_official_fixture_feed(self, mocked_get):
+        feed = {"fixtures": [{
+            "id": 40728,
+            "startDateTime": "2026-12-24T08:15:00Z",
+            "gameType": "T20 Domestic",
+            "isWomensMatch": False,
+            "tour": {"name": "KFC Big Bash League"},
+        }]}
+        scorecard = {"fixture": self.fixture, "players": self.players}
+        mocked_get.side_effect = [
+            (feed, "https://apiv2.cricket.com.au/web/fixtures?year=2026"),
+            (scorecard, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728"),
+        ]
+        result = discover_official_xi(self.target)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["target_match_key"], "Melbourne Renegades|Hobart Hurricanes|2026-12-24")
+        self.assertIn("fixtureId=40728", result["source"])
+        self.assertEqual(mocked_get.call_count, 2)
 
     def test_rejects_wrong_teams(self):
         card = {"fixture": dict(self.fixture, awayTeam={"id": 110, "name": "Sydney Sixers"}), "players": self.players}
