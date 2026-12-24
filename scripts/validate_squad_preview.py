@@ -11,6 +11,7 @@ HISTORY_STATUSES = {
     "complete_last_10",
     "partial_verified_history",
     "no_verified_records_in_checked_sources",
+    "pending_official_xi",
 }
 
 
@@ -30,7 +31,7 @@ def require_records(records, count, label, fields):
             raise SystemExit(f"Squad preview blocked: {label} contains a record without HTTPS provenance.")
 
 
-def validate_player_history(player, target_date, target_format, target_gender):
+def validate_player_history(player, target_date, target_format, target_gender, allow_pending_xi=False):
     name = str(player.get("name") or "Unknown player")
     try:
         required = int(player.get("history_required_records", 10))
@@ -53,6 +54,14 @@ def validate_player_history(player, target_date, target_format, target_gender):
     checked_sources = player.get("history_sources_checked")
     if not isinstance(checked_sources, list) or not checked_sources or not all(str(s).strip() for s in checked_sources):
         raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
+
+    if status == "pending_official_xi":
+        if not allow_pending_xi or records or "Deferred until official XI is confirmed" not in checked_sources:
+            raise SystemExit(f"Squad preview blocked: {name} has an invalid pending-official-XI history state.")
+        if verified_count := player.get("history_verified_records"):
+            if verified_count != 0:
+                raise SystemExit(f"Squad preview blocked: {name} pending history state has a nonzero verified-record count.")
+        return
 
     if status == "complete_last_10" and len(records) != 10:
         raise SystemExit(f"Squad preview blocked: {name} is marked complete without ten history records.")
@@ -212,10 +221,10 @@ def main():
         if not 11 <= len(players) <= 30 or len(set(names)) != len(names):
             raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–30 distinct roster names; found {len(players)}.")
         for player in players:
-            validate_player_history(player, target_date, target_format, target_gender)
+            validate_player_history(player, target_date, target_format, target_gender, allow_pending_xi=True)
 
     validate_sections(data, expected, target_date, match.get("venue") or "", target_format)
-    print("Squad preview ready: every named squad member has a validated, sourced ten-match history coverage status; all six shared research panels are complete. NOT the official playing XI.")
+    print("Squad preview ready: every player history is either verified or explicitly deferred until official XI; all six shared research panels are complete. NOT the official playing XI.")
 
 
 if __name__ == "__main__":
