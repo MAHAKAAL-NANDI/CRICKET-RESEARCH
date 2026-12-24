@@ -128,10 +128,7 @@ jobs:
             echo "::warning::BigBallsData authentication or coverage check failed. Continuing with independent research sources; BigBallsData data will not be trusted for this run."
           fi
       - name: Populate full published squads (not XI)
-        run: |
-          if ! python scripts/fetch_match_squads.py; then
-            echo "::warning::Fixture-specific published squad collector did not match this target; retaining existing fixture-bound squad data. Official XI and preview validators remain strict, so no unsupported squad will be delivered."
-          fi
+        run: python scripts/fetch_match_squads.py
       - name: Verify candidate XI against official ICC or board page
         run: python scripts/verify_official_board_xi.py
       - name: Poll Cricbuzz live scorecard for confirmed playing XI
