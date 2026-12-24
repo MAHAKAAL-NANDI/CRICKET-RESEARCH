@@ -54,6 +54,10 @@ class OfficialXIValidationTests(unittest.TestCase):
         xi["observed_at"]="2027-01-01T00:00:00+00:00"
         self.assertFalse(validate_official_xi(data)[0])
 
+    def test_tom_rogers_and_full_cricbuzz_name_normalize_identically(self):
+        from scripts.xi_validation import normalized_name
+        self.assertEqual(normalized_name("Tom Rogers"), normalized_name("Thomas Stewart Rogers"))
+
     def test_requires_exactly_eleven_unique_players_and_exact_fixture(self):
         data=self.valid_data()
         self.assertTrue(validate_official_xi(data)[0])
