@@ -10,14 +10,14 @@ permissions:
 
 jobs:
   report-slot-1:
-    if: contains(toJSON(github.event.commits), 'data/fixture.json')
+    if: github.event_name == 'push'
     uses: ./.github/workflows/build-report.yml
     with:
       slot: "1"
     secrets: inherit
 
   report-slot-2:
-    if: contains(toJSON(github.event.commits), 'data/match2/fixture.json')
+    if: github.event_name == 'push'
     uses: ./.github/workflows/build-report.yml
     with:
       slot: "2"
