@@ -421,7 +421,7 @@ jobs:
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub') && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -497,18 +497,20 @@ jobs:
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
           PY
       - name: Persist refreshed research data
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
+          PERSIST_BRANCH: ${{ github.ref_name }}
         run: python scripts/persist_research_data.py
       - name: Restore active match slot after persistence
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
         run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
         if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          PERSIST_BRANCH: ${{ github.ref_name }}
         run: |
           python - <<'PY'
           import hashlib, json, os
@@ -555,19 +557,17 @@ jobs:
             exit 0
           fi
           git commit -m "Record Telegram report delivery [skip ci]"
-          # persist_research_data.py aligns HEAD with origin/main before this
-          # receipt is created. Persist the receipt on that same canonical branch,
-          # not GITHUB_REF_NAME (which may still name the triggering feature branch).
-          # Retry a concurrent main update with a normal rebase; never force-push.
+          # Persist the receipt only to the branch that ran the validated delivery.
+          # Retry concurrent updates with a normal rebase; never force-push.
           for attempt in 1 2 3; do
-            git fetch origin main
-            if ! git rebase origin/main; then
+            git fetch origin "$PERSIST_BRANCH"
+            if ! git rebase "origin/$PERSIST_BRANCH"; then
               git rebase --abort || true
               echo "::error::Could not safely rebase Telegram receipt onto latest main."
               exit 1
             fi
-            if git push origin "HEAD:refs/heads/main"; then
-              echo "Persisted Telegram delivery receipt to main."
+            if git push origin "HEAD:refs/heads/$PERSIST_BRANCH"; then
+              echo "Persisted Telegram delivery receipt to $PERSIST_BRANCH."
               exit 0
             fi
             echo "Main advanced during receipt push (attempt $attempt/3); retrying."
