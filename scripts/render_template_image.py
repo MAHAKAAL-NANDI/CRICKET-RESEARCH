@@ -221,13 +221,17 @@ def venue():
             line2=f'{p["score"][0]} vs {p["score"][1]} • {p["result"]}'
             cell(xx,yy,half,9,line1,bg,6,False,INK,"left")
             cell(xx,yy+9,half,9,line2,bg,6,True,INK,"left")
+    # Exclude abandoned/partial second innings from completed-innings metrics.
+    # First-innings average retains every valid first innings in the ten-match sample.
+    completed=[p for p in parsed if not any(tag in p["result"].casefold()
+                for tag in ("no result","abandoned","match abandoned"))]
     first_scores=[p["totals"][0] for p in parsed]
-    second_scores=[p["totals"][1] for p in parsed]
+    second_scores=[p["totals"][1] for p in completed]
     avg1=round(sum(first_scores)/len(first_scores),1) if first_scores else "—"
     avg2=round(sum(second_scores)/len(second_scores),1) if second_scores else "—"
-    all_scores=first_scores+second_scores
-    successful_chases=[p["totals"][1] for p in parsed if p["second_won"]]
-    defended=[p["totals"][0] for p in parsed if p["first_won"]]
+    all_scores=[score for p in completed for score in p["totals"]]
+    successful_chases=[p["totals"][1] for p in completed if p["second_won"]]
+    defended=[p["totals"][0] for p in completed if p["first_won"]]
     stats=[
         ("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",max(all_scores) if all_scores else "—"),
         ("LOWEST",min(all_scores) if all_scores else "—"),
@@ -241,6 +245,9 @@ def venue():
         xx=x+4+col*(statw+1)
         yy=y+145+row*17
         cell(xx,yy,statw,16,f"{label}: {value}",LIGHT if row==0 else PALE,7,True,INK,"center")
+    note=str((DATA.get("ground_stats") or {}).get("note") or "")
+    if note:
+        fit(x+w/2,y+181,note,w-18,6,False,"#53677d")
     if len(parsed)!=10:
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
