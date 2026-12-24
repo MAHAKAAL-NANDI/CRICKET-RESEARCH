@@ -81,10 +81,10 @@ def main():
     })
     with urllib.request.urlopen(req, timeout=90) as response:
         raw = response.read()
-    if not raw.startswith(b"PK\\x03\\x04"):
+    if not raw.startswith(b"PK\x03\x04"):
         raise SystemExit("Cricsheet H2H response was not a ZIP archive.")
     count = collect_h2h(data, raw)
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Exact H2H: {count}/5 sourced scorecards.")
     if count < 5:
         print("H2H sample incomplete; strict report readiness remains blocked.")
