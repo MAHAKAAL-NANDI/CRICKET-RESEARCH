@@ -13,9 +13,11 @@
     "sources": [
       "https://www.bcci.tv/matches/237266/More",
       "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+      "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
+      "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"
     ],
-    "bcci_match_url": "https://www.bcci.tv/matches/0a730b9a-7b9e-4b07-a4d8-8a1986606856/More/match-details"
+    "bcci_match_url": "https://www.bcci.tv/matches/0a730b9a-7b9e-4b07-a4d8-8a1986606856/More/match-details",
+    "icc_match_url": "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"
   },
   "squad_source": "https://www.bcci.tv/matches/237266/More/squads",
   "squad_sources": {
