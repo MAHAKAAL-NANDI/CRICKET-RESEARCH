@@ -39,6 +39,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                     "match_id": f"match-{index}",
                     "date": "2026-11-01",
                     "format": "T20",
+                    "gender": "male",
                     "source": source,
                     "batting": {"runs": 12, "balls": 10},
                     "bowling": {"overs": "2", "wickets": 1},
@@ -85,6 +86,13 @@ class SquadPreviewValidationTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
+
+    def test_accepts_domestic_one_day_history_as_odi_format(self):
+        data = self.sample()
+        record = data["teams"][1]["players"][0]["recent_matches"][0]
+        record["format"] = "ODM"
+        record["gender"] = "male"
+        self.validate(data)
 
     def test_accepts_roster_preview_when_every_player_has_verified_history_coverage(self):
         self.validate(self.sample())
