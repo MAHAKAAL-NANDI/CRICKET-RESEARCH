@@ -86,10 +86,10 @@ jobs:
           print("VERIFIED_DATE=" + str(staged["date"]))
           print("VERIFIED_VENUE=" + str(staged["venue"]))
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-              summary.write(f"### Verified match slot {slot}\\n")
-              summary.write(f"- Fixture: {staged['team_1']} vs {staged['team_2']}\\n")
-              summary.write(f"- Date: {staged['date']}\\n")
-              summary.write(f"- Venue: {staged['venue']}\\n")
+              summary.write(f"### Verified match slot {slot}\n")
+              summary.write(f"- Fixture: {staged['team_1']} vs {staged['team_2']}\n")
+              summary.write(f"- Date: {staged['date']}\n")
+              summary.write(f"- Venue: {staged['venue']}\n")
           PY
       - name: Load active fixture from data/fixture.json
         run: python scripts/load_fixture_json.py
@@ -103,7 +103,7 @@ jobs:
           if not match_id.isdigit():
               raise SystemExit("Selected fixture has no valid Cricbuzz match ID; refusing to poll a different match.")
           with open(__import__("os").environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write("CRICBUZZ_MATCH_ID=" + match_id + "\\n")
+              env.write("CRICBUZZ_MATCH_ID=" + match_id + "\n")
           print("Bound Cricbuzz polling to selected fixture ID " + match_id)
           PY
       - uses: actions/setup-python@v5
