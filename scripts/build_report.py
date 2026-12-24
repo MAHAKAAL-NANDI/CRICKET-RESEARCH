@@ -243,7 +243,7 @@ def main():
                 and role_group(p.get("role"), p.get("role_verified", True)) == group
                 and not is_dismissed(p, dismissed_names)
             ]
-            grouped.append(players[:11])
+            grouped.append(players)
 
         max_players = max((len(p) for p in grouped), default=0)
         if max_players == 0:
