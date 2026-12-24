@@ -350,7 +350,7 @@ def players(team,x,y,h,headcolor):
         for p in group:
             # Before the official XI, show every published squad name but never
             # leak stale/partial player statistics into the preview.
-            records=[] if partial_squad_report else hist(p)
+            records=hist(p)
             bg=PALE if stripe%2==0 else WHITE; stripe+=1
             profile_rows=shared_rows("player_profile",player=p.get("name"))
             profile=profile_rows[0] if profile_rows else {}
@@ -369,7 +369,7 @@ def players(team,x,y,h,headcolor):
                         (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
                 and (bool(record.get("batting")) or bool(record.get("bowling")))
             )
-            history_label=("HISTORY PENDING • OFFICIAL XI AWAITED" if partial_squad_report
+            history_label=(f"{coverage}/10 SOURCED • SQUAD PREVIEW{career_label}" if partial_squad_report
                             else f"{coverage}/10 SOURCED{career_label}")
             cell(x+4,yy+rh,namew,rh,history_label,bg,10,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
