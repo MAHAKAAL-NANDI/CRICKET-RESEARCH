@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkParser
+from fetch_espn_player_histories import rows_from_html, to_record
 
 
 class CricbuzzPlayerHistoryTests(unittest.TestCase):
@@ -52,6 +53,40 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         parser.feed(html)
         self.assertEqual(parser.links[0][0], "Kamindu Mendis")
         self.assertEqual(parser.links[1][0], "Tharindu Ratnayake")
+
+
+    def test_espn_profile_table_parser_preserves_scorecard_link_and_columns(self):
+        html = """
+        <table>
+          <thead><tr><th>Match</th><th>Bat</th><th>Bowl</th><th>Date</th><th>Ground</th><th>Format</th></tr></thead>
+          <tbody><tr>
+            <td><a href="https://www.cricinfo.com/series/sheffield-shield-2026-27-1544841/new-south-wales-vs-tasmania-2nd-match-1544865/full-scorecard">NSW vs Tasmania</a></td>
+            <td>8*</td><td>3/36 &amp; 0/75</td><td>07-Oct-2026</td>
+            <td><a href="https://www.cricinfo.com/cricket-grounds/sydney-cricket-ground-56544">Sydney</a></td>
+            <td><a href="https://www.cricinfo.com/series/sheffield-shield-2026-27-1544841/new-south-wales-vs-tasmania-2nd-match-1544865/full-scorecard">FC</a></td>
+          </tr></tbody>
+        </table>
+        """
+        rows = rows_from_html(html)
+        self.assertEqual(len(rows), 1)
+        self.assertIn("1544865", rows[0]["scorecard_url"])
+        self.assertEqual(rows[0]["bowl"], "3/36 & 0/75")
+
+    def test_espn_row_conversion_keeps_only_verified_pre_fixture_scorecards(self):
+        row = {
+            "match": "NSW vs Tasmania", "bat": "8*", "bowl": "3/36 & 0/75",
+            "date": "07-Oct-2026", "ground": "Sydney", "format": "FC",
+            "scorecard_url": "https://www.cricinfo.com/series/sheffield-shield-2026-27-1544841/new-south-wales-vs-tasmania-2nd-match-1544865/full-scorecard",
+        }
+        record = to_record(row, "2026-12-26", "Bryce Jackson", "1337529")
+        self.assertEqual(record["format"], "TEST")
+        self.assertEqual(record["match_id"], "espn_scorecard:1544865")
+        self.assertEqual(record["batting"]["runs"], 8)
+        self.assertEqual(record["bowling"]["wickets"], 3)
+        self.assertEqual(record["bowling"]["runs"], 111)
+        self.assertEqual(record["source"], row["scorecard_url"])
+        row["date"] = "27-Dec-2026"
+        self.assertIsNone(to_record(row, "2026-12-26", "Bryce Jackson", "1337529"))
 
     def test_record_key_is_stable(self):
         a = {"date": "2026-11-01", "opponent": "NZ", "format": "T20I", "venue": "Hamilton"}
