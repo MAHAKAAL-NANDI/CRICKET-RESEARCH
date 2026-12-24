@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize recent T20/T20I history without dropping women's records on women's fixtures."""
+"""Normalize T20/T20I histories only for players in the exact confirmed XI."""
 import json
 import sys
 from pathlib import Path
@@ -17,11 +17,38 @@ def target_gender(match):
     labels = " ".join(str(match.get(k) or "") for k in ("team_1", "team_2", "competition")).casefold()
     if any(token in labels for token in ("women", "woman", "female")):
         return "female"
-    # Abbreviated team naming convention, e.g. "India W" / "India Women".
     import re
-    if any(re.search(r"(?:^|\s)w(?:$|\s)", str(match.get(k) or ""), re.I) for k in ("team_1", "team_2")):
+    if any(re.search(r"(?:^|\\s)w(?:$|\\s)", str(match.get(k) or ""), re.I) for k in ("team_1", "team_2")):
         return "female"
     return "male"
+
+
+def confirmed_xi_names(data):
+    """Return exact XI name sets only for a fixture-bound, complete two-team declaration."""
+    match = data.get("target_match") or {}
+    key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+    xi = data.get("official_playing_xi") or {}
+    if str(xi.get("status") or "").casefold() != "confirmed" or xi.get("target_match_key") != key:
+        return None
+    xi_teams = xi.get("teams") or {}
+    names_by_team = {}
+    for team_name in (str(match.get("team_1") or ""), str(match.get("team_2") or "")):
+        names = [str(name).strip() for name in xi_teams.get(team_name, [])]
+        normalized = [" ".join(name.casefold().split()) for name in names]
+        if len(names) != 11 or any(not name for name in normalized) or len(set(normalized)) != 11:
+            return None
+        names_by_team[team_name] = set(normalized)
+    return names_by_team
+
+
+def clear_history(player):
+    """Remove all pre-XI history rows and coverage metadata from a squad member."""
+    player["recent_matches"] = []
+    for field in (
+        "history_target_records", "history_required_records", "history_verified_records",
+        "history_status", "history_checked_at", "history_sources_checked", "history_coverage_note",
+    ):
+        player.pop(field, None)
 
 
 def normalize_histories(data, mark=False, checked=None):
@@ -31,8 +58,15 @@ def normalize_histories(data, mark=False, checked=None):
     gender = target_gender(match)
     if str(match.get("format") or "").upper() not in {"T20", "T20I"}:
         return data
+    xi_names = confirmed_xi_names(data)
     for team in data.get("teams", []):
+        team_name = str(team.get("name") or "")
+        allowed = (xi_names or {}).get(team_name)
         for player in team.get("players", []):
+            player_name = " ".join(str(player.get("name") or "").casefold().split())
+            if not allowed or player_name not in allowed:
+                clear_history(player)
+                continue
             rows = [
                 row for row in player.get("recent_matches") or []
                 if str(row.get("format") or "").upper() in {"T20", "T20I"}
@@ -70,7 +104,7 @@ def main():
         str((data.get("target_match") or {}).get(k) or "") for k in ("team_1", "team_2", "date")
     )
     normalize_histories(data, mark=mark, checked=checked)
-    P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
