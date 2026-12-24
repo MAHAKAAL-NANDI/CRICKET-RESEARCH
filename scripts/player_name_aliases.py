@@ -8,6 +8,8 @@ import re
 ALIASES = {
     "thomas stewart rogers": "tom rogers",
     "tom rogers": "tom rogers",
+    "shahbaz ahamad": "shahbaz ahmed",
+    "tharindu ratnayake": "tharindu rathnayake",
 }
 
 
