@@ -53,8 +53,10 @@ def exact_entity_id(rows, name, kind, city=""):
             row for row in rows
             if isinstance(row, dict) and row.get("id")
             and row.get("type") in (None, kind)
-            and norm(row.get("name")) == wanted
             and norm(row.get("city")) == norm(city)
+            and (norm(row.get("name")) == wanted
+                 or norm(row.get("name")).startswith(wanted)
+                 or wanted.startswith(norm(row.get("name"))))
         ]
         if len(candidates) == 1:
             return str(candidates[0]["id"])
