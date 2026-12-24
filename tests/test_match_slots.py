@@ -67,7 +67,6 @@ class MatchSlotTests(unittest.TestCase):
         for relative in (
             ".github/workflows/build-report.yml",
             ".github/workflows/research-only.yml",
-            ".github/workflows/cricbuzz-dismissal-monitor.yml",
         ):
             workflow = (ROOT / relative).read_text(encoding="utf-8")
             values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
@@ -75,6 +74,8 @@ class MatchSlotTests(unittest.TestCase):
             self.assertTrue(all(value <= 5 for value in values), relative + " exceeds the Starter API budget")
         profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
         self.assertIn('OPENCRICKET_MAX_PLAYERS", "5"', profiles)
+        monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
+        self.assertNotIn("fetch_opencricket_profiles.py", monitor)
 
     def test_telegram_delivery_requires_complete_official_xi_report_only(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
