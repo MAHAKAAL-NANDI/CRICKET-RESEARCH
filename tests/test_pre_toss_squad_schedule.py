@@ -9,7 +9,8 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 * * * *"', workflow)
         self.assertIn('pre_match: ${{ steps.window.outputs.pre_match }}', workflow)
-        self.assertIn('pre_match=kickoff-timedelta(hours=6) <= now < kickoff', workflow)
+        self.assertIn('pre_match=now < kickoff and now.minute % 15 == 0', workflow)
+        self.assertIn('active=now <= kickoff+timedelta(hours=5)', workflow)
         preview = workflow.split("  preview:", 1)[1].split("  deliver:", 1)[0]
         self.assertIn("needs.poll.outputs.pre_match == 'true'", preview)
         self.assertIn("needs.poll.outputs.confirmed != 'true'", preview)
