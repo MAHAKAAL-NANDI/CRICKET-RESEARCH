@@ -32,8 +32,8 @@ env:
 jobs:
   poll-dismissals:
     outputs:
-      newly_out: ${{ steps.poll.outputs.newly_out }}
-      snapshot_changed: ${{ steps.poll.outputs.snapshot_changed }}
+      newly_out: ${{ steps.aggregate.outputs.newly_out }}
+      snapshot_changed: ${{ steps.poll.outputs.snapshot_changed == 'true' || steps.sportmonks.outputs.snapshot_changed == 'true' }}
       cleaned: ${{ steps.cleanup.outputs.cleaned }}
       xi_newly_confirmed: ${{ steps.xi_state.outputs.previously_confirmed == 'false' && steps.xi.outputs.confirmed == 'true' }}
     runs-on: ubuntu-latest
@@ -159,6 +159,43 @@ jobs:
         env:
           CRICBUZZ_MATCH_ID: ${{ steps.match.outputs.match_id }}
         run: python scripts/poll_cricbuzz_dismissals.py
+      - name: Poll Sportmonks Cricket API v2 live wicket feed
+        id: sportmonks
+        if: steps.match.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+        run: python scripts/poll_sportmonks_dismissals.py
+      - name: Aggregate confirmed dismissals from all independent providers
+        id: aggregate
+        if: steps.match.outputs.skip != 'true'
+        env:
+          CRICBUZZ_NEWLY_OUT: ${{ steps.poll.outputs.newly_out }}
+          SPORTMONKS_NEWLY_OUT: ${{ steps.sportmonks.outputs.newly_out }}
+        run: |
+          python - <<'PY'
+          import json, os
+          names = {}
+          for key in ("CRICBUZZ_NEWLY_OUT", "SPORTMONKS_NEWLY_OUT"):
+              raw = os.environ.get(key, "").strip()
+              if not raw:
+                  continue
+              try:
+                  values = json.loads(raw)
+              except json.JSONDecodeError:
+                  print(f"Provider output {key} was not valid JSON; ignoring it.")
+                  continue
+              if not isinstance(values, list):
+                  continue
+              for value in values:
+                  name = str(value or "").strip()
+                  if name:
+                      names.setdefault(" ".join(name.casefold().split()), name)
+          result = sorted(names.values(), key=str.casefold)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("newly_out=" + json.dumps(result, ensure_ascii=False) + "\n")
+          print("Aggregated newly confirmed dismissals: " + json.dumps(result, ensure_ascii=False))
+          PY
       - name: Capture Telegram message ID before match-data purge
         id: telegram_receipt
         if: steps.match.outputs.skip != 'true'
@@ -236,6 +273,7 @@ jobs:
         run: python scripts/build_report.py
       - name: Commit confirmed dismissal state and completion cleanup
         if: steps.match.outputs.skip != 'true'
+        continue-on-error: true
         env:
           MATCH_CLEANED: ${{ steps.cleanup.outputs.cleaned }}
         run: python scripts/persist_research_data.py
