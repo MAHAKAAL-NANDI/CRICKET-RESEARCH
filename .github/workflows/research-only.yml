@@ -7,6 +7,11 @@ on:
     paths:
       - .github/workflows/research-only.yml
       - scripts/validate_squad_preview.py
+      - scripts/fetch_fenstats_venue.py
+      - scripts/fetch_google_discovered_venue.py
+      - scripts/fetch_cricsheet_histories.py
+      - scripts/match_slot.py
+      - tests/test_fenstats_venue.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
       - data/fixture.json

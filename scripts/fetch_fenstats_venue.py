@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplement venue results with FenStats, retaining only exact-ground men's T20 scorecards."""
+"""Supplement venue results with exact-ground T20-family scorecards for any teams/gender."""
 import json, re, sys, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -129,9 +129,9 @@ def main():
         with urllib.request.urlopen(req,timeout=60) as response:
             html=response.read().decode("utf-8","replace")
         parser=Tables(); parser.feed(html)
-        # FenStats page table zero is the T20 scorecard table. Do not inspect
-        # later Test/ODI tables: format labels in their rows may be absent.
-        for table in parser.tables[:1]:
+        # Inspect each structured scorecard table; the page can expose distinct
+        # T20-family scorecard tables for men and women. Innings-overs validation
+        # below rejects any scorecard exceeding the T20 limit.
             if not table: continue
             header=[re.sub(r"[^a-z0-9]+"," ",x.casefold()).strip() for x in table[0]]
             if not (any(x=="date" for x in header) and any(x=="match" for x in header)
