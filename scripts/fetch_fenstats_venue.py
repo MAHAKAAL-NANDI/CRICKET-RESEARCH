@@ -136,13 +136,10 @@ def _cell(row_html, label):
     return match.group(1) if match else ""
 
 def _team_names(match_html):
-    chunks=re.findall(r"""<span class=["']vteam["'][^>]*>(.*?)</span>""",match_html,re.I|re.S)
-    names=[]
-    for chunk in chunks:
-        chunk=re.sub(r"""<span class=["']vteam-b["'][^>]*>.*?</span>""","",chunk,flags=re.I|re.S)
-        name=_plain(chunk)
-        if name: names.append(name)
-    return names
+    pattern=r"""<span class=["']vteam["'][^>]*>(?:<span class=["']vteam-b["'][^>]*>.*?</span>)?(.*?)</span>"""
+    chunks=re.findall(pattern,match_html,re.I|re.S)
+    return [_plain(chunk) for chunk in chunks if _plain(chunk)]
+
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
