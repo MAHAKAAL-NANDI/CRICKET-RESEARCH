@@ -4,6 +4,11 @@ import json, os, re, sys, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    from scripts.player_name_aliases import canonical_player_name
+except ImportError:  # Support direct execution from the scripts directory.
+    from player_name_aliases import canonical_player_name
+
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 BASE="https://www.cricbuzz.com/api/mcenter/v1"
@@ -60,11 +65,11 @@ def scorecard_xis(page, data, expected):
     }
     selected={}
     for team in expected:
-        roster={norm(name):name for name in rosters.get(team,[])}
+        roster={canonical_player_name(name):name for name in rosters.get(team,[])}
         found=[]
         for candidate in candidates:
             clean=re.sub(r"\s*\([^)]*\)","",candidate).strip()
-            key=norm(clean)
+            key=canonical_player_name(clean)
             if key in roster and roster[key] not in found:
                 found.append(roster[key])
         if len(found)!=11:
