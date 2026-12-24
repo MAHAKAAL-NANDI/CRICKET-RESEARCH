@@ -54,14 +54,27 @@ def parse_date(value):
         except ValueError: pass
     return ""
 
-def is_exact_ground_t20(item, venue):
+def infer_gender(text):
+    """Infer gender from explicit women's markers; default generic T20 to men's."""
+    value=" ".join(str(text or "").casefold().split())
+    if re.search(r"\b(women|woman|womens|wbb|wt20|w-t20|female)\b", value):
+        return "female"
+    return "male"
+
+def target_gender(target):
+    teams=" ".join(str(target.get(key) or "") for key in ("team_1","team_2","team1","team2","team_a","team_b"))
+    return infer_gender(teams)
+
+def is_exact_ground_t20(item, venue, gender=None):
     fmt=str(item.get("format") or "").strip().upper()
     row_venue=" ".join(str(item.get("venue") or "").casefold().split())
     target_ground=" ".join(str(venue or "").split(",")[0].casefold().split())
     if fmt not in ALLOWED_FORMATS or not target_ground or target_ground not in row_venue:
         return False
-    # Ground-wide sample includes T20-family matches at the venue by any teams/gender.
-    return True
+    row_gender=str(item.get("gender") or "").casefold()
+    if row_gender in ("mixed","unknown",""):
+        row_gender=infer_gender(str(item.get("teams") or "")+" "+str(item.get("competition") or ""))
+    return gender is None or row_gender == gender
 
 def innings_runs(item):
     values=[]
@@ -86,7 +99,8 @@ def innings_within_t20_limit(score):
 
 def apply_filtered_rows(data, venue, fresh_records):
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
-    filtered=[item for item in merged if is_exact_ground_t20(item,venue)
+    gender=target_gender(data.get("target_match") or {})
+    filtered=[item for item in merged if is_exact_ground_t20(item,venue,gender)
               and innings_within_t20_limit(item.get("score"))]
     # Deduplicate by match date and innings runs (order-independent), retaining first source row.
     unique={}
@@ -97,11 +111,11 @@ def apply_filtered_rows(data, venue, fresh_records):
         unique.setdefault((date,runs),item)
     ordered=sorted(unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True)[:10]
     data["venue_last_10_matches"]=ordered
-    data["venue_last_10_source"]="Filtered exact-ground T20-family records (all teams/genders); deduplicated by date and innings runs"
+    data["venue_last_10_source"]=f"Filtered exact-ground T20-family records ({gender}); deduplicated by date and innings runs"
     same=data.get("same_ground_last_5") or {}
     same["matches"]=ordered[:5]
     same["verified"]=len(same["matches"])==5
-    same["source"]="Filtered exact-ground T20-family records (all teams/genders)"
+    same["source"]=f"Filtered exact-ground T20-family records ({gender})"
     data["same_ground_last_5"]=same
     return ordered
 
@@ -147,7 +161,7 @@ def main():
                 second=row[positions["2nd innings"]]; result=row[positions["result"]]
                 if not teams or not first or not second or not result: continue
                 records.append({"date":date,"teams":teams,"score":first+" vs "+second,"result":result,
-                    "venue":venue,"format":"T20","gender":"mixed","competition":"T20-family matches at venue",
+                    "venue":venue,"format":"T20","gender":infer_gender(teams),"competition":"T20-family matches at venue",
                     "source":url,"match_id":"fenstats:"+date+":"+teams})
             # Continue through the wider 20-match table as well. The first 10
             # window can include rain-cut/no-result games; older fully scored
@@ -164,7 +178,7 @@ def main():
         print("Filtered verified-format count="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
         sys.exit(1)
     save(data,"success" if len(ordered)>=10 else "partial")
-    print("FenStats supplied "+str(len(records))+" records; filtered exact-ground T20-family sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
+    print("FenStats supplied "+str(len(records))+" records; filtered target-gender exact-ground T20-family sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
 
 if __name__=="__main__":
     main()
