@@ -65,8 +65,10 @@ jobs:
           try:
               kickoff=datetime.strptime(str(match.get("date"))+" "+str(match.get("time","").split()[0]),"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
               now=datetime.now(ZoneInfo("Asia/Kolkata"))
-              active=kickoff-timedelta(hours=6) <= now <= kickoff+timedelta(hours=5)
-              pre_match=kickoff-timedelta(hours=6) <= now < kickoff
+              active=now <= kickoff+timedelta(hours=5)
+              # Full-squad research can start as soon as the fixture is selected;
+              # limit this heavier preview build to quarter-hour boundaries.
+              pre_match=now < kickoff and now.minute % 15 == 0
           except Exception:
               active=False
               pre_match=False
