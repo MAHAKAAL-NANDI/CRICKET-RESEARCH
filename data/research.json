@@ -21,16 +21,42 @@
     ]
   },
   "official_playing_xi": {
-    "status": "pending",
+    "status": "confirmed",
     "target_match_key": "India|Sri Lanka|2026-12-24",
-    "source": "",
-    "source_type": "",
+    "source": "https://www.cricbuzz.com/cricket-match-squads/151657/ind-vs-sl-2nd-t20i-india-v-sri-lanka",
+    "source_type": "live_scorecard",
     "announced_at": null,
-    "observed_at": null,
+    "observed_at": "2026-12-24T13:21:05.057420+00:00",
     "teams": {
-      "India": [],
-      "Sri Lanka": []
-    }
+      "India": [
+        "Vaibhav Sooryavanshi",
+        "Abhishek Sharma",
+        "Ishan Kishan",
+        "Shreyas Iyer",
+        "Tilak Varma",
+        "Naman Dhir",
+        "Shivam Dube",
+        "Axar Patel",
+        "Arshdeep Singh",
+        "Varun Chakaravarthy",
+        "Prince Yadav"
+      ],
+      "Sri Lanka": [
+        "Lahiru Udara",
+        "Sineth Jayawardena",
+        "Kusal Mendis",
+        "Kamindu Mendis",
+        "Janith Liyanage",
+        "Dasun Shanaka",
+        "Tharindu Rathnayake",
+        "Vijayakanth Viyaskanth",
+        "Eshan Malinga",
+        "Dushmantha Chameera",
+        "Nuwan Thushara"
+      ]
+    },
+    "verification_method": "Fetched Cricbuzz match-squads page and extracted exactly 11 roster-matched player-profile links per team from its explicit Playing XI section.",
+    "retrieval_provider": "Cricbuzz live match-centre Playing XI panel"
   },
   "squad_source": {
     "source": "https://www.bcci.tv/matches/237266/More/squads",
@@ -40,8 +66,8 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
-    "checked_at": "2026-12-24T10:27:07.028195+00:00",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
+    "checked_at": "2026-12-24T13:21:00.791276+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "teams": [
     {
@@ -56,7 +82,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -283,7 +309,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -299,7 +325,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -610,7 +636,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -626,7 +652,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -642,7 +668,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -953,7 +979,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1254,7 +1280,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1270,7 +1296,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1571,7 +1597,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1587,7 +1613,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1603,7 +1629,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1872,7 +1898,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1888,7 +1914,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -1904,7 +1930,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2243,7 +2269,8 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced"
+      "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+      "squad_checked_at": "2026-12-24T13:21:00.791276+00:00"
     },
     {
       "name": "Sri Lanka",
@@ -2257,7 +2284,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2273,7 +2300,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2289,7 +2316,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2305,7 +2332,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2569,7 +2596,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2585,7 +2612,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2845,7 +2872,7 @@
           ],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2861,7 +2888,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2877,7 +2904,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2893,7 +2920,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2909,7 +2936,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -2925,7 +2952,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -3016,7 +3043,7 @@
           ],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -3032,7 +3059,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -3048,7 +3075,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "pending_official_xi",
-          "history_checked_at": "2026-12-24T10:27:07.028195+00:00",
+          "history_checked_at": "2026-12-24T13:21:00.791276+00:00",
           "history_sources_checked": [
             "Deferred until official XI is confirmed"
           ],
@@ -3056,7 +3083,8 @@
           "history_target_records": 10
         }
       ],
-      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour"
+      "squad_source": "https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour",
+      "squad_checked_at": "2026-12-24T13:21:00.791276+00:00"
     }
   ],
   "published_squads": {
@@ -3067,7 +3095,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-24",
-    "checked_at": "2026-12-24T10:27:07.028195+00:00",
+    "checked_at": "2026-12-24T13:21:00.791276+00:00",
     "teams": {
       "India": [
         "Abhishek Sharma",
@@ -3361,7 +3389,7 @@
       "Sri Lanka": []
     }
   },
-  "cricsheet_history_checked_at": "2026-12-24T09:12:03.494873+00:00",
+  "cricsheet_history_checked_at": "2026-12-24T13:21:42.149885+00:00",
   "cricsheet_history_version": 15,
   "cricsheet_history_target_key": "India|Sri Lanka|2026-12-24",
   "cricsheet_archives_checked": 1,
@@ -3370,7 +3398,7 @@
   "opencricket_profiles_updated": 0,
   "opencricket_profiles_checked_at": "2026-12-24T09:55:43.879627+00:00",
   "opencricket_profile_errors": [
-    "Deferred until official XI is verified: XI status is not confirmed."
+    "Deferred until official XI is verified: XI source must be an HTTPS URL on an approved cricket or official-team domain."
   ],
   "team_last_5": {
     "India": [
@@ -3489,9 +3517,9 @@
     ]
   },
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-24T10:27:38.681877+00:00",
+  "team_last_5_checked_at": "2026-12-24T13:22:15.444047+00:00",
   "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
-  "h2h_checked_at": "2026-12-24T10:28:06.135608+00:00",
+  "h2h_checked_at": "2026-12-24T13:22:48.028206+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-24T09:17:09.652882+00:00",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-24",
@@ -3520,18 +3548,18 @@
   "bigballsdata_player_history_matches_checked": 0,
   "bigballsdata_player_history_version": 1,
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-24T10:28:07.487438+00:00",
+  "fenstats_venue_checked_at": "2026-12-24T13:22:49.567493+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
-  "google_discovered_venue_checked_at": "2026-12-24T10:28:07.849703+00:00",
+  "google_discovered_venue_checked_at": "2026-12-24T13:22:49.936720+00:00",
   "google_discovered_venue_status": "success",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-24T10:28:10.121547+00:00",
+  "official_league_sources_checked_at": "2026-12-24T13:22:53.574598+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-24",
-    "refreshed_at": "2026-12-24T10:28:14.525725+00:00"
+    "refreshed_at": "2026-12-24T13:22:53.815176+00:00"
   },
   "squad_preview_delivery": {
     "target_match_key": "India|Sri Lanka|2026-12-24",
