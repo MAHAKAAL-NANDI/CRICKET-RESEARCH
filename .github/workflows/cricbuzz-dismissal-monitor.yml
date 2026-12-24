@@ -203,7 +203,7 @@ jobs:
                       names.setdefault(" ".join(name.casefold().split()), name)
           result = sorted(names.values(), key=str.casefold)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write("newly_out=" + json.dumps(result, ensure_ascii=False) + "\\n")
+              out.write("newly_out=" + json.dumps(result, ensure_ascii=False) + "\n")
           print("Aggregated newly confirmed dismissals: " + json.dumps(result, ensure_ascii=False))
           PY
       - name: Delete active fixture data after verified completion
