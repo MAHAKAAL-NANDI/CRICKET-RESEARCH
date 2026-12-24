@@ -3,6 +3,11 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 import re
 
+try:
+    from scripts.player_name_aliases import canonical_player_name
+except ImportError:  # Support direct execution from the scripts directory.
+    from player_name_aliases import canonical_player_name
+
 ALLOWED_HOSTS = (
     "windiescricket.com",
     "pcb.com.pk",
@@ -26,7 +31,7 @@ ALLOWED_HOSTS = (
 )
 
 def normalized_name(value):
-    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+    return canonical_player_name(value)
 
 def valid_source_url(value):
     try:
