@@ -51,13 +51,21 @@ def validate_player_history_coverage(player):
         return False, f"{name} has more than ten retained history records."
     status=str(player.get("history_status") or "")
     if len(records)<10:
-        if not records and status != "no_prior_appearances_confirmed":
+        if records:
+            return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
+        if status != "no_prior_appearances_confirmed":
             return False, f"{name} has no verified player-history records; the player panel is incomplete."
-        if status not in ("partial_verified_history","no_prior_appearances_confirmed"):
-            return False, f"{name} has partial history without an explicit verified coverage status."
+        evidence=player.get("history_no_appearances_evidence")
+        if not isinstance(evidence,list) or not evidence or not all(
+            isinstance(item,dict) and str(item.get("source_url") or "").startswith("https://")
+            and str(item.get("source_name") or "").strip()
+            and str(item.get("finding") or "").strip()
+            for item in evidence
+        ):
+            return False, f"{name} has no prior appearances asserted without HTTPS evidence and an explicit source finding."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
-            return False, f"{name} has partial history without recorded source checks."
-    elif status and status != "complete_last_10":
+            return False, f"{name} has no prior appearances without recorded source checks."
+    elif status != "complete_last_10":
         return False, f"{name} has ten records but an inconsistent history status."
     return True, ""
 
