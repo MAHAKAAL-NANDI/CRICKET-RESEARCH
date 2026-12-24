@@ -242,6 +242,7 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         run: python scripts/fetch_espn_player_histories.py
+      - name: Supplement player career profiles from free OpenCricket Starter API
         if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 6
         env:
