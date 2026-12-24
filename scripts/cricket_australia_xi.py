@@ -48,6 +48,11 @@ def _fixture_matches(card, target, fixture_id):
         return False
     if str(fixture.get("startDateTime") or "")[:10] != str(target.get("date") or ""):
         return False
+    # The participant roster is accepted only after the official toss/live
+    # state is present; a pre-toss squad must never be mistaken for an XI.
+    if not (fixture.get("tossResult") or fixture.get("isLive") or
+            fixture.get("isInProgress") or fixture.get("isCompleted")):
+        return False
     expected = {norm_team(target.get("team_1")), norm_team(target.get("team_2"))}
     actual = {
         norm_team(_team_name(fixture.get("homeTeam"))),
