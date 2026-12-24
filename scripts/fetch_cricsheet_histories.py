@@ -505,6 +505,34 @@ def merge_records(existing, incoming):
     return sorted(by_date.values(), key=lambda item: item.get("date") or "", reverse=True)[:10]
 
 
+
+def official_xi_players(data, xi_verified):
+    """Return only published-squad records whose names are in the exact confirmed XI."""
+    if not xi_verified:
+        return []
+    match = data.get("target_match") or {}
+    match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+    xi = data.get("official_playing_xi") or {}
+    if str(xi.get("status") or "").casefold() != "confirmed" or xi.get("target_match_key") != match_key:
+        return []
+    xi_teams = xi.get("teams") or {}
+    selected = []
+    for team in data.get("teams", [])[:2]:
+        team_name = str(team.get("name") or "")
+        names = [norm(name) for name in xi_teams.get(team_name, [])]
+        if len(names) != 11 or len(set(names)) != 11 or any(not name for name in names):
+            return []
+        allowed = set(names)
+        for player in team.get("players", []):
+            name = str(player.get("name") or "").strip()
+            records = player.get("recent_matches") or []
+            unique_keys = {(str(row.get("date") or ""), norm(row.get("opponent"))) for row in records}
+            unique_keys.discard(("", ""))
+            required = int(player.get("history_required_records", 10))
+            if name and norm(name) in allowed and len(unique_keys) < required:
+                selected.append(player)
+    return selected
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
@@ -541,25 +569,9 @@ def main():
         from xi_validation import validate_official_xi
     xi_verified, xi_reason = validate_official_xi(data)
 
-    players_to_resolve = []
-    for team in data.get("teams", [])[:2]:
-        for player in team.get("players", []):
-            name = str(player.get("name") or "").strip()
-            records=player.get("recent_matches") or []
-            unique_keys={(str(r.get("date") or ""),norm(r.get("opponent"))) for r in records}
-            unique_keys.discard(("", ""))
-            required=int(player.get("history_required_records",10))
-            if name and len(unique_keys) < required:
-                players_to_resolve.append(player)
-    # Prefetch sourced archive history for the complete published squads while
-    # XI is pending. Report readiness remains gated; after the official XI is
-    # confirmed, fetch_match_squads.py keeps only the verified 22 members.
-    squad_cap = max(22, min(int(os.getenv("CRICSHEET_PREFETCH_MAX_PLAYERS", "30")), 44))
-    if len(players_to_resolve) > squad_cap:
-        print("Full-squad history prefetch capped safely at " + str(squad_cap) + " player records.")
-        players_to_resolve = players_to_resolve[:squad_cap]
+    players_to_resolve = official_xi_players(data, xi_verified)
     if not xi_verified:
-        print("Official XI pending; prefetching Cricsheet archive histories for published squad members. Final report remains blocked. " + xi_reason)
+        print("Official XI pending; player-history collection is deferred. Published squads remain intact without player-history rows. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -571,7 +583,10 @@ def main():
         player_by_key = {norm(p.get("name")): p for p in players_to_resolve}
 
     if not wanted:
-        print("Player histories already complete; Cricsheet will still refresh exact-ground venue history.")
+        if xi_verified:
+            print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
+        else:
+            print("No verified official XI members yet; player histories are deferred while shared H2H and venue panels refresh.")
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")

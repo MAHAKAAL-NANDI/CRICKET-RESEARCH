@@ -252,6 +252,8 @@ jobs:
           fi
       - name: Fill exact head-to-head last-five from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 5
+        continue-on-error: true
         run: |
           if ! python scripts/fetch_h2h_cricsheet.py; then
             echo "::warning::Cricsheet H2H archive unavailable; existing verified H2H data is retained and strict readiness remains blocked."
