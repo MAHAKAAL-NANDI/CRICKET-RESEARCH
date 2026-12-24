@@ -108,6 +108,16 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player["history_verified_records"] = 0
         self.validate(data)
 
+    def test_accepts_retained_rows_when_preview_explicitly_defers_their_display(self):
+        data = self.sample()
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["history_status"] = "pending_official_xi"
+                player["history_checked_at"] = "2026-12-24T10:00:00+00:00"
+                player["history_sources_checked"] = ["Deferred until official XI is confirmed"]
+                player.pop("history_verified_records", None)
+        self.validate(data)
+
     def test_rejects_pending_history_without_explicit_deferral_source(self):
         data = self.sample()
         player = data["teams"][0]["players"][0]
