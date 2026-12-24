@@ -169,11 +169,12 @@ jobs:
           data=json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           match=data.get("target_match") or {}
           key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-          receipt=data.get("image_delivery") or {}
-          mid=receipt.get("telegram_message_id")
-          valid=(receipt.get("status")=="telegram_confirmed" and receipt.get("target_match_key")==key and isinstance(mid,int) and not isinstance(mid,bool) and mid>0)
+          receipts=[data.get("image_delivery") or {}, data.get("squad_preview_delivery") or {}]
+          valid_receipts=[r for r in receipts if r.get("status")=="telegram_confirmed" and r.get("target_match_key")==key and isinstance(r.get("telegram_message_id"),int) and not isinstance(r.get("telegram_message_id"),bool) and r.get("telegram_message_id")>0]
+          mid=valid_receipts[-1].get("telegram_message_id") if valid_receipts else None
+          valid=mid is not None
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
-              out.write("message_id="+(str(mid) if valid else "")+"\n")
+              out.write("message_id="+(str(mid) if valid else "")+"\\n")
           print("Found fixture-bound Telegram message receipt." if valid else "No fixture-bound Telegram message receipt; nothing to delete remotely.")
           PY
       - name: Delete active fixture data after verified completion
