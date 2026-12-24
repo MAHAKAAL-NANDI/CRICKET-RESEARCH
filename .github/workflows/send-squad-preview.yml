@@ -65,6 +65,7 @@ jobs:
       - name: Verify the source research run
         run: |
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > /tmp/source-run.json
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}/jobs" > /tmp/source-jobs.json
           python - <<'PY'
           import json, os
           run = json.load(open("/tmp/source-run.json", encoding="utf-8"))
@@ -72,11 +73,18 @@ jobs:
               "name": "Research Only - Full Cricket Data Validation",
               "head_branch": os.environ["SOURCE_BRANCH"],
               "status": "completed",
-              "conclusion": "success",
           }
           for field, value in expected.items():
               if run.get(field) != value:
                   raise SystemExit(f"Refusing delivery: source run {field}={run.get(field)!r}, expected {value!r}.")
+          jobs_payload = json.load(open("/tmp/source-jobs.json", encoding="utf-8"))
+          jobs = jobs_payload.get("jobs", []) if isinstance(jobs_payload, dict) else [
+              job for page in jobs_payload for job in page.get("jobs", [])
+          ]
+          expected_job = f"research ({os.environ['SLOT']})"
+          selected = [job for job in jobs if job.get("name") == expected_job]
+          if not selected or not any(job.get("conclusion") == "success" for job in selected):
+              raise SystemExit(f"Refusing delivery: selected slot job {expected_job} did not pass all research and report checks.")
           PY
       - name: Download the selected run's exact-slot artifact
         uses: actions/download-artifact@v4
