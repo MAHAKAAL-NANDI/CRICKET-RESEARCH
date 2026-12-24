@@ -38,6 +38,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         slot: ["1", "2"]
     env:
@@ -81,10 +82,10 @@ jobs:
         run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Supplement player profiles from OpenCricket
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 2
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
-          OPENCRICKET_MAX_PLAYERS: "30"
+          OPENCRICKET_MAX_PLAYERS: "5"
         run: python scripts/fetch_opencricket_profiles.py
       - name: Supplement player histories from Cricket Australia
         continue-on-error: true
