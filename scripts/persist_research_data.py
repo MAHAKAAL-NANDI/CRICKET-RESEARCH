@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Persist one match slot with a conflict-safe merge against origin/main."""
-import json, os, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from match_slot import slot_dir
@@ -87,12 +87,15 @@ def main():
     local_text = DATA.read_text(encoding="utf-8")
     base = json.loads(base_text)
     local = json.loads(local_text)
+    branch = os.getenv("PERSIST_BRANCH", "main").strip()
+    if not re.fullmatch(r"[A-Za-z0-9._/-]+", branch) or branch.startswith("/") or ".." in branch.split("/"):
+        raise SystemExit("Invalid PERSIST_BRANCH; refusing to write research data.")
     for attempt in range(1, 5):
         try:
-            git("fetch", "origin", "main")
-            git("reset", "--hard", "origin/main")
+            git("fetch", "origin", branch)
+            git("reset", "--hard", "origin/" + branch)
             if publish(folder, target, base, local, local_text == base_text, cleaned):
-                git("push", "origin", "HEAD:main")
+                git("push", "origin", "HEAD:refs/heads/" + branch)
                 print("Persisted research updates with conflict-safe merge.")
             return
         except subprocess.CalledProcessError:
