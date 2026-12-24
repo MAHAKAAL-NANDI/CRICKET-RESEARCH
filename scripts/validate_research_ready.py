@@ -67,9 +67,7 @@ def main():
     target_format=str(target_match.get("format") or "T20").upper()
     target_gender="female" if "women" in str(target_match.get("team_1") or "").casefold() else "male"
     accepted_formats={"ODI","ODM","T20","T20I","TEST","WODI","WTEST"} if target_gender=="female" else {"ODI","ODM","T20","T20I","TEST"}
-    # Venue history is ground-wide across formats, not restricted to the
-    # target fixture's format. Each scorecard retains its own verified format.
-    target_format_aliases={"ODI","ODM","WODI","TEST","WTEST","T20","T20I"}
+    target_format_aliases={"ODI","ODM","WODI"} if target_format in {"ODI","ODM","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
     xi=data.get("official_playing_xi") or {}
     xi_teams=xi.get("teams") or {}
     teams=data.get("teams",[])
