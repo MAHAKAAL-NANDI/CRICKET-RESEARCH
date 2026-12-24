@@ -27,10 +27,21 @@ def fetch_json(url):
             "Accept": "application/json,text/plain,*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status} from Cricbuzz")
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            if response.status == 204:
+                return {}
+            if response.status != 200:
+                raise RuntimeError(f"HTTP {response.status} from Cricbuzz")
+            body = response.read()
+            return json.loads(body.decode("utf-8")) if body.strip() else {}
+    except urllib.error.HTTPError as exc:
+        # Cricbuzz sometimes answers an upcoming/non-live fixture with HTTP 204
+        # through urllib's HTTPError path. That means "no live payload", not a
+        # failed dismissal monitor; let the next provider run.
+        if exc.code == 204:
+            return {}
+        raise
 
 
 def dig(obj, *path):
