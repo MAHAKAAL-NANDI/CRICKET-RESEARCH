@@ -146,7 +146,7 @@ jobs:
         timeout-minutes: 3
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
-          OPENCRICKET_MAX_PLAYERS: "22"
+          OPENCRICKET_MAX_PLAYERS: "5"
         run: python scripts/fetch_opencricket_profiles.py
       - name: Supplement official-XI histories from Cricket Australia
         if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
