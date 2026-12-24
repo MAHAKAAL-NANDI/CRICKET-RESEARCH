@@ -235,6 +235,39 @@ def recent_rows(rows, target_date):
     return sorted(unique.values(), key=lambda row: match_date(row), reverse=True)
 
 
+def shared_panels_complete(data, team1, team2):
+    def complete(rows, count, fields):
+        rows = list(rows or [])[:count]
+        return len(rows) == count and all(all(row.get(field) for field in fields) for row in rows)
+    same = data.get("same_ground_last_5") or {}
+    return (
+        complete(data.get("h2h_last_5"), 5, ("date", "teams", "score", "result", "source"))
+        and complete((data.get("team_last_5") or {}).get(team1), 5, ("date", "opponent", "score", "opponent_score", "result", "source"))
+        and complete((data.get("team_last_5") or {}).get(team2), 5, ("date", "opponent", "score", "opponent_score", "result", "source"))
+        and complete(data.get("venue_last_10_matches"), 10, ("date", "teams", "score", "result", "source"))
+        and bool(same.get("verified"))
+        and complete(same.get("matches"), 5, ("date", "teams", "score", "result", "source"))
+    )
+
+
+def recent_success(data, team1, team2, target_date, now=None):
+    record = data.get("opencricket_shared_research") or {}
+    if record.get("target_match_key") != "|".join((team1, team2, target_date)) or record.get("status") != "success":
+        return False
+    if not shared_panels_complete(data, team1, team2):
+        return False
+    try:
+        checked = datetime.fromisoformat(str(record.get("checked_at") or "").replace("Z", "+00:00"))
+        current = now or datetime.now(timezone.utc)
+        if checked.tzinfo is None or current.tzinfo is None:
+            return False
+        age = (current.astimezone(timezone.utc) - checked.astimezone(timezone.utc)).total_seconds()
+        max_age = max(1, min(int(os.getenv("OPENCRICKET_SHARED_REFRESH_HOURS", "6")), 24)) * 3600
+        return 0 <= age < max_age
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
 def main_collect(data, key, get=api_get, sleep=time.sleep):
     target = data.get("target_match") or {}
     team1 = str(target.get("team_1") or "").strip()
@@ -247,6 +280,9 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
         target_day = date.fromisoformat(target_date)
     except ValueError:
         return 0, ["Target fixture date is invalid."]
+
+    if recent_success(data, team1, team2, target_date):
+        return 0, ["Skipped: complete OpenCricket shared panels were already refreshed for this fixture within the freshness window."]
 
     gender_text = " ".join((team1, team2, str(target.get("competition") or "")))
     gender = "female" if re.search(r"\b(?:women|womens|w)\b", gender_text, re.I) else "male"
@@ -436,8 +472,9 @@ def main_collect(data, key, get=api_get, sleep=time.sleep):
 
     checked = datetime.now(timezone.utc).isoformat()
     key = "|".join((team1, team2, target_date))
+    panels_complete = shared_panels_complete(data, team1, team2)
     data["opencricket_shared_research"] = {
-        "target_match_key": key, "status": "success" if any((form1, form2, h2h_out, venue_out)) else "partial",
+        "target_match_key": key, "status": "success" if panels_complete else "partial",
         "checked_at": checked, "requests": requests, "errors": errors[:10],
         "source": "OpenCricket Starter API; Cricsheet ODC-By 1.0 / ESPN-labeled additions",
     }
