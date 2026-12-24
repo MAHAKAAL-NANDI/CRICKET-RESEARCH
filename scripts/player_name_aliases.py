@@ -1,0 +1,21 @@
+"""Exact, provider-specific player-name aliases shared by XI and live-scorecard matching.
+
+Aliases are deliberately explicit; this is not fuzzy name matching.
+"""
+
+import re
+
+ALIASES = {
+    "thomas stewart rogers": "tom rogers",
+    "tom rogers": "tom rogers",
+}
+
+
+def normalize_player_name(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+
+
+def canonical_player_name(value):
+    raw = " ".join(str(value or "").casefold().split())
+    canonical = ALIASES.get(raw, raw)
+    return normalize_player_name(canonical)
