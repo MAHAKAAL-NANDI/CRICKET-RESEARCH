@@ -47,7 +47,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
 
         return {
             "target_match": {
-                "team_1": names[0], "team_2": names[1], "date": "2099-12-20", "time": "20:00 IST",
+                "team_1": names[0], "team_2": names[1], "date": "2099-12-20", "time": "20:00 IST", "venue": "Ground, City",
                 "format": "T20", "ilt20_roster_urls": ["https://www.ilt20.ae/team/team-a/", "https://www.ilt20.ae/team/team-b/"]
             },
             "official_playing_xi": {"status": "pending"},
@@ -65,7 +65,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
             ],
             "venue_last_10_matches": [
                 {"date": f"2026-10-{i:02d}", "teams": f"Side {i} vs Opp {i}", "score": f"{140+i}/5 vs {130+i}/8",
-                 "result": f"Side {i} won by 10 runs", "venue": "Ground", "source": source} for i in range(1, 11)
+                 "result": f"Side {i} won by 10 runs", "venue": "Ground, City", "format": "T20", "source": source} for i in range(1, 11)
             ],
             "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
             "same_ground_last_5": {
@@ -73,7 +73,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 "matches": [
                     {"date": f"2026-09-{i:02d}", "teams": f"Ground Side {i} vs Ground Opp {i}",
                      "score": f"{140+i}/5 vs {130+i}/8", "result": f"Ground Side {i} won by 10 runs",
-                     "venue": "Ground", "source": source}
+                     "venue": "Ground, City", "format": "T20", "source": source}
                     for i in range(1, 6)
                 ]
             }
@@ -138,6 +138,18 @@ class SquadPreviewValidationTests(unittest.TestCase):
     def test_rejects_duplicate_names(self):
         data = self.sample()
         data["teams"][0]["players"][1]["name"] = data["teams"][0]["players"][0]["name"]
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_head_to_head_for_different_teams(self):
+        data = self.sample()
+        data["h2h_last_5"][0]["teams"] = "Team A vs Team C"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_venue_records_from_another_ground(self):
+        data = self.sample()
+        data["venue_last_10_matches"][0]["venue"] = "Other Ground"
         with self.assertRaises(SystemExit):
             self.validate(data)
 
