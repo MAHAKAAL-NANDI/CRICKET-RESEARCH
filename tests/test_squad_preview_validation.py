@@ -17,25 +17,47 @@ class SquadPreviewValidationTests(unittest.TestCase):
         names = ["Team A", "Team B"]
         key = "Team A|Team B|2099-12-20"
         source = "https://scores.example/match"
+
         def form_rows(team, prefix):
             return [
                 {"date": f"2026-12-{i:02d}", "opponent": f"{prefix}{i}", "score": "150/5",
                  "opponent_score": "140/8", "result": f"{team} won by 10 runs", "source": source}
                 for i in range(1, 6)
             ]
+
+        def player(name, index):
+            return {
+                "name": name,
+                "batting": {"runs": 12},
+                "bowling": {"wickets": 1},
+                "history_required_records": 10,
+                "history_verified_records": 1,
+                "history_status": "partial_verified_history",
+                "history_checked_at": "2026-12-24T10:00:00+00:00",
+                "history_sources_checked": ["Cricsheet match archives"],
+                "recent_matches": [{
+                    "match_id": f"match-{index}",
+                    "date": "2026-11-01",
+                    "format": "T20",
+                    "source": source,
+                    "batting": {"runs": 12, "balls": 10},
+                    "bowling": {"overs": "2", "wickets": 1},
+                }],
+            }
+
         return {
             "target_match": {
                 "team_1": names[0], "team_2": names[1], "date": "2099-12-20", "time": "20:00 IST",
-                "ilt20_roster_urls": ["https://www.ilt20.ae/team/team-a/", "https://www.ilt20.ae/team/team-b/"]
+                "format": "T20", "ilt20_roster_urls": ["https://www.ilt20.ae/team/team-a/", "https://www.ilt20.ae/team/team-b/"]
             },
+            "official_playing_xi": {"status": "pending"},
             "squad_source": {
                 "source": "https://www.ilt20.ae/",
                 "status": "published_squad", "fixture_key": key,
                 "note": "Official season roster pages only; not a match-specific squad announcement or playing XI."
             },
             "teams": [{"name": n, "players": [
-                {"name": f"{n} Player {i}", "batting": ({"runs": 12} if i == 0 else {}),
-                 "bowling": ({"wickets": 1} if i == 0 else {})} for i in range(23)
+                player(f"{n} Player {i}", f"{n}-{i}") for i in range(23)
             ]} for n in names],
             "h2h_last_5": [
                 {"date": f"2026-11-{i:02d}", "teams": "Team A vs Team B", "score": f"{140+i}/5 vs {130+i}/8",
@@ -64,16 +86,36 @@ class SquadPreviewValidationTests(unittest.TestCase):
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
 
-    def test_accepts_official_roster_preview_with_all_six_sections(self):
+    def test_accepts_roster_preview_when_every_player_has_verified_history_coverage(self):
         self.validate(self.sample())
 
-    def test_rejects_preview_when_player_statistics_are_empty(self):
+    def test_rejects_player_with_no_history_coverage_audit(self):
         data = self.sample()
-        for team in data["teams"]:
-            for player in team["players"]:
-                player["batting"] = {}
-                player["bowling"] = {}
-                player["recent_matches"] = []
+        del data["teams"][1]["players"][7]["history_sources_checked"]
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_player_history_without_batting_or_bowling_figures(self):
+        data = self.sample()
+        data["teams"][0]["players"][4]["recent_matches"][0]["bowling"] = {}
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_player_history_without_https_source(self):
+        data = self.sample()
+        data["teams"][0]["players"][4]["recent_matches"][0]["source"] = "http://scores.example/match"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_duplicate_history_match_ids(self):
+        data = self.sample()
+        data["teams"][0]["players"][4]["recent_matches"][0]["match_id"] = data["teams"][0]["players"][3]["recent_matches"][0]["match_id"]
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_preview_after_official_xi_confirmation(self):
+        data = self.sample()
+        data["official_playing_xi"] = {"status": "confirmed"}
         with self.assertRaises(SystemExit):
             self.validate(data)
 
