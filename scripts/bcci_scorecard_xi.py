@@ -3,7 +3,7 @@ import json
 import re
 import urllib.request
 from datetime import datetime, timezone
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 
 def _norm(value):
@@ -38,13 +38,34 @@ def _scorecard_gid(source_url, fetcher):
             if response.status != 200:
                 return ""
             final_url = response.geturl()
+            html = response.read().decode("utf-8", "replace")
     except Exception:
         return ""
-    final = urlparse(final_url)
-    if (final.scheme != "https" or (final.hostname or "").casefold() not in {"bcci.tv", "www.bcci.tv"}):
-        return ""
-    match = re.search(r"/matches/([0-9a-f-]{36})(?:/|$)", final.path, re.I)
-    return match.group(1) if match else ""
+
+    # BCCI numeric match routes may not HTTP-redirect; the rendered page exposes
+    # its canonical UUID route in rel=canonical / og:url instead.
+    candidates = [final_url]
+    for tag in re.findall(r"<link\\b[^>]*>", html, re.I):
+        attrs = dict((key.casefold(), value) for key, value in re.findall(
+            r"""([a-zA-Z_:][-a-zA-Z0-9_:]*)\\s*=\\s*["']([^"']*)["']""", tag
+        ))
+        if "canonical" in str(attrs.get("rel", "")).casefold().split() and attrs.get("href"):
+            candidates.append(attrs["href"])
+    for tag in re.findall(r"<meta\\b[^>]*>", html, re.I):
+        attrs = dict((key.casefold(), value) for key, value in re.findall(
+            r"""([a-zA-Z_:][-a-zA-Z0-9_:]*)\\s*=\\s*["']([^"']*)["']""", tag
+        ))
+        if str(attrs.get("property", "")).casefold() == "og:url" and attrs.get("content"):
+            candidates.append(attrs["content"])
+
+    for candidate in candidates:
+        final = urlparse(urljoin(final_url, candidate))
+        if (final.scheme != "https" or (final.hostname or "").casefold() not in {"bcci.tv", "www.bcci.tv"}):
+            continue
+        match = re.search(r"/matches/([0-9a-f-]{36})(?:/|$)", final.path, re.I)
+        if match:
+            return match.group(1)
+    return ""
 
 
 def parse_scorecard_xi(payload, match):
