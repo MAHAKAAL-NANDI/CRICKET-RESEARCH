@@ -124,10 +124,8 @@ jobs:
           def key(doc):
               match = doc.get("target_match") or {}
               return "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-          if key(current) != key(prior):
-              raise SystemExit("Refusing delivery: the current branch research receipt belongs to a different fixture.")
           receipt = prior.get("squad_preview_delivery")
-          if receipt:
+          if receipt and receipt.get("target_match_key") == key(current):
               current["squad_preview_delivery"] = receipt
               Path("data/research.json").write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           if receipt and receipt.get("status") == "telegram_confirmed":
