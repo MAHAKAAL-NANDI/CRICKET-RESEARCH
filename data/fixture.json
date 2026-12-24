@@ -1,0 +1,83 @@
+{
+  "target_match": {
+    "team_1": "Sydney Sixers",
+    "team_2": "Brisbane Heat",
+    "date": "2026-12-26",
+    "time": "12:35 PM IST",
+    "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+    "format": "T20",
+    "competition": "KFC Big Bash League 2026-27 — Match 12",
+    "cricbuzz_match_id": "167511",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+    "sources": [
+      "https://www.cricket.com.au/matches/CA:40730/sydney-sixers-men-brisbane-heat-men-match-12",
+      "https://www.cricket.com.au/matches/series/CA:4691/kfc-big-bash-league-2026-27",
+      "https://www.cricket.com.au/news/4440305/every-squad-updated-lists-big-bash-2026-27-bbl16-ins-and-outs-player-movement-strikers-heat-hurricanes-renegades-stars-scorchers-sixers-thunder"
+    ]
+  },
+  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+  "squad_sources": {
+    "Sydney Sixers": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+    "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+  },
+  "squads": {
+    "Sydney Sixers": [
+      "Oliver Davies",
+      "Jordan Silk",
+      "Steven Smith",
+      "Josh Philippe",
+      "Tim Seifert",
+      "Jack Edwards",
+      "Hayden Kerr",
+      "Chris Jordan",
+      "Sean Abbott",
+      "Ben Dwarshuis",
+      "Fergus O Neill",
+      "Corey Rocchiccioli",
+      "Riley Kingsell",
+      "Lachlan Shaw",
+      "Jake Scott",
+      "Jafer Chohan",
+      "Joel Davies",
+      "Bryce Jackson"
+    ],
+    "Brisbane Heat": [
+      "Xavier Bartlett",
+      "Max Bryant",
+      "Tom Curran",
+      "Lachlan Hearne",
+      "Spencer Johnson",
+      "Usman Khawaja",
+      "Matthew Kuhnemann",
+      "Nathan McSweeney",
+      "Michael Neser",
+      "Matt Renshaw",
+      "Callum Vidler",
+      "Hugh Weibgen",
+      "Marnus Labuschagne",
+      "Jimmy Peirson",
+      "Gurinder Sandhu",
+      "Jack Wildermuth",
+      "Bevon Jacobs",
+      "Tim Robinson",
+      "Oli Patterson",
+      "Thomas Balkin"
+    ]
+  },
+  "player_roles": {
+    "Sydney Sixers": {},
+    "Brisbane Heat": {}
+  },
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {
+      "Sydney Sixers": [],
+      "Brisbane Heat": []
+    }
+  }
+}
