@@ -70,7 +70,7 @@ def main():
         str((data.get("target_match") or {}).get(k) or "") for k in ("team_1", "team_2", "date")
     )
     normalize_histories(data, mark=mark, checked=checked)
-    P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
