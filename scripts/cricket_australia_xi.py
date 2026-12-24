@@ -42,9 +42,9 @@ def _team_name(value):
     return str(value or "")
 
 
-def _fixture_matches(card, target, fixture_id):
+def _fixture_matches(card, target, expected_fixture_id=None):
     fixture = card.get("fixture") or {}
-    if str(fixture.get("id") or "") != str(fixture_id):
+    if expected_fixture_id is not None and str(fixture.get("id") or "") != str(expected_fixture_id):
         return False
     if str(fixture.get("startDateTime") or "")[:10] != str(target.get("date") or ""):
         return False
@@ -61,10 +61,10 @@ def _fixture_matches(card, target, fixture_id):
     return bool(expected - {""}) and len(expected) == 2 and actual == expected
 
 
-def extract_official_xi(card, target, source_url, observed_at=None):
+def extract_official_xi(card, target, source_url, observed_at=None, expected_fixture_id=None):
     """Return a validated XI record, or None when the scorecard is not ready."""
     fixture = card.get("fixture") or {}
-    if not _fixture_matches(card, target, fixture.get("id")):
+    if not _fixture_matches(card, target, expected_fixture_id):
         return None
     home = fixture.get("homeTeam") or {}
     away = fixture.get("awayTeam") or {}
@@ -131,27 +131,34 @@ def discover_official_xi(target):
     feed, _ = get_json("/fixtures", {"year": year, "limit": 500})
     candidates = []
     target_competition = str(target.get("competition") or "").casefold()
+    target_is_big_bash = "big bash" in target_competition or "bbl" in target_competition
+    target_is_womens = ("women" in target_competition or "wbbl" in target_competition or
+                        "women" in str(target.get("team_1") or "").casefold())
+    target_format = str(target.get("format") or "T20").upper()
     for row in feed.get("fixtures") or []:
         if str(row.get("startDateTime") or "")[:10] != date:
             continue
-        if row.get("isWomensMatch") is True:
+        if bool(row.get("isWomensMatch")) != target_is_womens:
             continue
         tour_name = str((row.get("tour") or {}).get("name") or "").casefold()
+        row_is_big_bash = "big bash" in tour_name or "bbl" in tour_name
         # Avoid querying unrelated Cricket Australia fixtures when a match is
         # explicitly identified as a Big Bash fixture (or vice versa).
-        if "big bash" in target_competition and "big bash" not in tour_name:
-            continue
-        if "big bash" not in target_competition and "big bash" in tour_name:
+        if target_is_big_bash != row_is_big_bash:
             continue
         game = str(row.get("gameType") or "").casefold()
-        if "t20" not in game and str(target.get("format") or "").upper() not in {"ODI", "T20", "T20I", "TEST"}:
+        if target_format in {"T20", "T20I", "WT20", "WT20I"} and "t20" not in game:
+            continue
+        if target_format in {"ODI", "WODI"} and not ("odi" in game or "one day" in game):
+            continue
+        if target_format in {"TEST", "WTEST"} and "test" not in game:
             continue
         if row.get("id") is not None:
             candidates.append(row)
     for row in candidates:
         fixture_id = str(row.get("id"))
         card, source_url = get_json("/views/scorecard", {"fixtureId": fixture_id})
-        xi = extract_official_xi(card, target, source_url)
+        xi = extract_official_xi(card, target, source_url, expected_fixture_id=fixture_id)
         if xi:
             return xi
     return None
