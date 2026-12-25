@@ -13,14 +13,11 @@ DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 HUB_PATH=ROOT/"output"/"source_hub.json"
 HUB=json.loads(HUB_PATH.read_text(encoding="utf-8")) if HUB_PATH.is_file() else None
 def shared_rows(record_type="match", sections=None, player=None):
-    if not HUB:
-        return []
-    filters={"record_types":[record_type]}
-    if sections:
-        filters["sections"]=sections
-    if player:
-        filters["player"]=player
-    return [row.get("data",{}) for row in query_hub(HUB,**filters)]
+    # Alert rendering consumes only canonical records already checked by the
+    # strict readiness validator. Unvalidated source-hub rows must not replace
+    # the exact records whose completeness authorized Telegram delivery.
+    return []
+
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
 if len(TEAMS)!=2:
     raise SystemExit("Render blocked: exactly two teams are required.")
@@ -175,7 +172,7 @@ def venue():
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
     rows=sorted(
-        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
+        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key == norm(str(r.get("venue") or "").split(",")[0])],
         key=lambda r:str(r.get("date") or ""),reverse=True
     )[:10] or [r for r in (DATA.get("venue_last_10_matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])][:10]
     parsed=[]
