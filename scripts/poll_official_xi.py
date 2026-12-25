@@ -7,6 +7,8 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 try:
     from scripts.xi_validation import validate_official_xi
@@ -14,8 +16,8 @@ except ImportError:
     from xi_validation import validate_official_xi
 
 DATA = Path("data/research.json")
-IST = __import__("zoneinfo").ZoneInfo("Asia/Kolkata")
-UTC = __import__("zoneinfo").ZoneInfo("UTC")
+IST = ZoneInfo("Asia/Kolkata")
+UTC = ZoneInfo("UTC")
 
 
 def parse_kickoff_ist(match):
@@ -31,7 +33,7 @@ def parse_kickoff_ist(match):
         source_tz = IST
     for fmt in ("%Y-%m-%d %I:%M %p", "%Y-%m-%d %H:%M"):
         try:
-            return __import__("datetime").datetime.strptime(
+            return datetime.strptime(
                 date_text + " " + time_text, fmt
             ).replace(tzinfo=source_tz).astimezone(IST)
         except ValueError:
@@ -40,14 +42,13 @@ def parse_kickoff_ist(match):
 
 
 def xi_watch_window_open(kickoff, now):
-    from datetime import timedelta
     return kickoff - timedelta(hours=1) <= now.astimezone(IST) <= kickoff + timedelta(hours=5)
 
 
 def write_confirmation(value):
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-            output.write("confirmed=" + ("true" if value else "false") + "\\n")
+            output.write("confirmed=" + ("true" if value else "false") + "\n")
 
 
 def main():
@@ -66,9 +67,9 @@ def main():
         print("Cannot establish exact fixture kickoff; refusing to poll XI: " + str(exc))
         write_confirmation(False)
         return 0
-    now = __import__("datetime").datetime.now(IST)
+    now = datetime.now(IST)
     if not xi_watch_window_open(kickoff, now):
-        boundary = kickoff - __import__("datetime").timedelta(hours=1)
+        boundary = kickoff - timedelta(hours=1)
         print("Outside official-XI watch window; research workflow will not poll. Activation is " + boundary.isoformat())
         write_confirmation(False)
         return 0
