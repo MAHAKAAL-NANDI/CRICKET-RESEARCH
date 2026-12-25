@@ -6,7 +6,9 @@ on:
     paths:
       - .github/workflows/official-xi-watcher.yml
   schedule:
-    - cron: "* * * * *"
+    # GitHub Actions supports scheduled workflows at a minimum 5-minute interval.
+    # The in-job window check still uses the exact kickoff-minus-one-hour boundary.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
