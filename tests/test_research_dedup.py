@@ -333,9 +333,9 @@ class CricsheetRefreshRunTests(unittest.TestCase):
                 collector.main()
             return fetch.called, json.loads(path.read_text(encoding="utf-8"))
 
-    def test_without_force_the_cooldown_skips_download(self):
+    def test_incomplete_shared_panels_bypass_player_history_cooldown(self):
         fetched,_=self.run_collector("")
-        self.assertFalse(fetched)
+        self.assertTrue(fetched)
 
     def test_force_bypasses_cooldown_and_replaces_stale_rows_in_short_sample(self):
         fetched,data=self.run_collector("1")
