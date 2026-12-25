@@ -27,7 +27,10 @@ class PreTossSquadScheduleTests(unittest.TestCase):
     def test_watch_activation_is_one_hour_before_kickoff(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertIn("watch_start=kickoff-timedelta(hours=1)", workflow)
-        self.assertIn('time_text.replace(" IST","").replace(" UTC","")', workflow)
+        self.assertIn('if time_text.endswith(" IST"):', workflow)
+        self.assertIn('elif time_text.endswith(" UTC"):', workflow)
+        self.assertIn('explicit_tz=ZoneInfo("UTC")', workflow)
+        self.assertIn('.astimezone(ZoneInfo("Asia/Kolkata"))', workflow)
 
 
 if __name__ == "__main__":

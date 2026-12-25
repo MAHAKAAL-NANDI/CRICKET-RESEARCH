@@ -253,13 +253,17 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         run: python scripts/fetch_espn_player_histories.py
-      - name: Supplement player career profiles from free OpenCricket Starter API
+      - name: Optional supplement player career profiles from OpenCricket Starter API
         if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 6
+        continue-on-error: true
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_PLAYERS: "5"
-        run: python scripts/fetch_opencricket_profiles.py
+        run: |
+          if ! python scripts/fetch_opencricket_profiles.py; then
+            echo "::warning::Optional OpenCricket player-profile supplement failed or is not configured; no-key independent sources continue and strict history validation remains in force."
+          fi
       - name: Fill both teams' last-five overall form from Cricsheet
         if: steps.refresh.outputs.refresh == 'true'
         run: |

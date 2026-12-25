@@ -52,7 +52,8 @@ class OfficialBoardVerifierTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual([len(result["teams"][team]) for team in teams], [11, 11])
         self.assertEqual(result["source_type"], "official_live_scorecard")
-        self.assertTrue(validate_official_xi({"target_match": match, "official_playing_xi": result})[0])
+        self.assertEqual(result["status"], "candidate_unconfirmed")
+        self.assertFalse(validate_official_xi({"target_match": match, "official_playing_xi": result})[0])
 
     def test_icc_squad_list_is_not_mistaken_for_playing_xi(self):
         teams = {

@@ -335,14 +335,14 @@ def discover_icc_official_xi(match, data, fetcher=fetch_official_page):
 
     observed = datetime.now(timezone.utc).isoformat()
     return {
-        "status": "confirmed",
+        "status": "candidate_unconfirmed",
         "target_match_key": "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date")),
         "source": final_url,
         "source_type": "official_live_scorecard",
         "announced_at": None,
         "observed_at": observed,
         "teams": confirmed,
-        "verification_method": "ICC official match centre: exact fixture date and teams matched; explicit Playing XI section contained exactly 11 roster-matched players per team.",
+        "verification_method": "ICC official match centre: exact fixture date and teams matched; explicit Playing XI section contained exactly 11 roster-matched players per team. Announcement timestamp is not exposed, so this remains an unconfirmed candidate and cannot authorize report delivery.",
         "verified_at": observed,
     }
 
@@ -365,6 +365,25 @@ def fixture_board_candidate(match, candidate=None):
     }
 
 
+def store_if_valid_official_xi(data, xi):
+    """Persist an XI only when the shared strict validator accepts its full provenance."""
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    candidate_data = dict(data)
+    candidate_data["official_playing_xi"] = xi
+    valid, reason = validate_official_xi(candidate_data)
+    if not valid:
+        data.pop("official_playing_xi", None)
+        print("Official XI rejected by shared readiness validator: " + str(reason))
+        return False
+    data["official_playing_xi"] = xi
+    data.pop("official_playing_xi_candidate", None)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -376,11 +395,11 @@ def main():
         from bcci_scorecard_xi import discover_official_xi as discover_bcci_xi
         bcci_xi = discover_bcci_xi(match, data)
         if bcci_xi:
-            data["official_playing_xi"] = bcci_xi
-            data.pop("official_playing_xi_candidate", None)
+            if store_if_valid_official_xi(data, bcci_xi):
+                print("BCCI official scorecard API confirmed both XIs with valid announcement provenance.")
+                return 0
+            data["official_playing_xi_candidate"] = bcci_xi
             DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print("BCCI official scorecard API confirmed both 11-player XIs for this exact fixture.")
-            return 0
         print("BCCI scorecard API does not yet expose verified 11-player lists; checking other official sources.")
     except Exception as exc:
         print("BCCI official scorecard API XI discovery unavailable; continuing: " + str(exc), file=sys.stderr)
@@ -388,22 +407,22 @@ def main():
         from cricket_australia_xi import discover_official_xi
         ca_xi = discover_official_xi(match)
         if ca_xi:
-            data["official_playing_xi"] = ca_xi
-            data.pop("official_playing_xi_candidate", None)
+            if store_if_valid_official_xi(data, ca_xi):
+                print("Cricket Australia official scorecard confirmed both XIs with valid announcement provenance.")
+                return 0
+            data["official_playing_xi_candidate"] = ca_xi
             DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print("Cricket Australia official scorecard confirmed both 11-player XIs for this exact fixture.")
-            return 0
         print("Cricket Australia scorecard has not exposed exactly 11 players per team yet; checking configured board candidate.")
     except Exception as exc:
         print("Cricket Australia XI discovery unavailable; checking configured board candidate: " + str(exc), file=sys.stderr)
     try:
         icc_xi = discover_icc_official_xi(match, data)
         if icc_xi:
-            data["official_playing_xi"] = icc_xi
-            data.pop("official_playing_xi_candidate", None)
+            if store_if_valid_official_xi(data, icc_xi):
+                print("ICC official match centre confirmed both XIs with valid announcement provenance.")
+                return 0
+            data["official_playing_xi_candidate"] = icc_xi
             DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print("ICC official match centre confirmed exactly 11 roster-matched players per team for this fixture.")
-            return 0
         print("ICC match centre does not yet expose an explicit verified Playing XI for this exact fixture.")
     except Exception as exc:
         print("ICC official match-centre XI discovery unavailable: " + str(exc), file=sys.stderr)
@@ -420,8 +439,8 @@ def main():
     if not valid_official_url(source) or (announced_at and not valid_timestamp(announced_at)):
         print("Official-page candidate lacks an approved HTTPS board domain or a valid explicit announcement timestamp; XI remains unconfirmed.")
         return 0
-    if not announced_at and source_type not in {"official_live_scorecard", "live_scorecard"}:
-        print("XI candidate has no explicit announcement time and is not an official live scorecard; XI remains unconfirmed.")
+    if not announced_at:
+        print("XI candidate has no explicit announcement timestamp; observation time cannot substitute, so XI remains unconfirmed.")
         return 0
     expected = (str(match.get("team_1") or ""), str(match.get("team_2") or ""))
     for team in expected:
@@ -488,7 +507,7 @@ def main():
             return 0
         confirmed[team] = resolved
 
-    data["official_playing_xi"] = {
+    final_xi = {
         "status": "confirmed",
         "target_match_key": key,
         "source": final_url,
@@ -499,8 +518,12 @@ def main():
         "verification_method": "Rendered official board team panels; explicit XI section, exactly 11 names per side, roster-canonical matching and optional candidate cross-check.",
         "verified_at": datetime.now(timezone.utc).isoformat(),
     }
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Official ICC/board page matched all 22 names for this fixture; XI provenance saved.")
+    if not store_if_valid_official_xi(data, final_xi):
+        data["official_playing_xi_candidate"] = final_xi
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("Rendered official-board XI rejected by shared readiness validator; retaining candidate only.")
+        return 0
+    print("Official ICC/board page matched all 22 names and passed shared provenance validation.")
     return 0
 
 if __name__ == "__main__":

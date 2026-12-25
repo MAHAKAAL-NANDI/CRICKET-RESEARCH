@@ -65,9 +65,19 @@ class SquadPreviewValidationTests(unittest.TestCase):
                  "result": "Team A won by 10 runs", "source": source} for i in range(1, 6)
             ],
             "venue_last_10_matches": [
-                {"date": f"2026-10-{i:02d}", "teams": f"Side {i} vs Opp {i}", "score": f"{140+i}/5 vs {130+i}/8",
-                 "result": f"Side {i} won by 10 runs", "venue": "Ground, City", "format": "T20", "source": source} for i in range(1, 11)
+                {
+                    "date": f"2026-10-{i:02d}", "teams": f"Side {i} vs Opp {i}",
+                    "score": (f"{130+i}/5 vs {150+i}/6" if i % 2 else f"{150+i}/5 vs {130+i}/8"),
+                    "result": (f"Opp {i} won by 5 wickets" if i % 2 else f"Side {i} won by 10 runs"),
+                    "venue": "Ground, City", "format": "T20", "source": source
+                } for i in range(1, 11)
             ],
+            "ground_stats": {
+                "sample_size": 10, "average_first_innings": 145.5,
+                "average_second_innings": 145.5, "highest_innings": 160,
+                "lowest_completed_innings": 131, "highest_successful_chase": 159,
+                "lowest_successful_defence": 152
+            },
             "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
             "same_ground_last_5": {
                 "verified": True,
@@ -203,6 +213,17 @@ class SquadPreviewValidationTests(unittest.TestCase):
         for row, match_format in zip(data["same_ground_last_5"]["matches"], formats):
             row["format"] = match_format
         self.validate(data)
+
+    def test_derives_ground_profile_metrics_when_not_precomputed(self):
+        data = self.sample()
+        data.pop("ground_stats")
+        self.validate(data)
+
+    def test_rejects_ground_profile_metrics_that_disagree_with_last_ten(self):
+        data = self.sample()
+        data["ground_stats"]["highest_successful_chase"] = 999
+        with self.assertRaises(SystemExit):
+            self.validate(data)
 
     def test_rejects_missing_head_to_head_section(self):
         data = self.sample()

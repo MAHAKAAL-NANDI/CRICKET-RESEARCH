@@ -66,14 +66,21 @@ jobs:
           try:
               date_text=str(match.get("date","")).strip()
               time_text=str(match.get("time","")).strip().upper()
-              # Parse the full scheduled time, including AM/PM. Do not truncate
-              # at the first whitespace: doing so incorrectly interpreted e.g.
-              # "1:45 PM IST" as 01:45 instead of 13:45.
-              time_text=time_text.replace(" IST","").replace(" UTC","").strip()
+              # Preserve explicit timezone semantics. IST is local India time;
+              # UTC must be parsed as UTC and converted, not relabeled IST.
+              explicit_tz=None
+              if time_text.endswith(" IST"):
+                  time_text=time_text[:-4].strip()
+                  explicit_tz=ZoneInfo("Asia/Kolkata")
+              elif time_text.endswith(" UTC"):
+                  time_text=time_text[:-4].strip()
+                  explicit_tz=ZoneInfo("UTC")
+              else:
+                  explicit_tz=ZoneInfo("Asia/Kolkata")
               kickoff=None
               for fmt in ("%Y-%m-%d %I:%M %p","%Y-%m-%d %H:%M"):
                   try:
-                      kickoff=datetime.strptime(date_text+" "+time_text,fmt).replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+                      kickoff=datetime.strptime(date_text+" "+time_text,fmt).replace(tzinfo=explicit_tz).astimezone(ZoneInfo("Asia/Kolkata"))
                       break
                   except ValueError:
                       pass

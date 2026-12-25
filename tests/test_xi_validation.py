@@ -33,15 +33,30 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertFalse(valid_announcement_timestamp("2027-01-01T00:00:00+00:00", now=datetime(2026,12,19,tzinfo=timezone.utc)))
         self.assertTrue(valid_announcement_timestamp("2026-12-19T10:00:00Z", now=datetime(2026,12,19,12,tzinfo=timezone.utc)))
 
-    def test_accepts_timestamped_official_live_scorecard_observation(self):
+    def test_verifier_never_promotes_scorecard_without_announced_at(self):
+        from pathlib import Path
+        verifier = Path("scripts/verify_official_board_xi.py").read_text(encoding="utf-8")
+        self.assertIn("if not announced_at:", verifier)
+        self.assertIn("observation time cannot substitute", verifier)
+        self.assertNotIn('if not announced_at and source_type not in {"official_live_scorecard", "live_scorecard"}:', verifier)
+        self.assertIn("def store_if_valid_official_xi(data, xi):", verifier)
+        for source in ("bcci_xi", "ca_xi", "icc_xi"):
+            self.assertIn(f"store_if_valid_official_xi(data, {source})", verifier)
+        self.assertIn("final_xi = {", verifier)
+        self.assertIn("store_if_valid_official_xi(data, final_xi)", verifier)
+        self.assertIn("Rendered official-board XI rejected by shared readiness validator", verifier)
+
+    def test_rejects_observation_time_without_real_announcement_time(self):
         data=self.valid_data()
         xi=data["official_playing_xi"]
         xi["source"]="https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
         xi["source_type"]="official_live_scorecard"
         xi["announced_at"]=None
         xi["observed_at"]="2026-12-19T10:05:00+00:00"
+        self.assertFalse(validate_official_xi(data)[0])
+        xi["announced_at"]="2026-12-19T10:00:00+00:00"
         self.assertTrue(validate_official_xi(data)[0])
-        xi["observed_at"]="2027-01-01T00:00:00+00:00"
+        xi["announced_at"]="2027-01-01T00:00:00+00:00"
         self.assertFalse(validate_official_xi(data)[0])
 
     def test_rejects_third_party_cricbuzz_as_official_xi_source(self):

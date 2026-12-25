@@ -43,6 +43,75 @@ def venue_match_key(record):
     return date,tuple(sorted(scores))
 
 
+def derive_ground_stats(venue_records):
+    """Calculate the six ground metrics from the exact ten validated venue scorecards."""
+    if not isinstance(venue_records, list) or len(venue_records) != 10:
+        return None, "ground metrics require exactly ten verified venue scorecards."
+    first_scores, second_scores, completed_scores = [], [], []
+    chases, defences = [], []
+    completed_count = 0
+    for row in venue_records:
+        score_parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        team_parts = re.split(r"\s+vs\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        if len(score_parts) != 2 or len(team_parts) != 2:
+            return None, "ground metrics cannot parse both innings and team labels."
+        totals = []
+        for part in score_parts:
+            match = re.match(r"\s*(\d+)", part)
+            if not match:
+                return None, "ground metrics require two numeric innings totals per scorecard."
+            totals.append(int(match.group(1)))
+        first_scores.append(totals[0])
+        result = str(row.get("result") or "")
+        if any(tag in result.casefold() for tag in ("no result", "abandoned", "match abandoned")):
+            continue
+        completed_count += 1
+        second_scores.append(totals[1])
+        completed_scores.extend(totals)
+        winner = result.split(" won by ", 1)[0].strip().casefold()
+        winner_idx = next((i for i, team in enumerate(team_parts) if team.strip().casefold() == winner), None)
+        if winner_idx == 1:
+            chases.append(totals[1])
+        elif winner_idx == 0:
+            defences.append(totals[0])
+    if not completed_count or not second_scores:
+        return None, "ten-match sample has no completed innings for ground metrics."
+    if not chases or not defences:
+        return None, "ten-match sample cannot establish both a successful chase and a successful defence."
+    return {
+        "sample_size": completed_count,
+        "average_first_innings": round(sum(first_scores) / len(first_scores), 1),
+        "average_second_innings": round(sum(second_scores) / len(second_scores), 1),
+        "highest_innings": max(completed_scores),
+        "lowest_completed_innings": min(completed_scores),
+        "highest_successful_chase": max(chases),
+        "lowest_successful_defence": min(defences),
+    }, ""
+
+
+def validate_ground_stats(venue_records, ground_stats):
+    """Validate stored ground metrics when present; otherwise require derivability."""
+    expected, reason = derive_ground_stats(venue_records)
+    if expected is None:
+        return False, reason
+    if not isinstance(ground_stats, dict) or not ground_stats:
+        return True, ""
+    required = tuple(expected)
+    missing = [key for key in required if ground_stats.get(key) is None or ground_stats.get(key) == ""]
+    if missing:
+        return False, "ground profile is missing: " + ", ".join(missing) + "."
+
+    for key, expected_value in expected.items():
+        try:
+            actual = float(str(ground_stats.get(key)).replace(",", "").strip())
+        except (TypeError, ValueError):
+            return False, "ground profile metric " + key + " is not numeric."
+        tolerance = 0.01
+        if abs(actual - expected_value) > tolerance:
+            return False, "ground profile metric " + key + " does not match the verified last-ten scorecards."
+    return True, ""
+
+
 def validate_player_history_coverage(player):
     """Require ten verified appearances or a source-audited complete shorter career."""
     name=str(player.get("name") or "Unknown player")
@@ -209,6 +278,9 @@ def main():
         raise SystemExit("Report blocked: venue last-ten sample cannot calculate highest successful chase.")
     if not defence_values:
         raise SystemExit("Report blocked: venue last-ten sample cannot calculate lowest successful defence.")
+    ground_ok, ground_reason = validate_ground_stats(venue, data.get("ground_stats") or {})
+    if not ground_ok:
+        raise SystemExit("Report blocked: " + ground_reason)
     same=data.get("same_ground_last_5") or {}
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
@@ -244,10 +316,22 @@ def main():
                 raise SystemExit(f"Report blocked: duplicate or invalid opponent in overall-form records for {team.get('name')}.")
             form_keys.add(key)
     # This panel is the five latest matches at this venue overall, not five
-    # appearances by each finalist (which may not have five there).
-    for record in (same.get("matches") or [])[:5]:
+    # appearances by each finalist (which may not have five there). Validate
+    # fixture uniqueness and exact-ground identity before accepting the sample.
+    same_records=(same.get("matches") or [])[:5]
+    same_keys=[]
+    target_venue=norm_team(str(target_match.get("venue") or "").split(",")[0])
+    for record in same_records:
         if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or str(record.get("date")) >= target_date or not secure_source(record):
             raise SystemExit("Report blocked: incomplete, unsourced, or non-pre-match same-ground venue record.")
+        if norm_team(str(record.get("venue") or "").split(",")[0]) != target_venue:
+            raise SystemExit("Report blocked: same-ground last-five sample contains a different ground.")
+        key=venue_match_key(record)
+        if key is None:
+            raise SystemExit("Report blocked: same-ground scoreline cannot be parsed into two innings totals.")
+        same_keys.append(key)
+    if len(same_keys)!=5 or len(set(same_keys))!=5:
+        raise SystemExit("Report blocked: same-ground last-five sample must contain five unique fixtures.")
     for record in h2h[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","source")) or not secure_source(record):
             raise SystemExit("Report blocked: incomplete head-to-head record or missing HTTPS provenance.")
