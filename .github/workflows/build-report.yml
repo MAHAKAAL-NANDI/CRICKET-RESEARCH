@@ -520,7 +520,7 @@ jobs:
           if os.environ.get("DRY_RUN", "").casefold() == "true":
               print("DRY RUN PASSED: final-XI gates and rendered report validated; no Telegram API request was made and no delivery receipt will be recorded.")
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-                  out.write("dry_run=true\\n")
+                  out.write("dry_run=true\n")
               raise SystemExit(0)
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
