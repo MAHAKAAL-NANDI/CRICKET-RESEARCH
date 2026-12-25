@@ -160,16 +160,19 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
 
     forms = data.get("team_last_5") or {}
     same = data.get("same_ground_last_5") or {}
+    same_by_team = same.get("by_team") or {}
     if same.get("verified") is not True:
-        raise SystemExit("Squad preview blocked: same-ground last-five sample is not verified.")
-    same_matches = same.get("matches") or []
-    require_records(same_matches, 5, "same-ground last five", ("date", "teams", "score", "result", "venue", "source", "format"))
-    same_keys = [venue_key(row) for row in same_matches[:5]]
-    if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
-        raise SystemExit("Squad preview blocked: same-ground last five must contain five unique, pre-match scorecards.")
-    if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
-           for row in same_matches[:5]):
-        raise SystemExit("Squad preview blocked: same-ground sample contains a different ground or match format.")
+        raise SystemExit("Squad preview blocked: per-team same-ground history is not verified.")
+    for team in expected:
+        same_matches = same_by_team.get(team) or []
+        require_records(same_matches, 5, f"{team} same-ground matches", ("date", "teams", "score", "result", "venue", "source", "format", "opponent"))
+        same_keys = [venue_key(row) for row in same_matches[:5]]
+        if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
+            raise SystemExit(f"Squad preview blocked: {team} needs five unique pre-match same-ground scorecards.")
+        if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
+               or norm(str(row.get("team") or "")) != norm(team)
+               for row in same_matches[:5]):
+            raise SystemExit(f"Squad preview blocked: {team} same-ground sample has the wrong team, ground, or format.")
     for team in expected:
         rows = forms.get(team) or []
         require_records(rows, 5, f"{team} overall form", ("date", "opponent", "score", "opponent_score", "result", "source"))
