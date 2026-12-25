@@ -32,8 +32,27 @@ def merge(base, local, remote):
     return local
 
 
-def publish(folder, target, base, local, unchanged, cleaned):
+def fixture_key(path):
+    if not path.is_file():
+        return None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    match = payload.get("target_match") or {}
+    parts = [str(match.get(k) or "").strip() for k in ("team_1", "team_2", "date")]
+    return "|".join(parts) if all(parts) else None
+
+
+def require_fixture_identity(folder, expected_key):
+    actual_key = fixture_key(folder / "fixture.json")
+    if not expected_key or actual_key != expected_key:
+        raise RuntimeError(
+            "Refusing match-data persistence/cleanup: selected fixture identity changed "
+            f"(expected={expected_key!r}, current={actual_key!r})."
+        )
+
+
+def publish(folder, target, base, local, unchanged, cleaned, expected_key):
     fixture = folder / "fixture.json"
+    require_fixture_identity(folder, expected_key)
     if cleaned:
         fixture.unlink(missing_ok=True)
         if folder == DATA.parent:
@@ -87,6 +106,16 @@ def main():
     local_text = DATA.read_text(encoding="utf-8")
     base = json.loads(base_text)
     local = json.loads(local_text)
+    # Capture the slot identity before fetching/resetting origin; never let a
+    # concurrent fixture replacement redirect a refresh or terminal cleanup.
+    local_fixture_key = fixture_key(folder / "fixture.json")
+    if not local_fixture_key:
+        raise SystemExit("Selected match slot has no valid fixture identity; refusing persistence.")
+    local_match = local.get("target_match") or {}
+    local_target_key = "|".join(str(local_match.get(k) or "").strip() for k in ("team_1", "team_2", "date"))
+    if not cleaned and local_target_key != local_fixture_key:
+        raise SystemExit("Research target does not match selected slot fixture; refusing persistence.")
+    expected_fixture_key = local_fixture_key
     branch = os.getenv("PERSIST_BRANCH", "main").strip()
     if not re.fullmatch(r"[A-Za-z0-9._/-]+", branch) or branch.startswith("/") or ".." in branch.split("/"):
         raise SystemExit("Invalid PERSIST_BRANCH; refusing to write research data.")
@@ -94,7 +123,8 @@ def main():
         try:
             git("fetch", "origin", branch)
             git("reset", "--hard", "origin/" + branch)
-            if publish(folder, target, base, local, local_text == base_text, cleaned):
+            require_fixture_identity(folder, expected_fixture_key)
+            if publish(folder, target, base, local, local_text == base_text, cleaned, expected_fixture_key):
                 git("push", "origin", "HEAD:refs/heads/" + branch)
                 print("Persisted research updates with conflict-safe merge.")
             return
