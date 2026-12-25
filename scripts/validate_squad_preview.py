@@ -179,8 +179,15 @@ def main():
     target_date = str(match.get("date") or "")
     key = "|".join(expected + [target_date])
     try:
-        time_text = str(match.get("time") or "").strip().split()[0]
-        kickoff = datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        # Parse the fixture's full local time, including AM/PM. Truncating
+        # "1:45 PM IST" to "1:45" silently shifts kickoff to 01:45.
+        time_text = str(match.get("time") or "").strip().upper()
+        time_text = time_text.replace(" IST", "").replace(" UTC", "").strip()
+        if time_text.endswith((" AM", " PM")):
+            kickoff = datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %I:%M %p")
+        else:
+            kickoff = datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %H:%M")
+        kickoff = kickoff.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
     except (ValueError, IndexError):
         raise SystemExit("Squad preview blocked: fixture date/time cannot be verified.")
     if datetime.now(ZoneInfo("Asia/Kolkata")) >= kickoff:
