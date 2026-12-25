@@ -699,15 +699,7 @@ jobs:
               out.write("message_id=" + str(message_id) + "\n")
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
           PY
-      - name: Persist refreshed research data
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
-        env:
-          REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
-          PERSIST_BRANCH: ${{ github.ref_name }}
-        run: python scripts/persist_research_data.py
-      - name: Restore active match slot after persistence
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
-        run: python3 scripts/match_slot.py stage
+      # Save the Telegram message ID before any later research-data persistence can fail.
       - name: Record confirmed Telegram report delivery
         if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && (steps.report_gate.outputs.ready == 'true')
         env:
@@ -794,3 +786,13 @@ jobs:
           done
           echo "::error::Could not persist Telegram receipt to main after three safe attempts."
           exit 1
+
+      - name: Persist refreshed research data
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        env:
+          REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
+          PERSIST_BRANCH: ${{ github.ref_name }}
+        run: python scripts/persist_research_data.py
+      - name: Restore active match slot after persistence
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        run: python3 scripts/match_slot.py stage
