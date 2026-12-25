@@ -439,8 +439,8 @@ def main():
     if not valid_official_url(source) or (announced_at and not valid_timestamp(announced_at)):
         print("Official-page candidate lacks an approved HTTPS board domain or a valid explicit announcement timestamp; XI remains unconfirmed.")
         return 0
-    if not announced_at:
-        print("XI candidate has no explicit announcement timestamp; observation time cannot substitute, so XI remains unconfirmed.")
+    if not announced_at and source_type != "official_live_scorecard":
+        print("XI candidate has no explicit announcement timestamp and is not an official live scorecard; XI remains unconfirmed.")
         return 0
     expected = (str(match.get("team_1") or ""), str(match.get("team_2") or ""))
     for team in expected:
@@ -515,7 +515,7 @@ def main():
         "announced_at": announced_at,
         "observed_at": datetime.now(timezone.utc).isoformat(),
         "teams": confirmed,
-        "verification_method": "Rendered official board team panels; explicit XI section, exactly 11 names per side, roster-canonical matching and optional candidate cross-check.",
+        "verification_method": "Exact fixture verified on an official live scorecard; explicit Playing XI section, exactly 11 names per side, roster-canonical matching and optional candidate cross-check.",
         "verified_at": datetime.now(timezone.utc).isoformat(),
     }
     if not store_if_valid_official_xi(data, final_xi):
