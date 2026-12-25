@@ -22,8 +22,8 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         by_team = google_venue.build_same_ground_by_team(rows, ["Team A", "Team B"])
         self.assertEqual(len(by_team["Team A"]), 5)
         self.assertEqual(len(by_team["Team B"]), 5)
-        self.assertEqual(by_team["Team A"][0]["opponent"], "X")
-        self.assertEqual(by_team["Team B"][0]["opponent"], "Y")
+        self.assertEqual(by_team["Team A"][0]["opponent"], "V")
+        self.assertEqual(by_team["Team B"][0]["opponent"], "W")
 
     def test_barabati_stadium_resolves_to_known_exact_ground_records(self):
         self.assertEqual(
