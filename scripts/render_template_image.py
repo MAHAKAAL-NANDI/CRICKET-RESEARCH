@@ -124,7 +124,7 @@ def hist(player):
 panel(20,10,1112,82)
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,NAVY)
-fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("date","")} • {MATCH.get("time","")}',1060,18,True,INK)
+fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
 # Main column cards on left
 LX, LW=34,520
 RX2=598
