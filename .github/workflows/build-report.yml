@@ -488,8 +488,9 @@ jobs:
               "venue_last_10_matches": data.get("venue_last_10_matches"),
               "ground_stats": data.get("ground_stats"),
               "same_ground_last_5": data.get("same_ground_last_5"),
-              # Wicket changes alter which players remain on the report.
-              "live_state": data.get("live_state"),
+              # Only dismissal membership changes the player list. Ignore
+              # polling timestamps/source metadata to avoid needless edits.
+              "dismissed_players": (data.get("live_state") or {}).get("dismissed_players"),
           }
           revision_sha256 = hashlib.sha256(
               json.dumps(revision_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
