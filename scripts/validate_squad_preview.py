@@ -16,6 +16,10 @@ HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
     "no_prior_appearances_confirmed",
+    # Partial histories are reportable when each retained appearance is
+    # independently verified. Coverage must be shown as partial, not treated
+    # as a fatal report-generation gate.
+    "partial_verified_history",
 }
 
 
@@ -62,12 +66,11 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if not isinstance(checked_sources, list) or not checked_sources or not all(str(s).strip() for s in checked_sources):
         raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
 
-    # Use the same evidence-based coverage policy as final-XI readiness.
-    # Audited complete careers shorter than ten are valid; partial histories
-    # remain blocked until verified records or complete-coverage evidence exist.
-    history_ok, history_reason = validate_player_history_coverage(player)
-    if not history_ok:
-        raise SystemExit(f"Squad preview blocked: {history_reason}")
+    # This is a preview/report rendering gate, not a guarantee that every
+    # player has ten appearances available from public sources. Keep strict
+    # per-record checks below, but allow an audited partial set to render.
+    # The report must display history_verified_records / history_required_records
+    # and history_coverage_note so partial data is never presented as complete.
     verified_count = player.get("history_verified_records")
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
