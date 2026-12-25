@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.validate_research_ready import validate_ground_stats
+from scripts.validate_research_ready import derive_ground_stats, validate_ground_stats
 
 
 class GroundStatsValidationTests(unittest.TestCase):
@@ -36,6 +36,12 @@ class GroundStatsValidationTests(unittest.TestCase):
 
     def test_accepts_metrics_matching_the_verified_last_ten(self):
         self.assertEqual(validate_ground_stats(self.venue_records(), self.valid_stats()), (True, ""))
+
+    def test_derives_all_metrics_when_no_precomputed_ground_stats_exist(self):
+        derived, reason = derive_ground_stats(self.venue_records())
+        self.assertEqual(reason, "")
+        self.assertEqual(derived, self.valid_stats())
+        self.assertEqual(validate_ground_stats(self.venue_records(), {}), (True, ""))
 
     def test_rejects_missing_ground_metric(self):
         stats = self.valid_stats()
