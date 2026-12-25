@@ -66,9 +66,9 @@ W,H=REPORT_WIDTH,REPORT_HEIGHT
 # All existing layout coordinates scale proportionally to the larger canonical canvas.
 SCALE=2
 LAYOUT=W/1152
-im=Image.new("RGB",(W*SCALE,H*SCALE),"#eef4f9"); d=ImageDraw.Draw(im)
+im=Image.new("RGB",(W*SCALE,H*SCALE),"#4b5664"); d=ImageDraw.Draw(im)
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-NAVY="#102e55"; TEAL="#1681a8"; GREEN="#16a085"; RED="#e65353"; WHITE="#ffffff"; INK="#172b43"; EDGE="#b8cbd9"; PALE="#f4f8fc"; LIGHT="#e6eef6"
+NAVY="#17232f"; TEAL="#00b45a"; GREEN="#00b45a"; RED="#e84b4b"; WHITE="#263442"; TEXTWHITE="#ffffff"; INK="#f0f3f6"; EDGE="#536171"; PALE="#1e2b37"; LIGHT="#344250"
 def font(n,b=False):
     try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
@@ -82,7 +82,7 @@ def panel(x,y,w,h):
     d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=10*SCALE*LAYOUT,fill=WHITE,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
 def bar(x,y,w,h,s,c=NAVY,n=13):
     d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=7*SCALE*LAYOUT,fill=c)
-    d.rectangle((x*SCALE*LAYOUT,(y+h//2)*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,WHITE)
+    d.rectangle((x*SCALE*LAYOUT,(y+h//2)*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,TEXTWHITE)
 def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center"):
     d.rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=bg,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
     anchor="mm" if align=="center" else "lm"; xx=x+w/2 if align=="center" else x+3
