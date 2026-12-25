@@ -17,15 +17,12 @@ SCORECARD = """
 <table><tbody>
 <tr><th><h4>Bowling</h4></th><th>Overs</th><th>Maidens</th><th>Runs</th><th>Wickets</th><th>Wides</th><th>No balls</th></tr>
 <tr><td>Bryce Jackson</td><td>4.0</td><td>0</td><td>36</td><td>3</td><td>2</td><td>0</td></tr>
+<tr><td>Corey Rocchiccioli</td><td>3.0</td><td>0</td><td>22</td><td>1</td><td>0</td><td>0</td></tr>
 </tbody></table>
 <table><tbody>
 <tr><th colspan="3"><h4>Perth Scorchers Innings</h4></th><th>R</th><th>M</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
 <tr><td>1</td><td>Bryce Jackson</td><td>Did not bat</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td>2</td><td>Corey Rocchiccioli</td><td>not out</td><td><strong>8</strong></td><td>0</td><td>5</td><td>1</td><td>0</td><td>160.00</td></tr>
-</tbody></table>
-<table><tbody>
-<tr><th><h4>Bowling</h4></th><th>Overs</th><th>Maidens</th><th>Runs</th><th>Wickets</th><th>Wides</th><th>No balls</th></tr>
-<tr><td>Corey Rocchiccioli</td><td>3.0</td><td>0</td><td>22</td><td>1</td><td>0</td><td>0</td></tr>
 </tbody></table>
 """
 
