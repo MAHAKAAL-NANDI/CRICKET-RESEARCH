@@ -212,6 +212,14 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
+    def test_accepts_scorecard_notation_for_ground_highs_and_chases(self):
+        data = self.sample()
+        data["ground_stats"]["highest_innings"] = "160/3"
+        data["ground_stats"]["highest_successful_chase"] = "159/5"
+        data["ground_stats"]["lowest_successful_defence"] = "152/6"
+        ok, reason = MODULE.validate_ground_stats(data["venue_last_10_matches"], data["ground_stats"])
+        self.assertTrue(ok, reason)
+
     def test_rejects_missing_head_to_head_section(self):
         data = self.sample()
         data["h2h_last_5"] = []
