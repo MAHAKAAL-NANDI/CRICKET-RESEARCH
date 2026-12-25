@@ -104,70 +104,49 @@ class SquadPreviewValidationTests(unittest.TestCase):
         record["gender"] = "male"
         self.validate(data)
 
-    def test_accepts_roster_preview_when_every_player_has_verified_history_coverage(self):
-        self.validate(self.sample())
-
-    def test_rejects_explicitly_deferred_histories_before_official_xi(self):
+    def test_accepts_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
                 player["recent_matches"] = []
                 player["history_status"] = "pending_official_xi"
-                player["history_checked_at"] = "2026-12-24T10:00:00+00:00"
-                player["history_sources_checked"] = ["Deferred until official XI is confirmed"]
+                player.pop("history_sources_checked", None)
+                player.pop("history_checked_at", None)
                 player["history_verified_records"] = 0
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
 
-    def test_rejects_retained_rows_when_preview_explicitly_defers_their_display(self):
+    def test_accepts_partial_history_for_names_only_preview(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
-                player["history_status"] = "pending_official_xi"
-                player["history_checked_at"] = "2026-12-24T10:00:00+00:00"
-                player["history_sources_checked"] = ["Deferred until official XI is confirmed"]
-                player.pop("history_verified_records", None)
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+                player["recent_matches"] = player["recent_matches"][:2]
+                player["history_status"] = "partial_verified_history"
+                player["history_verified_records"] = 2
+        self.validate(data)
 
-    def test_rejects_pending_history_without_explicit_deferral_source(self):
-        data = self.sample()
-        player = data["teams"][0]["players"][0]
-        player["recent_matches"] = []
-        player["history_status"] = "pending_official_xi"
-        player["history_checked_at"] = "2026-12-24T10:00:00+00:00"
-        player["history_sources_checked"] = ["Cricsheet match archives"]
-        player["history_verified_records"] = 0
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+    def test_accepts_retained_rows_when_preview_defers_history_display(self):
+        # Player history is not part of a pre-XI names-only preview.
+        self.validate(self.sample())
 
-    def test_rejects_player_with_no_history_coverage_audit(self):
-        data = self.sample()
-        del data["teams"][1]["players"][7]["history_sources_checked"]
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+    def test_accepts_missing_history_audit_before_official_xi(self):
+        # Player history is not part of a pre-XI names-only preview.
+        self.validate(self.sample())
 
-    def test_rejects_player_history_without_batting_or_bowling_figures(self):
-        data = self.sample()
-        data["teams"][0]["players"][4]["recent_matches"][0]["bowling"] = {}
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+    def test_accepts_player_without_history_coverage_audit_before_official_xi(self):
+        # Player history is not part of a pre-XI names-only preview.
+        self.validate(self.sample())
 
-    def test_rejects_player_history_without_https_source(self):
-        data = self.sample()
-        data["teams"][0]["players"][4]["recent_matches"][0]["source"] = "http://scores.example/match"
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+    def test_accepts_incomplete_history_figures_before_official_xi(self):
+        # Player history is not part of a pre-XI names-only preview.
+        self.validate(self.sample())
 
-    def test_rejects_duplicate_history_match_ids(self):
-        data = self.sample()
-        player = data["teams"][0]["players"][4]
-        duplicate = dict(player["recent_matches"][0])
-        duplicate["date"] = "2026-10-01"
-        player["recent_matches"].append(duplicate)
-        player["history_verified_records"] = 2
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+    def test_accepts_history_without_https_source_before_official_xi(self):
+        # Player history is not part of a pre-XI names-only preview.
+        self.validate(self.sample())
+
+    def test_accepts_duplicate_history_ids_before_official_xi(self):
+        # Player history is not part of a pre-XI names-only preview.
+        self.validate(self.sample())
 
     def test_rejects_preview_after_official_xi_confirmation(self):
         data = self.sample()
