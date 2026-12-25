@@ -62,40 +62,43 @@ def validate_ground_stats(venue_records, ground_stats):
         except (TypeError, ValueError):
             return None
 
-    innings_first, innings_second, all_innings = [], [], []
+    first_scores, second_scores, completed_scores = [], [], []
     chases, defences = [], []
-    completed = 0
+    completed_count = 0
     for row in venue_records[:10]:
-        score_parts = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
-        team_parts = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        score_parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        team_parts = re.split(r"\s+vs\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
         if len(score_parts) != 2 or len(team_parts) != 2:
             return False, "ground metrics cannot parse both innings and team labels."
         totals = []
         for part in score_parts:
-            match = re.match(r"\\s*(\\d+)", part)
+            match = re.match(r"\s*(\d+)", part)
             if not match:
                 return False, "ground metrics require two numeric innings totals per scorecard."
             totals.append(int(match.group(1)))
-        innings_first.append(totals[0])
-        innings_second.append(totals[1])
-        all_innings.extend(totals)
+        first_scores.append(totals[0])
         result = str(row.get("result") or "")
+        if any(tag in result.casefold() for tag in ("no result", "abandoned", "match abandoned")):
+            continue
+        completed_count += 1
+        second_scores.append(totals[1])
+        completed_scores.extend(totals)
         winner = result.split(" won by ", 1)[0].strip().casefold()
         winner_idx = next((i for i, team in enumerate(team_parts) if team.strip().casefold() == winner), None)
-        if winner_idx is not None and "wicket" in result.casefold():
-            chases.append(totals[winner_idx])
-            completed += 1
-        elif winner_idx is not None and "run" in result.casefold():
-            defences.append(totals[winner_idx])
-            completed += 1
-    if not chases or not defences or completed == 0:
+        if winner_idx == 1 and "wicket" in result.casefold():
+            chases.append(totals[1])
+        elif winner_idx == 0 and "run" in result.casefold():
+            defences.append(totals[0])
+    if not completed_count or not second_scores:
+        return False, "ten-match sample has no completed innings for ground metrics."
+    if not chases or not defences:
         return False, "ten-match sample cannot establish both a successful chase and a successful defence."
     expected = {
-        "sample_size": completed,
-        "average_first_innings": sum(innings_first) / len(innings_first),
-        "average_second_innings": sum(innings_second) / len(innings_second),
-        "highest_innings": max(all_innings),
-        "lowest_completed_innings": min(all_innings),
+        "sample_size": completed_count,
+        "average_first_innings": sum(first_scores) / len(first_scores),
+        "average_second_innings": sum(second_scores) / len(second_scores),
+        "highest_innings": max(completed_scores),
+        "lowest_completed_innings": min(completed_scores),
         "highest_successful_chase": max(chases),
         "lowest_successful_defence": min(defences),
     }
