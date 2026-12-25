@@ -1,5 +1,8 @@
 import importlib.util
+import json
+import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import timedelta
 from pathlib import Path
 
@@ -36,6 +39,23 @@ class PollOfficialXITimingTests(unittest.TestCase):
         kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-27", "time": "12:15 AM IST"})
         self.assertEqual(kickoff.isoformat(), "2026-12-27T00:15:00+05:30")
         self.assertEqual((kickoff - timedelta(hours=1)).isoformat(), "2026-12-26T23:15:00+05:30")
+
+    def test_zero_timeout_poller_runs_one_verification_attempt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "research.json"
+            data.write_text(json.dumps({
+                "target_match": {
+                    "date": "2020-01-01",
+                    "time": "12:35 PM IST",
+                    "competition": "T20",
+                }
+            }), encoding="utf-8")
+            with patch.object(MODULE, "DATA", data), \
+                 patch.object(MODULE.subprocess, "run") as run, \
+                 patch.object(MODULE, "validate_official_xi", return_value=(False, "pending")), \
+                 patch("sys.argv", ["poll_official_xi.py", "--timeout-seconds", "0"]):
+                self.assertEqual(MODULE.main(), 0)
+                run.assert_called_once()
 
     def test_missing_or_malformed_fixture_time_fails_closed(self):
         for fixture in (
