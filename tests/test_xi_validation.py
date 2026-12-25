@@ -42,6 +42,9 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertIn("def store_if_valid_official_xi(data, xi):", verifier)
         for source in ("bcci_xi", "ca_xi", "icc_xi"):
             self.assertIn(f"store_if_valid_official_xi(data, {source})", verifier)
+        self.assertIn("final_xi = {", verifier)
+        self.assertIn("store_if_valid_official_xi(data, final_xi)", verifier)
+        self.assertIn("Rendered official-board XI rejected by shared readiness validator", verifier)
 
     def test_rejects_observation_time_without_real_announcement_time(self):
         data=self.valid_data()
