@@ -16,6 +16,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         ]}
         found=competitions(payload)
         self.assertEqual({row["id"] for row in found},{3185,3200})
+        self.assertIn("2407", KNOWN_MENS_T20_COMPETITIONS)
+        self.assertIn("2673", KNOWN_MENS_T20_COMPETITIONS)
         self.assertIn("3185", KNOWN_MENS_T20_COMPETITIONS)
         self.assertIn("4691", KNOWN_MENS_T20_COMPETITIONS)
 
