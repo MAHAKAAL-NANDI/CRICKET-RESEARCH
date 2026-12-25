@@ -410,7 +410,7 @@
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
     "checked_at": "2026-12-25T18:53:48.017939+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "published_squads": {
     "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
@@ -4775,8 +4775,7 @@
           "history_coverage_note": "0 verified cross-format scorecards found; no records were padded."
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-25T18:53:48.017939+00:00"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
     },
     {
       "name": "Brisbane Heat",
@@ -9962,8 +9961,7 @@
           ]
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-25T18:53:48.017939+00:00"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
     }
   ],
   "image_delivery": {
