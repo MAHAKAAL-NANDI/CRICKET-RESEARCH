@@ -1,4 +1,7 @@
 import unittest
+import subprocess
+import sys
+from pathlib import Path
 from scripts.validate_research_ready import validate_player_history_coverage
 from scripts.enforce_t20_histories import normalize_histories
 from scripts.fetch_cricket_australia_histories import competitions, is_supported_mens_t20_competition, KNOWN_MENS_T20_COMPETITIONS
@@ -138,6 +141,15 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         normalize_histories(data,mark=True,checked="2026-12-25T12:00:00+00:00")
         self.assertEqual(player["history_status"],"partial_verified_history")
         self.assertFalse(validate_player_history_coverage(player)[0])
+
+
+    def test_validator_imports_as_package_from_repository_root(self):
+        root=Path(__file__).resolve().parents[1]
+        result=subprocess.run(
+            [sys.executable,"-c","import scripts.validate_research_ready"],
+            cwd=root,capture_output=True,text=True,timeout=10
+        )
+        self.assertEqual(result.returncode,0,result.stderr)
 
 if __name__ == "__main__":
     unittest.main()
