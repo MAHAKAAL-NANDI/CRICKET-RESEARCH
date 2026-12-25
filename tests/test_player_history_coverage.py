@@ -24,7 +24,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
 
     def test_accepts_explicitly_confirmed_no_prior_appearances_with_source_evidence(self):
         player=self.player(0,"no_prior_appearances_confirmed")
-        player["history_no_appearances_evidence"]=[{"source_url":"https://example.com/player","source_name":"Official board profile","finding":"Verified no prior appearances"}]
+        player["history_no_appearances_evidence"]=[{"source_url":"https://example.com/player","source_name":"Official board profile","finding":"No T20 appearances listed"},{"source_url":"https://stats.example.org/player","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}]
         ok, reason=validate_player_history_coverage(player)
         self.assertTrue(ok, reason)
 
@@ -43,6 +43,39 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["history_required_records"]=5
         self.assertFalse(validate_player_history_coverage(player)[0])
         player=self.player(10,"partial_verified_history")
+        self.assertFalse(validate_player_history_coverage(player)[0])
+
+    def test_accepts_complete_short_career_only_with_two_source_audits(self):
+        player=self.player(5,"complete_career_under_10")
+        player["history_career_coverage"]={
+            "career_t20_appearances":5,
+            "verified_match_records":5,
+            "coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://board.example/player","source_name":"Official board scorecards","finding":"Career register lists five T20 appearances"},
+                {"source_url":"https://stats.example/player","source_name":"Independent statistics archive","finding":"Five T20 scorecards found; totals reconcile"},
+            ],
+        }
+        ok, reason=validate_player_history_coverage(player)
+        self.assertTrue(ok, reason)
+
+    def test_rejects_short_career_when_record_count_does_not_equal_career_total(self):
+        player=self.player(5,"complete_career_under_10")
+        player["history_career_coverage"]={
+            "career_t20_appearances":7,"verified_match_records":5,"coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://board.example/player","source_name":"Official board","finding":"Seven appearances"},
+                {"source_url":"https://stats.example/player","source_name":"Stats archive","finding":"Seven appearances"},
+            ],
+        }
+        self.assertFalse(validate_player_history_coverage(player)[0])
+
+    def test_rejects_short_career_with_only_one_audit_source(self):
+        player=self.player(5,"complete_career_under_10")
+        player["history_career_coverage"]={
+            "career_t20_appearances":5,"verified_match_records":5,"coverage_complete":True,
+            "evidence":[{"source_url":"https://board.example/player","source_name":"Official board","finding":"Five appearances"}],
+        }
         self.assertFalse(validate_player_history_coverage(player)[0])
 
 if __name__ == "__main__":
