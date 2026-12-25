@@ -8,12 +8,13 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/research.json"
 BASE="https://apiv2.cricket.com.au/web"
-# Official BBL fixture API IDs retained when the public catalogue omits completed series.
+# Official men's T20 fixture API IDs retained when the public catalogue omits completed series.
 KNOWN_MENS_T20_COMPETITIONS={
     "2407":"KFC Big Bash League 2023-24 (BBL|13)",
     "2673":"KFC Big Bash League 2024-25 (BBL|14)",
     "3185":"Big Bash League 2025-26 (BBL|15)",
     "4691":"KFC Big Bash League 2026-27 (BBL|16)",
+    "4708":"Study NT Top End T20 Series",
 }
 
 def norm(v):
@@ -32,11 +33,11 @@ def get(path,params=None):
     return data,url
 
 def is_supported_mens_t20_competition(label):
-    """Recognize senior men's Big Bash and Queensland T20 Max competitions only."""
+    """Recognize supported senior men's Australian T20 competitions."""
     value=str(label or "")
     if re.search(r"women|woman|female|hundred|wbb(l)?",value,re.I):
         return False
-    return bool(re.search(r"big bash|\bBBL\b|T20\s*Max",value,re.I))
+    return bool(re.search(r"big bash|\bBBL\b|T20\s*Max|top\s*end.*T20|T20.*top\s*end",value,re.I))
 
 
 def competitions(payload):
