@@ -59,7 +59,7 @@ class MatchSlotTests(unittest.TestCase):
                                      ("1", ["data/research.json"])):
             self.run_script(slot, "scripts/match_slot.py", "stage")
             (self.work / "data" / "research.json").write_text("{}")
-            self.run_script("2" if slot=="2" else "1", "scripts/persist_research_data.py", MATCH_CLEANED="true")
+            self.run_script("2" if slot== "2" else "1", "scripts/persist_research_data.py", MATCH_CLEANED="true")
             self.assertEqual(self.files(), expected_files)
         self.assertEqual(self.published("data/research.json"), {})
 
@@ -69,7 +69,7 @@ class MatchSlotTests(unittest.TestCase):
             ".github/workflows/research-only.yml",
         ):
             workflow = (ROOT / relative).read_text(encoding="utf-8")
-            values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
+            values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\\s*['\\"]?(\\d+)", workflow)]
             self.assertTrue(values, relative + " must configure the OpenCricket player cap")
             self.assertTrue(all(value <= 5 for value in values), relative + " exceeds the Starter API budget")
         profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
@@ -77,24 +77,24 @@ class MatchSlotTests(unittest.TestCase):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         self.assertNotIn("fetch_opencricket_profiles.py", monitor)
 
-    def test_telegram_delivery_supports_complete_squad_then_verified_xi(self):
+    def test_telegram_delivery_requires_complete_verified_final_xi(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         step = text.split("- name: Send exact-format report image to Telegram")[1]
         condition = next(line for line in step.splitlines() if line.strip().startswith("if:"))
         self.assertIn("steps.readiness.outputs.ready == 'true'", condition)
-        self.assertIn("steps.squad_preview.outputs.ready == 'true'", condition)
+        self.assertIn("steps.readiness.outputs.xi_confirmed == 'true'", condition)
         self.assertIn("steps.delivery.outputs.send == 'true'", condition)
         self.assertIn('expected_stage = "final_xi"', text)
         self.assertIn('expected_stage = "squad_preview"', text)
-        self.assertIn('if report_stage not in {"final_xi", "squad_preview"}:', text)
-        self.assertIn('report_stage = os.environ.get("REPORT_STAGE", "")', text)
+        self.assertIn('if report_stage != "final_xi":', text)
         self.assertIn("Verify full-squad preview readiness", text)
         self.assertIn("validate_squad_preview.py", text)
+        self.assertIn("squad_preview (validated complete published-squad report)", text)
         receipt = text.split("- name: Record confirmed Telegram report delivery")[1]
         receipt_condition = next(line for line in receipt.splitlines() if line.strip().startswith("if:"))
         self.assertIn("steps.readiness.outputs.ready == 'true'", receipt_condition)
-        self.assertIn("steps.squad_preview.outputs.ready == 'true'", receipt_condition)
-        self.assertIn("squad_preview (validated complete published-squad report)", text)
+        self.assertIn("steps.readiness.outputs.xi_confirmed == 'true'", receipt_condition)
+        self.assertIn("steps.delivery.outputs.send == 'true'", receipt_condition)
         preview = (ROOT / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
         self.assertIn("Full-Squad Pre-Toss Report Refresh", preview)
         self.assertIn("gh workflow run build-report.yml", preview)
