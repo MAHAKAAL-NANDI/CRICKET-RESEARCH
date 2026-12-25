@@ -245,7 +245,7 @@ jobs:
           print("Telegram confirmed public match report deletion.")
           PY
       - name: Purge fixture file, generated reports, and retained report artifacts
-        if: steps.cleanup.outputs.cleaned == 'true'
+        if: steps.cleanup.outputs.cleaned == 'true' && (steps.telegram_receipt.outputs.message_id == '' || steps.telegram_delete.outcome == 'success')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -254,10 +254,10 @@ jobs:
           for artifact_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq ".artifacts[] | select(.name == \"cricket-match-analysis-image-$MATCH_SLOT\" or .name == \"cricket-research-a3-landscape-excel-$MATCH_SLOT\" or .name == \"nandi-live-cricket-comparison-$MATCH_SLOT\") | .id"); do
             gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
           done
-      - name: Fail after local purge if Telegram report deletion was not confirmed
+      - name: Fail safely when Telegram report deletion was not confirmed
         if: steps.cleanup.outputs.cleaned == 'true' && steps.telegram_receipt.outputs.message_id != '' && steps.telegram_delete.outcome != 'success'
         run: |
-          echo "Local match data and artifacts were purged, but Telegram did not confirm public report deletion." >&2
+          echo "Telegram did not confirm public report deletion. Match data, fixture, receipt, and artifacts are being retained so the deletion can be retried safely." >&2
           exit 1
       - name: Check whether a complete official-XI report is ready
         id: readiness
@@ -273,7 +273,7 @@ jobs:
         if: steps.match.outputs.skip != 'true' && steps.cleanup.outputs.cleaned != 'true' && steps.readiness.outputs.ready == 'true'
         run: python scripts/build_report.py
       - name: Commit confirmed dismissal state and completion cleanup
-        if: steps.match.outputs.skip != 'true'
+        if: steps.match.outputs.skip != 'true' && (steps.cleanup.outputs.cleaned != 'true' || steps.telegram_receipt.outputs.message_id == '' || steps.telegram_delete.outcome == 'success')
         env:
           MATCH_CLEANED: ${{ steps.cleanup.outputs.cleaned }}
         run: python scripts/persist_research_data.py
