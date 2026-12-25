@@ -139,11 +139,21 @@ def parse(f,card,wanted,target_date):
         out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
     return out
 
+def opponent_key(value):
+    # Providers inconsistently append gender labels to the same team name.
+    # Remove only terminal labels so "Adelaide Strikers" and
+    # "Adelaide Strikers Men" resolve to the same opponent.
+    parts=norm(value).split()
+    while parts and parts[-1] in {"men","mens","women","womens","male","female"}:
+        parts.pop()
+    return " ".join(parts)
+
+
 def merge(player,incoming):
     rows=list(player.get("recent_matches") or [])
     for fresh in incoming:
-        day=str(fresh.get("date") or ""); opp=norm(fresh.get("opponent"))
-        old=next((r for r in rows if str(r.get("date") or "")==day and norm(r.get("opponent"))==opp),None)
+        day=str(fresh.get("date") or ""); opp=opponent_key(fresh.get("opponent"))
+        old=next((r for r in rows if str(r.get("date") or "")==day and opponent_key(r.get("opponent"))==opp),None)
         # Match identity must include the opponent. Two different fixtures can
         # occur on the same date; merging them by date alone contaminates the
         # player's scorecard and can falsely satisfy the ten-match history gate.
@@ -164,7 +174,7 @@ def merge(player,incoming):
                 old[field]=current
     unique={}
     for row in rows:
-        key=(str(row.get("date") or ""),norm(row.get("opponent")),str(row.get("match_id") or ""))
+        key=(str(row.get("date") or ""),opponent_key(row.get("opponent")),str(row.get("match_id") or ""))
         unique.setdefault(key,row)
     player["recent_matches"]=sorted(unique.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 
@@ -176,6 +186,9 @@ def annotate_coverage(data, checked_at):
         checked_sources.append("Cricket Australia official scorecards")
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
+            # Normalize cross-provider aliases already retained from earlier runs
+            # before calculating verified appearance counts.
+            merge(player, [])
             rows=player.get("recent_matches") or []
             verified=[]
             for row in rows:
