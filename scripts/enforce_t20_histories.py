@@ -4,7 +4,10 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from validate_research_ready import validate_player_history_coverage
+try:
+    from scripts.validate_research_ready import validate_player_history_coverage
+except ImportError:
+    from validate_research_ready import validate_player_history_coverage
 
 P = Path("data/research.json")
 
