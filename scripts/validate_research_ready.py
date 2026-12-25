@@ -43,6 +43,72 @@ def venue_match_key(record):
     return date,tuple(sorted(scores))
 
 
+def validate_ground_stats(venue_records, ground_stats):
+    """Require the six displayed ground metrics to match the ten verified scorecards."""
+    if not isinstance(ground_stats, dict) or not ground_stats:
+        return False, "ground profile metrics are missing."
+    required = (
+        "sample_size", "average_first_innings", "average_second_innings",
+        "highest_innings", "lowest_completed_innings",
+        "highest_successful_chase", "lowest_successful_defence",
+    )
+    missing = [key for key in required if ground_stats.get(key) is None or ground_stats.get(key) == ""]
+    if missing:
+        return False, "ground profile is missing: " + ", ".join(missing) + "."
+
+    def number(value):
+        try:
+            return float(str(value).replace(",", "").strip())
+        except (TypeError, ValueError):
+            return None
+
+    innings_first, innings_second, all_innings = [], [], []
+    chases, defences = [], []
+    completed = 0
+    for row in venue_records[:10]:
+        score_parts = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        team_parts = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        if len(score_parts) != 2 or len(team_parts) != 2:
+            return False, "ground metrics cannot parse both innings and team labels."
+        totals = []
+        for part in score_parts:
+            match = re.match(r"\\s*(\\d+)", part)
+            if not match:
+                return False, "ground metrics require two numeric innings totals per scorecard."
+            totals.append(int(match.group(1)))
+        innings_first.append(totals[0])
+        innings_second.append(totals[1])
+        all_innings.extend(totals)
+        result = str(row.get("result") or "")
+        winner = result.split(" won by ", 1)[0].strip().casefold()
+        winner_idx = next((i for i, team in enumerate(team_parts) if team.strip().casefold() == winner), None)
+        if winner_idx is not None and "wicket" in result.casefold():
+            chases.append(totals[winner_idx])
+            completed += 1
+        elif winner_idx is not None and "run" in result.casefold():
+            defences.append(totals[winner_idx])
+            completed += 1
+    if not chases or not defences or completed == 0:
+        return False, "ten-match sample cannot establish both a successful chase and a successful defence."
+    expected = {
+        "sample_size": completed,
+        "average_first_innings": sum(innings_first) / len(innings_first),
+        "average_second_innings": sum(innings_second) / len(innings_second),
+        "highest_innings": max(all_innings),
+        "lowest_completed_innings": min(all_innings),
+        "highest_successful_chase": max(chases),
+        "lowest_successful_defence": min(defences),
+    }
+    for key, expected_value in expected.items():
+        actual = number(ground_stats.get(key))
+        if actual is None:
+            return False, "ground profile metric " + key + " is not numeric."
+        tolerance = 0.11 if key.startswith("average_") else 0.01
+        if abs(actual - expected_value) > tolerance:
+            return False, "ground profile metric " + key + " does not match the verified last-ten scorecards."
+    return True, ""
+
+
 def validate_player_history_coverage(player):
     """Require ten verified appearances or a source-audited complete shorter career."""
     name=str(player.get("name") or "Unknown player")
@@ -209,6 +275,9 @@ def main():
         raise SystemExit("Report blocked: venue last-ten sample cannot calculate highest successful chase.")
     if not defence_values:
         raise SystemExit("Report blocked: venue last-ten sample cannot calculate lowest successful defence.")
+    ground_ok, ground_reason = validate_ground_stats(venue, data.get("ground_stats") or {})
+    if not ground_ok:
+        raise SystemExit("Report blocked: " + ground_reason)
     same=data.get("same_ground_last_5") or {}
     if not same or not same.get("verified") or len(same.get("matches") or [])<5:
         raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
