@@ -1,25 +1,30 @@
-name: Squad Preview Delivery (Disabled)
+name: Full-Squad Pre-Toss Report Refresh
 
 on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "Fixture slot (delivery is disabled for previews)"
+        description: "Configured fixture slot to research and report"
         required: false
         type: choice
         options:
           - "1"
           - "2"
+        default: "1"
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
-  disabled:
+  dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Enforce final-report-only Telegram policy
+      - name: Dispatch full-squad research and validated report build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLOT: ${{ inputs.slot || '1' }}
         run: |
-          echo "Squad-preview Telegram delivery is disabled."
-          echo "Only a complete, verified official-XI report may be sent to Telegram."
-          echo "Published squads may be rendered as internal artifacts, but no preview message is sent."
+          gh workflow run build-report.yml --ref main -f slot="$SLOT" -f force_refresh=true -f live_refresh=false
+          echo "Triggered full-squad pre-toss report refresh for configured slot $SLOT."
+          echo "Telegram delivery will occur only after every report section and every published-squad player history passes completeness/provenance validation; after toss, verified XI refresh edits the report."
