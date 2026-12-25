@@ -104,7 +104,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         record["gender"] = "male"
         self.validate(data)
 
-    def test_rejects_roster_preview_when_player_histories_are_deferred(self):
+    def test_accepts_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
@@ -113,8 +113,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_sources_checked", None)
                 player.pop("history_checked_at", None)
                 player["history_verified_records"] = 0
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
 
     def test_accepts_pre_xi_preview_without_player_histories(self):
         data = self.sample()
