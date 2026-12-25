@@ -302,6 +302,8 @@ def players(team,x,y,h,headcolor):
     def player_strength(player, role):
         # Compare rates per actual batting/bowling appearance, not raw totals
         # that unfairly reward players with more recorded matches.
+        if partial_squad_report:
+            return (0, 0, 0)  # Preserve published squad order; do not inspect histories pre-XI.
         matches=hist(player)
         batting=[m.get("batting") or {} for m in matches
                  if (m.get("batting") or {}).get("runs") is not None
@@ -347,9 +349,9 @@ def players(team,x,y,h,headcolor):
         for p in group:
             # Before the official XI, show every published squad name but never
             # leak stale/partial player statistics into the preview.
-            records=hist(p)
+            records=[] if partial_squad_report else hist(p)
             bg=PALE if stripe%2==0 else WHITE; stripe+=1
-            profile_rows=shared_rows("player_profile",player=p.get("name"))
+            profile_rows=[] if partial_squad_report else shared_rows("player_profile",player=p.get("name"))
             profile=profile_rows[0] if profile_rows else {}
             career=profile.get("opencricket_career") or {}
             career_format=career.get("T20") or career.get("T20I") or {}
@@ -366,7 +368,7 @@ def players(team,x,y,h,headcolor):
                         (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
                 and (bool(record.get("batting")) or bool(record.get("bowling")))
             )
-            history_label=(f"{coverage}/10 SOURCED • SQUAD PREVIEW{career_label}" if partial_squad_report
+            history_label=("HISTORY PENDING OFFICIAL XI" if partial_squad_report
                             else f"{coverage}/10 SOURCED{career_label}")
             cell(x+4,yy+rh,namew,rh,history_label,bg,10,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
