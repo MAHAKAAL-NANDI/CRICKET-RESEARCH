@@ -136,6 +136,29 @@ class RendererPathTests(unittest.TestCase):
         self.assertIn("H. CHASE: 118", output)
         self.assertIn("L. DEFENCE: 100", output)
 
+    def test_pre_xi_squad_table_shows_names_without_empty_history_columns(self):
+        namespace = self.render(False)
+        output = self.drawn(
+            namespace,
+            "__unused__",
+        ) if False else None
+        texts = []
+        real = ImageDraw.ImageDraw.text
+
+        def record_text(draw, xy, text, *args, **kwargs):
+            texts.append(str(text))
+            return real(draw, xy, text, *args, **kwargs)
+
+        with patch.object(ImageDraw.ImageDraw, "text", record_text):
+            namespace["players"](namespace["A"], namespace["RX"], namespace["SY"] + 368, 700, "#17365D")
+        rendered = "\\n".join(texts)
+        self.assertIn("PUBLISHED SQUAD PLAYER", rendered)
+        self.assertIn("A Player 0", rendered)
+        self.assertNotIn("SOURCED", rendered)
+        self.assertNotIn("BAT", rendered)
+        self.assertNotIn("BALL", rendered)
+        self.assertNotIn("LAST 10 MATCHES", rendered)
+
     def test_workbook_builds(self):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
