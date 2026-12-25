@@ -369,7 +369,7 @@ jobs:
               data = json.load(handle)
           valid, reason = validate_official_xi(data)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("confirmed=" + ("true" if valid else "false") + "\\n")
+              output.write("confirmed=" + ("true" if valid else "false") + "\n")
           if valid:
               print("Both exact-fixture official XIs have verified source and announcement timestamps.")
           else:
@@ -610,7 +610,7 @@ jobs:
                       raise SystemExit("Telegram read-only " + method + " check failed.")
               print("DRY RUN PASSED: stage-specific readiness gates, rendered report, bot token and target chat validated; no message was sent and no delivery receipt was recorded.")
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-                  out.write("dry_run=true\\n")
+                  out.write("dry_run=true\n")
               raise SystemExit(0)
           boundary = "----NandiCricketReportBoundary"
           caption = ""
