@@ -15,15 +15,6 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
-    "no_prior_appearances_confirmed",
-    # Partial histories are reportable when each retained appearance is
-    # independently verified. Coverage must be shown as partial, not treated
-    # as a fatal report-generation gate.
-    "partial_verified_history",
-    # A zero-row retrieval gap is displayable in a pre-toss squad preview when
-    # the sources checked and timestamp are recorded. This is NOT proof that the
-    # player has no prior appearances; final-XI readiness remains strict.
-    "no_verified_records_in_checked_sources",
 }
 
 
@@ -57,10 +48,13 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         raise SystemExit(f"Squad preview blocked: {name} has an invalid or oversized recent history.")
     status = str(player.get("history_status") or "")
     if status not in HISTORY_STATUSES:
-        if status in {"partial_verified_history", "no_verified_records_in_checked_sources"}:
-            _, reason = validate_player_history_coverage(player)
-            raise SystemExit(f"Squad preview blocked: {name} history coverage is incomplete: {reason}")
-        raise SystemExit(f"Squad preview blocked: {name} has no explicit verified-history coverage status (status={status or 'missing'}).")
+        raise SystemExit(
+            f"Squad preview blocked: {name} has incomplete player history "
+            f"(status={status or 'missing'}); only ten verified matches or a fully audited shorter career is accepted."
+        )
+    coverage_ok, coverage_reason = validate_player_history_coverage(player)
+    if not coverage_ok:
+        raise SystemExit(f"Squad preview blocked: {name} history coverage is incomplete: {coverage_reason}")
     checked_at = str(player.get("history_checked_at") or "").strip()
     try:
         datetime.fromisoformat(checked_at.replace("Z", "+00:00"))
