@@ -10,8 +10,10 @@ DATA=ROOT/"data/research.json"
 BASE="https://apiv2.cricket.com.au/web"
 # Official BBL fixture API IDs retained when the public catalogue omits completed series.
 KNOWN_MENS_T20_COMPETITIONS={
-    "3185":"Big Bash League (2023-24 to 2025-26)",
-    "4691":"KFC Big Bash League 2026-27",
+    "2407":"KFC Big Bash League 2023-24 (BBL|13)",
+    "2673":"KFC Big Bash League 2024-25 (BBL|14)",
+    "3185":"Big Bash League 2025-26 (BBL|15)",
+    "4691":"KFC Big Bash League 2026-27 (BBL|16)",
 }
 
 def norm(v):
