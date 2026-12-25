@@ -155,7 +155,7 @@ def to_record(row, target_date, player_name, player_id):
     if not date or date >= target_date:
         return None
     url = str(row.get("scorecard_url") or "").strip()
-    if not re.match(r"^https://(?:www\\.)?(?:espn)?cricinfo\\.com/", url, re.I) or "/full-scorecard" not in url:
+    if not re.match(r"^https://(?:www\.)?(?:espn)?cricinfo\.com/", url, re.I) or "/full-scorecard" not in url:
         return None
     match = re.search(r"/scorecard/(\d+)(?:/|$)", url)
     if not match:
