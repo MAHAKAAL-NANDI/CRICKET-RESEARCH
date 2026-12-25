@@ -133,11 +133,17 @@ jobs:
           shutil.copyfile("data/research.json",target)
           print("Persisting verified XI to "+str(target))
           PY
+          # Record a bounded dispatch marker and suppress repeat builds while a
+          # final-XI Telegram receipt exists or the five-minute cooldown is active.
+          python scripts/prepare_xi_report_dispatch.py
+          if [ "${MATCH_SLOT}" = "2" ]; then
+            cp data/research.json data/match2/research.json
+          fi
           git add "$(python3 scripts/match_slot.py path)"
           if git diff --cached --quiet; then
-            echo "Verified XI already persisted."
+            echo "Verified XI and dispatch marker already persisted."
           else
-            git commit -m "Persist verified official playing XI [skip ci]"
+            git commit -m "Persist verified XI and dispatch cooldown [skip ci]"
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
 
@@ -151,7 +157,7 @@ jobs:
           echo "Dispatched validated-gate squad preview build for slot $MATCH_SLOT."
 
       - name: Dispatch final XI report build for this fixture
-        if: steps.stage.outputs.active == 'true' && steps.verify.outputs.confirmed == 'true'
+        if: steps.stage.outputs.active == 'true' && steps.verify.outputs.confirmed == 'true' && steps.persist.outputs.dispatch == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
