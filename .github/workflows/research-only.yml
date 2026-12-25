@@ -4,6 +4,7 @@ name: Research Only - Full Cricket Data Validation
 on:
   push:
     branches:
+      - main
       - feat/central-source-hub
     paths:
       - .github/workflows/research-only.yml
@@ -23,6 +24,8 @@ on:
       - scripts/fetch_match_squads.py
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
+      - scripts/fetch_cricket_australia_histories.py
+      - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_opencricket_profiles.py
       - tests/test_player_name_aliases.py
       - scripts/player_name_aliases.py
