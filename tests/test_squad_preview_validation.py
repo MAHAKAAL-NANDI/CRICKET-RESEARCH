@@ -214,11 +214,10 @@ class SquadPreviewValidationTests(unittest.TestCase):
             row["format"] = match_format
         self.validate(data)
 
-    def test_rejects_missing_ground_profile_metrics(self):
+    def test_derives_ground_profile_metrics_when_not_precomputed(self):
         data = self.sample()
         data.pop("ground_stats")
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
 
     def test_rejects_ground_profile_metrics_that_disagree_with_last_ten(self):
         data = self.sample()
