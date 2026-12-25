@@ -114,7 +114,7 @@ def validate_ground_stats(venue_records, ground_stats):
             # value in the report. Averages remain strict decimal numbers.
             if key in {"highest_innings", "lowest_completed_innings",
                        "highest_successful_chase", "lowest_successful_defence"}:
-                score_match = re.match(r"^\\s*(\\d+)(?:/\\d+)?(?:\\s|$)", raw_value)
+                score_match = re.match(r"^\s*(\d+)(?:/\d+)?(?:\s|$)", raw_value)
                 if not score_match:
                     raise ValueError("invalid score notation")
                 actual = float(score_match.group(1))
