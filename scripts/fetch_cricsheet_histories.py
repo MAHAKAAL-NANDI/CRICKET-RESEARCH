@@ -507,8 +507,9 @@ def merge_records(existing, incoming):
 
 
 def official_xi_players(data, xi_verified):
-    """Return incomplete player histories for all published squad members pre-XI,
-    then restrict collection to the exact verified XI after announcement."""
+    """Return incomplete player histories only after the exact official XI is verified."""
+    if not xi_verified:
+        return []
     match = data.get("target_match") or {}
     allowed_by_team = None
     if xi_verified:
@@ -576,7 +577,7 @@ def main():
 
     players_to_resolve = official_xi_players(data, xi_verified)
     if not xi_verified:
-        print("Official XI pending; collecting histories for every published squad member before the toss. " + xi_reason)
+        print("Official XI pending; player histories are deferred. Cricsheet will refresh only shared H2H and venue panels. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -602,7 +603,7 @@ def main():
     # this pre-toss collection path existed. That stale deferral must not trigger
     # the six-hour cooldown: give every published squad member one real source pass.
     players = [p for team in data.get("teams", [])[:2] for p in team.get("players", []) if p.get("name")]
-    squad_history_unchecked = any(
+    squad_history_unchecked = xi_verified and any(
         str(p.get("history_status") or "") in {"", "pending_official_xi"}
         or not p.get("history_checked_at")
         or "Deferred until official XI is confirmed" in (p.get("history_sources_checked") or [])
