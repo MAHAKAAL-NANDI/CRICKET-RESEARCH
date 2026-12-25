@@ -116,33 +116,32 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
-    def test_rejects_partial_verified_history(self):
+    def test_accepts_pre_xi_preview_without_player_histories(self):
         data = self.sample()
-        player = data["teams"][0]["players"][0]
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"] = []
+                player["history_status"] = "pending_official_xi"
+                player["history_verified_records"] = 0
+                player.pop("history_sources_checked", None)
+                player.pop("history_checked_at", None)
+        self.validate(data)
+
+    def test_accepts_pre_xi_preview_with_partial_history_deferred(self):
+        data = self.sample()
+        player = data["teams"][1]["players"][7]
         player["recent_matches"] = player["recent_matches"][:2]
         player["history_status"] = "partial_verified_history"
         player["history_verified_records"] = 2
-        player["history_coverage_note"] = "2 verified cross-format scorecards found; no records were padded."
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
 
-    def test_rejects_nine_matches_without_complete_short_career_proof(self):
-        data = self.sample()
-        player = data["teams"][1]["players"][7]
-        player["recent_matches"] = player["recent_matches"][:9]
-        player["history_status"] = "partial_verified_history"
-        player["history_verified_records"] = 9
-        with self.assertRaises(SystemExit):
-            self.validate(data)
-
-    def test_rejects_zero_verified_history_records(self):
+    def test_accepts_pre_xi_preview_with_zero_histories_deferred(self):
         data = self.sample()
         player = data["teams"][0]["players"][0]
         player["recent_matches"] = []
         player["history_status"] = "no_verified_records_in_checked_sources"
         player["history_verified_records"] = 0
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
 
     def test_accepts_retained_rows_when_preview_defers_history_display(self):
         # Player history is not part of a pre-XI names-only preview.
