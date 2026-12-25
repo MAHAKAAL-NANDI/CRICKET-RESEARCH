@@ -115,6 +115,7 @@ jobs:
               out.write("confirmed="+("true" if ok else "false")+"\n")
           PY
       - name: Persist verified XI to active fixture branch
+        id: persist
         if: steps.verify.outputs.confirmed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
