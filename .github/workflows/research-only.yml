@@ -136,6 +136,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/fetch_cricket_australia_histories.py
+      - name: Supplement published-squad player histories from official PCB Top End T20 scorecards
+        # Use the same official scorecard supplement as the full report builder.
+        # It safely skips non-men's-T20 targets; strict readiness remains authoritative.
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/fetch_pcb_top_end_histories.py
       - name: Supplement published-squad histories from Pavilion T20 Max archive
         # Toombul's public club archive supplies scorecard-level men's T20 Max data
         # for players with a verified Toombul profile; other players are skipped.
