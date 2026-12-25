@@ -317,6 +317,17 @@ jobs:
           if ! python scripts/fetch_bigballsdata_histories.py; then
             echo "::warning::BigBallsData scorecard supplement unavailable; existing verified histories are retained and strict readiness validation remains active."
           fi
+      - name: Supplement player histories from Cricket Database API
+        if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 4
+        continue-on-error: true
+        env:
+          CRICKETDATABASE_API_KEY: ${{ secrets.CRICKETDATABASE_API_KEY }}
+          CRICKETDATABASE_MAX_PLAYERS: "8"
+        run: |
+          if ! python scripts/fetch_cricketdatabase_histories.py; then
+            echo "::warning::Cricket Database API history supplement failed; strict player-history readiness validation remains active."
+          fi
       - name: Supplement exact-ground last ten from FenStats
         if: steps.refresh.outputs.refresh == 'true'
         run: |
