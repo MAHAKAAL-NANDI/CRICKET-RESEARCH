@@ -88,12 +88,27 @@ def validate_official_xi(data, now=None):
         return False, "XI target fixture key does not match."
     if not valid_source_url(xi.get("source")):
         return False, "XI source must be an HTTPS URL on an approved cricket or official-team domain."
-    # A collector observation timestamp proves when the system saw a scorecard,
-    # not when the teams announced their XI. Never substitute observed_at for
-    # the fixture-specific announcement time.
+    # An explicit announcement timestamp is preferred. Some official live
+    # scorecards expose the confirmed toss/playing-XI panel but no announcement
+    # timestamp. For those pages only, record when the verified official
+    # scorecard was observed; do not label that value as announced_at.
     timestamp = xi.get("announced_at")
-    if not valid_announcement_timestamp(timestamp, now=now):
-        return False, "XI announcement time must be a valid timezone-aware timestamp and not be in the future."
+    if timestamp:
+        if not valid_announcement_timestamp(timestamp, now=now):
+            return False, "XI announcement time must be a valid timezone-aware timestamp and not be in the future."
+    else:
+        source_type = str(xi.get("source_type") or "").casefold()
+        method = str(xi.get("verification_method") or "").casefold()
+        observed_at = xi.get("observed_at") or xi.get("verified_at")
+        scorecard_proof = (
+            source_type == "official_live_scorecard"
+            and "exact fixture" in method
+            and ("playing xi" in method or "playing-11" in method)
+            and "11" in method
+            and valid_announcement_timestamp(observed_at, now=now)
+        )
+        if not scorecard_proof:
+            return False, "XI requires an explicit announcement time or a verified official live-scorecard observation timestamp with exact-fixture XI evidence."
     teams = xi.get("teams") or {}
     for team in (match.get("team_1"), match.get("team_2")):
         names = [normalized_name(name) for name in teams.get(team, [])]
