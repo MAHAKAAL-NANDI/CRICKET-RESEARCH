@@ -228,11 +228,12 @@ def main():
         names = [str(p["name"]).strip().casefold() for p in players]
         if not 11 <= len(players) <= 30 or len(set(names)) != len(names):
             raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–30 distinct roster names; found {len(players)}.")
-        # Pre-XI previews validate squad identity and names only. Player histories
-        # are intentionally deferred until the official XI is confirmed.
+        # The pre-toss report must include verified histories for every published
+        # squad member. Pending/placeholder player panels are not sendable.
+        validate_player_history(player, target_date, target_format, target_gender)
 
     validate_sections(data, expected, target_date, match.get("venue") or "", target_format)
-    print("Internal squad preview ready: published squad names and all shared research panels are verified. Player histories are pending official XI; NOT FOR TELEGRAM DELIVERY.")
+    print("Pre-toss full-squad report ready: all published squad player histories and every shared research panel are verified; eligible for Telegram delivery.")
 
 
 if __name__ == "__main__":
