@@ -375,6 +375,7 @@ def store_if_valid_official_xi(data, xi):
     candidate_data["official_playing_xi"] = xi
     valid, reason = validate_official_xi(candidate_data)
     if not valid:
+        data.pop("official_playing_xi", None)
         print("Official XI rejected by shared readiness validator: " + str(reason))
         return False
     data["official_playing_xi"] = xi
