@@ -33,15 +33,17 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertFalse(valid_announcement_timestamp("2027-01-01T00:00:00+00:00", now=datetime(2026,12,19,tzinfo=timezone.utc)))
         self.assertTrue(valid_announcement_timestamp("2026-12-19T10:00:00Z", now=datetime(2026,12,19,12,tzinfo=timezone.utc)))
 
-    def test_accepts_timestamped_official_live_scorecard_observation(self):
+    def test_rejects_observation_time_without_real_announcement_time(self):
         data=self.valid_data()
         xi=data["official_playing_xi"]
         xi["source"]="https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
         xi["source_type"]="official_live_scorecard"
         xi["announced_at"]=None
         xi["observed_at"]="2026-12-19T10:05:00+00:00"
+        self.assertFalse(validate_official_xi(data)[0])
+        xi["announced_at"]="2026-12-19T10:00:00+00:00"
         self.assertTrue(validate_official_xi(data)[0])
-        xi["observed_at"]="2027-01-01T00:00:00+00:00"
+        xi["announced_at"]="2027-01-01T00:00:00+00:00"
         self.assertFalse(validate_official_xi(data)[0])
 
     def test_rejects_third_party_cricbuzz_as_official_xi_source(self):
