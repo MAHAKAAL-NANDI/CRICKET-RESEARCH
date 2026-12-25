@@ -49,7 +49,10 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         raise SystemExit(f"Squad preview blocked: {name} has an invalid or oversized recent history.")
     status = str(player.get("history_status") or "")
     if status not in HISTORY_STATUSES:
-        raise SystemExit(f"Squad preview blocked: {name} has no explicit verified-history coverage status.")
+        if status in {"partial_verified_history", "no_verified_records_in_checked_sources"}:
+            _, reason = validate_player_history_coverage(player)
+            raise SystemExit(f"Squad preview blocked: {name} history coverage is incomplete: {reason}")
+        raise SystemExit(f"Squad preview blocked: {name} has no explicit verified-history coverage status (status={status or 'missing'}).")
     checked_at = str(player.get("history_checked_at") or "").strip()
     try:
         datetime.fromisoformat(checked_at.replace("Z", "+00:00"))
