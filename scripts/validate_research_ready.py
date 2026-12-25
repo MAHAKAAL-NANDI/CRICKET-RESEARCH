@@ -107,10 +107,21 @@ def validate_ground_stats(venue_records, ground_stats):
         return False, "ground profile is missing: " + ", ".join(missing) + "."
 
     for key, expected_value in expected.items():
+        raw_value = str(ground_stats.get(key)).replace(",", "").strip()
         try:
-            actual = float(str(ground_stats.get(key)).replace(",", "").strip())
+            # Scorecard-style ground records may retain wickets (e.g. 220/3).
+            # Compare the innings total, while preserving the original display
+            # value in the report. Averages remain strict decimal numbers.
+            if key in {"highest_innings", "lowest_completed_innings",
+                       "highest_successful_chase", "lowest_successful_defence"}:
+                score_match = re.match(r"^\s*(\d+)(?:/\d+)?(?:\s|$)", raw_value)
+                if not score_match:
+                    raise ValueError("invalid score notation")
+                actual = float(score_match.group(1))
+            else:
+                actual = float(raw_value)
         except (TypeError, ValueError):
-            return False, "ground profile metric " + key + " is not numeric."
+            return False, "ground profile metric " + key + " is not numeric or valid score notation."
         tolerance = 0.01
         if abs(actual - expected_value) > tolerance:
             return False, "ground profile metric " + key + " does not match the verified last-ten scorecards."

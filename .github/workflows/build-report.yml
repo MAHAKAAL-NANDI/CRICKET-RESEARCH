@@ -172,9 +172,15 @@ jobs:
           cricket_australia_version=data.get("cricket_australia_player_history_version")
           bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
           bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
-          # Never let the six-hour freshness cache suppress collectors while the
-          # readiness gate still has known data gaps.
-          players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
+          # Before official XI confirmation, published squad extras are names-only:
+          # do not trigger repeated player-history archive refreshes for 30–40
+          # roster members. The final-XI gate refreshes and validates the selected
+          # eleven per side once the exact fixture's official XIs are verified.
+          from scripts.xi_validation import validate_official_xi
+          xi_valid, xi_reason = validate_official_xi(data)
+          players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])] if xi_valid else []
+          if not xi_valid:
+              print("Official XI pending; deferring player-history refresh until both XIs are verified: " + str(xi_reason))
           def unique_history_count(player):
               records=player.get("recent_matches") or []
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
@@ -501,7 +507,7 @@ jobs:
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true' && steps.delivery.outputs.send == 'true'
+        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.delivery.outputs.send == 'true' && ((steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true'))
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -527,10 +533,14 @@ jobs:
           final_ready = os.environ.get("FINAL_READY") == "true"
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
           preview_ready = os.environ.get("PREVIEW_READY") == "true"
-          if report_stage != "final_xi":
-              raise SystemExit("Refusing Telegram send: only a confirmed final-XI report may be delivered.")
-          if not final_ready or not xi_confirmed:
-              raise SystemExit("Refusing Telegram send: final-XI report requires verified XI and complete final readiness.")
+          if report_stage == "final_xi":
+              if not final_ready or not xi_confirmed:
+                  raise SystemExit("Refusing Telegram send: final-XI report requires verified XI and complete final readiness.")
+          elif report_stage == "squad_preview":
+              if final_ready or xi_confirmed or not preview_ready:
+                  raise SystemExit("Refusing Telegram send: squad preview requires pending XI and independently passed full-squad readiness.")
+          else:
+              raise SystemExit("Refusing Telegram send: unknown or unvalidated report stage.")
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
           if not token or not chat_id:
@@ -609,11 +619,12 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
         run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
-        if: steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true' && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
+        if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && ((steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true'))
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
           XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
+          PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
           REPORT_STAGE: ${{ steps.delivery.outputs.report_stage }}
           PERSIST_BRANCH: ${{ github.ref_name }}
         run: |
@@ -626,8 +637,15 @@ jobs:
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           report_stage = os.environ.get("REPORT_STAGE", "")
-          if report_stage != "final_xi":
-              raise SystemExit("Refusing to record a receipt for a non-final-XI report stage.")
+          if report_stage not in {"final_xi", "squad_preview"}:
+              raise SystemExit("Refusing to record a receipt for an unknown report stage.")
+          xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
+          final_ready = os.environ.get("FINAL_READY") == "true"
+          preview_ready = os.environ.get("PREVIEW_READY") == "true"
+          if report_stage == "final_xi" and not (final_ready and xi_confirmed):
+              raise SystemExit("Refusing final-XI receipt without confirmed XI and final readiness.")
+          if report_stage == "squad_preview" and (final_ready or xi_confirmed or not preview_ready):
+              raise SystemExit("Refusing squad-preview receipt without pending XI and full-squad readiness.")
           field = "image_delivery"
           status = "telegram_confirmed"
           message_id = int(os.environ.get("MESSAGE_ID", "0"))

@@ -155,32 +155,27 @@ def main():
         if normalize_player_name(name)
     }
 
-    # Keep the full researched squad visible until ten minutes before kickoff.
-    # At cutoff, narrow to the exact saved official XI for this fixture; never
-    # substitute predicted lineups or an XI belonging to another match.
+    # Keep the complete published squads until both exact-fixture official XIs
+    # are verified. The moment both XIs pass validation, remove every non-XI
+    # name; do not wait for a fixed pre-kickoff cutoff or infer a lineup.
     xi = data.get("official_playing_xi") or {}
     match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-    cutoff_reached = False
-    try:
-        cutoff_reached = local_now >= start - timedelta(minutes=10)
-    except NameError:
-        cutoff_reached = False
     xi_names = {str(t.get("name") or ""): verified_xi_names(xi, str(t.get("name") or ""), match_key)
                 for t in teams[:2]}
     xi_is_verified = len(teams[:2]) == 2 and all(names is not None for names in xi_names.values())
-    if cutoff_reached and xi_is_verified:
+    if xi_is_verified:
         xi_is_verified = all(
             len({normalize_player_name(p.get("name")) for p in team.get("players", [])
                  if normalize_player_name(p.get("name"))} & xi_names.get(str(team.get("name") or ""), set())) == 11
             for team in teams[:2]
         )
-    if cutoff_reached and xi_is_verified:
+    if xi_is_verified:
         for team in teams[:2]:
             team_name = str(team.get("name") or "")
             team["players"] = [p for p in team.get("players", [])
                                if normalize_player_name(p.get("name")) in xi_names.get(team_name, set())]
-    elif cutoff_reached:
-        print("10-minute cutoff reached but official XI is not verified; retaining squad and withholding XI-only status.")
+    else:
+        print("Official XI is not verified for both teams; retaining complete published squads and deferring player histories.")
 
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
     while len(teams) < 2:
@@ -262,7 +257,7 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                if p.get("history_status") == "pending_official_xi":
+                if not xi_is_verified:
                     history_rows = []
                 else:
                     history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
@@ -272,7 +267,7 @@ def main():
                     ws.cell(subrow, base+1, label)
                     for k in range(10):
                         value = match_value(matches[k], kind) if k < len(matches) else ""
-                        if not matches and p.get("history_status") == "pending_official_xi":
+                        if not matches and not xi_is_verified:
                             value = "Pending official XI — player history refresh is deferred"
                         ws.cell(subrow, base+2+k, value)
             row += 2

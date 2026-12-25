@@ -77,23 +77,25 @@ class MatchSlotTests(unittest.TestCase):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         self.assertNotIn("fetch_opencricket_profiles.py", monitor)
 
-    def test_telegram_delivery_requires_complete_verified_final_xi(self):
+    def test_telegram_delivery_supports_validated_squad_preview_and_final_xi(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         step = text.split("- name: Send exact-format report image to Telegram")[1]
         condition = next(line for line in step.splitlines() if line.strip().startswith("if:"))
         self.assertIn("steps.readiness.outputs.ready == 'true'", condition)
         self.assertIn("steps.readiness.outputs.xi_confirmed == 'true'", condition)
+        self.assertIn("steps.squad_preview.outputs.ready == 'true'", condition)
         self.assertIn("steps.delivery.outputs.send == 'true'", condition)
         self.assertIn('expected_stage = "final_xi"', text)
         self.assertIn('expected_stage = "squad_preview"', text)
-        self.assertIn('if report_stage != "final_xi":', text)
+        self.assertIn('if report_stage == "final_xi":', text)
+        self.assertIn('elif report_stage == "squad_preview":', text)
+        self.assertIn("PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}", text)
         self.assertIn("Verify full-squad preview readiness", text)
         self.assertIn("validate_squad_preview.py", text)
         self.assertIn("squad_preview (validated complete published-squad report)", text)
         receipt = text.split("- name: Record confirmed Telegram report delivery")[1]
         receipt_condition = next(line for line in receipt.splitlines() if line.strip().startswith("if:"))
-        self.assertIn("steps.readiness.outputs.ready == 'true'", receipt_condition)
-        self.assertIn("steps.readiness.outputs.xi_confirmed == 'true'", receipt_condition)
+        self.assertIn("steps.squad_preview.outputs.ready == 'true'", receipt_condition)
         self.assertIn("steps.delivery.outputs.send == 'true'", receipt_condition)
         preview = (ROOT / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
         self.assertIn("Full-Squad Pre-Toss Report Refresh", preview)
