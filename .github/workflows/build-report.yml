@@ -351,8 +351,10 @@ jobs:
         run: |
           if python scripts/validate_research_ready.py; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "xi_confirmed=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "xi_confirmed=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Official-XI report is not ready. Published-squad previews are internal only; Telegram delivery requires final official-XI readiness."
           fi
       - name: Verify full-squad preview readiness
@@ -386,9 +388,10 @@ jobs:
           echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check if this match report has already been delivered
         id: delivery
-        if: steps.readiness.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
           PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
           LIVE_REFRESH: ${{ inputs.live_refresh || github.event.inputs.live_refresh || contains(github.event.head_commit.message, '[refresh-live]') }}
         run: |
@@ -401,8 +404,10 @@ jobs:
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           final_ready = os.environ.get("FINAL_READY") == "true"
-          if not final_ready:
-              raise SystemExit("Refusing Telegram delivery: final official-XI readiness did not pass.")
+          xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
+          preview_ready = os.environ.get("PREVIEW_READY") == "true"
+          if not final_ready or not xi_confirmed or preview_ready:
+              raise SystemExit("Refusing Telegram delivery: final readiness and explicit XI confirmation are required; preview reports are internal only.")
           expected_stage = "final_xi"
           expected_status = "telegram_confirmed"
           def valid_receipt(receipt):
@@ -435,7 +440,7 @@ jobs:
               out.write("existing_message_id=" + (str(message_id) if edit_existing and should_send else "") + "\n")
           PY
       - name: Build A3 landscape Excel report
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
         run: python scripts/build_report.py
       - name: Render exact reference-layout PNG
         if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
@@ -462,11 +467,12 @@ jobs:
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true'
+        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true' && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
           PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
           REPORT_STAGE: ${{ steps.delivery.outputs.report_stage }}
           EDIT_EXISTING: ${{ steps.delivery.outputs.edit }}
