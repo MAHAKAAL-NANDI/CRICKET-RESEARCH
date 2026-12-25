@@ -33,6 +33,13 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertFalse(valid_announcement_timestamp("2027-01-01T00:00:00+00:00", now=datetime(2026,12,19,tzinfo=timezone.utc)))
         self.assertTrue(valid_announcement_timestamp("2026-12-19T10:00:00Z", now=datetime(2026,12,19,12,tzinfo=timezone.utc)))
 
+    def test_verifier_never_promotes_scorecard_without_announced_at(self):
+        from pathlib import Path
+        verifier = Path("scripts/verify_official_board_xi.py").read_text(encoding="utf-8")
+        self.assertIn("if not announced_at:", verifier)
+        self.assertIn("observation time cannot substitute", verifier)
+        self.assertNotIn('if not announced_at and source_type not in {"official_live_scorecard", "live_scorecard"}:', verifier)
+
     def test_rejects_observation_time_without_real_announcement_time(self):
         data=self.valid_data()
         xi=data["official_playing_xi"]
