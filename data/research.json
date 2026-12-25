@@ -188,7 +188,7 @@
       }
     ]
   },
-  "pavilion_t20_max_checked_at": "2026-12-25T14:28:05.593243+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-25T15:01:29.474290+00:00",
   "official_playing_xi": {
     "status": "pending",
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
@@ -276,16 +276,16 @@
       "Brisbane Heat": []
     }
   },
-  "google_discovered_venue_checked_at": "2026-12-25T14:28:52.752549+00:00",
-  "fenstats_venue_checked_at": "2026-12-25T14:28:52.413173+00:00",
+  "google_discovered_venue_checked_at": "2026-12-25T15:02:20.908531+00:00",
+  "fenstats_venue_checked_at": "2026-12-25T15:02:20.654738+00:00",
   "bigballsdata_player_history_series": "Big Bash League",
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "refreshed_at": "2026-12-25T14:28:55.674145+00:00"
+    "refreshed_at": "2026-12-25T15:02:24.040280+00:00"
   },
   "cricsheet_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
   "fenstats_venue_status": "unavailable",
-  "cricket_australia_player_history_checked_at": "2026-12-25T14:27:49.836256+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-25T15:01:15.349074+00:00",
   "bigballsdata_player_history_matches_checked": 56,
   "fenstats_venue_version": 5,
   "pavilion_t20_max_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
@@ -300,7 +300,7 @@
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-25T14:27:49.836256+00:00",
+      "checked_at": "2026-12-25T15:01:15.349074+00:00",
       "competition_ids": [
         "3185",
         "4691"
@@ -319,7 +319,7 @@
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-25T14:28:05.593243+00:00",
+      "checked_at": "2026-12-25T15:01:29.474290+00:00",
       "players_matched": 3,
       "player_match_counts": {
         "Lachlan Hearne": 13,
@@ -367,18 +367,18 @@
       "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
     }
   },
-  "bigballsdata_player_history_attempted_at": "2026-12-25T14:28:05.687278+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-25T15:01:29.546471+00:00",
   "opencricket_profiles_checked_at": "2026-12-24T21:12:50.961332+00:00",
   "squad_source": {
-    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI.",
     "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
     "sources": {
       "Sydney Sixers": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
       "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
     },
-    "checked_at": "2026-12-25T14:26:24.482340+00:00",
-    "status": "published_match_squads"
+    "status": "published_match_squads",
+    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "checked_at": "2026-12-25T15:00:33.232758+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "published_squads": {
     "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
@@ -388,7 +388,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-25T14:26:24.482340+00:00",
+    "checked_at": "2026-12-25T15:00:33.232758+00:00",
     "teams": {
       "Sydney Sixers": [
         "Oliver Davies",
@@ -443,7 +443,7 @@
     ],
     "checked_at": "2026-12-24T20:16:46.928694+00:00"
   },
-  "official_league_sources_checked_at": "2026-12-25T14:28:55.381445+00:00",
+  "official_league_sources_checked_at": "2026-12-25T15:02:23.834483+00:00",
   "opencricket_profiles_updated": 0,
   "bigballsdata_player_history_invalid_scorecards": 0,
   "opencricket_profile_errors": [
@@ -624,7 +624,6 @@
       "match_id": "fenstats:2024-11-16:Australia vs Pakistan"
     }
   ],
-  "bigballsdata_player_history_checked_at": "2026-12-25T14:28:51.217380+00:00",
   "opencricket_profile_status": "fixture_quota_capped",
   "bigballsdata_player_history_scorecards_fetched": 51,
   "cricsheet_history_xi_verified": false,
@@ -4491,7 +4490,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-25T14:26:24.482340+00:00"
+      "squad_checked_at": "2026-12-25T15:00:33.232758+00:00"
     },
     {
       "name": "Brisbane Heat",
@@ -9781,7 +9780,8 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-25T14:26:24.482340+00:00"
+      "squad_checked_at": "2026-12-25T15:00:33.232758+00:00"
     }
-  ]
+  ],
+  "bigballsdata_player_history_checked_at": "2026-12-25T15:02:19.516959+00:00"
 }
