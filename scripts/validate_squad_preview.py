@@ -64,11 +64,9 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if not isinstance(checked_sources, list) or not checked_sources or not all(str(s).strip() for s in checked_sources):
         raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
 
-    # This is a preview/report rendering gate, not a guarantee that every
-    # player has ten appearances available from public sources. Keep strict
-    # per-record checks below, but allow an audited partial set to render.
-    # The report must display history_verified_records / history_required_records
-    # and history_coverage_note so partial data is never presented as complete.
+    # Previews are held to the same player-history completeness standard as
+    # final reports. A shorter career is accepted only when the shared
+    # validator independently proves that the complete career is represented.
     verified_count = player.get("history_verified_records")
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
