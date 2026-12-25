@@ -75,7 +75,7 @@ def main():
     if dispatch:
         DATA.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + chr(10), encoding="utf-8")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-        output.write("dispatch=" + ("true" if dispatch else "false") + chr(10)
+        output.write("dispatch=" + ("true" if dispatch else "false") + chr(10))
     print(reason)
 
 
