@@ -353,7 +353,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Official-XI report is not ready. A fully validated published-squad preview may be sent to Telegram; incomplete preview remains blocked."
+            echo "::warning::Official-XI report is not ready. Published-squad previews are internal only; Telegram delivery requires final official-XI readiness."
           fi
       - name: Verify full-squad preview readiness
         id: squad_preview
@@ -386,7 +386,7 @@ jobs:
           echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check if this match report has already been delivered
         id: delivery
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: steps.readiness.outputs.ready == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
           PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
@@ -401,10 +401,9 @@ jobs:
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           final_ready = os.environ.get("FINAL_READY") == "true"
-          preview_ready = os.environ.get("PREVIEW_READY") == "true"
-          if not (final_ready or preview_ready):
-              raise SystemExit("Refusing Telegram delivery: neither complete report stage passed validation.")
-          expected_stage = "final_xi" if final_ready else "squad_preview"
+          if not final_ready:
+              raise SystemExit("Refusing Telegram delivery: final official-XI readiness did not pass.")
+          expected_stage = "final_xi"
           expected_status = "telegram_confirmed"
           def valid_receipt(receipt):
               mid = receipt.get("telegram_message_id")
@@ -418,12 +417,8 @@ jobs:
           message_id = existing.get("telegram_message_id") if existing_page else None
           verified_receipt = existing_page and existing.get("report_stage") == expected_stage
           live_refresh = os.environ.get("LIVE_REFRESH", "").casefold() == "true"
-          # First send the validated published-squad report. When the official
-          # XI arrives, replace that same Telegram photo in place.
-          edit_existing = existing_page and (
-              (expected_stage == "final_xi" and existing.get("report_stage") == "squad_preview")
-              or (expected_stage == "final_xi" and live_refresh)
-          )
+          # Only a complete official-XI report may be sent or refreshed.
+          edit_existing = existing_page and expected_stage == "final_xi" and live_refresh
           should_send = edit_existing or not verified_receipt
           if verified_receipt and not edit_existing:
               print("This report stage already has a confirmed Telegram receipt; skipping repeat.")
@@ -488,8 +483,8 @@ jobs:
           data = json.loads(research_path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           report_stage = os.environ.get("REPORT_STAGE", "")
-          if report_stage not in {"final_xi", "squad_preview"}:
-              raise SystemExit("Refusing Telegram send: report stage is not validated.")
+          if report_stage != "final_xi":
+              raise SystemExit("Refusing Telegram send: only a complete official-XI report is eligible.")
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
@@ -555,7 +550,7 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
         run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
-        if: (steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true') && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
+        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
@@ -571,8 +566,8 @@ jobs:
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           report_stage = os.environ.get("REPORT_STAGE", "")
-          if report_stage not in {"final_xi", "squad_preview"}:
-              raise SystemExit("Refusing to record a receipt for an unvalidated report stage.")
+          if report_stage != "final_xi":
+              raise SystemExit("Refusing to record a receipt for a non-final report stage.")
           field = "image_delivery"
           status = "telegram_confirmed"
           message_id = int(os.environ.get("MESSAGE_ID", "0"))
