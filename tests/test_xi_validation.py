@@ -75,6 +75,26 @@ class OfficialXIValidationTests(unittest.TestCase):
         xi["verification_method"]="Exact fixture verified on an official live scorecard; explicit Playing XI section, exactly 11 names per side."
         self.assertFalse(validate_official_xi(data)[0])
 
+    def test_accepts_fixture_bound_bcci_scorecard_observation(self):
+        data=self.valid_data()
+        xi=data["official_playing_xi"]
+        xi["source"]="https://www.bcci.tv/api/bff/feed/v1/matches/123/scorecard"
+        xi["source_type"]="official_live_scorecard"
+        xi["announced_at"]=None
+        xi["observed_at"]="2026-12-19T10:05:00+00:00"
+        xi["verification_method"]="Fixture-bound official BCCI scorecard JSON API: fixture date and team labels matched; exactly 11 unique player IDs/names per side."
+        self.assertTrue(validate_official_xi(data)[0])
+
+    def test_accepts_cricket_australia_scorecard_observation(self):
+        data=self.valid_data()
+        xi=data["official_playing_xi"]
+        xi["source"]="https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
+        xi["source_type"]="official_live_scorecard"
+        xi["announced_at"]=None
+        xi["observed_at"]="2026-12-19T10:05:00+00:00"
+        xi["verification_method"]="Cricket Australia official scorecard API; exact fixture date and both team identities matched; exactly 11 non-twelfth players verified per team."
+        self.assertTrue(validate_official_xi(data)[0])
+
     def test_rejects_third_party_cricbuzz_as_official_xi_source(self):
         data=self.valid_data()
         xi=data["official_playing_xi"]
