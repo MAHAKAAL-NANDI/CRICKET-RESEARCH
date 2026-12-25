@@ -89,6 +89,52 @@ def derive_ground_stats(venue_records):
     }, ""
 
 
+def derive_ground_stats_display(venue_records):
+    """Preserve scorecard wickets notation separately from numeric ground metrics."""
+    expected, reason = derive_ground_stats(venue_records)
+    if expected is None:
+        return None, reason
+
+    def score_parts(value):
+        match = re.match(r"\\s*(\\d+)(?:\\s*/\\s*(\\d+))?", str(value or ""))
+        if not match:
+            return None
+        runs = int(match.group(1))
+        label = match.group(1) + ("/" + match.group(2) if match.group(2) is not None else "")
+        return runs, label
+
+    completed_scores = []
+    chases = []
+    defences = []
+    for row in venue_records:
+        scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        teams = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        if len(scores) != 2 or len(teams) != 2:
+            return None, "ground display metrics cannot parse both innings and team labels."
+        parsed = [score_parts(part) for part in scores]
+        if any(item is None for item in parsed):
+            return None, "ground display metrics require two numeric innings totals per scorecard."
+        result = str(row.get("result") or "")
+        if any(tag in result.casefold() for tag in ("no result", "abandoned", "match abandoned")):
+            continue
+        completed_scores.extend(parsed)
+        winner = result.split(" won by ", 1)[0].strip().casefold()
+        winner_idx = next((i for i, team in enumerate(teams) if team.strip().casefold() == winner), None)
+        if winner_idx == 1:
+            chases.append(parsed[1])
+        elif winner_idx == 0:
+            defences.append(parsed[0])
+
+    if not completed_scores or not chases or not defences:
+        return None, "ground display metrics cannot establish all completed, chase and defence scores."
+    return {
+        "highest_innings": max(completed_scores, key=lambda item: item[0])[1],
+        "lowest_completed_innings": min(completed_scores, key=lambda item: item[0])[1],
+        "highest_successful_chase": max(chases, key=lambda item: item[0])[1],
+        "lowest_successful_defence": min(defences, key=lambda item: item[0])[1],
+    }, ""
+
+
 def validate_ground_stats(venue_records, ground_stats):
     """Validate stored ground metrics when present; otherwise require derivability."""
     expected, reason = derive_ground_stats(venue_records)
