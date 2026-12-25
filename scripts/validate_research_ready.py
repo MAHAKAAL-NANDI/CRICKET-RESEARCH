@@ -4,7 +4,12 @@ import json
 import re
 from urllib.parse import urlparse
 from pathlib import Path
-from xi_validation import validate_official_xi
+try:
+    from xi_validation import validate_official_xi
+except ModuleNotFoundError:
+    # Also support importing this validator as scripts.validate_research_ready
+    # from workflow inline Python, where sys.path[0] is the repository root.
+    from scripts.xi_validation import validate_official_xi
 
 DATA=Path("data/research.json")
 
