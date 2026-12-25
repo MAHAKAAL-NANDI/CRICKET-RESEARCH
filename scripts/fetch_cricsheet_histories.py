@@ -506,6 +506,27 @@ def merge_records(existing, incoming):
 
 
 
+def build_same_ground_by_team(rows, team_names):
+    """Build each target team's five latest exact-ground matches with opponents."""
+    result = {}
+    for team in team_names:
+        appearances = []
+        for item in rows:
+            sides = re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), flags=re.I)
+            normalized = [norm(side) for side in sides]
+            if len(sides) != 2 or norm(team) not in normalized:
+                continue
+            opponent_index = 1 if normalized[0] == norm(team) else 0
+            opponent = sides[opponent_index].strip()
+            if not opponent or norm(opponent) == norm(team):
+                continue
+            appearances.append({**item, "team": team, "opponent": opponent})
+        result[team] = sorted(
+            appearances, key=lambda row: str(row.get("date") or ""), reverse=True
+        )[:5]
+    return result
+
+
 def official_xi_players(data, xi_verified):
     """Return incomplete player histories only after the exact official XI is verified."""
     if not xi_verified:
@@ -710,22 +731,7 @@ def main():
     # Keep the dedicated same-ground panel separate from the all-team last-ten
     # venue sample. Each target team gets its own five newest appearances.
     teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
-    by_team = {}
-    for team in teams:
-        appearances = []
-        for item in merged_venue:
-            sides = re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), flags=re.I)
-            normalized = [norm(side) for side in sides]
-            if len(sides) != 2 or norm(team) not in normalized:
-                continue
-            opponent_index = 1 if normalized[0] == norm(team) else 0
-            opponent = sides[opponent_index].strip()
-            if not opponent or norm(opponent) == norm(team):
-                continue
-            appearances.append({**item, "team": team, "opponent": opponent})
-        by_team[team] = sorted(
-            appearances, key=lambda row: str(row.get("date") or ""), reverse=True
-        )[:5]
+    by_team = build_same_ground_by_team(merged_venue, teams)
     same_ground = data.get("same_ground_last_5") or {}
     same_ground.pop("matches", None)
     same_ground["by_team"] = by_team
