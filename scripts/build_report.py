@@ -175,7 +175,7 @@ def main():
             team["players"] = [p for p in team.get("players", [])
                                if normalize_player_name(p.get("name")) in xi_names.get(team_name, set())]
     else:
-        print("Official XI is not verified for both teams; retaining complete published squads and deferring player histories.")
+        print("Official XI is not verified for both teams; retaining complete published squads and displaying their verified player histories.")
 
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
     while len(teams) < 2:
@@ -257,18 +257,15 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                if not xi_is_verified:
-                    history_rows = []
-                else:
-                    history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
+                history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
                 matches = unique_recent_matches(history_rows)[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
                     ws.cell(subrow, base+1, label)
                     for k in range(10):
                         value = match_value(matches[k], kind) if k < len(matches) else ""
-                        if not matches and not xi_is_verified:
-                            value = "Pending official XI — player history refresh is deferred"
+                        if not matches:
+                            value = "No verified appearance in retained history"
                         ws.cell(subrow, base+2+k, value)
             row += 2
         style_range(ws, row - max_players*2, row-1, 1, 24)
