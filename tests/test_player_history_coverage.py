@@ -1,5 +1,6 @@
 import unittest
 from scripts.validate_research_ready import validate_player_history_coverage
+from scripts.enforce_t20_histories import normalize_histories
 from scripts.fetch_cricket_australia_histories import competitions, is_supported_mens_t20_competition, KNOWN_MENS_T20_COMPETITIONS
 
 class PlayerHistoryCoverageTests(unittest.TestCase):
@@ -94,6 +95,48 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             "career_t20_appearances":5,"verified_match_records":5,"coverage_complete":True,
             "evidence":[{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Five appearances"}],
         }
+        self.assertFalse(validate_player_history_coverage(player)[0])
+
+
+    def test_history_normalizer_preserves_only_valid_audited_short_career(self):
+        key="Team A|Team B|2026-12-26"
+        player=self.player(3,"complete_career_under_10")
+        player["recent_matches"]=[
+            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20",
+             "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
+             "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
+            for n in (1,2,3)
+        ]
+        player["history_career_coverage"]={
+            "career_t20_appearances":3,"verified_match_records":3,"coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Three senior T20 appearances"},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent stats","finding":"Three scorecards reconcile"},
+            ],
+        }
+        data={"target_match":{"team_1":"Team A","team_2":"Team B","date":"2026-12-26","format":"T20"},
+              "cricsheet_history_target_key":key,
+              "teams":[{"name":"Team A","players":[player]}]}
+        normalize_histories(data,mark=True,checked="2026-12-25T12:00:00+00:00")
+        self.assertEqual(player["history_status"],"complete_career_under_10")
+        self.assertTrue(validate_player_history_coverage(player)[0])
+
+    def test_history_normalizer_downgrades_unsubstantiated_short_career(self):
+        key="Team A|Team B|2026-12-26"
+        player=self.player(3,"complete_career_under_10")
+        player["recent_matches"]=[
+            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20",
+             "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
+             "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
+            for n in (1,2,3)
+        ]
+        player["history_career_coverage"]={"career_t20_appearances":5,"verified_match_records":3,
+                                           "coverage_complete":True,"evidence":[]}
+        data={"target_match":{"team_1":"Team A","team_2":"Team B","date":"2026-12-26","format":"T20"},
+              "cricsheet_history_target_key":key,
+              "teams":[{"name":"Team A","players":[player]}]}
+        normalize_histories(data,mark=True,checked="2026-12-25T12:00:00+00:00")
+        self.assertEqual(player["history_status"],"partial_verified_history")
         self.assertFalse(validate_player_history_coverage(player)[0])
 
 if __name__ == "__main__":
