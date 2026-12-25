@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
+from validate_research_ready import derive_ground_stats_display
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 HUB_PATH=ROOT/"output"/"source_hub.json"
@@ -229,11 +230,17 @@ def venue():
     all_scores=[score for p in completed for score in p["totals"]]
     successful_chases=[p["totals"][1] for p in completed if p["second_won"]]
     defended=[p["totals"][0] for p in completed if p["first_won"]]
+    ground_stats=DATA.get("ground_stats") or {}
+    display=ground_stats.get("display") if isinstance(ground_stats.get("display"),dict) else None
+    if display is None:
+        display=derive_ground_stats_display(DATA.get("venue_last_10_matches") or [])[0] or {}
     stats=[
-        ("AVG 1ST",avg1),("AVG 2ND",avg2),("HIGHEST",max(all_scores) if all_scores else "—"),
-        ("LOWEST",min(all_scores) if all_scores else "—"),
-        ("H. CHASE",max(successful_chases) if successful_chases else "NONE"),
-        ("L. DEFENCE",min(defended) if defended else "NONE")
+        ("AVG 1ST",ground_stats.get("average_first_innings",avg1)),
+        ("AVG 2ND",ground_stats.get("average_second_innings",avg2)),
+        ("HIGHEST",display.get("highest_innings",max(all_scores) if all_scores else "—")),
+        ("LOWEST",display.get("lowest_completed_innings",min(all_scores) if all_scores else "—")),
+        ("H. CHASE",display.get("highest_successful_chase",max(successful_chases) if successful_chases else "NONE")),
+        ("L. DEFENCE",display.get("lowest_successful_defence",min(defended) if defended else "NONE"))
     ]
     statw=(w-10)//3
     for i,(label,value) in enumerate(stats):
