@@ -1,4 +1,475 @@
 {
+  "h2h_last_5": [
+    {
+      "date": "2026-12-15",
+      "teams": "Sydney Sixers vs Brisbane Heat",
+      "score": "225/4 (20.0) vs 169/10 (18.4)",
+      "result": "Sydney Sixers won by 56 runs",
+      "venue": "Brisbane Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1545499"
+    },
+    {
+      "date": "2026-01-18",
+      "teams": "Brisbane Heat vs Sydney Sixers",
+      "score": "171/9 (20.0) vs 177/5 (18.4)",
+      "result": "Sydney Sixers won by 5 wickets",
+      "venue": "Brisbane Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493277"
+    },
+    {
+      "date": "2026-01-05",
+      "teams": "Brisbane Heat vs Sydney Sixers",
+      "score": "114/9 (20.0) vs 118/7 (18.4)",
+      "result": "Sydney Sixers won by 3 wickets",
+      "venue": "International Sports Stadium, Coffs Harbour",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493261"
+    },
+    {
+      "date": "2024-12-29",
+      "teams": "Brisbane Heat vs Sydney Sixers",
+      "score": "138/9 (20.0) vs 142/2 (16.1)",
+      "result": "Sydney Sixers won by 8 wickets",
+      "venue": "Brisbane Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443071"
+    },
+    {
+      "date": "2024-01-24",
+      "teams": "Brisbane Heat vs Sydney Sixers",
+      "score": "166/8 (20.0) vs 112/10 (17.3)",
+      "result": "Brisbane Heat won by 54 runs",
+      "venue": "Sydney Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1386137"
+    }
+  ],
+  "opencricket_profile_batch": {
+    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "player_names": [
+      "Oliver Davies",
+      "Xavier Bartlett",
+      "Jordan Silk",
+      "Max Bryant",
+      "Steven Smith"
+    ],
+    "requested_players": 5,
+    "checked_at": "2026-12-24T21:12:50.961315+00:00",
+    "request_count": 10
+  },
+  "cricket_australia_player_history_version": 2,
+  "official_league_records": [],
+  "bigballsdata_player_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+  "team_last_5": {
+    "Sydney Sixers": [
+      {
+        "date": "2026-12-19",
+        "opponent": "Sydney Thunder",
+        "score": "163/7 (17.0)",
+        "opponent_score": "163/6 (17.0)",
+        "result": "Lost",
+        "venue": "ENGIE Stadium, Sydney",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545503"
+      },
+      {
+        "date": "2026-12-15",
+        "opponent": "Brisbane Heat",
+        "score": "225/4 (20.0)",
+        "opponent_score": "169/10 (18.4)",
+        "result": "Won",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545499"
+      },
+      {
+        "date": "2026-01-25",
+        "opponent": "Perth Scorchers",
+        "score": "132/10 (20.0)",
+        "opponent_score": "133/4 (17.3)",
+        "result": "Lost",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493281"
+      },
+      {
+        "date": "2026-01-23",
+        "opponent": "Hobart Hurricanes",
+        "score": "198/8 (20.0)",
+        "opponent_score": "141/10 (17.2)",
+        "result": "Won",
+        "venue": "Sydney Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493280"
+      },
+      {
+        "date": "2026-01-20",
+        "opponent": "Perth Scorchers",
+        "score": "99/10 (15.0)",
+        "opponent_score": "147/9 (20.0)",
+        "result": "Lost",
+        "venue": "Perth Stadium",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493278"
+      }
+    ],
+    "Brisbane Heat": [
+      {
+        "date": "2026-12-21",
+        "opponent": "Melbourne Stars",
+        "score": "152/5 (18.1)",
+        "opponent_score": "149/10 (19.5)",
+        "result": "Won",
+        "venue": "Junction Oval, Melbourne",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545505"
+      },
+      {
+        "date": "2026-12-17",
+        "opponent": "Hobart Hurricanes",
+        "score": "158/5 (19.2)",
+        "opponent_score": "157/9 (20.0)",
+        "result": "Won",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545501"
+      },
+      {
+        "date": "2026-12-15",
+        "opponent": "Sydney Sixers",
+        "score": "169/10 (18.4)",
+        "opponent_score": "225/4 (20.0)",
+        "result": "Lost",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1545499"
+      },
+      {
+        "date": "2026-01-18",
+        "opponent": "Sydney Sixers",
+        "score": "171/9 (20.0)",
+        "opponent_score": "177/5 (18.4)",
+        "result": "Lost",
+        "venue": "Brisbane Cricket Ground",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493277"
+      },
+      {
+        "date": "2026-01-14",
+        "opponent": "Hobart Hurricanes",
+        "score": "160/8 (20.0)",
+        "opponent_score": "157/8 (20.0)",
+        "result": "Won",
+        "venue": "Bellerive Oval, Hobart",
+        "competition": "Big Bash League",
+        "source": "https://cricsheet.org/downloads/all_json.zip",
+        "match_id": "1493272"
+      }
+    ]
+  },
+  "pavilion_t20_max_checked_at": "2026-12-25T14:28:05.593243+00:00",
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {
+      "Sydney Sixers": [],
+      "Brisbane Heat": []
+    }
+  },
+  "same_ground_last_5": {
+    "verified": true,
+    "source": "PrimeCaptain exact-ground ODI and T20I match-results and innings scorecards, merged with independently verified exact-ground records.",
+    "matches": [
+      {
+        "date": "2026-11-29",
+        "teams": "England vs Australia",
+        "score": "181/7 (20.0) vs 174/7 (20.0)",
+        "result": "England won by 7 runs",
+        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+        "format": "T20",
+        "gender": "male",
+        "competition": "Men's T20 at Sydney Cricket Ground",
+        "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+        "match_id": "fenstats:2026-11-29:England vs Australia"
+      },
+      {
+        "date": "2026-01-23",
+        "teams": "Sixers vs Hurricanes",
+        "score": "198/8 (20.0) vs 141 (17.2)",
+        "result": "Sixers won by 57 runs",
+        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+        "format": "T20",
+        "gender": "male",
+        "competition": "Men's T20 at Sydney Cricket Ground",
+        "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+        "match_id": "fenstats:2026-01-23:Sixers vs Hurricanes"
+      },
+      {
+        "date": "2026-01-16",
+        "teams": "Thunder vs Sixers",
+        "score": "189/6 (20.0) vs 191/5 (17.2)",
+        "result": "Sixers won by 5 wickets",
+        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+        "format": "T20",
+        "gender": "male",
+        "competition": "Men's T20 at Sydney Cricket Ground",
+        "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+        "match_id": "fenstats:2026-01-16:Thunder vs Sixers"
+      },
+      {
+        "date": "2025-12-26",
+        "teams": "Sixers vs Stars",
+        "score": "144 (20.0) vs 145/3 (17.3)",
+        "result": "Stars won by 7 wickets",
+        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+        "format": "T20",
+        "gender": "male",
+        "competition": "Men's T20 at Sydney Cricket Ground",
+        "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+        "match_id": "fenstats:2025-12-26:Sixers vs Stars"
+      },
+      {
+        "date": "2025-12-17",
+        "teams": "Sixers vs Strikers",
+        "score": "159/9 (20.0) vs 160/7 (19.2)",
+        "result": "Strikers won by 3 wickets",
+        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+        "format": "T20",
+        "gender": "male",
+        "competition": "Men's T20 at Sydney Cricket Ground",
+        "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+        "match_id": "fenstats:2025-12-17:Sixers vs Strikers"
+      }
+    ],
+    "by_team": {
+      "Sydney Sixers": [],
+      "Brisbane Heat": []
+    }
+  },
+  "google_discovered_venue_checked_at": "2026-12-25T14:28:52.752549+00:00",
+  "fenstats_venue_checked_at": "2026-12-25T14:28:52.413173+00:00",
+  "bigballsdata_player_history_series": "Big Bash League",
+  "research_refresh": {
+    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "refreshed_at": "2026-12-25T14:28:55.674145+00:00"
+  },
+  "cricsheet_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+  "fenstats_venue_status": "unavailable",
+  "cricket_australia_player_history_checked_at": "2026-12-25T14:27:49.836256+00:00",
+  "bigballsdata_player_history_matches_checked": 56,
+  "fenstats_venue_version": 5,
+  "pavilion_t20_max_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+  "live_state": {
+    "dismissed_players": [],
+    "last_updated": null,
+    "source": "",
+    "match_id": ""
+  },
+  "bigballsdata_player_history_version": 1,
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-25T14:27:49.836256+00:00",
+      "competition_ids": [
+        "3185",
+        "4691"
+      ],
+      "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
+      "competition_names": {
+        "3185": "Big Bash League (2023-24 to 2025-26)",
+        "4691": "KFC Big Bash League 2026-27"
+      },
+      "competition_metadata": [],
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 55,
+      "scorecards_failed": 0,
+      "provider_version": 2
+    },
+    "pavilion_t20_max": {
+      "source": "Pavilion Toombul official club archive",
+      "checked_at": "2026-12-25T14:28:05.593243+00:00",
+      "players_matched": 3,
+      "player_match_counts": {
+        "Lachlan Hearne": 13,
+        "Matt Renshaw": 1,
+        "Thomas Balkin": 5
+      },
+      "players_not_found_in_archive": [
+        "Oliver Davies",
+        "Jordan Silk",
+        "Steven Smith",
+        "Josh Philippe",
+        "Tim Seifert",
+        "Jack Edwards",
+        "Hayden Kerr",
+        "Chris Jordan",
+        "Sean Abbott",
+        "Ben Dwarshuis",
+        "Fergus O Neill",
+        "Corey Rocchiccioli",
+        "Riley Kingsell",
+        "Lachlan Shaw",
+        "Jake Scott",
+        "Jafer Chohan",
+        "Joel Davies",
+        "Bryce Jackson",
+        "Xavier Bartlett",
+        "Max Bryant",
+        "Tom Curran",
+        "Spencer Johnson",
+        "Usman Khawaja",
+        "Matthew Kuhnemann",
+        "Nathan McSweeney",
+        "Michael Neser",
+        "Callum Vidler",
+        "Hugh Weibgen",
+        "Marnus Labuschagne",
+        "Jimmy Peirson",
+        "Gurinder Sandhu",
+        "Jack Wildermuth",
+        "Bevon Jacobs",
+        "Tim Robinson",
+        "Oli Patterson"
+      ],
+      "scorecard_source_template": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/match/{matchId}/centre",
+      "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
+    }
+  },
+  "bigballsdata_player_history_attempted_at": "2026-12-25T14:28:05.687278+00:00",
+  "opencricket_profiles_checked_at": "2026-12-24T21:12:50.961332+00:00",
+  "squad_source": {
+    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI.",
+    "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+    "sources": {
+      "Sydney Sixers": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+      "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+    },
+    "checked_at": "2026-12-25T14:26:24.482340+00:00",
+    "status": "published_match_squads"
+  },
+  "published_squads": {
+    "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+    "sources": {
+      "Sydney Sixers": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+      "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+    },
+    "status": "published_match_squads",
+    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "checked_at": "2026-12-25T14:26:24.482340+00:00",
+    "teams": {
+      "Sydney Sixers": [
+        "Oliver Davies",
+        "Jordan Silk",
+        "Steven Smith",
+        "Josh Philippe",
+        "Tim Seifert",
+        "Jack Edwards",
+        "Hayden Kerr",
+        "Chris Jordan",
+        "Sean Abbott",
+        "Ben Dwarshuis",
+        "Fergus O Neill",
+        "Corey Rocchiccioli",
+        "Riley Kingsell",
+        "Lachlan Shaw",
+        "Jake Scott",
+        "Jafer Chohan",
+        "Joel Davies",
+        "Bryce Jackson"
+      ],
+      "Brisbane Heat": [
+        "Xavier Bartlett",
+        "Max Bryant",
+        "Tom Curran",
+        "Lachlan Hearne",
+        "Spencer Johnson",
+        "Usman Khawaja",
+        "Matthew Kuhnemann",
+        "Nathan McSweeney",
+        "Michael Neser",
+        "Matt Renshaw",
+        "Callum Vidler",
+        "Hugh Weibgen",
+        "Marnus Labuschagne",
+        "Jimmy Peirson",
+        "Gurinder Sandhu",
+        "Jack Wildermuth",
+        "Bevon Jacobs",
+        "Tim Robinson",
+        "Oli Patterson",
+        "Thomas Balkin"
+      ]
+    }
+  },
+  "selected_fixture": {
+    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "fixture_id": "Sydney Sixers-Brisbane Heat-2026-12-26",
+    "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+    "source_urls": [
+      "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+    ],
+    "checked_at": "2026-12-24T20:16:46.928694+00:00"
+  },
+  "official_league_sources_checked_at": "2026-12-25T14:28:55.381445+00:00",
+  "opencricket_profiles_updated": 0,
+  "bigballsdata_player_history_invalid_scorecards": 0,
+  "opencricket_profile_errors": [
+    "Oliver Davies: profile response did not match requested player",
+    "Xavier Bartlett: profile response did not match requested player",
+    "Jordan Silk: profile response did not match requested player",
+    "Max Bryant: profile response did not match requested player",
+    "Steven Smith: profile response did not match requested player"
+  ],
+  "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
+  "team_last_5_checked_at": "2026-12-25T14:27:08.324182+00:00",
+  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
+  "bigballsdata_player_history_unavailable_scorecards": 5,
+  "official_league_sources_status": "no_structured_fixture_data",
+  "ground_stats": {
+    "sample_size": 10,
+    "average_first_innings": 175.2,
+    "average_second_innings": 167.8,
+    "highest_innings": "220/3",
+    "lowest_completed_innings": "134",
+    "highest_successful_chase": "198/2",
+    "lowest_successful_defence": "147/9",
+    "note": "Ten newest completed men's T20 scorecards at Sydney Cricket Ground before 26 Dec 2026; rain-cut/no-result match excluded. Source: FenStats SCG venue page."
+  },
+  "google_discovered_venue_source_urls": [],
+  "h2h_checked_at": "2026-12-24T20:34:58.353685+00:00",
   "target_match": {
     "team_1": "Sydney Sixers",
     "team_2": "Brisbane Heat",
@@ -19,6 +490,148 @@
       "https://www.cricket.com.au/news/4440305/every-squad-updated-lists-big-bash-2026-27-bbl16-ins-and-outs-player-movement-strikers-heat-hurricanes-renegades-stars-scorchers-sixers-thunder"
     ]
   },
+  "cricsheet_history_version": 16,
+  "cricket_australia_player_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+  "venue_last_10_matches": [
+    {
+      "date": "2026-11-29",
+      "teams": "England vs Australia",
+      "score": "181/7 (20.0) vs 174/7 (20.0)",
+      "result": "England won by 7 runs",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2026-11-29:England vs Australia"
+    },
+    {
+      "date": "2026-01-23",
+      "teams": "Sixers vs Hurricanes",
+      "score": "198/8 (20.0) vs 141 (17.2)",
+      "result": "Sixers won by 57 runs",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2026-01-23:Sixers vs Hurricanes"
+    },
+    {
+      "date": "2026-01-16",
+      "teams": "Thunder vs Sixers",
+      "score": "189/6 (20.0) vs 191/5 (17.2)",
+      "result": "Sixers won by 5 wickets",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2026-01-16:Thunder vs Sixers"
+    },
+    {
+      "date": "2025-12-26",
+      "teams": "Sixers vs Stars",
+      "score": "144 (20.0) vs 145/3 (17.3)",
+      "result": "Stars won by 7 wickets",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2025-12-26:Sixers vs Stars"
+    },
+    {
+      "date": "2025-12-17",
+      "teams": "Sixers vs Strikers",
+      "score": "159/9 (20.0) vs 160/7 (19.2)",
+      "result": "Strikers won by 3 wickets",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2025-12-17:Sixers vs Strikers"
+    },
+    {
+      "date": "2025-01-24",
+      "teams": "Sixers vs Thunder",
+      "score": "151/7 (20.0) vs 157/6 (18.5)",
+      "result": "Thunder won by 4 wickets",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2025-01-24:Sixers vs Thunder"
+    },
+    {
+      "date": "2025-01-11",
+      "teams": "Sixers vs Scorchers",
+      "score": "220/3 (20.0) vs 206/7 (20.0)",
+      "result": "Sixers won by 14 runs",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2025-01-11:Sixers vs Scorchers"
+    },
+    {
+      "date": "2024-12-26",
+      "teams": "Stars vs Sixers",
+      "score": "194/9 (20.0) vs 198/2 (18.1)",
+      "result": "Sixers won by 8 wickets",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2024-12-26:Stars vs Sixers"
+    },
+    {
+      "date": "2024-12-16",
+      "teams": "Renegades vs Sixers",
+      "score": "169/7 (20.0) vs 172/5 (18.3)",
+      "result": "Sixers won by 5 wickets",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2024-12-16:Renegades vs Sixers"
+    },
+    {
+      "date": "2024-11-16",
+      "teams": "Australia vs Pakistan",
+      "score": "147/9 (20.0) vs 134 (19.4)",
+      "result": "Australia won by 13 runs",
+      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+      "format": "T20",
+      "gender": "male",
+      "competition": "Men's T20 at Sydney Cricket Ground",
+      "source": "https://fenstats.in/venue/sydney-cricket-ground",
+      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
+      "match_id": "fenstats:2024-11-16:Australia vs Pakistan"
+    }
+  ],
+  "bigballsdata_player_history_checked_at": "2026-12-25T14:28:51.217380+00:00",
+  "opencricket_profile_status": "fixture_quota_capped",
+  "bigballsdata_player_history_scorecards_fetched": 51,
+  "cricsheet_history_xi_verified": false,
+  "cricsheet_archives_checked": 3,
+  "cricsheet_history_checked_at": "2026-12-25T12:04:23.730190+00:00",
+  "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
+  "google_discovered_venue_status": "success",
   "teams": [
     {
       "name": "Sydney Sixers",
@@ -3877,7 +4490,8 @@
           "history_coverage_note": "0 verified cross-format scorecards found; no records were padded."
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+      "squad_checked_at": "2026-12-25T14:26:24.482340+00:00"
     },
     {
       "name": "Brisbane Heat",
@@ -9166,620 +9780,8 @@
           ]
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+      "squad_checked_at": "2026-12-25T14:26:24.482340+00:00"
     }
-  ],
-  "squad_source": {
-    "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-    "sources": {
-      "Sydney Sixers": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
-    },
-    "status": "published_match_squads",
-    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-25T14:06:11.624176+00:00",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
-  },
-  "h2h_last_5": [
-    {
-      "date": "2026-12-15",
-      "teams": "Sydney Sixers vs Brisbane Heat",
-      "score": "225/4 (20.0) vs 169/10 (18.4)",
-      "result": "Sydney Sixers won by 56 runs",
-      "venue": "Brisbane Cricket Ground",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1545499"
-    },
-    {
-      "date": "2026-01-18",
-      "teams": "Brisbane Heat vs Sydney Sixers",
-      "score": "171/9 (20.0) vs 177/5 (18.4)",
-      "result": "Sydney Sixers won by 5 wickets",
-      "venue": "Brisbane Cricket Ground",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493277"
-    },
-    {
-      "date": "2026-01-05",
-      "teams": "Brisbane Heat vs Sydney Sixers",
-      "score": "114/9 (20.0) vs 118/7 (18.4)",
-      "result": "Sydney Sixers won by 3 wickets",
-      "venue": "International Sports Stadium, Coffs Harbour",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493261"
-    },
-    {
-      "date": "2024-12-29",
-      "teams": "Brisbane Heat vs Sydney Sixers",
-      "score": "138/9 (20.0) vs 142/2 (16.1)",
-      "result": "Sydney Sixers won by 8 wickets",
-      "venue": "Brisbane Cricket Ground",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1443071"
-    },
-    {
-      "date": "2024-01-24",
-      "teams": "Brisbane Heat vs Sydney Sixers",
-      "score": "166/8 (20.0) vs 112/10 (17.3)",
-      "result": "Brisbane Heat won by 54 runs",
-      "venue": "Sydney Cricket Ground",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1386137"
-    }
-  ],
-  "venue_last_10_matches": [
-    {
-      "date": "2026-11-29",
-      "teams": "England vs Australia",
-      "score": "181/7 (20.0) vs 174/7 (20.0)",
-      "result": "England won by 7 runs",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2026-11-29:England vs Australia"
-    },
-    {
-      "date": "2026-01-23",
-      "teams": "Sixers vs Hurricanes",
-      "score": "198/8 (20.0) vs 141 (17.2)",
-      "result": "Sixers won by 57 runs",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2026-01-23:Sixers vs Hurricanes"
-    },
-    {
-      "date": "2026-01-16",
-      "teams": "Thunder vs Sixers",
-      "score": "189/6 (20.0) vs 191/5 (17.2)",
-      "result": "Sixers won by 5 wickets",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2026-01-16:Thunder vs Sixers"
-    },
-    {
-      "date": "2025-12-26",
-      "teams": "Sixers vs Stars",
-      "score": "144 (20.0) vs 145/3 (17.3)",
-      "result": "Stars won by 7 wickets",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2025-12-26:Sixers vs Stars"
-    },
-    {
-      "date": "2025-12-17",
-      "teams": "Sixers vs Strikers",
-      "score": "159/9 (20.0) vs 160/7 (19.2)",
-      "result": "Strikers won by 3 wickets",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2025-12-17:Sixers vs Strikers"
-    },
-    {
-      "date": "2025-01-24",
-      "teams": "Sixers vs Thunder",
-      "score": "151/7 (20.0) vs 157/6 (18.5)",
-      "result": "Thunder won by 4 wickets",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2025-01-24:Sixers vs Thunder"
-    },
-    {
-      "date": "2025-01-11",
-      "teams": "Sixers vs Scorchers",
-      "score": "220/3 (20.0) vs 206/7 (20.0)",
-      "result": "Sixers won by 14 runs",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2025-01-11:Sixers vs Scorchers"
-    },
-    {
-      "date": "2024-12-26",
-      "teams": "Stars vs Sixers",
-      "score": "194/9 (20.0) vs 198/2 (18.1)",
-      "result": "Sixers won by 8 wickets",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2024-12-26:Stars vs Sixers"
-    },
-    {
-      "date": "2024-12-16",
-      "teams": "Renegades vs Sixers",
-      "score": "169/7 (20.0) vs 172/5 (18.3)",
-      "result": "Sixers won by 5 wickets",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2024-12-16:Renegades vs Sixers"
-    },
-    {
-      "date": "2024-11-16",
-      "teams": "Australia vs Pakistan",
-      "score": "147/9 (20.0) vs 134 (19.4)",
-      "result": "Australia won by 13 runs",
-      "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-      "format": "T20",
-      "gender": "male",
-      "competition": "Men's T20 at Sydney Cricket Ground",
-      "source": "https://fenstats.in/venue/sydney-cricket-ground",
-      "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-      "match_id": "fenstats:2024-11-16:Australia vs Pakistan"
-    }
-  ],
-  "team_last_5": {
-    "Sydney Sixers": [
-      {
-        "date": "2026-12-19",
-        "opponent": "Sydney Thunder",
-        "score": "163/7 (17.0)",
-        "opponent_score": "163/6 (17.0)",
-        "result": "Lost",
-        "venue": "ENGIE Stadium, Sydney",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545503"
-      },
-      {
-        "date": "2026-12-15",
-        "opponent": "Brisbane Heat",
-        "score": "225/4 (20.0)",
-        "opponent_score": "169/10 (18.4)",
-        "result": "Won",
-        "venue": "Brisbane Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545499"
-      },
-      {
-        "date": "2026-01-25",
-        "opponent": "Perth Scorchers",
-        "score": "132/10 (20.0)",
-        "opponent_score": "133/4 (17.3)",
-        "result": "Lost",
-        "venue": "Perth Stadium",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493281"
-      },
-      {
-        "date": "2026-01-23",
-        "opponent": "Hobart Hurricanes",
-        "score": "198/8 (20.0)",
-        "opponent_score": "141/10 (17.2)",
-        "result": "Won",
-        "venue": "Sydney Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493280"
-      },
-      {
-        "date": "2026-01-20",
-        "opponent": "Perth Scorchers",
-        "score": "99/10 (15.0)",
-        "opponent_score": "147/9 (20.0)",
-        "result": "Lost",
-        "venue": "Perth Stadium",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493278"
-      }
-    ],
-    "Brisbane Heat": [
-      {
-        "date": "2026-12-21",
-        "opponent": "Melbourne Stars",
-        "score": "152/5 (18.1)",
-        "opponent_score": "149/10 (19.5)",
-        "result": "Won",
-        "venue": "Junction Oval, Melbourne",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545505"
-      },
-      {
-        "date": "2026-12-17",
-        "opponent": "Hobart Hurricanes",
-        "score": "158/5 (19.2)",
-        "opponent_score": "157/9 (20.0)",
-        "result": "Won",
-        "venue": "Bellerive Oval, Hobart",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545501"
-      },
-      {
-        "date": "2026-12-15",
-        "opponent": "Sydney Sixers",
-        "score": "169/10 (18.4)",
-        "opponent_score": "225/4 (20.0)",
-        "result": "Lost",
-        "venue": "Brisbane Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1545499"
-      },
-      {
-        "date": "2026-01-18",
-        "opponent": "Sydney Sixers",
-        "score": "171/9 (20.0)",
-        "opponent_score": "177/5 (18.4)",
-        "result": "Lost",
-        "venue": "Brisbane Cricket Ground",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493277"
-      },
-      {
-        "date": "2026-01-14",
-        "opponent": "Hobart Hurricanes",
-        "score": "160/8 (20.0)",
-        "opponent_score": "157/8 (20.0)",
-        "result": "Won",
-        "venue": "Bellerive Oval, Hobart",
-        "competition": "Big Bash League",
-        "source": "https://cricsheet.org/downloads/all_json.zip",
-        "match_id": "1493272"
-      }
-    ]
-  },
-  "same_ground_last_5": {
-    "verified": true,
-    "source": "PrimeCaptain exact-ground ODI and T20I match-results and innings scorecards, merged with independently verified exact-ground records.",
-    "matches": [
-      {
-        "date": "2026-11-29",
-        "teams": "England vs Australia",
-        "score": "181/7 (20.0) vs 174/7 (20.0)",
-        "result": "England won by 7 runs",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2026-11-29:England vs Australia"
-      },
-      {
-        "date": "2026-01-23",
-        "teams": "Sixers vs Hurricanes",
-        "score": "198/8 (20.0) vs 141 (17.2)",
-        "result": "Sixers won by 57 runs",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2026-01-23:Sixers vs Hurricanes"
-      },
-      {
-        "date": "2026-01-16",
-        "teams": "Thunder vs Sixers",
-        "score": "189/6 (20.0) vs 191/5 (17.2)",
-        "result": "Sixers won by 5 wickets",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2026-01-16:Thunder vs Sixers"
-      },
-      {
-        "date": "2025-12-26",
-        "teams": "Sixers vs Stars",
-        "score": "144 (20.0) vs 145/3 (17.3)",
-        "result": "Stars won by 7 wickets",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2025-12-26:Sixers vs Stars"
-      },
-      {
-        "date": "2025-12-17",
-        "teams": "Sixers vs Strikers",
-        "score": "159/9 (20.0) vs 160/7 (19.2)",
-        "result": "Strikers won by 3 wickets",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2025-12-17:Sixers vs Strikers"
-      }
-    ],
-    "by_team": {
-      "Sydney Sixers": [],
-      "Brisbane Heat": []
-    }
-  },
-  "ground_stats": {
-    "sample_size": 10,
-    "average_first_innings": 175.2,
-    "average_second_innings": 167.8,
-    "highest_innings": "220/3",
-    "lowest_completed_innings": "134",
-    "highest_successful_chase": "198/2",
-    "lowest_successful_defence": "147/9",
-    "note": "Ten newest completed men's T20 scorecards at Sydney Cricket Ground before 26 Dec 2026; rain-cut/no-result match excluded. Source: FenStats SCG venue page."
-  },
-  "official_playing_xi": {
-    "status": "pending",
-    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "source": "",
-    "source_type": "",
-    "announced_at": null,
-    "observed_at": null,
-    "teams": {
-      "Sydney Sixers": [],
-      "Brisbane Heat": []
-    }
-  },
-  "live_state": {
-    "dismissed_players": [],
-    "last_updated": null,
-    "source": "",
-    "match_id": ""
-  },
-  "research_refresh": {
-    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "refreshed_at": "2026-12-25T14:08:37.730971+00:00"
-  },
-  "selected_fixture": {
-    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "fixture_id": "Sydney Sixers-Brisbane Heat-2026-12-26",
-    "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-    "source_urls": [
-      "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
-    ],
-    "checked_at": "2026-12-24T20:16:46.928694+00:00"
-  },
-  "published_squads": {
-    "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-    "sources": {
-      "Sydney Sixers": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
-    },
-    "status": "published_match_squads",
-    "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-25T14:06:11.624176+00:00",
-    "teams": {
-      "Sydney Sixers": [
-        "Oliver Davies",
-        "Jordan Silk",
-        "Steven Smith",
-        "Josh Philippe",
-        "Tim Seifert",
-        "Jack Edwards",
-        "Hayden Kerr",
-        "Chris Jordan",
-        "Sean Abbott",
-        "Ben Dwarshuis",
-        "Fergus O Neill",
-        "Corey Rocchiccioli",
-        "Riley Kingsell",
-        "Lachlan Shaw",
-        "Jake Scott",
-        "Jafer Chohan",
-        "Joel Davies",
-        "Bryce Jackson"
-      ],
-      "Brisbane Heat": [
-        "Xavier Bartlett",
-        "Max Bryant",
-        "Tom Curran",
-        "Lachlan Hearne",
-        "Spencer Johnson",
-        "Usman Khawaja",
-        "Matthew Kuhnemann",
-        "Nathan McSweeney",
-        "Michael Neser",
-        "Matt Renshaw",
-        "Callum Vidler",
-        "Hugh Weibgen",
-        "Marnus Labuschagne",
-        "Jimmy Peirson",
-        "Gurinder Sandhu",
-        "Jack Wildermuth",
-        "Bevon Jacobs",
-        "Tim Robinson",
-        "Oli Patterson",
-        "Thomas Balkin"
-      ]
-    }
-  },
-  "cricsheet_history_checked_at": "2026-12-25T12:04:23.730190+00:00",
-  "cricsheet_history_version": 16,
-  "cricsheet_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-  "cricsheet_archives_checked": 3,
-  "cricsheet_history_xi_verified": false,
-  "opencricket_profile_status": "fixture_quota_capped",
-  "opencricket_profiles_updated": 0,
-  "opencricket_profile_errors": [
-    "Oliver Davies: profile response did not match requested player",
-    "Xavier Bartlett: profile response did not match requested player",
-    "Jordan Silk: profile response did not match requested player",
-    "Max Bryant: profile response did not match requested player",
-    "Steven Smith: profile response did not match requested player"
-  ],
-  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-25T14:06:45.782411+00:00",
-  "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
-  "h2h_checked_at": "2026-12-24T20:34:58.353685+00:00",
-  "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-25T14:08:34.128609+00:00",
-  "fenstats_venue_status": "unavailable",
-  "fenstats_venue_version": 5,
-  "google_discovered_venue_checked_at": "2026-12-25T14:08:34.381056+00:00",
-  "google_discovered_venue_status": "success",
-  "google_discovered_venue_source_urls": [],
-  "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-25T14:08:37.531684+00:00",
-  "official_league_sources_status": "no_structured_fixture_data",
-  "opencricket_profile_batch": {
-    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "player_names": [
-      "Oliver Davies",
-      "Xavier Bartlett",
-      "Jordan Silk",
-      "Max Bryant",
-      "Steven Smith"
-    ],
-    "requested_players": 5,
-    "checked_at": "2026-12-24T21:12:50.961315+00:00",
-    "request_count": 10
-  },
-  "opencricket_profiles_checked_at": "2026-12-24T21:12:50.961332+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-25T14:07:26.259113+00:00",
-  "cricket_australia_player_history_version": 2,
-  "cricket_australia_player_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-25T14:07:26.259113+00:00",
-      "competition_ids": [
-        "3185",
-        "4691"
-      ],
-      "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
-      "competition_names": {
-        "3185": "Big Bash League (2023-24 to 2025-26)",
-        "4691": "KFC Big Bash League 2026-27"
-      },
-      "competition_metadata": [],
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 55,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    },
-    "pavilion_t20_max": {
-      "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-25T14:07:40.951617+00:00",
-      "players_matched": 3,
-      "player_match_counts": {
-        "Lachlan Hearne": 13,
-        "Matt Renshaw": 1,
-        "Thomas Balkin": 5
-      },
-      "players_not_found_in_archive": [
-        "Oliver Davies",
-        "Jordan Silk",
-        "Steven Smith",
-        "Josh Philippe",
-        "Tim Seifert",
-        "Jack Edwards",
-        "Hayden Kerr",
-        "Chris Jordan",
-        "Sean Abbott",
-        "Ben Dwarshuis",
-        "Fergus O Neill",
-        "Corey Rocchiccioli",
-        "Riley Kingsell",
-        "Lachlan Shaw",
-        "Jake Scott",
-        "Jafer Chohan",
-        "Joel Davies",
-        "Bryce Jackson",
-        "Xavier Bartlett",
-        "Max Bryant",
-        "Tom Curran",
-        "Spencer Johnson",
-        "Usman Khawaja",
-        "Matthew Kuhnemann",
-        "Nathan McSweeney",
-        "Michael Neser",
-        "Callum Vidler",
-        "Hugh Weibgen",
-        "Marnus Labuschagne",
-        "Jimmy Peirson",
-        "Gurinder Sandhu",
-        "Jack Wildermuth",
-        "Bevon Jacobs",
-        "Tim Robinson",
-        "Oli Patterson"
-      ],
-      "scorecard_source_template": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/match/{matchId}/centre",
-      "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
-    }
-  },
-  "bigballsdata_player_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-  "bigballsdata_player_history_attempted_at": "2026-12-25T14:07:41.017548+00:00",
-  "bigballsdata_player_history_series": "Big Bash League",
-  "bigballsdata_player_history_matches_checked": 56,
-  "bigballsdata_player_history_scorecards_fetched": 51,
-  "bigballsdata_player_history_unavailable_scorecards": 5,
-  "bigballsdata_player_history_invalid_scorecards": 0,
-  "bigballsdata_player_history_version": 1,
-  "pavilion_t20_max_checked_at": "2026-12-25T14:07:40.951617+00:00",
-  "pavilion_t20_max_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-  "bigballsdata_player_history_checked_at": "2026-12-25T14:08:32.944208+00:00"
+  ]
 }
