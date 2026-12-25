@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.fetch_cricket_australia_histories import annotate_coverage
+from scripts.fetch_cricket_australia_histories import annotate_coverage, merge
 
 
 def record(index):
@@ -58,6 +58,33 @@ class AnnotateCoverageTests(unittest.TestCase):
         }
         annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
         self.assertEqual(player["history_status"], "partial_verified_history")
+
+    def test_merges_provider_opponent_gender_suffix_aliases(self):
+        player = {
+            "name": "Example Player",
+            "recent_matches": [{
+                "date": "2023-12-31",
+                "opponent": "Adelaide Strikers",
+                "match_id": "cricsheet-1",
+                "source": "https://cricsheet.org/scorecard/1",
+                "sources": ["https://cricsheet.org/scorecard/1"],
+                "batting": {"status": "did_not_bat"},
+                "bowling": {"wickets": 1},
+            }],
+        }
+        merge(player, [{
+            "date": "2023-12-31",
+            "opponent": "Adelaide Strikers Men",
+            "match_id": "ca_fixture_17711",
+            "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17711",
+            "batting": {"status": "did_not_bat"},
+            "bowling": {"wickets": 1},
+        }])
+        self.assertEqual(len(player["recent_matches"]), 1)
+        self.assertIn(
+            "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17711",
+            player["recent_matches"][0]["sources"],
+        )
 
     def test_ten_verified_records_set_complete_last_ten(self):
         player = {
