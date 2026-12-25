@@ -362,27 +362,25 @@ def main():
     # Keep the dedicated five-match same-ground panel separate from the last-ten
     # venue sample; these are different sections in the required report layout.
     same_ground = data.get("same_ground_last_5") or {}
-    same_ground_rows = same_ground.get("matches") or []
-    if same_ground_rows:
-        add_same_title = f"SAME GROUND — LAST 5 MATCHES | {clean(match.get('venue'))}"
+    same_by_team = same_ground.get("by_team") or {}
+    for team_name in team_names[:2]:
+        same_rows = same_by_team.get(team_name) or []
+        add_same_title = f"{team_name.upper()} — LAST 5 MATCHES AT {clean(match.get('venue'))}"
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=8)
         c = ws.cell(row, 1, add_same_title)
         c.font = Font(name="Arial", size=9, bold=True, color=WHITE)
         c.fill = PatternFill("solid", fgColor=NAVY)
         row += 1
-        same_headers = ["No.", "Date", "Teams", "Score", "Competition", "Result", "Format", "Source"]
-        for j, h in enumerate(same_headers, 1):
-            ws.cell(row, j, h)
+        same_headers = ["No.", "Date", "Team", "Opponent", "Score", "Result", "Format", "Source"]
+        for j, h in enumerate(same_headers, 1): ws.cell(row, j, h)
         style_range(ws, row, row, 1, len(same_headers), header_rows=(row,))
         same_header_row = row
-        for i, item in enumerate(same_ground_rows[:5], 1):
+        for i, item in enumerate(same_rows[:5], 1):
             row += 1
-            vals = [i, item.get("date"), item.get("teams"), item.get("score"),
-                    item.get("competition"), item.get("result"), item.get("format"), item.get("source")]
-            for j, value in enumerate(vals, 1):
-                ws.cell(row, j, clean(value))
-        if row > same_header_row:
-            style_range(ws, same_header_row + 1, row, 1, len(same_headers))
+            vals = [i, item.get("date"), team_name, item.get("opponent"), item.get("score"),
+                    item.get("result"), item.get("format"), item.get("source")]
+            for j, value in enumerate(vals, 1): ws.cell(row, j, clean(value))
+        if row > same_header_row: style_range(ws, same_header_row + 1, row, 1, len(same_headers))
         row += 1
 
     # Recent team form and head-to-head results, with source URLs.

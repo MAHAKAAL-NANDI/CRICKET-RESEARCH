@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows
+from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows, build_same_ground_by_team
 from fetch_fenstats_venue import apply_filtered_rows, innings_within_t20_limit
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
@@ -32,18 +32,19 @@ class ResearchDedupTests(unittest.TestCase):
                 "format":"T20",
                 "source":"https://fenstats.in/venue/sydney-cricket-ground",
             })
-        data={"venue_last_10_matches":rows[:9]}
+        data={"target_match":{"team_1":"Target A","team_2":"Target B"},"venue_last_10_matches":rows[:9]}
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows[9:])
         self.assertEqual(len(result),10)
-        self.assertEqual(len(data["same_ground_last_5"]["matches"]),5)
-        self.assertTrue(data["same_ground_last_5"]["verified"])
+        self.assertNotIn("matches", data["same_ground_last_5"])
+        self.assertFalse(data["same_ground_last_5"]["verified"])
+        self.assertEqual(data["same_ground_last_5"]["by_team"], {"Target A": [], "Target B": []})
         self.assertEqual(result[0]["date"],"2025-01-11")
 
     def test_fenstats_only_accepts_first_t20_table_rows_and_caps_innings_at_20_overs(self):
         self.assertTrue(innings_within_t20_limit("165/5 (20.0) vs 160/8 (19.4)"))
         self.assertFalse(innings_within_t20_limit("384 (97.3) vs 567 (133.5)"))
         self.assertFalse(innings_within_t20_limit("170/4 (20.1) vs 160/8 (20.0)"))
-        data={"venue_last_10_matches":[
+        data={"target_match":{"team_1":"Team C","team_2":"Team D"},"venue_last_10_matches":[
             {"date":"2026-01-04","teams":"ENG England vs AUS Australia",
              "score":"384 (97.3) vs 567 (133.5)","result":"Australia won",
              "venue":"Sydney Cricket Ground","format":"T20",
@@ -59,7 +60,7 @@ class ResearchDedupTests(unittest.TestCase):
                "source":"https://fenstats.in/venue/sydney-cricket-ground"}]
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows)
         self.assertEqual(result,[])
-        self.assertEqual(data["same_ground_last_5"]["matches"],[])
+        self.assertNotIn("matches", data["same_ground_last_5"])
         self.assertFalse(data["same_ground_last_5"]["verified"])
 
     def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self):
@@ -271,6 +272,23 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
         text=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         return next(block for block in text.split("\n      - name: ") if "scripts/"+script in block)
 
+    def test_verified_xi_is_applied_after_scorecard_poll(self):
+        workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        poll=workflow.index("name: Poll Cricbuzz live scorecard for confirmed playing XI")
+        apply_xi=workflow.index("name: Apply verified XI and remove non-playing squad members")
+        refresh=workflow.index("name: Check whether full research refresh is due")
+        self.assertLess(poll, apply_xi)
+        self.assertLess(apply_xi, refresh)
+
+    def test_player_history_supplements_wait_for_verified_xi(self):
+        workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
+                       "fetch_opencricket_profiles.py","fetch_tigzig_odi_histories.py",
+                       "fetch_cricket_australia_histories.py","fetch_pcb_top_end_histories.py",
+                       "fetch_pavilion_t20_max_histories.py","fetch_bigballsdata_histories.py"):
+            block=next(part for part in workflow.split("\n      - name: ") if "scripts/"+script in part)
+            self.assertIn("steps.refresh.outputs.xi_verified == 'true'", block)
+
     def test_each_history_collector_receives_the_force_value_it_checks(self):
         self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh == 'true' && '1' || '' }}",
                       self.step("fetch_cricsheet_histories.py"))
@@ -278,7 +296,30 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
                       self.step("fetch_bigballsdata_histories.py"))
 
 
+class CricsheetSameGroundTests(unittest.TestCase):
+    def test_each_team_gets_its_own_five_latest_matches_and_opponents(self):
+        rows=[
+            {"date":f"2025-01-{day:02d}","teams":teams,"score":"150/5 vs 140/8",
+             "result":"Team A won by 10 runs","venue":"Ground","format":"T20",
+             "source":"https://cricsheet.org/match"}
+            for day,teams in enumerate([
+                "Team A vs X","Team B vs Y","Team A vs Z","Team B vs Q",
+                "Team A vs R","Team B vs S","Team A vs T","Team B vs U",
+                "Team A vs V","Team B vs W"],1)
+        ]
+        by_team=build_same_ground_by_team(rows,["Team A","Team B"])
+        self.assertEqual(len(by_team["Team A"]),5)
+        self.assertEqual(len(by_team["Team B"]),5)
+        self.assertEqual(by_team["Team A"][0]["opponent"],"V")
+        self.assertEqual(by_team["Team B"][0]["opponent"],"W")
+        self.assertEqual(by_team["Team A"][0]["team"],"Team A")
+
+
 class CricsheetRefreshRunTests(unittest.TestCase):
+    def test_player_history_selection_is_empty_before_official_xi(self):
+        from fetch_cricsheet_histories import official_xi_players
+        data={"teams":[{"name":"India","players":[{"name":"Player One","recent_matches":[]}]}]}
+        self.assertEqual(official_xi_players(data, False), [])
     def run_collector(self, force):
         import fetch_cricsheet_histories as collector
         buffer=io.BytesIO()
@@ -300,9 +341,9 @@ class CricsheetRefreshRunTests(unittest.TestCase):
                 collector.main()
             return fetch.called, json.loads(path.read_text(encoding="utf-8"))
 
-    def test_without_force_the_cooldown_skips_download(self):
+    def test_incomplete_shared_panels_bypass_player_history_cooldown(self):
         fetched,_=self.run_collector("")
-        self.assertFalse(fetched)
+        self.assertTrue(fetched)
 
     def test_force_bypasses_cooldown_and_replaces_stale_rows_in_short_sample(self):
         fetched,data=self.run_collector("1")

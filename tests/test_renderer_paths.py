@@ -43,7 +43,10 @@ def fixture():
                   for n in "AB"],
         "h2h_last_5": rows,
         "venue_last_10_matches": rows,
-        "same_ground_last_5": {"verified": True, "matches": rows},
+        "same_ground_last_5": {"verified": True, "by_team": {
+            "A": [dict(item, team="A", opponent="B") for item in GOOD],
+            "B": [dict(item, team="B", opponent="A") for item in GOOD],
+        }},
         "team_last_5": {"A": [form, dict(form, date="2026-12-30", score="402/1")], "B": []},
     }
 
@@ -135,6 +138,25 @@ class RendererPathTests(unittest.TestCase):
         self.assertIn("LOWEST: 90", output)
         self.assertIn("H. CHASE: 118", output)
         self.assertIn("L. DEFENCE: 100", output)
+
+    def test_pre_xi_squad_table_shows_names_without_empty_history_columns(self):
+        namespace = self.render(False)
+        texts = []
+        real = ImageDraw.ImageDraw.text
+
+        def record_text(draw, xy, text, *args, **kwargs):
+            texts.append(str(text))
+            return real(draw, xy, text, *args, **kwargs)
+
+        with patch.object(ImageDraw.ImageDraw, "text", record_text):
+            namespace["players"](namespace["A"], namespace["RX"], namespace["SY"] + 368, 700, "#17365D")
+        rendered = "\\n".join(texts)
+        self.assertIn("PUBLISHED SQUAD PLAYER", rendered)
+        self.assertIn("A Player 0", rendered)
+        self.assertNotIn("SOURCED", rendered)
+        self.assertNotIn("BAT", rendered)
+        self.assertNotIn("BALL", rendered)
+        self.assertNotIn("LAST 10 MATCHES", rendered)
 
     def test_workbook_builds(self):
         tmp = Path(tempfile.mkdtemp())

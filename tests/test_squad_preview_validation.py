@@ -81,12 +81,17 @@ class SquadPreviewValidationTests(unittest.TestCase):
             "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
             "same_ground_last_5": {
                 "verified": True,
-                "matches": [
-                    {"date": f"2026-09-{i:02d}", "teams": f"Ground Side {i} vs Ground Opp {i}",
-                     "score": f"{140+i}/5 vs {130+i}/8", "result": f"Ground Side {i} won by 10 runs",
-                     "venue": "Ground, City", "format": "T20", "source": source}
-                    for i in range(1, 6)
-                ]
+                "by_team": {
+                    team: [
+                        {"date": f"2026-09-{i:02d}", "team": team,
+                         "opponent": f"Ground Opp {team[-1]} {i}",
+                         "teams": f"{team} vs Ground Opp {team[-1]} {i}",
+                         "score": f"{140+i}/5 vs {130+i}/8",
+                         "result": f"{team} won by 10 runs",
+                         "venue": "Ground, City", "format": "T20", "source": source}
+                        for i in range(1, 6)
+                    ] for team in names
+                }
             }
         }
 
@@ -104,7 +109,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         record["gender"] = "male"
         self.validate(data)
 
-    def test_rejects_roster_preview_when_player_histories_are_deferred(self):
+    def test_accepts_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
@@ -113,24 +118,33 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_sources_checked", None)
                 player.pop("history_checked_at", None)
                 player["history_verified_records"] = 0
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
 
-    def test_accepts_partial_verified_history_and_preserves_coverage_count(self):
+    def test_accepts_pre_xi_preview_without_player_histories(self):
         data = self.sample()
-        player = data["teams"][0]["players"][0]
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"] = []
+                player["history_status"] = "pending_official_xi"
+                player["history_verified_records"] = 0
+                player.pop("history_sources_checked", None)
+                player.pop("history_checked_at", None)
+        self.validate(data)
+
+    def test_accepts_pre_xi_preview_with_partial_history_deferred(self):
+        data = self.sample()
+        player = data["teams"][1]["players"][7]
         player["recent_matches"] = player["recent_matches"][:2]
         player["history_status"] = "partial_verified_history"
         player["history_verified_records"] = 2
-        player["history_coverage_note"] = "2 verified cross-format scorecards found; no records were padded."
         self.validate(data)
 
-    def test_accepts_nine_verified_records_for_published_squad_member(self):
+    def test_accepts_pre_xi_preview_with_zero_histories_deferred(self):
         data = self.sample()
-        player = data["teams"][1]["players"][7]
-        player["recent_matches"] = player["recent_matches"][:9]
-        player["history_status"] = "partial_verified_history"
-        player["history_verified_records"] = 9
+        player = data["teams"][0]["players"][0]
+        player["recent_matches"] = []
+        player["history_status"] = "no_verified_records_in_checked_sources"
+        player["history_verified_records"] = 0
         self.validate(data)
 
     def test_accepts_retained_rows_when_preview_defers_history_display(self):
@@ -198,8 +212,9 @@ class SquadPreviewValidationTests(unittest.TestCase):
         formats = ["ODI", "T20I", "TEST", "T20", "WODI"] * 2
         for row, match_format in zip(data["venue_last_10_matches"], formats):
             row["format"] = match_format
-        for row, match_format in zip(data["same_ground_last_5"]["matches"], formats):
-            row["format"] = match_format
+        for rows in data["same_ground_last_5"]["by_team"].values():
+            for row, match_format in zip(rows, formats):
+                row["format"] = match_format
         self.validate(data)
 
     def test_derives_ground_profile_metrics_when_not_precomputed(self):

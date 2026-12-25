@@ -15,15 +15,6 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
-    "no_prior_appearances_confirmed",
-    # Partial histories are reportable when each retained appearance is
-    # independently verified. Coverage must be shown as partial, not treated
-    # as a fatal report-generation gate.
-    "partial_verified_history",
-    # A zero-row retrieval gap is displayable in a pre-toss squad preview when
-    # the sources checked and timestamp are recorded. This is NOT proof that the
-    # player has no prior appearances; final-XI readiness remains strict.
-    "no_verified_records_in_checked_sources",
 }
 
 
@@ -57,10 +48,13 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         raise SystemExit(f"Squad preview blocked: {name} has an invalid or oversized recent history.")
     status = str(player.get("history_status") or "")
     if status not in HISTORY_STATUSES:
-        if status in {"partial_verified_history", "no_verified_records_in_checked_sources"}:
-            _, reason = validate_player_history_coverage(player)
-            raise SystemExit(f"Squad preview blocked: {name} history coverage is incomplete: {reason}")
-        raise SystemExit(f"Squad preview blocked: {name} has no explicit verified-history coverage status (status={status or 'missing'}).")
+        raise SystemExit(
+            f"Squad preview blocked: {name} has incomplete player history "
+            f"(status={status or 'missing'}); only ten verified matches or a fully audited shorter career is accepted."
+        )
+    coverage_ok, coverage_reason = validate_player_history_coverage(player)
+    if not coverage_ok:
+        raise SystemExit(f"Squad preview blocked: {name} history coverage is incomplete: {coverage_reason}")
     checked_at = str(player.get("history_checked_at") or "").strip()
     try:
         datetime.fromisoformat(checked_at.replace("Z", "+00:00"))
@@ -70,11 +64,9 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if not isinstance(checked_sources, list) or not checked_sources or not all(str(s).strip() for s in checked_sources):
         raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
 
-    # This is a preview/report rendering gate, not a guarantee that every
-    # player has ten appearances available from public sources. Keep strict
-    # per-record checks below, but allow an audited partial set to render.
-    # The report must display history_verified_records / history_required_records
-    # and history_coverage_note so partial data is never presented as complete.
+    # Previews are held to the same player-history completeness standard as
+    # final reports. A shorter career is accepted only when the shared
+    # validator independently proves that the complete career is represented.
     verified_count = player.get("history_verified_records")
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
@@ -168,16 +160,19 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
 
     forms = data.get("team_last_5") or {}
     same = data.get("same_ground_last_5") or {}
+    same_by_team = same.get("by_team") or {}
     if same.get("verified") is not True:
-        raise SystemExit("Squad preview blocked: same-ground last-five sample is not verified.")
-    same_matches = same.get("matches") or []
-    require_records(same_matches, 5, "same-ground last five", ("date", "teams", "score", "result", "venue", "source", "format"))
-    same_keys = [venue_key(row) for row in same_matches[:5]]
-    if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
-        raise SystemExit("Squad preview blocked: same-ground last five must contain five unique, pre-match scorecards.")
-    if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
-           for row in same_matches[:5]):
-        raise SystemExit("Squad preview blocked: same-ground sample contains a different ground or match format.")
+        raise SystemExit("Squad preview blocked: per-team same-ground history is not verified.")
+    for team in expected:
+        same_matches = same_by_team.get(team) or []
+        require_records(same_matches, 5, f"{team} same-ground matches", ("date", "teams", "score", "result", "venue", "source", "format", "opponent"))
+        same_keys = [venue_key(row) for row in same_matches[:5]]
+        if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
+            raise SystemExit(f"Squad preview blocked: {team} needs five unique pre-match same-ground scorecards.")
+        if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
+               or norm(str(row.get("team") or "")) != norm(team)
+               for row in same_matches[:5]):
+            raise SystemExit(f"Squad preview blocked: {team} same-ground sample has the wrong team, ground, or format.")
     for team in expected:
         rows = forms.get(team) or []
         require_records(rows, 5, f"{team} overall form", ("date", "opponent", "score", "opponent_score", "result", "source"))
@@ -236,17 +231,13 @@ def main():
         names = [str(p["name"]).strip().casefold() for p in players]
         if not 11 <= len(players) <= 30 or len(set(names)) != len(names):
             raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–30 distinct roster names; found {len(players)}.")
-        # Every published squad member must have source-verified batting and
-        # bowling history before a squad-preview alert can be delivered.
-        for player in players:
-            validate_player_history(
-                player, target_date,
-                str(match.get("format") or "T20").upper(),
-                fixture_gender(match),
-            )
+        # Before the official XI is confirmed, this is a names-only
+        # squad preview. Player histories are fetched and validated only for
+        # the exact XI after the toss; do not block the preview on histories
+        # for non-playing squad members.
 
     validate_sections(data, expected, target_date, match.get("venue") or "", str(match.get("format") or "T20").upper())
-    print("Pre-toss full-squad report ready: every published squad member has verified player history and every shared research panel is complete.")
+    print("Pre-toss names-only full-squad report ready: published squad names and every shared research panel are complete; player histories are deferred until the official XI.")
 
 
 if __name__ == "__main__":

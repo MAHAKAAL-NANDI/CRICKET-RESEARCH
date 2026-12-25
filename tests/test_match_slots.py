@@ -25,8 +25,9 @@ class MatchSlotTests(unittest.TestCase):
                         ignore=shutil.ignore_patterns("__pycache__"))
         (self.work / "data" / "match2").mkdir(parents=True)
         for folder, name in (("data", "one"), ("data/match2", "two")):
-            (self.work / folder / "fixture.json").write_text(json.dumps({"n": name}))
-            (self.work / folder / "research.json").write_text(json.dumps({"n": name}))
+            identity = {"team_1": f"Team {name}", "team_2": "Opponent", "date": "2026-12-20"}
+            (self.work / folder / "fixture.json").write_text(json.dumps({"target_match": identity}))
+            (self.work / folder / "research.json").write_text(json.dumps({"target_match": identity, "n": name}))
         self.git(self.work, "add", "data", "scripts")
         self.git(self.work, "commit", "-qm", "start")
         self.git(self.work, "push", "-q", "origin", "main")
@@ -48,11 +49,14 @@ class MatchSlotTests(unittest.TestCase):
 
     def test_slot_two_update_leaves_slot_one_alone(self):
         self.run_script("2", "scripts/match_slot.py", "stage")
-        (self.work / "data" / "research.json").write_text(json.dumps({"n": "two", "x": 1}))
+        identity = {"team_1": "Team two", "team_2": "Opponent", "date": "2026-12-20"}
+        self.work.joinpath("data", "research.json").write_text(
+            json.dumps({"target_match": identity, "n": "two", "x": 1}))
         self.run_script("2", "scripts/persist_research_data.py")
-        self.assertEqual(self.published("data/match2/research.json"), {"n": "two", "x": 1})
-        self.assertEqual(self.published("data/research.json"), {"n": "one"})
-        self.assertEqual(self.published("data/fixture.json"), {"n": "one"})
+        self.assertEqual(self.published("data/match2/research.json"),
+                         {"target_match": identity, "n": "two", "x": 1})
+        self.assertEqual(self.published("data/research.json")["n"], "one")
+        self.assertEqual(self.published("data/fixture.json")["target_match"]["team_1"], "Team one")
 
     def test_cleanup_deletes_only_the_finished_match(self):
         for slot, expected_files in (("2", ["data/fixture.json", "data/research.json"]),

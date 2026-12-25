@@ -239,6 +239,26 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
     return output
 
 
+def build_same_ground_by_team(rows, team_names):
+    """Return each finalist's five latest appearances at this venue, with opponents."""
+    result = {}
+    for team_name in team_names:
+        wanted = " ".join(str(team_name or "").casefold().split())
+        appearances = []
+        for record in rows:
+            raw_sides = re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I)
+            sides = [" ".join(part.casefold().split()) for part in raw_sides]
+            if len(sides) != 2 or wanted not in sides:
+                continue
+            opponent_index = 1 if sides[0] == wanted else 0
+            opponent = " ".join(raw_sides[opponent_index].split())
+            if not opponent or sides[opponent_index] == wanted:
+                continue
+            appearances.append({**record, "team": team_name, "opponent": opponent})
+        result[team_name] = sorted(appearances, key=lambda item: str(item.get("date") or ""), reverse=True)[:5]
+    return result
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -291,10 +311,13 @@ def main():
     data["venue_last_10_matches"] = ordered
 
     same = data.get("same_ground_last_5") or {}
+    team_names=[match.get("team_1"), match.get("team_2")]
+    by_team=build_same_ground_by_team(sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True), team_names)
+    same.pop("matches", None)
     same.update({
-        "verified": len(ordered) >= 5,
-        "matches": ordered[:5],
-        "source": "PrimeCaptain exact-ground ODI and T20I match-results and innings scorecards, merged with independently verified exact-ground records.",
+        "verified": len(team_names) == 2 and all(len(by_team.get(name) or []) == 5 for name in team_names),
+        "by_team": by_team,
+        "source": "PrimeCaptain exact-ground scorecards; five latest venue appearances for each finalist.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()

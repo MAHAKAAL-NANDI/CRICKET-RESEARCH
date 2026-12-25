@@ -10,6 +10,21 @@ SPEC.loader.exec_module(google_venue)
 
 
 class GoogleDiscoveredVenueTests(unittest.TestCase):
+    def test_same_ground_history_is_separate_for_each_team(self):
+        rows = [
+            {"date":f"2025-01-{i:02d}", "teams":teams, "score":"150/5 vs 140/8"}
+            for i, teams in enumerate(
+                ["Team A vs X", "Team B vs Y", "Team A vs Z", "Team B vs Q",
+                 "Team A vs R", "Team B vs S", "Team A vs T", "Team B vs U",
+                 "Team A vs V", "Team B vs W"], 1
+            )
+        ]
+        by_team = google_venue.build_same_ground_by_team(rows, ["Team A", "Team B"])
+        self.assertEqual(len(by_team["Team A"]), 5)
+        self.assertEqual(len(by_team["Team B"]), 5)
+        self.assertEqual(by_team["Team A"][0]["opponent"], "V")
+        self.assertEqual(by_team["Team B"][0]["opponent"], "W")
+
     def test_barabati_stadium_resolves_to_known_exact_ground_records(self):
         self.assertEqual(
             google_venue.venue_slug("Barabati Stadium, Cuttack, India"),

@@ -144,6 +144,8 @@ jobs:
       - name: Poll Cricbuzz live scorecard for confirmed playing XI
         id: playing_xi
         run: python scripts/poll_cricbuzz_playing_xi.py
+      - name: Apply verified XI and remove non-playing squad members
+        run: python scripts/fetch_match_squads.py
       - name: Enforce men's T20/T20I player-history format
         run: python scripts/enforce_t20_histories.py
       - name: Check whether full research refresh is due
@@ -172,14 +174,13 @@ jobs:
           cricket_australia_version=data.get("cricket_australia_player_history_version")
           bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
           bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
-          # Research every member of the full published squads before the toss.
-          # Once both exact-fixture XIs are verified, the squad loader trims extras
-          # and the same collectors refresh/validate the final 22 players.
+          # Before the toss, refresh shared match panels only. Player histories
+          # are collected only after both exact-fixture XIs are verified.
           from scripts.xi_validation import validate_official_xi
           xi_valid, xi_reason = validate_official_xi(data)
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
           print(("Official XI verified; refreshing the final 22 player histories." if xi_valid
-                 else "Official XI pending; refreshing histories for every published squad member. " + str(xi_reason)))
+                 else "Official XI pending; player histories deferred; refreshing shared match panels only. " + str(xi_reason)))
           def unique_history_count(player):
               records=player.get("recent_matches") or []
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
@@ -208,7 +209,7 @@ jobs:
                   print("Player history refresh required: batting/bowling figures incomplete for " + str(player.get("name") or "Unknown"))
                   return False
               return True
-          history_incomplete=any(not player_history_ready(p) for p in players)
+          history_incomplete=xi_valid and any(not player_history_ready(p) for p in players)
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
               scores=[]
@@ -221,10 +222,12 @@ jobs:
           venue_keys=[venue_key(row) for row in venue_rows[:10]]
           venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != 10
           same=data.get("same_ground_last_5") or {}
-          same_ground_incomplete=not same.get("verified") or len(same.get("matches") or []) < 5
-          same_ground_incomplete = same_ground_incomplete or any(
-              not all(row.get(k) for k in ("date","teams","score","result","venue","source"))
-              for row in (same.get("matches") or [])[:5]
+          same_by_team=same.get("by_team") or {}
+          same_ground_incomplete=not same.get("verified") or any(
+              len(same_by_team.get(str(team.get("name") or "")) or []) < 5
+              or any(not all(row.get(k) for k in ("date","teams","score","result","venue","source","opponent"))
+                     for row in (same_by_team.get(str(team.get("name") or "")) or [])[:5])
+              for team in data.get("teams",[])[:2]
           )
           h2h_rows=data.get("h2h_last_5") or []
           def h2h_key(row):
@@ -249,6 +252,7 @@ jobs:
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
           refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 16) or (cricket_australia_version != 2) or (not bigballsdata_current)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("xi_verified="+("true" if xi_valid else "false")+"\n")
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
@@ -259,17 +263,17 @@ jobs:
           FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh == 'true' && '1' || '' }}
         run: python scripts/fetch_cricsheet_histories.py
       - name: Supplement incomplete T20/T20I player histories from Cricbuzz profiles
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 2
         continue-on-error: true
         run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Supplement incomplete squad histories from ESPNcricinfo scorecard profiles
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 4
         continue-on-error: true
         run: python scripts/fetch_espn_player_histories.py
       - name: Optional supplement player career profiles from OpenCricket Starter API
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 6
         continue-on-error: true
         env:
@@ -305,13 +309,13 @@ jobs:
             echo "::warning::OpenCricket shared-panel fallback unavailable; strict H2H, form and venue validation remains active."
           fi
       - name: Fill incomplete women's ODI player histories from TigZig SQL API
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         run: |
           if ! python scripts/fetch_tigzig_odi_histories.py; then
             echo "::warning::TigZig player-history supplement unavailable; strict readiness gate remains active."
           fi
       - name: Supplement player histories from official Cricket Australia scorecards
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 2
         continue-on-error: true
         run: |
@@ -319,7 +323,7 @@ jobs:
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
       - name: Supplement player histories from official PCB Top End T20 scorecards
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 5
         continue-on-error: true
         run: |
@@ -327,7 +331,7 @@ jobs:
             echo "::warning::PCB Top End T20 scorecard supplement unavailable; strict player-history readiness validation remains active."
           fi
       - name: Supplement player histories from Pavilion T20 Max archive
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 8
         continue-on-error: true
         run: |
@@ -335,7 +339,7 @@ jobs:
             echo "::warning::Pavilion Toombul T20 Max scorecards unavailable; strict player-history readiness validation remains active."
           fi
       - name: Supplement player histories from BigBallsData scorecards
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
@@ -488,6 +492,9 @@ jobs:
               "venue_last_10_matches": data.get("venue_last_10_matches"),
               "ground_stats": data.get("ground_stats"),
               "same_ground_last_5": data.get("same_ground_last_5"),
+              # Only dismissal membership changes the player list. Ignore
+              # polling timestamps/source metadata to avoid needless edits.
+              "dismissed_players": (data.get("live_state") or {}).get("dismissed_players"),
           }
           revision_sha256 = hashlib.sha256(
               json.dumps(revision_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -511,6 +518,13 @@ jobs:
                   and receipt.get("status") == expected_status
               )
           existing = data.get("image_delivery") or {}
+          from scripts.telegram_delivery_safety import unresolved_send_for_fixture
+          if unresolved_send_for_fixture(existing, key):
+              raise SystemExit(
+                  "An earlier Telegram send for this fixture has an unresolved send_pending receipt. "
+                  "Automatic resend is blocked to prevent duplicate alerts. Reconcile the Telegram chat "
+                  "and resolve the pending receipt manually before retrying."
+              )
           existing_page = valid_receipt(existing)
           message_id = existing.get("telegram_message_id") if existing_page else None
           verified_receipt = existing_page and existing.get("report_stage") == expected_stage
@@ -523,14 +537,17 @@ jobs:
           receipt_before_kickoff = False
           if existing_page and existing.get("report_stage") in {"final_xi", "squad_preview"}:
               try:
-                  receipt_time = datetime.fromisoformat(str(existing.get("sent_at", "")).replace("Z", "+00:00"))
+                  # sent_at changes on every successful edit. first_sent_at is
+                  # immutable and proves this page existed before kickoff.
+                  receipt_time = datetime.fromisoformat(
+                      str(existing.get("first_sent_at") or existing.get("sent_at") or "").replace("Z", "+00:00")
+                  )
                   receipt_before_kickoff = receipt_time.tzinfo is not None and receipt_time < kickoff
               except (TypeError, ValueError):
                   receipt_before_kickoff = False
-          # A corrected same-stage squad preview replaces the prior image in
-          # place when its report-visible data fingerprint changes. The confirmed
-          # XI also replaces a pre-kickoff squad preview in place. Post-kickoff
-          # refresh of a final-XI report remains explicitly opt-in.
+          # Any validated report can be edited in place after kickoff only when
+          # its original page was sent before kickoff and live_refresh is enabled.
+          # The immutable first_sent_at keeps later edits eligible.
           changed_squad_preview = (
               existing_page and expected_stage == "squad_preview"
               and existing.get("report_stage") == "squad_preview"
@@ -538,8 +555,11 @@ jobs:
               and existing.get("report_data_sha256") != revision_sha256
           )
           edit_existing = changed_squad_preview or (
+              existing_page and receipt_before_kickoff and live_refresh
+              and (expected_stage == "final_xi" or existing.get("report_stage") == expected_stage)
+          ) or (
               existing_page and expected_stage == "final_xi" and receipt_before_kickoff
-              and (existing.get("report_stage") == "squad_preview" or live_refresh)
+              and existing.get("report_stage") == "squad_preview"
           )
           should_send = edit_existing or not verified_receipt
           if should_send and not edit_existing and datetime.now(kickoff.tzinfo) >= kickoff:
@@ -585,10 +605,77 @@ jobs:
           path: output/cricket_research_report.xlsx
           if-no-files-found: error
           retention-days: 14
+      - name: Persist Telegram send intent before first-time send
+        id: pending_send
+        # A sendPhoto request can succeed remotely even if the runner dies before
+        # saving its message_id. Persist intent first; unresolved intents block retries.
+        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.delivery.outputs.send == 'true' && steps.delivery.outputs.edit != 'true' && steps.report_gate.outputs.ready == 'true' && !inputs.dry_run
+        env:
+          REPORT_STAGE: ${{ steps.delivery.outputs.report_stage }}
+          REPORT_DATA_SHA256: ${{ steps.delivery.outputs.report_data_sha256 }}
+          PERSIST_BRANCH: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from scripts.telegram_delivery_safety import make_pending_receipt, unresolved_send_for_fixture
+          path = Path("data/research.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          match = data.get("target_match") or {}
+          key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+          if not all(str(match.get(k) or "").strip() for k in ("team_1", "team_2", "date")):
+              raise SystemExit("Refusing to persist Telegram send intent without a complete fixture identity.")
+          previous = data.get("image_delivery") or {}
+          if unresolved_send_for_fixture(previous, key):
+              raise SystemExit("Unresolved Telegram send intent already exists; automatic resend is blocked.")
+          image = Path("output/cricket_match_analysis.png")
+          if not image.is_file():
+              raise SystemExit("Cannot persist Telegram send intent without the final report image.")
+          now = datetime.now(timezone.utc).isoformat()
+          data["image_delivery"] = make_pending_receipt(
+              previous=previous,
+              target_match_key=key,
+              report_stage=os.environ["REPORT_STAGE"],
+              payload_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
+              report_data_sha256=os.environ.get("REPORT_DATA_SHA256", ""),
+              workflow_run_id=os.environ.get("GITHUB_RUN_ID", ""),
+              now=now,
+          )
+          path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          target="$(python3 scripts/match_slot.py path)"
+          if [ ! -f "$(dirname "$target")/fixture.json" ]; then
+            echo "::error::Selected match slot disappeared; refusing to send."
+            exit 1
+          fi
+          if [ "$target" != data/research.json ]; then
+            cp data/research.json "$target"
+            git checkout -- data/research.json
+          fi
+          git add "$target"
+          git commit -m "Record pending Telegram send intent [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin "$PERSIST_BRANCH"
+            if ! git rebase "origin/$PERSIST_BRANCH"; then
+              git rebase --abort || true
+              echo "::error::Could not safely persist Telegram send intent."
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/$PERSIST_BRANCH"; then
+              echo "Persisted Telegram send intent before contacting Telegram."
+              echo "ready=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::Could not persist Telegram send intent after three safe attempts; no message sent."
+          exit 1
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.delivery.outputs.send == 'true' && (steps.report_gate.outputs.ready == 'true')
+        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.delivery.outputs.send == 'true' && steps.report_gate.outputs.ready == 'true' && (steps.pending_send.outputs.ready == 'true' || steps.delivery.outputs.edit == 'true' || inputs.dry_run)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -690,15 +777,7 @@ jobs:
               out.write("message_id=" + str(message_id) + "\n")
           print("Telegram confirmed report delivery; message_id=" + str(message_id) + ".")
           PY
-      - name: Persist refreshed research data
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
-        env:
-          REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
-          PERSIST_BRANCH: ${{ github.ref_name }}
-        run: python scripts/persist_research_data.py
-      - name: Restore active match slot after persistence
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
-        run: python3 scripts/match_slot.py stage
+      # Save the Telegram message ID before any later research-data persistence can fail.
       - name: Record confirmed Telegram report delivery
         if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && (steps.report_gate.outputs.ready == 'true')
         env:
@@ -736,10 +815,19 @@ jobs:
           image = Path("output/cricket_match_analysis.png")
           if not image.is_file():
               raise SystemExit("Refusing to persist delivery without the sent report image.")
+          previous_receipt = data.get(field) or {}
+          now_sent = datetime.now(timezone.utc).isoformat()
+          # Preserve the original send time only when editing the same fixture.
+          # A stale receipt from the previous match must not leak into this one.
+          if previous_receipt.get("target_match_key") == key:
+              first_sent = previous_receipt.get("first_sent_at") or previous_receipt.get("sent_at") or now_sent
+          else:
+              first_sent = now_sent
           data[field] = {
               "target_match_key": key,
               "report_stage": report_stage,
-              "sent_at": datetime.now(timezone.utc).isoformat(),
+              "first_sent_at": first_sent,
+              "sent_at": now_sent,
               "status": status,
               "telegram_message_id": message_id,
               "payload_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
@@ -781,3 +869,13 @@ jobs:
           done
           echo "::error::Could not persist Telegram receipt to main after three safe attempts."
           exit 1
+
+      - name: Persist refreshed research data
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        env:
+          REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
+          PERSIST_BRANCH: ${{ github.ref_name }}
+        run: python scripts/persist_research_data.py
+      - name: Restore active match slot after persistence
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        run: python3 scripts/match_slot.py stage

@@ -250,48 +250,53 @@ def venue():
     if len(parsed)!=10:
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
-    # The research schema stores the five latest ground matches as an overall
-    # chronological sample. Render that verified sample directly; do not look
-    # for a by_team field that is not part of the canonical data contract.
     x,y,w,h=RX2,SY+158,LW,198
-    panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES ON SAME GROUND",NAVY,13)
-    sample=(DATA.get("same_ground_last_5") or {})
-    venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
-    shared_ground=sorted(
-        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])],
-        key=lambda r:str(r.get("date") or ""),reverse=True
-    )
-    fallback_ground=[r for r in (sample.get("matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])]
-    rows=(shared_ground[:5] if len(shared_ground)>=5 else fallback_ground[:5])
-    if not sample.get("verified") or not rows:
-        fit(x+w/2,y+116,"NOT VERIFIED — SOURCE DATA UNAVAILABLE",w-20,10,True,"#b54708")
+    panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 SAME-GROUND MATCHES — EACH TEAM",NAVY,13)
+    sample=DATA.get("same_ground_last_5") or {}
+    by_team=sample.get("by_team") or {}
+    teams=DATA.get("teams") or []
+    if not sample.get("verified") or len(teams)<2:
+        fit(x+w/2,y+116,"NOT VERIFIED — FIVE MATCHES PER TEAM REQUIRED",w-20,10,True,"#b54708")
         return
     half=(w-10)//2
-    x1=x+4; x2=x+5+half
-    cell(x1,y+31,half,18,"MATCHES 1–3",NAVY,9,True,WHITE)
-    cell(x2,y+31,half,18,"MATCHES 4–5",TEAL,9,True,WHITE)
-    for i,r in enumerate(rows):
-        col=0 if i<3 else 1
-        row=i if i<3 else i-3
-        xx=x1 if col==0 else x2
-        yy=y+49+row*47
-        bg=PALE if row%2==0 else WHITE
-        date=str(r.get("date") or "Date unavailable")
-        teams=str(r.get("teams") or "Teams unavailable")
-        score=str(r.get("score") or "Score unavailable")
-        result=str(r.get("result") or "Result unavailable")
-        cell(xx,yy,half,14,f"{date} • {teams}",bg,7,True,INK,"left")
-        cell(xx,yy+14,half,15,score,bg,8,True,INK,"left")
-        cell(xx,yy+29,half,15,result,bg,7,False,INK,"left")
+    for idx,team in enumerate(teams[:2]):
+        xx=x+4+idx*(half+6)
+        name=str(team.get("name") or f"TEAM {idx+1}")
+        rows=by_team.get(name) or []
+        cell(xx,y+31,half,18,name.upper()+" — LATEST 5 HERE",NAVY if idx==0 else TEAL,8,True,WHITE)
+        if len(rows)<5:
+            fit(xx+half/2,y+82,"INCOMPLETE — "+str(len(rows))+"/5",half-8,8,True,"#b54708")
+            continue
+        for i,record in enumerate(rows[:5]):
+            yy=y+50+i*28
+            bg=PALE if i%2==0 else WHITE
+            cell(xx,yy,half,14,f"{record.get('date','')} • vs {record.get('opponent','')}",bg,7,True,INK,"left")
+            cell(xx,yy+14,half,13,f"{record.get('score','')} • {record.get('result','')}",bg,7,False,INK,"left")
 # Player table panels at right side
 RX,RW=20,1112
 def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
-    yy=y+42; namew=250; typew=62; colw=(RW-8-namew-typew)/10
+    yy=y+42; namew=250; typew=150; colw=(RW-8-namew-typew)/10
+    if partial_squad_report:
+        # A pre-XI preview contains roster names only. Do not render empty
+        # recent-match columns or imply that non-playing squad members have
+        # verified histories; those appear only in the final-XI report.
+        cell(x+4,yy,namew,28,"PUBLISHED SQUAD PLAYER",NAVY,15,True,WHITE)
+        cell(x+4+namew,yy,typew,28,"ROLE",NAVY,13,True,WHITE)
+        yy+=28
+        for index,player in enumerate(team["players"]):
+            if not str(player.get("name") or "").strip():
+                continue
+            bg=PALE if index%2==0 else WHITE
+            cell(x+4,yy,namew,28,player["name"],bg,17,True,INK,"left")
+            role=player.get("role") if player.get("role_verified",True) else "Unverified"
+            cell(x+4+namew,yy,typew,28,str(role or "Unverified"),bg,12,False,INK,"left")
+            yy+=28
+        return yy+10
     cell(x+4,yy,namew,28,"PLAYER",NAVY,15,True,WHITE);cell(x+4+namew,yy,typew,28,"TYPE",NAVY,13,True,WHITE)
     for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),NAVY,15,True,WHITE)
     yy+=28
-    selected=team["players"] if partial_squad_report else team["players"][:11]
+    selected=team["players"][:11]
     categories=("Batsman","All rounder","Bowler")
     def normalize_role(role, verified=True):
         if verified is False:

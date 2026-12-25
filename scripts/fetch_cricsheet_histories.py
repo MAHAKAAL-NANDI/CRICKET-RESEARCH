@@ -506,9 +506,31 @@ def merge_records(existing, incoming):
 
 
 
+def build_same_ground_by_team(rows, team_names):
+    """Build each target team's five latest exact-ground matches with opponents."""
+    result = {}
+    for team in team_names:
+        appearances = []
+        for item in rows:
+            sides = re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I)
+            normalized = [norm(side) for side in sides]
+            if len(sides) != 2 or norm(team) not in normalized:
+                continue
+            opponent_index = 1 if normalized[0] == norm(team) else 0
+            opponent = sides[opponent_index].strip()
+            if not opponent or norm(opponent) == norm(team):
+                continue
+            appearances.append({**item, "team": team, "opponent": opponent})
+        result[team] = sorted(
+            appearances, key=lambda row: str(row.get("date") or ""), reverse=True
+        )[:5]
+    return result
+
+
 def official_xi_players(data, xi_verified):
-    """Return incomplete player histories for all published squad members pre-XI,
-    then restrict collection to the exact verified XI after announcement."""
+    """Return incomplete player histories only after the exact official XI is verified."""
+    if not xi_verified:
+        return []
     match = data.get("target_match") or {}
     allowed_by_team = None
     if xi_verified:
@@ -576,7 +598,7 @@ def main():
 
     players_to_resolve = official_xi_players(data, xi_verified)
     if not xi_verified:
-        print("Official XI pending; collecting histories for every published squad member before the toss. " + xi_reason)
+        print("Official XI pending; player histories are deferred. Cricsheet will refresh only shared H2H and venue panels. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -591,18 +613,17 @@ def main():
         if xi_verified:
             print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
         else:
-            print("No incomplete published-squad player histories remain; shared H2H and venue panels will still refresh.")
+            print("Player histories remain deferred until official XI; shared H2H and venue panels will still refresh.")
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
     same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
-    # A previous run may have marked the squad histories as deferred before
-    # this pre-toss collection path existed. That stale deferral must not trigger
-    # the six-hour cooldown: give every published squad member one real source pass.
+    # Only an official-XI player-history pass can be considered for cooldown.
+    # Shared H2H/venue incompleteness is checked separately below.
     players = [p for team in data.get("teams", [])[:2] for p in team.get("players", []) if p.get("name")]
-    squad_history_unchecked = any(
+    squad_history_unchecked = xi_verified and any(
         str(p.get("history_status") or "") in {"", "pending_official_xi"}
         or not p.get("history_checked_at")
         or "Deferred until official XI is confirmed" in (p.get("history_sources_checked") or [])
@@ -611,7 +632,18 @@ def main():
     # A cooldown recorded without any readable archive or without an initial
     # published-squad history pass must not block a retry.
     last_download_ok = bool(data.get("cricsheet_archives_checked"))
-    if same_version and last_check and last_download_ok and not squad_history_unchecked and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    same_ground_state = data.get("same_ground_last_5") or {}
+    same_ground_by_team = same_ground_state.get("by_team") or {}
+    target_team_names = [str(team.get("name") or "") for team in data.get("teams", [])[:2]]
+    shared_panels_incomplete = (
+        len(data.get("h2h_last_5") or []) < 5
+        or len(data.get("venue_last_10_matches") or []) < 10
+        or not same_ground_state.get("verified")
+        or len(target_team_names) != 2
+        or any(len(same_ground_by_team.get(team) or []) < 5 for team in target_team_names)
+    )
+    if (same_version and last_check and last_download_ok and not squad_history_unchecked
+            and not shared_panels_incomplete and os.getenv("FORCE_HISTORY_REFRESH") != "1"):
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
@@ -695,32 +727,18 @@ def main():
     # enforces ten unique rows; withholding partial data caused useful records
     # to disappear while the archive/source gap was being repaired.
     data["venue_last_10_matches"] = merged_venue[:10]
-    same_ground_rows = merged_venue[:5] if len(merged_venue) >= 5 else sorted(
-        ground_found, key=lambda x: x.get("date") or "", reverse=True
-    )[:5]
-    if len(same_ground_rows) >= 5:
-        teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
-        by_team = {}
-        for team in teams:
-            rows = []
-            for item in same_ground_rows:
-                sides = str(item.get("teams") or "").split(" vs ")
-                if len(sides) != 2 or norm(team) not in [norm(s) for s in sides]:
-                    continue
-                opponent = sides[1] if norm(sides[0]) == norm(team) else sides[0]
-                winner = str(item.get("result") or "").split(" won")[0]
-                result = "Won" if winner and norm(team) in norm(winner) else ("Lost" if winner else item.get("result"))
-                scores = str(item.get("score") or "").split(" vs ")
-                own = scores[0] if norm(sides[0]) == norm(team) and scores else (scores[1] if len(scores) > 1 else "")
-                opp = scores[1] if norm(sides[0]) == norm(team) and len(scores) > 1 else (scores[0] if scores else "")
-                rows.append({"date": item.get("date"), "opponent": opponent, "score": own,
-                             "opponent_score": opp, "result": result, "source": item.get("source")})
-                if len(rows) == 5:
-                    break
-            by_team[team] = rows
-        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground all-format ball-by-ball archives",
-                                      "matches": same_ground_rows[:5],
-                                      "by_team": by_team}
+    # Keep the dedicated same-ground panel separate from the all-team last-ten
+    # venue sample. Each target team gets its own five newest appearances.
+    teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
+    by_team = build_same_ground_by_team(merged_venue, teams)
+    same_ground = data.get("same_ground_last_5") or {}
+    same_ground.pop("matches", None)
+    same_ground["by_team"] = by_team
+    same_ground["verified"] = (
+        len(teams) == 2 and all(len(by_team.get(team) or []) == 5 for team in teams)
+    )
+    same_ground["source"] = "Cricsheet exact-ground all-format ball-by-ball archives; five latest appearances per target team."
+    data["same_ground_last_5"] = same_ground
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
     # Only a successful, validated download starts the six-hour cooldown.
