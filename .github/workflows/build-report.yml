@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: "main"
+      dry_run:
+        description: "Run final readiness, render and delivery guards without contacting Telegram or recording a receipt"
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       slot:
@@ -32,6 +37,11 @@ on:
         default: true
       live_refresh:
         description: "Update this fixture's existing Telegram report in place after kickoff"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "Run final readiness, render and delivery guards without contacting Telegram or recording a receipt"
         required: false
         type: boolean
         default: false
@@ -469,7 +479,7 @@ jobs:
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true' && steps.delivery.outputs.send == 'true'
+        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true' && steps.delivery.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -479,6 +489,7 @@ jobs:
           REPORT_STAGE: ${{ steps.delivery.outputs.report_stage }}
           EDIT_EXISTING: ${{ steps.delivery.outputs.edit }}
           EXISTING_MESSAGE_ID: ${{ steps.delivery.outputs.existing_message_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           python - <<'PY'
           import json, os, urllib.request
@@ -495,10 +506,15 @@ jobs:
               raise SystemExit("Refusing Telegram send: explicit final-XI readiness is required; preview reports are internal only.")
           if report_stage != "final_xi":
               raise SystemExit("Refusing Telegram send: only a complete official-XI report is eligible.")
-          if not token or not chat_id:
-              raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
+          if os.environ.get("DRY_RUN", "").casefold() == "true":
+              print("DRY RUN PASSED: final-XI gates and rendered report validated; no Telegram API request was made and no delivery receipt will be recorded.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("dry_run=true\\n")
+              raise SystemExit(0)
+          if not token or not chat_id:
+              raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           boundary = "----NandiCricketReportBoundary"
           caption = ""
           edit_existing = os.environ.get("EDIT_EXISTING") == "true"
