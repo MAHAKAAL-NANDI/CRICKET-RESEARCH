@@ -437,14 +437,23 @@ jobs:
           # Only a complete official-XI report may be sent or refreshed.
           edit_existing = existing_page and expected_stage == "final_xi" and live_refresh
           should_send = edit_existing or not verified_receipt
+          if should_send and not edit_existing:
+              from scripts.poll_official_xi import parse_kickoff_ist
+              try:
+                  kickoff = parse_kickoff_ist(match)
+              except (TypeError, ValueError) as exc:
+                  raise SystemExit("Refusing first-time Telegram send: fixture kickoff is missing or malformed. " + str(exc))
+              if datetime.now(kickoff.tzinfo) >= kickoff:
+                  should_send = False
+                  print("Kickoff has passed; suppressing first-time Telegram send. Existing-page live refresh remains separately controlled.")
           if verified_receipt and not edit_existing:
               print("This report stage already has a confirmed Telegram receipt; skipping repeat.")
           elif edit_existing:
-              print("Updating the existing Telegram squad preview with the confirmed XI report.")
+              print("Updating the existing Telegram report in place with the confirmed XI report.")
+          elif should_send:
+              print("Sending the first validated " + expected_stage + " report before kickoff.")
           else:
-              print("Sending the first validated " + expected_stage + " report to Telegram.")
-          # A fully validated first-time report can be delivered after kickoff.
-          # The strict readiness gate and receipt-based duplicate protection still apply.
+              print("No new Telegram send is permitted after kickoff.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
               out.write("edit=" + ("true" if edit_existing and should_send else "false") + "\n")
