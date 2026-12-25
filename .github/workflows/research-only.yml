@@ -202,8 +202,22 @@ jobs:
           python scripts/fetch_opencricket_profiles.py || echo "::warning::OpenCricket player-history refresh failed."
           python scripts/fetch_cricket_australia_histories.py || echo "::warning::Cricket Australia player-history refresh failed."
           python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
+      - name: Check exact-fixture official XI provenance
+        id: xi_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          valid, reason = validate_official_xi(data)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("confirmed=" + ("true" if valid else "false") + "\n")
+          print("Official XI verified." if valid else "XI pending; proceeding with full-squad readiness, not blocking on toss: " + reason)
+          PY
       - name: Validate final XI readiness
         id: final
+        if: steps.xi_gate.outputs.confirmed == 'true'
         continue-on-error: true
         run: python scripts/validate_research_ready.py
       - name: Validate published-squad preview readiness
