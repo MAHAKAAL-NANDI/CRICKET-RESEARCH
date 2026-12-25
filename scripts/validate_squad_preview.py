@@ -6,7 +6,10 @@ from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-from scripts.validate_research_ready import validate_player_history_coverage
+try:
+    from validate_research_ready import validate_player_history_coverage
+except ModuleNotFoundError:
+    from scripts.validate_research_ready import validate_player_history_coverage
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
