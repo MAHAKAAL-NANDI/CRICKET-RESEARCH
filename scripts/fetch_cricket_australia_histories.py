@@ -105,7 +105,7 @@ def parse(f,card,wanted,target_date):
     for side in ("home","away"):
         tid=match_fixture.get(side+"TeamId"); nm=name(match_fixture.get(side+"Team")) or match_fixture.get(side+"TeamName") or match_fixture.get(side+"TeamShortName")
         if tid is not None and nm: names[str(tid)]=str(nm)
-    player_names={str(p.get("id")):str(p.get("displayName") or p.get("name") or "") for p in (card.get("players") or []) if p.get("id") is not None}
+    player_names={str(first(p, ["id", "playerId", "cricketerId"])):str(p.get("displayName") or p.get("name") or "") for p in (card.get("players") or []) if first(p, ["id", "playerId", "cricketerId"]) is not None}
     found={}
     # The official players[] roster identifies every match participant. Mark
     # DNB/no-bowling explicitly, then replace either status if the scorecard
