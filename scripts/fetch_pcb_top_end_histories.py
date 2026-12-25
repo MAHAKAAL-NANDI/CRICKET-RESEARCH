@@ -200,15 +200,30 @@ def fetch(url):
         return response.read().decode("utf-8", errors="replace")
 
 
-def candidate_urls():
-    urls = []
+def candidate_url_groups():
+    """Return each known tournament scorecard ID with both official PCB routes.
+
+    PCB's newer /<tour>/match/<id>.html route can return 403 from hosted runners
+    even when the legacy match_detail.php route is indexed and publicly readable.
+    Try the legacy route first, then the canonical tournament route.
+    """
+    groups = []
     for tournament_id, match_ids in TOURNAMENT_MATCH_ID_RANGES.items():
         for match_id in match_ids:
             if tournament_id == 1371:
-                urls.append(f"{BASE}/pakistan-shaheens-tour-to-australia-202425/match/{match_id}.html")
+                canonical = f"{BASE}/pakistan-shaheens-tour-to-australia-202425/match/{match_id}.html"
             else:
-                urls.append(f"{BASE}/pakistan-shaheens-tour-to-australia-top-end-t20-series-202526/match/{match_id}.html")
-    return urls
+                canonical = f"{BASE}/pakistan-shaheens-tour-to-australia-top-end-t20-series-202526/match/{match_id}.html"
+            groups.append((str(match_id), [
+                f"{BASE}/match_detail.php?match_id={match_id}",
+                canonical,
+            ]))
+    return groups
+
+
+def candidate_urls():
+    """Flattened official route list, retained for compatibility with tests/tools."""
+    return [url for _, routes in candidate_url_groups() for url in routes]
 
 
 def merge_player(player, incoming):
@@ -271,17 +286,27 @@ def main():
     found = {key: [] for key in wanted}
     failures = []
     checked_urls = 0
-    for url in candidate_urls():
-        try:
-            html = fetch(url)
-            # Reject non-Top-End or wrong-format pages even if a guessed ID resolves.
-            if "Top End T20" not in html:
-                continue
-            checked_urls += 1
-            for key, record in parse_scorecard(html, url, wanted, target_date).items():
-                found[key].append(record)
-        except Exception as exc:
-            failures.append(url.rsplit("/", 1)[-1] + ": " + str(exc)[:120])
+    successful_scorecards = set()
+    route_attempts = 0
+    for match_id, routes in candidate_url_groups():
+        route_errors = []
+        for url in routes:
+            route_attempts += 1
+            try:
+                html = fetch(url)
+                # Reject non-Top-End or wrong-format pages even if a guessed ID resolves.
+                if "Top End T20" not in html:
+                    route_errors.append(url + ": page is not labelled Top End T20")
+                    continue
+                checked_urls += 1
+                successful_scorecards.add(match_id)
+                for key, record in parse_scorecard(html, url, wanted, target_date).items():
+                    found[key].append(record)
+                break
+            except Exception as exc:
+                route_errors.append(url + ": " + str(exc)[:120])
+        if match_id not in successful_scorecards:
+            failures.append("match " + match_id + ": " + " | ".join(route_errors))
     counts = {}
     for key, player in players.items():
         merge_player(player, sorted(found[key], key=lambda row: row["date"], reverse=True))
@@ -290,11 +315,16 @@ def main():
             if "pcb.com.pk" in str(row.get("source") or "")
             or any("pcb.com.pk" in str(src) for src in row.get("sources") or [])
         )
-        sources = list(player.get("history_sources_checked") or [])
-        if "Pakistan Cricket Board Top End T20 official scorecards (2024-2025)" not in sources:
-            sources.append("Pakistan Cricket Board Top End T20 official scorecards (2024-2025)")
-        player["history_sources_checked"] = sources
-        player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+        # A provider is a checked source only when at least one official
+        # Top End scorecard was actually retrieved. HTTP 403/404 attempts
+        # must never be counted as a successful career-coverage audit.
+        if checked_urls:
+            sources = list(player.get("history_sources_checked") or [])
+            label = "Pakistan Cricket Board Top End T20 official scorecards (2024-2025)"
+            if label not in sources:
+                sources.append(label)
+            player["history_sources_checked"] = sources
+            player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
     checked = datetime.now(timezone.utc).isoformat()
     data["pcb_top_end_history_checked_at"] = checked
     data["pcb_top_end_history_version"] = 1
@@ -304,16 +334,23 @@ def main():
     data.setdefault("sections_refresh_source", {})["pcb_top_end_player_history"] = {
         "provider": "Pakistan Cricket Board official scorecards",
         "tournament_ids": [1371, 1412],
-        "candidate_scorecards": len(candidate_urls()),
+        "candidate_scorecards": sum(len(ids) for ids in TOURNAMENT_MATCH_ID_RANGES.values()),
+        "routes_attempted": route_attempts,
         "top_end_scorecards_checked": checked_urls,
+        "unique_scorecards_retrieved": len(successful_scorecards),
         "scorecards_failed": len(failures),
-        "scorecard_url_pattern": BASE + "/<official-tournament-slug>/match/<match_id>.html",
+        "source_access_status": ("retrieved" if successful_scorecards else "blocked_or_unavailable"),
+        "scorecard_url_patterns": [
+            BASE + "/match_detail.php?match_id={match_id}",
+            BASE + "/<official-tournament-slug>/match/{match_id}.html",
+        ],
+        "failure_examples": failures[:8],
         "checked_at": checked,
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for name, count in counts.items():
         print(f"{name}: {count} PCB Top End records in retained history")
-    print(f"PCB Top End scorecards checked: {checked_urls}; failures: {len(failures)}")
+    print(f"PCB Top End scorecards checked: {len(successful_scorecards)}/{sum(len(ids) for ids in TOURNAMENT_MATCH_ID_RANGES.values())}; routes attempted: {route_attempts}; failures: {len(failures)}")
     if failures:
         print("PCB fetch failures: " + "; ".join(failures[:8]))
     return 0
