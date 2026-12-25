@@ -365,6 +365,24 @@ def fixture_board_candidate(match, candidate=None):
     }
 
 
+def store_if_valid_official_xi(data, xi):
+    """Persist an XI only when the shared strict validator accepts its full provenance."""
+    try:
+        from scripts.xi_validation import validate_official_xi
+    except ImportError:
+        from xi_validation import validate_official_xi
+    candidate_data = dict(data)
+    candidate_data["official_playing_xi"] = xi
+    valid, reason = validate_official_xi(candidate_data)
+    if not valid:
+        print("Official XI rejected by shared readiness validator: " + str(reason))
+        return False
+    data["official_playing_xi"] = xi
+    data.pop("official_playing_xi_candidate", None)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -376,11 +394,11 @@ def main():
         from bcci_scorecard_xi import discover_official_xi as discover_bcci_xi
         bcci_xi = discover_bcci_xi(match, data)
         if bcci_xi:
-            data["official_playing_xi"] = bcci_xi
-            data.pop("official_playing_xi_candidate", None)
+            if store_if_valid_official_xi(data, bcci_xi):
+                print("BCCI official scorecard API confirmed both XIs with valid announcement provenance.")
+                return 0
+            data["official_playing_xi_candidate"] = bcci_xi
             DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print("BCCI official scorecard API confirmed both 11-player XIs for this exact fixture.")
-            return 0
         print("BCCI scorecard API does not yet expose verified 11-player lists; checking other official sources.")
     except Exception as exc:
         print("BCCI official scorecard API XI discovery unavailable; continuing: " + str(exc), file=sys.stderr)
@@ -388,22 +406,22 @@ def main():
         from cricket_australia_xi import discover_official_xi
         ca_xi = discover_official_xi(match)
         if ca_xi:
-            data["official_playing_xi"] = ca_xi
-            data.pop("official_playing_xi_candidate", None)
+            if store_if_valid_official_xi(data, ca_xi):
+                print("Cricket Australia official scorecard confirmed both XIs with valid announcement provenance.")
+                return 0
+            data["official_playing_xi_candidate"] = ca_xi
             DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print("Cricket Australia official scorecard confirmed both 11-player XIs for this exact fixture.")
-            return 0
         print("Cricket Australia scorecard has not exposed exactly 11 players per team yet; checking configured board candidate.")
     except Exception as exc:
         print("Cricket Australia XI discovery unavailable; checking configured board candidate: " + str(exc), file=sys.stderr)
     try:
         icc_xi = discover_icc_official_xi(match, data)
         if icc_xi:
-            data["official_playing_xi"] = icc_xi
-            data.pop("official_playing_xi_candidate", None)
+            if store_if_valid_official_xi(data, icc_xi):
+                print("ICC official match centre confirmed both XIs with valid announcement provenance.")
+                return 0
+            data["official_playing_xi_candidate"] = icc_xi
             DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print("ICC official match centre confirmed exactly 11 roster-matched players per team for this fixture.")
-            return 0
         print("ICC match centre does not yet expose an explicit verified Playing XI for this exact fixture.")
     except Exception as exc:
         print("ICC official match-centre XI discovery unavailable: " + str(exc), file=sys.stderr)
