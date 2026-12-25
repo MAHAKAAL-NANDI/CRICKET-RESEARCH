@@ -71,6 +71,22 @@ class GroundStatsValidationTests(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("not numeric", reason)
 
+    def test_run_win_by_second_listed_team_is_not_misclassified_as_chase(self):
+        rows = self.venue_records()
+        for index in range(0, 10, 2):
+            rows[index]["result"] = "Team B won by 20 runs"
+        derived, reason = derive_ground_stats(rows)
+        self.assertIsNone(derived)
+        self.assertIn("successful chase", reason)
+
+    def test_wicket_win_by_first_listed_team_is_not_misclassified_as_defence(self):
+        rows = self.venue_records()
+        for index in range(1, 10, 2):
+            rows[index]["result"] = "Team A won by 5 wickets"
+        derived, reason = derive_ground_stats(rows)
+        self.assertIsNone(derived)
+        self.assertIn("successful defence", reason)
+
 
 if __name__ == "__main__":
     unittest.main()
