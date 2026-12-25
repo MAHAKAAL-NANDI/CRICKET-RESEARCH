@@ -335,14 +335,14 @@ def discover_icc_official_xi(match, data, fetcher=fetch_official_page):
 
     observed = datetime.now(timezone.utc).isoformat()
     return {
-        "status": "confirmed",
+        "status": "candidate_unconfirmed",
         "target_match_key": "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date")),
         "source": final_url,
         "source_type": "official_live_scorecard",
         "announced_at": None,
         "observed_at": observed,
         "teams": confirmed,
-        "verification_method": "ICC official match centre: exact fixture date and teams matched; explicit Playing XI section contained exactly 11 roster-matched players per team.",
+        "verification_method": "ICC official match centre: exact fixture date and teams matched; explicit Playing XI section contained exactly 11 roster-matched players per team. Announcement timestamp is not exposed, so this remains an unconfirmed candidate and cannot authorize report delivery.",
         "verified_at": observed,
     }
 
