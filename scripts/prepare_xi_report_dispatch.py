@@ -4,7 +4,11 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-try:\n    from scripts.xi_validation import validate_official_xi\nexcept ModuleNotFoundError:\n    from xi_validation import validate_official_xi
+
+try:
+    from scripts.xi_validation import validate_official_xi
+except ModuleNotFoundError:
+    from xi_validation import validate_official_xi
 
 DATA = Path("data/research.json")
 COOLDOWN = timedelta(minutes=5)
