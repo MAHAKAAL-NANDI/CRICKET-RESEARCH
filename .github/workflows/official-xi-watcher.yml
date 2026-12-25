@@ -6,7 +6,7 @@ on:
     paths:
       - .github/workflows/official-xi-watcher.yml
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "* * * * *"
   workflow_dispatch:
 
 permissions:
