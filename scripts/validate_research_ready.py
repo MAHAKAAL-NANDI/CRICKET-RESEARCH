@@ -70,9 +70,14 @@ def derive_ground_stats(venue_records):
         completed_scores.extend(totals)
         winner = result.split(" won by ", 1)[0].strip().casefold()
         winner_idx = next((i for i, team in enumerate(team_parts) if team.strip().casefold() == winner), None)
-        if winner_idx == 1:
+        result_lower = result.casefold()
+        # A successful chase is a wicket-based win by the second innings team;
+        # a successful defence is a run-based win by the first innings team.
+        # Do not infer chase/defence solely from team ordering: that mislabels
+        # run wins as chases and wicket wins as defences.
+        if winner_idx == 1 and "wicket" in result_lower:
             chases.append(totals[1])
-        elif winner_idx == 0:
+        elif winner_idx == 0 and "run" in result_lower:
             defences.append(totals[0])
     if not completed_count or not second_scores:
         return None, "ten-match sample has no completed innings for ground metrics."
