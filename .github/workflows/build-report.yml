@@ -425,9 +425,28 @@ jobs:
             echo "FINAL_XI_READY=false" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           echo "Telegram final delivery is recorded only after HTTP 200, ok=true and a valid message_id." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Resolve validated report delivery gate
+        id: report_gate
+        if: always()
+        env:
+          FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
+          PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
+        run: |
+          if [ "$FINAL_READY" = "true" ] && [ "$XI_CONFIRMED" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "stage=final_xi" >> "$GITHUB_OUTPUT"
+          elif [ "$PREVIEW_READY" = "true" ] && [ "$XI_CONFIRMED" != "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "stage=squad_preview" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "stage=blocked" >> "$GITHUB_OUTPUT"
+            echo "::warning::No validated report stage; delivery remains blocked."
+          fi
       - name: Check if this match report has already been delivered
         id: delivery
-        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
+        if: steps.report_gate.outputs.ready == 'true'
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
           XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
@@ -534,16 +553,16 @@ jobs:
               out.write("existing_message_id=" + (str(message_id) if edit_existing and should_send else "") + "\n")
           PY
       - name: Build A3 landscape Excel report
-        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
+        if: steps.report_gate.outputs.ready == 'true'
         run: python scripts/build_report.py
       - name: Render exact reference-layout PNG
-        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
+        if: steps.report_gate.outputs.ready == 'true'
         run: python scripts/render_template_image.py
       - name: Validate rendered reference-format image
-        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
+        if: steps.report_gate.outputs.ready == 'true'
         run: python scripts/validate_rendered_report.py
       - name: Upload exact-format report image
-        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
+        if: steps.report_gate.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-match-analysis-image-${{ env.MATCH_SLOT }}
@@ -551,7 +570,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload A3 landscape Excel report
-        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
+        if: steps.report_gate.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cricket-research-a3-landscape-excel-${{ env.MATCH_SLOT }}
@@ -561,7 +580,7 @@ jobs:
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.delivery.outputs.send == 'true' && ((steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true'))
+        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.delivery.outputs.send == 'true' && (steps.report_gate.outputs.ready == 'true')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -673,7 +692,7 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
         run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
-        if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && ((steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true'))
+        if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && (steps.report_gate.outputs.ready == 'true')
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
