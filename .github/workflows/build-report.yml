@@ -172,9 +172,15 @@ jobs:
           cricket_australia_version=data.get("cricket_australia_player_history_version")
           bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
           bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
-          # Never let the six-hour freshness cache suppress collectors while the
-          # readiness gate still has known data gaps.
-          players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
+          # Before official XI confirmation, published squad extras are names-only:
+          # do not trigger repeated player-history archive refreshes for 30–40
+          # roster members. The final-XI gate refreshes and validates the selected
+          # eleven per side once the exact fixture's official XIs are verified.
+          from scripts.xi_validation import validate_official_xi
+          xi_valid, xi_reason = validate_official_xi(data)
+          players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])] if xi_valid else []
+          if not xi_valid:
+              print("Official XI pending; deferring player-history refresh until both XIs are verified: " + str(xi_reason))
           def unique_history_count(player):
               records=player.get("recent_matches") or []
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
