@@ -488,6 +488,8 @@ jobs:
               "venue_last_10_matches": data.get("venue_last_10_matches"),
               "ground_stats": data.get("ground_stats"),
               "same_ground_last_5": data.get("same_ground_last_5"),
+              # Wicket changes alter which players remain on the report.
+              "live_state": data.get("live_state"),
           }
           revision_sha256 = hashlib.sha256(
               json.dumps(revision_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -523,14 +525,17 @@ jobs:
           receipt_before_kickoff = False
           if existing_page and existing.get("report_stage") in {"final_xi", "squad_preview"}:
               try:
-                  receipt_time = datetime.fromisoformat(str(existing.get("sent_at", "")).replace("Z", "+00:00"))
+                  # sent_at changes on every successful edit. first_sent_at is
+                  # immutable and proves this page existed before kickoff.
+                  receipt_time = datetime.fromisoformat(
+                      str(existing.get("first_sent_at") or existing.get("sent_at") or "").replace("Z", "+00:00")
+                  )
                   receipt_before_kickoff = receipt_time.tzinfo is not None and receipt_time < kickoff
               except (TypeError, ValueError):
                   receipt_before_kickoff = False
-          # A corrected same-stage squad preview replaces the prior image in
-          # place when its report-visible data fingerprint changes. The confirmed
-          # XI also replaces a pre-kickoff squad preview in place. Post-kickoff
-          # refresh of a final-XI report remains explicitly opt-in.
+          # Any validated report can be edited in place after kickoff only when
+          # its original page was sent before kickoff and live_refresh is enabled.
+          # The immutable first_sent_at keeps later edits eligible.
           changed_squad_preview = (
               existing_page and expected_stage == "squad_preview"
               and existing.get("report_stage") == "squad_preview"
@@ -538,8 +543,11 @@ jobs:
               and existing.get("report_data_sha256") != revision_sha256
           )
           edit_existing = changed_squad_preview or (
+              existing_page and receipt_before_kickoff and live_refresh
+              and (expected_stage == "final_xi" or existing.get("report_stage") == expected_stage)
+          ) or (
               existing_page and expected_stage == "final_xi" and receipt_before_kickoff
-              and (existing.get("report_stage") == "squad_preview" or live_refresh)
+              and existing.get("report_stage") == "squad_preview"
           )
           should_send = edit_existing or not verified_receipt
           if should_send and not edit_existing and datetime.now(kickoff.tzinfo) >= kickoff:
@@ -736,10 +744,14 @@ jobs:
           image = Path("output/cricket_match_analysis.png")
           if not image.is_file():
               raise SystemExit("Refusing to persist delivery without the sent report image.")
+          previous_receipt = data.get(field) or {}
+          now_sent = datetime.now(timezone.utc).isoformat()
+          first_sent = previous_receipt.get("first_sent_at") or previous_receipt.get("sent_at") or now_sent
           data[field] = {
               "target_match_key": key,
               "report_stage": report_stage,
-              "sent_at": datetime.now(timezone.utc).isoformat(),
+              "first_sent_at": first_sent,
+              "sent_at": now_sent,
               "status": status,
               "telegram_message_id": message_id,
               "payload_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
