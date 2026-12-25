@@ -85,9 +85,9 @@ def validate_ground_stats(venue_records, ground_stats):
         completed_scores.extend(totals)
         winner = result.split(" won by ", 1)[0].strip().casefold()
         winner_idx = next((i for i, team in enumerate(team_parts) if team.strip().casefold() == winner), None)
-        if winner_idx == 1 and "wicket" in result.casefold():
+        if winner_idx == 1:
             chases.append(totals[1])
-        elif winner_idx == 0 and "run" in result.casefold():
+        elif winner_idx == 0:
             defences.append(totals[0])
     if not completed_count or not second_scores:
         return False, "ten-match sample has no completed innings for ground metrics."
