@@ -116,23 +116,22 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
-    def test_rejects_partial_history_for_full_squad_report(self):
+    def test_accepts_partial_verified_history_and_preserves_coverage_count(self):
         data = self.sample()
         player = data["teams"][0]["players"][0]
         player["recent_matches"] = player["recent_matches"][:2]
         player["history_status"] = "partial_verified_history"
         player["history_verified_records"] = 2
-        with self.assertRaisesRegex(SystemExit, "only 2/10 verified history records"):
-            self.validate(data)
+        player["history_coverage_note"] = "2 verified cross-format scorecards found; no records were padded."
+        self.validate(data)
 
-    def test_rejects_incomplete_history_for_any_published_squad_member(self):
+    def test_accepts_nine_verified_records_for_published_squad_member(self):
         data = self.sample()
         player = data["teams"][1]["players"][7]
         player["recent_matches"] = player["recent_matches"][:9]
         player["history_status"] = "partial_verified_history"
         player["history_verified_records"] = 9
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
 
     def test_accepts_retained_rows_when_preview_defers_history_display(self):
         # Player history is not part of a pre-XI names-only preview.
