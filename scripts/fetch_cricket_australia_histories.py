@@ -8,6 +8,11 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/research.json"
 BASE="https://apiv2.cricket.com.au/web"
+# Official BBL fixture API IDs retained when the public catalogue omits completed series.
+KNOWN_MENS_T20_COMPETITIONS={
+    "3185":"Big Bash League (2023-24 to 2025-26)",
+    "4691":"KFC Big Bash League 2026-27",
+}
 
 def norm(v):
     return " ".join(re.sub(r"[^a-z0-9]+"," ",str(v or "").casefold()).split())
@@ -229,6 +234,7 @@ def main():
     catalogue,catalogue_url=get("/competitions",{})
     discovered=competitions(catalogue)
     competition_ids={str(item["id"]):str(item["name"]) for item in discovered}
+    competition_ids.update(KNOWN_MENS_T20_COMPETITIONS)
     comp_ids=sorted(competition_ids)
     if not comp_ids:
         raise SystemExit("Cricket Australia competition catalogue exposed no supported men's Big Bash/T20 Max T20 competitions.")
