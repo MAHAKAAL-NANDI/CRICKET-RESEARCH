@@ -174,15 +174,26 @@ jobs:
               batting=record.get("batting")
               bowling=record.get("bowling")
               return isinstance(batting,dict) and bool(batting) and isinstance(bowling,dict) and bool(bowling)
-          history_incomplete=any(
-              unique_history_count(p) < int(p.get("history_required_records",10))
-              or len(p.get("recent_matches") or []) < int(p.get("history_required_records",10))
-              or any(
-                  not has_both_figures(record)
-                  for record in (p.get("recent_matches") or [])[:int(p.get("history_required_records",10))]
-              )
-              for p in players
-          )
+          # Use the same evidence-backed career rule as the final readiness
+          # validator. A genuinely complete career shorter than ten matches
+          # must not be refreshed forever or blocked by a second, stricter gate.
+          from scripts.validate_research_ready import validate_player_history_coverage
+          def player_history_ready(player):
+              valid, reason = validate_player_history_coverage(player)
+              if not valid:
+                  print("Player history refresh required for " + str(player.get("name") or "Unknown") + ": " + reason)
+                  return False
+              records = player.get("recent_matches") or []
+              if player.get("history_status") == "no_prior_appearances_confirmed":
+                  return len(records) == 0
+              if unique_history_count(player) != len(records):
+                  print("Player history refresh required: duplicate/missing match keys for " + str(player.get("name") or "Unknown"))
+                  return False
+              if any(not has_both_figures(record) for record in records):
+                  print("Player history refresh required: batting/bowling figures incomplete for " + str(player.get("name") or "Unknown"))
+                  return False
+              return True
+          history_incomplete=any(not player_history_ready(p) for p in players)
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
               scores=[]
