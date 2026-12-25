@@ -35,8 +35,9 @@ class ResearchDedupTests(unittest.TestCase):
         data={"venue_last_10_matches":rows[:9]}
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows[9:])
         self.assertEqual(len(result),10)
-        self.assertEqual(len(data["same_ground_last_5"]["matches"]),5)
-        self.assertTrue(data["same_ground_last_5"]["verified"])
+        self.assertNotIn("matches", data["same_ground_last_5"])
+        self.assertFalse(data["same_ground_last_5"]["verified"])
+        self.assertEqual(data["same_ground_last_5"]["by_team"], {None: []})
         self.assertEqual(result[0]["date"],"2025-01-11")
 
     def test_fenstats_only_accepts_first_t20_table_rows_and_caps_innings_at_20_overs(self):
@@ -59,7 +60,8 @@ class ResearchDedupTests(unittest.TestCase):
                "source":"https://fenstats.in/venue/sydney-cricket-ground"}]
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows)
         self.assertEqual(result,[])
-        self.assertEqual(data["same_ground_last_5"]["matches"],[])
+        self.assertNotIn("matches", data["same_ground_last_5"])
+        self.assertFalse(data["same_ground_last_5"]["verified"])
         self.assertFalse(data["same_ground_last_5"]["verified"])
 
     def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self):
