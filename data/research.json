@@ -9783,5 +9783,14 @@
       "squad_checked_at": "2026-12-25T16:46:26.247754+00:00"
     }
   ],
-  "bigballsdata_player_history_checked_at": "2026-12-25T16:49:21.408055+00:00"
+  "bigballsdata_player_history_checked_at": "2026-12-25T16:49:21.408055+00:00",
+  "image_delivery": {
+    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "report_stage": "squad_preview",
+    "sent_at": "2026-12-25T16:49:35.197249+00:00",
+    "status": "telegram_confirmed",
+    "telegram_message_id": 86,
+    "payload_sha256": "7164d0eecf71f52dc4f5dd2a5df66d294359179af1ca781ae93768657f94f19e",
+    "workflow_run_id": "51816705104"
+  }
 }
