@@ -72,7 +72,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["target_match"]["icc_match_url"], icc_url)
             self.assertIn(icc_url, loaded["target_match"]["sources"])
 
-    def test_fixture_bound_official_xi_is_imported_and_squad_extras_trimmed(self):
+    def test_fixture_bound_xi_without_announcement_timestamp_is_rejected(self):
         fixture=self.fixture()
         fixture["official_playing_xi"]={
             "status":"confirmed","target_match_key":"Team A|Team B|2099-12-20",
@@ -86,10 +86,9 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.prepare(root,fixture,{})
             loaded=self.run_loader(root)
-            self.assertEqual(loaded["official_playing_xi"]["status"],"confirmed")
-            self.assertEqual(loaded["official_playing_xi"]["teams"],fixture["official_playing_xi"]["teams"])
-            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[11,11])
-            self.assertEqual({team["name"]: [p["name"] for p in team["players"]] for team in loaded["teams"]},fixture["official_playing_xi"]["teams"])
+            self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
+            self.assertTrue(all(p["name"] in fixture["squads"][team["name"]] for team in loaded["teams"] for p in team["players"]))
     def test_same_teams_and_date_at_different_venue_clears_old_research(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture()
