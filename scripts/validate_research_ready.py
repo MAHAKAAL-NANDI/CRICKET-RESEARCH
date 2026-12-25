@@ -155,6 +155,17 @@ def validate_ground_stats(venue_records, ground_stats):
         tolerance = 0.01
         if abs(actual - expected_value) > tolerance:
             return False, "ground profile metric " + key + " does not match the verified last-ten scorecards."
+
+    stored_display = ground_stats.get("display")
+    if stored_display is not None:
+        expected_display, display_reason = derive_ground_stats_display(venue_records)
+        if expected_display is None:
+            return False, display_reason
+        if not isinstance(stored_display, dict):
+            return False, "ground profile display fields are not an object."
+        for key, expected_value in expected_display.items():
+            if stored_display.get(key) != expected_value:
+                return False, "ground profile display field " + key + " does not match the verified scorecards."
     return True, ""
 
 
