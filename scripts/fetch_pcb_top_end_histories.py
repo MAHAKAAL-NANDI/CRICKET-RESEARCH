@@ -339,7 +339,11 @@ def main():
         "top_end_scorecards_checked": checked_urls,
         "unique_scorecards_retrieved": len(successful_scorecards),
         "scorecards_failed": len(failures),
-        "source_access_status": ("retrieved" if successful_scorecards else "blocked_or_unavailable"),
+        "source_access_status": (
+            "complete" if len(successful_scorecards) == sum(len(ids) for ids in TOURNAMENT_MATCH_ID_RANGES.values())
+            else "partial" if successful_scorecards
+            else "blocked_or_unavailable"
+        ),
         "scorecard_url_patterns": [
             BASE + "/match_detail.php?match_id={match_id}",
             BASE + "/<official-tournament-slug>/match/{match_id}.html",
