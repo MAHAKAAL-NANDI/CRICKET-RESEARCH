@@ -7,9 +7,9 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 try:
-    from validate_research_ready import validate_player_history_coverage
+    from validate_research_ready import validate_ground_stats, validate_player_history_coverage
 except ModuleNotFoundError:
-    from scripts.validate_research_ready import validate_player_history_coverage
+    from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
@@ -152,6 +152,9 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     ]
     if not completed_venue_rows:
         raise SystemExit("Squad preview blocked: the venue sample has no completed innings for second-innings and score metrics.")
+    ground_ok, ground_reason = validate_ground_stats(venue[:10], data.get("ground_stats") or {})
+    if not ground_ok:
+        raise SystemExit("Squad preview blocked: " + ground_reason)
 
     forms = data.get("team_last_5") or {}
     same = data.get("same_ground_last_5") or {}
