@@ -1,6 +1,10 @@
 import unittest
 
-from scripts.fetch_cricket_australia_histories import annotate_coverage, merge
+from scripts.fetch_cricket_australia_histories import (
+    annotate_coverage,
+    is_supported_mens_t20_competition,
+    merge,
+)
 
 
 def record(index):
@@ -16,6 +20,11 @@ def record(index):
 
 
 class AnnotateCoverageTests(unittest.TestCase):
+    def test_top_end_t20_is_included_as_a_senior_mens_t20_competition(self):
+        self.assertTrue(is_supported_mens_t20_competition("Study NT Top End T20 Series"))
+        self.assertFalse(is_supported_mens_t20_competition("Women's Top End T20 Series"))
+
+
     def make_data(self, player):
         return {
             "cricsheet_history_version": 1,
