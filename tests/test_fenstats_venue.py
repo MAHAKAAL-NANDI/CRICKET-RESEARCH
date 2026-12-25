@@ -22,8 +22,8 @@ class FenStatsVenueTests(unittest.TestCase):
         by_team = MODULE.build_same_ground_by_team(rows, ["Team A", "Team B"])
         self.assertEqual(len(by_team["Team A"]), 5)
         self.assertEqual(len(by_team["Team B"]), 5)
-        self.assertEqual(by_team["Team A"][0]["opponent"], "x")
-        self.assertEqual(by_team["Team B"][0]["opponent"], "y")
+        self.assertEqual(by_team["Team A"][0]["opponent"], "X")
+        self.assertEqual(by_team["Team B"][0]["opponent"], "Y")
 
     def test_junction_oval_uses_canonical_melbourne_slug(self):
         self.assertEqual(
