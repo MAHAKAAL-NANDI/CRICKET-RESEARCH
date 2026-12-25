@@ -208,7 +208,7 @@ jobs:
                   print("Player history refresh required: batting/bowling figures incomplete for " + str(player.get("name") or "Unknown"))
                   return False
               return True
-          history_incomplete=any(not player_history_ready(p) for p in players)
+          history_incomplete=xi_valid and any(not player_history_ready(p) for p in players)
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
               scores=[]
@@ -221,10 +221,12 @@ jobs:
           venue_keys=[venue_key(row) for row in venue_rows[:10]]
           venue_incomplete=len(venue_rows) < 10 or len(venue_keys) < 10 or None in venue_keys or len(set(venue_keys)) != 10
           same=data.get("same_ground_last_5") or {}
-          same_ground_incomplete=not same.get("verified") or len(same.get("matches") or []) < 5
-          same_ground_incomplete = same_ground_incomplete or any(
-              not all(row.get(k) for k in ("date","teams","score","result","venue","source"))
-              for row in (same.get("matches") or [])[:5]
+          same_by_team=same.get("by_team") or {}
+          same_ground_incomplete=not same.get("verified") or any(
+              len(same_by_team.get(str(team.get("name") or "")) or []) < 5
+              or any(not all(row.get(k) for k in ("date","teams","score","result","venue","source","opponent"))
+                     for row in (same_by_team.get(str(team.get("name") or "")) or [])[:5])
+              for team in data.get("teams",[])[:2]
           )
           h2h_rows=data.get("h2h_last_5") or []
           def h2h_key(row):
@@ -249,6 +251,7 @@ jobs:
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
           refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 16) or (cricket_australia_version != 2) or (not bigballsdata_current)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("xi_verified="+("true" if xi_valid else "false")+"\n")
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
@@ -259,17 +262,17 @@ jobs:
           FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh == 'true' && '1' || '' }}
         run: python scripts/fetch_cricsheet_histories.py
       - name: Supplement incomplete T20/T20I player histories from Cricbuzz profiles
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 2
         continue-on-error: true
         run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Supplement incomplete squad histories from ESPNcricinfo scorecard profiles
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 4
         continue-on-error: true
         run: python scripts/fetch_espn_player_histories.py
       - name: Optional supplement player career profiles from OpenCricket Starter API
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 6
         continue-on-error: true
         env:
@@ -305,13 +308,13 @@ jobs:
             echo "::warning::OpenCricket shared-panel fallback unavailable; strict H2H, form and venue validation remains active."
           fi
       - name: Fill incomplete women's ODI player histories from TigZig SQL API
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         run: |
           if ! python scripts/fetch_tigzig_odi_histories.py; then
             echo "::warning::TigZig player-history supplement unavailable; strict readiness gate remains active."
           fi
       - name: Supplement player histories from official Cricket Australia scorecards
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 2
         continue-on-error: true
         run: |
@@ -319,7 +322,7 @@ jobs:
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
       - name: Supplement player histories from official PCB Top End T20 scorecards
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 5
         continue-on-error: true
         run: |
@@ -327,7 +330,7 @@ jobs:
             echo "::warning::PCB Top End T20 scorecard supplement unavailable; strict player-history readiness validation remains active."
           fi
       - name: Supplement player histories from Pavilion T20 Max archive
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         timeout-minutes: 8
         continue-on-error: true
         run: |
@@ -335,7 +338,7 @@ jobs:
             echo "::warning::Pavilion Toombul T20 Max scorecards unavailable; strict player-history readiness validation remains active."
           fi
       - name: Supplement player histories from BigBallsData scorecards
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
