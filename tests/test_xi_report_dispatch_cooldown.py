@@ -7,25 +7,25 @@ from scripts.prepare_xi_report_dispatch import prepare
 class FinalXIDispatchCooldownTests(unittest.TestCase):
     def valid_data(self):
         return {
-            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-19"},
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-19", "time": "12:35 PM IST"},
             "official_playing_xi": {
                 "status": "confirmed",
                 "target_match_key": "Team A|Team B|2026-12-19",
                 "source": "https://www.windiescricket.com/match/1234",
-                "announced_at": "2026-12-19T10:00:00+00:00",
+                "announced_at": "2026-12-19T03:00:00+00:00",
                 "teams": {"Team A": [f"A{i}" for i in range(11)], "Team B": [f"B{i}" for i in range(11)]},
             },
         }
 
     def test_first_verified_xi_dispatches_and_sets_marker(self):
-        now = datetime(2026, 12, 19, 10, 5, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
         dispatch, updated, _ = prepare(self.valid_data(), now)
         self.assertTrue(dispatch)
         self.assertEqual(updated["xi_report_dispatch"]["target_match_key"], "Team A|Team B|2026-12-19")
         self.assertEqual(updated["xi_report_dispatch"]["last_dispatched_at"], now.isoformat())
 
     def test_recent_dispatch_is_suppressed(self):
-        now = datetime(2026, 12, 19, 10, 5, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
         data = self.valid_data()
         data["xi_report_dispatch"] = {
             "target_match_key": "Team A|Team B|2026-12-19",
@@ -37,7 +37,7 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
         self.assertEqual(updated["xi_report_dispatch"]["last_dispatched_at"], (now - timedelta(minutes=2)).isoformat())
 
     def test_retry_after_cooldown_expiry(self):
-        now = datetime(2026, 12, 19, 10, 5, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
         data = self.valid_data()
         data["xi_report_dispatch"] = {
             "target_match_key": "Team A|Team B|2026-12-19",
@@ -49,7 +49,7 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
         self.assertEqual(updated["xi_report_dispatch"]["last_dispatched_at"], now.isoformat())
 
     def test_confirmed_final_xi_receipt_stops_retries(self):
-        now = datetime(2026, 12, 19, 10, 5, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
         data = self.valid_data()
         data["image_delivery"] = {
             "target_match_key": "Team A|Team B|2026-12-19",
@@ -63,7 +63,7 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
         self.assertIn("receipt", reason)
 
     def test_wrong_fixture_receipt_does_not_stop_dispatch(self):
-        now = datetime(2026, 12, 19, 10, 5, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
         data = self.valid_data()
         data["image_delivery"] = {
             "target_match_key": "Other|Fixture|2026-12-19",
@@ -82,8 +82,21 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
         self.assertIn("python scripts/prepare_xi_report_dispatch.py", workflow)
         self.assertIn("steps.persist.outputs.dispatch == 'true'", workflow)
 
+    def test_dispatch_after_kickoff_is_suppressed(self):
+        now = datetime(2026, 12, 19, 8, 0, tzinfo=timezone.utc)
+        dispatch, _, reason = prepare(self.valid_data(), now)
+        self.assertFalse(dispatch)
+        self.assertIn("Kickoff has passed", reason)
+
+    def test_missing_fixture_time_fails_closed(self):
+        now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
+        data = self.valid_data()
+        data["target_match"].pop("time")
+        with self.assertRaises(SystemExit):
+            prepare(data, now)
+
     def test_unverified_xi_is_still_fail_closed(self):
-        now = datetime(2026, 12, 19, 10, 5, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
         data = self.valid_data()
         data["official_playing_xi"]["status"] = "pending"
         with self.assertRaises(SystemExit):
