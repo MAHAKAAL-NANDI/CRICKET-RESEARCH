@@ -1,0 +1,29 @@
+import importlib.util
+import unittest
+from datetime import timedelta
+from pathlib import Path
+
+SPEC = importlib.util.spec_from_file_location(
+    "poll_official_xi", Path(__file__).resolve().parents[1] / "scripts" / "poll_official_xi.py"
+)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class PollOfficialXITimingTests(unittest.TestCase):
+    def test_ist_kickoff_has_one_hour_activation_boundary(self):
+        kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-26", "time": "12:35 PM IST"})
+        self.assertEqual((kickoff - timedelta(hours=1)).isoformat(), "2026-12-26T11:35:00+05:30")
+
+    def test_utc_kickoff_is_converted_not_relabelled(self):
+        kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-26", "time": "07:05 UTC"})
+        self.assertEqual(kickoff.isoformat(), "2026-12-26T12:35:00+05:30")
+        self.assertEqual((kickoff - timedelta(hours=1)).isoformat(), "2026-12-26T11:35:00+05:30")
+
+    def test_polling_is_closed_before_one_hour_boundary(self):
+        kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-26", "time": "12:35 PM IST"})
+        self.assertFalse(MODULE.xi_watch_window_open(kickoff, kickoff - timedelta(hours=1, seconds=1)))
+
+    def test_polling_opens_exactly_one_hour_before_kickoff(self):
+        kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-26", "time": "12:35 PM IST"})
+        self.assertTrue(MODULE.xi_watch_window_open(kickoff, kickoff - timedelta(hours=1)))
