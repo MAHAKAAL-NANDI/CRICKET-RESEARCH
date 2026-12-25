@@ -21,6 +21,34 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
         self.assertEqual(stats["wickets"], 2)
         self.assertEqual(stats["runs"], 24)
 
+    def test_parse_maps_alternate_roster_id_to_batting_row(self):
+        fixture = {
+            "id": 123,
+            "startDateTime": "2026-01-01T00:00:00Z",
+            "homeTeamId": 1,
+            "awayTeamId": 2,
+            "homeTeam": {"name": "Home"},
+            "awayTeam": {"name": "Away"},
+        }
+        card = {
+            "fixture": {
+                **fixture,
+                "innings": [{
+                    "battingTeamId": 1,
+                    "bowlingTeamId": 2,
+                    "batsmen": [{"batsmanId": 42, "runsScored": 17, "ballsFaced": 9}],
+                }],
+            },
+            "players": [
+                {"playerId": 42, "displayName": "Riley Kingsell", "teamId": 1},
+                {"id": 77, "displayName": "Opponent", "teamId": 2},
+            ],
+        }
+        result = CA.parse(fixture, card, {"riley kingsell": "Riley Kingsell"}, "2026-02-01")
+        row = result["riley kingsell"]
+        self.assertEqual(row["batting"]["runs"], 17)
+        self.assertEqual(row["opponent"], "Away")
+
     def test_unmatched_identifier_is_not_fuzzy_matched(self):
         player, stats = CA.batting({"batsmanId": 999, "runsScored": 20}, {"42": "Riley Kingsell"})
         self.assertIsNone(player)
