@@ -512,7 +512,7 @@ def build_same_ground_by_team(rows, team_names):
     for team in team_names:
         appearances = []
         for item in rows:
-            sides = re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), flags=re.I)
+            sides = re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I)
             normalized = [norm(side) for side in sides]
             if len(sides) != 2 or norm(team) not in normalized:
                 continue
@@ -613,16 +613,15 @@ def main():
         if xi_verified:
             print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
         else:
-            print("No incomplete published-squad player histories remain; shared H2H and venue panels will still refresh.")
+            print("Player histories remain deferred until official XI; shared H2H and venue panels will still refresh.")
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
     same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
-    # A previous run may have marked the squad histories as deferred before
-    # this pre-toss collection path existed. That stale deferral must not trigger
-    # the six-hour cooldown: give every published squad member one real source pass.
+    # Only an official-XI player-history pass can be considered for cooldown.
+    # Shared H2H/venue incompleteness is checked separately below.
     players = [p for team in data.get("teams", [])[:2] for p in team.get("players", []) if p.get("name")]
     squad_history_unchecked = xi_verified and any(
         str(p.get("history_status") or "") in {"", "pending_official_xi"}
