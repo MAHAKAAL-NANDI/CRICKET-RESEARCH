@@ -406,8 +406,10 @@ jobs:
           final_ready = os.environ.get("FINAL_READY") == "true"
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
           preview_ready = os.environ.get("PREVIEW_READY") == "true"
-          if not final_ready or not xi_confirmed or preview_ready:
-              raise SystemExit("Refusing Telegram delivery: final readiness and explicit XI confirmation are required; preview reports are internal only.")
+          if not final_ready:
+              raise SystemExit("Refusing Telegram delivery: final official-XI readiness did not pass.")
+          if not xi_confirmed or preview_ready:
+              raise SystemExit("Refusing Telegram delivery: explicit XI confirmation is required; preview reports are internal only.")
           expected_stage = "final_xi"
           expected_status = "telegram_confirmed"
           def valid_receipt(receipt):
@@ -489,11 +491,10 @@ jobs:
           data = json.loads(research_path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           report_stage = os.environ.get("REPORT_STAGE", "")
-          if (os.environ.get("FINAL_READY") != "true"
-                  or os.environ.get("XI_CONFIRMED") != "true"
-                  or os.environ.get("PREVIEW_READY") == "true"
-                  or report_stage != "final_xi"):
+          if os.environ.get("FINAL_READY") != "true" or os.environ.get("XI_CONFIRMED") != "true" or os.environ.get("PREVIEW_READY") == "true":
               raise SystemExit("Refusing Telegram send: explicit final-XI readiness is required; preview reports are internal only.")
+          if report_stage != "final_xi":
+              raise SystemExit("Refusing Telegram send: only a complete official-XI report is eligible.")
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
