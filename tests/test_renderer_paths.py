@@ -43,7 +43,10 @@ def fixture():
                   for n in "AB"],
         "h2h_last_5": rows,
         "venue_last_10_matches": rows,
-        "same_ground_last_5": {"verified": True, "matches": rows},
+        "same_ground_last_5": {"verified": True, "by_team": {
+            "A": [dict(item, team="A", opponent="B") for item in GOOD],
+            "B": [dict(item, team="B", opponent="A") for item in GOOD],
+        }},
         "team_last_5": {"A": [form, dict(form, date="2026-12-30", score="402/1")], "B": []},
     }
 
