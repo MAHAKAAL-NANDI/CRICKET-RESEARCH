@@ -5,6 +5,9 @@ from scripts.fetch_cricket_australia_histories import annotate_coverage, merge
 
 def record(index):
     return {
+        "date": f"2024-01-{index + 1:02d}",
+        "opponent": f"Opponent {index}",
+        "venue": f"Ground {index}",
         "match_id": f"match-{index}",
         "source": f"https://example.com/scorecard/{index}",
         "batting": {"runs": 0},
