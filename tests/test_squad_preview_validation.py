@@ -214,6 +214,18 @@ class SquadPreviewValidationTests(unittest.TestCase):
             row["format"] = match_format
         self.validate(data)
 
+    def test_rejects_missing_ground_profile_metrics(self):
+        data = self.sample()
+        data.pop("ground_stats")
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_ground_profile_metrics_that_disagree_with_last_ten(self):
+        data = self.sample()
+        data["ground_stats"]["highest_successful_chase"] = 999
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
     def test_rejects_missing_head_to_head_section(self):
         data = self.sample()
         data["h2h_last_5"] = []
