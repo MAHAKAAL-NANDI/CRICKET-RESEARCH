@@ -185,14 +185,11 @@ def validate_player_history_coverage(player):
             return False, f"{name} short-career coverage is missing its source-check timestamp or source list."
         return True, ""
 
-    if status != "no_prior_appearances_confirmed":
-        return False, f"{name} has no verified player-history records; the player panel is incomplete."
-    evidence=player.get("history_no_appearances_evidence")
-    if not valid_audit(evidence):
-        return False, f"{name} has no prior appearances without two distinct HTTPS source audits."
-    if not player.get("history_checked_at") or not player.get("history_sources_checked"):
-        return False, f"{name} has no prior appearances without recorded source checks."
-    return True, ""
+    # A final XI report must never contain a player with an empty
+    # history panel. Even a verified debutant is withheld until usable
+    # scorecard history exists; pre-XI previews are names-only and bypass
+    # this final-report validator.
+    return False, f"{name} has no verified player-history records; the player panel is incomplete."
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
