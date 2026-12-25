@@ -295,8 +295,23 @@ def main():
     if not ground_ok:
         raise SystemExit("Report blocked: " + ground_reason)
     same=data.get("same_ground_last_5") or {}
-    if not same or not same.get("verified") or len(same.get("matches") or [])<5:
-        raise SystemExit("Report blocked: same-ground last-five panel is not verified.")
+    same_by_team=same.get("by_team") or {}
+    for team in teams:
+        name=str(team.get("name") or "")
+        records=same_by_team.get(name) or []
+        if not same.get("verified") or len(records)<5:
+            raise SystemExit(f"Report blocked: {name} same-ground history has {len(records)}/5 matches.")
+        keys=set()
+        for record in records[:5]:
+            if not all(record.get(k) for k in ("date","teams","score","result","venue","source","format","opponent")) or str(record.get("date"))>=target_date or not secure_source(record):
+                raise SystemExit(f"Report blocked: incomplete or unsourced same-ground record for {name}.")
+            if norm_team(record.get("team"))!=norm_team(name) or not norm_team(record.get("opponent")):
+                raise SystemExit(f"Report blocked: same-ground record is not bound to {name} and its opponent.")
+            if norm_team(str(record.get("venue")).split(",")[0])!=norm_team(str(venue).split(",")[0]):
+                raise SystemExit(f"Report blocked: same-ground record for {name} is from another venue.")
+            key=(str(record.get("date")), tuple(sorted(norm_team(x) for x in re.split(r"\\s+vs\\s+",str(record.get("teams") or ""),flags=re.I))))
+            if key in keys: raise SystemExit(f"Report blocked: duplicate same-ground fixture for {name}.")
+            keys.add(key)
     h2h=data.get("h2h_last_5") or []
     if len(h2h)<5:
         raise SystemExit("Report blocked: head-to-head last-five panel is incomplete.")
