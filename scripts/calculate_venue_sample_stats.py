@@ -35,7 +35,7 @@ def main():
     data["ground_stats"]["sample_description"] = (
         "10 most recent completed matches at target venue, any teams, before target match"
     )
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
