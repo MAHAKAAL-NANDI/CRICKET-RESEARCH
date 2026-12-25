@@ -359,8 +359,25 @@ jobs:
           fi
       - name: Build central shared cricket source hub
         run: python scripts/source_hub.py
-      - name: Verify official XI and player research completeness
+      - name: Check exact-fixture official XI provenance
+        id: xi_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from scripts.xi_validation import validate_official_xi
+          with open("data/research.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          valid, reason = validate_official_xi(data)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("confirmed=" + ("true" if valid else "false") + "\\n")
+          if valid:
+              print("Both exact-fixture official XIs have verified source and announcement timestamps.")
+          else:
+              print("Official XI is pending/unverified; this does not block the published-squad report. " + reason)
+          PY
+      - name: Verify official-XI player research completeness
         id: readiness
+        if: steps.xi_gate.outputs.confirmed == 'true'
         env:
           ALLOW_LIVE_REFRESH: ${{ inputs.live_refresh || contains(github.event.head_commit.message, '[refresh-live]') }}
         run: |
@@ -370,8 +387,15 @@ jobs:
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "xi_confirmed=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Official-XI report is not ready; checking full-squad report eligibility with player-history coverage and every shared research panel."
+            echo "::warning::Verified XI exists but final-XI research is incomplete; checking full-squad report eligibility."
           fi
+      - name: Mark final-XI readiness as pending when XI is not verified
+        id: readiness_pending
+        if: steps.xi_gate.outputs.confirmed != 'true'
+        run: |
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          echo "xi_confirmed=false" >> "$GITHUB_OUTPUT"
+          echo "No XI gate failure: continuing directly to full published-squad readiness." >> "$GITHUB_STEP_SUMMARY"
       - name: Verify full-squad preview readiness
         id: squad_preview
         if: steps.readiness.outputs.ready != 'true'
