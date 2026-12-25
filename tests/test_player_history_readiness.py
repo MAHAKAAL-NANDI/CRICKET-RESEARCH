@@ -33,7 +33,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("partial histories block report readiness", reason)
 
-    def test_verified_no_prior_appearances_can_be_explicitly_recorded(self):
+    def test_verified_no_prior_appearances_still_blocks_empty_final_history(self):
         player = {
             "name": "Debutant",
             "history_required_records": 10,
@@ -44,7 +44,8 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             "history_no_appearances_evidence": [{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board player profile","finding":"No T20 appearances listed"}, {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}],
         }
         valid, reason = validate_player_history_coverage(player)
-        self.assertTrue(valid, reason)
+        self.assertFalse(valid)
+        self.assertIn("no verified player-history records", reason)
 
     def test_supplemental_collectors_research_published_squads_before_xi(self):
         root = Path(__file__).resolve().parents[1]
