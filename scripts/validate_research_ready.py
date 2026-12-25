@@ -96,7 +96,7 @@ def derive_ground_stats_display(venue_records):
         return None, reason
 
     def score_parts(value):
-        match = re.match(r"\\s*(\\d+)(?:\\s*/\\s*(\\d+))?", str(value or ""))
+        match = re.match(r"\s*(\d+)(?:\s*/\s*(\d+))?", str(value or ""))
         if not match:
             return None
         runs = int(match.group(1))
@@ -107,8 +107,8 @@ def derive_ground_stats_display(venue_records):
     chases = []
     defences = []
     for row in venue_records:
-        scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
-        teams = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        teams = re.split(r"\s+vs\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
         if len(scores) != 2 or len(teams) != 2:
             return None, "ground display metrics cannot parse both innings and team labels."
         parsed = [score_parts(part) for part in scores]
