@@ -20,6 +20,10 @@ HISTORY_STATUSES = {
     # independently verified. Coverage must be shown as partial, not treated
     # as a fatal report-generation gate.
     "partial_verified_history",
+    # A zero-row retrieval gap is displayable in a pre-toss squad preview when
+    # the sources checked and timestamp are recorded. This is NOT proof that the
+    # player has no prior appearances; final-XI readiness remains strict.
+    "no_verified_records_in_checked_sources",
 }
 
 
