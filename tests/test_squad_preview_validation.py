@@ -81,12 +81,17 @@ class SquadPreviewValidationTests(unittest.TestCase):
             "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
             "same_ground_last_5": {
                 "verified": True,
-                "matches": [
-                    {"date": f"2026-09-{i:02d}", "teams": f"Ground Side {i} vs Ground Opp {i}",
-                     "score": f"{140+i}/5 vs {130+i}/8", "result": f"Ground Side {i} won by 10 runs",
-                     "venue": "Ground, City", "format": "T20", "source": source}
-                    for i in range(1, 6)
-                ]
+                "by_team": {
+                    team: [
+                        {"date": f"2026-09-{i:02d}", "team": team,
+                         "opponent": f"Ground Opp {team[-1]} {i}",
+                         "teams": f"{team} vs Ground Opp {team[-1]} {i}",
+                         "score": f"{140+i}/5 vs {130+i}/8",
+                         "result": f"{team} won by 10 runs",
+                         "venue": "Ground, City", "format": "T20", "source": source}
+                        for i in range(1, 6)
+                    ] for team in names
+                }
             }
         }
 
@@ -207,8 +212,9 @@ class SquadPreviewValidationTests(unittest.TestCase):
         formats = ["ODI", "T20I", "TEST", "T20", "WODI"] * 2
         for row, match_format in zip(data["venue_last_10_matches"], formats):
             row["format"] = match_format
-        for row, match_format in zip(data["same_ground_last_5"]["matches"], formats):
-            row["format"] = match_format
+        for rows in data["same_ground_last_5"]["by_team"].values():
+            for row, match_format in zip(rows, formats):
+                row["format"] = match_format
         self.validate(data)
 
     def test_derives_ground_profile_metrics_when_not_precomputed(self):
