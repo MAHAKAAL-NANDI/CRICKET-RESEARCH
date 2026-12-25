@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Poll first-party XI sources briefly after a manual research workflow starts."""
+"""Perform one first-party XI check per scheduled watcher run until confirmed."""
 import argparse
 import json
 import os
 import subprocess
 import sys
-import time
 from pathlib import Path
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -42,7 +41,7 @@ def parse_kickoff_ist(match):
 
 
 def xi_watch_window_open(kickoff, now):
-    return kickoff - timedelta(hours=1) <= now.astimezone(IST) <= kickoff + timedelta(hours=5)
+    return kickoff - timedelta(hours=1) <= now.astimezone(IST)
 
 
 def write_confirmation(value):
@@ -54,10 +53,8 @@ def write_confirmation(value):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--timeout-seconds", type=int, default=300)
-    parser.add_argument("--interval-seconds", type=int, default=30)
     args = parser.parse_args()
     timeout = max(0, min(args.timeout_seconds, 900))
-    interval = max(5, min(args.interval_seconds, 120))
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
@@ -76,8 +73,8 @@ def main():
 
     competition = str(target.get("competition") or "").casefold()
     ca_pollable = "big bash" in competition or "bbl" in competition
-    # A short Cricket Australia retry is useful only once the mandatory
-    # one-hour-before-kickoff watch window has opened.
+    # Each five-minute GitHub watcher run performs one verification attempt.
+    # Subsequent scheduled runs continue until both official XIs validate.
     deadline = time.monotonic() + (timeout if ca_pollable else 0)
     attempt = 0
     while True:
@@ -102,8 +99,8 @@ def main():
                 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                     output.write("confirmed=false\n")
             return 0
-        print("Official XI not published/verified yet; polling again in " + str(interval) + " seconds.")
-        time.sleep(interval)
+        print("Official XI not published/verified yet; next scheduled watcher run will check again in five minutes.")
+        return 0
 
 
 if __name__ == "__main__":
