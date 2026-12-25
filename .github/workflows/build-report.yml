@@ -489,8 +489,11 @@ jobs:
           data = json.loads(research_path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           report_stage = os.environ.get("REPORT_STAGE", "")
-          if report_stage != "final_xi":
-              raise SystemExit("Refusing Telegram send: only a complete official-XI report is eligible.")
+          if (os.environ.get("FINAL_READY") != "true"
+                  or os.environ.get("XI_CONFIRMED") != "true"
+                  or os.environ.get("PREVIEW_READY") == "true"
+                  or report_stage != "final_xi"):
+              raise SystemExit("Refusing Telegram send: explicit final-XI readiness is required; preview reports are internal only.")
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
           if not report.is_file():
