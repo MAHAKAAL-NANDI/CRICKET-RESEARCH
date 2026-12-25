@@ -118,12 +118,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
 
     def test_rejects_partial_history_for_full_squad_report(self):
         data = self.sample()
-        for team in data["teams"]:
-            for player in team["players"]:
-                player["recent_matches"] = player["recent_matches"][:2]
-                player["history_status"] = "partial_verified_history"
-                player["history_verified_records"] = 2
-        with self.assertRaises(SystemExit):
+        player = data["teams"][0]["players"][0]
+        player["recent_matches"] = player["recent_matches"][:2]
+        player["history_status"] = "partial_verified_history"
+        player["history_verified_records"] = 2
+        with self.assertRaisesRegex(SystemExit, "only 2/10 verified history records"):
             self.validate(data)
 
     def test_rejects_incomplete_history_for_any_published_squad_member(self):
