@@ -1,0 +1,73 @@
+import unittest
+
+from scripts.fetch_cricket_australia_histories import annotate_coverage
+
+
+def record(index):
+    return {
+        "match_id": f"match-{index}",
+        "source": f"https://example.com/scorecard/{index}",
+        "batting": {"runs": 0},
+        "bowling": {"status": "did_not_bowl"},
+    }
+
+
+class AnnotateCoverageTests(unittest.TestCase):
+    def make_data(self, player):
+        return {
+            "cricsheet_history_version": 1,
+            "cricket_australia_player_history_version": 2,
+            "teams": [{"players": [player]}, {"players": []}],
+        }
+
+    def test_preserves_audited_short_career_status_for_partial_source_scan(self):
+        player = {
+            "name": "Example Player",
+            "recent_matches": [record(1), record(2)],
+            "history_status": "complete_career_under_10",
+            "history_career_coverage": {
+                "career_t20_appearances": 2,
+                "verified_match_records": 2,
+                "coverage_complete": True,
+                "evidence": [{"source_url": "https://cricket.com.au/a"},
+                             {"source_url": "https://espncricinfo.com/b"}],
+            },
+        }
+        annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
+        self.assertEqual(player["history_status"], "complete_career_under_10")
+        self.assertEqual(player["history_verified_records"], 2)
+
+    def test_preserves_audited_zero_appearance_status_when_no_rows_exist(self):
+        player = {
+            "name": "Example Player",
+            "recent_matches": [],
+            "history_status": "no_prior_appearances_confirmed",
+            "history_no_appearances_evidence": [
+                {"source_url": "https://cricket.com.au/a"},
+                {"source_url": "https://espncricinfo.com/b"},
+            ],
+        }
+        annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
+        self.assertEqual(player["history_status"], "no_prior_appearances_confirmed")
+
+    def test_does_not_preserve_zero_appearance_status_when_records_exist(self):
+        player = {
+            "name": "Example Player",
+            "recent_matches": [record(1)],
+            "history_status": "no_prior_appearances_confirmed",
+        }
+        annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
+        self.assertEqual(player["history_status"], "partial_verified_history")
+
+    def test_ten_verified_records_set_complete_last_ten(self):
+        player = {
+            "name": "Example Player",
+            "recent_matches": [record(i) for i in range(10)],
+            "history_status": "complete_career_under_10",
+        }
+        annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
+        self.assertEqual(player["history_status"], "complete_last_10")
+
+
+if __name__ == "__main__":
+    unittest.main()
