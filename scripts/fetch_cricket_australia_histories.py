@@ -79,14 +79,19 @@ def integer(v):
     try: return int(float(str(v).replace(",","")))
     except (TypeError,ValueError): return None
 
+def player_id(row):
+    """Read the documented player identifier variants used across CA scorecard rows."""
+    return str(first(dict(row or {}), ["playerId", "batsmanId", "batterId", "bowlerId", "cricketerId"]) or "")
+
+
 def batting(row, player_names):
-    row=dict(row or {}); player=player_names.get(str(row.get("playerId") or ""),"")
+    row=dict(row or {}); player=player_names.get(player_id(row),"")
     runs=integer(first(row,["runsScored","runs","score"]))
     if not player or runs is None: return None,None
     return player,{"runs":runs,"balls":integer(first(row,["ballsFaced","balls"])),"fours":integer(first(row,["foursScored","fours"])) or 0,"sixes":integer(first(row,["sixesScored","sixes"])) or 0,"strike_rate":first(row,["strikeRate","strike_rate","sr"]),"dismissal":str(first(row,["dismissalText","dismissal","howOut"]) or "")}
 
 def bowling(row, player_names):
-    row=dict(row or {}); player=player_names.get(str(row.get("playerId") or ""),"")
+    row=dict(row or {}); player=player_names.get(player_id(row),"")
     wk=integer(first(row,["wicketsTaken","wickets","wicket"])); runs=integer(first(row,["runsConceded","runs","conceded"]))
     if not player or (wk is None and runs is None): return None,None
     return player,{"overs":str(first(row,["oversBowled","overs","over"]) or ""),"maidens":integer(first(row,["maidensBowled","maidens","medians"])) or 0,"runs":runs or 0,"wickets":wk or 0,"economy":first(row,["economy","economyRate","econ"])}
@@ -100,7 +105,7 @@ def parse(f,card,wanted,target_date):
     for side in ("home","away"):
         tid=match_fixture.get(side+"TeamId"); nm=name(match_fixture.get(side+"Team")) or match_fixture.get(side+"TeamName") or match_fixture.get(side+"TeamShortName")
         if tid is not None and nm: names[str(tid)]=str(nm)
-    player_names={str(p.get("id")):str(p.get("displayName") or p.get("name") or "") for p in (card.get("players") or []) if p.get("id") is not None}
+    player_names={str(first(p, ["id", "playerId", "cricketerId"])):str(p.get("displayName") or p.get("name") or "") for p in (card.get("players") or []) if first(p, ["id", "playerId", "cricketerId"]) is not None}
     found={}
     # The official players[] roster identifies every match participant. Mark
     # DNB/no-bowling explicitly, then replace either status if the scorecard
@@ -108,7 +113,7 @@ def parse(f,card,wanted,target_date):
     for roster_player in card.get("players") or []:
         if roster_player.get("isTwelthMan"):
             continue
-        roster_name=player_names.get(str(roster_player.get("id") or ""),"")
+        roster_name=player_names.get(str(first(roster_player, ["id", "playerId", "cricketerId"]) or ""),"")
         roster_key=norm(roster_name)
         if roster_key in wanted:
             found[roster_key]={"batting":{"status":"did_not_bat"},"bowling":{"status":"did_not_bowl"},"team_id":str(roster_player.get("teamId") or "")}
