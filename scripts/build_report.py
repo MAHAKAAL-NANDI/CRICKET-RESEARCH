@@ -265,7 +265,10 @@ def main():
                     for k in range(10):
                         value = match_value(matches[k], kind) if k < len(matches) else ""
                         if not matches:
-                            value = "No verified appearance in retained history"
+                            if str(p.get("history_status") or "") == "no_verified_records_in_checked_sources":
+                                value = "No verified records retrieved; prior appearances are not ruled out"
+                            else:
+                                value = "No verified appearance in retained history"
                         ws.cell(subrow, base+2+k, value)
             row += 2
         style_range(ws, row - max_players*2, row-1, 1, 24)
