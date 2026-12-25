@@ -29,7 +29,7 @@ def is_supported_mens_t20_competition(label):
     value=str(label or "")
     if re.search(r"women|woman|female|hundred|wbb(l)?",value,re.I):
         return False
-    return bool(re.search(r"big bash|\\bBBL\\b|T20\\s*Max",value,re.I))
+    return bool(re.search(r"big bash|\bBBL\b|T20\s*Max",value,re.I))
 
 
 def competitions(payload):
