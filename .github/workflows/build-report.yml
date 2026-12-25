@@ -739,7 +739,12 @@ jobs:
               raise SystemExit("Refusing to persist delivery without the sent report image.")
           previous_receipt = data.get(field) or {}
           now_sent = datetime.now(timezone.utc).isoformat()
-          first_sent = previous_receipt.get("first_sent_at") or previous_receipt.get("sent_at") or now_sent
+          # Preserve the original send time only when editing the same fixture.
+          # A stale receipt from the previous match must not leak into this one.
+          if previous_receipt.get("target_match_key") == key:
+              first_sent = previous_receipt.get("first_sent_at") or previous_receipt.get("sent_at") or now_sent
+          else:
+              first_sent = now_sent
           data[field] = {
               "target_match_key": key,
               "report_stage": report_stage,
