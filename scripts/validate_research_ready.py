@@ -43,38 +43,23 @@ def venue_match_key(record):
     return date,tuple(sorted(scores))
 
 
-def validate_ground_stats(venue_records, ground_stats):
-    """Require the six displayed ground metrics to match the ten verified scorecards."""
-    if not isinstance(ground_stats, dict) or not ground_stats:
-        return False, "ground profile metrics are missing."
-    required = (
-        "sample_size", "average_first_innings", "average_second_innings",
-        "highest_innings", "lowest_completed_innings",
-        "highest_successful_chase", "lowest_successful_defence",
-    )
-    missing = [key for key in required if ground_stats.get(key) is None or ground_stats.get(key) == ""]
-    if missing:
-        return False, "ground profile is missing: " + ", ".join(missing) + "."
-
-    def number(value):
-        try:
-            return float(str(value).replace(",", "").strip())
-        except (TypeError, ValueError):
-            return None
-
+def derive_ground_stats(venue_records):
+    """Calculate the six ground metrics from the exact ten validated venue scorecards."""
+    if not isinstance(venue_records, list) or len(venue_records) != 10:
+        return None, "ground metrics require exactly ten verified venue scorecards."
     first_scores, second_scores, completed_scores = [], [], []
     chases, defences = [], []
     completed_count = 0
-    for row in venue_records[:10]:
+    for row in venue_records:
         score_parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
         team_parts = re.split(r"\s+vs\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
         if len(score_parts) != 2 or len(team_parts) != 2:
-            return False, "ground metrics cannot parse both innings and team labels."
+            return None, "ground metrics cannot parse both innings and team labels."
         totals = []
         for part in score_parts:
             match = re.match(r"\s*(\d+)", part)
             if not match:
-                return False, "ground metrics require two numeric innings totals per scorecard."
+                return None, "ground metrics require two numeric innings totals per scorecard."
             totals.append(int(match.group(1)))
         first_scores.append(totals[0])
         result = str(row.get("result") or "")
@@ -90,23 +75,38 @@ def validate_ground_stats(venue_records, ground_stats):
         elif winner_idx == 0:
             defences.append(totals[0])
     if not completed_count or not second_scores:
-        return False, "ten-match sample has no completed innings for ground metrics."
+        return None, "ten-match sample has no completed innings for ground metrics."
     if not chases or not defences:
-        return False, "ten-match sample cannot establish both a successful chase and a successful defence."
-    expected = {
+        return None, "ten-match sample cannot establish both a successful chase and a successful defence."
+    return {
         "sample_size": completed_count,
-        "average_first_innings": sum(first_scores) / len(first_scores),
-        "average_second_innings": sum(second_scores) / len(second_scores),
+        "average_first_innings": round(sum(first_scores) / len(first_scores), 1),
+        "average_second_innings": round(sum(second_scores) / len(second_scores), 1),
         "highest_innings": max(completed_scores),
         "lowest_completed_innings": min(completed_scores),
         "highest_successful_chase": max(chases),
         "lowest_successful_defence": min(defences),
-    }
+    }, ""
+
+
+def validate_ground_stats(venue_records, ground_stats):
+    """Validate stored ground metrics when present; otherwise require derivability."""
+    expected, reason = derive_ground_stats(venue_records)
+    if expected is None:
+        return False, reason
+    if not isinstance(ground_stats, dict) or not ground_stats:
+        return True, ""
+    required = tuple(expected)
+    missing = [key for key in required if ground_stats.get(key) is None or ground_stats.get(key) == ""]
+    if missing:
+        return False, "ground profile is missing: " + ", ".join(missing) + "."
+
     for key, expected_value in expected.items():
-        actual = number(ground_stats.get(key))
-        if actual is None:
+        try:
+            actual = float(str(ground_stats.get(key)).replace(",", "").strip())
+        except (TypeError, ValueError):
             return False, "ground profile metric " + key + " is not numeric."
-        tolerance = 0.11 if key.startswith("average_") else 0.01
+        tolerance = 0.01
         if abs(actual - expected_value) > tolerance:
             return False, "ground profile metric " + key + " does not match the verified last-ten scorecards."
     return True, ""
