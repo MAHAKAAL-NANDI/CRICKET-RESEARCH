@@ -32,19 +32,19 @@ class ResearchDedupTests(unittest.TestCase):
                 "format":"T20",
                 "source":"https://fenstats.in/venue/sydney-cricket-ground",
             })
-        data={"venue_last_10_matches":rows[:9]}
+        data={"target_match":{"team_1":"Target A","team_2":"Target B"},"venue_last_10_matches":rows[:9]}
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows[9:])
         self.assertEqual(len(result),10)
         self.assertNotIn("matches", data["same_ground_last_5"])
         self.assertFalse(data["same_ground_last_5"]["verified"])
-        self.assertEqual(data["same_ground_last_5"]["by_team"], {None: []})
+        self.assertEqual(data["same_ground_last_5"]["by_team"], {"Target A": [], "Target B": []})
         self.assertEqual(result[0]["date"],"2025-01-11")
 
     def test_fenstats_only_accepts_first_t20_table_rows_and_caps_innings_at_20_overs(self):
         self.assertTrue(innings_within_t20_limit("165/5 (20.0) vs 160/8 (19.4)"))
         self.assertFalse(innings_within_t20_limit("384 (97.3) vs 567 (133.5)"))
         self.assertFalse(innings_within_t20_limit("170/4 (20.1) vs 160/8 (20.0)"))
-        data={"venue_last_10_matches":[
+        data={"target_match":{"team_1":"Team C","team_2":"Team D"},"venue_last_10_matches":[
             {"date":"2026-01-04","teams":"ENG England vs AUS Australia",
              "score":"384 (97.3) vs 567 (133.5)","result":"Australia won",
              "venue":"Sydney Cricket Ground","format":"T20",
@@ -61,7 +61,6 @@ class ResearchDedupTests(unittest.TestCase):
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows)
         self.assertEqual(result,[])
         self.assertNotIn("matches", data["same_ground_last_5"])
-        self.assertFalse(data["same_ground_last_5"]["verified"])
         self.assertFalse(data["same_ground_last_5"]["verified"])
 
     def test_archive_filter_accepts_mens_t20_and_rejects_other_formats_and_gender(self):
@@ -273,6 +272,15 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
         text=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         return next(block for block in text.split("\n      - name: ") if "scripts/"+script in block)
 
+    def test_player_history_supplements_wait_for_verified_xi(self):
+        workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
+                       "fetch_opencricket_profiles.py","fetch_tigzig_odi_histories.py",
+                       "fetch_cricket_australia_histories.py","fetch_pcb_top_end_histories.py",
+                       "fetch_pavilion_t20_max_histories.py","fetch_bigballsdata_histories.py"):
+            block=next(part for part in workflow.split("\n      - name: ") if "scripts/"+script in part)
+            self.assertIn("steps.refresh.outputs.xi_verified == 'true'", block)
+
     def test_each_history_collector_receives_the_force_value_it_checks(self):
         self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh == 'true' && '1' || '' }}",
                       self.step("fetch_cricsheet_histories.py"))
@@ -281,6 +289,10 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
 
 
 class CricsheetRefreshRunTests(unittest.TestCase):
+    def test_player_history_selection_is_empty_before_official_xi(self):
+        from fetch_cricsheet_histories import official_xi_players
+        data={"teams":[{"name":"India","players":[{"name":"Player One","recent_matches":[]}]}]}
+        self.assertEqual(official_xi_players(data, False), [])
     def run_collector(self, force):
         import fetch_cricsheet_histories as collector
         buffer=io.BytesIO()
