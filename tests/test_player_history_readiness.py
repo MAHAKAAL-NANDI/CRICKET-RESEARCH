@@ -41,7 +41,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             "history_status": "no_prior_appearances_confirmed",
             "history_checked_at": "2026-12-24T08:00:00+00:00",
             "history_sources_checked": ["Official board player profile"],
-            "history_no_appearances_evidence": [{"source_url":"https://example.com/player","source_name":"Official board player profile","finding":"Verified no prior appearances"}],
+            "history_no_appearances_evidence": [{"source_url":"https://example.com/player","source_name":"Official board player profile","finding":"No T20 appearances listed"}, {"source_url":"https://stats.example.org/player","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}],
         }
         valid, reason = validate_player_history_coverage(player)
         self.assertTrue(valid, reason)
