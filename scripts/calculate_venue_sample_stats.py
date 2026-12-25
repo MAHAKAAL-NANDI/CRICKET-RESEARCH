@@ -35,8 +35,8 @@ def main():
 
     # Numeric values are canonical for validation and calculations. Scorecard
     # wickets notation is retained separately for presentation only.
+    metrics["display"] = display
     data["ground_stats"] = metrics
-    data["ground_stats"]["display"] = display
     data["ground_stats"]["sample_description"] = (
         "10 most recent completed matches at target venue, any teams, before target match"
     )
