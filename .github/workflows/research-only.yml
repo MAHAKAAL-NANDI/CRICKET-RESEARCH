@@ -212,7 +212,7 @@ jobs:
               data = json.load(handle)
           valid, reason = validate_official_xi(data)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("confirmed=" + ("true" if valid else "false") + "\\n")
+              output.write("confirmed=" + ("true" if valid else "false") + "\n")
           print("Official XI verified." if valid else "XI pending; proceeding with full-squad readiness, not blocking on toss: " + reason)
           PY
       - name: Validate final XI readiness
