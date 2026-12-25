@@ -97,9 +97,24 @@ def normalize_histories(data, mark=False, checked=None):
             player["history_verified_records"] = min(10, len(sourced))
             if is_marked:
                 player["history_checked_at"] = checked
-                player["history_sources_checked"] = ["Cricsheet match archives"]
+                # Preserve independently completed provider checks performed
+                # after Cricsheet/CA (Cricbuzz, PCB, Pavilion, BigBallsData).
+                # Replacing this list here silently erased valid source audit
+                # metadata and made the final coverage status misleading.
+                sources = [
+                    str(source).strip()
+                    for source in (player.get("history_sources_checked") or [])
+                    if str(source).strip()
+                    and str(source).strip() != "Deferred until official XI is confirmed"
+                ]
+                for source in ("Cricsheet match archives",):
+                    if source not in sources:
+                        sources.append(source)
                 if data.get("cricket_australia_player_history_target_key") == key:
-                    player["history_sources_checked"].append("Cricket Australia official scorecards")
+                    source = "Cricket Australia official scorecards"
+                    if source not in sources:
+                        sources.append(source)
+                player["history_sources_checked"] = sources
                 # Do not downgrade an independently audited short career or
                 # a verified zero-appearance debutant to a generic partial
                 # status. Re-run the exact readiness validator after updating
