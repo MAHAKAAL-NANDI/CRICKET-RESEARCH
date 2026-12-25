@@ -10,6 +10,21 @@ SPEC.loader.exec_module(MODULE)
 
 
 class FenStatsVenueTests(unittest.TestCase):
+    def test_same_ground_history_is_five_latest_per_team(self):
+        rows = [
+            {"date":"2025-01-0"+str(i), "teams":teams, "score":"150/5 vs 140/8"}
+            for i, teams in enumerate(
+                ["Team A vs X", "Team B vs Y", "Team A vs Z", "Team B vs Q",
+                 "Team A vs R", "Team B vs S", "Team A vs T", "Team B vs U",
+                 "Team A vs V", "Team B vs W"], 1
+            )
+        ]
+        by_team = MODULE.build_same_ground_by_team(rows, ["Team A", "Team B"])
+        self.assertEqual(len(by_team["Team A"]), 5)
+        self.assertEqual(len(by_team["Team B"]), 5)
+        self.assertEqual(by_team["Team A"][0]["opponent"], "x")
+        self.assertEqual(by_team["Team B"][0]["opponent"], "y")
+
     def test_junction_oval_uses_canonical_melbourne_slug(self):
         self.assertEqual(
             MODULE.venue_url("Junction Oval, Melbourne, Australia"),
