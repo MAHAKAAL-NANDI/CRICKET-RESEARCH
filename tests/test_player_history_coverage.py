@@ -1,6 +1,6 @@
 import unittest
 from scripts.validate_research_ready import validate_player_history_coverage
-from scripts.fetch_cricket_australia_histories import competitions, is_supported_mens_t20_competition
+from scripts.fetch_cricket_australia_histories import competitions, is_supported_mens_t20_competition, KNOWN_MENS_T20_COMPETITIONS
 
 class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_official_catalogue_discovers_historical_mens_t20_competitions(self):
@@ -12,6 +12,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         ]}
         found=competitions(payload)
         self.assertEqual({row["id"] for row in found},{3185,3200})
+        self.assertIn("3185", KNOWN_MENS_T20_COMPETITIONS)
+        self.assertIn("4691", KNOWN_MENS_T20_COMPETITIONS)
 
     def test_historical_competition_filter_includes_t20_max_and_excludes_womens(self):
         self.assertTrue(is_supported_mens_t20_competition("Queensland T20 Max"))
