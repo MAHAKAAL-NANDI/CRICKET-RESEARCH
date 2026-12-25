@@ -75,6 +75,13 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
         dispatch, _, _ = prepare(data, now)
         self.assertTrue(dispatch)
 
+    def test_watcher_dispatch_is_gated_by_cooldown_output(self):
+        from pathlib import Path
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
+        self.assertIn("id: persist", workflow)
+        self.assertIn("python scripts/prepare_xi_report_dispatch.py", workflow)
+        self.assertIn("steps.persist.outputs.dispatch == 'true'", workflow)
+
     def test_unverified_xi_is_still_fail_closed(self):
         now = datetime(2026, 12, 19, 10, 5, tzinfo=timezone.utc)
         data = self.valid_data()
