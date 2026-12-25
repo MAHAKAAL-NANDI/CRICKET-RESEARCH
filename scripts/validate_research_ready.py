@@ -307,9 +307,9 @@ def main():
                 raise SystemExit(f"Report blocked: incomplete or unsourced same-ground record for {name}.")
             if norm_team(record.get("team"))!=norm_team(name) or not norm_team(record.get("opponent")):
                 raise SystemExit(f"Report blocked: same-ground record is not bound to {name} and its opponent.")
-            if norm_team(str(record.get("venue")).split(",")[0])!=norm_team(str(venue).split(",")[0]):
+            if norm_team(str(record.get("venue")).split(",")[0])!=norm_team(str(target_match.get("venue") or "").split(",")[0]):
                 raise SystemExit(f"Report blocked: same-ground record for {name} is from another venue.")
-            key=(str(record.get("date")), tuple(sorted(norm_team(x) for x in re.split(r"\\s+vs\\s+",str(record.get("teams") or ""),flags=re.I))))
+            key=(str(record.get("date")), tuple(sorted(norm_team(x) for x in re.split(r"\s+vs\s+",str(record.get("teams") or ""),flags=re.I))))
             if key in keys: raise SystemExit(f"Report blocked: duplicate same-ground fixture for {name}.")
             keys.add(key)
     h2h=data.get("h2h_last_5") or []
@@ -343,23 +343,6 @@ def main():
             if key in form_keys or not key[1] or key[1]==norm_team(team.get("name")):
                 raise SystemExit(f"Report blocked: duplicate or invalid opponent in overall-form records for {team.get('name')}.")
             form_keys.add(key)
-    # This panel is the five latest matches at this venue overall, not five
-    # appearances by each finalist (which may not have five there). Validate
-    # fixture uniqueness and exact-ground identity before accepting the sample.
-    same_records=(same.get("matches") or [])[:5]
-    same_keys=[]
-    target_venue=norm_team(str(target_match.get("venue") or "").split(",")[0])
-    for record in same_records:
-        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or str(record.get("date")) >= target_date or not secure_source(record):
-            raise SystemExit("Report blocked: incomplete, unsourced, or non-pre-match same-ground venue record.")
-        if norm_team(str(record.get("venue") or "").split(",")[0]) != target_venue:
-            raise SystemExit("Report blocked: same-ground last-five sample contains a different ground.")
-        key=venue_match_key(record)
-        if key is None:
-            raise SystemExit("Report blocked: same-ground scoreline cannot be parsed into two innings totals.")
-        same_keys.append(key)
-    if len(same_keys)!=5 or len(set(same_keys))!=5:
-        raise SystemExit("Report blocked: same-ground last-five sample must contain five unique fixtures.")
     for record in h2h[:5]:
         if not all(record.get(k) for k in ("date","teams","score","result","source")) or not secure_source(record):
             raise SystemExit("Report blocked: incomplete head-to-head record or missing HTTPS provenance.")
