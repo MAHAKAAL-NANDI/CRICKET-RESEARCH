@@ -31,7 +31,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_rejects_no_prior_appearances_without_source_evidence(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_prior_appearances_confirmed"))
         self.assertFalse(ok)
-        self.assertIn("HTTPS evidence", reason)
+        self.assertIn("HTTPS source audits", reason)
 
     def test_rejects_partial_history_without_source_check(self):
         player=self.player(5)
