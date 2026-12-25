@@ -230,7 +230,8 @@ def main():
             raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–30 distinct roster names; found {len(players)}.")
         # The pre-toss report must include verified histories for every published
         # squad member. Pending/placeholder player panels are not sendable.
-        validate_player_history(player, target_date, target_format, target_gender)
+        for player in players:
+            validate_player_history(player, target_date, target_format, target_gender)
 
     validate_sections(data, expected, target_date, match.get("venue") or "", target_format)
     print("Pre-toss full-squad report ready: all published squad player histories and every shared research panel are verified; eligible for Telegram delivery.")
