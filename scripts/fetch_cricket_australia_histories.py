@@ -142,9 +142,9 @@ def merge(player,incoming):
     for fresh in incoming:
         day=str(fresh.get("date") or ""); opp=norm(fresh.get("opponent"))
         old=next((r for r in rows if str(r.get("date") or "")==day and norm(r.get("opponent"))==opp),None)
-        if old is None:
-            same=[r for r in rows if str(r.get("date") or "")==day]
-            if len(same)==1: old=same[0]
+        # Match identity must include the opponent. Two different fixtures can
+        # occur on the same date; merging them by date alone contaminates the
+        # player's scorecard and can falsely satisfy the ten-match history gate.
         if old is None:
             fresh["sources"]=[fresh["source"]]; rows.append(fresh); continue
         srcs=old.setdefault("sources",[])

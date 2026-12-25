@@ -55,5 +55,64 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
         self.assertIsNone(stats)
 
 
+
+
+class CricketAustraliaHistoryMergeIdentityTests(unittest.TestCase):
+    def test_same_date_different_opponent_is_kept_as_separate_match(self):
+        player = {
+            "recent_matches": [{
+                "date": "2026-01-01",
+                "opponent": "Team A",
+                "match_id": "ca_fixture_1",
+                "source": "https://example.com/scorecard/1",
+                "sources": ["https://example.com/scorecard/1"],
+                "batting": {"runs": 12},
+                "bowling": {"status": "did_not_bowl"},
+            }]
+        }
+        incoming = [{
+            "date": "2026-01-01",
+            "opponent": "Team B",
+            "match_id": "ca_fixture_2",
+            "source": "https://example.com/scorecard/2",
+            "batting": {"runs": 30},
+            "bowling": {"wickets": 1},
+        }]
+        CA.merge(player, incoming)
+        self.assertEqual(len(player["recent_matches"]), 2)
+        by_opponent = {row["opponent"]: row for row in player["recent_matches"]}
+        self.assertEqual(by_opponent["Team A"]["match_id"], "ca_fixture_1")
+        self.assertEqual(by_opponent["Team A"]["batting"]["runs"], 12)
+        self.assertEqual(by_opponent["Team B"]["match_id"], "ca_fixture_2")
+        self.assertEqual(by_opponent["Team B"]["batting"]["runs"], 30)
+
+    def test_same_date_same_opponent_merges_sources_without_duplicate(self):
+        player = {
+            "recent_matches": [{
+                "date": "2026-01-01",
+                "opponent": "Team A",
+                "match_id": "ca_fixture_1",
+                "source": "https://example.com/old",
+                "sources": ["https://example.com/old"],
+                "batting": {"status": "did_not_bat"},
+                "bowling": {"status": "did_not_bowl"},
+            }]
+        }
+        incoming = [{
+            "date": "2026-01-01",
+            "opponent": "Team A",
+            "match_id": "ca_fixture_1",
+            "source": "https://example.com/new",
+            "batting": {"runs": 9},
+            "bowling": {"wickets": 0},
+        }]
+        CA.merge(player, incoming)
+        self.assertEqual(len(player["recent_matches"]), 1)
+        row = player["recent_matches"][0]
+        self.assertEqual(row["batting"]["runs"], 9)
+        self.assertEqual(row["bowling"]["wickets"], 0)
+        self.assertIn("https://example.com/new", row["sources"])
+
+
 if __name__ == "__main__":
     unittest.main()
