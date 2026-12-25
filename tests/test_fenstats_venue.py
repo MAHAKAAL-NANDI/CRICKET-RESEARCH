@@ -12,7 +12,7 @@ SPEC.loader.exec_module(MODULE)
 class FenStatsVenueTests(unittest.TestCase):
     def test_same_ground_history_is_five_latest_per_team(self):
         rows = [
-            {"date":"2025-01-0"+str(i), "teams":teams, "score":"150/5 vs 140/8"}
+            {"date":f"2025-01-{i:02d}", "teams":teams, "score":"150/5 vs 140/8"}
             for i, teams in enumerate(
                 ["Team A vs X", "Team B vs Y", "Team A vs Z", "Team B vs Q",
                  "Team A vs R", "Team B vs S", "Team A vs T", "Team B vs U",
