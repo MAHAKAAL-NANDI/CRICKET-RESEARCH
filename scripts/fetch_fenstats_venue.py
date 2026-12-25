@@ -105,11 +105,13 @@ def build_same_ground_by_team(rows, team_names):
         wanted = " ".join(str(team_name or "").casefold().split())
         appearances = []
         for record in rows:
-            sides = [ " ".join(part.casefold().split()) for part in re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I) ]
+            raw_sides = re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I)
+            sides = [" ".join(part.casefold().split()) for part in raw_sides]
             if len(sides) != 2 or wanted not in sides:
                 continue
-            opponent = sides[1] if sides[0] == wanted else sides[0]
-            if not opponent or opponent == wanted:
+            opponent_index = 1 if sides[0] == wanted else 0
+            opponent = " ".join(raw_sides[opponent_index].split())
+            if not opponent or sides[opponent_index] == wanted:
                 continue
             appearances.append({**record, "team": team_name, "opponent": opponent})
         result[team_name] = sorted(appearances, key=lambda item: str(item.get("date") or ""), reverse=True)[:5]
