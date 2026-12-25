@@ -105,9 +105,8 @@ def main():
                 for field in ("history_status", "history_checked_at", "history_sources_checked",
                               "history_verified_records", "history_deferred_record_count"):
                     old.pop(field, None)
-            # Published squad members are researched before the toss too.
-            # Preserve verified records and let source collectors populate the
-            # full squad. The renderer labels this as a squad, never an XI.
+            # Pre-XI reports are names-only. Player-history collectors are
+            # deferred until the exact official XI is verified.
             if not xi_confirmed:
                 old.pop("history_deferred_record_count", None)
             players.append(old)
