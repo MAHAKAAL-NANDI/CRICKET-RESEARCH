@@ -1,7 +1,25 @@
 import unittest
 from scripts.validate_research_ready import validate_player_history_coverage
+from scripts.fetch_cricket_australia_histories import competitions, is_supported_mens_t20_competition, KNOWN_MENS_T20_COMPETITIONS
 
 class PlayerHistoryCoverageTests(unittest.TestCase):
+    def test_official_catalogue_discovers_historical_mens_t20_competitions(self):
+        payload={"competitions":[
+            {"id":3185,"name":"Big Bash League","gameType":{"name":"T20 Domestic"},"isWomensCompetition":False,"startDateTime":"2023-12-01"},
+            {"id":3200,"name":"Queensland T20 Max","gameType":{"name":"T20 Domestic"},"isWomensCompetition":False},
+            {"id":3201,"name":"Womens Big Bash League","gameType":{"name":"T20 Domestic"},"isWomensCompetition":True},
+            {"id":3202,"name":"Queensland One Day Cup","gameType":{"name":"List A"},"isWomensCompetition":False},
+        ]}
+        found=competitions(payload)
+        self.assertEqual({row["id"] for row in found},{3185,3200})
+        self.assertIn("3185", KNOWN_MENS_T20_COMPETITIONS)
+        self.assertIn("4691", KNOWN_MENS_T20_COMPETITIONS)
+
+    def test_historical_competition_filter_includes_t20_max_and_excludes_womens(self):
+        self.assertTrue(is_supported_mens_t20_competition("Queensland T20 Max"))
+        self.assertTrue(is_supported_mens_t20_competition("KFC Big Bash League"))
+        self.assertFalse(is_supported_mens_t20_competition("Womens Big Bash League"))
+        self.assertFalse(is_supported_mens_t20_competition("The Hundred"))
     def player(self, count, status="partial_verified_history"):
         return {
             "name":"Example Player",
@@ -24,14 +42,14 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
 
     def test_accepts_explicitly_confirmed_no_prior_appearances_with_source_evidence(self):
         player=self.player(0,"no_prior_appearances_confirmed")
-        player["history_no_appearances_evidence"]=[{"source_url":"https://example.com/player","source_name":"Official board profile","finding":"Verified no prior appearances"}]
+        player["history_no_appearances_evidence"]=[{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board profile","finding":"No T20 appearances listed"},{"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}]
         ok, reason=validate_player_history_coverage(player)
         self.assertTrue(ok, reason)
 
     def test_rejects_no_prior_appearances_without_source_evidence(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_prior_appearances_confirmed"))
         self.assertFalse(ok)
-        self.assertIn("HTTPS evidence", reason)
+        self.assertIn("HTTPS source audits", reason)
 
     def test_rejects_partial_history_without_source_check(self):
         player=self.player(5)
@@ -43,6 +61,39 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["history_required_records"]=5
         self.assertFalse(validate_player_history_coverage(player)[0])
         player=self.player(10,"partial_verified_history")
+        self.assertFalse(validate_player_history_coverage(player)[0])
+
+    def test_accepts_complete_short_career_only_with_two_source_audits(self):
+        player=self.player(5,"complete_career_under_10")
+        player["history_career_coverage"]={
+            "career_t20_appearances":5,
+            "verified_match_records":5,
+            "coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board scorecards","finding":"Career register lists five T20 appearances"},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent statistics archive","finding":"Five T20 scorecards found; totals reconcile"},
+            ],
+        }
+        ok, reason=validate_player_history_coverage(player)
+        self.assertTrue(ok, reason)
+
+    def test_rejects_short_career_when_record_count_does_not_equal_career_total(self):
+        player=self.player(5,"complete_career_under_10")
+        player["history_career_coverage"]={
+            "career_t20_appearances":7,"verified_match_records":5,"coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Seven appearances"},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Stats archive","finding":"Seven appearances"},
+            ],
+        }
+        self.assertFalse(validate_player_history_coverage(player)[0])
+
+    def test_rejects_short_career_with_only_one_audit_source(self):
+        player=self.player(5,"complete_career_under_10")
+        player["history_career_coverage"]={
+            "career_t20_appearances":5,"verified_match_records":5,"coverage_complete":True,
+            "evidence":[{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Five appearances"}],
+        }
         self.assertFalse(validate_player_history_coverage(player)[0])
 
 if __name__ == "__main__":

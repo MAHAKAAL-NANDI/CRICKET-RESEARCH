@@ -129,11 +129,18 @@ jobs:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_PLAYERS: "5"
         run: python scripts/fetch_opencricket_profiles.py
-      - name: Supplement player histories from Cricket Australia
-        if: steps.xi_poll.outputs.confirmed == 'true'
+      - name: Supplement published-squad player histories from Cricket Australia
+        # Cricket Australia scorecards are collected for the full published squads
+        # before toss; the XI gate applies only to final report delivery.
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 8
         run: python scripts/fetch_cricket_australia_histories.py
+      - name: Supplement published-squad histories from Pavilion T20 Max archive
+        # Toombul's public club archive supplies scorecard-level men's T20 Max data
+        # for players with a verified Toombul profile; other players are skipped.
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/fetch_pavilion_t20_max_histories.py
       - name: Supplement player histories from BigBallsData
         if: steps.xi_poll.outputs.confirmed == 'true'
         continue-on-error: true

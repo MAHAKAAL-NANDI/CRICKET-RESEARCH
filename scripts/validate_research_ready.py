@@ -2,6 +2,7 @@
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
 import re
+from urllib.parse import urlparse
 from pathlib import Path
 from xi_validation import validate_official_xi
 
@@ -38,7 +39,7 @@ def venue_match_key(record):
 
 
 def validate_player_history_coverage(player):
-    """Keep a ten-match target while allowing honest, sourced partial coverage."""
+    """Require ten verified appearances or a source-audited complete shorter career."""
     name=str(player.get("name") or "Unknown player")
     try:
         required=int(player.get("history_required_records",10))
@@ -50,23 +51,57 @@ def validate_player_history_coverage(player):
     if len(records)>10:
         return False, f"{name} has more than ten retained history records."
     status=str(player.get("history_status") or "")
-    if len(records)<10:
-        if records:
+
+    def valid_audit(items, minimum=2):
+        if not isinstance(items,list) or len(items)<minimum:
+            return False
+        urls=set()
+        hosts=set()
+        official_hosts={"cricket.com.au","icc-cricket.com"}
+        independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
+        for item in items:
+            if not isinstance(item,dict):
+                return False
+            url=str(item.get("source_url") or "").strip()
+            parsed=urlparse(url)
+            host=(parsed.hostname or "").casefold()
+            if parsed.scheme!="https" or not host or not str(item.get("source_name") or "").strip() or not str(item.get("finding") or "").strip():
+                return False
+            urls.add(url)
+            hosts.add(host[4:] if host.startswith("www.") else host)
+        official=any(host in official_hosts for host in hosts)
+        independent=any(host in independent_hosts for host in hosts)
+        return len(urls)>=minimum and official and independent
+
+    if len(records)==10:
+        if status != "complete_last_10":
+            return False, f"{name} has ten records but an inconsistent history status."
+        return True, ""
+
+    if 1 <= len(records) < 10:
+        if status != "complete_career_under_10":
             return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
-        if status != "no_prior_appearances_confirmed":
-            return False, f"{name} has no verified player-history records; the player panel is incomplete."
-        evidence=player.get("history_no_appearances_evidence")
-        if not isinstance(evidence,list) or not evidence or not all(
-            isinstance(item,dict) and str(item.get("source_url") or "").startswith("https://")
-            and str(item.get("source_name") or "").strip()
-            and str(item.get("finding") or "").strip()
-            for item in evidence
-        ):
-            return False, f"{name} has no prior appearances asserted without HTTPS evidence and an explicit source finding."
+        coverage=player.get("history_career_coverage") or {}
+        try:
+            career_total=int(coverage.get("career_t20_appearances"))
+            record_total=int(coverage.get("verified_match_records"))
+        except (TypeError,ValueError):
+            return False, f"{name} has no valid short-career appearance count."
+        if coverage.get("coverage_complete") is not True or career_total != len(records) or record_total != len(records):
+            return False, f"{name} short-career coverage does not prove every T20 appearance is recorded."
+        if not valid_audit(coverage.get("evidence")):
+            return False, f"{name} short-career coverage requires at least two distinct HTTPS source audits."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
-            return False, f"{name} has no prior appearances without recorded source checks."
-    elif status != "complete_last_10":
-        return False, f"{name} has ten records but an inconsistent history status."
+            return False, f"{name} short-career coverage is missing its source-check timestamp or source list."
+        return True, ""
+
+    if status != "no_prior_appearances_confirmed":
+        return False, f"{name} has no verified player-history records; the player panel is incomplete."
+    evidence=player.get("history_no_appearances_evidence")
+    if not valid_audit(evidence):
+        return False, f"{name} has no prior appearances without two distinct HTTPS source audits."
+    if not player.get("history_checked_at") or not player.get("history_sources_checked"):
+        return False, f"{name} has no prior appearances without recorded source checks."
     return True, ""
 
 def main():

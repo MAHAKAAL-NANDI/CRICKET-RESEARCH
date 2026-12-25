@@ -8,6 +8,11 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/research.json"
 BASE="https://apiv2.cricket.com.au/web"
+# Official BBL fixture API IDs retained when the public catalogue omits completed series.
+KNOWN_MENS_T20_COMPETITIONS={
+    "3185":"Big Bash League (2023-24 to 2025-26)",
+    "4691":"KFC Big Bash League 2026-27",
+}
 
 def norm(v):
     return " ".join(re.sub(r"[^a-z0-9]+"," ",str(v or "").casefold()).split())
@@ -24,14 +29,39 @@ def get(path,params=None):
     if not isinstance(data,dict) or data.get("responseError"): raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:250])
     return data,url
 
+def is_supported_mens_t20_competition(label):
+    """Recognize senior men's Big Bash and Queensland T20 Max competitions only."""
+    value=str(label or "")
+    if re.search(r"women|woman|female|hundred|wbb(l)?",value,re.I):
+        return False
+    return bool(re.search(r"big bash|\bBBL\b|T20\s*Max",value,re.I))
+
+
 def competitions(payload):
+    """Read the complete official competition catalogue, retaining men's T20 events."""
     rows=list(payload.get("competitions") or [])
-    for tour in payload.get("tours") or []: rows.extend(tour.get("competitions") or [])
+    for tour in payload.get("tours") or []:
+        rows.extend(tour.get("competitions") or [])
     found={}
     for row in rows:
-        cid=row.get("id") or row.get("competitionId"); label=row.get("name") or row.get("competitionName") or ""
-        if cid and re.search(r"big bash|\bBBL\b",str(label),re.I): found[str(cid)]={"id":cid,"name":str(label)}
+        cid=row.get("id") or row.get("competitionId")
+        label=row.get("name") or row.get("competitionName") or ""
+        game_type=row.get("gameType") or {}
+        formats=row.get("formats") or []
+        format_names=[str(game_type.get("name") or "")]
+        format_names.extend(str(item.get("displayName") or item.get("associatedMatchType") or item.get("seriesFormatName") or "") for item in formats)
+        is_t20=any("t20" in item.casefold() for item in format_names)
+        if (cid and is_t20 and row.get("isWomensCompetition") is not True
+                and is_supported_mens_t20_competition(label)):
+            found[str(cid)]={"id":cid,"name":str(label),"startDateTime":row.get("startDateTime"),"endDateTime":row.get("endDateTime")}
     return list(found.values())
+
+
+def historical_years(target_date, seasons=10):
+    """Calendar years to scan, inclusive of target year and bounded by season count."""
+    target_year=int(str(target_date)[:4])
+    return list(range(target_year, target_year-seasons, -1))
+
 
 def date_of(f): return str(f.get("startDateTime") or f.get("startDate") or "")[:10]
 
@@ -168,7 +198,7 @@ def main():
         data["cricket_australia_player_history_target_key"]="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
         data["cricket_australia_player_history_status"]="skipped_unsupported_format"
         DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-        print("Cricket Australia adapter covers men's Big Bash T20 only; skipped for Women's ODI without reducing history targets.")
+        print("Cricket Australia adapter supports men's Big Bash/T20 Max T20; skipped for Women's ODI without reducing history targets.")
         return 0
     if not target_date: raise SystemExit("Target fixture date missing.")
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
@@ -186,7 +216,7 @@ def main():
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
-            if datetime.now(timezone.utc)-checked < timedelta(hours=6):
+            if datetime.now(timezone.utc)-checked < timedelta(hours=6) and not history_gaps:
                 annotate_coverage(data,last_check)
                 DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
                 print("Cricket Australia player scorecards are complete; six-hour retry cooldown applies.")
@@ -198,26 +228,26 @@ def main():
         for p in team.get("players",[]):
             if p.get("name"): wanted[norm(p["name"])]=p["name"]; players[norm(p["name"])]=p
     if not wanted: raise SystemExit("No squad players.")
-    # Discover current BBL competition IDs from the fixtures feed; use the
-    # official Cricket Australia series ID for the prior BBL season.
-    feed,feed_url=get("/fixtures",{"year":int(target_date[:4]),"isCompleted":"true","limit":500})
-    current_ids=set()
-    for f in feed.get("fixtures") or []:
-        tour=str((f.get("tour") or {}).get("name") or "")
-        game=str(f.get("gameType") or "").casefold()
-        if "t20 domestic" in game and "women" not in tour.casefold() and "hundred" not in tour.casefold() and f.get("competitionId"):
-            current_ids.add(str(f["competitionId"]))
-    historic_ids={2026:["3185"],2027:["4691"]}
-    comp_ids=sorted(current_ids | set(historic_ids.get(int(target_date[:4]),[])))
-    if not comp_ids: raise SystemExit("Cricket Australia fixtures feed did not expose a men's Big Bash competition ID.")
+    # The /fixtures?year=... parameter is not a reliable historical filter.
+    # Use Cricket Australia's full competition catalogue, then query each
+    # discovered men's T20 competition by its official competition ID.
+    catalogue,catalogue_url=get("/competitions",{})
+    discovered=competitions(catalogue)
+    competition_ids={str(item["id"]):str(item["name"]) for item in discovered}
+    competition_ids.update(KNOWN_MENS_T20_COMPETITIONS)
+    comp_ids=sorted(competition_ids)
+    if not comp_ids:
+        raise SystemExit("Cricket Australia competition catalogue exposed no supported men's Big Bash/T20 Max T20 competitions.")
     fixtures={}
     for comp_id in comp_ids:
         payload,_=get("/fixtures",{"competitionId":comp_id,"isCompleted":"true","limit":500})
         for f in payload.get("fixtures") or []:
             fid=str(f.get("id") or ""); day=date_of(f)
             tour=str((f.get("tour") or {}).get("name") or "")
+            label=" ".join([tour,str(f.get("competitionName") or ""),str((f.get("competition") or {}).get("name") or ""),competition_ids.get(comp_id,"")])
             fmt=str(f.get("gameType") or "")
-            if fid and day and day<target_date and "women" not in tour.casefold() and "hundred" not in tour.casefold() and "t20" in fmt.casefold():
+            if (fid and day and day<target_date and is_supported_mens_t20_competition(label)
+                    and "t20" in fmt.casefold() and f.get("isWomensMatch") is not True):
                 fixtures[fid]=f
     if not fixtures: raise SystemExit("No completed men's Big Bash scorecards before target date.")
     found={k:[] for k in wanted}; failures=[]
@@ -236,7 +266,7 @@ def main():
     checked=datetime.now(timezone.utc).isoformat()
     data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=2; data["cricket_australia_player_history_target_key"]=target_key
     annotate_coverage(data,checked)
-    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"fixtures_feed_source":feed_url,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":2}
+    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"competition_catalogue_source":catalogue_url,"competition_names":competition_ids,"competition_metadata":discovered,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":2}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     for n,count in counts.items(): print(str(n)+": "+str(count)+" Cricket Australia records in retained history.")
     print("Cricket Australia scorecards checked: "+str(len(fixtures))+"; failures: "+str(len(failures))+".")

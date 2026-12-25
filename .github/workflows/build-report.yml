@@ -288,6 +288,14 @@ jobs:
           if ! python scripts/fetch_cricket_australia_histories.py; then
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
+      - name: Supplement player histories from Pavilion T20 Max archive
+        if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 8
+        continue-on-error: true
+        run: |
+          if ! python scripts/fetch_pavilion_t20_max_histories.py; then
+            echo "::warning::Pavilion Toombul T20 Max scorecards unavailable; strict player-history readiness validation remains active."
+          fi
       - name: Supplement player histories from BigBallsData scorecards
         if: steps.refresh.outputs.refresh == 'true'
         env:
