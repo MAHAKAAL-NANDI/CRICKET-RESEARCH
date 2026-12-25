@@ -343,6 +343,8 @@ jobs:
           if ! python scripts/fetch_google_discovered_venue.py; then
             echo "::warning::Google-discovered venue source unavailable or incomplete; retaining independently verified rows and keeping strict readiness checks."
           fi
+      - name: Recalculate canonical ground metrics before validation and persistence
+        run: python scripts/calculate_venue_sample_stats.py
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
       - name: Collect official BBL BPL and SA20 fixture sources
