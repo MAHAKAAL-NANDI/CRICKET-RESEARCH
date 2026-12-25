@@ -28,6 +28,10 @@ class PollOfficialXITimingTests(unittest.TestCase):
         kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-26", "time": "12:35 PM IST"})
         self.assertTrue(MODULE.xi_watch_window_open(kickoff, kickoff - timedelta(hours=1)))
 
+    def test_polling_remains_open_after_kickoff_until_xi_is_confirmed(self):
+        kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-26", "time": "12:35 PM IST"})
+        self.assertTrue(MODULE.xi_watch_window_open(kickoff, kickoff + timedelta(hours=24)))
+
     def test_near_midnight_ist_keeps_previous_day_activation(self):
         kickoff = MODULE.parse_kickoff_ist({"date": "2026-12-27", "time": "12:15 AM IST"})
         self.assertEqual(kickoff.isoformat(), "2026-12-27T00:15:00+05:30")

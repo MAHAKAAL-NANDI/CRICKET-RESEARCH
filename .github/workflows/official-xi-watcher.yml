@@ -90,9 +90,9 @@ jobs:
                   raise ValueError("Unsupported fixture date/time format: "+date_text+" "+time_text)
               now=datetime.now(ZoneInfo("Asia/Kolkata"))
               # Mandatory activation begins one hour before local kickoff and
-              # continues through the post-kickoff XI verification window.
+              # remains active until both official XIs are verified and persisted.
               watch_start=kickoff-timedelta(hours=1)
-              active=watch_start <= now <= kickoff+timedelta(hours=5)
+              active=watch_start <= now
               # Pre-match preview cadence remains quarter-hourly while watcher
               # is active before kickoff and official XI is still unconfirmed.
               pre_match=watch_start <= now < kickoff and now.minute % 15 == 0
@@ -112,7 +112,7 @@ jobs:
         env:
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
-          python scripts/poll_official_xi.py --timeout-seconds 0 --interval-seconds 300
+          python scripts/poll_official_xi.py --timeout-seconds 0
           python - <<'PY'
           import json, os
           from pathlib import Path
