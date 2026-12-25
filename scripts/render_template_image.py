@@ -122,6 +122,8 @@ def hist(player):
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip — only the requested fixture identifiers; no report title/caption.
 panel(20,10,1112,82)
+d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#ffc857")
+d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#00b45a")
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,NAVY)
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
