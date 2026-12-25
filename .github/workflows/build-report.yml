@@ -518,6 +518,13 @@ jobs:
                   and receipt.get("status") == expected_status
               )
           existing = data.get("image_delivery") or {}
+          from scripts.telegram_delivery_safety import unresolved_send_for_fixture
+          if unresolved_send_for_fixture(existing, key):
+              raise SystemExit(
+                  "An earlier Telegram send for this fixture has an unresolved send_pending receipt. "
+                  "Automatic resend is blocked to prevent duplicate alerts. Reconcile the Telegram chat "
+                  "and resolve the pending receipt manually before retrying."
+              )
           existing_page = valid_receipt(existing)
           message_id = existing.get("telegram_message_id") if existing_page else None
           verified_receipt = existing_page and existing.get("report_stage") == expected_stage
@@ -598,10 +605,77 @@ jobs:
           path: output/cricket_research_report.xlsx
           if-no-files-found: error
           retention-days: 14
+      - name: Persist Telegram send intent before first-time send
+        id: pending_send
+        # A sendPhoto request can succeed remotely even if the runner dies before
+        # saving its message_id. Persist intent first; unresolved intents block retries.
+        if: github.ref == 'refs/heads/main' && vars.TELEGRAM_ALERTS_ENABLED == 'true' && steps.delivery.outputs.send == 'true' && steps.delivery.outputs.edit != 'true' && steps.report_gate.outputs.ready == 'true' && !inputs.dry_run
+        env:
+          REPORT_STAGE: ${{ steps.delivery.outputs.report_stage }}
+          REPORT_DATA_SHA256: ${{ steps.delivery.outputs.report_data_sha256 }}
+          PERSIST_BRANCH: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from scripts.telegram_delivery_safety import make_pending_receipt, unresolved_send_for_fixture
+          path = Path("data/research.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          match = data.get("target_match") or {}
+          key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+          if not all(str(match.get(k) or "").strip() for k in ("team_1", "team_2", "date")):
+              raise SystemExit("Refusing to persist Telegram send intent without a complete fixture identity.")
+          previous = data.get("image_delivery") or {}
+          if unresolved_send_for_fixture(previous, key):
+              raise SystemExit("Unresolved Telegram send intent already exists; automatic resend is blocked.")
+          image = Path("output/cricket_match_analysis.png")
+          if not image.is_file():
+              raise SystemExit("Cannot persist Telegram send intent without the final report image.")
+          now = datetime.now(timezone.utc).isoformat()
+          data["image_delivery"] = make_pending_receipt(
+              previous=previous,
+              target_match_key=key,
+              report_stage=os.environ["REPORT_STAGE"],
+              payload_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
+              report_data_sha256=os.environ.get("REPORT_DATA_SHA256", ""),
+              workflow_run_id=os.environ.get("GITHUB_RUN_ID", ""),
+              now=now,
+          )
+          path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          target="$(python3 scripts/match_slot.py path)"
+          if [ ! -f "$(dirname "$target")/fixture.json" ]; then
+            echo "::error::Selected match slot disappeared; refusing to send."
+            exit 1
+          fi
+          if [ "$target" != data/research.json ]; then
+            cp data/research.json "$target"
+            git checkout -- data/research.json
+          fi
+          git add "$target"
+          git commit -m "Record pending Telegram send intent [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin "$PERSIST_BRANCH"
+            if ! git rebase "origin/$PERSIST_BRANCH"; then
+              git rebase --abort || true
+              echo "::error::Could not safely persist Telegram send intent."
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/$PERSIST_BRANCH"; then
+              echo "Persisted Telegram send intent before contacting Telegram."
+              echo "ready=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::Could not persist Telegram send intent after three safe attempts; no message sent."
+          exit 1
       - name: Send exact-format report image to Telegram
         id: telegram
         # Branch CI may render/test but must not send production Telegram messages.
-        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.delivery.outputs.send == 'true' && (steps.report_gate.outputs.ready == 'true')
+        if: github.ref == 'refs/heads/main' && (vars.TELEGRAM_ALERTS_ENABLED == 'true' || inputs.dry_run) && steps.delivery.outputs.send == 'true' && steps.report_gate.outputs.ready == 'true' && (steps.pending_send.outputs.ready == 'true' || steps.delivery.outputs.edit == 'true' || inputs.dry_run)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
