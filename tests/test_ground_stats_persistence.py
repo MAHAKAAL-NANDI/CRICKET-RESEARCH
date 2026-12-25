@@ -90,6 +90,15 @@ class GroundStatsPersistenceTests(unittest.TestCase):
         self.assertIsInstance(merged["ground_stats"]["highest_innings"], int)
         self.assertEqual(merged["ground_stats"]["display"]["highest_innings"], "220/3")
 
+    def test_validator_rejects_display_values_that_disagree_with_scorecards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, calculated = self.calculate_from_seed(tmp)
+        stats = calculated["ground_stats"]
+        stats["display"]["highest_innings"] = "219/3"
+        valid, reason = validate_ground_stats(calculated["venue_last_10_matches"], stats)
+        self.assertFalse(valid)
+        self.assertIn("display field highest_innings", reason)
+
     def test_committed_seed_uses_numeric_canonical_values_and_separate_display_fields(self):
         seeded = json.loads((ROOT / "data" / "research.json").read_text(encoding="utf-8"))
         stats = seeded["ground_stats"]
