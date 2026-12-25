@@ -287,11 +287,27 @@ def ground():
 RX,RW=20,1112
 def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — NOT CONFIRMED XI)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
-    yy=y+42; namew=250; typew=62; colw=(RW-8-namew-typew)/10
+    yy=y+42; namew=250; typew=150; colw=(RW-8-namew-typew)/10
+    if partial_squad_report:
+        # A pre-XI preview contains roster names only. Do not render empty
+        # recent-match columns or imply that non-playing squad members have
+        # verified histories; those appear only in the final-XI report.
+        cell(x+4,yy,namew,28,"PUBLISHED SQUAD PLAYER",NAVY,15,True,WHITE)
+        cell(x+4+namew,yy,typew,28,"ROLE",NAVY,13,True,WHITE)
+        yy+=28
+        for index,player in enumerate(team["players"]):
+            if not str(player.get("name") or "").strip():
+                continue
+            bg=PALE if index%2==0 else WHITE
+            cell(x+4,yy,namew,28,player["name"],bg,17,True,INK,"left")
+            role=player.get("role") if player.get("role_verified",True) else "Unverified"
+            cell(x+4+namew,yy,typew,28,str(role or "Unverified"),bg,12,False,INK,"left")
+            yy+=28
+        return yy+10
     cell(x+4,yy,namew,28,"PLAYER",NAVY,15,True,WHITE);cell(x+4+namew,yy,typew,28,"TYPE",NAVY,13,True,WHITE)
     for j in range(10):cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),NAVY,15,True,WHITE)
     yy+=28
-    selected=team["players"] if partial_squad_report else team["players"][:11]
+    selected=team["players"][:11]
     categories=("Batsman","All rounder","Bowler")
     def normalize_role(role, verified=True):
         if verified is False:
