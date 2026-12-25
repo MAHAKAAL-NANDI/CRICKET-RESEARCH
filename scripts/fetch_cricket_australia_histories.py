@@ -139,11 +139,23 @@ def parse(f,card,wanted,target_date):
         out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
     return out
 
+def opponent_key(value):
+    # Providers inconsistently append gender labels to the same team name.
+    # Remove only terminal labels so "Adelaide Strikers" and
+    # "Adelaide Strikers Men" resolve to the same opponent.
+    parts=norm(value).split()
+    while parts and parts[-1] in {"men","mens","women","womens","male","female"}:
+        parts.pop()
+    return " ".join(parts)
+
+
 def merge(player,incoming):
     rows=list(player.get("recent_matches") or [])
     for fresh in incoming:
-        day=str(fresh.get("date") or ""); opp=norm(fresh.get("opponent"))
-        old=next((r for r in rows if str(r.get("date") or "")==day and norm(r.get("opponent"))==opp),None)
+        day=str(fresh.get("date") or ""); opp=opponent_key(fresh.get("opponent"))
+        old=next((r for r in rows
+                  if str(r.get("date") or "")==day
+                  and opponent_key(r.get("opponent"))==opp),None)
         # Match identity must include the opponent. Two different fixtures can
         # occur on the same date; merging them by date alone contaminates the
         # player's scorecard and can falsely satisfy the ten-match history gate.
@@ -164,7 +176,9 @@ def merge(player,incoming):
                 old[field]=current
     unique={}
     for row in rows:
-        key=(str(row.get("date") or ""),norm(row.get("opponent")),str(row.get("match_id") or ""))
+        # Date + normalized opponent is the cross-provider fixture identity;
+        # provider venue labels and match IDs often differ for the same game.
+        key=(str(row.get("date") or ""),opponent_key(row.get("opponent")))
         unique.setdefault(key,row)
     player["recent_matches"]=sorted(unique.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 
@@ -176,6 +190,9 @@ def annotate_coverage(data, checked_at):
         checked_sources.append("Cricket Australia official scorecards")
     for team in data.get("teams",[])[:2]:
         for player in team.get("players",[]):
+            # Normalize cross-provider aliases already retained from earlier runs
+            # before calculating verified appearance counts.
+            merge(player, [])
             rows=player.get("recent_matches") or []
             verified=[]
             for row in rows:
@@ -189,7 +206,19 @@ def annotate_coverage(data, checked_at):
             player["history_target_records"]=10
             player["history_required_records"]=10
             player["history_verified_records"]=count
-            player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
+            # Preserve an independently audited short-career conclusion when
+            # this supplemental collector retains fewer than ten rows. The
+            # final readiness validator re-checks all counts, evidence URLs,
+            # hosts, timestamps and source fields; this label alone cannot pass it.
+            existing_status=player.get("history_status")
+            if count==10:
+                player["history_status"]="complete_last_10"
+            elif count>0 and existing_status=="complete_career_under_10":
+                player["history_status"]=existing_status
+            elif count==0 and existing_status=="no_prior_appearances_confirmed":
+                player["history_status"]=existing_status
+            else:
+                player["history_status"]="partial_verified_history" if count else "no_verified_records_in_checked_sources"
             player["history_checked_at"]=checked_at
             player["history_sources_checked"]=list(checked_sources)
 
