@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts.validate_research_ready import validate_player_history_coverage
 from scripts.enforce_t20_histories import normalize_histories
 from scripts.fetch_cricket_australia_histories import competitions, is_supported_mens_t20_competition, KNOWN_MENS_T20_COMPETITIONS
+from scripts.fetch_espn_player_histories import to_record
 
 class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_official_catalogue_discovers_historical_mens_t20_competitions(self):
@@ -180,6 +181,34 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             cwd=root,capture_output=True,text=True,timeout=10
         )
         self.assertEqual(result.returncode,0,result.stderr)
+
+
+    def test_espncricinfo_canonical_scorecard_domain_is_accepted(self):
+        row={
+            "date":"10-Dec-2025",
+            "scorecard_url":"https://www.espncricinfo.com/series/example-123/team-a-vs-team-b-456/full-scorecard",
+            "format":"T20",
+            "match":"Team A vs Team B",
+            "ground":"Sydney",
+            "bat":"25",
+            "bowl":"1/20",
+        }
+        record=to_record(row,"2026-12-26","Example Player","12345")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["match_id"],"espn_scorecard:456")
+        self.assertEqual(record["source"],row["scorecard_url"])
+
+    def test_espncricinfo_domain_check_rejects_untrusted_lookalikes(self):
+        row={
+            "date":"10-Dec-2025",
+            "scorecard_url":"https://www.espncricinfo.com.attacker.example/series/example-123/team-a-vs-team-b-456/full-scorecard",
+            "format":"T20",
+            "match":"Team A vs Team B",
+            "ground":"Sydney",
+            "bat":"25",
+            "bowl":"1/20",
+        }
+        self.assertIsNone(to_record(row,"2026-12-26","Example Player","12345"))
 
 if __name__ == "__main__":
     unittest.main()

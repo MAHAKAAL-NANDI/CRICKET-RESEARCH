@@ -155,7 +155,7 @@ def to_record(row, target_date, player_name, player_id):
     if not date or date >= target_date:
         return None
     url = str(row.get("scorecard_url") or "").strip()
-    if not url.startswith("https://www.cricinfo.com/") or "/full-scorecard" not in url:
+    if not re.match(r"^https://(?:www\.)?(?:espn)?cricinfo\.com/", url, re.I) or "/full-scorecard" not in url:
         return None
     match = re.search(r"/scorecard/(\d+)(?:/|$)", url)
     if not match:
@@ -194,7 +194,7 @@ def to_record(row, target_date, player_name, player_id):
         "source": url,
         "source_name": SOURCE_LABEL,
         "match_id": "espn_scorecard:" + match.group(1),
-        "player_profile": f"https://www.cricinfo.com/ci/content/player/{player_id}.html",
+        "player_profile": f"https://www.espncricinfo.com/ci/content/player/{player_id}.html",
         "batting": batting,
         "bowling": bowling,
         "sources": [url],
@@ -223,10 +223,10 @@ def main():
             name = str(player.get("name") or "").strip()
             profile = PROFILE_IDS.get(norm(name))
             existing = player.get("recent_matches") or []
-            if not name or not profile or len(existing) >= 10:
+            if not name or not profile:
                 continue
             player_id, slug = profile
-            profile_url = f"https://www.cricinfo.com/cricketers/{slug}-{player_id}/matches"
+            profile_url = f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}/matches"
             try:
                 rows = rows_from_html(fetch(profile_url))
             except Exception as exc:
