@@ -420,8 +420,8 @@ def main():
     if not valid_official_url(source) or (announced_at and not valid_timestamp(announced_at)):
         print("Official-page candidate lacks an approved HTTPS board domain or a valid explicit announcement timestamp; XI remains unconfirmed.")
         return 0
-    if not announced_at and source_type not in {"official_live_scorecard", "live_scorecard"}:
-        print("XI candidate has no explicit announcement time and is not an official live scorecard; XI remains unconfirmed.")
+    if not announced_at:
+        print("XI candidate has no explicit announcement timestamp; observation time cannot substitute, so XI remains unconfirmed.")
         return 0
     expected = (str(match.get("team_1") or ""), str(match.get("team_2") or ""))
     for team in expected:
