@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows
+from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows, build_same_ground_by_team
 from fetch_fenstats_venue import apply_filtered_rows, innings_within_t20_limit
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
@@ -286,6 +286,25 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
                       self.step("fetch_cricsheet_histories.py"))
         self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh }}\n",
                       self.step("fetch_bigballsdata_histories.py"))
+
+
+class CricsheetSameGroundTests(unittest.TestCase):
+    def test_each_team_gets_its_own_five_latest_matches_and_opponents(self):
+        rows=[
+            {"date":f"2025-01-{day:02d}","teams":teams,"score":"150/5 vs 140/8",
+             "result":"Team A won by 10 runs","venue":"Ground","format":"T20",
+             "source":"https://cricsheet.org/match"}
+            for day,teams in enumerate([
+                "Team A vs X","Team B vs Y","Team A vs Z","Team B vs Q",
+                "Team A vs R","Team B vs S","Team A vs T","Team B vs U",
+                "Team A vs V","Team B vs W"],1)
+        ]
+        by_team=build_same_ground_by_team(rows,["Team A","Team B"])
+        self.assertEqual(len(by_team["Team A"]),5)
+        self.assertEqual(len(by_team["Team B"]),5)
+        self.assertEqual(by_team["Team A"][0]["opponent"],"V")
+        self.assertEqual(by_team["Team B"][0]["opponent"],"W")
+        self.assertEqual(by_team["Team A"][0]["team"],"Team A")
 
 
 class CricsheetRefreshRunTests(unittest.TestCase):
