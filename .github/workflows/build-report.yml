@@ -411,12 +411,36 @@ jobs:
           LIVE_REFRESH: ${{ inputs.live_refresh || github.event.inputs.live_refresh || contains(github.event.head_commit.message, '[refresh-live]') }}
         run: |
           python - <<'PY'
-          import json, os, re
+          import hashlib, json, os, re
           from datetime import datetime
           from pathlib import Path
           from zoneinfo import ZoneInfo
           data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
+          # Stable fingerprint of report-visible research. This lets a corrected
+          # squad preview replace an older incomplete image in the same Telegram
+          # message instead of being suppressed as an already-delivered stage.
+          revision_payload = {
+              "target_match": match,
+              "teams": [
+                  {"name": team.get("name"), "players": [
+                      {key: player.get(key) for key in (
+                          "name", "role", "role_verified", "recent_matches",
+                          "history_status", "history_verified_records"
+                      )}
+                      for player in team.get("players", [])
+                  ]}
+                  for team in data.get("teams", [])[:2]
+              ],
+              "h2h_last_5": data.get("h2h_last_5"),
+              "team_last_5": data.get("team_last_5"),
+              "venue_last_10_matches": data.get("venue_last_10_matches"),
+              "ground_stats": data.get("ground_stats"),
+              "same_ground_last_5": data.get("same_ground_last_5"),
+          }
+          revision_sha256 = hashlib.sha256(
+              json.dumps(revision_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+          ).hexdigest()
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           final_ready = os.environ.get("FINAL_READY") == "true"
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
@@ -452,11 +476,17 @@ jobs:
                   receipt_before_kickoff = receipt_time.tzinfo is not None and receipt_time < kickoff
               except (TypeError, ValueError):
                   receipt_before_kickoff = False
-          # Live refresh is allowed only for a final-XI receipt demonstrably confirmed before kickoff.
-          # A verified pre-toss squad report is automatically edited in place
-          # with the confirmed XI report once XI validation passes before kickoff.
-          # Post-kickoff refresh of a final-XI report remains explicitly opt-in.
-          edit_existing = (
+          # A corrected same-stage squad preview replaces the prior image in
+          # place when its report-visible data fingerprint changes. The confirmed
+          # XI also replaces a pre-kickoff squad preview in place. Post-kickoff
+          # refresh of a final-XI report remains explicitly opt-in.
+          changed_squad_preview = (
+              existing_page and expected_stage == "squad_preview"
+              and existing.get("report_stage") == "squad_preview"
+              and receipt_before_kickoff
+              and existing.get("report_data_sha256") != revision_sha256
+          )
+          edit_existing = changed_squad_preview or (
               existing_page and expected_stage == "final_xi" and receipt_before_kickoff
               and (existing.get("report_stage") == "squad_preview" or live_refresh)
           )
@@ -476,6 +506,7 @@ jobs:
               out.write("send=" + ("true" if should_send else "false") + "\n")
               out.write("edit=" + ("true" if edit_existing and should_send else "false") + "\n")
               out.write("report_stage=" + expected_stage + "\n")
+              out.write("report_data_sha256=" + revision_sha256 + "\n")
               out.write("existing_message_id=" + (str(message_id) if edit_existing and should_send else "") + "\n")
           PY
       - name: Build A3 landscape Excel report
@@ -625,6 +656,7 @@ jobs:
           XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
           PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
           REPORT_STAGE: ${{ steps.delivery.outputs.report_stage }}
+          REPORT_DATA_SHA256: ${{ steps.delivery.outputs.report_data_sha256 }}
           PERSIST_BRANCH: ${{ github.ref_name }}
         run: |
           python - <<'PY'
@@ -660,6 +692,7 @@ jobs:
               "status": status,
               "telegram_message_id": message_id,
               "payload_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
+              "report_data_sha256": os.environ.get("REPORT_DATA_SHA256", ""),
               "workflow_run_id": os.environ.get("GITHUB_RUN_ID", ""),
           }
           path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
