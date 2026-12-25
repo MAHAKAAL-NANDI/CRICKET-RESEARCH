@@ -153,11 +153,9 @@ def merge(player,incoming):
     rows=list(player.get("recent_matches") or [])
     for fresh in incoming:
         day=str(fresh.get("date") or ""); opp=opponent_key(fresh.get("opponent"))
-        venue=norm(fresh.get("venue"))
         old=next((r for r in rows
                   if str(r.get("date") or "")==day
-                  and opponent_key(r.get("opponent"))==opp
-                  and (not venue or not norm(r.get("venue")) or norm(r.get("venue"))==venue)),None)
+                  and opponent_key(r.get("opponent"))==opp),None)
         # Match identity must include the opponent. Two different fixtures can
         # occur on the same date; merging them by date alone contaminates the
         # player's scorecard and can falsely satisfy the ten-match history gate.
@@ -178,10 +176,9 @@ def merge(player,incoming):
                 old[field]=current
     unique={}
     for row in rows:
-        day=str(row.get("date") or "")
-        opponent=opponent_key(row.get("opponent"))
-        venue=norm(row.get("venue"))
-        key=(day,opponent,venue) if day and opponent and venue else (day,opponent,str(row.get("match_id") or ""))
+        # Date + normalized opponent is the cross-provider fixture identity;
+        # provider venue labels and match IDs often differ for the same game.
+        key=(str(row.get("date") or ""),opponent_key(row.get("opponent")))
         unique.setdefault(key,row)
     player["recent_matches"]=sorted(unique.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 
