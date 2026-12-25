@@ -189,7 +189,19 @@ def annotate_coverage(data, checked_at):
             player["history_target_records"]=10
             player["history_required_records"]=10
             player["history_verified_records"]=count
-            player["history_status"]=("complete_last_10" if count==10 else "partial_verified_history" if count else "no_verified_records_in_checked_sources")
+            # Preserve an independently audited short-career conclusion when
+            # this supplemental collector retains fewer than ten rows. The
+            # final readiness validator re-checks all counts, evidence URLs,
+            # hosts, timestamps and source fields; this label alone cannot pass it.
+            existing_status=player.get("history_status")
+            if count==10:
+                player["history_status"]="complete_last_10"
+            elif count>0 and existing_status=="complete_career_under_10":
+                player["history_status"]=existing_status
+            elif count==0 and existing_status=="no_prior_appearances_confirmed":
+                player["history_status"]=existing_status
+            else:
+                player["history_status"]="partial_verified_history" if count else "no_verified_records_in_checked_sources"
             player["history_checked_at"]=checked_at
             player["history_sources_checked"]=list(checked_sources)
 
