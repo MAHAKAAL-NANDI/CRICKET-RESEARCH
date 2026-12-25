@@ -4,6 +4,10 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+try:
+    from scripts.validate_research_ready import validate_player_history_coverage
+except ImportError:
+    from validate_research_ready import validate_player_history_coverage
 
 P = Path("data/research.json")
 
@@ -92,15 +96,26 @@ def normalize_histories(data, mark=False, checked=None):
             ]
             player["history_verified_records"] = min(10, len(sourced))
             if is_marked:
-                player["history_status"] = (
-                    "complete_last_10" if len(sourced) >= 10
-                    else "partial_verified_history" if sourced
-                    else "no_verified_records_in_checked_sources"
-                )
                 player["history_checked_at"] = checked
                 player["history_sources_checked"] = ["Cricsheet match archives"]
                 if data.get("cricket_australia_player_history_target_key") == key:
                     player["history_sources_checked"].append("Cricket Australia official scorecards")
+                # Do not downgrade an independently audited short career or
+                # a verified zero-appearance debutant to a generic partial
+                # status. Re-run the exact readiness validator after updating
+                # the source-check metadata; preserve the exception only when
+                # all its evidence and counts still reconcile.
+                prior_status = str(player.get("history_status") or "")
+                if prior_status in {"complete_career_under_10", "no_prior_appearances_confirmed"}:
+                    valid_short, _ = validate_player_history_coverage(player)
+                else:
+                    valid_short = False
+                if not valid_short:
+                    player["history_status"] = (
+                        "complete_last_10" if len(sourced) >= 10
+                        else "partial_verified_history" if sourced
+                        else "no_verified_records_in_checked_sources"
+                    )
     return data
 
 
