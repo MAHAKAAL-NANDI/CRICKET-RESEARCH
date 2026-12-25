@@ -434,18 +434,27 @@ jobs:
           message_id = existing.get("telegram_message_id") if existing_page else None
           verified_receipt = existing_page and existing.get("report_stage") == expected_stage
           live_refresh = os.environ.get("LIVE_REFRESH", "").casefold() == "true"
-          # Only a complete official-XI report may be sent or refreshed.
-          edit_existing = existing_page and expected_stage == "final_xi" and live_refresh
-          should_send = edit_existing or not verified_receipt
-          if should_send and not edit_existing:
-              from scripts.poll_official_xi import parse_kickoff_ist
+          from scripts.poll_official_xi import parse_kickoff_ist
+          try:
+              kickoff = parse_kickoff_ist(match)
+          except (TypeError, ValueError) as exc:
+              raise SystemExit("Refusing Telegram delivery: fixture kickoff is missing or malformed. " + str(exc))
+          receipt_before_kickoff = False
+          if existing_page and existing.get("report_stage") == "final_xi":
               try:
-                  kickoff = parse_kickoff_ist(match)
-              except (TypeError, ValueError) as exc:
-                  raise SystemExit("Refusing first-time Telegram send: fixture kickoff is missing or malformed. " + str(exc))
-              if datetime.now(kickoff.tzinfo) >= kickoff:
-                  should_send = False
-                  print("Kickoff has passed; suppressing first-time Telegram send. Existing-page live refresh remains separately controlled.")
+                  receipt_time = datetime.fromisoformat(str(existing.get("sent_at", "")).replace("Z", "+00:00"))
+                  receipt_before_kickoff = receipt_time.tzinfo is not None and receipt_time < kickoff
+              except (TypeError, ValueError):
+                  receipt_before_kickoff = False
+          # Live refresh is allowed only for a final-XI receipt demonstrably confirmed before kickoff.
+          edit_existing = (
+              existing_page and expected_stage == "final_xi" and live_refresh
+              and receipt_before_kickoff
+          )
+          should_send = edit_existing or not verified_receipt
+          if should_send and not edit_existing and datetime.now(kickoff.tzinfo) >= kickoff:
+              should_send = False
+              print("Kickoff has passed; suppressing first-time Telegram send.")
           if verified_receipt and not edit_existing:
               print("This report stage already has a confirmed Telegram receipt; skipping repeat.")
           elif edit_existing:
@@ -517,13 +526,21 @@ jobs:
               raise SystemExit("Refusing Telegram send: only a complete official-XI report is eligible.")
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
-          if os.environ.get("DRY_RUN", "").casefold() == "true":
-              print("DRY RUN PASSED: final-XI gates and rendered report validated; no Telegram API request was made and no delivery receipt will be recorded.")
-              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-                  out.write("dry_run=true\n")
-              raise SystemExit(0)
           if not token or not chat_id:
               raise SystemExit("Telegram secrets are missing in CRICKET-RESEARCH.")
+          if os.environ.get("DRY_RUN", "").casefold() == "true":
+              from urllib.parse import urlencode
+              for method, params in (("getMe", {}), ("getChat", {"chat_id": chat_id})):
+                  url = "https://api.telegram.org/bot" + token + "/" + method
+                  request = urllib.request.Request(url + ("?" + urlencode(params) if params else ""))
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      result = json.loads(response.read().decode("utf-8"))
+                  if not result.get("ok"):
+                      raise SystemExit("Telegram read-only " + method + " check failed.")
+              print("DRY RUN PASSED: final-XI gates, rendered report, bot token and target chat validated; no message was sent and no delivery receipt was recorded.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("dry_run=true\\n")
+              raise SystemExit(0)
           boundary = "----NandiCricketReportBoundary"
           caption = ""
           edit_existing = os.environ.get("EDIT_EXISTING") == "true"
