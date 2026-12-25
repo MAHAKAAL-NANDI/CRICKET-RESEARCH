@@ -102,8 +102,8 @@ def validate_official_xi(data, now=None):
         observed_at = xi.get("observed_at") or xi.get("verified_at")
         scorecard_proof = (
             source_type == "official_live_scorecard"
-            and "exact fixture" in method
-            and ("playing xi" in method or "playing-11" in method)
+            and ("exact fixture" in method or "fixture-bound" in method)
+            and "scorecard" in method
             and "11" in method
             and valid_announcement_timestamp(observed_at, now=now)
         )
