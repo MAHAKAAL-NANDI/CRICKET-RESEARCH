@@ -202,86 +202,19 @@
     }
   },
   "same_ground_last_5": {
-    "verified": true,
-    "source": "PrimeCaptain exact-ground ODI and T20I match-results and innings scorecards, merged with independently verified exact-ground records.",
-    "matches": [
-      {
-        "date": "2026-11-29",
-        "teams": "England vs Australia",
-        "score": "181/7 (20.0) vs 174/7 (20.0)",
-        "result": "England won by 7 runs",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2026-11-29:England vs Australia"
-      },
-      {
-        "date": "2026-01-23",
-        "teams": "Sixers vs Hurricanes",
-        "score": "198/8 (20.0) vs 141 (17.2)",
-        "result": "Sixers won by 57 runs",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2026-01-23:Sixers vs Hurricanes"
-      },
-      {
-        "date": "2026-01-16",
-        "teams": "Thunder vs Sixers",
-        "score": "189/6 (20.0) vs 191/5 (17.2)",
-        "result": "Sixers won by 5 wickets",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2026-01-16:Thunder vs Sixers"
-      },
-      {
-        "date": "2025-12-26",
-        "teams": "Sixers vs Stars",
-        "score": "144 (20.0) vs 145/3 (17.3)",
-        "result": "Stars won by 7 wickets",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2025-12-26:Sixers vs Stars"
-      },
-      {
-        "date": "2025-12-17",
-        "teams": "Sixers vs Strikers",
-        "score": "159/9 (20.0) vs 160/7 (19.2)",
-        "result": "Strikers won by 3 wickets",
-        "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
-        "format": "T20",
-        "gender": "male",
-        "competition": "Men's T20 at Sydney Cricket Ground",
-        "source": "https://fenstats.in/venue/sydney-cricket-ground",
-        "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-        "match_id": "fenstats:2025-12-17:Sixers vs Strikers"
-      }
-    ],
+    "verified": false,
+    "source": "PrimeCaptain exact-ground scorecards; five latest venue appearances for each finalist.",
     "by_team": {
       "Sydney Sixers": [],
       "Brisbane Heat": []
     }
   },
-  "google_discovered_venue_checked_at": "2026-12-25T19:59:12.334054+00:00",
-  "fenstats_venue_checked_at": "2026-12-25T19:59:12.101488+00:00",
+  "google_discovered_venue_checked_at": "2026-12-25T23:24:18.486132+00:00",
+  "fenstats_venue_checked_at": "2026-12-25T23:24:18.240737+00:00",
   "bigballsdata_player_history_series": "Big Bash League",
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "refreshed_at": "2026-12-25T19:59:18.688535+00:00"
+    "refreshed_at": "2026-12-25T23:24:20.967801+00:00"
   },
   "cricsheet_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
   "fenstats_venue_status": "unavailable",
@@ -409,8 +342,8 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-25T19:57:49.022994+00:00",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
+    "checked_at": "2026-12-25T23:23:22.300434+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "published_squads": {
     "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
@@ -420,7 +353,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-25T19:57:49.022994+00:00",
+    "checked_at": "2026-12-25T23:23:22.300434+00:00",
     "teams": {
       "Sydney Sixers": [
         "Oliver Davies",
@@ -475,7 +408,7 @@
     ],
     "checked_at": "2026-12-24T20:16:46.928694+00:00"
   },
-  "official_league_sources_checked_at": "2026-12-25T19:59:14.803476+00:00",
+  "official_league_sources_checked_at": "2026-12-25T23:24:20.709177+00:00",
   "opencricket_profiles_updated": 0,
   "bigballsdata_player_history_invalid_scorecards": 0,
   "opencricket_profile_errors": [
@@ -486,7 +419,7 @@
     "Steven Smith: profile response did not match requested player"
   ],
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "team_last_5_checked_at": "2026-12-25T19:58:17.698515+00:00",
+  "team_last_5_checked_at": "2026-12-25T23:24:16.332160+00:00",
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "bigballsdata_player_history_unavailable_scorecards": 5,
   "official_league_sources_status": "no_structured_fixture_data",
@@ -660,7 +593,7 @@
   "bigballsdata_player_history_scorecards_fetched": 51,
   "cricsheet_history_xi_verified": false,
   "cricsheet_archives_checked": 3,
-  "cricsheet_history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+  "cricsheet_history_checked_at": "2026-12-25T23:23:50.675747+00:00",
   "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
   "google_discovered_venue_status": "success",
   "teams": [
@@ -911,7 +844,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1166,7 +1099,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1416,7 +1349,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1683,7 +1616,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1942,7 +1875,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2237,7 +2170,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2522,7 +2455,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2793,7 +2726,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3087,7 +3020,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3386,7 +3319,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3676,7 +3609,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3817,7 +3750,7 @@
           ],
           "history_required_records": 10,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3837,7 +3770,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4098,7 +4031,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4175,7 +4108,7 @@
           ],
           "history_required_records": 10,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4454,7 +4387,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4744,7 +4677,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4763,7 +4696,7 @@
           "recent_matches": [],
           "history_required_records": 10,
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4775,7 +4708,8 @@
           "history_coverage_note": "0 verified cross-format scorecards found; no records were padded."
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+      "squad_checked_at": "2026-12-25T23:23:22.300434+00:00"
     },
     {
       "name": "Brisbane Heat",
@@ -5051,7 +4985,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5321,7 +5255,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5607,7 +5541,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5871,7 +5805,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6148,7 +6082,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6413,7 +6347,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6691,7 +6625,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6974,7 +6908,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7279,7 +7213,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7544,7 +7478,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7650,7 +7584,7 @@
           ],
           "history_required_records": 10,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7920,7 +7854,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -8201,7 +8135,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -8451,7 +8385,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -8741,7 +8675,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9043,7 +8977,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9303,7 +9237,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9563,7 +9497,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9669,7 +9603,7 @@
           ],
           "history_required_records": 10,
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9943,7 +9877,7 @@
           ],
           "history_required_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
+          "history_checked_at": "2026-12-25T23:23:50.675747+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9961,7 +9895,8 @@
           ]
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+      "squad_checked_at": "2026-12-25T23:23:22.300434+00:00"
     }
   ],
   "image_delivery": {
