@@ -246,7 +246,7 @@ def build_same_ground_by_team(rows, team_names):
         wanted = " ".join(str(team_name or "").casefold().split())
         appearances = []
         for record in rows:
-            sides = [" ".join(part.casefold().split()) for part in re.split(r"\\s+vs\\s+", str(record.get("teams") or ""), flags=re.I)]
+            sides = [" ".join(part.casefold().split()) for part in re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I)]
             if len(sides) != 2 or wanted not in sides:
                 continue
             opponent = sides[1] if sides[0] == wanted else sides[0]
@@ -313,7 +313,7 @@ def main():
     by_team=build_same_ground_by_team(sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True), team_names)
     same.pop("matches", None)
     same.update({
-        "verified": all(len(by_team.get(name) or []) == 5 for name in team_names if name),
+        "verified": len(team_names) == 2 and all(len(by_team.get(name) or []) == 5 for name in team_names),
         "by_team": by_team,
         "source": "PrimeCaptain exact-ground scorecards; five latest venue appearances for each finalist.",
     })
