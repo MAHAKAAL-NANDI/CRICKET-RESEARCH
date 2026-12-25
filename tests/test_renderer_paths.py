@@ -138,10 +138,6 @@ class RendererPathTests(unittest.TestCase):
 
     def test_pre_xi_squad_table_shows_names_without_empty_history_columns(self):
         namespace = self.render(False)
-        output = self.drawn(
-            namespace,
-            "__unused__",
-        ) if False else None
         texts = []
         real = ImageDraw.ImageDraw.text
 
