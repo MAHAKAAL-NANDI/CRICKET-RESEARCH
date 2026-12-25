@@ -10,6 +10,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
 from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
+from validate_research_ready import derive_ground_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "research.json"
@@ -321,7 +322,7 @@ def main():
     if row > header_row:
         style_range(ws, header_row+1, row, 1, 9)
 
-    ground_stats = data.get("ground_stats", {})
+    ground_stats = data.get("ground_stats") or derive_ground_stats(data.get("venue_last_10_matches") or [])[0] or {}
     if ground_stats:
         row += 1
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=6)
