@@ -6,6 +6,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 try:
+    from scripts.poll_official_xi import parse_kickoff_ist
+except ModuleNotFoundError:
+    from poll_official_xi import parse_kickoff_ist
+
+try:
     from scripts.xi_validation import validate_official_xi
 except ModuleNotFoundError:
     from xi_validation import validate_official_xi
@@ -63,6 +68,12 @@ def prepare(data, now=None):
         raise SystemExit("Refusing final-XI dispatch: official XI is not verified for this fixture. " + reason)
     if has_final_xi_receipt(data, key):
         return False, data, "A confirmed final-XI Telegram receipt already exists for this fixture."
+    try:
+        kickoff = parse_kickoff_ist(data.get("target_match") or {})
+    except (TypeError, ValueError) as exc:
+        raise SystemExit("Refusing final-XI dispatch: fixture kickoff is missing or malformed. " + str(exc))
+    if now.astimezone(kickoff.tzinfo) >= kickoff:
+        return False, data, "Kickoff has passed; watcher will not initiate a new Telegram report send."
     if last_dispatch_is_recent(data, key, now):
         return False, data, "Final-XI report build was dispatched within the five-minute cooldown."
     data["xi_report_dispatch"] = {
