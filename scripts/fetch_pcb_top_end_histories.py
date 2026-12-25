@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Supplement men's T20 player histories from official PCB Top End scorecards."""
+import json
+import re
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+BASE = "https://www.pcb.com.pk"
+# PCB tournament archives. The 2024 tour archive contains 30 Top End T20
+# fixtures among a mixed-format tour; the 2025 archive contains seven
+# Pakistan Shaheens fixtures. Every candidate scorecard is format-checked.
+TOURNAMENT_MATCH_ID_RANGES = {
+    1371: range(35650, 35680),
+    1412: range(36193, 36200),
+}
+UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
+
+
+def norm(value):
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).split())
+
+
+def clean_name(value):
+    return re.sub(r"\s+[*†‡]+\s*$", "", str(value or "")).strip()
+
+
+def number(value):
+    try:
+        return int(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def decimal(value):
+    try:
+        return float(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+class ScorecardTables(HTMLParser):
+    """Capture table rows, including nested h4 labels used by PCB scorecards."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tables = []
+        self.table = None
+        self.row = None
+        self.cell = None
+        self.in_cell = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.table = []
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in {"td", "th"} and self.row is not None:
+            self.cell = []
+            self.in_cell = True
+        elif tag == "br" and self.in_cell and self.cell is not None:
+            self.cell.append(" ")
+
+    def handle_data(self, data):
+        if self.in_cell and self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in {"td", "th"} and self.in_cell:
+            self.row.append(" ".join(" ".join(self.cell or []).split()))
+            self.cell = None
+            self.in_cell = False
+        elif tag == "tr" and self.row is not None:
+            if self.row:
+                self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.tables.append(self.table)
+            self.table = None
+
+
+def parse_scorecard(html, url, wanted, target_date):
+    parser = ScorecardTables()
+    parser.feed(html)
+    innings = []
+    active_innings = None
+    match_date = None
+    venue = ""
+    for table in parser.tables:
+        if not table:
+            continue
+        first_row = table[0]
+        heading = " ".join(first_row).strip()
+        match = re.search(r"(.+?)\s+Innings\b", heading, re.I)
+        if match:
+            active_innings = clean_name(match.group(1))
+            innings.append({"team": active_innings, "batting": {}, "bowling": {}})
+            current = innings[-1]
+            for row in table[1:]:
+                if len(row) >= 3 and row[0].strip().isdigit():
+                    player = clean_name(row[1])
+                    key = norm(player)
+                    if not player:
+                        continue
+                    stats = {}
+                    runs = number(row[3]) if len(row) > 3 else None
+                    balls = number(row[5]) if len(row) > 5 else None
+                    if runs is None:
+                        stats = {"status": "did_not_bat"}
+                    else:
+                        stats = {
+                            "runs": runs,
+                            "balls": balls,
+                            "fours": number(row[6]) or 0 if len(row) > 6 else 0,
+                            "sixes": number(row[7]) or 0 if len(row) > 7 else 0,
+                        }
+                        sr = decimal(row[8]) if len(row) > 8 else None
+                        if sr is not None:
+                            stats["strike_rate"] = sr
+                        if "not out" in row[2].casefold():
+                            stats["not_out"] = True
+                    current["batting"][key] = {"name": player, "stats": stats}
+            continue
+        if "Bowling" in heading and active_innings and innings:
+            current = innings[-1]
+            for row in table[1:]:
+                if len(row) >= 5 and row[1].strip():
+                    player = clean_name(row[0])
+                    key = norm(player)
+                    overs = row[1].strip()
+                    current["bowling"][key] = {
+                        "name": player,
+                        "stats": {
+                            "overs": overs,
+                            "maidens": number(row[2]) or 0,
+                            "runs": number(row[3]) or 0,
+                            "wickets": number(row[4]) or 0,
+                            "economy": round((number(row[3]) or 0) / (
+                                (float(overs.split(".")[0]) * 6 + float(overs.split(".")[1] or 0))
+                                / 6
+                            ), 2) if re.fullmatch(r"\d+(?:\.\d+)?", overs) and float(overs) > 0 else None,
+                        },
+                    }
+            continue
+        # Match details table: labels and values occupy alternating cells.
+        for row in table:
+            lowered = [cell.casefold() for cell in row]
+            if "match date" in lowered:
+                idx = lowered.index("match date")
+                if idx + 1 < len(row):
+                    for fmt in ("%d %b %Y", "%d-%m-%Y"):
+                        try:
+                            match_date = datetime.strptime(row[idx + 1].strip(), fmt).date().isoformat()
+                            break
+                        except ValueError:
+                            pass
+            if "ground" in lowered:
+                idx = lowered.index("ground")
+                if idx + 1 < len(row):
+                    venue = row[idx + 1].strip()
+
+    if not match_date or match_date >= target_date or len(innings) != 2:
+        return {}
+    team_names = [entry["team"] for entry in innings]
+    if not all(team_names) or norm(team_names[0]) == norm(team_names[1]):
+        return {}
+    found = {}
+    for batting_innings in innings:
+        batting_team = batting_innings["team"]
+        opponent = next(team for team in team_names if norm(team) != norm(batting_team))
+        for key, player in batting_innings["batting"].items():
+            if key not in wanted:
+                continue
+            other_innings = next(entry for entry in innings if norm(entry["team"]) == norm(opponent))
+            bowling_stats = other_innings["bowling"].get(key, {}).get("stats", {"status": "did_not_bowl"})
+            found[key] = {
+                "date": match_date,
+                "opponent": opponent,
+                "competition": "Top End T20 Series",
+                "venue": venue,
+                "format": "T20",
+                "gender": "male",
+                "source": url,
+                "sources": [url],
+                "source_name": "Pakistan Cricket Board official scorecard",
+                "match_id": "pcb_top_end_" + re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url).group(1),
+                "batting": player["stats"],
+                "bowling": bowling_stats,
+            }
+    return found
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError("HTTP " + str(response.status) + " for " + url)
+        return response.read().decode("utf-8", errors="replace")
+
+
+def candidate_urls():
+    urls = []
+    for tournament_id, match_ids in TOURNAMENT_MATCH_ID_RANGES.items():
+        for match_id in match_ids:
+            if tournament_id == 1371:
+                urls.append(f"{BASE}/pakistan-shaheens-tour-to-australia-202425/match/{match_id}.html")
+            else:
+                urls.append(f"{BASE}/pakistan-shaheens-tour-to-australia-top-end-t20-series-202526/match/{match_id}.html")
+    return urls
+
+
+def merge_player(player, incoming):
+    rows = list(player.get("recent_matches") or [])
+    for fresh in incoming:
+        day = str(fresh.get("date") or "")
+        opponent = norm(fresh.get("opponent"))
+        old = next((row for row in rows
+                    if str(row.get("date") or "") == day
+                    and norm(row.get("opponent")) == opponent), None)
+        if old is None:
+            rows.append(fresh)
+            continue
+        sources = old.setdefault("sources", [])
+        for source in (old.get("source"), fresh.get("source")):
+            if source and source not in sources:
+                sources.append(source)
+        for field in ("competition", "venue", "format", "gender", "source_name", "match_id"):
+            if not old.get(field) and fresh.get(field):
+                old[field] = fresh[field]
+        for field in ("batting", "bowling"):
+            current = old.get(field) or {}
+            new = fresh.get(field) or {}
+            if current.get("status") and new and not new.get("status"):
+                old[field] = dict(new)
+            else:
+                current = dict(current)
+                for key, value in new.items():
+                    if value not in (None, "") and current.get(key) in (None, ""):
+                        current[key] = value
+                old[field] = current
+    unique = {}
+    for row in rows:
+        key = (str(row.get("date") or ""), norm(row.get("opponent")))
+        unique.setdefault(key, row)
+    player["recent_matches"] = sorted(
+        unique.values(), key=lambda row: str(row.get("date") or ""), reverse=True
+    )[:10]
+
+
+def main():
+    if not DATA.exists():
+        raise SystemExit("data/research.json is missing.")
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    target = data.get("target_match") or {}
+    if str(target.get("format") or "").upper() not in {"T20", "T20I"}:
+        print("PCB Top End T20 supplement skipped: target is not men's T20/T20I.")
+        return 0
+    target_date = str(target.get("date") or "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
+        raise SystemExit("Target fixture date is invalid.")
+    players = {}
+    for team in data.get("teams", [])[:2]:
+        for player in team.get("players", []):
+            if player.get("name"):
+                players.setdefault(norm(player["name"]), player)
+    if not players:
+        raise SystemExit("No published squad players were found.")
+    wanted = set(players)
+    found = {key: [] for key in wanted}
+    failures = []
+    checked_urls = 0
+    for url in candidate_urls():
+        try:
+            html = fetch(url)
+            # Reject non-Top-End or wrong-format pages even if a guessed ID resolves.
+            if "Top End T20" not in html:
+                continue
+            checked_urls += 1
+            for key, record in parse_scorecard(html, url, wanted, target_date).items():
+                found[key].append(record)
+        except Exception as exc:
+            failures.append(url.rsplit("/", 1)[-1] + ": " + str(exc)[:120])
+    counts = {}
+    for key, player in players.items():
+        merge_player(player, sorted(found[key], key=lambda row: row["date"], reverse=True))
+        counts[player["name"]] = sum(
+            1 for row in player.get("recent_matches", [])
+            if "pcb.com.pk" in str(row.get("source") or "")
+            or any("pcb.com.pk" in str(src) for src in row.get("sources") or [])
+        )
+        sources = list(player.get("history_sources_checked") or [])
+        if "Pakistan Cricket Board Top End T20 official scorecards (2024-2025)" not in sources:
+            sources.append("Pakistan Cricket Board Top End T20 official scorecards (2024-2025)")
+        player["history_sources_checked"] = sources
+        player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+    checked = datetime.now(timezone.utc).isoformat()
+    data["pcb_top_end_history_checked_at"] = checked
+    data["pcb_top_end_history_version"] = 1
+    data["pcb_top_end_history_target_key"] = "|".join(
+        str(target.get(key) or "") for key in ("team_1", "team_2", "date")
+    )
+    data.setdefault("sections_refresh_source", {})["pcb_top_end_player_history"] = {
+        "provider": "Pakistan Cricket Board official scorecards",
+        "tournament_ids": [1371, 1412],
+        "candidate_scorecards": len(candidate_urls()),
+        "top_end_scorecards_checked": checked_urls,
+        "scorecards_failed": len(failures),
+        "scorecard_url_pattern": BASE + "/<official-tournament-slug>/match/<match_id>.html",
+        "checked_at": checked,
+    }
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for name, count in counts.items():
+        print(f"{name}: {count} PCB Top End records in retained history")
+    print(f"PCB Top End scorecards checked: {checked_urls}; failures: {len(failures)}")
+    if failures:
+        print("PCB fetch failures: " + "; ".join(failures[:8]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
