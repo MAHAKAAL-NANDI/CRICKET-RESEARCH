@@ -39,6 +39,9 @@ class OfficialXIValidationTests(unittest.TestCase):
         self.assertIn("if not announced_at:", verifier)
         self.assertIn("observation time cannot substitute", verifier)
         self.assertNotIn('if not announced_at and source_type not in {"official_live_scorecard", "live_scorecard"}:', verifier)
+        self.assertIn("def store_if_valid_official_xi(data, xi):", verifier)
+        for source in ("bcci_xi", "ca_xi", "icc_xi"):
+            self.assertIn(f"store_if_valid_official_xi(data, {source})", verifier)
 
     def test_rejects_observation_time_without_real_announcement_time(self):
         data=self.valid_data()
