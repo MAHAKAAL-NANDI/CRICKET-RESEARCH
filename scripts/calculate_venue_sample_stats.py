@@ -5,9 +5,9 @@ import re
 from pathlib import Path
 
 try:
-    from validate_research_ready import derive_ground_stats
+    from validate_research_ready import derive_ground_stats, derive_ground_stats_display
 except ModuleNotFoundError:
-    from scripts.validate_research_ready import derive_ground_stats
+    from scripts.validate_research_ready import derive_ground_stats, derive_ground_stats_display
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 OUT = Path(__file__).resolve().parents[1] / "output" / "venue_last10_stats.json"
@@ -29,9 +29,14 @@ def main():
     if metrics is None:
         raise SystemExit("Verified venue sample cannot produce all required ground metrics: " + reason)
 
-    # Keep the canonical metrics beside the records consumed by both validators.
-    # This prevents stale/provider-specific strings from overriding calculations.
+    display, display_reason = derive_ground_stats_display(sample)
+    if display is None:
+        raise SystemExit("Verified venue sample cannot produce score display fields: " + display_reason)
+
+    # Numeric values are canonical for validation and calculations. Scorecard
+    # wickets notation is retained separately for presentation only.
     data["ground_stats"] = metrics
+    data["ground_stats"]["display"] = display
     data["ground_stats"]["sample_description"] = (
         "10 most recent completed matches at target venue, any teams, before target match"
     )
