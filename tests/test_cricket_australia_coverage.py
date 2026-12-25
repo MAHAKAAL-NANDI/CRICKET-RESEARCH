@@ -76,7 +76,7 @@ class AnnotateCoverageTests(unittest.TestCase):
         merge(player, [{
             "date": "2023-12-31",
             "opponent": "Adelaide Strikers Men",
-            "venue": "Adelaide Oval",
+            "venue": "Adelaide Oval, Adelaide",
             "match_id": "ca_fixture_17711",
             "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17711",
             "batting": {"status": "did_not_bat"},
