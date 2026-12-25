@@ -443,13 +443,13 @@ jobs:
         if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
         run: python scripts/build_report.py
       - name: Render exact reference-layout PNG
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
         run: python scripts/render_template_image.py
       - name: Validate rendered reference-format image
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
         run: python scripts/validate_rendered_report.py
       - name: Upload exact-format report image
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
         uses: actions/upload-artifact@v4
         with:
           name: cricket-match-analysis-image-${{ env.MATCH_SLOT }}
@@ -457,7 +457,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload A3 landscape Excel report
-        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        if: (steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true') || (steps.readiness.outputs.ready != 'true' && steps.squad_preview.outputs.ready == 'true')
         uses: actions/upload-artifact@v4
         with:
           name: cricket-research-a3-landscape-excel-${{ env.MATCH_SLOT }}
@@ -556,10 +556,11 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
         run: python3 scripts/match_slot.py stage
       - name: Record confirmed Telegram report delivery
-        if: steps.readiness.outputs.ready == 'true' && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
+        if: steps.readiness.outputs.ready == 'true' && steps.readiness.outputs.xi_confirmed == 'true' && steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != ''
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
           REPORT_STAGE: ${{ steps.delivery.outputs.report_stage }}
           PERSIST_BRANCH: ${{ github.ref_name }}
         run: |
