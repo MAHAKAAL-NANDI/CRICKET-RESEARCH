@@ -272,6 +272,14 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
         text=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         return next(block for block in text.split("\n      - name: ") if "scripts/"+script in block)
 
+    def test_verified_xi_is_applied_after_scorecard_poll(self):
+        workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        poll=workflow.index("name: Poll Cricbuzz live scorecard for confirmed playing XI")
+        apply_xi=workflow.index("name: Apply verified XI and remove non-playing squad members")
+        refresh=workflow.index("name: Check whether full research refresh is due")
+        self.assertLess(poll, apply_xi)
+        self.assertLess(apply_xi, refresh)
+
     def test_player_history_supplements_wait_for_verified_xi(self):
         workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
