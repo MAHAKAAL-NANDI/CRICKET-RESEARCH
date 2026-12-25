@@ -145,6 +145,7 @@ def collect_player(player, key, before_date):
                 "maidens": int(bowling.get("maidens") or 0) + int(row.get("maidens") or 0),
                 "runs": int(bowling.get("runs") or 0) + int(row.get("runs") or 0),
                 "wickets": int(bowling.get("wickets") or 0) + int(row.get("wickets") or 0),
+                "status": "recorded",
             })
     return list(merged.values())
 
