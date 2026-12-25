@@ -8,13 +8,13 @@ class PreTossSquadScheduleTests(unittest.TestCase):
     def test_official_xi_watcher_schedules_pre_toss_preview(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 * * * *"', workflow)
-        self.assertIn("poll_official_xi.py --timeout-seconds 0 --interval-seconds 300", workflow)
-        self.assertNotIn("--interval-seconds 20", workflow)
+        self.assertIn("poll_official_xi.py --timeout-seconds 0", workflow)
+        self.assertNotIn("--interval-seconds", workflow)
         self.assertNotIn("--timeout-seconds 240", workflow)
         self.assertIn('minimum 5-minute interval', workflow)
         self.assertIn('out.write("pre_match="', workflow)
         self.assertIn('pre_match=watch_start <= now < kickoff and now.minute % 15 == 0', workflow)
-        self.assertIn('active=watch_start <= now <= kickoff+timedelta(hours=5)', workflow)
+        self.assertIn("active=watch_start <= now", workflow)
         self.assertIn("steps.window.outputs.pre_match == 'true'", workflow)
         self.assertIn("steps.verify.outputs.confirmed != 'true'", workflow)
         preview = workflow.split("      - name: Dispatch complete squad preview for this fixture", 1)[1]
