@@ -1,7 +1,16 @@
 import unittest
 from scripts.validate_research_ready import validate_player_history_coverage
+from scripts.fetch_cricket_australia_histories import historical_years, is_supported_mens_t20_competition
 
 class PlayerHistoryCoverageTests(unittest.TestCase):
+    def test_historical_collector_scans_ten_calendar_years(self):
+        self.assertEqual(historical_years("2026-12-26"), list(range(2026, 2016, -1)))
+
+    def test_historical_competition_filter_includes_t20_max_and_excludes_womens(self):
+        self.assertTrue(is_supported_mens_t20_competition("Queensland T20 Max"))
+        self.assertTrue(is_supported_mens_t20_competition("KFC Big Bash League"))
+        self.assertFalse(is_supported_mens_t20_competition("Womens Big Bash League"))
+        self.assertFalse(is_supported_mens_t20_competition("The Hundred"))
     def player(self, count, status="partial_verified_history"):
         return {
             "name":"Example Player",
