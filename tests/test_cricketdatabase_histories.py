@@ -9,6 +9,10 @@ class CricketDatabaseHistoryTests(unittest.TestCase):
         def fake_request(path, key):
             if path.startswith("/players?"):
                 return {"data": [{"player": "f-oon", "name": "Fergus O Neill", "matches": 18}]}
+            # Each mocked endpoint returns only the requested format. The API's
+            # T20I response is empty for this T20-only fixture.
+            if "format=t20i" in path:
+                return {"data": []}
             if "/innings?" in path:
                 return {"data": [{
                     "match": "2026-01-01-team-a-v-team-b", "date": "2026-01-01",
