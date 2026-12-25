@@ -145,6 +145,34 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(validate_player_history_coverage(player)[0])
 
 
+    def test_history_normalizer_preserves_successful_supplement_source_audits(self):
+        key="Team A|Team B|2026-12-26"
+        player=self.player(10,"complete_last_10")
+        player["recent_matches"]=[
+            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20",
+             "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
+             "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
+            for n in range(1,11)
+        ]
+        player["history_sources_checked"]=[
+            "Cricsheet match archives",
+            "Cricbuzz player scorecards",
+            "Pakistan Cricket Board Top End T20 official scorecards (2024-2025)",
+            "Pavilion T20 Max official club archive",
+            "BigBallsData scorecards",
+        ]
+        data={"target_match":{"team_1":"Team A","team_2":"Team B","date":"2026-12-26","format":"T20"},
+              "cricsheet_history_target_key":key,
+              "cricket_australia_player_history_target_key":key,
+              "teams":[{"name":"Team A","players":[player]}]}
+        normalize_histories(data,mark=True,checked="2026-12-25T12:00:00+00:00")
+        for source in ("Cricbuzz player scorecards",
+                       "Pakistan Cricket Board Top End T20 official scorecards (2024-2025)",
+                       "Pavilion T20 Max official club archive",
+                       "BigBallsData scorecards"):
+            self.assertIn(source, player["history_sources_checked"])
+        self.assertIn("Cricket Australia official scorecards", player["history_sources_checked"])
+
     def test_validator_imports_as_package_from_repository_root(self):
         root=Path(__file__).resolve().parents[1]
         result=subprocess.run(
