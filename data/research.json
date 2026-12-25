@@ -9969,11 +9969,12 @@
   "image_delivery": {
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
     "report_stage": "squad_preview",
-    "sent_at": "2026-12-25T16:49:35.197249+00:00",
+    "sent_at": "2026-12-25T19:54:05.995398+00:00",
     "status": "telegram_confirmed",
     "telegram_message_id": 86,
-    "payload_sha256": "7164d0eecf71f52dc4f5dd2a5df66d294359179af1ca781ae93768657f94f19e",
-    "workflow_run_id": "51816705104"
+    "payload_sha256": "84aff15fa96ab377c3db0e152092ad8f876d85d1a3f18620297b797a5773f5e8",
+    "report_data_sha256": "2a68131cb1d78a7b720b1fa7f2aa2b24315cec2357c5b8d68dd078f4f71f6b6c",
+    "workflow_run_id": "51838821823"
   },
   "pcb_top_end_history_checked_at": "2026-12-25T19:53:34.850113+00:00",
   "pcb_top_end_history_version": 1,
