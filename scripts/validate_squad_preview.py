@@ -7,9 +7,9 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 try:
-    from validate_research_ready import validate_ground_stats, validate_player_history_coverage
+    from validate_research_ready import validate_ground_stats, validate_player_history_coverage, fixture_gender
 except ModuleNotFoundError:
-    from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage
+    from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, fixture_gender
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
@@ -226,13 +226,17 @@ def main():
         names = [str(p["name"]).strip().casefold() for p in players]
         if not 11 <= len(players) <= 30 or len(set(names)) != len(names):
             raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–30 distinct roster names; found {len(players)}.")
-        # Before the toss, the only defensible player list is the complete
-        # published squad. Do not demand XI-only player histories here: those
-        # are refreshed and strictly validated after the official XI is known.
-        # The preview renderer must label this panel as a squad, not an XI.
+        # Every published squad member must have source-verified batting and
+        # bowling history before a squad-preview alert can be delivered.
+        for player in players:
+            validate_player_history(
+                player, target_date,
+                str(match.get("format") or "T20").upper(),
+                fixture_gender(match),
+            )
 
     validate_sections(data, expected, target_date, match.get("venue") or "", str(match.get("format") or "T20").upper())
-    print("Pre-toss full-squad report ready: exact-fixture published squads and every shared research panel are verified; player histories are deferred until official XI confirmation.")
+    print("Pre-toss full-squad report ready: every published squad member has verified player history and every shared research panel is complete.")
 
 
 if __name__ == "__main__":
