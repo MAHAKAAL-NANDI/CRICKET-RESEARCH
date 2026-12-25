@@ -612,7 +612,18 @@ def main():
     # A cooldown recorded without any readable archive or without an initial
     # published-squad history pass must not block a retry.
     last_download_ok = bool(data.get("cricsheet_archives_checked"))
-    if same_version and last_check and last_download_ok and not squad_history_unchecked and os.getenv("FORCE_HISTORY_REFRESH") != "1":
+    same_ground_state = data.get("same_ground_last_5") or {}
+    same_ground_by_team = same_ground_state.get("by_team") or {}
+    target_team_names = [str(team.get("name") or "") for team in data.get("teams", [])[:2]]
+    shared_panels_incomplete = (
+        len(data.get("h2h_last_5") or []) < 5
+        or len(data.get("venue_last_10_matches") or []) < 10
+        or not same_ground_state.get("verified")
+        or len(target_team_names) != 2
+        or any(len(same_ground_by_team.get(team) or []) < 5 for team in target_team_names)
+    )
+    if (same_version and last_check and last_download_ok and not squad_history_unchecked
+            and not shared_panels_incomplete and os.getenv("FORCE_HISTORY_REFRESH") != "1"):
         try:
             checked = datetime.fromisoformat(str(last_check).replace("Z", "+00:00"))
             if checked.tzinfo is None:
@@ -696,32 +707,33 @@ def main():
     # enforces ten unique rows; withholding partial data caused useful records
     # to disappear while the archive/source gap was being repaired.
     data["venue_last_10_matches"] = merged_venue[:10]
-    same_ground_rows = merged_venue[:5] if len(merged_venue) >= 5 else sorted(
-        ground_found, key=lambda x: x.get("date") or "", reverse=True
-    )[:5]
-    if len(same_ground_rows) >= 5:
-        teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
-        by_team = {}
-        for team in teams:
-            rows = []
-            for item in same_ground_rows:
-                sides = str(item.get("teams") or "").split(" vs ")
-                if len(sides) != 2 or norm(team) not in [norm(s) for s in sides]:
-                    continue
-                opponent = sides[1] if norm(sides[0]) == norm(team) else sides[0]
-                winner = str(item.get("result") or "").split(" won")[0]
-                result = "Won" if winner and norm(team) in norm(winner) else ("Lost" if winner else item.get("result"))
-                scores = str(item.get("score") or "").split(" vs ")
-                own = scores[0] if norm(sides[0]) == norm(team) and scores else (scores[1] if len(scores) > 1 else "")
-                opp = scores[1] if norm(sides[0]) == norm(team) and len(scores) > 1 else (scores[0] if scores else "")
-                rows.append({"date": item.get("date"), "opponent": opponent, "score": own,
-                             "opponent_score": opp, "result": result, "source": item.get("source")})
-                if len(rows) == 5:
-                    break
-            by_team[team] = rows
-        data["same_ground_last_5"] = {"verified": True, "source": "Cricsheet exact-ground all-format ball-by-ball archives",
-                                      "matches": same_ground_rows[:5],
-                                      "by_team": by_team}
+    # Keep the dedicated same-ground panel separate from the all-team last-ten
+    # venue sample. Each target team gets its own five newest appearances.
+    teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
+    by_team = {}
+    for team in teams:
+        appearances = []
+        for item in merged_venue:
+            sides = re.split(r"\\s+vs\\s+", str(item.get("teams") or ""), flags=re.I)
+            normalized = [norm(side) for side in sides]
+            if len(sides) != 2 or norm(team) not in normalized:
+                continue
+            opponent_index = 1 if normalized[0] == norm(team) else 0
+            opponent = sides[opponent_index].strip()
+            if not opponent or norm(opponent) == norm(team):
+                continue
+            appearances.append({**item, "team": team, "opponent": opponent})
+        by_team[team] = sorted(
+            appearances, key=lambda row: str(row.get("date") or ""), reverse=True
+        )[:5]
+    same_ground = data.get("same_ground_last_5") or {}
+    same_ground.pop("matches", None)
+    same_ground["by_team"] = by_team
+    same_ground["verified"] = (
+        len(teams) == 2 and all(len(by_team.get(team) or []) == 5 for team in teams)
+    )
+    same_ground["source"] = "Cricsheet exact-ground all-format ball-by-ball archives; five latest appearances per target team."
+    data["same_ground_last_5"] = same_ground
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
     # Only a successful, validated download starts the six-hour cooldown.
