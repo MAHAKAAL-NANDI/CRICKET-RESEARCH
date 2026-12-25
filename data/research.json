@@ -188,7 +188,7 @@
       }
     ]
   },
-  "pavilion_t20_max_checked_at": "2026-12-25T17:10:32.323167+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-25T17:27:33.139783+00:00",
   "official_playing_xi": {
     "status": "pending",
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
@@ -276,16 +276,16 @@
       "Brisbane Heat": []
     }
   },
-  "google_discovered_venue_checked_at": "2026-12-25T17:11:18.729579+00:00",
-  "fenstats_venue_checked_at": "2026-12-25T17:11:18.435686+00:00",
+  "google_discovered_venue_checked_at": "2026-12-25T17:27:34.772683+00:00",
+  "fenstats_venue_checked_at": "2026-12-25T17:27:34.501769+00:00",
   "bigballsdata_player_history_series": "Big Bash League",
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "refreshed_at": "2026-12-25T17:11:21.424076+00:00"
+    "refreshed_at": "2026-12-25T17:27:37.510892+00:00"
   },
   "cricsheet_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
   "fenstats_venue_status": "unavailable",
-  "cricket_australia_player_history_checked_at": "2026-12-25T17:10:19.032051+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-25T17:27:20.496722+00:00",
   "bigballsdata_player_history_matches_checked": 56,
   "fenstats_venue_version": 5,
   "pavilion_t20_max_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
@@ -300,26 +300,30 @@
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-25T17:10:19.032051+00:00",
+      "checked_at": "2026-12-25T17:27:20.496722+00:00",
       "competition_ids": [
+        "2407",
+        "2673",
         "3185",
         "4691"
       ],
       "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
       "competition_names": {
-        "3185": "Big Bash League (2023-24 to 2025-26)",
-        "4691": "KFC Big Bash League 2026-27"
+        "2407": "KFC Big Bash League 2023-24 (BBL|13)",
+        "2673": "KFC Big Bash League 2024-25 (BBL|14)",
+        "3185": "Big Bash League 2025-26 (BBL|15)",
+        "4691": "KFC Big Bash League 2026-27 (BBL|16)"
       },
       "competition_metadata": [],
       "tours_source": null,
       "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 55,
+      "fixtures_checked": 143,
       "scorecards_failed": 0,
       "provider_version": 2
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-25T17:10:32.323167+00:00",
+      "checked_at": "2026-12-25T17:27:33.139783+00:00",
       "players_matched": 3,
       "player_match_counts": {
         "Lachlan Hearne": 13,
@@ -367,7 +371,7 @@
       "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
     }
   },
-  "bigballsdata_player_history_attempted_at": "2026-12-25T17:10:32.419017+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-25T17:27:33.233112+00:00",
   "opencricket_profiles_checked_at": "2026-12-24T21:12:50.961332+00:00",
   "squad_source": {
     "source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
@@ -377,7 +381,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-25T17:08:58.188231+00:00",
+    "checked_at": "2026-12-25T17:25:43.876490+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "published_squads": {
@@ -388,7 +392,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-25T17:08:58.188231+00:00",
+    "checked_at": "2026-12-25T17:25:43.876490+00:00",
     "teams": {
       "Sydney Sixers": [
         "Oliver Davies",
@@ -443,7 +447,7 @@
     ],
     "checked_at": "2026-12-24T20:16:46.928694+00:00"
   },
-  "official_league_sources_checked_at": "2026-12-25T17:11:21.128642+00:00",
+  "official_league_sources_checked_at": "2026-12-25T17:27:37.217535+00:00",
   "opencricket_profiles_updated": 0,
   "bigballsdata_player_history_invalid_scorecards": 0,
   "opencricket_profile_errors": [
@@ -454,7 +458,7 @@
     "Steven Smith: profile response did not match requested player"
   ],
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "team_last_5_checked_at": "2026-12-25T17:09:41.109783+00:00",
+  "team_last_5_checked_at": "2026-12-25T17:26:27.404908+00:00",
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "bigballsdata_player_history_unavailable_scorecards": 5,
   "official_league_sources_status": "no_structured_fixture_data",
@@ -3406,17 +3410,236 @@
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23764"
               ]
+            },
+            {
+              "date": "2025-01-18",
+              "opponent": "Brisbane Heat Men",
+              "competition": "KFC BBL|14",
+              "venue": "Marvel Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20901",
+              "match_id": "ca_fixture_20901",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 16,
+                "balls": 6,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 266.67,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "2",
+                "maidens": 0,
+                "runs": 17,
+                "wickets": 0,
+                "economy": 6.8
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20901"
+              ]
+            },
+            {
+              "date": "2025-01-14",
+              "opponent": "Hobart Hurricanes Men",
+              "competition": "KFC BBL|14",
+              "venue": "Ninja Stadium (Bellerive)",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20897",
+              "match_id": "ca_fixture_20897",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 2,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 100,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 1,
+                "economy": 8
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20897"
+              ]
+            },
+            {
+              "date": "2025-01-12",
+              "opponent": "Melbourne Stars Men",
+              "competition": "KFC BBL|14",
+              "venue": "Marvel Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20895",
+              "match_id": "ca_fixture_20895",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 12,
+                "balls": 19,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 63.16,
+                "dismissal": "c: Ben Duckett b: Beau Webster"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 2,
+                "economy": 4
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20895"
+              ]
+            },
+            {
+              "date": "2025-01-02",
+              "opponent": "Adelaide Strikers Men",
+              "competition": "KFC BBL|14",
+              "venue": "Marvel Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20883",
+              "match_id": "ca_fixture_20883",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 3,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "c: Brendan Doggett b: Henry Thornton"
+              },
+              "bowling": {
+                "overs": "1",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 0,
+                "economy": 11
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20883"
+              ]
+            },
+            {
+              "date": "2024-12-30",
+              "opponent": "Sydney Thunder Men",
+              "competition": "KFC BBL|14",
+              "venue": "ENGIE Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20879",
+              "match_id": "ca_fixture_20879",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 3,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 60,
+                "dismissal": "c: Sam Billings b: Daniel Sams"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 36,
+                "wickets": 0,
+                "economy": 9
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20879"
+              ]
+            },
+            {
+              "date": "2024-12-23",
+              "opponent": "Perth Scorchers Men",
+              "competition": "KFC BBL|14",
+              "venue": "Marvel Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20873",
+              "match_id": "ca_fixture_20873",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 9,
+                "balls": 12,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 75,
+                "dismissal": "c: Ashton Turner b: Jason Behrendorff"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 1,
+                "runs": 18,
+                "wickets": 1,
+                "economy": 4.5
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20873"
+              ]
+            },
+            {
+              "date": "2024-12-19",
+              "opponent": "Hobart Hurricanes Men",
+              "competition": "KFC BBL|14",
+              "venue": "GMHBA Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20868",
+              "match_id": "ca_fixture_20868",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 3,
+                "economy": 5.33
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20868"
+              ]
+            },
+            {
+              "date": "2024-12-16",
+              "opponent": "Sydney Sixers Men",
+              "competition": "KFC BBL|14",
+              "venue": "SCG",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20865",
+              "match_id": "ca_fixture_20865",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 9,
+                "balls": 6,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 150,
+                "dismissal": "b: Hayden Kerr"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 31,
+                "wickets": 0,
+                "economy": 10.33
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20865"
+              ]
             }
           ],
           "history_required_records": 10,
-          "history_status": "partial_verified_history",
+          "history_status": "complete_last_10",
           "history_checked_at": "2026-12-25T16:47:07.628199+00:00",
           "history_sources_checked": [
             "Cricsheet match archives",
             "Cricket Australia official scorecards"
           ],
           "history_target_records": 10,
-          "history_verified_records": 2,
+          "history_verified_records": 10,
           "history_coverage_note": "2 verified cross-format scorecards found; no records were padded."
         },
         {
@@ -3447,6 +3670,29 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2023-12-31",
+              "opponent": "Adelaide Strikers Men",
+              "competition": "KFC BBL|13",
+              "venue": "Adelaide Oval",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17711",
+              "match_id": "ca_fixture_17711",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 30,
+                "wickets": 1,
+                "economy": 10
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17711"
               ]
             },
             {
@@ -3555,7 +3801,7 @@
           ],
           "history_target_records": 10,
           "cricsheet_canonical_name": "CJ Rocchiccioli",
-          "history_verified_records": 5,
+          "history_verified_records": 6,
           "history_coverage_note": "6 verified cross-format scorecards found; no records were padded."
         },
         {
@@ -4490,7 +4736,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-25T17:08:58.188231+00:00"
+      "squad_checked_at": "2026-12-25T17:25:43.876490+00:00"
     },
     {
       "name": "Brisbane Heat",
@@ -6837,6 +7083,29 @@
               ]
             },
             {
+              "date": "2025-01-18",
+              "opponent": "Melbourne Renegades Men",
+              "competition": "KFC BBL|14",
+              "venue": "Marvel Stadium",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20901",
+              "match_id": "ca_fixture_20901",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 38,
+                "wickets": 2,
+                "economy": 12.67
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20901"
+              ]
+            },
+            {
               "date": "2025-01-16",
               "opponent": "Hobart Hurricanes",
               "competition": "Big Bash League",
@@ -6861,6 +7130,34 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2025-01-16",
+              "opponent": "Hobart Hurricanes Men",
+              "competition": "KFC BBL|14",
+              "venue": "The Gabba",
+              "format": "T20",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20899",
+              "match_id": "ca_fixture_20899",
+              "source_name": "Cricket Australia official scorecard",
+              "batting": {
+                "runs": 5,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 125,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 49,
+                "wickets": 0,
+                "economy": 12.25
+              },
+              "sources": [
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20899"
               ]
             },
             {
@@ -6891,80 +7188,31 @@
               ]
             },
             {
-              "date": "2025-01-06",
-              "opponent": "Sydney Thunder",
-              "competition": "Big Bash League",
-              "venue": "Brisbane Cricket Ground",
+              "date": "2025-01-11",
+              "opponent": "Adelaide Strikers Men",
+              "competition": "KFC BBL|14",
+              "venue": "Adelaide Oval",
               "format": "T20",
-              "gender": "male",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1443081",
+              "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20894",
+              "match_id": "ca_fixture_20894",
+              "source_name": "Cricket Australia official scorecard",
               "batting": {
-                "runs": 7,
-                "balls": 3,
+                "runs": 18,
+                "balls": 8,
                 "fours": 1,
-                "sixes": 0,
-                "dismissal": "Not out"
+                "sixes": 2,
+                "strike_rate": 225,
+                "dismissal": "c: Alex Ross b: Liam Haskett"
               },
               "bowling": {
-                "overs": "4.0",
+                "overs": "4",
                 "maidens": 0,
-                "runs": 25,
-                "wickets": 2,
-                "economy": 6.25
+                "runs": 53,
+                "wickets": 0,
+                "economy": 13.25
               },
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2024-06-21",
-              "opponent": "Sussex",
-              "competition": "Vitality Blast",
-              "venue": "The Rose Bowl, Southampton",
-              "format": "T20",
-              "gender": "male",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1410436",
-              "batting": {
-                "status": "did_not_bat"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 32,
-                "wickets": 3,
-                "economy": 8.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2024-06-20",
-              "opponent": "Essex",
-              "competition": "Vitality Blast",
-              "venue": "The County Ground, Chelmsford",
-              "format": "T20",
-              "gender": "male",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1410428",
-              "batting": {
-                "runs": 12,
-                "balls": 7,
-                "fours": 2,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "3.5",
-                "maidens": 0,
-                "runs": 36,
-                "wickets": 1,
-                "economy": 9.39
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
+                "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20894"
               ]
             }
           ],
@@ -9780,7 +10028,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-25T17:08:58.188231+00:00"
+      "squad_checked_at": "2026-12-25T17:25:43.876490+00:00"
     }
   ],
   "image_delivery": {
@@ -9791,6 +10039,5 @@
     "telegram_message_id": 86,
     "payload_sha256": "7164d0eecf71f52dc4f5dd2a5df66d294359179af1ca781ae93768657f94f19e",
     "workflow_run_id": "51816705104"
-  },
-  "bigballsdata_player_history_checked_at": "2026-12-25T17:11:17.356152+00:00"
+  }
 }
