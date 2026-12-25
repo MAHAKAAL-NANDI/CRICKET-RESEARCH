@@ -2,6 +2,7 @@
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
 import re
+from urllib.parse import urlparse
 from pathlib import Path
 from xi_validation import validate_official_xi
 
@@ -55,14 +56,22 @@ def validate_player_history_coverage(player):
         if not isinstance(items,list) or len(items)<minimum:
             return False
         urls=set()
+        hosts=set()
+        official_hosts={"cricket.com.au","icc-cricket.com"}
+        independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
         for item in items:
             if not isinstance(item,dict):
                 return False
             url=str(item.get("source_url") or "").strip()
-            if not url.startswith("https://") or not str(item.get("source_name") or "").strip() or not str(item.get("finding") or "").strip():
+            parsed=urlparse(url)
+            host=(parsed.hostname or "").casefold()
+            if parsed.scheme!="https" or not host or not str(item.get("source_name") or "").strip() or not str(item.get("finding") or "").strip():
                 return False
             urls.add(url)
-        return len(urls)>=minimum
+            hosts.add(host[4:] if host.startswith("www.") else host)
+        official=any(host in official_hosts for host in hosts)
+        independent=any(host in independent_hosts for host in hosts)
+        return len(urls)>=minimum and official and independent
 
     if len(records)==10:
         if status != "complete_last_10":
