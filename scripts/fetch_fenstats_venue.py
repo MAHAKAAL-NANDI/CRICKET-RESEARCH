@@ -98,6 +98,23 @@ def innings_within_t20_limit(score):
             return False
     return True
 
+def build_same_ground_by_team(rows, team_names):
+    """Return each finalist's five latest appearances at this venue, with opponents."""
+    result = {}
+    for team_name in team_names:
+        wanted = " ".join(str(team_name or "").casefold().split())
+        appearances = []
+        for record in rows:
+            sides = [ " ".join(part.casefold().split()) for part in re.split(r"\\s+vs\\s+", str(record.get("teams") or ""), flags=re.I) ]
+            if len(sides) != 2 or wanted not in sides:
+                continue
+            opponent = sides[1] if sides[0] == wanted else sides[0]
+            if not opponent or opponent == wanted:
+                continue
+            appearances.append({**record, "team": team_name, "opponent": opponent})
+        result[team_name] = sorted(appearances, key=lambda item: str(item.get("date") or ""), reverse=True)[:5]
+    return result
+
 def apply_filtered_rows(data, venue, fresh_records):
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
     gender=target_gender(data.get("target_match") or {})
@@ -114,9 +131,13 @@ def apply_filtered_rows(data, venue, fresh_records):
     data["venue_last_10_matches"]=ordered
     data["venue_last_10_source"]=f"Filtered exact-ground T20-family records ({gender}); deduplicated by date and innings runs"
     same=data.get("same_ground_last_5") or {}
-    same["matches"]=ordered[:5]
-    same["verified"]=len(same["matches"])==5
-    same["source"]=f"Filtered exact-ground T20-family records ({gender})"
+    target=data.get("target_match") or {}
+    team_names=[target.get("team_1"), target.get("team_2")]
+    by_team=build_same_ground_by_team(sorted(unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True), team_names)
+    same["by_team"]=by_team
+    same.pop("matches", None)
+    same["verified"]=all(len(by_team.get(name) or [])==5 for name in team_names if name)
+    same["source"]=f"Filtered exact-ground T20-family records ({gender}); five latest venue appearances per finalist"
     data["same_ground_last_5"]=same
     return ordered
 
