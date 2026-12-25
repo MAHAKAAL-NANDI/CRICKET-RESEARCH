@@ -293,6 +293,6 @@ jobs:
     with:
       # The builder edits an existing preview only after final XI readiness passes.
       # Do not force an edit of a still-incomplete preview.
-      live_refresh: false
+      live_refresh: true
       slot: ${{ inputs.slot || '1' }}
     secrets: inherit
