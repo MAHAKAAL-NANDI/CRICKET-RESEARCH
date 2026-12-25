@@ -507,7 +507,7 @@ def main():
             return 0
         confirmed[team] = resolved
 
-    data["official_playing_xi"] = {
+    final_xi = {
         "status": "confirmed",
         "target_match_key": key,
         "source": final_url,
@@ -518,8 +518,12 @@ def main():
         "verification_method": "Rendered official board team panels; explicit XI section, exactly 11 names per side, roster-canonical matching and optional candidate cross-check.",
         "verified_at": datetime.now(timezone.utc).isoformat(),
     }
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Official ICC/board page matched all 22 names for this fixture; XI provenance saved.")
+    if not store_if_valid_official_xi(data, final_xi):
+        data["official_playing_xi_candidate"] = final_xi
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("Rendered official-board XI rejected by shared readiness validator; retaining candidate only.")
+        return 0
+    print("Official ICC/board page matched all 22 names and passed shared provenance validation.")
     return 0
 
 if __name__ == "__main__":
