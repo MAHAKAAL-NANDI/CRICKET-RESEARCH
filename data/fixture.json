@@ -1,75 +1,73 @@
 {
   "target_match": {
-    "team_1": "Sydney Sixers",
-    "team_2": "Brisbane Heat",
+    "team_1": "Perth Scorchers",
+    "team_2": "Melbourne Stars",
     "date": "2026-12-26",
-    "time": "12:35 PM IST",
-    "venue": "Sydney Cricket Ground (SCG), Sydney, Australia",
+    "time": "3:45 PM IST",
+    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
     "format": "T20",
-    "competition": "KFC Big Bash League 2026-27 — Match 12",
-    "cricbuzz_match_id": "167511",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/167511/sys-vs-brh-12th-match-big-bash-league-2026-27",
+    "competition": "KFC Big Bash League 2026-27 — Match 13",
+    "cricbuzz_match_id": "167520",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/167520/prs-vs-mls-13th-match-big-bash-league-2026-27",
     "sources": [
-      "https://www.cricket.com.au/matches/CA:40730/sydney-sixers-men-brisbane-heat-men-match-12",
-      "https://www.cricket.com.au/matches/series/CA:4691/kfc-big-bash-league-2026-27",
-      "https://www.cricket.com.au/news/4440305/every-squad-updated-lists-big-bash-2026-27-bbl16-ins-and-outs-player-movement-strikers-heat-hurricanes-renegades-stars-scorchers-sixers-thunder"
+      "https://www.cricket.com.au/matches/CA:40731",
+      "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "https://www.cricbuzz.com/cricket-match-squads/167520/prs-vs-mls-13th-match-big-bash-league-2026-27"
     ]
   },
-  "squad_source": "https://web.cricket-australia.pulselive.com/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+  "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
   "squad_sources": {
-    "Sydney Sixers": "https://web.cricket-australia.pulselive.com/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "Brisbane Heat": "https://web.cricket-australia.pulselive.com/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    "Perth Scorchers": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "Melbourne Stars": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
   },
   "squads": {
-    "Sydney Sixers": [
-      "Jack Edwards",
-      "Sean Abbott",
-      "Jafer Chohan",
-      "Joel Davies",
-      "Ollie Davies",
-      "Ben Dwarshuis",
-      "Chris Jordan",
-      "Hayden Kerr",
-      "Fergus O Neill",
-      "Josh Philippe",
-      "Jake Scott",
-      "Tim Seifert",
-      "Lachy Shaw",
-      "Jordan Silk"
+    "Perth Scorchers": [
+      "Ashton Turner",
+      "Ashton Agar",
+      "Mahli Beardman",
+      "Cooper Connolly",
+      "Zak Crawley",
+      "Joel Curtis",
+      "Aneurin Donald",
+      "Albert Esterhuysen",
+      "Aaron Hardie",
+      "Calvin Harrison",
+      "Will Malajczuk",
+      "Mitch Marsh",
+      "Lance Morris",
+      "Jhye Richardson"
     ],
-    "Brisbane Heat": [
-      "Nathan McSweeney",
-      "Tom Balkin",
-      "Max Bryant",
-      "Tom Curran",
-      "Lachlan Hearne",
-      "Bevon Jacobs",
-      "Spencer Johnson",
-      "Marnus Labuschagne",
-      "Oli Patterson",
-      "Jimmy Peirson",
-      "Tim Robinson",
-      "Gurinder Sandhu",
-      "Hugh Weibgen",
-      "Jack Wildermuth"
+    "Melbourne Stars": [
+      "Peter Siddle",
+      "Finn Allen",
+      "Austin Anlezark",
+      "Hilton Cartwright",
+      "Sam Harper",
+      "Liam Hatcher",
+      "Blake Macdonald",
+      "Glenn Maxwell",
+      "Hamish McKenzie",
+      "Craig Overton",
+      "Jamie Overton",
+      "Tom Rogers",
+      "Matthew Spoors",
+      "Mac Wright"
     ]
   },
   "player_roles": {
-    "Sydney Sixers": {},
-    "Brisbane Heat": {}
+    "Perth Scorchers": {},
+    "Melbourne Stars": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
+    "target_match_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "Sydney Sixers": [],
-      "Brisbane Heat": []
+      "Perth Scorchers": [],
+      "Melbourne Stars": []
     }
-  },
-  "squad_snapshot_as_of": "2026-12-26T12:04:00+05:30",
-  "venue_source_refresh_as_of": "2026-12-25T06:35:22+05:30"
+  }
 }
