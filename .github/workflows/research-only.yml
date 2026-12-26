@@ -175,6 +175,8 @@ jobs:
       - name: Supplement published-squad player histories from Cricket Australia
         # Cricket Australia scorecards are collected for the full published squads
         # before toss; the XI gate applies only to final report delivery.
+        env:
+          CRICKET_AUSTRALIA_MAX_MATCHES: "120"
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/fetch_cricket_australia_histories.py
