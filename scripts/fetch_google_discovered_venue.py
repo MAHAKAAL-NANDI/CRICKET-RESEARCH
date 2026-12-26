@@ -257,6 +257,9 @@ def is_eligible_mens_t20_venue_row(record, venue, target_date):
         return False
     if str(record.get("gender") or "").casefold() != "male":
         return False
+    source = str(record.get("source_url") or record.get("source") or "").casefold()
+    if "fenstats.in" in source and record.get("gender_evidence") != "male":
+        return False
     if not str(record.get("date") or "") or str(record.get("date")) >= target_date:
         return False
     if any(tag in str(record.get("result") or "").casefold()
