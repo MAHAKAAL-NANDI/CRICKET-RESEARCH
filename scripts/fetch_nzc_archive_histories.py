@@ -209,6 +209,7 @@ def parse_scorecard(url, target_date, exact, initials):
             "venue": "", "format": "T20", "gender": "male",
             "source": url, "source_name": SOURCE_LABEL,
             "match_id": "nzc:" + url.rsplit("/", 1)[-1].removesuffix(".html"),
+            "_player_key": norm(name),
             "batting": {"status": "did_not_bat"},
             "bowling": {"status": "did_not_bowl"},
             "sources": [url],
@@ -276,10 +277,12 @@ def main():
     changed = 0
     for player in players:
         name = str(player.get("name") or "")
-        fresh = [record for records in collected.values() for record in records if norm(record.get("player_name") or "") == norm(name)]
-        # Records are keyed to the exact player object during parsing; match by their stable player name.
+        fresh = [record for records in collected.values() for record in records
+                 if record.get("_player_key") == norm(name)]
         if not fresh:
             continue
+        for record in fresh:
+            record.pop("_player_key", None)
         merge(player, fresh)
         player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
         sources = list(player.get("history_sources_checked") or [])
@@ -287,18 +290,6 @@ def main():
             sources.append(SOURCE_LABEL)
         player["history_sources_checked"] = sources
         changed += 1
-    # The parser associates records with player objects; write the gathered records directly.
-    for player in players:
-        name = str(player.get("name") or "")
-        fresh = [record for records in collected.values() for record in records if record.pop("_player_key", "") == norm(name)]
-        if fresh:
-            merge(player, fresh)
-            player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
-            sources = list(player.get("history_sources_checked") or [])
-            if SOURCE_LABEL not in sources:
-                sources.append(SOURCE_LABEL)
-            player["history_sources_checked"] = sources
-            changed += 1
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"NZC archive scorecards parsed: {len(collected)} matches; failures: {failures}; players updated: {changed}.")
     return 0
