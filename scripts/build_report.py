@@ -319,7 +319,10 @@ def main():
     if row > header_row:
         style_range(ws, header_row+1, row, 1, 9)
 
-    ground_stats = data.get("ground_stats") or derive_ground_stats(data.get("venue_last_10_matches") or [])[0] or {}
+    # Derive venue metrics from the same cross-provider pool used to build the
+    # last-ten panel; fall back to retained verified metrics only when the pool
+    # cannot yet produce a profile.
+    ground_stats = derive_ground_stats(venue_rows)[0] or data.get("ground_stats") or {}
     if ground_stats:
         row += 1
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=6)
