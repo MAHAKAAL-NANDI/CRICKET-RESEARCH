@@ -110,6 +110,29 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         self.assertEqual(len(rows_before_2024), 1)
         self.assertEqual(rows_before_2024[0]["date"], "2023-01-07")
 
+    def test_google_redirect_is_unwrapped_and_approved_host_is_kept(self):
+        href = "/url?q=https%3A%2F%2Fwww.espncricinfo.com%2Fcricket%2Frecords%2Fground%2Ftest-ground-123"
+        self.assertEqual(google_venue.clean_google_url(href, {"espncricinfo.com", "www.espncricinfo.com"}),
+                         "https://www.espncricinfo.com/cricket/records/ground/test-ground-123")
+
+    def test_google_result_rejects_unapproved_hosts(self):
+        self.assertEqual(google_venue.clean_google_url("https://example.com/test-ground-123", {"espncricinfo.com"}), "")
+
+    def test_discovery_requires_matching_slug_on_allowlisted_host(self):
+        html = ('<a href="https://www.espncricinfo.com/cricket/records/ground/other-ground-9">Other</a>'
+                '<a href="https://www.espncricinfo.com/cricket/records/ground/test-ground-123">Target</a>')
+        with patch.object(google_venue, "fetch", return_value=html):
+            self.assertEqual(google_venue.discover_source_url("venue query", "test-ground-123",
+                {"espncricinfo.com", "www.espncricinfo.com"}),
+                "https://www.espncricinfo.com/cricket/records/ground/test-ground-123")
+
+    def test_discovery_raises_when_no_slug_match_is_found(self):
+        html = '<a href="https://www.espncricinfo.com/cricket/records/ground/other-ground-9">Other</a>'
+        with patch.object(google_venue, "fetch", return_value=html):
+            with self.assertRaises(RuntimeError):
+                google_venue.discover_source_url("venue query", "test-ground-123",
+                    {"espncricinfo.com", "www.espncricinfo.com"})
+
 
 if __name__ == "__main__":
     unittest.main()
