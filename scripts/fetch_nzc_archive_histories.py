@@ -83,7 +83,7 @@ class ArchiveParser(HTMLParser):
 
 def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with urllib.request.urlopen(request, timeout=15) as response:
         if response.status != 200:
             raise RuntimeError("HTTP " + str(response.status))
         return response.read().decode("utf-8", "replace")
@@ -96,17 +96,24 @@ def seasons(target_date):
 
 def scorecard_urls(target_date):
     urls = set()
-    for season in seasons(target_date):
-        url = f"{BASE}/Events/Super_Smash_{season}.html"
-        try:
-            parser = ArchiveParser()
-            parser.feed(fetch(url))
-        except Exception as exc:
-            print(f"NZC archive season unavailable ({season}): {str(exc)[:120]}")
-            continue
-        for href, _ in parser.links:
-            if "/Scorecards/" in href:
-                urls.add(urljoin(url, href))
+    season_urls = {
+        f"{BASE}/Events/Super_Smash_{season}.html": season
+        for season in seasons(target_date)
+    }
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(fetch, url): (url, season)
+                   for url, season in season_urls.items()}
+        for future in as_completed(futures):
+            url, season = futures[future]
+            try:
+                parser = ArchiveParser()
+                parser.feed(future.result())
+            except Exception as exc:
+                print(f"NZC archive season unavailable ({season}): {str(exc)[:120]}")
+                continue
+            for href, _ in parser.links:
+                if "/Scorecards/" in href:
+                    urls.add(urljoin(url, href))
     return sorted(urls)
 
 
@@ -286,16 +293,15 @@ def discover_player_match_urls(players):
                     continue
                 url = urljoin(f"{BASE}/Players/{letter}.html", href)
                 profiles[id(player)] = (player, url)
-    match_urls = set()
-    for player, profile_url in profiles.values():
-        player["nzc_archive_profile_url"] = profile_url
+
+    def fetch_player_archive(player, profile_url):
         try:
             profile_parser = ArchiveParser()
             profile_parser.feed(fetch(profile_url))
             stats_href = next((href for href, _ in profile_parser.links
                                if "statistics_lists.html" in href), "")
             if not stats_href:
-                continue
+                return player, profile_url, None, None, []
             stats_url = urljoin(profile_url, stats_href)
             stats_parser = ArchiveParser()
             stats_parser.feed(fetch(stats_url))
@@ -303,25 +309,32 @@ def discover_player_match_urls(players):
                              if "Twenty20_Matches.html" in href or
                              ("Twenty20 Matches" in label and "played by" in label)), "")
             if not t20_href:
-                player["nzc_archive_t20_match_list_url"] = None
-                player["nzc_archive_t20_appearances"] = 0
-                continue
+                return player, profile_url, None, 0, []
             t20_url = urljoin(stats_url, t20_href)
-            player["nzc_archive_t20_match_list_url"] = t20_url
             match_parser = ArchiveParser()
             match_parser.feed(fetch(t20_url))
             match_entries = [(href, label) for href, label in match_parser.links
-                             if re.search(r"\b(?:v|vs)\b", label, re.I)]
+                             if re.search(r"\\b(?:v|vs)\\b", label, re.I)]
             scorecard_hrefs = [href for href, _ in match_entries if "/Scorecards/" in href]
             normalized = [urljoin(t20_url, href) for href in scorecard_hrefs]
-            # Archive match lists are chronological; recent entries are at the end.
-            match_urls.update(normalized[-20:])
-            # Count every listed appearance, including external scorecards. If
-            # an external scorecard cannot be fetched, the short-career audit
-            # will correctly remain incomplete instead of undercounting career.
-            player["nzc_archive_t20_appearances"] = len(match_entries)
+            return player, profile_url, t20_url, len(match_entries), normalized[-20:]
         except Exception as exc:
             print(f"NZC player profile unavailable for {player.get('name')}: {str(exc)[:120]}")
+            return player, profile_url, None, None, []
+
+    match_urls = set()
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = [pool.submit(fetch_player_archive, player, profile_url)
+                   for player, profile_url in profiles.values()]
+        for future in as_completed(futures):
+            player, profile_url, t20_url, appearances, scorecards = future.result()
+            player["nzc_archive_profile_url"] = profile_url
+            if appearances is None:
+                continue
+            player["nzc_archive_t20_match_list_url"] = t20_url
+            player["nzc_archive_t20_appearances"] = appearances
+            player["nzc_archive_t20_zero_confirmed"] = appearances == 0
+            match_urls.update(scorecards)
     return match_urls
 
 
