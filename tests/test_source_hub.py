@@ -172,7 +172,7 @@ class CentralSourceHubTests(unittest.TestCase):
     def test_operational_registry_contains_only_providers_with_collectors(self):
         from source_hub import SOURCE_REGISTRY, _infer_provider
         expected = {
-            "cricsheet", "espncricinfo", "cricbuzz", "cricket_australia",
+            "cricsheet", "nzc_archive", "espncricinfo", "cricbuzz", "cricket_australia",
             "bbl", "bpl", "sa20", "bigballsdata",
             "pavilion_t20_max", "official_league_sources", "google_discovered",
             "opencricket", "pcb",
@@ -181,6 +181,8 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(SOURCE_REGISTRY["opencricket"]["integration"], "active_optional")
         self.assertEqual(SOURCE_REGISTRY["official_league_sources"]["record_types"], ["fixture"])
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
+        self.assertEqual(SOURCE_REGISTRY["nzc_archive"]["integration"], "active")
+        self.assertEqual(_infer_provider("https://archive.nzc.nz/Players/J.html"), "nzc_archive")
         for provider in ("bbl", "bpl", "sa20"):
             self.assertEqual(SOURCE_REGISTRY[provider]["integration"], "active_fixture_source")
 
