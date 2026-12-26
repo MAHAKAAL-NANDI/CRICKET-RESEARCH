@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Run bounded section-targeted fallback collection through the canonical Sources Hub.
+"""Run independent report-section collectors against one shared Sources Hub.
 
-The workflow's primary collectors run first. This runner audits their outputs,
-then makes at most two bounded supplement rounds for still-missing sections.
-It never fabricates data or relaxes report/XI/Telegram readiness gates.
+Legacy adapters write to data/research.json, so they are deliberately serialized
+to prevent lost updates. Each section has its own ordered provider list. After
+each provider the canonical hub is rebuilt and that section's contract is
+rechecked. A section stops only when complete or its configured providers are
+exhausted; one failed provider never prevents later providers from running.
 """
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -14,21 +15,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / "output" / "section_research_status.json"
 PYTHON = sys.executable
-MAX_ROUNDS = max(1, min(int(os.getenv("SECTION_RESEARCH_MAX_ROUNDS", "2")), 3))
 
-# These are existing repository collectors, not new/unverified providers.
-# A collector can serve several panels; the hub is rebuilt after each round so
-# records are reusable across section contracts.
-COLLECTORS = {
-    "match_panels": [
-        ("scripts/fetch_cricsheet_histories.py", 900),
+# Each section owns an explicit source-search plan. Providers listed here are
+# existing repository adapters; candidate-only registry entries are not treated
+# as usable until a real adapter is implemented and tested.
+SECTION_ENGINES = {
+    "h2h_last_5": [
+        ("scripts/fetch_h2h_cricsheet.py", 300),
         ("scripts/fetch_opencricket_research.py", 360),
-        ("scripts/fetch_team_last_5_cricsheet.py", 300),
+        ("scripts/fetch_cricsheet_histories.py", 900),
     ],
-    "venue_panels": [
+    "team_form_last_5": [
+        ("scripts/fetch_team_last_5_cricsheet.py", 300),
+        ("scripts/fetch_opencricket_research.py", 360),
+        ("scripts/fetch_cricsheet_histories.py", 900),
+    ],
+    "venue_last_10": [
         ("scripts/fetch_fenstats_venue.py", 300),
         ("scripts/fetch_google_discovered_venue.py", 300),
-        ("scripts/calculate_venue_sample_stats.py", 300),
+        ("scripts/fetch_opencricket_research.py", 360),
+        ("scripts/fetch_cricsheet_histories.py", 900),
+    ],
+    "same_ground_each_team_last_5": [
+        ("scripts/fetch_fenstats_venue.py", 300),
+        ("scripts/fetch_google_discovered_venue.py", 300),
+        ("scripts/fetch_opencricket_research.py", 360),
+        ("scripts/fetch_cricsheet_histories.py", 900),
     ],
     "player_histories": [
         ("scripts/fetch_cricsheet_histories.py", 900),
@@ -39,76 +51,93 @@ COLLECTORS = {
         ("scripts/fetch_pavilion_t20_max_histories.py", 480),
         ("scripts/fetch_bigballsdata_histories.py", 300),
     ],
-    "squads": [("scripts/fetch_match_squads.py", 180)],
-    "official_playing_xi": [("scripts/poll_official_xi.py", 60)],
-}
-
-SECTION_GROUPS = {
-    "h2h_last_5": ("match_panels",),
-    "team_form_last_5": ("match_panels",),
-    "venue_last_10": ("venue_panels", "match_panels"),
-    "same_ground_each_team_last_5": ("venue_panels", "match_panels"),
-    "player_histories": ("player_histories",),
-    "squads": ("squads",),
-    # XI collection is checked once in this bounded fallback run; the dedicated
-    # five-minute watcher is responsible for ongoing polling until declaration.
-    "official_playing_xi": ("official_playing_xi",),
+    "squads": [
+        ("scripts/fetch_match_squads.py", 180),
+    ],
+    "official_playing_xi": [
+        ("scripts/poll_official_xi.py", 60),
+    ],
 }
 
 def run(command, timeout):
-    print(f"\n[section-research] Running {command}", flush=True)
+    """Run one adapter; failures are isolated so fallback sources still run."""
+    print(f"\\n[data-room] Running {command}", flush=True)
     try:
         result = subprocess.run([PYTHON, command], cwd=ROOT, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
-        print(f"::warning::Section fallback collector timed out: {command}", flush=True)
+        print(f"::warning::DATA ROOM source timed out: {command}", flush=True)
         return False
     if result.returncode:
-        print(f"::warning::Section fallback collector failed ({result.returncode}): {command}", flush=True)
+        print(f"::warning::DATA ROOM source failed ({result.returncode}): {command}", flush=True)
         return False
     return True
 
-def load_status():
+def rebuild_hub_and_status():
+    # Hub construction and contract audit are mandatory orchestration steps.
+    # If either fails, stop rather than treating stale hub data as current.
+    subprocess.run([PYTHON, "scripts/source_hub.py"], cwd=ROOT, timeout=180, check=True)
+    subprocess.run([PYTHON, "scripts/section_research_engines.py"], cwd=ROOT, timeout=120, check=True)
     if not STATUS.exists():
         raise RuntimeError(f"Section audit did not produce {STATUS}")
     return json.loads(STATUS.read_text(encoding="utf-8"))
 
 def main():
-    run("scripts/source_hub.py", 180)
-    run("scripts/section_research_engines.py", 120)
-    status = load_status()
-    executed = set()
-    for round_number in range(1, MAX_ROUNDS + 1):
-        missing = [row["section"] for row in status.get("sections", [])
-                   if not row.get("complete")]
-        if not missing:
-            print(f"[section-research] All audit contracts complete after round {round_number - 1}.")
-            return 0
-        groups = []
-        for section in missing:
-            for group in SECTION_GROUPS.get(section, ()):
-                if group not in groups:
-                    groups.append(group)
-        # Do not endlessly rerun expensive collectors in the same job. Each
-        # collector is attempted at most once here; primary workflow already ran.
-        todo = [(path, timeout) for group in groups for path, timeout in COLLECTORS[group]
-                if path not in executed]
-        if not todo:
-            break
-        print(f"[section-research] fallback round {round_number}; incomplete sections: {', '.join(missing)}", flush=True)
-        for path, timeout in todo:
-            executed.add(path)
-            run(path, timeout)
-        run("scripts/source_hub.py", 180)
-        run("scripts/section_research_engines.py", 120)
-        status = load_status()
-    missing = [row["section"] for row in status.get("sections", []) if not row.get("complete")]
-    if missing:
-        print("::warning::Section data remains incomplete after bounded fallback: " + ", ".join(missing), flush=True)
-        print("[section-research] Strict report readiness and Telegram gates remain in force.", flush=True)
+    # Build from existing shared data before searching, so prior collectors'
+    # verified records can satisfy a section without unnecessary refetching.
+    status = rebuild_hub_and_status()
+    attempted = set()
+    failures = []
+
+    for section, providers in SECTION_ENGINES.items():
+        row = next((item for item in status.get("sections", [])
+                    if item.get("section") == section), None)
+        if row is None:
+            raise RuntimeError(f"No completeness contract registered for section: {section}")
+        if row.get("complete"):
+            print(f"[data-room] {section}: already complete; no collection needed.")
+            continue
+
+        print(f"[data-room] {section}: incomplete; trying {len(providers)} configured sources.", flush=True)
+        for command, timeout in providers:
+            # A shared legacy adapter writes to the common research store. Run it
+            # once per workflow to avoid duplicate work and concurrent file writes.
+            if command in attempted:
+                status = rebuild_hub_and_status()
+                row = next(item for item in status["sections"] if item["section"] == section)
+                if row.get("complete"):
+                    break
+                continue
+
+            attempted.add(command)
+            if not run(command, timeout):
+                failures.append((section, command))
+            status = rebuild_hub_and_status()
+            row = next(item for item in status["sections"] if item["section"] == section)
+            if row.get("complete"):
+                print(f"[data-room] {section}: complete after {command}.")
+                break
+        else:
+            print(f"::warning::DATA ROOM exhausted configured sources for {section}; section remains incomplete.", flush=True)
+
+    # Final status is always rebuilt from the canonical store, never inferred
+    # from adapter exit codes. This is the only completion signal.
+    status = rebuild_hub_and_status()
+    incomplete = [item["section"] for item in status.get("sections", [])
+                  if not item.get("complete")]
+    print("\\n=== DATA ROOM COLLECTION SUMMARY ===")
+    print(f"Sections: {len(status.get('sections', []))}; incomplete: {len(incomplete)}; adapter failures: {len(failures)}")
+    for section in incomplete:
+        print(f"- INCOMPLETE: {section}")
+    for section, command in failures:
+        print(f"- SOURCE FAILURE: {section} / {command}")
+    if status.get("complete") and not failures:
+        print("[data-room] All registered section contracts are complete.")
+    elif status.get("complete"):
+        print("[data-room] All contracts are complete; one or more sources failed but alternatives supplied the required data.")
     else:
-        print("[section-research] All section audit contracts complete.", flush=True)
-    # Incomplete factual data should be represented as an explicit audit outcome,
-    # not a workflow crash; the downstream readiness validators decide delivery.
+        print("[data-room] NOT COMPLETE. Downstream readiness validation must block final report delivery.")
+    # Keep factual incompleteness as an explicit state. Strict downstream report
+    # readiness remains responsible for blocking final report/Telegram delivery.
     return 0
 
 if __name__ == "__main__":
