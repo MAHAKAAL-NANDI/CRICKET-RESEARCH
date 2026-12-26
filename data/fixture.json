@@ -1,87 +1,95 @@
 {
   "target_match": {
-    "team_1": "Otago Volts",
-    "team_2": "Canterbury Kings",
+    "team_1": "Auckland Aces",
+    "team_2": "Northern Brave",
     "date": "2026-12-27",
-    "time": "8:50 AM IST",
-    "venue": "Molyneux Park, Alexandra, New Zealand",
+    "time": "8:45 AM IST",
+    "local_date": "2026-12-27",
+    "local_time": "4:15 PM",
+    "timezone": "Pacific/Auckland",
+    "timezone_abbreviation": "NZDT",
+    "utc_start": "2026-12-27T03:15:00Z",
+    "venue": "Kennards Hire Community Oval, Auckland, New Zealand",
     "format": "T20",
-    "competition": "Super Smash 2026-27 — Match 3",
+    "competition": "Super Smash 2026-27 — Round 1",
+    "cricbuzz_match_id": "175851",
     "bcci_match_id": "",
     "sources": [
-      "https://www.nzc.nz/media/yt4j0svq/a3-schedule.pdf",
-      "https://cricketerstales.com/super-smash-2026-27-schedule-squads/",
-      "https://www.canterburycricket.org.nz/teams/canterbury-kings/"
+      "https://www.nzc.nz/media/mqwiekrf/a3-schedule.pdf",
+      "https://www.aucklandcricket.co.nz/newsarticle/173389?newsfeedId=1784814",
+      "https://www.statz.ai/cricket/news/super-smash-2026-27-squads-team-players"
     ]
   },
-  "squad_source": "https://cricketerstales.com/super-smash-2026-27-schedule-squads/",
+  "squad_source": "https://www.statz.ai/cricket/news/super-smash-2026-27-squads-team-players",
   "squad_sources": {
-    "Otago Volts": "https://cricketerstales.com/super-smash-2026-27-schedule-squads/",
-    "Canterbury Kings": "https://cricketerstales.com/super-smash-2026-27-schedule-squads/"
+    "Auckland Aces": "https://www.statz.ai/cricket/news/super-smash-2026-27-squads-team-players",
+    "Northern Brave": "https://www.statz.ai/cricket/news/super-smash-2026-27-squads-team-players"
   },
   "squads": {
-    "Otago Volts": [
-      "Matt Bacon",
-      "Jack Boyle",
-      "Max Chu",
-      "Mason Clarke",
-      "Jacob Cumming",
-      "Zac Cumming",
-      "Danru Ferns",
-      "Luke Georgeson",
-      "Toby Hart",
-      "Troy Johnson",
-      "Tom Jones",
-      "Ben Lockrose",
-      "Jarrod McKay",
-      "Thomas O’Connor",
-      "Thorn Parkes",
-      "Jamal Todd",
-      "Jacob Duffy",
-      "Glenn Phillips"
+    "Auckland Aces": [
+      "Adithya Ashok",
+      "Angus Olliver",
+      "Benjamin Lister",
+      "Bevon Jacobs",
+      "Cam Fletcher",
+      "Dale Phillips",
+      "Harry Cullen-Hieatt",
+      "Jack Wright",
+      "James Neesham",
+      "Jaskaran Sandhu",
+      "Jock McKenzie",
+      "Jordan Sussex",
+      "Lachlan Stackpole",
+      "Luke Watson",
+      "Mark Chapman",
+      "Max O'Dowd",
+      "Rohit Kumar Gulati",
+      "Ryan Harrison",
+      "Samrath Singh",
+      "Sean Solia",
+      "Siddhesh Dixit",
+      "Simon Keene"
     ],
-    "Canterbury Kings": [
-      "Chad Bowes",
-      "Matt Boyle",
-      "Leo Carter",
-      "Sean Davey",
-      "Jesse Frew",
-      "Lachie Harper",
-      "Scott Janett",
-      "Raunaq Kapur",
-      "Rhys Mariu",
-      "Cole McConchie",
-      "Gus McKenzie",
-      "Cam Paul",
-      "Michael Rae",
-      "Matt Rowe",
-      "Fraser Sheat",
-      "Ish Sodhi",
-      "Zak Foulkes",
-      "Mitch Hay",
-      "Matt Henry",
-      "Kyle Jamieson",
-      "Tom Latham",
-      "Daryl Mitchell",
-      "Henry Nicholls",
-      "Will O’Rourke"
+    "Northern Brave": [
+      "Aryan Mann",
+      "Ben Pomare",
+      "Brett Hampton",
+      "Cooper Rowell",
+      "Flynn Morey",
+      "Henry Cooper",
+      "James Naylor",
+      "Joe Carter",
+      "Josh Brown",
+      "Katene Clarke",
+      "Kristian Clarke",
+      "Matthew Fisher",
+      "Michael Sclanders",
+      "Mitchell Santner",
+      "Nick Kelly",
+      "Robert O'Donnell",
+      "Sandeep Patel",
+      "Scott Kuggeleijn",
+      "Snehith Reddy Devireddy",
+      "Tim Pringle",
+      "Xavier Bell",
+      "Zak Gibson"
     ]
   },
   "player_roles": {
-    "Otago Volts": {},
-    "Canterbury Kings": {}
+    "Auckland Aces": {},
+    "Northern Brave": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "Otago Volts|Canterbury Kings|2026-12-27",
+    "target_match_key": "Auckland Aces|Northern Brave|2026-12-27",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "Otago Volts": [],
-      "Canterbury Kings": []
+      "Auckland Aces": [],
+      "Northern Brave": []
     }
   },
-  "research_workflow_refresh": "2026-12-26T20:00:00+05:30"
+  "research_workflow_refresh": "2026-12-27T00:00:00+05:30"
 }
