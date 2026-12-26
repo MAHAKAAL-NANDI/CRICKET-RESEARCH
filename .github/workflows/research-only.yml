@@ -37,7 +37,9 @@ on:
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_nzc_archive_histories.py
+      - scripts/mark_nzc_archive_career_coverage.py
       - tests/test_nzc_archive_histories.py
+      - tests/test_mark_nzc_archive_career_coverage.py
       - scripts/fetch_cricket_australia_histories.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_opencricket_profiles.py
