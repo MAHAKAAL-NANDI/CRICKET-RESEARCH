@@ -99,11 +99,26 @@ def aggregate_player(player, target_date):
         merged[key] = merge_appearance(merged[key], row) if key in merged else dict(row)
     ordered = sorted(merged.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:10]
     player["recent_matches"] = ordered
+    career = player.get("history_career_coverage") or {}
+    try:
+        career_total = int(career.get("career_t20_appearances"))
+        record_total = int(career.get("verified_match_records"))
+    except (TypeError, ValueError):
+        career_total = record_total = -1
+    complete_short = (
+        player.get("history_status") in {"complete_career_under_10", "no_prior_appearances_confirmed"}
+        and career.get("coverage_complete") is True
+        and career_total == len(ordered)
+        and record_total == len(ordered)
+        and isinstance(career.get("evidence"), list)
+        and len(career.get("evidence")) >= 2
+    )
     player["history_aggregation"] = {
         "eligible_unique_appearances": len(merged),
         "retained_latest_appearances": len(ordered),
         "required_appearances": 10,
         "complete_last_10": len(ordered) >= 10,
+        "complete_short_career": complete_short,
         "providers": sorted({url.split("/")[2].casefold() for row in ordered for url in source_urls(row)}),
         "aggregated_at": datetime.now(timezone.utc).isoformat(),
     }
@@ -111,7 +126,7 @@ def aggregate_player(player, target_date):
         player["history_verified_records"] = 10
         player["history_required_records"] = 10
         player["history_status"] = "complete_last_10"
-    elif player.get("history_status") != "complete_career_under_10":
+    elif not complete_short:
         player["history_verified_records"] = len(ordered)
         player["history_required_records"] = 10
         player["history_status"] = "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
@@ -130,6 +145,7 @@ def main():
         "target_match": target,
         "published_squad_players": 0,
         "players_with_10": 0,
+        "players_complete_short_career": 0,
         "players_incomplete": [],
         "players": {},
         "aggregated_at": datetime.now(timezone.utc).isoformat(),
@@ -145,6 +161,8 @@ def main():
             summary["players"][team_name + " :: " + name] = coverage
             if coverage["complete_last_10"]:
                 summary["players_with_10"] += 1
+            elif coverage.get("complete_short_career"):
+                summary["players_complete_short_career"] += 1
             else:
                 summary["players_incomplete"].append({
                     "team": team_name, "player": name,
@@ -155,6 +173,7 @@ def main():
         "aggregated_at": summary["aggregated_at"],
         "published_squad_players": summary["published_squad_players"],
         "players_with_10": summary["players_with_10"],
+        "players_complete_short_career": summary["players_complete_short_career"],
         "players_incomplete": summary["players_incomplete"],
         "status": "complete" if not summary["players_incomplete"] else "incomplete",
     }
