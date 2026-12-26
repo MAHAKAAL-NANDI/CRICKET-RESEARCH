@@ -42,6 +42,11 @@ SECTION_ENGINES = {
         ("scripts/fetch_opencricket_research.py", 360),
         ("scripts/fetch_cricsheet_histories.py", 900),
     ],
+    # Fetch the complete published squads before player histories so every
+    # listed squad member is included in the history coverage audit.
+    "squads": [
+        ("scripts/fetch_match_squads.py", 180),
+    ],
     "player_histories": [
         ("scripts/fetch_cricsheet_histories.py", 900),
         ("scripts/fetch_cricbuzz_player_histories.py", 180),
@@ -50,12 +55,6 @@ SECTION_ENGINES = {
         ("scripts/fetch_pcb_top_end_histories.py", 300),
         ("scripts/fetch_pavilion_t20_max_histories.py", 480),
         ("scripts/fetch_bigballsdata_histories.py", 300),
-    ],
-    "squads": [
-        ("scripts/fetch_match_squads.py", 180),
-    ],
-    "official_playing_xi": [
-        ("scripts/poll_official_xi.py", 60),
     ],
 }
 
