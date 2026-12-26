@@ -7,6 +7,7 @@ on:
       - main
       - feat/central-source-hub
       - implement-section-engines
+      - google-only-search-hardening
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
