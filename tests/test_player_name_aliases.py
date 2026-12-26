@@ -19,6 +19,8 @@ class TomRogersAliasTests(unittest.TestCase):
     def test_icc_player_names_match_published_squad_spellings(self):
         self.assertEqual(canonical_player_name("Shahbaz Ahamad"), canonical_player_name("Shahbaz Ahmed"))
         self.assertEqual(canonical_player_name("Tharindu Ratnayake"), canonical_player_name("Tharindu Rathnayake"))
+        self.assertEqual(canonical_player_name("Lachy Shaw"), canonical_player_name("Lachlan Shaw"))
+        self.assertEqual(canonical_player_name("Oli Patterson"), canonical_player_name("Oliver Patterson"))
 
     def test_playing_xi_keeps_squad_display_name(self):
         first = ["Tom Rogers"] + [f"A{i}" for i in range(10)]
