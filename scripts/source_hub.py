@@ -261,8 +261,12 @@ def build_hub(data):
                     "history_career_coverage": player.get("history_career_coverage") or {},
                     "history_checked_at": player.get("history_checked_at"),
                     "history_sources_checked": player.get("history_sources_checked") or [],
-                    "source_url": (player.get("opencricket_profile") or {}).get("source_url"),
-                    "sources": (player.get("opencricket_profile") or {}).get("sources") or [],
+                    "nzc_archive_profile_url": player.get("nzc_archive_profile_url"),
+                    "nzc_archive_t20_match_list_url": player.get("nzc_archive_t20_match_list_url"),
+                    "nzc_archive_t20_appearances": player.get("nzc_archive_t20_appearances"),
+                    "nzc_archive_t20_zero_confirmed": player.get("nzc_archive_t20_zero_confirmed"),
+                    "source_url": (player.get("opencricket_profile") or {}).get("source_url") or player.get("nzc_archive_profile_url"),
+                    "sources": ((player.get("opencricket_profile") or {}).get("sources") or []) + ([{"provider": "nzc_archive", "url": player.get("nzc_archive_profile_url")}] if player.get("nzc_archive_profile_url") else []),
                 }, "player_profiles", player_name)
 
     published = data.get("published_squads") or {}
