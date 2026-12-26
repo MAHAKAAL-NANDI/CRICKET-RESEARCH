@@ -180,6 +180,10 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(SOURCE_REGISTRY["opencricket"]["integration"], "active_optional")
         self.assertEqual(SOURCE_REGISTRY["acs_online_records"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
+        self.assertEqual(SOURCE_REGISTRY["official_league_sources"]["record_types"], ["fixture"])
+        self.assertEqual(SOURCE_REGISTRY["tigzig"]["integration"], "excluded")
+        for league in ("bbl", "bpl", "sa20"):
+            self.assertEqual(SOURCE_REGISTRY[league]["record_types"], ["fixture"])
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
         self.assertEqual(_infer_provider("https://www.cricmetric.com/player-stats/"), "cricmetric")
         self.assertEqual(_infer_provider("https://www.cricket.com/"), "cricket_com")
@@ -354,7 +358,8 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertTrue(all(row["verification_status"] == "official_page_structured_event"
                             for row in data["official_league_records"]))
         hub = build_hub(data)
-        self.assertEqual(len(query_hub(hub, record_types=["match"], providers=["bbl"])), 1)
+        self.assertEqual(len(query_hub(hub, record_types=["fixture"], providers=["bbl"])), 1)
+        self.assertEqual(query_hub(hub, record_types=["match"], providers=["bbl"]), [])
 
     def test_official_league_collector_does_not_invent_match_without_structured_data(self):
         class EmptyPage:
@@ -433,7 +438,7 @@ if __name__ == "__main__":
 
 class OfficialLeagueFailureRetentionTests(unittest.TestCase):
     def test_all_official_endpoint_failures_retain_previous_records(self):
-        previous = [{"record_type": "match", "teams": "A vs B", "date": "2026-12-24",
+        previous = [{"record_type": "fixture", "teams": "A vs B", "date": "2026-12-24",
                      "source": "https://www.bigbash.com.au/matches/1"}]
         data = {"target_match": {"team_1": "A", "team_2": "B"},
                 "official_league_records": previous}
