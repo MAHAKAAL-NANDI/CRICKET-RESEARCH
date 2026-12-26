@@ -25,6 +25,7 @@ HUB_VERSION = 2
 # from externally supplied URLs is still classified correctly.
 SOURCE_REGISTRY = {
     "cricsheet": {"url": "https://cricsheet.org/", "record_types": ["match", "player_appearance"], "integration": "active"},
+    "nzc_archive": {"url": "https://archive.nzc.nz/", "record_types": ["match", "player_appearance", "player_profile"], "integration": "active"},
     "espncricinfo": {"url": "https://www.espncricinfo.com/", "record_types": ["match", "player_appearance", "player_profile"], "integration": "active"},
     "cricbuzz": {"url": "https://www.cricbuzz.com/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
     "cricket_australia": {"url": "https://www.cricket.com.au/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
@@ -43,6 +44,7 @@ SOURCE_REGISTRY = {
 # Missing/failed providers are non-fatal: other adapters continue and readiness gates
 # decide whether the combined evidence is sufficient for a report.
 SOURCE_ADAPTERS = (
+    {"provider": "nzc_archive", "command": "fetch_nzc_archive_histories.py", "timeout": 600},
     {"provider": "cricsheet", "command": "fetch_cricsheet_histories.py", "timeout": 240, "env": {"FORCE_HISTORY_REFRESH": "1"}},
     {"provider": "cricbuzz", "command": "fetch_cricbuzz_player_histories.py", "timeout": 120},
     {"provider": "espncricinfo", "command": "fetch_espn_player_histories.py", "timeout": 240},
