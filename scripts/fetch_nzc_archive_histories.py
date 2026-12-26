@@ -132,13 +132,17 @@ def build_name_index(players):
         if not key:
             continue
         exact.setdefault(key, []).append(player)
-        initial, surname = initials_surname(name)
-        if initial and surname:
-            alias = initial + surname
-            if alias in initials and initials[alias] is not player:
-                collisions.add(alias)
-            else:
-                initials[alias] = player
+        aliases = [name]
+        if key == "gusmckenzie":
+            aliases.append("Angus McKenzie")
+        for alias_name in aliases:
+            initial, surname = initials_surname(alias_name)
+            if initial and surname:
+                alias = initial + surname
+                if alias in initials and initials[alias] is not player:
+                    collisions.add(alias)
+                else:
+                    initials[alias] = player
     initials = {key: player for key, player in initials.items() if key not in collisions}
     return {key: rows[0] for key, rows in exact.items() if len(rows) == 1}, initials
 
@@ -265,6 +269,7 @@ def discover_player_match_urls(players):
     beyond Super Smash to every NZC-archived men's T20 appearance for the player.
     """
     profiles = {}
+    exact, initials = build_name_index(players)
     with ThreadPoolExecutor(max_workers=12) as pool:
         futures = {pool.submit(fetch, f"{BASE}/Players/{letter}.html"): letter
                    for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}
@@ -278,7 +283,7 @@ def discover_player_match_urls(players):
             for href, label in parser.links:
                 if "/Players/" not in href or "statistics_lists" in href or href.endswith(".html") is False:
                     continue
-                player = resolve_player(label, *build_name_index(players))
+                player = resolve_player(label, exact, initials)
                 if player is None:
                     continue
                 url = href if href.startswith("http") else BASE + (href if href.startswith("/") else "/" + href)
