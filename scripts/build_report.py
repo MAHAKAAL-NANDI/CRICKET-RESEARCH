@@ -181,7 +181,7 @@ def main():
             team["players"] = [p for p in team.get("players", [])
                                if normalize_player_name(p.get("name")) in xi_names.get(team_name, set())]
     else:
-        print("Official XI is not verified for both teams; retaining complete published squads and displaying their verified player histories.")
+        print("Published squad list retained; filter to the verified XI automatically when available.")
 
     team_names = [clean(t.get("name")) or f"Team {i+1}" for i, t in enumerate(teams)]
     while len(teams) < 2:
