@@ -70,6 +70,8 @@ class H2HCollectorTests(unittest.TestCase):
     def test_domestic_franchise_names_match_cricsheet_short_names(self):
         payload = sample_match("2026-01-01")
         payload["info"]["teams"] = ["Otago", "Canterbury"]
+        payload["innings"][0]["team"] = "Otago"
+        payload["innings"][1]["team"] = "Canterbury"
         payload["info"]["outcome"] = {"winner": "Otago", "by": {"runs": 5}}
         data = {"target_match": {
             "team_1": "Otago Volts", "team_2": "Canterbury Kings",
