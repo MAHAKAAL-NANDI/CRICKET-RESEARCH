@@ -68,14 +68,17 @@ class MatchSlotTests(unittest.TestCase):
         self.assertEqual(self.published("data/research.json"), {})
 
     def test_opencricket_profile_quota_is_capped_across_workflows(self):
-        for relative in (
-            ".github/workflows/build-report.yml",
-            ".github/workflows/research-only.yml",
-        ):
-            workflow = (ROOT / relative).read_text(encoding="utf-8")
-            values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
-            self.assertTrue(values, relative + " must configure the OpenCricket player cap")
-            self.assertTrue(all(value <= 5 for value in values), relative + " exceeds the Starter API budget")
+        # build-report delegates to the central registry; research-only retains
+        # its explicit collector steps for its independent workflow path.
+        registry = (ROOT / "scripts/source_hub.py").read_text(encoding="utf-8")
+        adapter = registry.split('"command": "fetch_opencricket_profiles.py"', 1)[1].split("}", 1)[0]
+        match = re.search(r'"OPENCRICKET_MAX_PLAYERS":\s*"?(\d+)"?', adapter)
+        self.assertIsNotNone(match, "central OpenCricket adapter must configure the player cap")
+        self.assertLessEqual(int(match.group(1)), 5)
+        workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
+        values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
+        self.assertTrue(values, "research-only workflow must configure the OpenCricket player cap")
+        self.assertTrue(all(value <= 5 for value in values), "research-only workflow exceeds the Starter API budget")
         profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
         self.assertIn('OPENCRICKET_MAX_PLAYERS", "5"', profiles)
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
