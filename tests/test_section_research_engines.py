@@ -31,7 +31,7 @@ class SectionResearchAuditTests(unittest.TestCase):
                 records.append(self.source_row("match", f"{team}-{index}", {
                     "date": f"2026-12-{index + 1:02d}", "teams": f"{team} vs {other}",
                     "score": "150/5 vs 145/8", "result": f"{team} won by 5 runs",
-                    "venue": "Ground X",
+                    "venue": "Ground X", "format": "T20", "gender": "male",
                 }, ["same_ground_last_5"]))
         status = build_status({"records": records}, {"target_match": self.target()})
         same_ground = next(row for row in status["sections"]
