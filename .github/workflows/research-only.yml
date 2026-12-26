@@ -20,6 +20,9 @@ on:
       - tests/test_cricket_australia_xi.py
       - tests/test_research_dedup.py
       - tests/test_source_hub.py
+      - scripts/section_research_engines.py
+      - scripts/run_section_research.py
+      - tests/test_section_research_engines.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
