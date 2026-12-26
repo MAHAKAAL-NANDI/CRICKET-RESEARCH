@@ -302,23 +302,59 @@ def main():
                     and "t20" in fmt.casefold() and f.get("isWomensMatch") is not True):
                 fixtures[fid]=f
     if not fixtures: raise SystemExit("No completed men's Big Bash scorecards before target date.")
-    found={k:[] for k in wanted}; failures=[]
+    # Scan newest scorecards first in small concurrent batches. Stop as soon as
+    # every squad member has ten independently sourced T20 appearances (or an
+    # already-audited short/zero-career conclusion). The old implementation
+    # submitted every historical fixture at once, causing avoidable long runs.
+    def history_satisfied(player):
+        if player.get("history_status") == "complete_career_under_10":
+            coverage=player.get("history_career_coverage") or {}
+            if coverage.get("coverage_complete") is True:
+                return True
+        if player.get("history_status") == "no_prior_appearances_confirmed":
+            if player.get("history_no_appearances_evidence"):
+                return True
+        verified=0
+        for row in (player.get("recent_matches") or [])[:10]:
+            sources=list(row.get("sources") or [])
+            if row.get("source"): sources.append(row.get("source"))
+            if (row.get("match_id") and any(str(src).startswith("https://") for src in sources)
+                    and isinstance(row.get("batting"),dict) and row.get("batting")
+                    and isinstance(row.get("bowling"),dict) and row.get("bowling")):
+                verified += 1
+        return verified >= 10
+
+    fixtures_ordered=sorted(
+        fixtures.values(),
+        key=lambda f: (date_of(f), str(f.get("id") or "")),
+        reverse=True,
+    )
+    failures=[]; fixtures_checked=0
     def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs={pool.submit(fetch,f):f for f in fixtures.values()}
-        for future in as_completed(jobs):
-            try:
-                f,card=future.result()
-                for k,row in parse(f,card,wanted,target_date).items(): found[k].append(row)
-            except Exception as exc: failures.append(str(jobs[future].get("id"))+": "+str(exc)[:150])
+    for offset in range(0,len(fixtures_ordered),4):
+        batch=fixtures_ordered[offset:offset+4]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            jobs={pool.submit(fetch,f):f for f in batch}
+            for future in as_completed(jobs):
+                fixture=jobs[future]
+                try:
+                    f,card=future.result()
+                    fixtures_checked += 1
+                    for k,row in parse(f,card,wanted,target_date).items():
+                        merge(players[k],[row])
+                except Exception as exc:
+                    fixtures_checked += 1
+                    failures.append(str(fixture.get("id"))+": "+str(exc)[:150])
+        if all(history_satisfied(player) for player in players.values()):
+            print("Stopped Cricket Australia scan early: all published-squad player histories meet their verified coverage target.")
+            break
     counts={}
     for k,p in players.items():
-        merge(p,sorted(found[k],key=lambda r:r.get("date") or "",reverse=True))
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
     checked=datetime.now(timezone.utc).isoformat()
     data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=2; data["cricket_australia_player_history_target_key"]=target_key
     annotate_coverage(data,checked)
-    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"competition_catalogue_source":catalogue_url,"competition_names":competition_ids,"competition_metadata":discovered,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_checked":len(fixtures),"scorecards_failed":len(failures),"provider_version":2}
+    data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"competition_catalogue_source":catalogue_url,"competition_names":competition_ids,"competition_metadata":discovered,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_available":len(fixtures),"fixtures_checked":fixtures_checked,"scorecards_failed":len(failures),"provider_version":2}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     for n,count in counts.items(): print(str(n)+": "+str(count)+" Cricket Australia records in retained history.")
     print("Cricket Australia scorecards checked: "+str(len(fixtures))+"; failures: "+str(len(failures))+".")
