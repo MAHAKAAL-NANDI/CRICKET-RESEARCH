@@ -47,12 +47,21 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("no verified player-history records", reason)
 
-    def test_rejects_empty_history_even_with_no_appearances_source_evidence(self):
+    def test_accepts_empty_history_with_verified_nzc_and_cricsheet_evidence(self):
         player=self.player(0,"no_prior_appearances_confirmed")
-        player["history_no_appearances_evidence"]=[{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board profile","finding":"No T20 appearances listed"},{"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}]
+        player["history_career_coverage"]={
+            "career_t20_appearances":0,"verified_match_records":0,"coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://archive.nzc.nz/Players/2335/2335044/2335044.html",
+                 "source_name":"NZC official player career archive",
+                 "finding":"Official NZC career profile has no Twenty20 career or T20 match list."},
+                {"source_url":"https://cricsheet.org/downloads/all_json.zip",
+                 "source_name":"Cricsheet men's T20 archive",
+                 "finding":"Independent men's T20 archive checked; no appearance found for the exact player identity."},
+            ],
+        }
         ok, reason=validate_player_history_coverage(player)
-        self.assertFalse(ok)
-        self.assertIn("no verified player-history records", reason)
+        self.assertTrue(ok, reason)
 
     def test_rejects_no_prior_appearances_without_source_evidence(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_prior_appearances_confirmed"))
