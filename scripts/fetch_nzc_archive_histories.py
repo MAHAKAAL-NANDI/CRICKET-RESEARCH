@@ -385,7 +385,7 @@ def main():
         print("NZC archive histories skipped: unsupported target fixture.")
         return 0
     players = [player for team in data.get("teams") or [] for player in team.get("players") or []]
-    exact, initials = build_name_index(players)
+    exact, initials, surnames = build_name_index(players)
     urls = scorecard_urls(target_date)
     profile_urls = discover_player_match_urls(players)
     urls = sorted(set(urls) | profile_urls)
@@ -393,7 +393,7 @@ def main():
     collected = {}
     failures = 0
     with ThreadPoolExecutor(max_workers=12) as pool:
-        futures = {pool.submit(parse_scorecard, url, target_date, exact, initials): url for url in urls}
+        futures = {pool.submit(parse_scorecard, url, target_date, exact, initials, surnames): url for url in urls}
         for future in as_completed(futures):
             try:
                 for record in future.result():
