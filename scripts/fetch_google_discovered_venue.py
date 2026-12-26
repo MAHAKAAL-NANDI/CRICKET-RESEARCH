@@ -21,6 +21,33 @@ ALLOWED_HOSTS = {"primecaptain.com", "www.primecaptain.com", "cricinfo.com", "ww
 
 # Stable, directly verified PrimeCaptain pages for grounds where search-engine
 # discovery is unreliable. Keep the source pages explicit and format-specific.
+# Directly verified New Zealand Cricket archive scorecard omitted by the
+# Cricsheet ground collector. It is a completed men's domestic T20 at the
+# exact target ground and is eligible when it falls inside the latest-ten window.
+KNOWN_ARCHIVE_SCORECARDS = {
+    "molyneux park": [
+        {
+            "date": "2019-12-30",
+            "teams": "Otago vs Canterbury",
+            "score": "190/5 (20.0) vs 139/10 (18.5)",
+            "result": "Otago won by 51 runs",
+            "format": "T20",
+            "gender": "male",
+            "competition": "Dream11 Super Smash 2019/20",
+            "venue": "Molyneux Park, Alexandra, New Zealand",
+            "source": "https://archive.nzc.nz/Scorecards/1117/1117275.html",
+            "source_url": "https://archive.nzc.nz/Scorecards/1117/1117275.html",
+            "match_id": "nzc:tt8605",
+        },
+    ],
+}
+
+
+def known_archive_scorecards(venue):
+    base = str(venue or "").split(",")[0].strip().casefold()
+    return [dict(row) for row in KNOWN_ARCHIVE_SCORECARDS.get(base, [])]
+
+
 KNOWN_VENUE_RECORD_PAGES = {
     "ind-barabati-stadium-cuttack": {
         "ODI": (
@@ -310,7 +337,9 @@ def main():
     if not venue or not target_date or not slug:
         raise SystemExit("Google-discovered venue source: target venue/date missing.")
 
-    fresh = []
+    fresh = known_archive_scorecards(venue)
+    if fresh:
+        print(f"New Zealand Cricket archive supplied {len(fresh)} verified exact-ground scorecard(s).")
     failures = []
     # Only men's T20-family scorecards belong in the venue panel.
     # ODI and Test records are never fallback samples for a T20 fixture.
