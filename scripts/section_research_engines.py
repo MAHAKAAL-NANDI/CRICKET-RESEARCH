@@ -157,7 +157,7 @@ def build_status(hub, fixture):
                               and (row.get("data") or {}).get("opponent")
                               and re.match(r"^\s*\d+", str((row.get("data") or {}).get("score") or ""))
                               and re.match(r"^\s*\d+", str((row.get("data") or {}).get("opponent_score") or ""))
-                              and _norm((row.get("data") or {}).get("result"))})
+                              and _norm((row.get("data") or {}).get("result")) not in {"scheduled", "upcoming", "fixture", "not started", "yet to begin", "live", "in progress", "—", "-"})
                    for team in teams}
     form_section = next(item for item in sections if item["section"] == "team_form_last_5")
     form_section["records_by_team"] = form_counts
@@ -181,7 +181,7 @@ def build_status(hub, fixture):
 
     squad_section = next(item for item in sections if item["section"] == "squads")
     squad_section["teams_found"] = {team: len(squads.get(_norm(team), [])) for team in teams}
-    squad_section["complete"] = all(len(squads.get(_norm(team), [])) > 0 for team in teams)
+    squad_section["complete"] = all(\n        len(squads.get(_norm(team), [])) > 0\n        and len({_norm(name) for name in squads.get(_norm(team), [])}) == len(squads.get(_norm(team), []))\n        for team in teams\n    )
 
     same_ground = []
     same_ground_counts = {}
