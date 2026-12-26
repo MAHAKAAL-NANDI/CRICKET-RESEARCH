@@ -124,7 +124,7 @@ def build_status(hub, fixture):
             sides = _norm(data.get("teams")).split(" vs ")
             if len(sides) == 2 and _norm(team) in sides:
                 # Deduplicate mirrored rows/sources for the same real fixture.
-                fingerprint = "|".join((_norm(data.get("date")), _norm(data.get("teams")), _norm(data.get("venue"))))
+                fingerprint = "|".join((_norm(data.get("date")), "|".join(sorted(sides)), _norm(data.get("venue"))))
                 matches.add(fingerprint)
         same_ground.append(len(matches))
     sections.append({"section": "same_ground_each_team_last_5",
