@@ -116,14 +116,53 @@ def _published_squads(hub, teams):
             found[team] = [str(name).strip() for name in players if str(name or "").strip()]
     return found
 
+def _short_career_complete(profile, appearance_count):
+    if not isinstance(profile, dict) or not (1 <= appearance_count < 10):
+        return False
+    if profile.get("history_status") != "complete_career_under_10":
+        return False
+    coverage = profile.get("history_career_coverage") or {}
+    try:
+        career_total = int(coverage.get("career_t20_appearances"))
+        record_total = int(coverage.get("verified_match_records"))
+    except (TypeError, ValueError):
+        return False
+    if coverage.get("coverage_complete") is not True or career_total != appearance_count or record_total != appearance_count:
+        return False
+    if not profile.get("history_checked_at") or not profile.get("history_sources_checked"):
+        return False
+    evidence = coverage.get("evidence")
+    if not isinstance(evidence, list) or len(evidence) < 2:
+        return False
+    urls, hosts = set(), set()
+    official_hosts = {"cricket.com.au", "icc-cricket.com"}
+    independent_hosts = {"espncricinfo.com", "cricsheet.org", "cricbuzz.com", "cricketarchive.com"}
+    for item in evidence:
+        if not isinstance(item, dict):
+            return False
+        url = str(item.get("source_url") or "").strip()
+        match = re.match(r"^https://([^/]+)", url, flags=re.I)
+        if not match or not item.get("source_name") or not item.get("finding"):
+            return False
+        host = match.group(1).casefold().split(":")[0]
+        host = host[4:] if host.startswith("www.") else host
+        urls.add(url)
+        hosts.add(host)
+    return len(urls) >= 2 and bool(hosts & official_hosts) and bool(hosts & independent_hosts)
+
 def _player_history_coverage(hub, teams):
     squads = _published_squads(hub, teams)
     appearance_rows = [row for row in hub.get("records") or []
                        if row.get("record_type") == "player_appearance" and _source_urls(row)]
-    coverage = {}
+    profiles = {}
+    for row in hub.get("records") or []:
+        if row.get("record_type") == "player_profile":
+            data = row.get("data") or {}
+            profiles[_norm(data.get("name"))] = data
+    coverage, complete_by_team = {}, {}
     for team in teams:
         names = squads.get(_norm(team), [])
-        team_coverage = {}
+        team_coverage, team_complete = {}, {}
         for name in names:
             matches = set()
             for row in appearance_rows:
@@ -135,9 +174,12 @@ def _player_history_coverage(hub, teams):
                            ("date", "opponent", "match_id", "format", "batting", "bowling")):
                     continue
                 matches.add(str(data.get("match_id") or (str(data.get("date")) + "|" + str(data.get("opponent")))))
-            team_coverage[name] = len(matches)
+            count = len(matches)
+            team_coverage[name] = count
+            team_complete[name] = count >= 10 or _short_career_complete(profiles.get(_norm(name)), count)
         coverage[team] = team_coverage
-    return squads, coverage
+        complete_by_team[team] = team_complete
+    return squads, coverage, complete_by_team
 
 def build_status(hub, fixture):
     target = fixture.get("target_match") or hub.get("target_match") or {}
@@ -164,17 +206,19 @@ def build_status(hub, fixture):
     form_section["complete"] = all(count >= 5 for count in form_counts.values())
     form_section["records_found"] = sum(form_counts.values())
 
-    squads, player_coverage = _player_history_coverage(hub, teams)
+    squads, player_coverage, player_complete = _player_history_coverage(hub, teams)
     player_section = next(item for item in sections if item["section"] == "player_histories")
     player_section["players_by_team"] = {
         team: {"published_squad_count": len(squads.get(_norm(team), [])),
                "players_with_10_histories": sum(count >= 10 for count in player_coverage.get(team, {}).values()),
+               "players_with_complete_histories": sum(bool(value) for value in player_complete.get(team, {}).values()),
+               "complete_by_player": player_complete.get(team, {}),
                "coverage": player_coverage.get(team, {})}
         for team in teams
     }
     player_section["complete"] = (
         all(len(squads.get(_norm(team), [])) > 0 for team in teams)
-        and all(count >= 10 for team in teams for count in player_coverage.get(team, {}).values())
+        and all(all(player_complete.get(team, {}).values()) for team in teams)
         and all(len(player_coverage.get(team, {})) == len(squads.get(_norm(team), [])) for team in teams)
     )
     player_section["records_found"] = sum(sum(v.values()) for v in player_coverage.values())
