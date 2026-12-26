@@ -122,19 +122,51 @@ def extract_official_xi(card, target, source_url, observed_at=None, expected_fix
     }
 
 
+def _direct_fixture_ids(target):
+    """Read CA fixture IDs only from configured first-party Cricket Australia URLs."""
+    values = [target.get("cricket_australia_match_url")]
+    values.extend(target.get("sources") or [])
+    ids = []
+    for value in values:
+        url = str(value or "").strip()
+        try:
+            parsed = urllib.parse.urlparse(url)
+        except ValueError:
+            continue
+        host = (parsed.hostname or "").casefold().rstrip(".")
+        if parsed.scheme != "https" or not (
+            host == "cricket.com.au" or host.endswith(".cricket.com.au")
+        ):
+            continue
+        match = re.search(r"(?:^|[/?:])CA:(\d+)(?:$|[/&#?])", url, re.I)
+        if match and match.group(1) not in ids:
+            ids.append(match.group(1))
+    return ids
+
+
 def discover_official_xi(target):
-    """Find the exact Cricket Australia fixture, then verify its official scorecard XI."""
+    """Verify CA scorecards, preferring the exact fixture URL before feed discovery.
+
+    A broken/unavailable fixture feed or one scorecard must not prevent trying
+    another approved first-party candidate. Every scorecard is still checked
+    against exact teams, local fixture date, fixture ID, and XI cardinality.
+    """
     date = str(target.get("date") or "")
     year = int(date[:4]) if re.match(r"^\d{4}-\d{2}-\d{2}$", date) else 0
     if not year or not target.get("team_1") or not target.get("team_2"):
         return None
-    feed, _ = get_json("/fixtures", {"year": year, "limit": 500})
-    candidates = []
+
+    fixture_ids = _direct_fixture_ids(target)
     target_competition = str(target.get("competition") or "").casefold()
     target_is_big_bash = "big bash" in target_competition or "bbl" in target_competition
     target_is_womens = ("women" in target_competition or "wbbl" in target_competition or
                         "women" in str(target.get("team_1") or "").casefold())
     target_format = str(target.get("format") or "T20").upper()
+    try:
+        feed, _ = get_json("/fixtures", {"year": year, "limit": 500})
+    except Exception as exc:
+        print("Cricket Australia fixture feed unavailable; trying explicitly configured fixture IDs: " + str(exc))
+        feed = {}
     for row in feed.get("fixtures") or []:
         if str(row.get("startDateTime") or "")[:10] != date:
             continue
@@ -142,8 +174,6 @@ def discover_official_xi(target):
             continue
         tour_name = str((row.get("tour") or {}).get("name") or "").casefold()
         row_is_big_bash = "big bash" in tour_name or "bbl" in tour_name
-        # Avoid querying unrelated Cricket Australia fixtures when a match is
-        # explicitly identified as a Big Bash fixture (or vice versa).
         if target_is_big_bash != row_is_big_bash:
             continue
         game = str(row.get("gameType") or "").casefold()
@@ -153,12 +183,18 @@ def discover_official_xi(target):
             continue
         if target_format in {"TEST", "WTEST"} and "test" not in game:
             continue
-        if row.get("id") is not None:
-            candidates.append(row)
-    for row in candidates:
-        fixture_id = str(row.get("id"))
-        card, source_url = get_json("/views/scorecard", {"fixtureId": fixture_id})
-        xi = extract_official_xi(card, target, source_url, expected_fixture_id=fixture_id)
-        if xi:
-            return xi
+        fixture_id = str(row.get("id") or "")
+        if fixture_id and fixture_id not in fixture_ids:
+            fixture_ids.append(fixture_id)
+
+    for fixture_id in fixture_ids:
+        try:
+            card, source_url = get_json("/views/scorecard", {"fixtureId": fixture_id})
+            xi = extract_official_xi(
+                card, target, source_url, expected_fixture_id=fixture_id
+            )
+            if xi:
+                return xi
+        except Exception as exc:
+            print("Cricket Australia scorecard candidate " + fixture_id + " unavailable; trying next source: " + str(exc))
     return None
