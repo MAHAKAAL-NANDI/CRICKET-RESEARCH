@@ -116,17 +116,17 @@ def parse(f,card,wanted,target_date):
         if roster_player.get("isTwelthMan"):
             continue
         roster_name=player_names.get(str(first(roster_player, ["id", "playerId", "cricketerId"]) or ""),"")
-        roster_key=norm(roster_name)
+        roster_key=canonical_player_name(roster_name)
         if roster_key in wanted:
             found[roster_key]={"batting":{"status":"did_not_bat"},"bowling":{"status":"did_not_bowl"},"team_id":str(roster_player.get("teamId") or "")}
     for inn in innings:
         bt=str(inn.get("battingTeamId") or ""); bw=str(inn.get("bowlingTeamId") or "")
         for raw in inn.get("batsmen") or inn.get("batting") or []:
-            p,stats=batting(raw,player_names); k=norm(p)
+            p,stats=batting(raw,player_names); k=canonical_player_name(p)
             if k in wanted and stats:
                 e=found.setdefault(k,{"batting":{},"bowling":{},"team_id":bt}); e["team_id"]=bt or e["team_id"]; e["batting"].pop("status",None); e["batting"].update({a:b for a,b in stats.items() if b not in (None,"")})
         for raw in inn.get("bowlers") or inn.get("bowling") or []:
-            p,stats=bowling(raw,player_names); k=norm(p)
+            p,stats=bowling(raw,player_names); k=canonical_player_name(p)
             if k in wanted and stats:
                 e=found.setdefault(k,{"batting":{},"bowling":{},"team_id":bw}); e["team_id"]=e["team_id"] or bw; e["bowling"].pop("status",None); e["bowling"].update({a:b for a,b in stats.items() if b not in (None,"")})
     out={}
@@ -262,7 +262,10 @@ def main():
     wanted={}; players={}
     for team in data.get("teams",[])[:2]:
         for p in team.get("players",[]):
-            if p.get("name"): wanted[norm(p["name"])]=p["name"]; players[norm(p["name"])]=p
+            if p.get("name"):
+                key=canonical_player_name(p["name"])
+                wanted[key]=p["name"]
+                players[key]=p
     if not wanted: raise SystemExit("No squad players.")
     # The /fixtures?year=... parameter is not a reliable historical filter.
     # Use Cricket Australia's full competition catalogue, then query each
