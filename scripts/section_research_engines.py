@@ -276,7 +276,7 @@ def build_status(hub, fixture):
                 continue
             if str(data.get("gender") or "").casefold() not in {"male", "men", "m"}:
                 continue
-            sides = [_norm(x) for x in re.split(r"\\s+vs\\.?\\s+", str(data.get("teams") or ""), flags=re.I)]
+            sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
             if len(sides) != 2 or _norm(team) not in sides:
                 continue
             fingerprint = "|".join((str(data.get("match_id") or ""),
