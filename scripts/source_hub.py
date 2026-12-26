@@ -252,6 +252,13 @@ def build_hub(data):
     same = data.get("same_ground_last_5") or {}
     for row in same.get("matches") or []:
         add("match", row, "same_ground_last_5")
+    # The current collector stores the correct per-team panel under by_team;
+    # index those records independently of the all-teams venue-last-ten sample.
+    for team, rows in (same.get("by_team") or {}).items():
+        for row in rows or []:
+            enriched = dict(row)
+            enriched.setdefault("team", team)
+            add("match", enriched, "same_ground_last_5")
 
     for team, rows in (data.get("team_last_5") or {}).items():
         for row in rows or []:
