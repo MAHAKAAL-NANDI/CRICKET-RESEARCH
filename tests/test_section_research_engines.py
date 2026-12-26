@@ -95,6 +95,19 @@ class SectionResearchAuditTests(unittest.TestCase):
         players = next(row for row in status["sections"] if row["section"] == "player_histories")
         self.assertTrue(players["complete"])
 
+    def test_central_hub_indexes_per_team_same_ground_records(self):
+        from scripts.source_hub import build_hub
+        row = {
+            "date": "2026-12-01", "teams": "A vs C", "score": "150/5 vs 145/8",
+            "result": "A won by 5 runs", "venue": "Ground X", "team": "A",
+            "opponent": "C", "source": "https://example.org/match/1",
+            "format": "T20", "gender": "male",
+        }
+        hub = build_hub({"same_ground_last_5": {"by_team": {"A": [row]}}})
+        matches = [item for item in hub["records"] if item["record_type"] == "match"]
+        self.assertEqual(len(matches), 1)
+        self.assertIn("same_ground_last_5", matches[0]["sections"])
+
     def test_venue_audit_rejects_scheduled_or_unscored_matches(self):
         records = [self.source_row("match", f"venue-{index}", {
             "date": f"2026-12-{index + 1:02d}", "teams": "A vs C",
