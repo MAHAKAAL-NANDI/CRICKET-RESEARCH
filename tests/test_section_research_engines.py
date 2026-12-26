@@ -117,6 +117,26 @@ class SectionResearchAuditTests(unittest.TestCase):
         self.assertEqual(same_ground["records_by_team"], {"A": 4, "B": 4})
         self.assertFalse(same_ground["complete"])
 
+    def test_short_career_accepts_verified_zero_t20_appearances_from_nzc(self):
+        profile = {
+            "history_status": "no_prior_appearances_confirmed",
+            "history_checked_at": "2026-12-26",
+            "history_sources_checked": ["NZC official player career archive", "Cricsheet"],
+            "history_career_coverage": {
+                "career_t20_appearances": 0, "verified_match_records": 0,
+                "coverage_complete": True,
+                "evidence": [
+                    {"source_name": "NZC official player career archive",
+                     "source_url": "https://archive.nzc.nz/Players/2335/2335044/2335044.html",
+                     "finding": "NZC career profile contains no T20 career or match list."},
+                    {"source_name": "Cricsheet men's T20 archive",
+                     "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                     "finding": "Independent men's T20 archive checked; no appearances found."},
+                ],
+            },
+        }
+        self.assertTrue(_short_career_complete(profile, 0))
+
     def test_short_career_accepts_official_franchise_stats_host(self):
         profile = {
             "history_status": "partial_verified_history",
