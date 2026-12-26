@@ -63,7 +63,7 @@ def normalize_histories(data, mark=False, checked=None):
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     is_marked = bool(mark and checked and data.get("cricsheet_history_target_key") == key)
     gender = target_gender(match)
-    is_t20 = str(match.get("format") or "").upper() in {"T20", "T20I"}
+    is_t20 = str(match.get("format") or "").upper() in {"T20", "T20I", "IT20"}
     xi_names = confirmed_xi_names(data)
     for team in data.get("teams", []):
         team_name = str(team.get("name") or "")
@@ -80,7 +80,7 @@ def normalize_histories(data, mark=False, checked=None):
                 continue
             rows = [
                 row for row in player.get("recent_matches") or []
-                if str(row.get("format") or "").upper() in {"T20", "T20I"}
+                if str(row.get("format") or "").upper() in {"T20", "T20I", "IT20"}
                 and (gender == "female" or str(row.get("gender") or "").casefold() != "female")
             ][:10]
             player["recent_matches"] = rows
