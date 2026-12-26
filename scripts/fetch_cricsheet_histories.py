@@ -87,6 +87,8 @@ MANUAL_ARCHIVE_ALIASES = {
     "afy fletcher": ("A Fletcher", "ASS Fletcher"),
     "nashra sundhu": ("Nashra Sandhu", "N Sandhu", "N Sundhu"),
     "sidra amin": ("Sidra Ameen", "S Amin", "S Ameen"),
+    "lachy shaw": ("Lachlan Shaw",),
+    "oli patterson": ("Oliver Patterson",),
 }
 
 
