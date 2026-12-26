@@ -46,6 +46,10 @@ on:
       - tests/test_official_board_xi_verifier.py
       - tests/test_opencricket_profiles.py
       - scripts/fetch_team_last_5_cricsheet.py
+      - scripts/fetch_h2h_cricsheet.py
+      - scripts/team_names.py
+      - tests/test_h2h_collector.py
+      - tests/test_womens_odi_source_routing.py
       - scripts/match_slot.py
       - scripts/load_fixture_json.py
       - scripts/validate_research_ready.py
