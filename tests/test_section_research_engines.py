@@ -130,20 +130,6 @@ class SectionResearchAuditTests(unittest.TestCase):
         self.assertTrue(players["players_by_team"]["A"]["complete_by_player"]["A1"])
         self.assertTrue(players["complete"])
 
-    def test_official_xi_requires_eleven_unique_players_for_both_exact_fixture_teams(self):
-        records = []
-        for team, count in (("A", 11), ("B", 10)):
-            records.append(self.source_row("playing_xi", "xi-" + team, {
-                "team": team, "players": [team + str(i) for i in range(count)],
-                "source": "https://example.org/official-xi/" + team,
-                "announced_at": "2026-12-24T12:00:00Z", "status": "confirmed",
-                "target_match_key": "A|B|2026-12-24",
-            }, ["official_playing_xi"]))
-        status = build_status({"records": records}, {"target_match": self.target()})
-        xi = next(row for row in status["sections"] if row["section"] == "official_playing_xi")
-        self.assertEqual(xi["players_by_team"], {"A": 11, "B": 10})
-        self.assertFalse(xi["complete"])
-
     def test_central_hub_indexes_per_team_same_ground_records(self):
         from scripts.source_hub import build_hub
         row = {
@@ -173,11 +159,19 @@ class SectionEnginePlanTests(unittest.TestCase):
         from scripts.run_section_research import SECTION_ENGINES
         expected = {
             "h2h_last_5", "team_form_last_5", "venue_last_10",
-            "same_ground_each_team_last_5", "player_histories",
-            "squads", "official_playing_xi",
+            "same_ground_each_team_last_5", "squads", "player_histories",
         }
         self.assertEqual(set(SECTION_ENGINES), expected)
         self.assertTrue(all(SECTION_ENGINES[key] for key in expected))
+        self.assertNotIn("official_playing_xi", SECTION_ENGINES)
+        self.assertLess(list(SECTION_ENGINES).index("squads"), list(SECTION_ENGINES).index("player_histories"))
+
+    def test_full_squad_is_the_data_room_roster_and_xi_is_not_a_gate(self):
+        from scripts.section_research_engines import SECTION_CONTRACTS
+        keys = {contract[0] for contract in SECTION_CONTRACTS}
+        self.assertIn("squads", keys)
+        self.assertIn("player_histories", keys)
+        self.assertNotIn("official_playing_xi", keys)
 
     def test_fallback_sources_are_ordered_and_cover_failure_alternatives(self):
         from scripts.run_section_research import SECTION_ENGINES
