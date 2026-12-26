@@ -108,18 +108,19 @@ jobs:
           PY
       - name: Load active fixture from data/fixture.json
         run: python scripts/load_fixture_json.py
-      - name: Bind Cricbuzz match ID from the selected fixture
+      - name: Bind Cricbuzz match ID when available (optional source)
         run: |
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           match = json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match", {})
           match_id = str(match.get("cricbuzz_match_id") or "").strip()
-          if not match_id.isdigit():
-              raise SystemExit("Selected fixture has no valid Cricbuzz match ID; refusing to poll a different match.")
-          with open(__import__("os").environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write("CRICBUZZ_MATCH_ID=" + match_id + "\n")
-          print("Bound Cricbuzz polling to selected fixture ID " + match_id)
+          if match_id.isdigit():
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                  env.write("CRICBUZZ_MATCH_ID=" + match_id + "\n")
+              print("Bound Cricbuzz polling to the selected fixture ID " + match_id)
+          else:
+              print("::warning::No Cricbuzz ID for this fixture. Skipping Cricbuzz-only polling; independent official-board and shared-source collectors will continue.")
           PY
       - uses: actions/setup-python@v5
         with:
