@@ -75,14 +75,14 @@ def target_gender(target):
 
 def selected_page_gender(html):
     """Read the active FenStats gender tab, not both tab labels in page text."""
-    for tag in re.findall(r"<button\\b[^>]*>", str(html or ""), re.I | re.S):
-        selected = re.search(r"""\\baria-pressed=["']true["']""", tag, re.I)
+    for tag in re.findall(r"<button\b[^>]*>", str(html or ""), re.I | re.S):
+        selected = re.search(r"""\baria-pressed=["']true["']""", tag, re.I)
         if not selected:
             continue
-        match = re.search(r"""\\bdata-vg=["'](mens|womens)["']""", tag, re.I)
+        match = re.search(r"""\bdata-vg=["'](mens|womens)["']""", tag, re.I)
         if not match:
             continue
-        classes = re.search(r"""\\bclass=["']([^"']*)["']""", tag, re.I)
+        classes = re.search(r"""\bclass=["']([^"']*)["']""", tag, re.I)
         if classes and "on" in classes.group(1).split():
             return "male" if match.group(1).casefold() == "mens" else "female"
     return "unknown"
