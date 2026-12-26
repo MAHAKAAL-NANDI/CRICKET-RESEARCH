@@ -270,6 +270,11 @@ jobs:
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
           artifact_imported=os.getenv("USE_RESEARCH_ARTIFACT","").casefold()=="true"
           artifact_complete=os.getenv("RESEARCH_ARTIFACT_COMPLETE","").casefold()=="true"
+          # The upstream section audit has the evidence-backed shorter-history
+          # and archive-backed fewer-than-five venue rules. Do not reclassify a
+          # completed artifact as incomplete with this older duplicate precheck.
+          if artifact_imported and artifact_complete:
+              research_incomplete=False
           stale_or_version_mismatch=(not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 17) or (cricket_australia_version != 2) or (not bigballsdata_current)
           # The upstream artifact was collected and audited in this same run.
           # Avoid duplicate source-adapter collection when that artifact is complete;
