@@ -370,8 +370,9 @@ def main():
     # shared pool, regardless of which collector/provider originally supplied them.
     # The venue panel above remains the separate last-ten sample across all teams.
     target_venue_norm = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
+    # Team-form scorecards are also normalized into match records by source_hub;
+    # query the canonical match pool once to avoid duplicate team-oriented copies.
     shared_match_pool = shared_rows(record_type="match")
-    shared_form_pool = shared_rows(record_type="team_form")
     for team_name in team_names[:2]:
         candidates = []
         for item in shared_match_pool:
@@ -382,10 +383,6 @@ def main():
                 enriched = dict(item)
                 enriched.setdefault("opponent", opponent)
                 candidates.append(enriched)
-        for item in shared_form_pool:
-            venue_norm = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
-            if normalize_player_name(item.get("team")) == normalize_player_name(team_name) and target_venue_norm and target_venue_norm in venue_norm and is_completed_team_form_before_target(item, match.get("date")):
-                candidates.append(dict(item))
         same_rows = sorted(candidates, key=lambda item: str(item.get("date") or ""), reverse=True)
         # Deduplicate the same scorecard collected by different providers.
         deduped_same = {}
