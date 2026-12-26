@@ -95,7 +95,7 @@ def main():
                     output.write("confirmed=true\n")
             return 0
         if time.monotonic() >= deadline:
-            print("No verified official XI yet; retaining the published squad preview only. " + reason)
+            print("Published squad list retained; the official XI filter will apply automatically when verified.")
             if os.environ.get("GITHUB_OUTPUT"):
                 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                     output.write("confirmed=false\n")
