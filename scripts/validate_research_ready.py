@@ -61,10 +61,13 @@ def derive_ground_stats(venue_records):
             if not match:
                 return None, "ground metrics require two numeric innings totals per scorecard."
             totals.append(int(match.group(1)))
-        first_scores.append(totals[0])
         result = str(row.get("result") or "")
         if any(tag in result.casefold() for tag in ("no result", "abandoned", "match abandoned")):
             continue
+        # Both innings averages must use completed matches only. Previously the
+        # first-innings average included no-result scorecards while sample_size
+        # and second-innings average excluded them.
+        first_scores.append(totals[0])
         completed_count += 1
         second_scores.append(totals[1])
         completed_scores.extend(totals)
