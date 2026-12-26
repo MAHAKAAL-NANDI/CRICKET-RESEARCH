@@ -56,7 +56,7 @@ def parse_date(value):
     return ""
 
 def infer_gender(text):
-    """Infer gender from explicit women's markers; default generic T20 to men's."""
+    """Return a gender only when the source text explicitly identifies it."""
     value=" ".join(str(text or "").casefold().split())
     if re.search(r"\b(women|woman|womens|wbb|wt20|w-t20|female)\b", value):
         return "female"
