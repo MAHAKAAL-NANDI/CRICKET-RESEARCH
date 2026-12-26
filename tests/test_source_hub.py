@@ -46,7 +46,10 @@ class CentralSourceHubTests(unittest.TestCase):
         for adapter in run_source_adapters.SOURCE_ADAPTERS:
             with self.subTest(adapter=adapter["command"]):
                 self.assertTrue((ROOT / "scripts" / adapter["command"]).is_file())
+        from source_hub import SOURCE_REGISTRY, _infer_provider
         providers = {item["provider"] for item in run_source_adapters.SOURCE_ADAPTERS}
+        self.assertTrue(providers.issubset(set(SOURCE_REGISTRY)))
+        self.assertEqual(_infer_provider("https://pavilion-cricket.com/tdcc/archive"), "pavilion_t20_max")
         self.assertNotIn("fancode", providers)
         self.assertNotIn("openrouter", providers)
 
