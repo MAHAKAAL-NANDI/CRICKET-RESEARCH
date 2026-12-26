@@ -251,7 +251,7 @@ jobs:
               for team in data.get("teams",[])[:2]
           )
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
-          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 16) or (cricket_australia_version != 2) or (not bigballsdata_current)
+          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 17) or (cricket_australia_version != 2) or (not bigballsdata_current)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("xi_verified="+("true" if xi_valid else "false")+"\n")
               out.write("refresh="+("true" if refresh else "false")+"\n")
