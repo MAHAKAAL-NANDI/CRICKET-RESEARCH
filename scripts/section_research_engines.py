@@ -139,8 +139,9 @@ def _published_squads(hub, teams):
 def _short_career_complete(profile, appearance_count):
     if not isinstance(profile, dict) or not (1 <= appearance_count < 10):
         return False
-    if profile.get("history_status") != "complete_career_under_10":
-        return False
+    # Source adapters may downgrade the summary label to
+    # "partial_verified_history" while preserving a fully verified career
+    # coverage object. The structured evidence and exact totals are the gate.
     coverage = profile.get("history_career_coverage") or {}
     try:
         career_total = int(coverage.get("career_t20_appearances"))
