@@ -79,6 +79,30 @@ class CricketAustraliaOfficialXITests(unittest.TestCase):
         self.assertIn("fixtureId=40728", result["source"])
         self.assertEqual(mocked_get.call_count, 2)
 
+    @patch("scripts.cricket_australia_xi.get_json")
+    def test_prefers_fixture_id_from_official_ca_url_and_survives_feed_failure(self, mocked_get):
+        target = dict(self.target, sources=["https://www.cricket.com.au/matches/CA:40731"])
+        scorecard = {"fixture": dict(self.fixture, id=40731), "players": self.players}
+        mocked_get.side_effect = [
+            RuntimeError("fixture feed unavailable"),
+            (scorecard, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"),
+        ]
+        result = discover_official_xi(target)
+        self.assertIsNotNone(result)
+        self.assertIn("fixtureId=40731", result["source"])
+        self.assertEqual(mocked_get.call_count, 2)
+        self.assertEqual(mocked_get.call_args_list[0].args[0], "/fixtures")
+        self.assertEqual(mocked_get.call_args_list[1].args[1]["fixtureId"], "40731")
+
+    def test_ignores_untrusted_urls_when_extracting_direct_fixture_ids(self):
+        from scripts.cricket_australia_xi import _direct_fixture_ids
+        target = dict(self.target, sources=[
+            "https://www.cricbuzz.com/matches/CA:99999",
+            "http://www.cricket.com.au/matches/CA:88888",
+            "https://www.cricket.com.au/matches/CA:40731",
+        ])
+        self.assertEqual(_direct_fixture_ids(target), ["40731"])
+
     def test_rejects_wrong_teams(self):
         card = {"fixture": dict(self.fixture, awayTeam={"id": 110, "name": "Sydney Sixers"}), "players": self.players}
         self.assertIsNone(extract_official_xi(card, self.target, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728"))
