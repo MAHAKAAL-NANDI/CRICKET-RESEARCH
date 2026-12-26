@@ -251,17 +251,13 @@ def normalize_team_name(value):
     return aliases.get(normalized, normalized)
 
 
+try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
 def normalize_venue_name(value):
     """Canonicalize venue aliases consistently across all source adapters."""
-    base = str(value or "").split(",", 1)[0]
-    base = re.sub(r"\s*\([^)]*\)", "", base)
-    normalized = " ".join(base.casefold().split())
-    aliases = {
-        "optus stadium": "perth stadium", "perth stadium": "perth stadium",
-        "engie stadium": "engie stadium",
-        "sydney showground stadium": "engie stadium",
-    }
-    return aliases.get(normalized, normalized)
+    return canonical_ground(value)
 
 
 def is_eligible_mens_t20_venue_row(record, venue, target_date):
