@@ -41,28 +41,13 @@ def norm(value):
     value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", value.casefold().strip())
     return " ".join(value.split())
 
+try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
 def ground_norm(value):
-    """Normalize common short names and city-qualified names for grounds."""
-    key = " ".join(re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).split())
-    aliases = {
-        "scg": "sydney cricket ground",
-        "sydney cricket ground sydney": "sydney cricket ground",
-        "sydney cricket ground sydney australia": "sydney cricket ground",
-        # Optus Stadium is the alternate name in the fixture record, not a
-        # second part of the canonical ground name used by Cricsheet.
-        "perth stadium optus stadium": "perth stadium",
-        "optus stadium": "perth stadium",
-        # ENGIE Stadium was formerly named Sydney Showground Stadium.
-        # Canonicalize both names so older BBL scorecards are not lost.
-        "engie stadium": "engie stadium",
-        "engie stadium sydney": "engie stadium",
-        "engie stadium sydney australia": "engie stadium",
-        "sydney showground stadium": "engie stadium",
-        "sydney showground stadium sydney": "engie stadium",
-        "sydney showground stadium sydney australia": "engie stadium",
-    }
-    return aliases.get(key, key)
-
+    """Normalize sponsor, short and city-qualified names for grounds."""
+    return canonical_ground(value)
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
