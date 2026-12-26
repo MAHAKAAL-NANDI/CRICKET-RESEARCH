@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from fetch_h2h_cricsheet import collect_h2h, has_complete_h2h
+from fetch_team_last_5_cricsheet import team_norm
 
 
 def sample_match(date="2026-01-01"):
@@ -64,6 +65,22 @@ class H2HCollectorTests(unittest.TestCase):
         self.assertEqual(count, 1)
         self.assertEqual(data["h2h_last_5"][0]["date"], "2026-01-01")
         self.assertFalse(has_complete_h2h(data))
+
+
+    def test_domestic_franchise_names_match_cricsheet_short_names(self):
+        payload = sample_match("2026-01-01")
+        payload["info"]["teams"] = ["Otago", "Canterbury"]
+        payload["info"]["outcome"] = {"winner": "Otago", "by": {"runs": 5}}
+        data = {"target_match": {
+            "team_1": "Otago Volts", "team_2": "Canterbury Kings",
+            "date": "2026-02-01", "format": "T20",
+        }}
+        self.assertEqual(team_norm("Otago Volts"), team_norm("Otago"))
+        self.assertEqual(team_norm("Canterbury Kings"), team_norm("Canterbury"))
+        count = collect_h2h(data, self.archive([payload]))
+        self.assertEqual(count, 1)
+        self.assertEqual(data["h2h_last_5"][0]["teams"],
+                         "Otago Volts vs Canterbury Kings")
 
     def test_cached_panel_must_be_exact_fixture_and_unique(self):
         rows = [sample_match(f"2026-01-{day:02d}") for day in range(1, 6)]
