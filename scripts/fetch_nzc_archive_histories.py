@@ -279,7 +279,7 @@ def discover_player_match_urls(players):
             except Exception:
                 continue
             for href, label in parser.links:
-                if "/Players/" not in href or "statistics_lists" in href or href.endswith(".html") is False:
+                if "statistics_lists" in href or not href.endswith(".html"):
                     continue
                 player = resolve_player(label, exact, initials)
                 if player is None:
