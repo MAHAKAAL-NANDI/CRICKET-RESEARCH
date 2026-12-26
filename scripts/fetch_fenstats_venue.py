@@ -73,6 +73,21 @@ def target_gender(target):
         return "female"
     return "male"
 
+def selected_page_gender(html):
+    """Read the active FenStats gender tab, not both tab labels in page text."""
+    for tag in re.findall(r"<button\\b[^>]*>", str(html or ""), re.I | re.S):
+        selected = re.search(r"""\\baria-pressed=["']true["']""", tag, re.I)
+        if not selected:
+            continue
+        match = re.search(r"""\\bdata-vg=["'](mens|womens)["']""", tag, re.I)
+        if not match:
+            continue
+        classes = re.search(r"""\\bclass=["']([^"']*)["']""", tag, re.I)
+        if classes and "on" in classes.group(1).split():
+            return "male" if match.group(1).casefold() == "mens" else "female"
+    return "unknown"
+
+
 def is_exact_ground_t20(item, venue, gender=None):
     fmt=str(item.get("format") or "").strip().upper()
     row_venue=" ".join(str(item.get("venue") or "").casefold().split())
@@ -210,7 +225,9 @@ def main():
             html=response.read().decode("utf-8","replace")
         # Accept FenStats rows only when the page itself explicitly labels the
         # gender; never infer men's status merely because the fixture is men's.
-        page_gender=infer_gender(_plain(html))
+        page_gender=selected_page_gender(html)
+        if page_gender == "unknown":
+            raise RuntimeError("FenStats page did not expose an explicitly selected Men's/Women's gender tab.")
         # FenStats renders recent-match panels as HTML tables inside
         # section[data-sec=matches]. Read the Last 20 panel and select the
         # ten newest completed scorecards before the target fixture.
