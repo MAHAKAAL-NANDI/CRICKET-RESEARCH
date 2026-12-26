@@ -19,43 +19,10 @@
     "Melbourne Renegades": "https://www.cricket.com.au/news/4628121/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
   },
   "squads": {
-    "Sydney Thunder": [
-      "David Warner",
-      "Wes Agar",
-      "Tom Andrews",
-      "Cameron Bancroft",
-      "Sam Billings",
-      "Trent Boult",
-      "Hugo Burdon",
-      "Lockie Ferguson",
-      "Matt Gilkes",
-      "Chris Green",
-      "Reiley Mark",
-      "Aidan O'Connor",
-      "Daniel Sams",
-      "Tanveer Sangha"
-    ],
-    "Melbourne Renegades": [
-      "Will Sutherland",
-      "Jonny Bairstow",
-      "Michael Bracewell",
-      "Josh Brown",
-      "Harry Dixon",
-      "Sam Elliott",
-      "Jake Fraser-McGurk",
-      "Matt Hennig",
-      "Chris Lynn",
-      "Ben Manenti",
-      "Harry Manenti",
-      "Mustafizur Rahman",
-      "Tom Rogers",
-      "Callum Stow"
-    ]
+    "Sydney Thunder": ["David Warner", "Wes Agar", "Tom Andrews", "Cameron Bancroft", "Sam Billings", "Trent Boult", "Hugo Burdon", "Lockie Ferguson", "Matt Gilkes", "Chris Green", "Reiley Mark", "Aidan O'Connor", "Daniel Sams", "Tanveer Sangha"],
+    "Melbourne Renegades": ["Will Sutherland", "Jonny Bairstow", "Michael Bracewell", "Josh Brown", "Harry Dixon", "Sam Elliott", "Jake Fraser-McGurk", "Matt Hennig", "Chris Lynn", "Ben Manenti", "Harry Manenti", "Mustafizur Rahman", "Tom Rogers", "Callum Stow"]
   },
-  "player_roles": {
-    "Sydney Thunder": {},
-    "Melbourne Renegades": {}
-  },
+  "player_roles": {"Sydney Thunder": {}, "Melbourne Renegades": {}},
   "official_playing_xi": {
     "status": "pending",
     "target_match_key": "Sydney Thunder|Melbourne Renegades|2026-12-27",
@@ -63,10 +30,7 @@
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
-    "teams": {
-      "Sydney Thunder": [],
-      "Melbourne Renegades": []
-    }
+    "teams": {"Sydney Thunder": [], "Melbourne Renegades": []}
   },
-  "research_workflow_refresh": "2026-12-26T19:41:00+05:30"
+  "research_workflow_refresh": "2026-12-26T17:27:30+05:30"
 }
