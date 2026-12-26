@@ -6,6 +6,7 @@ parsing the source tables and validating ground, format, date, innings and resul
 This adapter never treats search snippets as match data.
 """
 import json
+import html as html_lib
 import re
 import sys
 import urllib.parse
@@ -154,7 +155,8 @@ def clean_google_url(href, allowed_hosts=None):
         return ""
     if href.startswith("/url?"):
         query = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
-        href = (query.get("q") or query.get("url") or [""])[0]
+        href = (query.get("q") or query.get("url") or query.get("uddg") or [""])[0]
+        href = html_lib.unescape(href)
     parsed = urlparse(href)
     if parsed.scheme != "https" or (parsed.hostname or "").casefold().rstrip(".") not in (allowed_hosts or ALLOWED_HOSTS):
         return ""
@@ -166,11 +168,19 @@ def discover_source_url(query, venue_slug, allowed_hosts):
     html = fetch(url)
     parser = PageParser()
     parser.feed(html)
-    for href, label in parser.links:
+    # Combine parser anchors with raw href extraction to tolerate Google markup variants.
+    hrefs = [href for href, _label in parser.links]
+    hrefs.extend(re.findall(r'href\s*=\s*["\\']([^"\\']+)["\\']', html, flags=re.I))
+    seen = set()
+    for href in hrefs:
+        href = html_lib.unescape(href)
+        if href in seen:
+            continue
+        seen.add(href)
         candidate = clean_google_url(href, allowed_hosts)
         if candidate and venue_slug.casefold() in candidate.casefold():
             return candidate
-    raise RuntimeError("Google did not return a matching approved venue record page.")
+    raise RuntimeError("Google response contained no matching approved venue link (possibly consent/challenge markup).")
 
 
 
