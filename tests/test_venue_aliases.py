@@ -9,6 +9,19 @@ class VenueAliasTests(unittest.TestCase):
         self.assertEqual(ground_norm("Perth Stadium (Optus Stadium)"), "perth stadium")
         self.assertEqual(ground_norm("Perth Stadium"), "perth stadium")
 
+    def test_engie_stadium_matches_historical_sydney_showground_name(self):
+        self.assertEqual(ground_norm("ENGIE Stadium, Sydney, Australia"), "engie stadium")
+        self.assertEqual(ground_norm("Sydney Showground Stadium"), "engie stadium")
+        self.assertEqual(ground_norm("Sydney Showground Stadium, Sydney"), "engie stadium")
+
+    def test_fenstats_accepts_historical_sydney_showground_alias(self):
+        row = {
+            "format": "T20", "venue": "Sydney Showground Stadium",
+            "gender": "male", "gender_evidence": "male",
+            "source_url": "https://fenstats.in/venue/sydney-showground-stadium",
+        }
+        self.assertTrue(is_exact_ground_t20(row, "ENGIE Stadium, Sydney, Australia", "male"))
+
     def test_google_venue_filter_canonicalizes_optus_alias(self):
         from scripts.fetch_google_discovered_venue import is_eligible_mens_t20_venue_row
         row = {
