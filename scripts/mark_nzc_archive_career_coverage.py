@@ -72,7 +72,7 @@ def main():
         for player in team.get("players") or []:
             profile_url = str(player.get("nzc_archive_profile_url") or "")
             raw_total = player.get("nzc_archive_t20_appearances")
-            if not profile_url.startswith("https://archive.nzc.nz/") or raw_total is None:
+            if not profile_url.startswith(("https://archive.nzc.nz/", "https://archive.blackcaps.co.nz/")) or raw_total is None:
                 continue
             try:
                 career_total = int(raw_total)
