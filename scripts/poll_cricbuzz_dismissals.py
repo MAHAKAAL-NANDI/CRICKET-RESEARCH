@@ -15,6 +15,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Direct `python scripts/<name>.py` execution puts scripts/, not the repo root,
+# on sys.path. Add the root so shared `scripts.*` imports resolve in Actions.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 RESEARCH = ROOT / "data" / "research.json"
 BASE = "https://www.cricbuzz.com/api/mcenter"
 
