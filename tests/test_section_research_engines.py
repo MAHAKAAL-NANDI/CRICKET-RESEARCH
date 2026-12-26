@@ -194,6 +194,27 @@ class SectionResearchAuditTests(unittest.TestCase):
         self.assertTrue(players["players_by_team"]["A"]["complete_by_player"]["A1"])
         self.assertTrue(players["complete"])
 
+    def test_official_franchise_career_stats_can_verify_short_career(self):
+        from scripts.section_research_engines import _short_career_complete
+        profile = {
+            "history_status": "complete_career_under_10",
+            "history_checked_at": "2026-12-26",
+            "history_sources_checked": ["Sydney Thunder official career stats", "Cricsheet"],
+            "history_career_coverage": {
+                "career_t20_appearances": 2, "verified_match_records": 2,
+                "coverage_complete": True,
+                "evidence": [
+                    {"source_name": "Sydney Thunder official Big Bash career stats",
+                     "source_url": "https://www.sydneythunder.com.au/players/CA%3A14599",
+                     "finding": "Official profile reports two Big Bash matches played."},
+                    {"source_name": "Cricsheet men's T20 archive",
+                     "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                     "finding": "Two appearance records independently corroborated."},
+                ],
+            },
+        }
+        self.assertTrue(_short_career_complete(profile, 2))
+
     def test_central_hub_indexes_per_team_same_ground_records(self):
         from scripts.source_hub import build_hub
         row = {
