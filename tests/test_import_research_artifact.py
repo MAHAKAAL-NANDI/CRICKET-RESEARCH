@@ -71,6 +71,7 @@ class ImportResearchArtifactTests(unittest.TestCase):
         self.assertIn("actions/download-artifact@v4", reusable)
         self.assertIn("python scripts/import_research_artifact.py", reusable)
         self.assertIn("artifact_imported and not artifact_complete", reusable)
+        self.assertIn("if artifact_imported and artifact_complete:", reusable)
         self.assertIn("inputs.use_research_artifact != true", reusable)
 
     def test_rejects_artifact_missing_section_audit(self):
