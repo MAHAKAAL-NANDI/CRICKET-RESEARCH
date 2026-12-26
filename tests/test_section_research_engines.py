@@ -54,3 +54,19 @@ class SectionResearchAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class SectionFallbackMappingTests(unittest.TestCase):
+    def test_missing_sections_have_targeted_fallback_groups(self):
+        from scripts.run_section_research import SECTION_GROUPS
+        self.assertIn("match_panels", SECTION_GROUPS["h2h_last_5"])
+        self.assertIn("player_histories", SECTION_GROUPS["player_histories"])
+        self.assertIn("venue_panels", SECTION_GROUPS["same_ground_each_team_last_5"])
+        self.assertIn("squads", SECTION_GROUPS["squads"])
+        self.assertIn("official_playing_xi", SECTION_GROUPS["official_playing_xi"])
+
+    def test_fallback_round_limit_is_bounded(self):
+        from scripts.run_section_research import MAX_ROUNDS
+        self.assertGreaterEqual(MAX_ROUNDS, 1)
+        self.assertLessEqual(MAX_ROUNDS, 3)
