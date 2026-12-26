@@ -58,6 +58,16 @@ class FenStatsVenueTests(unittest.TestCase):
         self.assertFalse(MODULE.is_exact_ground_t20(row, "Junction Oval, Melbourne, Australia", "male"))
         self.assertTrue(MODULE.is_exact_ground_t20(row, "Junction Oval, Melbourne, Australia", "female"))
 
+    def test_unlabelled_generic_venue_record_is_not_assumed_mens(self):
+        row = {
+            "format": "T20",
+            "venue": "Sydney Cricket Ground, Sydney",
+            "teams": "Sydney Sixers vs Brisbane Heat",
+            "competition": "Big Bash League",
+            "score": "160/5 (20.0) vs 159/7 (20.0)",
+        }
+        self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground, Sydney", "male"))
+
     def test_target_gender_inferred_from_fixture_teams(self):
         self.assertEqual(MODULE.target_gender({"team_1":"Stars Women","team_2":"Renegades Women"}), "female")
         self.assertEqual(MODULE.target_gender({"team_1":"Melbourne Stars","team_2":"Hobart Hurricanes"}), "male")
