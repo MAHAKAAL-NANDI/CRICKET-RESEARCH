@@ -113,7 +113,11 @@ def collect_h2h(data, archive_bytes):
 
 
 def main():
+    global ARCHIVE_URL
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    competition = str((data.get("target_match") or {}).get("competition") or "").casefold()
+    if "super smash" in competition:
+        ARCHIVE_URL = "https://cricsheet.org/downloads/ssm_json.zip"
     if has_complete_h2h(data):
         print("Existing exact-fixture H2H panel already has five unique, pre-match, HTTPS-sourced scorecards; skipping redundant full-archive download.")
         return 0
