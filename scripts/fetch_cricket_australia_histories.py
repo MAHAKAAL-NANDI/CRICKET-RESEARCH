@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Supplement T20 player histories from Cricket Australia's official scorecards (no key)."""
-import json,re,urllib.parse,urllib.request
+import json,re,urllib.parse,urllib.request,os
 try:
     from scripts.player_name_aliases import canonical_player_name
 except ImportError:
@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/research.json"
 BASE="https://apiv2.cricket.com.au/web"
+MAX_SCORECARDS_PER_RUN=max(1,int(os.environ.get("CRICKET_AUSTRALIA_MAX_MATCHES","120")))
 # Official BBL fixture API IDs retained when the public catalogue omits completed series.
 KNOWN_MENS_T20_COMPETITIONS={
     "2407":"KFC Big Bash League 2023-24 (BBL|13)",
@@ -339,6 +340,9 @@ def main():
         key=lambda f: (date_of(f), str(f.get("id") or "")),
         reverse=True,
     )
+    if len(fixtures_ordered) > MAX_SCORECARDS_PER_RUN:
+        print(f"Cricket Australia scan capped at the newest {MAX_SCORECARDS_PER_RUN} of {len(fixtures_ordered)} fixtures; other source collectors continue independently.")
+        fixtures_ordered=fixtures_ordered[:MAX_SCORECARDS_PER_RUN]
     failures=[]; fixtures_checked=0
     def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
     for offset in range(0,len(fixtures_ordered),4):
