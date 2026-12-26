@@ -372,7 +372,7 @@ def main():
     for team_name in team_names[:2]:
         candidates = []
         for item in shared_match_pool:
-            sides = [normalize_player_name(x) for x in re.split(r"\\s+vs\\.?\\s+", str(item.get("teams") or ""), flags=re.I)]
+            sides = [normalize_player_name(x) for x in re.split(r"\s+vs\.?\s+", str(item.get("teams") or ""), flags=re.I)]
             venue_norm = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
             if normalize_player_name(team_name) in sides and target_venue_norm and target_venue_norm in venue_norm and is_completed_match_before_target(item, match.get("date")):
                 opponent = next((x for x in sides if x != normalize_player_name(team_name)), "")
