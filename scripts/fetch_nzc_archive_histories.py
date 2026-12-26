@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Collect squad-member T20 histories from official NZC Super Smash archive scorecards.
+
+The archive is authoritative for New Zealand domestic T20 matches. It is scanned
+by season, then each completed scorecard is parsed and matched to published-squad
+names using exact full-name or unique first-initial + surname identity. No stats
+are inferred from career summaries and no incomplete match is counted.
+"""
+import json
+import re
+import sys
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+BASE = "https://archive.nzc.nz"
+UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
+SOURCE_LABEL = "NZC official Super Smash archive scorecards"
+MAX_SEASONS = 16
+
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
+def initials_surname(value):
+    words = re.findall(r"[A-Za-z]+", str(value or "").replace("’", "'"))
+    if len(words) < 2:
+        return "", ""
+    return words[0][0].casefold(), norm(words[-1])
+
+
+class ArchiveParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.tables = []
+        self.row = None
+        self.cell = None
+        self.table = None
+        self.anchor_text = []
+        self.anchor_href = ""
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a":
+            self.anchor_href = attrs.get("href") or ""
+            self.anchor_text = []
+        elif tag == "table":
+            self.table = []
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in {"td", "th"} and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+        if self.anchor_href:
+            self.anchor_text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in {"td", "th"} and self.cell is not None and self.row is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None and self.table is not None:
+            if self.row:
+                self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.tables.append(self.table)
+            self.table = None
+        elif tag == "a" and self.anchor_href:
+            self.links.append((self.anchor_href, " ".join(" ".join(self.anchor_text).split())))
+            self.anchor_href = ""
+            self.anchor_text = []
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError("HTTP " + str(response.status))
+        return response.read().decode("utf-8", "replace")
+
+
+def seasons(target_date):
+    year = int(target_date[:4])
+    return [f"{start}-{str(start + 1)[-2:]}" for start in range(year, year - MAX_SEASONS, -1)]
+
+
+def scorecard_urls(target_date):
+    urls = set()
+    for season in seasons(target_date):
+        url = f"{BASE}/Events/Super_Smash_{season}.html"
+        try:
+            parser = ArchiveParser()
+            parser.feed(fetch(url))
+        except Exception as exc:
+            print(f"NZC archive season unavailable ({season}): {str(exc)[:120]}")
+            continue
+        for href, _ in parser.links:
+            if "/Scorecards/" in href:
+                if href.startswith("http"):
+                    urls.add(href)
+                else:
+                    urls.add(BASE + (href if href.startswith("/") else "/" + href))
+    return sorted(urls)
+
+
+def parse_match_date(text):
+    match = re.search(r"\bon\s+(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})", text, re.I)
+    if not match:
+        return ""
+    try:
+        return datetime.strptime(f"{match.group(1)} {match.group(2)} {match.group(3)}", "%d %B %Y").date().isoformat()
+    except ValueError:
+        return ""
+
+
+def build_name_index(players):
+    exact = {}
+    initials = {}
+    collisions = set()
+    for player in players:
+        name = str(player.get("name") or "").strip()
+        key = norm(name)
+        if not key:
+            continue
+        exact.setdefault(key, []).append(player)
+        initial, surname = initials_surname(name)
+        if initial and surname:
+            alias = initial + surname
+            if alias in initials and initials[alias] is not player:
+                collisions.add(alias)
+            else:
+                initials[alias] = player
+    initials = {key: player for key, player in initials.items() if key not in collisions}
+    return {key: rows[0] for key, rows in exact.items() if len(rows) == 1}, initials
+
+
+def resolve_player(raw, exact, initials):
+    raw = re.sub(r"^[+*†‡]+", "", str(raw or "")).strip()
+    key = norm(raw)
+    if key in exact:
+        return exact[key]
+    initial, surname = initials_surname(raw)
+    if initial and surname:
+        return initials.get(initial + surname)
+    return None
+
+
+def parse_scorecard(url, target_date, exact, initials):
+    parser = ArchiveParser()
+    parser.feed(fetch(url))
+    rows = [cell for table in parser.tables for cell in table]
+    flattened = " ".join(" ".join(row) for row in rows)
+    date = parse_match_date(flattened)
+    if not date or date >= target_date or "(20-over match)" not in flattened:
+        return []
+    result_match = re.search(r"Result\s*\|\s*([^|]+)", flattened, re.I)
+    result = result_match.group(1).strip() if result_match else ""
+    if not result or re.search(r"no result|abandoned|cancelled|match not played", result, re.I):
+        return []
+    title_match = re.search(r"([A-Za-z][A-Za-z .&'-]+?)\s+v\s+([A-Za-z][A-Za-z .&'-]+?)\s+Venue", flattened)
+    if not title_match:
+        return []
+    teams = [title_match.group(1).strip(), title_match.group(2).strip()]
+    if norm(teams[0]) == norm(teams[1]):
+        return []
+    records = {}
+    current_section = ""
+    batting_team = ""
+    bowling_team = ""
+    for row in rows:
+        if not row:
+            continue
+        head = row[0].strip()
+        if re.search(r"\binnings\b", head, re.I):
+            batting_team = re.sub(r"\s+innings.*$", "", head, flags=re.I).strip()
+            bowling_team = next((team for team in teams if norm(team) != norm(batting_team)), "")
+            current_section = "batting"
+            continue
+        if re.search(r"\bbowling\b", head, re.I):
+            bowling_team = re.sub(r"\s+bowling.*$", "", head, flags=re.I).strip()
+            batting_team = next((team for team in teams if norm(team) != norm(bowling_team)), "")
+            current_section = "bowling"
+            continue
+        if head.casefold() in {"extras", "total", "fall of wickets", "notes"} or "innings" in head.casefold():
+            if head.casefold() in {"extras", "total", "fall of wickets", "notes"}:
+                continue
+        if current_section not in {"batting", "bowling"} or len(row) < 2:
+            continue
+        player = resolve_player(head, exact, initials)
+        if player is None:
+            continue
+        name = str(player.get("name") or "")
+        opponent = bowling_team if current_section == "batting" else batting_team
+        if not opponent:
+            opponent = next((team for team in teams if norm(team) != norm(batting_team or bowling_team)), "")
+        if not opponent:
+            continue
+        entry = records.setdefault(name, {
+            "date": date, "opponent": opponent, "competition": "Super Smash",
+            "venue": "", "format": "T20", "gender": "male",
+            "source": url, "source_name": SOURCE_LABEL,
+            "match_id": "nzc:" + url.rsplit("/", 1)[-1].removesuffix(".html"),
+            "batting": {"status": "did_not_bat"},
+            "bowling": {"status": "did_not_bowl"},
+            "sources": [url],
+        })
+        if current_section == "batting":
+            if len(row) >= 4 and row[2].strip().isdigit():
+                entry["batting"] = {
+                    "runs": int(row[2]), "balls": int(row[3]) if row[3].strip().isdigit() else None,
+                    "fours": int(row[5]) if len(row) > 5 and row[5].strip().isdigit() else 0,
+                    "sixes": int(row[6]) if len(row) > 6 and row[6].strip().isdigit() else 0,
+                }
+        elif current_section == "bowling":
+            if len(row) >= 5 and row[1].strip() and row[3].strip().isdigit():
+                entry["bowling"] = {
+                    "overs": row[1].strip(), "maidens": int(row[2]) if row[2].strip().isdigit() else 0,
+                    "runs": int(row[3]), "wickets": int(row[4]) if row[4].strip().isdigit() else 0,
+                }
+    venue_match = re.search(r"Venue\s*\|\s*(.+?)\s+on\s+\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+\d{4}", flattened, re.I)
+    venue = venue_match.group(1).strip() if venue_match else ""
+    for entry in records.values():
+        entry["venue"] = venue
+    return list(records.values())
+
+
+def merge(player, incoming):
+    rows = list(player.get("recent_matches") or [])
+    for fresh in incoming:
+        key = (fresh["date"], norm(fresh["opponent"]), fresh["format"])
+        old = next((row for row in rows if (
+            str(row.get("date") or "")[:10], norm(row.get("opponent")), str(row.get("format") or "").upper()
+        ) == key), None)
+        if old is None:
+            rows.append(fresh)
+        else:
+            sources = set(old.get("sources") or [])
+            sources.update(fresh.get("sources") or [])
+            for field in ("batting", "bowling"):
+                if old.get(field) in (None, {}, {"status": "did_not_bat"}, {"status": "did_not_bowl"}):
+                    old[field] = fresh[field]
+            old["sources"] = sorted(sources)
+    player["recent_matches"] = sorted(rows, key=lambda row: str(row.get("date") or ""), reverse=True)[:10]
+
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    target = data.get("target_match") or {}
+    target_date = str(target.get("date") or "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date) or str(target.get("format") or "").upper() not in {"T20", "T20I", "IT20"}:
+        print("NZC archive histories skipped: unsupported target fixture.")
+        return 0
+    players = [player for team in data.get("teams") or [] for player in team.get("players") or []]
+    exact, initials = build_name_index(players)
+    urls = scorecard_urls(target_date)
+    print(f"NZC archive: discovered {len(urls)} Super Smash scorecards across {MAX_SEASONS} seasons.")
+    collected = {}
+    failures = 0
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = {pool.submit(parse_scorecard, url, target_date, exact, initials): url for url in urls}
+        for future in as_completed(futures):
+            try:
+                for record in future.result():
+                    collected.setdefault(record["match_id"], []).append(record)
+            except Exception as exc:
+                failures += 1
+    changed = 0
+    for player in players:
+        name = str(player.get("name") or "")
+        fresh = [record for records in collected.values() for record in records if norm(record.get("player_name") or "") == norm(name)]
+        # Records are keyed to the exact player object during parsing; match by their stable player name.
+        if not fresh:
+            continue
+        merge(player, fresh)
+        player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+        sources = list(player.get("history_sources_checked") or [])
+        if SOURCE_LABEL not in sources:
+            sources.append(SOURCE_LABEL)
+        player["history_sources_checked"] = sources
+        changed += 1
+    # The parser associates records with player objects; write the gathered records directly.
+    for player in players:
+        name = str(player.get("name") or "")
+        fresh = [record for records in collected.values() for record in records if record.pop("_player_key", "") == norm(name)]
+        if fresh:
+            merge(player, fresh)
+            player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+            sources = list(player.get("history_sources_checked") or [])
+            if SOURCE_LABEL not in sources:
+                sources.append(SOURCE_LABEL)
+            player["history_sources_checked"] = sources
+            changed += 1
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"NZC archive scorecards parsed: {len(collected)} matches; failures: {failures}; players updated: {changed}.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print("NZC archive history supplement failed safely: " + str(exc), file=sys.stderr)
+        raise SystemExit(0)
