@@ -98,15 +98,32 @@ def innings_within_t20_limit(score):
             return False
     return True
 
+def canonical_team(value):
+    """Resolve common BBL short labels to stable full team identities."""
+    key = " ".join(str(value or "").casefold().split())
+    aliases = {
+        "sixers": "sydney sixers", "sydney sixers": "sydney sixers",
+        "heat": "brisbane heat", "brisbane heat": "brisbane heat",
+        "thunder": "sydney thunder", "sydney thunder": "sydney thunder",
+        "stars": "melbourne stars", "melbourne stars": "melbourne stars",
+        "scorchers": "perth scorchers", "perth scorchers": "perth scorchers",
+        "hurricanes": "hobart hurricanes", "hobart hurricanes": "hobart hurricanes",
+        "strikers": "adelaide strikers", "adelaide strikers": "adelaide strikers",
+        "renegades": "melbourne renegades", "melbourne renegades": "melbourne renegades",
+    }
+    key = re.sub(r"\\s+(men|women|mens|womens)$", "", key).strip()
+    return aliases.get(key, key)
+
+
 def build_same_ground_by_team(rows, team_names):
     """Return each finalist's five latest appearances at this venue, with opponents."""
     result = {}
     for team_name in team_names:
-        wanted = " ".join(str(team_name or "").casefold().split())
+        wanted = canonical_team(team_name)
         appearances = []
         for record in rows:
-            raw_sides = re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I)
-            sides = [" ".join(part.casefold().split()) for part in raw_sides]
+            raw_sides = re.split(r"\\s+vs\\s+", str(record.get("teams") or ""), flags=re.I)
+            sides = [canonical_team(part) for part in raw_sides]
             if len(sides) != 2 or wanted not in sides:
                 continue
             opponent_index = 1 if sides[0] == wanted else 0

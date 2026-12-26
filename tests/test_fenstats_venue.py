@@ -25,6 +25,22 @@ class FenStatsVenueTests(unittest.TestCase):
         self.assertEqual(by_team["Team A"][0]["opponent"], "V")
         self.assertEqual(by_team["Team B"][0]["opponent"], "W")
 
+    def test_bbl_short_names_match_full_target_team_names(self):
+        rows = [
+            {"date":f"2025-01-{i:02d}", "teams":teams, "score":"150/5 vs 140/8"}
+            for i, teams in enumerate(
+                ["Sixers vs Stars", "Heat vs Thunder", "Sixers vs Renegades",
+                 "Heat vs Scorchers", "Sixers vs Hurricanes", "Heat vs Strikers",
+                 "Sixers vs Thunder", "Heat vs Stars", "Sixers vs Heat",
+                 "Heat vs Renegades"], 1
+            )
+        ]
+        by_team = MODULE.build_same_ground_by_team(rows, ["Sydney Sixers", "Brisbane Heat"])
+        self.assertEqual(len(by_team["Sydney Sixers"]), 5)
+        self.assertEqual(len(by_team["Brisbane Heat"]), 5)
+        self.assertEqual(by_team["Sydney Sixers"][0]["opponent"], "Heat")
+        self.assertEqual(by_team["Brisbane Heat"][0]["opponent"], "Renegades")
+
     def test_junction_oval_uses_canonical_melbourne_slug(self):
         self.assertEqual(
             MODULE.venue_url("Junction Oval, Melbourne, Australia"),
