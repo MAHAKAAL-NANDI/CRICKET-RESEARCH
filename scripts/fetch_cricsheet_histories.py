@@ -615,7 +615,7 @@ def main():
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = (data.get("cricsheet_history_version") == 16 and
+    same_version = (data.get("cricsheet_history_version") == 17 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
     # Before toss, every published-squad member must receive a history pass;
@@ -715,21 +715,32 @@ def main():
     for item in ground_found:
         key = (str(item.get("match_id") or ""), str(item.get("date") or ""), str(item.get("teams") or ""))
         venue_map[key] = item
+    # Preserve prior per-team ground rows as candidates, then add every exact-
+    # ground scorecard discovered in the archive. The per-team panel must not
+    # be truncated to the ten most recent matches by any teams combined.
+    prior_same_ground = data.get("same_ground_last_5") or {}
+    for rows in (prior_same_ground.get("by_team") or {}).values():
+        for item in rows or []:
+            key = (str(item.get("match_id") or ""), str(item.get("date") or ""),
+                   str(item.get("teams") or ""))
+            venue_map.setdefault(key, item)
     unique_rows = {}
     for x in venue_map.values():
+        sides = tuple(sorted(norm(side) for side in re.split(
+            r"\s+vs\s+", str(x.get("teams") or ""), flags=re.I)))
         runs = tuple(sorted(int(n) for n in re.findall(
             r"(\d+)(?:/\d+)? \(", str(x.get("score") or ""))))
-        unique_rows.setdefault((str(x.get("date") or ""), runs), x)
-    merged_venue = sorted(unique_rows.values(),
-        key=lambda x: x.get("date") or "", reverse=True)
-    # Persist every verified partial addition. The readiness validator still
-    # enforces ten unique rows; withholding partial data caused useful records
-    # to disappear while the archive/source gap was being repaired.
-    data["venue_last_10_matches"] = merged_venue[:10]
-    # Keep the dedicated same-ground panel separate from the all-team last-ten
-    # venue sample. Each target team gets its own five newest appearances.
+        identity = (str(x.get("match_id") or ""), str(x.get("date") or ""),
+                    sides, runs, norm(x.get("venue")))
+        unique_rows.setdefault(identity, x)
+    all_ground_rows = sorted(unique_rows.values(),
+        key=lambda x: str(x.get("date") or ""), reverse=True)
+    # The report's venue panel is the last ten matches overall at the ground.
+    data["venue_last_10_matches"] = all_ground_rows[:10]
+    # This separate panel is each target team's own five latest matches at
+    # the ground, selected from the full archive result, not the last-ten slice.
     teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
-    by_team = build_same_ground_by_team(merged_venue, teams)
+    by_team = build_same_ground_by_team(all_ground_rows, teams)
     same_ground = data.get("same_ground_last_5") or {}
     same_ground.pop("matches", None)
     same_ground["by_team"] = by_team
@@ -743,7 +754,7 @@ def main():
     # Only a successful, validated download starts the six-hour cooldown.
     if archive_successes:
         data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-        data["cricsheet_history_version"] = 16
+        data["cricsheet_history_version"] = 17
         data["cricsheet_history_target_key"] = target_key
     else:
         data.pop("cricsheet_history_checked_at", None)
