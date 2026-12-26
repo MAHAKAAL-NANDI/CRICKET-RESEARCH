@@ -1711,13 +1711,36 @@
           "history_target_records": 10,
           "history_verified_records": 3,
           "cricsheet_canonical_name": "HR Burdon",
-          "history_checked_at": "2026-12-26T12:18:59.656953+00:00",
+          "history_checked_at": "2026-12-26",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
-            "Cricsheet match archives"
+            "Cricsheet match archives",
+            "Sydney Thunder official Big Bash career stats",
+            "Cricsheet men's T20 archive"
           ],
-          "history_status": "partial_verified_history"
+          "history_status": "complete_career_under_10",
+          "history_sources_checked_urls": [
+            "https://www.sydneythunder.com.au/players/CA%3A1795",
+            "https://cricsheet.org/downloads/all_json.zip"
+          ],
+          "history_career_coverage": {
+            "career_t20_appearances": 3,
+            "verified_match_records": 3,
+            "coverage_complete": true,
+            "evidence": [
+              {
+                "source_name": "Sydney Thunder official Big Bash career stats",
+                "source_url": "https://www.sydneythunder.com.au/players/CA%3A1795",
+                "finding": "Overall Big Bash Career Stats reports 3 Matches Played."
+              },
+              {
+                "source_name": "Cricsheet men's T20 archive",
+                "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                "finding": "The archive corroborates the 16 Dec and 19 Dec 2026 appearances. The third appearance is retained from Cricket Australia's official 23 Dec 2026 scorecard; Sydney Thunder's official career total is three."
+              }
+            ]
+          }
         },
         {
           "name": "Lockie Ferguson",
@@ -2941,13 +2964,36 @@
           "history_target_records": 10,
           "history_verified_records": 2,
           "cricsheet_canonical_name": "AP O'Connor",
-          "history_checked_at": "2026-12-26T12:18:59.656953+00:00",
+          "history_checked_at": "2026-12-26",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
-            "Cricsheet match archives"
+            "Cricsheet match archives",
+            "Sydney Thunder official Big Bash career stats",
+            "Cricsheet men's T20 archive"
           ],
-          "history_status": "partial_verified_history"
+          "history_status": "complete_career_under_10",
+          "history_sources_checked_urls": [
+            "https://www.sydneythunder.com.au/players/CA%3A14599",
+            "https://cricsheet.org/downloads/all_json.zip"
+          ],
+          "history_career_coverage": {
+            "career_t20_appearances": 2,
+            "verified_match_records": 2,
+            "coverage_complete": true,
+            "evidence": [
+              {
+                "source_name": "Sydney Thunder official Big Bash career stats",
+                "source_url": "https://www.sydneythunder.com.au/players/CA%3A14599",
+                "finding": "Overall Big Bash Career Stats reports 2 Matches Played."
+              },
+              {
+                "source_name": "Cricsheet men's T20 archive",
+                "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                "finding": "The archive corroborates the 16 Jan 2026 appearance. The second appearance is retained from Cricket Australia's official 23 Dec 2026 scorecard; Sydney Thunder's official career total is two."
+              }
+            ]
+          }
         },
         {
           "name": "Daniel Sams",
