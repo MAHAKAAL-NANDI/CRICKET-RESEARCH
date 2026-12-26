@@ -69,7 +69,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                     "date": f"2026-10-{i:02d}", "teams": f"Side {i} vs Opp {i}",
                     "score": (f"{130+i}/5 vs {150+i}/6" if i % 2 else f"{150+i}/5 vs {130+i}/8"),
                     "result": (f"Opp {i} won by 5 wickets" if i % 2 else f"Side {i} won by 10 runs"),
-                    "venue": "Ground, City", "format": "T20", "source": source
+                    "venue": "Ground, City", "format": "T20", "gender": "male", "source": source
                 } for i in range(1, 11)
             ],
             "ground_stats": {
@@ -88,7 +88,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                          "teams": f"{team} vs Ground Opp {team[-1]} {i}",
                          "score": f"{140+i}/5 vs {130+i}/8",
                          "result": f"{team} won by 10 runs",
-                         "venue": "Ground, City", "format": "T20", "source": source}
+                         "venue": "Ground, City", "format": "T20", "gender": "male", "source": source}
                         for i in range(1, 6)
                     ] for team in names
                 }
@@ -102,12 +102,13 @@ class SquadPreviewValidationTests(unittest.TestCase):
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
 
-    def test_accepts_domestic_one_day_history_as_odi_format(self):
+    def test_rejects_non_t20_player_history_for_t20_fixture(self):
         data = self.sample()
         record = data["teams"][1]["players"][0]["recent_matches"][0]
         record["format"] = "ODM"
         record["gender"] = "male"
-        self.validate(data)
+        with self.assertRaises(SystemExit):
+            self.validate(data)
 
     def test_accepts_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
@@ -115,11 +116,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
             for player in team["players"]:
                 player["recent_matches"] = []
                 player["history_status"] = "pending_official_xi"
+                player["history_verified_records"] = 0
                 player.pop("history_sources_checked", None)
                 player.pop("history_checked_at", None)
-                player["history_verified_records"] = 0
-        self.validate(data)
-
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_pre_xi_preview_without_player_histories(self):
         data = self.sample()
         for team in data["teams"]:
@@ -129,48 +130,62 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player["history_verified_records"] = 0
                 player.pop("history_sources_checked", None)
                 player.pop("history_checked_at", None)
-        self.validate(data)
-
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_pre_xi_preview_with_partial_history_deferred(self):
         data = self.sample()
-        player = data["teams"][1]["players"][7]
-        player["recent_matches"] = player["recent_matches"][:2]
-        player["history_status"] = "partial_verified_history"
-        player["history_verified_records"] = 2
-        self.validate(data)
-
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"] = []
+                player["history_status"] = "pending_official_xi"
+                player["history_verified_records"] = 0
+                player.pop("history_sources_checked", None)
+                player.pop("history_checked_at", None)
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_pre_xi_preview_with_zero_histories_deferred(self):
         data = self.sample()
-        player = data["teams"][0]["players"][0]
-        player["recent_matches"] = []
-        player["history_status"] = "no_verified_records_in_checked_sources"
-        player["history_verified_records"] = 0
-        self.validate(data)
-
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"] = []
+                player["history_status"] = "pending_official_xi"
+                player["history_verified_records"] = 0
+                player.pop("history_sources_checked", None)
+                player.pop("history_checked_at", None)
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_retained_rows_when_preview_defers_history_display(self):
-        # Player history is not part of a pre-XI names-only preview.
-        self.validate(self.sample())
-
+        data = self.sample()
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_missing_history_audit_before_official_xi(self):
-        # Player history is not part of a pre-XI names-only preview.
-        self.validate(self.sample())
-
+        data = self.sample()
+        data["teams"][0]["players"][0].pop("history_sources_checked")
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_player_without_history_coverage_audit_before_official_xi(self):
-        # Player history is not part of a pre-XI names-only preview.
-        self.validate(self.sample())
-
+        data = self.sample()
+        data["teams"][0]["players"][0].pop("history_career_coverage", None)
+        data["teams"][0]["players"][0]["history_status"] = "complete_career_under_10"
+        data["teams"][0]["players"][0]["recent_matches"] = data["teams"][0]["players"][0]["recent_matches"][:2]
+        data["teams"][0]["players"][0]["history_verified_records"] = 2
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_incomplete_history_figures_before_official_xi(self):
-        # Player history is not part of a pre-XI names-only preview.
-        self.validate(self.sample())
-
+        data = self.sample()
+        data["teams"][0]["players"][0]["recent_matches"][0]["batting"] = {}
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_history_without_https_source_before_official_xi(self):
-        # Player history is not part of a pre-XI names-only preview.
-        self.validate(self.sample())
-
+        data = self.sample()
+        data["teams"][0]["players"][0]["recent_matches"][0]["source"] = "http://scores.example/match"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_accepts_duplicate_history_ids_before_official_xi(self):
-        # Player history is not part of a pre-XI names-only preview.
-        self.validate(self.sample())
-
+        data = self.sample()
+        data["teams"][0]["players"][0]["recent_matches"][1]["match_id"] = data["teams"][0]["players"][0]["recent_matches"][0]["match_id"]
+        with self.assertRaises(SystemExit):
+            self.validate(data)
     def test_rejects_preview_after_official_xi_confirmation(self):
         data = self.sample()
         data["official_playing_xi"] = {"status": "confirmed"}
@@ -207,15 +222,13 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
-    def test_accepts_exact_ground_history_across_multiple_formats(self):
+    def test_rejects_non_t20_or_womens_ground_history(self):
         data = self.sample()
-        formats = ["ODI", "T20I", "TEST", "T20", "WODI"] * 2
+        formats = ["ODI", "T20I", "TEST", "T20", "WT20"] * 2
         for row, match_format in zip(data["venue_last_10_matches"], formats):
             row["format"] = match_format
-        for rows in data["same_ground_last_5"]["by_team"].values():
-            for row, match_format in zip(rows, formats):
-                row["format"] = match_format
-        self.validate(data)
+        with self.assertRaises(SystemExit):
+            self.validate(data)
 
     def test_derives_ground_profile_metrics_when_not_precomputed(self):
         data = self.sample()
