@@ -19,6 +19,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+try:
+    from team_names import normalize_team_name as team_norm
+except ModuleNotFoundError:
+    from scripts.team_names import normalize_team_name as team_norm
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
@@ -360,7 +365,7 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
     date=str(dates[0]) if dates else ""
     if not is_t20_match(info) or not date or date>=target_date: return None
     teams=info.get("teams") or []
-    if len(teams)!=2 or sorted(norm(t) for t in teams)!=sorted(norm(t) for t in target_teams):
+    if len(teams)!=2 or sorted(team_norm(t) for t in teams)!=sorted(team_norm(t) for t in target_teams):
         return None
     scores={}
     for innings in payload.get("innings") or []:
@@ -513,12 +518,12 @@ def build_same_ground_by_team(rows, team_names):
         appearances = []
         for item in rows:
             sides = re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I)
-            normalized = [norm(side) for side in sides]
-            if len(sides) != 2 or norm(team) not in normalized:
+            normalized = [team_norm(side) for side in sides]
+            if len(sides) != 2 or team_norm(team) not in normalized:
                 continue
-            opponent_index = 1 if normalized[0] == norm(team) else 0
+            opponent_index = 1 if normalized[0] == team_norm(team) else 0
             opponent = sides[opponent_index].strip()
-            if not opponent or norm(opponent) == norm(team):
+            if not opponent or team_norm(opponent) == team_norm(team):
                 continue
             appearances.append({**item, "team": team, "opponent": opponent})
         result[team] = sorted(
