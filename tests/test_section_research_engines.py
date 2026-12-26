@@ -24,8 +24,6 @@ class SectionResearchAuditTests(unittest.TestCase):
     def test_same_ground_audit_requires_five_independent_matches_per_team(self):
         target = {"team_1": "A", "team_2": "B", "date": "2026-12-24", "venue": "Ground X"}
         records = []
-        # Five distinct venue appearances per team. Dates and result data are
-        # historical; records include HTTPS provenance in the hub source array.
         for team in ("A", "B"):
             for index in range(5):
                 other = "B" if team == "A" else "A"
@@ -52,21 +50,33 @@ class SectionResearchAuditTests(unittest.TestCase):
         self.assertFalse(form["complete"])
 
 
+class SectionEnginePlanTests(unittest.TestCase):
+    def test_every_report_section_has_its_own_engine(self):
+        from scripts.run_section_research import SECTION_ENGINES
+        expected = {
+            "h2h_last_5", "team_form_last_5", "venue_last_10",
+            "same_ground_each_team_last_5", "player_histories",
+            "squads", "official_playing_xi",
+        }
+        self.assertEqual(set(SECTION_ENGINES), expected)
+        self.assertTrue(all(SECTION_ENGINES[key] for key in expected))
+
+    def test_fallback_sources_are_ordered_and_cover_failure_alternatives(self):
+        from scripts.run_section_research import SECTION_ENGINES
+        self.assertGreaterEqual(len(SECTION_ENGINES["player_histories"]), 5)
+        self.assertGreaterEqual(len(SECTION_ENGINES["venue_last_10"]), 3)
+        self.assertIn("scripts/fetch_opencricket_research.py",
+                      [item[0] for item in SECTION_ENGINES["h2h_last_5"]])
+
+    def test_shared_adapters_are_serially_reusable_across_engines(self):
+        from scripts.run_section_research import SECTION_ENGINES
+        all_commands = [command for providers in SECTION_ENGINES.values()
+                        for command, _timeout in providers]
+        self.assertIn("scripts/fetch_cricsheet_histories.py", all_commands)
+        # Reuse is expected: the runner deduplicates a shared adapter per run
+        # while each section still owns an independent source-search plan.
+        self.assertLess(len(set(all_commands)), len(all_commands))
+
+
 if __name__ == "__main__":
     unittest.main()
-
-
-
-class SectionFallbackMappingTests(unittest.TestCase):
-    def test_missing_sections_have_targeted_fallback_groups(self):
-        from scripts.run_section_research import SECTION_GROUPS
-        self.assertIn("match_panels", SECTION_GROUPS["h2h_last_5"])
-        self.assertIn("player_histories", SECTION_GROUPS["player_histories"])
-        self.assertIn("venue_panels", SECTION_GROUPS["same_ground_each_team_last_5"])
-        self.assertIn("squads", SECTION_GROUPS["squads"])
-        self.assertIn("official_playing_xi", SECTION_GROUPS["official_playing_xi"])
-
-    def test_fallback_round_limit_is_bounded(self):
-        from scripts.run_section_research import MAX_ROUNDS
-        self.assertGreaterEqual(MAX_ROUNDS, 1)
-        self.assertLessEqual(MAX_ROUNDS, 3)
