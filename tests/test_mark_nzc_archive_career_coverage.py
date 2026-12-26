@@ -13,7 +13,7 @@ class MarkNZCArchiveCareerCoverageTests(unittest.TestCase):
         player = {
             "name": "Tom Jones",
             "recent_matches": [],
-            "nzc_archive_profile_url": "https://archive.nzc.nz/Players/2444/2444915/2444915.html",
+            "nzc_archive_profile_url": "https://archive.blackcaps.co.nz/Players/2444/2444915/2444915.html",
             "nzc_archive_t20_match_list_url": None,
             "nzc_archive_t20_appearances": 0,
             "history_sources_checked": ["NZC official player career archive"],
@@ -40,7 +40,7 @@ class MarkNZCArchiveCareerCoverageTests(unittest.TestCase):
         player = {
             "name": "Tom Jones",
             "recent_matches": [],
-            "nzc_archive_profile_url": "https://archive.nzc.nz/Players/2444/2444915/2444915.html",
+            "nzc_archive_profile_url": "https://archive.blackcaps.co.nz/Players/2444/2444915/2444915.html",
             "nzc_archive_t20_match_list_url": None,
             "nzc_archive_t20_appearances": 0,
         }
