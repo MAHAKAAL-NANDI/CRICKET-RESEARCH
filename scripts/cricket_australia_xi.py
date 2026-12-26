@@ -87,7 +87,8 @@ def extract_official_xi(card, target, source_url, observed_at=None, expected_fix
     selected = {team: [] for team in expected_names}
     seen_ids = {team: set() for team in expected_names}
     for player in players:
-        if (not isinstance(player, dict) or player.get("isTwelthMan") is True\n                or player.get("isDesignatedFielder") is True):
+        if (not isinstance(player, dict) or player.get("isTwelthMan") is True
+                or player.get("isDesignatedFielder") is True):
             continue
         team_id = str(player.get("teamId") or "")
         team = next((name for name, tid in id_for_team.items() if tid == team_id), None)
