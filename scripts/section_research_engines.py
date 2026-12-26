@@ -30,6 +30,23 @@ SECTION_CONTRACTS = (
 def _norm(value):
     return " ".join(str(value or "").casefold().split())
 
+def _venue_key(value):
+    """Canonicalize venue labels while ignoring appended city/country metadata."""
+    raw = _norm(value)
+    if not raw:
+        return ""
+    first_segment = raw.split(",", 1)[0].strip()
+    compact = re.sub(r"[^a-z0-9]+", " ", first_segment).strip()
+    aliases = {
+        "engie stadium": "sydney showground stadium",
+        "sydney showground stadium": "sydney showground stadium",
+    }
+    return aliases.get(compact, compact)
+
+def _same_venue(left, right):
+    left_key, right_key = _venue_key(left), _venue_key(right)
+    return bool(left_key and right_key and left_key == right_key)
+
 def _source_urls(record):
     urls = []
     data = record.get("data") or {}
@@ -84,7 +101,12 @@ def section_status(hub, key, title, record_type, minimum, section_tags, fields,
             if not re.match(r"^\s*\d+", str(data.get("opponent_score") or "")) or not _norm(data.get("result")):
                 continue
         elif key == "venue_last_10":
-            if _norm(target_venue) not in _norm(data.get("venue")) or not _scorecard_complete(data):
+            # Fixture labels may append city/country while provider labels do not.
+            if not _same_venue(target_venue, data.get("venue")) or not _scorecard_complete(data):
+                continue
+            if str(data.get("format") or "").upper() not in {"T20", "T20I", "IT20"}:
+                continue
+            if str(data.get("gender") or "").casefold() not in {"male", "men", "m"}:
                 continue
         elif key == "official_playing_xi":
             if data.get("target_match_key") != target_match_key:
@@ -239,7 +261,11 @@ def build_status(hub, fixture):
             data = row.get("data") or {}
             if str(data.get("date") or "") >= target_date:
                 continue
-            if _norm(target_venue) not in _norm(data.get("venue")) or not _scorecard_complete(data):
+            if not _same_venue(target_venue, data.get("venue")) or not _scorecard_complete(data):
+                continue
+            if str(data.get("format") or "").upper() not in {"T20", "T20I", "IT20"}:
+                continue
+            if str(data.get("gender") or "").casefold() not in {"male", "men", "m"}:
                 continue
             sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
             if len(sides) == 2 and _norm(team) in sides:
