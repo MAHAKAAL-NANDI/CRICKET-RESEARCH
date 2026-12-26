@@ -79,7 +79,7 @@ def is_exact_ground_t20(item, venue, gender=None):
     target_ground=" ".join(str(venue or "").split(",")[0].casefold().split())
     # Parenthetical names such as "(Optus Stadium)" are aliases, not part
     # of the canonical ground string returned in scorecard rows.
-    target_ground=re.sub(r"\\s*\\([^)]*\\)", "", target_ground).strip()
+    target_ground=re.sub(r"\s*\([^)]*\)", "", target_ground).strip()
     if target_ground == "optus stadium":
         target_ground = "perth stadium"
     if fmt not in ALLOWED_FORMATS or not target_ground or target_ground not in row_venue:
