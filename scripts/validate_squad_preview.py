@@ -20,6 +20,9 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
+    # Source collectors can overwrite the summary label; the shared coverage
+    # validator still requires exact career totals and two-host evidence.
+    "partial_verified_history",
 }
 
 
