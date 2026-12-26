@@ -111,6 +111,29 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(rows[0]["player"], "Player One")
         self.assertEqual(rows[0]["data"]["batting"]["runs"], 40)
 
+    def test_team_form_scorecard_is_reusable_by_h2h_and_venue_queries(self):
+        data = self.sample()
+        data["h2h_last_5"] = []
+        data["venue_last_10_matches"] = []
+        data["same_ground_last_5"] = {"matches": []}
+        data["team_last_5"] = {
+            "A": [{
+                "date": "2026-12-01", "team": "A", "opponent": "B",
+                "score": "160/5", "opponent_score": "155/8",
+                "result": "A won by 5 runs", "venue": "Ground X",
+                "source": "https://www.espncricinfo.com/series/x/scorecard/1",
+            }],
+            "B": [],
+        }
+        hub = build_hub(data)
+        matches = query_hub(hub, record_types=["match"], providers=["espncricinfo"])
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["data"]["teams"], "A vs B")
+        self.assertEqual(matches[0]["data"]["score"], "160/5 vs 155/8")
+        self.assertIn("team_last_5", matches[0]["sections"])
+        form = query_hub(hub, record_types=["team_form"], providers=["espncricinfo"])
+        self.assertEqual(len(form), 1)
+
     def test_unprovenanced_records_are_not_marked_source_present(self):
         data = self.sample()
         data["h2h_last_5"][0].pop("source")
