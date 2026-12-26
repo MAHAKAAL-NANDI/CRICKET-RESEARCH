@@ -11,18 +11,22 @@ class NZCArchiveHistoryTests(unittest.TestCase):
             {"name": "Jacob Cumming", "recent_matches": []},
             {"name": "Zac Cumming", "recent_matches": []},
             {"name": "Matt Henry", "recent_matches": []},
+            {"name": "Lachie Harper", "recent_matches": []},
         ]
-        self.exact, self.initials = build_name_index(self.players)
+        self.exact, self.initials, self.surnames = build_name_index(self.players)
 
     def test_initial_surname_aliases_are_unique_and_exact(self):
-        self.assertIs(resolve_player("JM Cumming", self.exact, self.initials), self.players[0])
-        self.assertIs(resolve_player("ZC Cumming", self.exact, self.initials), self.players[1])
-        self.assertIs(resolve_player("M Henry", self.exact, self.initials), self.players[2])
+        self.assertIs(resolve_player("JM Cumming", self.exact, self.initials, self.surnames), self.players[0])
+        self.assertIs(resolve_player("ZC Cumming", self.exact, self.initials, self.surnames), self.players[1])
+        self.assertIs(resolve_player("M Henry", self.exact, self.initials, self.surnames), self.players[2])
 
     def test_ambiguous_initial_surname_is_rejected(self):
         players = [{"name": "Jacob Cumming"}, {"name": "John Cumming"}]
-        exact, initials = build_name_index(players)
-        self.assertIsNone(resolve_player("J Cumming", exact, initials))
+        exact, initials, surnames = build_name_index(players)
+        self.assertIsNone(resolve_player("J Cumming", exact, initials, surnames))
+
+    def test_unique_surname_resolves_bowler_only_rows(self):
+        self.assertIs(resolve_player("Harper", self.exact, self.initials, self.surnames), self.players[3])
 
     def test_parser_discovers_scorecard_links(self):
         parser = ArchiveParser()
@@ -45,18 +49,20 @@ class NZCArchiveHistoryTests(unittest.TestCase):
           <tr><td>Total</td><td>160</td></tr>
           <tr><td>Canterbury bowling</td></tr>
           <tr><td>Matt Henry</td><td>4</td><td>0</td><td>23</td><td>2</td></tr>
+          <tr><td>Harper</td><td>4</td><td>1</td><td>17</td><td>4</td></tr>
         </table>
         """
         from unittest.mock import patch
         with patch("scripts.fetch_nzc_archive_histories.fetch", return_value=html):
             records = parse_scorecard(
                 "https://archive.nzc.nz/Scorecards/1415/1415428.html",
-                "2026-12-27", self.exact, self.initials,
+                "2026-12-27", self.exact, self.initials, self.surnames,
             )
         by_player = {row["_player_key"]: row for row in records}
         self.assertEqual(by_player["jacobcumming"]["date"], "2025-12-28")
         self.assertEqual(by_player["jacobcumming"]["batting"]["runs"], 12)
         self.assertEqual(by_player["matthenry"]["bowling"]["wickets"], 2)
+        self.assertEqual(by_player["lachieharper"]["bowling"]["wickets"], 4)
 
     def test_no_result_scorecard_is_rejected(self):
         html = """
