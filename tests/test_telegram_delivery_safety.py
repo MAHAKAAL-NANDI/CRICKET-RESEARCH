@@ -62,6 +62,22 @@ class TelegramDeliverySafetyTests(unittest.TestCase):
         self.assertIn("steps.pending_send.outputs.ready == 'true'", send_block)
         self.assertIn("steps.delivery.outputs.edit == 'true'", send_block)
 
+    def test_workflow_blocks_telegram_for_unconfirmed_squad_preview(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        delivery = workflow[workflow.index("name: Check if this match report has already been delivered"):
+                           workflow.index("name: Build A3 landscape Excel report")]
+        self.assertIn('if expected_stage == "squad_preview":', delivery)
+        self.assertIn("should_send = False", delivery)
+        self.assertIn("squad preview is internal-only", delivery)
+        telegram = workflow[workflow.index("name: Send exact-format report image to Telegram"):
+                            workflow.index("name: Record confirmed Telegram report delivery")]
+        self.assertIn("Refusing Telegram send: unconfirmed official XI previews are internal-only.", telegram)
+
+    def test_research_only_branch_call_is_dry_run_and_uses_its_ref(self):
+        workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
+        self.assertIn("source_ref: ${{ github.ref_name }}", workflow)
+        self.assertIn("dry_run: ${{ github.ref_name != 'main' }}", workflow)
+
     def test_workflow_blocks_unresolved_pending_receipt(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn("unresolved_send_for_fixture(existing, key)", workflow)
