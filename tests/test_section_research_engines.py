@@ -136,6 +136,7 @@ class SectionResearchAuditTests(unittest.TestCase):
             records.append(self.source_row("playing_xi", "xi-" + team, {
                 "team": team, "players": [team + str(i) for i in range(count)],
                 "source": "https://example.org/official-xi/" + team,
+                "announced_at": "2026-12-24T12:00:00Z", "status": "confirmed",
                 "target_match_key": "A|B|2026-12-24",
             }, ["official_playing_xi"]))
         status = build_status({"records": records}, {"target_match": self.target()})
