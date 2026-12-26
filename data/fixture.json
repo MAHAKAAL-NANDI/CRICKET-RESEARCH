@@ -1,1 +1,87 @@
-{}
+{
+  "target_match": {
+    "team_1": "Otago Volts",
+    "team_2": "Canterbury Kings",
+    "date": "2026-12-27",
+    "time": "8:50 AM IST",
+    "venue": "Molyneux Park, Alexandra, New Zealand",
+    "format": "T20",
+    "competition": "Super Smash 2026-27 — Match 3",
+    "bcci_match_id": "",
+    "sources": [
+      "https://www.nzc.nz/media/yt4j0svq/a3-schedule.pdf",
+      "https://cricketerstales.com/super-smash-2026-27-schedule-squads/",
+      "https://www.canterburycricket.org.nz/teams/canterbury-kings/"
+    ]
+  },
+  "squad_source": "https://cricketerstales.com/super-smash-2026-27-schedule-squads/",
+  "squad_sources": {
+    "Otago Volts": "https://cricketerstales.com/super-smash-2026-27-schedule-squads/",
+    "Canterbury Kings": "https://cricketerstales.com/super-smash-2026-27-schedule-squads/"
+  },
+  "squads": {
+    "Otago Volts": [
+      "Matt Bacon",
+      "Jack Boyle",
+      "Max Chu",
+      "Mason Clarke",
+      "Jacob Cumming",
+      "Zac Cumming",
+      "Danru Ferns",
+      "Luke Georgeson",
+      "Toby Hart",
+      "Troy Johnson",
+      "Tom Jones",
+      "Ben Lockrose",
+      "Jarrod McKay",
+      "Thomas O’Connor",
+      "Thorn Parkes",
+      "Jamal Todd",
+      "Jacob Duffy",
+      "Glenn Phillips"
+    ],
+    "Canterbury Kings": [
+      "Chad Bowes",
+      "Matt Boyle",
+      "Leo Carter",
+      "Sean Davey",
+      "Jesse Frew",
+      "Lachie Harper",
+      "Scott Janett",
+      "Raunaq Kapur",
+      "Rhys Mariu",
+      "Cole McConchie",
+      "Gus McKenzie",
+      "Cam Paul",
+      "Michael Rae",
+      "Matt Rowe",
+      "Fraser Sheat",
+      "Ish Sodhi",
+      "Zak Foulkes",
+      "Mitch Hay",
+      "Matt Henry",
+      "Kyle Jamieson",
+      "Tom Latham",
+      "Daryl Mitchell",
+      "Henry Nicholls",
+      "Will O’Rourke"
+    ]
+  },
+  "player_roles": {
+    "Otago Volts": {},
+    "Canterbury Kings": {}
+  },
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "Otago Volts|Canterbury Kings|2026-12-27",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {
+      "Otago Volts": [],
+      "Canterbury Kings": []
+    }
+  },
+  "research_workflow_refresh": "2026-12-26T20:00:00+05:30"
+}
