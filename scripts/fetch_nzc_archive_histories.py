@@ -162,8 +162,8 @@ def parse_scorecard(url, target_date, exact, initials):
     date = parse_match_date(flattened)
     if not date or date >= target_date or "(20-over match)" not in flattened:
         return []
-    result_match = re.search(r"Result\s*\|\s*([^|]+)", flattened, re.I)
-    result = result_match.group(1).strip() if result_match else ""
+    result_row = next((row for row in rows if row and row[0].strip().casefold() == "result"), [])
+    result = result_row[1].strip() if len(result_row) > 1 else ""
     if not result or re.search(r"no result|abandoned|cancelled|match not played", result, re.I):
         return []
     matchup = next((cell.strip() for row in rows for cell in row
@@ -230,8 +230,9 @@ def parse_scorecard(url, target_date, exact, initials):
                     "overs": row[1].strip(), "maidens": int(row[2]) if row[2].strip().isdigit() else 0,
                     "runs": int(row[3]), "wickets": int(row[4]) if row[4].strip().isdigit() else 0,
                 }
-    venue_match = re.search(r"Venue\s*\|\s*(.+?)\s+on\s+\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+\d{4}", flattened, re.I)
-    venue = venue_match.group(1).strip() if venue_match else ""
+    venue_row = next((row for row in rows if row and row[0].strip().casefold() == "venue"), [])
+    venue_text = venue_row[1].strip() if len(venue_row) > 1 else ""
+    venue = re.sub(r"\s+on\s+\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+\d{4}.*$", "", venue_text).strip()
     for entry in records.values():
         entry["venue"] = venue
     return list(records.values())
