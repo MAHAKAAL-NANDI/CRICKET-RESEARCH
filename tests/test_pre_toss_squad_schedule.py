@@ -26,7 +26,8 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         final_dispatch = workflow.split("      - name: Dispatch final XI report build for this fixture", 1)[1]
         self.assertIn("steps.verify.outputs.confirmed == 'true'", final_dispatch)
         self.assertIn("gh workflow run build-report.yml", final_dispatch)
-        self.assertIn('live_refresh=false', final_dispatch)
+        self.assertIn('live_refresh=true', final_dispatch)
+        self.assertIn('dry_run=false', final_dispatch)
 
     def test_watch_activation_is_one_hour_before_kickoff(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")

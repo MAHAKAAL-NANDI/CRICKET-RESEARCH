@@ -562,13 +562,23 @@ jobs:
               and existing.get("report_stage") == "squad_preview"
           )
           should_send = edit_existing or not verified_receipt
-          if should_send and not edit_existing and datetime.now(kickoff.tzinfo) >= kickoff:
+          # After kickoff, allow a first-time alert only for a complete, exact-fixture
+          # verified-XI report. Unconfirmed squad previews remain internal-only.
+          final_xi_post_kickoff_send = (
+              should_send and not edit_existing and expected_stage == "final_xi"
+              and final_ready and xi_confirmed
+          )
+          if (should_send and not edit_existing
+                  and datetime.now(kickoff.tzinfo) >= kickoff
+                  and not final_xi_post_kickoff_send):
               should_send = False
-              print("Kickoff has passed; suppressing first-time Telegram send.")
+              print("Kickoff has passed; suppressing first-time Telegram send unless final-XI readiness is verified.")
           if verified_receipt and not edit_existing:
               print("This report stage already has a confirmed Telegram receipt; skipping repeat.")
           elif edit_existing:
               print("Updating the existing Telegram report in place with the validated " + expected_stage + " report.")
+          elif should_send and final_xi_post_kickoff_send:
+              print("Sending the first complete, verified final-XI report after kickoff.")
           elif should_send:
               print("Sending the first validated " + expected_stage + " report before kickoff.")
           else:

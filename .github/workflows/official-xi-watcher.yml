@@ -163,8 +163,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
-          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=false
-          echo "Dispatched validated-gate squad preview build for slot $MATCH_SLOT."
+          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=false -f dry_run=true
+          echo "Dispatched internal-only squad preview build for slot $MATCH_SLOT; Telegram delivery is disabled until official XIs are verified."
 
       - name: Dispatch final XI report build for this fixture
         if: steps.stage.outputs.active == 'true' && steps.verify.outputs.confirmed == 'true' && steps.persist.outputs.dispatch == 'true'
@@ -172,5 +172,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
-          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=false
-          echo "Dispatched final-XI report build for slot $MATCH_SLOT."
+          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=true -f dry_run=false
+          echo "Dispatched validated final-XI report build for slot $MATCH_SLOT."
