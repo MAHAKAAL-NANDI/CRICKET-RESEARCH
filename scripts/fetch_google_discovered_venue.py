@@ -256,7 +256,11 @@ def normalize_venue_name(value):
     base = str(value or "").split(",", 1)[0]
     base = re.sub(r"\s*\([^)]*\)", "", base)
     normalized = " ".join(base.casefold().split())
-    aliases = {"optus stadium": "perth stadium", "perth stadium": "perth stadium"}
+    aliases = {
+        "optus stadium": "perth stadium", "perth stadium": "perth stadium",
+        "engie stadium": "engie stadium",
+        "sydney showground stadium": "engie stadium",
+    }
     return aliases.get(normalized, normalized)
 
 
