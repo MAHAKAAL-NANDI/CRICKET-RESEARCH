@@ -92,7 +92,10 @@ def validate_player_history(player, target_date, target_format, target_gender, a
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] lacks a unique match ID, pre-match date, or HTTPS source.")
         if record_format not in accepted_formats:
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] has an unsupported format.")
-        if record_format not in target_aliases and str(record.get("gender") or "").casefold() != target_gender:
+        record_gender = str(record.get("gender") or "").casefold()
+        if record_gender and record_gender != target_gender:
+            raise SystemExit(f"Squad preview blocked: {name} history[{index}] has the wrong gender.")
+        if record_format not in target_aliases and record_gender != target_gender:
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] has no verified {target_gender} gender tag.")
         if match_id in seen:
             raise SystemExit(f"Squad preview blocked: {name} has duplicate history match ID {match_id}.")
@@ -251,7 +254,7 @@ def main():
             )
 
     validate_sections(data, expected, target_date, match.get("venue") or "", str(match.get("format") or "T20").upper())
-    print("Pre-toss names-only full-squad report ready: published squad names and every shared research panel are complete; player histories are deferred until the official XI.")
+    print("Pre-toss full-squad report ready: every published squad member has complete sourced T20-family history and every shared research panel is complete.")
 
 
 if __name__ == "__main__":
