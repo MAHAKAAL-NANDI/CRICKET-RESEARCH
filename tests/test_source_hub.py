@@ -173,7 +173,7 @@ class CentralSourceHubTests(unittest.TestCase):
         from source_hub import SOURCE_REGISTRY, _infer_provider
         expected = {
             "cricsheet", "espncricinfo", "cricbuzz", "cricket_australia",
-            "bbl", "bpl", "sa20", "bigballsdata", "fenstats",
+            "bbl", "bpl", "sa20", "bigballsdata",
             "pavilion_t20_max", "official_league_sources", "google_discovered",
             "opencricket", "pcb",
         }
@@ -192,6 +192,7 @@ class CentralSourceHubTests(unittest.TestCase):
             "sportradar": "https://developer.sportradar.com/cricket/reference/cricket-overview",
             "roanuz": "https://www.cricketapi.com/v5/graphql/docs",
             "acs_online_records": "https://stats.acscricket.com/cgi-bin/search.cgi",
+            "fenstats": "https://fenstats.in/venue/ground-x",
             "cricmetric": "https://www.cricmetric.com/player-stats/",
             "cricket_com": "https://www.cricket.com/",
             "wisden": "https://www.wisden.com/cricket-news/",
