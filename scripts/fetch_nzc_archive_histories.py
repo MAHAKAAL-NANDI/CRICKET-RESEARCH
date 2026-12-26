@@ -314,7 +314,7 @@ def discover_player_match_urls(players):
             match_parser = ArchiveParser()
             match_parser.feed(fetch(t20_url))
             match_entries = [(href, label) for href, label in match_parser.links
-                             if re.search(r"\\b(?:v|vs)\\b", label, re.I)]
+                             if re.search(r"\b(?:v|vs)\b", label, re.I)]
             scorecard_hrefs = [href for href, _ in match_entries if "/Scorecards/" in href]
             normalized = [urljoin(t20_url, href) for href in scorecard_hrefs]
             return player, profile_url, t20_url, len(match_entries), normalized[-20:]
