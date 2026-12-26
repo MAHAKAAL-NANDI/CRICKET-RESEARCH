@@ -24,23 +24,27 @@ SECTION_ENGINES = {
         ("scripts/fetch_h2h_cricsheet.py", 300),
         ("scripts/fetch_opencricket_research.py", 360),
         ("scripts/fetch_cricsheet_histories.py", 900),
+        ("scripts/fetch_official_league_sources.py", 480),
     ],
     "team_form_last_5": [
         ("scripts/fetch_team_last_5_cricsheet.py", 300),
         ("scripts/fetch_opencricket_research.py", 360),
         ("scripts/fetch_cricsheet_histories.py", 900),
+        ("scripts/fetch_official_league_sources.py", 480),
     ],
     "venue_last_10": [
         ("scripts/fetch_fenstats_venue.py", 300),
         ("scripts/fetch_google_discovered_venue.py", 300),
         ("scripts/fetch_opencricket_research.py", 360),
         ("scripts/fetch_cricsheet_histories.py", 900),
+        ("scripts/fetch_official_league_sources.py", 480),
     ],
     "same_ground_each_team_last_5": [
         ("scripts/fetch_fenstats_venue.py", 300),
         ("scripts/fetch_google_discovered_venue.py", 300),
         ("scripts/fetch_opencricket_research.py", 360),
         ("scripts/fetch_cricsheet_histories.py", 900),
+        ("scripts/fetch_official_league_sources.py", 480),
     ],
     # Fetch the complete published squads before player histories so every
     # listed squad member is included in the history coverage audit.
@@ -49,6 +53,8 @@ SECTION_ENGINES = {
     ],
     "player_histories": [
         ("scripts/fetch_cricsheet_histories.py", 900),
+        ("scripts/fetch_espn_player_histories.py", 480),
+        ("scripts/fetch_espncricinfo_statsguru_direct.py", 600),
         ("scripts/fetch_cricbuzz_player_histories.py", 180),
         ("scripts/fetch_opencricket_profiles.py", 120),
         ("scripts/fetch_cricket_australia_histories.py", 480),
