@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.section_research_engines import build_status
+from scripts.section_research_engines import build_status, _short_career_complete
 
 
 class SectionResearchAuditTests(unittest.TestCase):
@@ -50,6 +50,70 @@ class SectionResearchAuditTests(unittest.TestCase):
                            if row["section"] == "same_ground_each_team_last_5")
         self.assertEqual(same_ground["records_by_team"]["A"], 0)
         self.assertFalse(same_ground["complete"])
+
+    def test_same_ground_accepts_complete_archive_when_team_has_fewer_than_five(self):
+        records = []
+        for index in range(4):
+            row = self.source_row("match", f"A-{index}", {
+                "date": f"2026-12-{index + 1:02d}", "teams": "A vs B",
+                "score": "150/5 vs 145/8", "result": "A won by 5 runs",
+                "venue": "Ground X", "format": "T20", "gender": "male",
+            }, ["same_ground_last_5"])
+            row["sources"] = [{"provider": "cricsheet",
+                               "url": "https://cricsheet.org/downloads/all_json.zip"}]
+            records.append(row)
+        row = self.source_row("match", "B-extra", {
+            "date": "2026-12-05", "teams": "B vs C",
+            "score": "140/4 vs 138/7", "result": "B won by 2 runs",
+            "venue": "Ground X", "format": "T20", "gender": "male",
+        }, ["same_ground_last_5"])
+        row["sources"] = [{"provider": "cricsheet",
+                           "url": "https://cricsheet.org/downloads/all_json.zip"}]
+        records.append(row)
+        status = build_status({
+            "records": records,
+            "source_registry": {"cricsheet": {"integration": "active"}},
+        }, {"target_match": self.target()})
+        same_ground = next(row for row in status["sections"]
+                           if row["section"] == "same_ground_each_team_last_5")
+        self.assertEqual(same_ground["records_by_team"], {"A": 4, "B": 5})
+        self.assertTrue(same_ground["complete"])
+        self.assertEqual(same_ground["completeness_basis_by_team"]["A"],
+                         "complete_cricsheet_archive_contains_fewer_than_five")
+
+    def test_under_five_same_ground_records_do_not_pass_without_archive_evidence(self):
+        records = []
+        for index in range(4):
+            records.append(self.source_row("match", f"A-{index}", {
+                "date": f"2026-12-{index + 1:02d}", "teams": "A vs B",
+                "score": "150/5 vs 145/8", "result": "A won by 5 runs",
+                "venue": "Ground X", "format": "T20", "gender": "male",
+            }, ["same_ground_last_5"]))
+        status = build_status({"records": records}, {"target_match": self.target()})
+        same_ground = next(row for row in status["sections"]
+                           if row["section"] == "same_ground_each_team_last_5")
+        self.assertEqual(same_ground["records_by_team"], {"A": 4, "B": 4})
+        self.assertFalse(same_ground["complete"])
+
+    def test_short_career_accepts_official_franchise_stats_host(self):
+        profile = {
+            "history_status": "complete_career_under_10",
+            "history_checked_at": "2026-12-26",
+            "history_sources_checked": ["Sydney Thunder official stats", "Cricsheet"],
+            "history_career_coverage": {
+                "career_t20_appearances": 2, "verified_match_records": 2,
+                "coverage_complete": True,
+                "evidence": [
+                    {"source_name": "Sydney Thunder official Big Bash career stats",
+                     "source_url": "https://www.sydneythunder.com.au/players/CA%3A14599",
+                     "finding": "Overall Big Bash Career Stats reports two Matches Played."},
+                    {"source_name": "Cricsheet men's T20 archive",
+                     "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                     "finding": "The archive corroborates a recorded appearance; the official franchise profile establishes the career total."},
+                ],
+            },
+        }
+        self.assertTrue(_short_career_complete(profile, 2))
 
     def test_team_form_is_checked_for_each_team_not_pooled(self):
         records = [self.source_row("team_form", f"A-{index}", {
