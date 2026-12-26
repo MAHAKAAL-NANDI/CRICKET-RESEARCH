@@ -238,6 +238,11 @@ def build_hub(data):
                 enriched["teams"] = str(team) + " vs " + str(enriched.get("opponent"))
             if not enriched.get("score") and enriched.get("opponent_score"):
                 enriched["score"] = str(enriched.get("score") or "") + " vs " + str(enriched.get("opponent_score"))
+            # Publish one canonical match record as well as the team-oriented
+            # form view. This lets H2H, venue and same-ground sections reuse
+            # the same scorecard regardless of which collector supplied it.
+            if enriched.get("teams") and enriched.get("score"):
+                add("match", enriched, "team_last_5")
             add("team_form", enriched, "team_last_5")
 
     for team in data.get("teams") or []:
