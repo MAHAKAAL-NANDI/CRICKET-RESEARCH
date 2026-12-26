@@ -109,7 +109,7 @@ def _infer_provider(url):
         ("bigballsdata.com", "bigballsdata"), ("fenstats.in", "fenstats"),
         ("tigzig.com", "tigzig"), ("pavilion-cricket.com", "pavilion_t20_max"), ("google.com", "google_discovered"),
         ("icc-cricket.com", "icc"), ("bcci.tv", "bcci"), ("ecb.co.uk", "ecb"),
-        ("pcb.com.pk", "pcb"), ("cricket.co.za", "csa"), ("nzc.nz", "nzc"),
+        ("pcb.com.pk", "pcb"), ("cricket.co.za", "csa"), ("archive.nzc.nz", "nzc_archive"), ("nzc.nz", "nzc"),
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
         ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
         ("cricketireland.ie", "cricket_ireland"), ("kncb.nl", "kncb"), ("hkcricket.org", "cricket_hong_kong"), ("cricketnepal.org.np", "cricket_nepal"), ("cricketmalaysia.com", "cricket_malaysia"), ("cricketnamibia.com", "cricket_namibia"), ("cricketscotland.com", "cricket_scotland"), ("emiratescricket.com", "emirates_cricket"), ("usacricket.org", "usa_cricket"), ("ugandacricket.com", "uganda_cricket"), ("opencricketapi.com", "opencricket"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
