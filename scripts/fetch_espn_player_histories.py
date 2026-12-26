@@ -37,6 +37,20 @@ PROFILE_IDS = {
     "callumvidler": ("1357426", "callum-vidler"),
     "olipatterson": ("1451793", "oli-patterson"),
     "thomasbalkin": ("1356604", "thomas-balkin"),
+    # Otago Volts / Canterbury Kings published squads (profile IDs verified against exact player identities).
+    "jacobcumming": ("1294587", "jacob-cumming"),
+    "zaccumming": ("1412752", "zac-cumming"),
+    "tobyhart": ("1458143", "toby-hart"),
+    "jarrodmckay": ("1205097", "jarrod-mckay"),
+    "thomasoconnor": ("1476858", "thomas-o-connor"),
+    "thornparkes": ("1300569", "thorn-parkes"),
+    "raunaqkapur": ("1161034", "raunaq-kapur"),
+    "rhysmariu": ("1193528", "rhys-mariu"),
+    "campaul": ("1410575", "cameron-paul"),
+    "mattrowe": ("1412743", "matt-rowe"),
+    "matthenry": ("506612", "matt-henry"),
+    "willorourke": ("1211825", "will-o-rourke"),
+    "gusmckenzie": ("1129664", "angus-mckenzie"),
 }
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
