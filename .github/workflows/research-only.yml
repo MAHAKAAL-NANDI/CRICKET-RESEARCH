@@ -36,6 +36,8 @@ on:
       - scripts/fetch_match_squads.py
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
+      - scripts/fetch_nzc_archive_histories.py
+      - tests/test_nzc_archive_histories.py
       - scripts/fetch_cricket_australia_histories.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_opencricket_profiles.py
@@ -120,6 +122,10 @@ jobs:
         id: xi_poll
         continue-on-error: true
         run: python scripts/poll_official_xi.py --timeout-seconds 0
+      - name: Supplement published-squad histories from official NZC Super Smash archive
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/fetch_nzc_archive_histories.py
       - name: Collect Cricsheet player, H2H, venue and same-ground research
         env:
           FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
