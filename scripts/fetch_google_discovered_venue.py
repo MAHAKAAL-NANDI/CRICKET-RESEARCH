@@ -232,27 +232,55 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
         output.append({
             "date": date, "teams": batting_first + " vs " + batting_second,
             "score": score1 + " vs " + score2, "result": result,
-            "format": match_format, "gender": "men", "competition": "Men's One-Day Internationals" if match_format == "ODI" else "Men's Twenty20 Internationals",
+            "format": match_format, "gender": "male", "competition": "Men's Twenty20 Internationals",
             "venue": venue, "source": results_url, "source_url": totals_url,
             "match_id": ("cricinfo" if "cricinfo.com" in results_url else "primecaptain") + ":" + date + ":" + team1 + ":" + team2,
         })
     return output
 
 
+def normalize_team_name(value):
+    normalized = " ".join(str(value or "").casefold().split())
+    aliases = {
+        "sixers": "sydney sixers", "sydney": "sydney sixers",
+        "heat": "brisbane heat", "brisbane": "brisbane heat",
+        "stars": "melbourne stars", "renegades": "melbourne renegades",
+        "scorchers": "perth scorchers", "strikers": "adelaide strikers",
+        "hurricanes": "hobart hurricanes", "thunder": "sydney thunder",
+    }
+    return aliases.get(normalized, normalized)
+
+
+def is_eligible_mens_t20_venue_row(record, venue, target_date):
+    fmt = str(record.get("format") or "").upper()
+    if fmt not in {"T20", "T20I", "IT20"}:
+        return False
+    if str(record.get("gender") or "").casefold() != "male":
+        return False
+    if not str(record.get("date") or "") or str(record.get("date")) >= target_date:
+        return False
+    if any(tag in str(record.get("result") or "").casefold()
+           for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned")):
+        return False
+    wanted_ground = " ".join(str(venue or "").split(",")[0].casefold().split())
+    actual_ground = " ".join(str(record.get("venue") or "").split(",")[0].casefold().split())
+    return bool(wanted_ground and actual_ground == wanted_ground and valid_source(record.get("source_url") or record.get("source")))
+
+
 def build_same_ground_by_team(rows, team_names):
-    """Return each finalist's five latest appearances at this venue, with opponents."""
+    """Return each finalist's five latest men's T20-family appearances at this venue."""
     result = {}
     for team_name in team_names:
-        wanted = " ".join(str(team_name or "").casefold().split())
+        wanted = normalize_team_name(team_name)
         appearances = []
         for record in rows:
             raw_sides = re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I)
-            sides = [" ".join(part.casefold().split()) for part in raw_sides]
+            sides = [normalize_team_name(part) for part in raw_sides]
             if len(sides) != 2 or wanted not in sides:
                 continue
             opponent_index = 1 if sides[0] == wanted else 0
             opponent = " ".join(raw_sides[opponent_index].split())
-            if not opponent or sides[opponent_index] == wanted:
+            if not opponent or sides[opponent_index] == sides[1 - opponent_index]:
                 continue
             appearances.append({**record, "team": team_name, "opponent": opponent})
         result[team_name] = sorted(appearances, key=lambda item: str(item.get("date") or ""), reverse=True)[:5]
@@ -269,12 +297,10 @@ def main():
 
     fresh = []
     failures = []
-    # The required venue panel is the ten most recent matches at this ground,
-    # irrespective of format. Barabati has too few T20Is to satisfy a T20-only
-    # query, so collect ODI and T20I scorecards independently and merge by date.
+    # Only men's T20-family scorecards belong in the venue panel.
+    # ODI and Test records are never fallback samples for a T20 fixture.
     formats = [
-        ("ODI", "One-Day Internationals"),
-        ("T20I", "Twenty20 Internationals"),
+        ("T20I", "Men's Twenty20 Internationals"),
     ]
     for match_format, label in formats:
         try:
@@ -300,11 +326,12 @@ def main():
     merged = list(data.get("venue_last_10_matches") or []) + fresh
     unique = {}
     for item in merged:
+        if not is_eligible_mens_t20_venue_row(item, venue, target_date):
+            continue
         date = str(item.get("date") or "")
         teams = frozenset(x.strip().casefold() for x in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
         scores = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in re.split(r"\s+vs\s+", str(item.get("score") or ""), flags=re.I) if re.match(r"^\s*\d+", part)))
-        source = item.get("source_url") or item.get("source")
-        if not date or date >= target_date or len(teams) != 2 or len(scores) != 2 or not valid_source(source):
+        if not date or len(teams) != 2 or len(scores) != 2:
             continue
         unique.setdefault((date, teams, scores), item)
     ordered = sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
@@ -312,12 +339,31 @@ def main():
 
     same = data.get("same_ground_last_5") or {}
     team_names=[match.get("team_1"), match.get("team_2")]
-    by_team=build_same_ground_by_team(sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True), team_names)
+    # Cricsheet may have already assembled a larger, independent set than the
+    # ten-row display panel. Preserve those records; never replace them with a
+    # shorter fallback assembled from only the displayed last-ten rows.
+    prior_by_team = same.get("by_team") or {}
+    same_candidates = []
+    for rows in prior_by_team.values():
+        same_candidates.extend(row for row in (rows or [])
+                              if is_eligible_mens_t20_venue_row(row, venue, target_date))
+    same_candidates.extend(unique.values())
+    same_unique = {}
+    for item in same_candidates:
+        sides = frozenset(normalize_team_name(x) for x in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
+        score_values = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in re.split(r"\s+vs\s+", str(item.get("score") or ""), flags=re.I) if re.match(r"^\s*\d+", part)))
+        key = (str(item.get("date") or ""), sides, score_values)
+        if key[0] and len(sides) == 2 and len(score_values) == 2:
+            same_unique.setdefault(key, item)
+    by_team = build_same_ground_by_team(
+        sorted(same_unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True),
+        team_names,
+    )
     same.pop("matches", None)
     same.update({
         "verified": len(team_names) == 2 and all(len(by_team.get(name) or []) == 5 for name in team_names),
         "by_team": by_team,
-        "source": "PrimeCaptain exact-ground scorecards; five latest venue appearances for each finalist.",
+        "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
@@ -328,7 +374,7 @@ def main():
         str(row.get("source_url") or "") for row in fresh if row.get("source_url")
     })
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Verified all-format exact-ground sample: {len(ordered)}/10.")
+    print(f"Verified men's T20-family exact-ground sample: {len(ordered)}/10.")
     if failures:
         print("Venue source warnings: " + "; ".join(failures), file=sys.stderr)
     if len(ordered) < 10:
