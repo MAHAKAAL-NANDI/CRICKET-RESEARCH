@@ -71,7 +71,9 @@ permissions:
 
 concurrency:
   group: nandi-cricket-research-only
-  cancel-in-progress: false
+  # Branch research is read-only/dry-run and can be superseded safely; main
+  # production runs remain non-cancellable to protect Telegram send receipts.
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 jobs:
   research:
