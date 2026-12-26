@@ -24,11 +24,13 @@ SOURCE_LABEL = "NZC official Super Smash archive scorecards"
 MAX_SEASONS = 16
 KNOWN_PLAYER_PROFILES = {
     "jarrodmckay": "https://archive.nzc.nz/Players/2126/2126963/2126963.html",
+    "lachieharper": "https://archive.nzc.nz/Players/2257/2257733/2257733.html",
     "thornparkes": "https://archive.nzc.nz/Players/1759/1759549/1759549.html",
     "raunaqkapur": "https://archive.nzc.nz/Players/2245/2245789/2245789.html",
     "rhysmariu": "https://archive.nzc.nz/Players/2026/2026332/2026332.html",
     "gusmckenzie": "https://archive.nzc.nz/Players/1777/1777958/1777958.html",
     "mattrowe": "https://archive.nzc.nz/Players/2628/2628565/2628565.html",
+    "campaul": "https://archive.nzc.nz/Players/2276/2276509/2276509.html",
     "willorourke": "https://archive.nzc.nz/Players/2198/2198575/2198575.html",
 }
 
