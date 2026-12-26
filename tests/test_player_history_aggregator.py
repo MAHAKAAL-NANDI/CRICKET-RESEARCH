@@ -55,7 +55,7 @@ class PlayerHistoryAggregatorTests(unittest.TestCase):
     def test_rejects_rows_without_https_source_or_required_scorecard_stats(self):
         player = {"name": "Player B", "recent_matches": [
             self.row("2026-11-01", "A", "1", "http://bad.example/1"),
-            self.row("2026-11-02", "B", "2", "https://example.com/2"),
+            dict(self.row("2026-11-02", "B", "2", "https://example.com/2"), bowling={}),
             dict(self.row("2026-11-03", "C", "3", "https://example.com/3"), batting={}),
         ]}
         coverage = aggregator.aggregate_player(player, "2026-12-01")
