@@ -174,6 +174,8 @@ def validate_player_history_coverage(player):
         # Exact totals plus two distinct official/independent audits determine
         # completeness; the mutable label alone must not override that proof.
         coverage=player.get("history_career_coverage") or {}
+        if status == "partial_verified_history" and not coverage:
+            return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
         try:
             career_total=int(coverage.get("career_t20_appearances"))
             record_total=int(coverage.get("verified_match_records"))
