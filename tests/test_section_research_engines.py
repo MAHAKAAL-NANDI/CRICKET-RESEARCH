@@ -4,50 +4,106 @@ from scripts.section_research_engines import build_status
 
 
 class SectionResearchAuditTests(unittest.TestCase):
-    def source_row(self, record_type, rid, data, sections):
+    def source_row(self, record_type, rid, data, sections, player=None):
         return {
             "record_id": rid,
             "record_type": record_type,
             "data": data,
             "sections": sections,
+            "player": player,
             "sources": [{"provider": "test_source", "url": "https://example.org/scorecard/" + rid}],
             "source_providers": ["test_source"],
         }
 
+    def target(self):
+        return {"team_1": "A", "team_2": "B", "date": "2026-12-24", "venue": "Ground X"}
+
     def test_missing_sections_are_explicitly_incomplete(self):
-        fixture = {"target_match": {"team_1": "A", "team_2": "B",
-                    "date": "2026-12-24", "venue": "Ground X"}}
-        status = build_status({"records": []}, fixture)
+        status = build_status({"records": []}, {"target_match": self.target()})
         self.assertFalse(status["complete"])
         self.assertTrue(all(not row["complete"] for row in status["sections"]))
 
-    def test_same_ground_audit_requires_five_independent_matches_per_team(self):
-        target = {"team_1": "A", "team_2": "B", "date": "2026-12-24", "venue": "Ground X"}
+    def test_same_ground_audit_requires_five_completed_matches_per_team(self):
         records = []
         for team in ("A", "B"):
             for index in range(5):
                 other = "B" if team == "A" else "A"
                 records.append(self.source_row("match", f"{team}-{index}", {
                     "date": f"2026-12-{index + 1:02d}", "teams": f"{team} vs {other}",
-                    "score": "150/5 vs 145/8", "result": f"{team} won",
+                    "score": "150/5 vs 145/8", "result": f"{team} won by 5 runs",
                     "venue": "Ground X",
                 }, ["same_ground_last_5"]))
-        status = build_status({"records": records}, {"target_match": target})
+        status = build_status({"records": records}, {"target_match": self.target()})
         same_ground = next(row for row in status["sections"]
                            if row["section"] == "same_ground_each_team_last_5")
         self.assertEqual(same_ground["records_by_team"], {"A": 5, "B": 5})
         self.assertTrue(same_ground["complete"])
 
+    def test_same_ground_ignores_rows_without_completed_scorecards(self):
+        records = [self.source_row("match", f"A-{index}", {
+            "date": f"2026-12-{index + 1:02d}", "teams": "A vs C",
+            "score": "150/5 vs —", "result": "A won by 5 runs",
+            "venue": "Ground X",
+        }, ["same_ground_last_5"]) for index in range(5)]
+        status = build_status({"records": records}, {"target_match": self.target()})
+        same_ground = next(row for row in status["sections"]
+                           if row["section"] == "same_ground_each_team_last_5")
+        self.assertEqual(same_ground["records_by_team"]["A"], 0)
+        self.assertFalse(same_ground["complete"])
+
     def test_team_form_is_checked_for_each_team_not_pooled(self):
-        target = {"team_1": "A", "team_2": "B", "date": "2026-12-24", "venue": "Ground X"}
         records = [self.source_row("team_form", f"A-{index}", {
             "date": f"2026-12-{index + 1:02d}", "team": "A", "opponent": "C",
-            "score": "150/5", "opponent_score": "145/8", "result": "A won",
+            "score": "150/5", "opponent_score": "145/8", "result": "A won by 5 runs",
         }, ["team_last_5"]) for index in range(5)]
-        status = build_status({"records": records}, {"target_match": target})
+        status = build_status({"records": records}, {"target_match": self.target()})
         form = next(row for row in status["sections"] if row["section"] == "team_form_last_5")
         self.assertEqual(form["records_by_team"], {"A": 5, "B": 0})
         self.assertFalse(form["complete"])
+
+    def test_player_history_requires_ten_complete_records_for_every_squad_member(self):
+        records = [
+            self.source_row("squad", "squad-A", {"team": "A", "players": ["A1", "A2"]}, ["squads"]),
+            self.source_row("squad", "squad-B", {"team": "B", "players": ["B1"]}, ["squads"]),
+        ]
+        for player, count in (("A1", 10), ("A2", 9), ("B1", 10)):
+            for index in range(count):
+                row = self.source_row("player_appearance", f"{player}-{index}", {
+                    "date": f"2026-12-{index + 1:02d}", "opponent": "Other",
+                    "match_id": f"{player}-match-{index}", "format": "T20",
+                    "batting": {"runs": 10}, "bowling": {"overs": "1"},
+                }, ["player_histories"], player=player)
+                records.append(row)
+        status = build_status({"records": records}, {"target_match": self.target()})
+        players = next(row for row in status["sections"] if row["section"] == "player_histories")
+        self.assertEqual(players["players_by_team"]["A"]["players_with_10_histories"], 1)
+        self.assertFalse(players["complete"])
+
+    def test_player_history_passes_only_when_every_squad_member_is_covered(self):
+        records = [
+            self.source_row("squad", "squad-A", {"team": "A", "players": ["A1"]}, ["squads"]),
+            self.source_row("squad", "squad-B", {"team": "B", "players": ["B1"]}, ["squads"]),
+        ]
+        for player in ("A1", "B1"):
+            for index in range(10):
+                records.append(self.source_row("player_appearance", f"{player}-{index}", {
+                    "date": f"2026-12-{index + 1:02d}", "opponent": "Other",
+                    "match_id": f"{player}-match-{index}", "format": "T20",
+                    "batting": {"runs": 10}, "bowling": {"overs": "1"},
+                }, ["player_histories"], player=player))
+        status = build_status({"records": records}, {"target_match": self.target()})
+        players = next(row for row in status["sections"] if row["section"] == "player_histories")
+        self.assertTrue(players["complete"])
+
+    def test_venue_audit_rejects_scheduled_or_unscored_matches(self):
+        records = [self.source_row("match", f"venue-{index}", {
+            "date": f"2026-12-{index + 1:02d}", "teams": "A vs C",
+            "score": "150/5 vs —", "result": "scheduled", "venue": "Ground X",
+        }, ["venue_last_10_matches"]) for index in range(10)]
+        status = build_status({"records": records}, {"target_match": self.target()})
+        venue = next(row for row in status["sections"] if row["section"] == "venue_last_10")
+        self.assertEqual(venue["records_found"], 0)
+        self.assertFalse(venue["complete"])
 
 
 class SectionEnginePlanTests(unittest.TestCase):
@@ -73,8 +129,6 @@ class SectionEnginePlanTests(unittest.TestCase):
         all_commands = [command for providers in SECTION_ENGINES.values()
                         for command, _timeout in providers]
         self.assertIn("scripts/fetch_cricsheet_histories.py", all_commands)
-        # Reuse is expected: the runner deduplicates a shared adapter per run
-        # while each section still owns an independent source-search plan.
         self.assertLess(len(set(all_commands)), len(all_commands))
 
 
