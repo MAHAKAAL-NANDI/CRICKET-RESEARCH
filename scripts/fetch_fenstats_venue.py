@@ -98,15 +98,27 @@ def innings_within_t20_limit(score):
             return False
     return True
 
+def normalize_team_name(value):
+    """Normalize common scorecard abbreviations to canonical BBL team names."""
+    normalized = " ".join(str(value or "").casefold().split())
+    aliases = {
+        "sixers": "sydney sixers", "sydney": "sydney sixers",
+        "heat": "brisbane heat", "brisbane": "brisbane heat",
+        "stars": "melbourne stars", "renegades": "melbourne renegades",
+        "scorchers": "perth scorchers", "strikers": "adelaide strikers",
+        "hurricanes": "hobart hurricanes", "thunder": "sydney thunder",
+    }
+    return aliases.get(normalized, normalized)
+
 def build_same_ground_by_team(rows, team_names):
     """Return each finalist's five latest appearances at this venue, with opponents."""
     result = {}
     for team_name in team_names:
-        wanted = " ".join(str(team_name or "").casefold().split())
+        wanted = normalize_team_name(team_name)
         appearances = []
         for record in rows:
             raw_sides = re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I)
-            sides = [" ".join(part.casefold().split()) for part in raw_sides]
+            sides = [normalize_team_name(part) for part in raw_sides]
             if len(sides) != 2 or wanted not in sides:
                 continue
             opponent_index = 1 if sides[0] == wanted else 0
@@ -129,13 +141,14 @@ def apply_filtered_rows(data, venue, fresh_records):
         date=str(item.get("date") or "")
         if not date or runs is None: continue
         unique.setdefault((date,runs),item)
+    merged_unique=unique
     ordered=sorted(unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True)[:10]
     data["venue_last_10_matches"]=ordered
     data["venue_last_10_source"]=f"Filtered exact-ground T20-family records ({gender}); deduplicated by date and innings runs"
     same=data.get("same_ground_last_5") or {}
     target=data.get("target_match") or {}
     team_names=[target.get("team_1"), target.get("team_2")]
-    by_team=build_same_ground_by_team(sorted(unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True), team_names)
+    by_team=build_same_ground_by_team(sorted(merged_unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True), team_names)
     same["by_team"]=by_team
     same.pop("matches", None)
     same["verified"]=len(team_names)==2 and all(len(by_team.get(name) or [])==5 for name in team_names)
