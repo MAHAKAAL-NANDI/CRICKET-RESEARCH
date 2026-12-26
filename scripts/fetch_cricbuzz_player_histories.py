@@ -20,7 +20,22 @@ UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
 HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
-KNOWN_PROFILE_LINKS = {"rileykingsell": ("1431003", "riley-kingsell"), "brycejackson": ("55587", "bryce-jackson")}
+KNOWN_PROFILE_LINKS = {
+    "rileykingsell": ("1431003", "riley-kingsell"),
+    "brycejackson": ("55587", "bryce-jackson"),
+    "jacobcumming": ("23056", "jacob-cumming"),
+    "zaccumming": ("53814", "zac-cumming"),
+    "tobyhart": ("1433296", "toby-hart"),
+    "jarrodmckay": ("15704", "jarrod-mckay"),
+    "thomasoconnor": ("1451578", "thomas-o-connor"),
+    "thornparkes": ("24311", "thorn-parkes"),
+    "raunaqkapur": ("14236", "raunaq-kapur"),
+    "rhysmariu": ("15204", "rhys-mariu"),
+    "gusmckenzie": ("13369", "angus-mckenzie"),
+    "mattrowe": ("53832", "matt-rowe"),
+    "matthenry": ("9067", "matt-henry"),
+    "willorourke": ("15925", "william-orourke"),
+}
 
 
 def norm(value):
@@ -265,13 +280,19 @@ def main():
         print("Cricbuzz player-history supplement skipped: target date is invalid.")
         return 0
     scorecard_url = str(match.get("cricbuzz_match_url") or "").strip()
-    if not scorecard_url.startswith("https://www.cricbuzz.com/"):
-        print("Cricbuzz player-history supplement skipped: fixture-bound squad URL is unavailable.")
-        return 0
-    try:
-        profiles = profile_map(scorecard_url)
-    except Exception as exc:
-        print("Cricbuzz profile-link discovery unavailable: " + str(exc))
+    profiles = {}
+    if scorecard_url.startswith("https://www.cricbuzz.com/"):
+        try:
+            profiles = profile_map(scorecard_url)
+        except Exception as exc:
+            print("Cricbuzz fixture profile-link discovery unavailable: " + str(exc))
+    # A fixture URL is helpful for discovering new IDs, but it is not required:
+    # exact, independently verified profile IDs below let every published-squad
+    # player be researched even when the fixture has no Cricbuzz match binding.
+    for player_key, profile in KNOWN_PROFILE_LINKS.items():
+        profiles.setdefault(player_key, profile)
+    if not profiles:
+        print("Cricbuzz player-history supplement has no resolved profile IDs; other collectors will continue.")
         return 0
     before_date = target_date
     xi = data.get("official_playing_xi") or {}
