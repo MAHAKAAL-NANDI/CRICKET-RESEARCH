@@ -2,7 +2,7 @@
 """Discover fixture-bound playing XIs from Cricket Australia's official scorecard API.
 
 The adapter fails closed: it accepts only an exact date/team fixture and exactly
-11 non-twelfth-man players for each side. It never treats a published squad as XI.
+11 playing players for each side. It excludes both twelfth men and designated fielders, which Cricket Australia lists separately from the playing XI.
 """
 import json
 import re
@@ -87,7 +87,7 @@ def extract_official_xi(card, target, source_url, observed_at=None, expected_fix
     selected = {team: [] for team in expected_names}
     seen_ids = {team: set() for team in expected_names}
     for player in players:
-        if not isinstance(player, dict) or player.get("isTwelthMan") is True:
+        if (not isinstance(player, dict) or player.get("isTwelthMan") is True\n                or player.get("isDesignatedFielder") is True):
             continue
         team_id = str(player.get("teamId") or "")
         team = next((name for name, tid in id_for_team.items() if tid == team_id), None)
@@ -117,7 +117,7 @@ def extract_official_xi(card, target, source_url, observed_at=None, expected_fix
         "teams": selected,
         "verification_method": (
             "Cricket Australia official scorecard API; exact fixture date and both team "
-            "identities matched; exactly 11 non-twelfth players verified per team."
+            "identities matched; twelfth men and designated fielders excluded; exactly 11 playing players verified per team."
         ),
     }
 
