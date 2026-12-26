@@ -26,7 +26,7 @@ SECTION_CONTRACTS = (
     ("squads", "Full published squads with source", "squad", 2, ("squads",),
      ("team", "players")),
     ("official_playing_xi", "Exact-fixture verified official playing XI", "playing_xi", 2, ("official_playing_xi",),
-     ("team", "players", "source", "target_match_key")),
+     ("team", "players", "source", "target_match_key", "status", "announced_at")),
 )
 
 def _norm(value):
@@ -212,7 +212,7 @@ def build_status(hub, fixture):
         if row.get("record_type") != "playing_xi" or not _source_urls(row):
             continue
         data = row.get("data") or {}
-        if data.get("target_match_key") != match_key:
+        if data.get("target_match_key") != match_key or data.get("status") != "confirmed" or not data.get("announced_at"):
             continue
         xi_by_team[_norm(data.get("team"))] = [str(name).strip() for name in (data.get("players") or []) if str(name or "").strip()]
     xi_section["players_by_team"] = {team: len(xi_by_team.get(_norm(team), [])) for team in teams}
