@@ -93,7 +93,7 @@ def section_status(hub, key, title, record_type, minimum, section_tags, fields,
         if record_type in {"match", "team_form", "player_appearance"} and not day:
             continue
         if key == "h2h_last_5":
-            sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
+            sides = [_team_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
             if len(sides) != 2 or set(sides) != {_team_norm(teams[0]), _team_norm(teams[1])}:
                 continue
             if not _scorecard_complete(data):
