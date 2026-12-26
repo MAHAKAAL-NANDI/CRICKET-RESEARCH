@@ -18,6 +18,7 @@ KNOWN_MENS_T20_COMPETITIONS={
     "2673":"KFC Big Bash League 2024-25 (BBL|14)",
     "3185":"Big Bash League 2025-26 (BBL|15)",
     "4691":"KFC Big Bash League 2026-27 (BBL|16)",
+    "4708":"Study NT Top End T20 Series 2026",
 }
 
 def norm(v):
@@ -36,11 +37,11 @@ def get(path,params=None):
     return data,url
 
 def is_supported_mens_t20_competition(label):
-    """Recognize senior men's Big Bash and Queensland T20 Max competitions only."""
+    """Recognize men's Big Bash, Top End T20 and Queensland T20 Max competitions."""
     value=str(label or "")
     if re.search(r"women|woman|female|hundred|wbb(l)?",value,re.I):
         return False
-    return bool(re.search(r"big bash|\bBBL\b|T20\s*Max",value,re.I))
+    return bool(re.search(r"big bash|\bBBL\b|T20\s*Max|top\s*end\s*T20",value,re.I))
 
 
 def competitions(payload):
