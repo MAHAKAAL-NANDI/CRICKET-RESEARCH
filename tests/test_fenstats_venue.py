@@ -47,6 +47,17 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/junction-oval-melbourne",
         )
 
+    def test_fenstats_rows_need_explicit_page_gender_evidence(self):
+        row = {
+            "format": "T20", "venue": "Sydney Cricket Ground",
+            "teams": "Sydney Sixers vs Brisbane Heat", "competition": "T20",
+            "score": "160/5 (20.0) vs 159/7 (20.0)",
+            "gender": "male", "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        }
+        self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
+        row["gender_evidence"] = "male"
+        self.assertTrue(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
+
     def test_venue_sample_excludes_opposite_gender_records(self):
         row = {
             "format": "WT20",
