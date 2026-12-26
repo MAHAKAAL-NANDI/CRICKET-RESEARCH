@@ -254,7 +254,7 @@ def normalize_team_name(value):
 def normalize_venue_name(value):
     """Canonicalize venue aliases consistently across all source adapters."""
     base = str(value or "").split(",", 1)[0]
-    base = re.sub(r"\\s*\\([^)]*\\)", "", base)
+    base = re.sub(r"\s*\([^)]*\)", "", base)
     normalized = " ".join(base.casefold().split())
     aliases = {"optus stadium": "perth stadium", "perth stadium": "perth stadium"}
     return aliases.get(normalized, normalized)
