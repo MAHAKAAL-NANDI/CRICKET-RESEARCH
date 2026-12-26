@@ -1,23 +1,388 @@
 {
-  "target_match": {
-    "team_1": "Perth Scorchers",
-    "team_2": "Melbourne Stars",
-    "date": "2026-12-26",
-    "time": "3:45 PM IST",
-    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
-    "format": "T20",
-    "competition": "KFC Big Bash League 2026-27 — Match 13",
-    "cricbuzz_match_id": "167520",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/167520/prs-vs-mls-13th-match-big-bash-league-2026-27",
-    "bcci_match_id": "",
-    "bcci_match_url": "",
-    "icc_match_url": "",
-    "sources": [
-      "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "https://www.cricket.com.au/matches/CA:40731",
-      "https://www.cricbuzz.com/cricket-match-squads/167520/prs-vs-mls-13th-match-big-bash-league-2026-27"
-    ]
+  "espncricinfo_direct_version": 12,
+  "cricsheet_archives_checked": 3,
+  "opencricket_profiles_updated": 0,
+  "google_discovered_venue_status": "success",
+  "same_ground_last_5": {
+    "verified": true,
+    "by_team": {
+      "Perth Scorchers": [
+        {
+          "date": "2026-12-20",
+          "teams": "Hobart Hurricanes vs Perth Scorchers",
+          "score": "130/10 (18.4) vs 131/4 (14.0)",
+          "result": "Perth Scorchers won by 6 wickets",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1545504",
+          "gender": "male",
+          "team": "Perth Scorchers",
+          "opponent": "Hobart Hurricanes"
+        },
+        {
+          "date": "2026-01-25",
+          "teams": "Sydney Sixers vs Perth Scorchers",
+          "score": "132/10 (20.0) vs 133/4 (17.3)",
+          "result": "Perth Scorchers won by 6 wickets",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1493281",
+          "gender": "male",
+          "team": "Perth Scorchers",
+          "opponent": "Sydney Sixers"
+        },
+        {
+          "date": "2026-01-20",
+          "teams": "Perth Scorchers vs Sydney Sixers",
+          "score": "147/9 (20.0) vs 99/10 (15.0)",
+          "result": "Perth Scorchers won by 48 runs",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1493278",
+          "gender": "male",
+          "team": "Perth Scorchers",
+          "opponent": "Sydney Sixers"
+        },
+        {
+          "date": "2026-01-17",
+          "teams": "Melbourne Stars vs Perth Scorchers",
+          "score": "130/10 (18.2) vs 134/4 (16.5)",
+          "result": "Perth Scorchers won by 6 wickets",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1493276",
+          "gender": "male",
+          "team": "Perth Scorchers",
+          "opponent": "Melbourne Stars"
+        },
+        {
+          "date": "2026-01-07",
+          "teams": "Perth Scorchers vs Melbourne Renegades",
+          "score": "127/10 (19.2) vs 130/6 (20.0)",
+          "result": "Melbourne Renegades won by 4 wickets",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1493263",
+          "gender": "male",
+          "team": "Perth Scorchers",
+          "opponent": "Melbourne Renegades"
+        }
+      ],
+      "Melbourne Stars": [
+        {
+          "date": "2026-01-17",
+          "teams": "Melbourne Stars vs Perth Scorchers",
+          "score": "130/10 (18.2) vs 134/4 (16.5)",
+          "result": "Perth Scorchers won by 6 wickets",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1493276",
+          "gender": "male",
+          "team": "Melbourne Stars",
+          "opponent": "Perth Scorchers"
+        },
+        {
+          "date": "2024-12-15",
+          "teams": "Stars vs Scorchers",
+          "score": "146/9 (20.0) vs 150/4 (17.1)",
+          "result": "Scorchers won by 6 wickets",
+          "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at Perth Stadium (Optus Stadium), Perth, Australia",
+          "source": "https://fenstats.in/venue/perth-stadium",
+          "source_url": "https://fenstats.in/venue/perth-stadium",
+          "match_id": "fenstats:2024-12-15:Stars:Scorchers",
+          "team": "Melbourne Stars",
+          "opponent": "Scorchers"
+        },
+        {
+          "date": "2022-12-29",
+          "teams": "Melbourne Stars vs Perth Scorchers",
+          "score": "135/10 (20.0) vs 136/4 (17.3)",
+          "result": "Perth Scorchers won by 6 wickets",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1324643",
+          "gender": "male",
+          "team": "Melbourne Stars",
+          "opponent": "Perth Scorchers"
+        },
+        {
+          "date": "2020-01-15",
+          "teams": "Perth Scorchers vs Melbourne Stars",
+          "score": "86/10 (13.5) vs 89/2 (12.0)",
+          "result": "Melbourne Stars won by 8 wickets",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1195610",
+          "gender": "male",
+          "team": "Melbourne Stars",
+          "opponent": "Perth Scorchers"
+        },
+        {
+          "date": "2019-02-03",
+          "teams": "Perth Scorchers vs Melbourne Stars",
+          "score": "182/3 (20.0) vs 155/9 (20.0)",
+          "result": "Perth Scorchers won by 27 runs",
+          "format": "T20",
+          "competition": "Big Bash League",
+          "venue": "Perth Stadium",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1152561",
+          "gender": "male",
+          "team": "Melbourne Stars",
+          "opponent": "Perth Scorchers"
+        }
+      ]
+    },
+    "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist."
   },
+  "published_squads": {
+    "source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "sources": {
+      "Perth Scorchers": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "Melbourne Stars": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    },
+    "status": "published_match_squads",
+    "fixture_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
+    "checked_at": "2026-12-26T10:15:18.130658+00:00",
+    "teams": {
+      "Perth Scorchers": [
+        "Ashton Turner",
+        "Ashton Agar",
+        "Mahli Beardman",
+        "Cooper Connolly",
+        "Zak Crawley",
+        "Joel Curtis",
+        "Aneurin Donald",
+        "Albert Esterhuysen",
+        "Aaron Hardie",
+        "Calvin Harrison",
+        "Will Malajczuk",
+        "Mitch Marsh",
+        "Lance Morris",
+        "Jhye Richardson"
+      ],
+      "Melbourne Stars": [
+        "Peter Siddle",
+        "Finn Allen",
+        "Austin Anlezark",
+        "Hilton Cartwright",
+        "Sam Harper",
+        "Liam Hatcher",
+        "Blake Macdonald",
+        "Glenn Maxwell",
+        "Hamish McKenzie",
+        "Craig Overton",
+        "Jamie Overton",
+        "Tom Rogers",
+        "Matthew Spoors",
+        "Mac Wright"
+      ]
+    }
+  },
+  "bigballsdata_player_history_checked_at": "2026-12-26T10:18:18.658938+00:00",
+  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
+  "official_playing_xi": {
+    "announced_at": null,
+    "source": "",
+    "status": "pending",
+    "source_type": "",
+    "teams": {
+      "Perth Scorchers": [],
+      "Melbourne Stars": []
+    },
+    "observed_at": null,
+    "target_match_key": "Perth Scorchers|Melbourne Stars|2026-12-26"
+  },
+  "bigballsdata_player_history_series": "Big Bash League",
+  "pcb_top_end_history_version": 1,
+  "cricsheet_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
+  "cricsheet_history_xi_verified": false,
+  "ground_stats": {},
+  "squad_source": {
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI.",
+    "source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "checked_at": "2026-12-26T10:15:18.130658+00:00",
+    "status": "published_match_squads",
+    "fixture_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
+    "sources": {
+      "Perth Scorchers": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "Melbourne Stars": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    }
+  },
+  "h2h_last_5": [
+    {
+      "date": "2026-01-17",
+      "teams": "Melbourne Stars vs Perth Scorchers",
+      "score": "130/10 (18.2) vs 134/4 (16.5)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493276"
+    },
+    {
+      "date": "2024-12-15",
+      "teams": "Melbourne Stars vs Perth Scorchers",
+      "score": "146/9 (20.0) vs 150/4 (17.1)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443057"
+    },
+    {
+      "date": "2023-12-13",
+      "teams": "Melbourne Stars vs Perth Scorchers",
+      "score": "101/10 (19.1) vs 102/3 (13.5)",
+      "result": "Perth Scorchers won by 7 wickets",
+      "venue": "Melbourne Cricket Ground",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1386100"
+    },
+    {
+      "date": "2022-12-29",
+      "teams": "Melbourne Stars vs Perth Scorchers",
+      "score": "135/10 (20.0) vs 136/4 (17.3)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "venue": "Perth Stadium",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324643"
+    },
+    {
+      "date": "2022-12-23",
+      "teams": "Perth Scorchers vs Melbourne Stars",
+      "score": "229/7 (20.0) vs 168/8 (20.0)",
+      "result": "Perth Scorchers won by 61 runs",
+      "venue": "Junction Oval, Melbourne",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1324635"
+    }
+  ],
+  "cricsheet_history_checked_at": "2026-12-26T10:15:50.121739+00:00",
+  "bigballsdata_player_history_scorecards_fetched": 49,
+  "bigballsdata_player_history_unavailable_scorecards": 5,
+  "fenstats_venue_version": 5,
+  "sections_refresh_source": {
+    "player_history": {
+      "primary": "Cricsheet match archives",
+      "supplement": "Cricket Australia official match-centre scorecards",
+      "checked_at": "2026-12-26T10:17:23.767061+00:00",
+      "competition_ids": [
+        "2407",
+        "2673",
+        "3185",
+        "4691"
+      ],
+      "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
+      "competition_names": {
+        "2407": "KFC Big Bash League 2023-24 (BBL|13)",
+        "2673": "KFC Big Bash League 2024-25 (BBL|14)",
+        "3185": "Big Bash League 2025-26 (BBL|15)",
+        "4691": "KFC Big Bash League 2026-27 (BBL|16)"
+      },
+      "competition_metadata": [],
+      "tours_source": null,
+      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
+      "fixtures_checked": 143,
+      "scorecards_failed": 0,
+      "provider_version": 2
+    },
+    "pcb_top_end_player_history": {
+      "provider": "Pakistan Cricket Board official scorecards",
+      "tournament_ids": [
+        1371,
+        1412
+      ],
+      "candidate_scorecards": 37,
+      "routes_attempted": 74,
+      "top_end_scorecards_checked": 0,
+      "unique_scorecards_retrieved": 0,
+      "scorecards_failed": 37,
+      "source_access_status": "blocked_or_unavailable",
+      "scorecard_url_patterns": [
+        "https://www.pcb.com.pk/match_detail.php?match_id={match_id}",
+        "https://www.pcb.com.pk/<official-tournament-slug>/match/{match_id}.html"
+      ],
+      "failure_examples": [
+        "match 35650: https://www.pcb.com.pk/match_detail.php?match_id=35650: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35650.html: HTTP Error 403: Forbidden",
+        "match 35651: https://www.pcb.com.pk/match_detail.php?match_id=35651: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35651.html: HTTP Error 403: Forbidden",
+        "match 35652: https://www.pcb.com.pk/match_detail.php?match_id=35652: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35652.html: HTTP Error 403: Forbidden",
+        "match 35653: https://www.pcb.com.pk/match_detail.php?match_id=35653: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35653.html: HTTP Error 403: Forbidden",
+        "match 35654: https://www.pcb.com.pk/match_detail.php?match_id=35654: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35654.html: HTTP Error 403: Forbidden",
+        "match 35655: https://www.pcb.com.pk/match_detail.php?match_id=35655: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35655.html: HTTP Error 403: Forbidden",
+        "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
+        "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
+      ],
+      "checked_at": "2026-12-26T10:17:26.626275+00:00"
+    },
+    "pavilion_t20_max": {
+      "source": "Pavilion Toombul official club archive",
+      "checked_at": "2026-12-26T10:17:34.422387+00:00",
+      "players_matched": 0,
+      "player_match_counts": {},
+      "players_not_found_in_archive": [
+        "Ashton Turner",
+        "Ashton Agar",
+        "Mahli Beardman",
+        "Cooper Connolly",
+        "Zak Crawley",
+        "Joel Curtis",
+        "Aneurin Donald",
+        "Albert Esterhuysen",
+        "Aaron Hardie",
+        "Calvin Harrison",
+        "Will Malajczuk",
+        "Mitch Marsh",
+        "Lance Morris",
+        "Jhye Richardson",
+        "Peter Siddle",
+        "Finn Allen",
+        "Austin Anlezark",
+        "Hilton Cartwright",
+        "Sam Harper",
+        "Liam Hatcher",
+        "Blake Macdonald",
+        "Glenn Maxwell",
+        "Hamish McKenzie",
+        "Craig Overton",
+        "Jamie Overton",
+        "Tom Rogers",
+        "Matthew Spoors",
+        "Mac Wright"
+      ],
+      "scorecard_source_template": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/match/{matchId}/centre",
+      "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
+    }
+  },
+  "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
   "teams": [
     {
       "name": "Perth Scorchers",
@@ -293,7 +658,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "AJ Turner",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -579,7 +944,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "AC Agar",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -851,7 +1216,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "M Beardman",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1115,7 +1480,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "C Connolly",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1367,7 +1732,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Z Crawley",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1454,7 +1819,7 @@
           "history_target_records": 10,
           "history_verified_records": 3,
           "cricsheet_canonical_name": "JL Curtis",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1714,7 +2079,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1734,7 +2099,7 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "cricsheet_canonical_name": "A Esterhuysen",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2020,7 +2385,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "AM Hardie",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2061,14 +2426,14 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 1,
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
           ],
           "history_status": "partial_verified_history",
-          "history_coverage_note": "0 verified cross-format scorecards found; no records were padded."
+          "history_coverage_note": "1 verified cross-format scorecards found; no records were padded."
         },
         {
           "name": "Will Malajczuk",
@@ -2138,7 +2503,7 @@
           "history_target_records": 10,
           "history_verified_records": 2,
           "cricsheet_canonical_name": "W Malajczuk",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2396,7 +2761,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "MR Marsh",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2671,7 +3036,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "LR Morris",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2961,7 +3326,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "JA Richardson",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2969,7 +3334,8 @@
           ]
         }
       ],
-      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "squad_checked_at": "2026-12-26T10:15:18.130658+00:00"
     },
     {
       "name": "Melbourne Stars",
@@ -3234,7 +3600,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "PM Siddle",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3444,7 +3810,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 8,
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3464,7 +3830,7 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "cricsheet_canonical_name": "A Anlezark",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3722,7 +4088,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "HWR Cartwright",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3978,7 +4344,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "SB Harper",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4270,7 +4636,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "LC Hatcher",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4466,7 +4832,7 @@
           "history_target_records": 10,
           "history_verified_records": 7,
           "cricsheet_canonical_name": "BD Macdonald",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4756,7 +5122,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "GJ Maxwell",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4936,7 +5302,7 @@
           "history_target_records": 10,
           "history_verified_records": 6,
           "cricsheet_canonical_name": "H McKenzie",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5209,7 +5575,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "J Overton",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5249,7 +5615,8 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
-              ]
+              ],
+              "gender": "male"
             },
             {
               "date": "2026-12-18",
@@ -5272,7 +5639,8 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
-              ]
+              ],
+              "gender": "male"
             },
             {
               "date": "2026-12-02",
@@ -5405,19 +5773,88 @@
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/bowling"
               ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "Sri Lanka",
+              "competition": "Sri Lanka tour of England",
+              "venue": "Old Trafford",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "match_id": "1496587",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 15,
+                "wickets": 1,
+                "economy": 3.75
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/t20s_male_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-17",
+              "opponent": "Sri Lanka",
+              "competition": "Sri Lanka tour of England",
+              "venue": "Sophia Gardens, Cardiff",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "match_id": "1496586",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 2,
+                "economy": 5.75
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/t20s_male_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-15",
+              "opponent": "Sri Lanka",
+              "competition": "Sri Lanka tour of England",
+              "venue": "The Rose Bowl, Southampton",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "match_id": "1496585",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 2,
+                "economy": 6.67
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/t20s_male_json.zip"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 7,
+          "history_verified_records": 10,
           "cricsheet_canonical_name": "J Overton",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
           ],
-          "history_status": "partial_verified_history",
+          "history_status": "complete_last_10",
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
         {
@@ -5699,7 +6136,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "TS Rogers",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6009,7 +6446,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "M Spoors",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6289,7 +6726,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "M Wright",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-26T09:45:46.438698+00:00",
+          "history_checked_at": "2026-12-26T10:15:50.121739+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6297,78 +6734,34 @@
           ]
         }
       ],
-      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "squad_checked_at": "2026-12-26T10:15:18.130658+00:00"
     }
   ],
-  "squad_source": {
-    "source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "sources": {
-      "Perth Scorchers": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "Melbourne Stars": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
-    },
-    "status": "published_match_squads",
-    "fixture_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-    "checked_at": "2026-12-26T09:45:05.294906+00:00",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
+  "live_state": {
+    "dismissed_players": [],
+    "last_updated": null,
+    "source": "",
+    "match_id": ""
   },
-  "h2h_last_5": [
-    {
-      "date": "2026-01-17",
-      "teams": "Melbourne Stars vs Perth Scorchers",
-      "score": "130/10 (18.2) vs 134/4 (16.5)",
-      "result": "Perth Scorchers won by 6 wickets",
-      "venue": "Perth Stadium",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1493276"
-    },
-    {
-      "date": "2024-12-15",
-      "teams": "Melbourne Stars vs Perth Scorchers",
-      "score": "146/9 (20.0) vs 150/4 (17.1)",
-      "result": "Perth Scorchers won by 6 wickets",
-      "venue": "Perth Stadium",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1443057"
-    },
-    {
-      "date": "2023-12-13",
-      "teams": "Melbourne Stars vs Perth Scorchers",
-      "score": "101/10 (19.1) vs 102/3 (13.5)",
-      "result": "Perth Scorchers won by 7 wickets",
-      "venue": "Melbourne Cricket Ground",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1386100"
-    },
-    {
-      "date": "2022-12-29",
-      "teams": "Melbourne Stars vs Perth Scorchers",
-      "score": "135/10 (20.0) vs 136/4 (17.3)",
-      "result": "Perth Scorchers won by 6 wickets",
-      "venue": "Perth Stadium",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1324643"
-    },
-    {
-      "date": "2022-12-23",
-      "teams": "Perth Scorchers vs Melbourne Stars",
-      "score": "229/7 (20.0) vs 168/8 (20.0)",
-      "result": "Perth Scorchers won by 61 runs",
-      "venue": "Junction Oval, Melbourne",
-      "format": "T20",
-      "competition": "Big Bash League",
-      "source": "https://cricsheet.org/downloads/all_json.zip",
-      "match_id": "1324635"
-    }
-  ],
-  "venue_last_10_matches": [],
+  "espncricinfo_direct_failures": {
+    "Joel Curtis": "HTTP Error 403: Forbidden",
+    "Calvin Harrison": "HTTP Error 403: Forbidden",
+    "Albert Esterhuysen": "HTTP Error 403: Forbidden",
+    "Will Malajczuk": "HTTP Error 403: Forbidden",
+    "Blake Macdonald": "HTTP Error 403: Forbidden",
+    "Austin Anlezark": "HTTP Error 403: Forbidden",
+    "Hamish McKenzie": "HTTP Error 403: Forbidden"
+  },
+  "espncricinfo_direct_success_count": 0,
+  "official_league_records": [],
+  "cricket_australia_player_history_version": 2,
+  "team_last_5_checked_at": "2026-12-26T10:16:25.889921+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-26T10:17:34.516897+00:00",
+  "bigballsdata_player_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
+  "bigballsdata_player_history_invalid_scorecards": 0,
+  "official_league_sources_checked_at": "2026-12-26T10:18:25.399423+00:00",
+  "official_league_sources_status": "no_structured_fixture_data",
   "team_last_5": {
     "Perth Scorchers": [
       {
@@ -6485,37 +6878,6 @@
       }
     ]
   },
-  "same_ground_last_5": {
-    "verified": false,
-    "by_team": {
-      "Perth Scorchers": [],
-      "Melbourne Stars": []
-    },
-    "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist."
-  },
-  "ground_stats": {},
-  "official_playing_xi": {
-    "status": "pending",
-    "target_match_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-    "source": "",
-    "source_type": "",
-    "announced_at": null,
-    "observed_at": null,
-    "teams": {
-      "Perth Scorchers": [],
-      "Melbourne Stars": []
-    }
-  },
-  "live_state": {
-    "dismissed_players": [],
-    "last_updated": null,
-    "source": "",
-    "match_id": ""
-  },
-  "research_refresh": {
-    "target_match_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-    "refreshed_at": "2026-12-26T09:48:06.801090+00:00"
-  },
   "selected_fixture": {
     "fixture_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
     "fixture_id": "Perth Scorchers-Melbourne Stars-2026-12-26",
@@ -6525,68 +6887,157 @@
     ],
     "checked_at": "2026-12-26T09:44:36.538748+00:00"
   },
-  "published_squads": {
-    "source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-    "sources": {
-      "Perth Scorchers": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "Melbourne Stars": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+  "cricket_australia_player_history_checked_at": "2026-12-26T10:17:23.767061+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-26T10:17:34.422387+00:00",
+  "google_discovered_venue_checked_at": "2026-12-26T10:18:22.650718+00:00",
+  "google_discovered_venue_source_urls": [],
+  "cricket_australia_player_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
+  "bigballsdata_player_history_matches_checked": 54,
+  "venue_last_10_matches": [
+    {
+      "date": "2026-12-20",
+      "teams": "Hobart Hurricanes vs Perth Scorchers",
+      "score": "130/10 (18.4) vs 131/4 (14.0)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1545504",
+      "gender": "male"
     },
-    "status": "published_match_squads",
-    "fixture_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-    "checked_at": "2026-12-26T09:45:05.294906+00:00",
-    "teams": {
-      "Perth Scorchers": [
-        "Ashton Turner",
-        "Ashton Agar",
-        "Mahli Beardman",
-        "Cooper Connolly",
-        "Zak Crawley",
-        "Joel Curtis",
-        "Aneurin Donald",
-        "Albert Esterhuysen",
-        "Aaron Hardie",
-        "Calvin Harrison",
-        "Will Malajczuk",
-        "Mitch Marsh",
-        "Lance Morris",
-        "Jhye Richardson"
-      ],
-      "Melbourne Stars": [
-        "Peter Siddle",
-        "Finn Allen",
-        "Austin Anlezark",
-        "Hilton Cartwright",
-        "Sam Harper",
-        "Liam Hatcher",
-        "Blake Macdonald",
-        "Glenn Maxwell",
-        "Hamish McKenzie",
-        "Craig Overton",
-        "Jamie Overton",
-        "Tom Rogers",
-        "Matthew Spoors",
-        "Mac Wright"
-      ]
+    {
+      "date": "2026-01-25",
+      "teams": "Sydney Sixers vs Perth Scorchers",
+      "score": "132/10 (20.0) vs 133/4 (17.3)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493281",
+      "gender": "male"
+    },
+    {
+      "date": "2026-01-20",
+      "teams": "Perth Scorchers vs Sydney Sixers",
+      "score": "147/9 (20.0) vs 99/10 (15.0)",
+      "result": "Perth Scorchers won by 48 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493278",
+      "gender": "male"
+    },
+    {
+      "date": "2026-01-17",
+      "teams": "Melbourne Stars vs Perth Scorchers",
+      "score": "130/10 (18.2) vs 134/4 (16.5)",
+      "result": "Perth Scorchers won by 6 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493276",
+      "gender": "male"
+    },
+    {
+      "date": "2026-01-07",
+      "teams": "Perth Scorchers vs Melbourne Renegades",
+      "score": "127/10 (19.2) vs 130/6 (20.0)",
+      "result": "Melbourne Renegades won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493263",
+      "gender": "male"
+    },
+    {
+      "date": "2026-01-04",
+      "teams": "Perth Scorchers vs Adelaide Strikers",
+      "score": "153/8 (20.0) vs 120/10 (18.1)",
+      "result": "Perth Scorchers won by 33 runs",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493260",
+      "gender": "male"
+    },
+    {
+      "date": "2025-12-26",
+      "teams": "Perth Scorchers vs Hobart Hurricanes",
+      "score": "150/8 (20.0) vs 153/7 (19.3)",
+      "result": "Hobart Hurricanes won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493249",
+      "gender": "male"
+    },
+    {
+      "date": "2025-12-14",
+      "teams": "Sydney Sixers vs Perth Scorchers",
+      "score": "113/5 (11.0) vs 117/5 (10.1)",
+      "result": "Perth Scorchers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1493238",
+      "gender": "male"
+    },
+    {
+      "date": "2025-01-18",
+      "teams": "Adelaide Strikers vs Perth Scorchers",
+      "score": "161/10 (19.1) vs 163/5 (16.2)",
+      "result": "Perth Scorchers won by 5 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443095",
+      "gender": "male"
+    },
+    {
+      "date": "2025-01-07",
+      "teams": "Perth Scorchers vs Melbourne Renegades",
+      "score": "147/8 (20.0) vs 150/6 (19.4)",
+      "result": "Melbourne Renegades won by 4 wickets",
+      "format": "T20",
+      "competition": "Big Bash League",
+      "venue": "Perth Stadium",
+      "source": "https://cricsheet.org/downloads/all_json.zip",
+      "match_id": "1443082",
+      "gender": "male"
     }
+  ],
+  "target_match": {
+    "team_1": "Perth Scorchers",
+    "team_2": "Melbourne Stars",
+    "date": "2026-12-26",
+    "time": "3:45 PM IST",
+    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
+    "format": "T20",
+    "competition": "KFC Big Bash League 2026-27 — Match 13",
+    "cricbuzz_match_id": "167520",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-squads/167520/prs-vs-mls-13th-match-big-bash-league-2026-27",
+    "bcci_match_id": "",
+    "bcci_match_url": "",
+    "icc_match_url": "",
+    "sources": [
+      "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "https://www.cricket.com.au/matches/CA:40731",
+      "https://www.cricbuzz.com/cricket-match-squads/167520/prs-vs-mls-13th-match-big-bash-league-2026-27"
+    ]
   },
-  "cricsheet_history_checked_at": "2026-12-26T09:45:46.438698+00:00",
-  "cricsheet_history_version": 16,
-  "cricsheet_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-  "cricsheet_archives_checked": 3,
-  "cricsheet_history_xi_verified": false,
-  "espncricinfo_direct_failures": {
-    "Joel Curtis": "HTTP Error 503: Backend.max_conn reached",
-    "Aneurin Donald": "HTTP Error 503: Backend.max_conn reached",
-    "Albert Esterhuysen": "HTTP Error 503: Backend.max_conn reached",
-    "Calvin Harrison": "HTTP Error 503: Backend.max_conn reached",
-    "Hamish McKenzie": "HTTP Error 403: Forbidden",
-    "Will Malajczuk": "HTTP Error 403: Forbidden",
-    "Austin Anlezark": "HTTP Error 403: Forbidden",
-    "Blake Macdonald": "HTTP Error 403: Forbidden"
-  },
-  "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-26T09:45:56.130289+00:00",
-  "espncricinfo_direct_version": 12,
+  "espncricinfo_direct_checked_at": "2026-12-26T10:15:58.611041+00:00",
+  "opencricket_profiles_checked_at": "2026-12-26T09:45:57.380378+00:00",
+  "fenstats_venue_checked_at": "2026-12-26T10:18:22.477800+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-26T10:17:26.626275+00:00",
   "opencricket_profile_batch": {
     "target_match_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
     "player_names": [
@@ -6600,131 +7051,17 @@
     "checked_at": "2026-12-26T09:45:57.380361+00:00",
     "request_count": 1
   },
-  "opencricket_profile_status": "partial",
-  "opencricket_profiles_updated": 0,
-  "opencricket_profiles_checked_at": "2026-12-26T09:45:57.380378+00:00",
+  "opencricket_profile_status": "fixture_quota_capped",
+  "pcb_top_end_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
+  "fenstats_venue_status": "success",
+  "research_refresh": {
+    "target_match_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
+    "refreshed_at": "2026-12-26T10:18:25.674744+00:00"
+  },
+  "pavilion_t20_max_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
   "opencricket_profile_errors": [
     "Ashton Turner: HTTP 429"
   ],
-  "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-26T09:46:30.825012+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-26T09:47:05.494553+00:00",
-  "cricket_australia_player_history_version": 2,
-  "cricket_australia_player_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-  "sections_refresh_source": {
-    "player_history": {
-      "primary": "Cricsheet match archives",
-      "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-26T09:47:05.494553+00:00",
-      "competition_ids": [
-        "2407",
-        "2673",
-        "3185",
-        "4691"
-      ],
-      "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
-      "competition_names": {
-        "2407": "KFC Big Bash League 2023-24 (BBL|13)",
-        "2673": "KFC Big Bash League 2024-25 (BBL|14)",
-        "3185": "Big Bash League 2025-26 (BBL|15)",
-        "4691": "KFC Big Bash League 2026-27 (BBL|16)"
-      },
-      "competition_metadata": [],
-      "tours_source": null,
-      "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
-      "fixtures_checked": 143,
-      "scorecards_failed": 0,
-      "provider_version": 2
-    },
-    "pcb_top_end_player_history": {
-      "provider": "Pakistan Cricket Board official scorecards",
-      "tournament_ids": [
-        1371,
-        1412
-      ],
-      "candidate_scorecards": 37,
-      "routes_attempted": 74,
-      "top_end_scorecards_checked": 0,
-      "unique_scorecards_retrieved": 0,
-      "scorecards_failed": 37,
-      "source_access_status": "blocked_or_unavailable",
-      "scorecard_url_patterns": [
-        "https://www.pcb.com.pk/match_detail.php?match_id={match_id}",
-        "https://www.pcb.com.pk/<official-tournament-slug>/match/{match_id}.html"
-      ],
-      "failure_examples": [
-        "match 35650: https://www.pcb.com.pk/match_detail.php?match_id=35650: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35650.html: HTTP Error 403: Forbidden",
-        "match 35651: https://www.pcb.com.pk/match_detail.php?match_id=35651: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35651.html: HTTP Error 403: Forbidden",
-        "match 35652: https://www.pcb.com.pk/match_detail.php?match_id=35652: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35652.html: HTTP Error 403: Forbidden",
-        "match 35653: https://www.pcb.com.pk/match_detail.php?match_id=35653: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35653.html: HTTP Error 403: Forbidden",
-        "match 35654: https://www.pcb.com.pk/match_detail.php?match_id=35654: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35654.html: HTTP Error 403: Forbidden",
-        "match 35655: https://www.pcb.com.pk/match_detail.php?match_id=35655: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35655.html: HTTP Error 403: Forbidden",
-        "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
-        "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
-      ],
-      "checked_at": "2026-12-26T09:47:09.660121+00:00"
-    },
-    "pavilion_t20_max": {
-      "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-26T09:47:16.777533+00:00",
-      "players_matched": 0,
-      "player_match_counts": {},
-      "players_not_found_in_archive": [
-        "Ashton Turner",
-        "Ashton Agar",
-        "Mahli Beardman",
-        "Cooper Connolly",
-        "Zak Crawley",
-        "Joel Curtis",
-        "Aneurin Donald",
-        "Albert Esterhuysen",
-        "Aaron Hardie",
-        "Calvin Harrison",
-        "Will Malajczuk",
-        "Mitch Marsh",
-        "Lance Morris",
-        "Jhye Richardson",
-        "Peter Siddle",
-        "Finn Allen",
-        "Austin Anlezark",
-        "Hilton Cartwright",
-        "Sam Harper",
-        "Liam Hatcher",
-        "Blake Macdonald",
-        "Glenn Maxwell",
-        "Hamish McKenzie",
-        "Craig Overton",
-        "Jamie Overton",
-        "Tom Rogers",
-        "Matthew Spoors",
-        "Mac Wright"
-      ],
-      "scorecard_source_template": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/match/{matchId}/centre",
-      "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
-    }
-  },
-  "pcb_top_end_history_checked_at": "2026-12-26T09:47:09.660121+00:00",
-  "pcb_top_end_history_version": 1,
-  "pcb_top_end_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-  "pavilion_t20_max_checked_at": "2026-12-26T09:47:16.777533+00:00",
-  "pavilion_t20_max_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-  "bigballsdata_player_history_target_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-  "bigballsdata_player_history_attempted_at": "2026-12-26T09:47:16.896953+00:00",
-  "bigballsdata_player_history_checked_at": "2026-12-26T09:48:01.895965+00:00",
-  "bigballsdata_player_history_series": "Big Bash League",
-  "bigballsdata_player_history_matches_checked": 55,
-  "bigballsdata_player_history_scorecards_fetched": 50,
-  "bigballsdata_player_history_unavailable_scorecards": 5,
-  "bigballsdata_player_history_invalid_scorecards": 0,
-  "bigballsdata_player_history_version": 1,
-  "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-26T09:48:03.117854+00:00",
-  "fenstats_venue_status": "unavailable",
-  "fenstats_venue_version": 5,
-  "google_discovered_venue_checked_at": "2026-12-26T09:48:03.312668+00:00",
-  "google_discovered_venue_status": "partial",
-  "google_discovered_venue_source_urls": [],
-  "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-26T09:48:06.405286+00:00",
-  "official_league_sources_status": "no_structured_fixture_data"
+  "cricsheet_history_version": 16,
+  "bigballsdata_player_history_version": 1
 }
