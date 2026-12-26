@@ -22,6 +22,15 @@ BASE = "https://archive.nzc.nz"
 UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "NZC official Super Smash archive scorecards"
 MAX_SEASONS = 16
+KNOWN_PLAYER_PROFILES = {
+    "jarrodmckay": "https://archive.nzc.nz/Players/2126/2126963/2126963.html",
+    "thornparkes": "https://archive.nzc.nz/Players/1759/1759549/1759549.html",
+    "raunaqkapur": "https://archive.nzc.nz/Players/2245/2245789/2245789.html",
+    "rhysmariu": "https://archive.nzc.nz/Players/2026/2026332/2026332.html",
+    "gusmckenzie": "https://archive.nzc.nz/Players/1777/1777958/1777958.html",
+    "mattrowe": "https://archive.nzc.nz/Players/2628/2628565/2628565.html",
+    "willorourke": "https://archive.nzc.nz/Players/2198/2198575/2198575.html",
+}
 
 
 def norm(value):
@@ -301,37 +310,52 @@ def discover_player_match_urls(players):
             stats_href = next((href for href, _ in profile_parser.links
                                if "statistics_lists.html" in href), "")
             if not stats_href:
-                return player, profile_url, None, None, []
+                return player, profile_url, [], None, []
             stats_url = urljoin(profile_url, stats_href)
             stats_parser = ArchiveParser()
             stats_parser.feed(fetch(stats_url))
-            t20_href = next((href for href, label in stats_parser.links
-                             if "Twenty20_Matches.html" in href or
-                             ("Twenty20 Matches" in label and "played by" in label)), "")
-            if not t20_href:
-                return player, profile_url, None, 0, []
-            t20_url = urljoin(stats_url, t20_href)
-            match_parser = ArchiveParser()
-            match_parser.feed(fetch(t20_url))
-            match_entries = [(href, label) for href, label in match_parser.links
-                             if re.search(r"\b(?:v|vs)\b", label, re.I)]
-            scorecard_hrefs = [href for href, _ in match_entries if "/Scorecards/" in href]
-            normalized = [urljoin(t20_url, href) for href in scorecard_hrefs]
-            return player, profile_url, t20_url, len(match_entries), normalized[-20:]
+            t20_hrefs = []
+            for href, label in stats_parser.links:
+                if ("Twenty20_Matches.html" in href or
+                        "International_Twenty20_Matches.html" in href or
+                        ("Twenty20 Matches" in label and "played by" in label)):
+                    if href not in t20_hrefs:
+                        t20_hrefs.append(href)
+            if not t20_hrefs:
+                return player, profile_url, [], 0, []
+            t20_urls = [urljoin(stats_url, href) for href in t20_hrefs]
+            total_appearances = 0
+            match_urls = set()
+            for t20_url in t20_urls:
+                match_parser = ArchiveParser()
+                match_parser.feed(fetch(t20_url))
+                match_entries = [(href, label) for href, label in match_parser.links
+                                 if re.search(r"\b(?:v|vs)\b", label, re.I)]
+                total_appearances += len(match_entries)
+                scorecard_hrefs = [href for href, _ in match_entries if "/Scorecards/" in href]
+                normalized = [urljoin(t20_url, href) for href in scorecard_hrefs]
+                match_urls.update(normalized[-20:])
+            return player, profile_url, t20_urls, total_appearances, sorted(match_urls)
         except Exception as exc:
             print(f"NZC player profile unavailable for {player.get('name')}: {str(exc)[:120]}")
-            return player, profile_url, None, None, []
+            return player, profile_url, [], None, []
+
+    for player in players:
+        known_url = KNOWN_PLAYER_PROFILES.get(norm(player.get("name")))
+        if known_url:
+            profiles[id(player)] = (player, known_url)
 
     match_urls = set()
     with ThreadPoolExecutor(max_workers=12) as pool:
         futures = [pool.submit(fetch_player_archive, player, profile_url)
                    for player, profile_url in profiles.values()]
         for future in as_completed(futures):
-            player, profile_url, t20_url, appearances, scorecards = future.result()
+            player, profile_url, t20_urls, appearances, scorecards = future.result()
             player["nzc_archive_profile_url"] = profile_url
             if appearances is None:
                 continue
-            player["nzc_archive_t20_match_list_url"] = t20_url
+            player["nzc_archive_t20_match_list_urls"] = t20_urls
+            player["nzc_archive_t20_match_list_url"] = t20_urls[0] if t20_urls else None
             player["nzc_archive_t20_appearances"] = appearances
             player["nzc_archive_t20_zero_confirmed"] = appearances == 0
             match_urls.update(scorecards)
