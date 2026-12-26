@@ -70,9 +70,13 @@ def publish(folder, target, base, local, unchanged, cleaned, expected_key):
         # Venue metrics are a deterministic derivative of the canonical last-ten
         # scorecards. Recompute after the conflict-safe merge so an older remote
         # snapshot or a concurrent collector cannot silently erase the six values.
-        if not cleaned:
+        venue_rows = merged.get("venue_last_10_matches") or []
+        # Some independent match slots may hold only a fixture marker or test
+        # payload before research collection has populated venue scorecards.
+        # Preserve those records unchanged; once a venue sample exists, never
+        # persist it without all six metrics derived from that exact sample.
+        if not cleaned and venue_rows:
             from scripts.validate_research_ready import derive_ground_stats
-            venue_rows = merged.get("venue_last_10_matches") or []
             metrics, reason = derive_ground_stats(venue_rows)
             if metrics is None:
                 raise RuntimeError(
