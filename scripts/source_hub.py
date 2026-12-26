@@ -259,8 +259,11 @@ def build_hub(data):
             # this same match can be reused by H2H/venue/player research.
             if not enriched.get("teams") and enriched.get("opponent"):
                 enriched["teams"] = str(team) + " vs " + str(enriched.get("opponent"))
-            if not enriched.get("score") and enriched.get("opponent_score"):
-                enriched["score"] = str(enriched.get("score") or "") + " vs " + str(enriched.get("opponent_score"))
+            if enriched.get("opponent_score"):
+                own_score = str(enriched.get("score") or "").strip()
+                opponent_score = str(enriched.get("opponent_score") or "").strip()
+                if own_score and opponent_score and " vs " not in own_score.casefold():
+                    enriched["score"] = own_score + " vs " + opponent_score
             # Publish one canonical match record as well as the team-oriented
             # form view. This lets H2H, venue and same-ground sections reuse
             # the same scorecard regardless of which collector supplied it.
