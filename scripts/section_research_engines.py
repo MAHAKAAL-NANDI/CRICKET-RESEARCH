@@ -144,7 +144,7 @@ def main():
     fixture = json.loads(args.fixture.read_text(encoding="utf-8"))
     status = build_status(hub, fixture)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     incomplete = [item["section"] for item in status["sections"] if not item.get("complete")]
     print("Section research audit: " + ("all sections meet audit contracts" if not incomplete
           else "incomplete: " + ", ".join(incomplete)))
