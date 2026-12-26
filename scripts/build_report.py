@@ -10,6 +10,10 @@ from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
 from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
+try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
 from validate_research_ready import derive_ground_stats
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -288,7 +292,7 @@ def main():
     style_range(ws, row, row, 1, 8, header_rows=(row,))
     header_row = row
     all_match_rows = [item for item in shared_rows() if is_completed_match_before_target(item, match.get('date'))]
-    target_venue = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
+    target_venue = canonical_ground(match.get("venue"))
     # Merge source-hub scorecards with the independently collected venue panel.
     # A partial hub result must never suppress the verified fallback sample.
     venue_candidates = all_match_rows + [
@@ -297,7 +301,7 @@ def main():
     ]
     venue_by_key = {}
     for item in venue_candidates:
-        row_venue = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+        row_venue = canonical_ground(item.get("venue"))
         if not target_venue or target_venue not in row_venue:
             continue
         score_parts = re.split(r"\s+vs\s+", str(item.get("score") or ""), maxsplit=1, flags=re.I)
@@ -369,7 +373,7 @@ def main():
     # Build each team's own five most recent target-venue matches from the
     # shared pool, regardless of which collector/provider originally supplied them.
     # The venue panel above remains the separate last-ten sample across all teams.
-    target_venue_norm = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
+    target_venue_norm = canonical_ground(match.get("venue"))
     # Team-form scorecards are also normalized into match records by source_hub;
     # query the canonical match pool once to avoid duplicate team-oriented copies.
     shared_match_pool = shared_rows(record_type="match")
@@ -377,7 +381,7 @@ def main():
         candidates = []
         for item in shared_match_pool:
             sides = [normalize_player_name(x) for x in re.split(r"\s+vs\.?\s+", str(item.get("teams") or ""), flags=re.I)]
-            venue_norm = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+            venue_norm = canonical_ground(item.get("venue"))
             if normalize_player_name(team_name) in sides and target_venue_norm and target_venue_norm in venue_norm and is_completed_match_before_target(item, match.get("date")):
                 opponent = next((x for x in sides if x != normalize_player_name(team_name)), "")
                 enriched = dict(item)
