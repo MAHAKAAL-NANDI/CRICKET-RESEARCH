@@ -2,6 +2,7 @@ import unittest
 
 from scripts.fetch_cricket_australia_histories import (
     KNOWN_MENS_T20_COMPETITIONS,
+    MAX_SCORECARDS_PER_RUN,
     annotate_coverage,
     history_coverage_satisfied,
     is_supported_mens_t20_competition,
@@ -22,6 +23,9 @@ def record(index):
 
 
 class AnnotateCoverageTests(unittest.TestCase):
+    def test_official_scorecard_scan_has_a_bounded_default(self):
+        self.assertEqual(MAX_SCORECARDS_PER_RUN, 120)
+
     def test_official_top_end_t20_series_is_a_supported_mens_competition(self):
         self.assertEqual(KNOWN_MENS_T20_COMPETITIONS["4708"], "Study NT Top End T20 Series 2026")
         self.assertTrue(is_supported_mens_t20_competition("Study NT Top End T20 Series"))
