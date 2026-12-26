@@ -52,6 +52,14 @@ def ground_norm(value):
         # second part of the canonical ground name used by Cricsheet.
         "perth stadium optus stadium": "perth stadium",
         "optus stadium": "perth stadium",
+        # ENGIE Stadium was formerly named Sydney Showground Stadium.
+        # Canonicalize both names so older BBL scorecards are not lost.
+        "engie stadium": "engie stadium",
+        "engie stadium sydney": "engie stadium",
+        "engie stadium sydney australia": "engie stadium",
+        "sydney showground stadium": "engie stadium",
+        "sydney showground stadium sydney": "engie stadium",
+        "sydney showground stadium sydney australia": "engie stadium",
     }
     return aliases.get(key, key)
 
