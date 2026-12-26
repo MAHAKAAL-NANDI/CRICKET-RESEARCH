@@ -280,14 +280,14 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
         self.assertLess(poll, apply_xi)
         self.assertLess(apply_xi, refresh)
 
-    def test_player_history_supplements_wait_for_verified_xi(self):
+    def test_player_history_supplements_run_for_published_squad_before_verified_xi(self):
         workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
                        "fetch_opencricket_profiles.py","fetch_tigzig_odi_histories.py",
                        "fetch_cricket_australia_histories.py","fetch_pcb_top_end_histories.py",
                        "fetch_pavilion_t20_max_histories.py","fetch_bigballsdata_histories.py"):
             block=next(part for part in workflow.split("\n      - name: ") if "scripts/"+script in part)
-            self.assertIn("steps.refresh.outputs.xi_verified == 'true'", block)
+            self.assertIn("if: steps.refresh.outputs.refresh == 'true'", block)
 
     def test_each_history_collector_receives_the_force_value_it_checks(self):
         self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh == 'true' && '1' || '' }}",
@@ -316,10 +316,10 @@ class CricsheetSameGroundTests(unittest.TestCase):
 
 
 class CricsheetRefreshRunTests(unittest.TestCase):
-    def test_player_history_selection_is_empty_before_official_xi(self):
+    def test_player_history_selection_includes_published_squad_before_official_xi(self):
         from fetch_cricsheet_histories import official_xi_players
         data={"teams":[{"name":"India","players":[{"name":"Player One","recent_matches":[]}]}]}
-        self.assertEqual(official_xi_players(data, False), [])
+        self.assertEqual([p["name"] for p in official_xi_players(data, False)], ["Player One"])
     def run_collector(self, force):
         import fetch_cricsheet_histories as collector
         buffer=io.BytesIO()
