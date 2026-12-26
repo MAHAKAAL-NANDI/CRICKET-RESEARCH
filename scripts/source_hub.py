@@ -87,6 +87,7 @@ SOURCE_ADAPTERS = (
     {"provider": "cricsheet", "command": "fetch_cricsheet_histories.py", "timeout": 240, "env": {"FORCE_HISTORY_REFRESH": "1"}},
     {"provider": "cricbuzz", "command": "fetch_cricbuzz_player_histories.py", "timeout": 120},
     {"provider": "espncricinfo", "command": "fetch_espn_player_histories.py", "timeout": 240},
+    {"provider": "espncricinfo", "command": "fetch_espncricinfo_statsguru_direct.py", "timeout": 480},
     {"provider": "opencricket", "command": "fetch_opencricket_profiles.py", "timeout": 360, "env": {"OPENCRICKET_MAX_PLAYERS": "5"}},
     {"provider": "cricsheet", "command": "fetch_team_last_5_cricsheet.py", "timeout": 180},
     {"provider": "cricsheet", "command": "fetch_h2h_cricsheet.py", "timeout": 300},
