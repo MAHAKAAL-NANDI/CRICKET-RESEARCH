@@ -310,11 +310,16 @@ def discover_player_match_urls(players):
             player["nzc_archive_t20_match_list_url"] = t20_url
             match_parser = ArchiveParser()
             match_parser.feed(fetch(t20_url))
-            rows = [href for href, _ in match_parser.links if "/Scorecards/" in href]
-            normalized = [urljoin(t20_url, href) for href in rows]
+            match_entries = [(href, label) for href, label in match_parser.links
+                             if re.search(r"\\b(?:v|vs)\\b", label, re.I)]
+            scorecard_hrefs = [href for href, _ in match_entries if "/Scorecards/" in href]
+            normalized = [urljoin(t20_url, href) for href in scorecard_hrefs]
             # Archive match lists are chronological; recent entries are at the end.
             match_urls.update(normalized[-20:])
-            player["nzc_archive_t20_appearances"] = len(rows)
+            # Count every listed appearance, including external scorecards. If
+            # an external scorecard cannot be fetched, the short-career audit
+            # will correctly remain incomplete instead of undercounting career.
+            player["nzc_archive_t20_appearances"] = len(match_entries)
         except Exception as exc:
             print(f"NZC player profile unavailable for {player.get('name')}: {str(exc)[:120]}")
     return match_urls
