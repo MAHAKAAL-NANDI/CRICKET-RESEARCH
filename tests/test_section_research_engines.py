@@ -97,7 +97,7 @@ class SectionResearchAuditTests(unittest.TestCase):
 
     def test_short_career_accepts_official_franchise_stats_host(self):
         profile = {
-            "history_status": "complete_career_under_10",
+            "history_status": "partial_verified_history",
             "history_checked_at": "2026-12-26",
             "history_sources_checked": ["Sydney Thunder official stats", "Cricsheet"],
             "history_career_coverage": {
@@ -197,7 +197,7 @@ class SectionResearchAuditTests(unittest.TestCase):
     def test_official_franchise_career_stats_can_verify_short_career(self):
         from scripts.section_research_engines import _short_career_complete
         profile = {
-            "history_status": "complete_career_under_10",
+            "history_status": "partial_verified_history",
             "history_checked_at": "2026-12-26",
             "history_sources_checked": ["Sydney Thunder official career stats", "Cricsheet"],
             "history_career_coverage": {
