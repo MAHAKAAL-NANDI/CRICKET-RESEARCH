@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.fetch_cricket_australia_histories import annotate_coverage, merge
+from scripts.fetch_cricket_australia_histories import annotate_coverage, history_coverage_satisfied, merge
 
 
 def record(index):
@@ -90,6 +90,23 @@ class AnnotateCoverageTests(unittest.TestCase):
             "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17711",
             player["recent_matches"][0]["sources"],
         )
+
+
+    def test_history_coverage_requires_ten_sourced_records(self):
+        self.assertFalse(history_coverage_satisfied({"recent_matches": [record(i) for i in range(9)]}))
+        self.assertTrue(history_coverage_satisfied({"recent_matches": [record(i) for i in range(10)]}))
+
+    def test_history_coverage_accepts_audited_short_career(self):
+        self.assertTrue(history_coverage_satisfied({
+            "history_status": "complete_career_under_10",
+            "history_career_coverage": {"coverage_complete": True},
+        }))
+
+    def test_history_coverage_rejects_unverified_short_career(self):
+        self.assertFalse(history_coverage_satisfied({
+            "history_status": "complete_career_under_10",
+            "history_career_coverage": {"coverage_complete": False},
+        }))
 
     def test_ten_verified_records_set_complete_last_ten(self):
         player = {
