@@ -189,6 +189,14 @@ jobs:
           python scripts/enforce_t20_histories.py --mark
           python scripts/source_hub.py
       - name: Audit report sections against central Sources Hub
+        # Section engines re-run adapters in a separate process; explicitly pass
+        # provider credentials here as well as in the first-pass collector steps.
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "42"
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+          FORCE_HISTORY_REFRESH: "true"
         run: python scripts/run_section_research.py
       - name: Calculate and require venue sample metrics after all source fallbacks
         run: python scripts/calculate_venue_sample_stats.py
