@@ -34,7 +34,12 @@ def eligible_records(player, target_date):
                 continue
         except TypeError:
             continue
-        urls = list(row.get("sources") or [])
+        urls = []
+        for source in row.get("sources") or []:
+            if isinstance(source, dict):
+                source = source.get("url") or source.get("source_url")
+            if isinstance(source, str):
+                urls.append(source)
         if row.get("source"):
             urls.append(row.get("source"))
         if not row.get("match_id") or not row.get("opponent"):
