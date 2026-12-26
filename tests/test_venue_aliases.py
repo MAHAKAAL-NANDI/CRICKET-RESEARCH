@@ -10,9 +10,9 @@ class VenueAliasTests(unittest.TestCase):
         self.assertEqual(ground_norm("Perth Stadium"), "perth stadium")
 
     def test_engie_stadium_matches_historical_sydney_showground_name(self):
-        self.assertEqual(ground_norm("ENGIE Stadium, Sydney, Australia"), "engie stadium")
-        self.assertEqual(ground_norm("Sydney Showground Stadium"), "engie stadium")
-        self.assertEqual(ground_norm("Sydney Showground Stadium, Sydney"), "engie stadium")
+        self.assertEqual(ground_norm("ENGIE Stadium, Sydney, Australia"), "sydney showground stadium")
+        self.assertEqual(ground_norm("Sydney Showground Stadium"), "sydney showground stadium")
+        self.assertEqual(ground_norm("Sydney Showground Stadium, Sydney"), "sydney showground stadium")
 
     def test_fenstats_accepts_historical_sydney_showground_alias(self):
         row = {
