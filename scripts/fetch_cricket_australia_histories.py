@@ -236,6 +236,26 @@ def annotate_coverage(data, checked_at):
             player["history_sources_checked"]=list(checked_sources)
 
 
+def history_coverage_satisfied(player):
+    """Return true only for ten sourced appearances or an audited short career."""
+    if player.get("history_status") == "complete_career_under_10":
+        coverage=player.get("history_career_coverage") or {}
+        if coverage.get("coverage_complete") is True:
+            return True
+    if player.get("history_status") == "no_prior_appearances_confirmed":
+        if player.get("history_no_appearances_evidence"):
+            return True
+    verified=0
+    for row in (player.get("recent_matches") or [])[:10]:
+        sources=list(row.get("sources") or [])
+        if row.get("source"): sources.append(row.get("source"))
+        if (row.get("match_id") and any(str(src).startswith("https://") for src in sources)
+                and isinstance(row.get("batting"),dict) and row.get("batting")
+                and isinstance(row.get("bowling"),dict) and row.get("bowling)):
+            verified += 1
+    return verified >= 10
+
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     # Official Cricket Australia scorecards can enrich the full published squad pre-toss.
@@ -306,24 +326,6 @@ def main():
     # every squad member has ten independently sourced T20 appearances (or an
     # already-audited short/zero-career conclusion). The old implementation
     # submitted every historical fixture at once, causing avoidable long runs.
-    def history_satisfied(player):
-        if player.get("history_status") == "complete_career_under_10":
-            coverage=player.get("history_career_coverage") or {}
-            if coverage.get("coverage_complete") is True:
-                return True
-        if player.get("history_status") == "no_prior_appearances_confirmed":
-            if player.get("history_no_appearances_evidence"):
-                return True
-        verified=0
-        for row in (player.get("recent_matches") or [])[:10]:
-            sources=list(row.get("sources") or [])
-            if row.get("source"): sources.append(row.get("source"))
-            if (row.get("match_id") and any(str(src).startswith("https://") for src in sources)
-                    and isinstance(row.get("batting"),dict) and row.get("batting")
-                    and isinstance(row.get("bowling"),dict) and row.get("bowling")):
-                verified += 1
-        return verified >= 10
-
     fixtures_ordered=sorted(
         fixtures.values(),
         key=lambda f: (date_of(f), str(f.get("id") or "")),
@@ -345,7 +347,7 @@ def main():
                 except Exception as exc:
                     fixtures_checked += 1
                     failures.append(str(fixture.get("id"))+": "+str(exc)[:150])
-        if all(history_satisfied(player) for player in players.values()):
+        if all(history_coverage_satisfied(player) for player in players.values()):
             print("Stopped Cricket Australia scan early: all published-squad player histories meet their verified coverage target.")
             break
     counts={}
