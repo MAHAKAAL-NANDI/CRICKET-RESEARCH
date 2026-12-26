@@ -17,6 +17,6 @@ _TEAM_ALIASES = {
 
 def normalize_team_name(value):
     value = str(value or "").casefold().strip()
-    value = re.sub(r"\\s+(women|womens|female|men|mens|male)$", "", value)
+    value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", value)
     value = " ".join(re.sub(r"[^a-z0-9]+", " ", value).split())
     return _TEAM_ALIASES.get(value, value)
