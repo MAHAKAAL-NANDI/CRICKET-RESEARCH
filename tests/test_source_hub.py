@@ -64,9 +64,9 @@ class CentralSourceHubTests(unittest.TestCase):
             subprocess.CompletedProcess(args=[], returncode=1),
             subprocess.CompletedProcess(args=[], returncode=0),
         ]
-        with patch.object(run_source_adapters, "SOURCE_ADAPTERS", adapters), \\
-             patch.object(run_source_adapters.subprocess, "run", side_effect=outcomes) as mocked:
-            self.assertEqual(run_source_adapters.run_adapters(), 0)
+        with patch.object(run_source_adapters, "SOURCE_ADAPTERS", adapters):
+            with patch.object(run_source_adapters.subprocess, "run", side_effect=outcomes) as mocked:
+                self.assertEqual(run_source_adapters.run_adapters(), 0)
         self.assertEqual(mocked.call_count, 2)
 
     def test_completed_match_filter_excludes_future_scheduled_and_incomplete_rows(self):
