@@ -84,14 +84,14 @@ def publish(folder, target, base, local, unchanged, cleaned, expected_key):
                 from validate_research_ready import derive_ground_stats
             metrics, reason = derive_ground_stats(venue_rows)
             if metrics is None:
-                raise RuntimeError(
-                    "Refusing to persist research without derivable metrics for the exact "
-                    "ten-match venue sample: " + reason
+                # Keep collected research; readiness validators still block delivery.
+                print("::warning::Ground metrics not saved: " + reason)
+                merged["ground_stats"] = {}
+            else:
+                metrics["sample_description"] = (
+                    "10 most recent completed matches at target venue, any teams, before target match"
                 )
-            metrics["sample_description"] = (
-                "10 most recent completed matches at target venue, any teams, before target match"
-            )
-            merged["ground_stats"] = metrics
+                merged["ground_stats"] = metrics
         text = json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
         DATA.write_text(text, encoding="utf-8")
         if unchanged:
