@@ -122,6 +122,13 @@ def main():
         else:
             print(f"::warning::DATA ROOM exhausted configured sources for {section}; section remains incomplete.", flush=True)
 
+    # Canonical player-history aggregation runs after every configured player
+    # source has had its turn. It merges provider-specific scorecard IDs into
+    # unique appearances and retains the ten latest eligible T20 records for
+    # every member of the full published squads.
+    if not run("scripts/aggregate_player_histories.py", 120):
+        failures.append(("player_histories", "scripts/aggregate_player_histories.py"))
+
     # Final status is always rebuilt from the canonical store, never inferred
     # from adapter exit codes. This is the only completion signal.
     status = rebuild_hub_and_status()
