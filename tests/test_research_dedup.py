@@ -287,7 +287,7 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
         from source_hub import SOURCE_ADAPTERS
         commands={item["command"] for item in SOURCE_ADAPTERS}
         for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
-                       "fetch_opencricket_profiles.py","fetch_cricket_australia_histories.py",
+                       "fetch_espncricinfo_statsguru_direct.py","fetch_opencricket_profiles.py","fetch_cricket_australia_histories.py",
                        "fetch_pcb_top_end_histories.py","fetch_pavilion_t20_max_histories.py",
                        "fetch_bigballsdata_histories.py"):
             self.assertIn(script, commands)
