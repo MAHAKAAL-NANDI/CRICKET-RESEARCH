@@ -50,6 +50,7 @@ SECTION_ENGINES = {
         ("scripts/fetch_match_squads.py", 180),
     ],
     "player_histories": [
+        ("scripts/fetch_nzc_archive_histories.py", 600),
         ("scripts/fetch_cricsheet_histories.py", 900),
         ("scripts/fetch_espn_player_histories.py", 480),
         ("scripts/fetch_espncricinfo_statsguru_direct.py", 600),
