@@ -265,13 +265,6 @@ jobs:
         run: python scripts/run_source_adapters.py
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
-      - name: Collect official BBL BPL and SA20 fixture sources
-        if: steps.refresh.outputs.refresh == 'true'
-        continue-on-error: true
-        run: |
-          if ! python scripts/fetch_official_league_sources.py; then
-            echo "::warning::Official league source collection unavailable; existing verified data remains unchanged."
-          fi
       - name: Build central shared cricket source hub
         run: python scripts/source_hub.py
       - name: Check exact-fixture official XI provenance
