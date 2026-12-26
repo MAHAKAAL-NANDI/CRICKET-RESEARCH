@@ -33,6 +33,26 @@ class VenueAliasTests(unittest.TestCase):
             row, "Perth Stadium (Optus Stadium), Perth, Australia", "male"
         ))
 
+    def test_fenstats_uses_active_mens_tab_not_both_visible_labels(self):
+        from scripts.fetch_fenstats_venue import selected_page_gender
+        html = '''
+          <button class="vseg-btn on" data-vg="mens" aria-pressed="true">Men's</button>
+          <button class="vseg-btn" data-vg="womens" aria-pressed="false">Women's</button>
+        '''
+        self.assertEqual(selected_page_gender(html), "male")
+
+    def test_fenstats_uses_active_womens_tab(self):
+        from scripts.fetch_fenstats_venue import selected_page_gender
+        html = '''
+          <button class="vseg-btn" data-vg="mens" aria-pressed="false">Men's</button>
+          <button class="vseg-btn on" data-vg="womens" aria-pressed="true">Women's</button>
+        '''
+        self.assertEqual(selected_page_gender(html), "female")
+
+    def test_fenstats_rejects_page_without_active_gender_tab(self):
+        from scripts.fetch_fenstats_venue import selected_page_gender
+        self.assertEqual(selected_page_gender("<button>Men's Women's</button>"), "unknown")
+
 
 if __name__ == "__main__":
     unittest.main()
