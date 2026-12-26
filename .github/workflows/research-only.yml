@@ -280,6 +280,7 @@ jobs:
     with:
       slot: "1"
       source_ref: ${{ github.ref_name }}
+      use_research_artifact: true
       # Non-main branch validation is read-only/dry-run; production delivery
       # occurs only from main after the final-XI gate is satisfied.
       dry_run: ${{ github.ref_name != 'main' }}
