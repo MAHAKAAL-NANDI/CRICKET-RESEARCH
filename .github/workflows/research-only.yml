@@ -1,5 +1,5 @@
 name: Research Only - Full Cricket Data Validation
-# Delivery policy: Telegram sends the fully validated published-squad report pre-toss, then edits that report in place with the verified XI after toss.
+# Delivery policy: unconfirmed XI is internal preview only; Telegram delivery requires complete data and both verified official XIs.
 
 on:
   push:

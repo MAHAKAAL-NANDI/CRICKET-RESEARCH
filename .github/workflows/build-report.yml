@@ -174,13 +174,13 @@ jobs:
           cricket_australia_version=data.get("cricket_australia_player_history_version")
           bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
           bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
-          # Before the toss, refresh shared match panels only. Player histories
-          # are collected only after both exact-fixture XIs are verified.
+          # Before the toss, refresh histories for every published-squad member.
+          # Once official XIs are verified, collection narrows to the final 22.
           from scripts.xi_validation import validate_official_xi
           xi_valid, xi_reason = validate_official_xi(data)
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
           print(("Official XI verified; refreshing the final 22 player histories." if xi_valid
-                 else "Official XI pending; player histories deferred; refreshing shared match panels only. " + str(xi_reason)))
+                 else "Official XI pending; refreshing all published-squad player histories. Final delivery remains XI-gated. " + str(xi_reason)))
           def unique_history_count(player):
               records=player.get("recent_matches") or []
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
@@ -209,7 +209,7 @@ jobs:
                   print("Player history refresh required: batting/bowling figures incomplete for " + str(player.get("name") or "Unknown"))
                   return False
               return True
-          history_incomplete=xi_valid and any(not player_history_ready(p) for p in players)
+          history_incomplete=any(not player_history_ready(p) for p in players)
           venue_rows=data.get("venue_last_10_matches") or []
           def venue_key(row):
               scores=[]
@@ -263,17 +263,17 @@ jobs:
           FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh == 'true' && '1' || '' }}
         run: python scripts/fetch_cricsheet_histories.py
       - name: Supplement incomplete T20/T20I player histories from Cricbuzz profiles
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 2
         continue-on-error: true
         run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Supplement incomplete squad histories from ESPNcricinfo scorecard profiles
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 4
         continue-on-error: true
         run: python scripts/fetch_espn_player_histories.py
       - name: Optional supplement player career profiles from OpenCricket Starter API
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 6
         continue-on-error: true
         env:
@@ -309,13 +309,13 @@ jobs:
             echo "::warning::OpenCricket shared-panel fallback unavailable; strict H2H, form and venue validation remains active."
           fi
       - name: Fill incomplete women's ODI player histories from TigZig SQL API
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         run: |
           if ! python scripts/fetch_tigzig_odi_histories.py; then
             echo "::warning::TigZig player-history supplement unavailable; strict readiness gate remains active."
           fi
       - name: Supplement player histories from official Cricket Australia scorecards
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 2
         continue-on-error: true
         run: |
@@ -323,7 +323,7 @@ jobs:
             echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
           fi
       - name: Supplement player histories from official PCB Top End T20 scorecards
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 5
         continue-on-error: true
         run: |
@@ -331,7 +331,7 @@ jobs:
             echo "::warning::PCB Top End T20 scorecard supplement unavailable; strict player-history readiness validation remains active."
           fi
       - name: Supplement player histories from Pavilion T20 Max archive
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 8
         continue-on-error: true
         run: |
@@ -339,7 +339,7 @@ jobs:
             echo "::warning::Pavilion Toombul T20 Max scorecards unavailable; strict player-history readiness validation remains active."
           fi
       - name: Supplement player histories from BigBallsData scorecards
-        if: steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'
+        if: steps.refresh.outputs.refresh == 'true'
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"

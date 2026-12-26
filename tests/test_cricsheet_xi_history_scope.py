@@ -32,9 +32,12 @@ class CricsheetXIHistoryScopeTests(unittest.TestCase):
         selected = official_xi_players(self.data, True)
         self.assertEqual([p["name"] for p in selected], ["Alpha Player 0", "Beta Player 0"])
 
-    def test_pending_xi_defers_all_squad_player_histories(self):
+    def test_pending_xi_collects_histories_for_entire_published_squad(self):
         selected = official_xi_players(self.data, False)
-        self.assertEqual(selected, [])
+        self.assertEqual(
+            [p["name"] for p in selected],
+            ["Alpha Player 0", "Alpha Reserve", "Beta Player 0", "Beta Reserve"],
+        )
         self.data["official_playing_xi"]["status"] = "pending"
         self.assertEqual(official_xi_players(self.data, True), [])
 

@@ -528,9 +528,7 @@ def build_same_ground_by_team(rows, team_names):
 
 
 def official_xi_players(data, xi_verified):
-    """Return incomplete player histories only after the exact official XI is verified."""
-    if not xi_verified:
-        return []
+    """Return incomplete published-squad histories pre-toss, or only the verified XI post-toss."""
     match = data.get("target_match") or {}
     allowed_by_team = None
     if xi_verified:
@@ -598,7 +596,7 @@ def main():
 
     players_to_resolve = official_xi_players(data, xi_verified)
     if not xi_verified:
-        print("Official XI pending; player histories are deferred. Cricsheet will refresh only shared H2H and venue panels. " + xi_reason)
+        print("Official XI pending; collecting histories for every published-squad member. Final reports remain gated on verified XIs. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -613,17 +611,18 @@ def main():
         if xi_verified:
             print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
         else:
-            print("Player histories remain deferred until official XI; shared H2H and venue panels will still refresh.")
+            print("All published-squad player histories already meet the collector target; shared H2H and venue panels will still refresh.")
 
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
     last_check = data.get("cricsheet_history_checked_at")
     same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
-    # Only an official-XI player-history pass can be considered for cooldown.
+    # Before toss, every published-squad member must receive a history pass;
+    # after toss, official_xi_players() restricts collection to the verified XI.
     # Shared H2H/venue incompleteness is checked separately below.
     players = [p for team in data.get("teams", [])[:2] for p in team.get("players", []) if p.get("name")]
-    squad_history_unchecked = xi_verified and any(
+    squad_history_unchecked = any(
         str(p.get("history_status") or "") in {"", "pending_official_xi"}
         or not p.get("history_checked_at")
         or "Deferred until official XI is confirmed" in (p.get("history_sources_checked") or [])
