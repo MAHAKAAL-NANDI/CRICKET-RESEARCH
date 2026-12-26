@@ -19,6 +19,15 @@ DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SOURCE_LABEL = "ESPNcricinfo player match-history and scorecard links"
 PROFILE_IDS = {
+    # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
+    # exact player-name search and profile-page identity.
+    "hugoburdon": ("1292752", "hugo-burdon"),
+    "reileymark": ("1446917", "reiley-mark"),
+    "aidanoconnor": ("1415033", "aidan-o-connor"),
+    "harrydixon": ("1357423", "harry-dixon"),
+    "samelliott": ("1219974", "sam-elliott"),
+    "matthennig": ("1446921", "matt-hennig"),
+    "callumstow": ("1446918", "callum-stow"),
     "rileykingsell": ("1451790", "riley-kingsell"),
     "brycejackson": ("1337529", "bryce-jackson"),
     "fergusoneill": ("1304286", "fergus-o-neill"),
@@ -33,6 +42,9 @@ FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
     "LIST A": "ODI", "ODI": "ODI", "YODI": "ODI",
     "T20": "T20", "T20I": "T20I",
+    # ESPNcricinfo uses OTHERT20 for domestic/other men's T20 competitions
+    # such as the Top End T20. These are still T20-family appearances.
+    "OTHERT20": "T20", "OTHER T20": "T20",
     "YTEST": "TEST",
 }
 
@@ -175,8 +187,9 @@ def to_record(row, target_date, player_name, player_id):
 
     bat_scores = parse_innings_scores(row.get("bat"))
     bowl_figures = parse_bowling(row.get("bowl"))
-    if bat_scores is None and bowl_figures is None:
-        return None
+    # A profile match row is evidence of an appearance even when the player
+    # neither batted nor bowled. Preserve explicit did-not-bat/did-not-bowl
+    # statuses rather than silently dropping that appearance from coverage.
     batting = ({"runs": sum(bat_scores), "innings_scores": bat_scores,
                 "status": "balls_not_reported"} if bat_scores is not None
                else {"status": "did_not_bat"})
