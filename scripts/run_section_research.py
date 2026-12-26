@@ -33,7 +33,6 @@ SECTION_ENGINES = {
         ("scripts/fetch_official_league_sources.py", 480),
     ],
     "venue_last_10": [
-        ("scripts/fetch_fenstats_venue.py", 300),
         ("scripts/fetch_google_discovered_venue.py", 300),
         ("scripts/fetch_opencricket_research.py", 360),
         ("scripts/fetch_cricsheet_histories.py", 900),
