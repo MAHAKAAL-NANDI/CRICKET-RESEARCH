@@ -77,6 +77,27 @@ SOURCE_REGISTRY = {
     "api_sports": {"url": "https://www.api-sports.io/documentation/cricket/v1", "record_types": ["match", "player_appearance", "player_profile"], "integration": "candidate", "tier": "paid_api"},
 }
 
+# One execution registry for providers that have working collectors in this repo.
+# Each adapter writes evidence into data/research.json; the hub normalizes it afterward.
+# Missing/failed providers are non-fatal: other adapters continue and readiness gates
+# decide whether the combined evidence is sufficient for a report.
+SOURCE_ADAPTERS = (
+    {"provider": "cricsheet", "command": "fetch_cricsheet_histories.py", "timeout": 240, "env": {"FORCE_HISTORY_REFRESH": "1"}},
+    {"provider": "cricbuzz", "command": "fetch_cricbuzz_player_histories.py", "timeout": 120},
+    {"provider": "espncricinfo", "command": "fetch_espn_player_histories.py", "timeout": 240},
+    {"provider": "opencricket", "command": "fetch_opencricket_profiles.py", "timeout": 360, "env": {"OPENCRICKET_MAX_PLAYERS": "5"}},
+    {"provider": "cricsheet", "command": "fetch_team_last_5_cricsheet.py", "timeout": 180},
+    {"provider": "cricsheet", "command": "fetch_h2h_cricsheet.py", "timeout": 300},
+    {"provider": "opencricket", "command": "fetch_opencricket_research.py", "timeout": 360, "env": {"OPENCRICKET_MAX_DETAILS": "20"}},
+    {"provider": "cricket_australia", "command": "fetch_cricket_australia_histories.py", "timeout": 120},
+    {"provider": "pcb", "command": "fetch_pcb_top_end_histories.py", "timeout": 300},
+    {"provider": "pavilion_t20_max", "command": "fetch_pavilion_t20_max_histories.py", "timeout": 480},
+    {"provider": "bigballsdata", "command": "fetch_bigballsdata_histories.py", "timeout": 480, "env": {"BIGBALLSDATA_MAX_MATCHES": "120", "FORCE_HISTORY_REFRESH": "true"}},
+    {"provider": "fenstats", "command": "fetch_fenstats_venue.py", "timeout": 180},
+    {"provider": "google_discovered", "command": "fetch_google_discovered_venue.py", "timeout": 180},
+    {"provider": "official_league_sources", "command": "fetch_official_league_sources.py", "timeout": 180},
+)
+
 def _norm(value):
     return " ".join(str(value or "").casefold().split())
 
