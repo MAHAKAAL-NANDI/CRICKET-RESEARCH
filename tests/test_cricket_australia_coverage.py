@@ -70,6 +70,7 @@ class AnnotateCoverageTests(unittest.TestCase):
         }
         annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
         self.assertEqual(player["history_status"], "no_prior_appearances_confirmed")
+        self.assertTrue(history_coverage_satisfied(player))
 
     def test_does_not_preserve_zero_appearance_status_when_records_exist(self):
         player = {
