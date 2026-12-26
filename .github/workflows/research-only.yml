@@ -174,7 +174,7 @@ jobs:
           python scripts/enforce_t20_histories.py --mark
           python scripts/source_hub.py
       - name: Audit report sections against central Sources Hub
-        run: python scripts/section_research_engines.py
+        run: python scripts/run_section_research.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
