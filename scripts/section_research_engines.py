@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Section-oriented completeness audit against the canonical Sources Hub.
 
+Team labels are canonicalized across franchise and archive naming conventions.
+
 This is an audit, not a substitute for the final report/XI validators. It fails
 closed on missing evidence and writes a run-local status artifact only.
 """
