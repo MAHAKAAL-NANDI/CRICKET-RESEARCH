@@ -110,7 +110,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
-    def test_accepts_roster_preview_when_player_histories_are_deferred(self):
+    def test_rejects_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
@@ -121,7 +121,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_checked_at", None)
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_pre_xi_preview_without_player_histories(self):
+    def test_rejects_pre_xi_preview_without_player_histories(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
@@ -132,7 +132,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_checked_at", None)
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_pre_xi_preview_with_partial_history_deferred(self):
+    def test_rejects_pre_xi_preview_with_partial_history(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
@@ -143,7 +143,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_checked_at", None)
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_pre_xi_preview_with_zero_histories_deferred(self):
+    def test_rejects_pre_xi_preview_with_zero_histories(self):
         data = self.sample()
         for team in data["teams"]:
             for player in team["players"]:
@@ -154,16 +154,14 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_checked_at", None)
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_retained_rows_when_preview_defers_history_display(self):
-        data = self.sample()
-        with self.assertRaises(SystemExit):
-            self.validate(data)
-    def test_accepts_missing_history_audit_before_official_xi(self):
+    def test_accepts_full_histories_for_every_published_squad_member(self):
+        self.validate(self.sample())
+    def test_rejects_missing_history_audit_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0].pop("history_sources_checked")
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_player_without_history_coverage_audit_before_official_xi(self):
+    def test_rejects_player_without_history_coverage_audit_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0].pop("history_career_coverage", None)
         data["teams"][0]["players"][0]["history_status"] = "complete_career_under_10"
@@ -171,17 +169,17 @@ class SquadPreviewValidationTests(unittest.TestCase):
         data["teams"][0]["players"][0]["history_verified_records"] = 2
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_incomplete_history_figures_before_official_xi(self):
+    def test_rejects_incomplete_history_figures_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0]["recent_matches"][0]["batting"] = {}
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_history_without_https_source_before_official_xi(self):
+    def test_rejects_history_without_https_source_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0]["recent_matches"][0]["source"] = "http://scores.example/match"
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_accepts_duplicate_history_ids_before_official_xi(self):
+    def test_rejects_duplicate_history_ids_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0]["recent_matches"][1]["match_id"] = data["teams"][0]["players"][0]["recent_matches"][0]["match_id"]
         with self.assertRaises(SystemExit):
