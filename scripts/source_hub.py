@@ -70,6 +70,7 @@ SOURCE_REGISTRY = {
     "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
     "opencricket": {"url": "https://opencricketapi.com/", "record_types": ["player_profile", "match"], "integration": "active_optional", "tier": "free_api", "monthly_limit": 1000},
     "cricket_database": {"url": "https://cricketdatabase.com/", "record_types": ["match", "player_profile", "venue_stats"], "integration": "candidate", "tier": "free_api", "daily_limit": 50, "full_scorecard_window_days": 30},
+    "cricinnings": {"url": "https://cricinnings.in/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_scorecard_provider", "limitations": "Public venue and scorecard pages are available; each record's format, gender, exact venue and coverage must be validated before use. No repository collector is active yet."},
     "cricstats": {"url": "https://github.com/patilamay/cricstats", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_dataset", "lineage": "cricsheet_plus_wikipedia"},
     "cricketwise": {"url": "https://cricketwise.org/data-sources/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_dataset", "lineage": "cricsheet_derived"},
     "acs_online_records": {"url": "https://acscricket.com/?page_id=5580", "record_types": ["match", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "free_public_records"},
@@ -153,7 +154,7 @@ def _infer_provider(url):
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
         ("srilankacricket.lk", "slc"), ("cricket.af", "acb"),
         ("cricketireland.ie", "cricket_ireland"), ("kncb.nl", "kncb"), ("hkcricket.org", "cricket_hong_kong"), ("cricketnepal.org.np", "cricket_nepal"), ("cricketmalaysia.com", "cricket_malaysia"), ("cricketnamibia.com", "cricket_namibia"), ("cricketscotland.com", "cricket_scotland"), ("emiratescricket.com", "emirates_cricket"), ("usacricket.org", "usa_cricket"), ("ugandacricket.com", "uganda_cricket"), ("opencricketapi.com", "opencricket"), ("acscricket.com", "acs_online_records"), ("stats.acscricket.com", "acs_online_records"), ("howstat.com", "howstat"),
-        ("cricmetric.com", "cricmetric"), ("cricket.com", "cricket_com"), ("wisden.com", "wisden"), ("bbc.com", "bbc_sport_cricket"), ("skysports.com", "sky_sports_cricket"), ("icc.tv", "icc_tv"),
+        ("cricmetric.com", "cricmetric"), ("cricinnings.in", "cricinnings"), ("cricket.com", "cricket_com"), ("wisden.com", "wisden"), ("bbc.com", "bbc_sport_cricket"), ("skysports.com", "sky_sports_cricket"), ("icc.tv", "icc_tv"),
         ("cricketarchive.com", "cricketarchive"), ("cricketdatabase.com", "cricket_database"), ("cricketwise.org", "cricketwise"), ("sportradar.com", "sportradar"),
         ("cricketapi.com", "roanuz"), ("api-sports.io", "api_sports"),
     )
