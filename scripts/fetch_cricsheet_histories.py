@@ -48,6 +48,10 @@ def ground_norm(value):
         "scg": "sydney cricket ground",
         "sydney cricket ground sydney": "sydney cricket ground",
         "sydney cricket ground sydney australia": "sydney cricket ground",
+        # Optus Stadium is the alternate name in the fixture record, not a
+        # second part of the canonical ground name used by Cricsheet.
+        "perth stadium optus stadium": "perth stadium",
+        "optus stadium": "perth stadium",
     }
     return aliases.get(key, key)
 
