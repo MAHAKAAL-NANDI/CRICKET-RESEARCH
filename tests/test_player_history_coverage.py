@@ -85,6 +85,24 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         ok, reason=validate_player_history_coverage(player)
         self.assertTrue(ok, reason)
 
+    def test_accepts_partial_summary_status_when_short_career_proof_is_complete(self):
+        player=self.player(2,"partial_verified_history")
+        player["history_career_coverage"]={
+            "career_t20_appearances":2,
+            "verified_match_records":2,
+            "coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://www.sydneythunder.com.au/players/CA%3A14599",
+                 "source_name":"Sydney Thunder official Big Bash career stats",
+                 "finding":"Overall Big Bash Career Stats reports two Matches Played."},
+                {"source_url":"https://cricsheet.org/downloads/all_json.zip",
+                 "source_name":"Cricsheet men's T20 archive",
+                 "finding":"Archive corroborates one appearance; official franchise stats establish the career total."},
+            ],
+        }
+        ok, reason=validate_player_history_coverage(player)
+        self.assertTrue(ok, reason)
+
     def test_rejects_short_career_when_record_count_does_not_equal_career_total(self):
         player=self.player(5,"complete_career_under_10")
         player["history_career_coverage"]={
