@@ -5525,6 +5525,109 @@
               "source_name": "Cricket Australia official scorecard"
             },
             {
+              "date": "2026-09-04",
+              "opponent": "Northern Suburbs",
+              "competition": "KFC T20 Max Men 2026 Semi-final",
+              "venue": "Allan Border Field, Brisbane, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://play.cricket.com.au/match/d159994f-1a20-409c-9312-df52a9be0443/redlands-kfc-t20-max-northern-suburbs-kfc-t20-max-kfc-t20-max-men",
+              "sources": [
+                "https://play.cricket.com.au/match/d159994f-1a20-409c-9312-df52a9be0443/redlands-kfc-t20-max-northern-suburbs-kfc-t20-max-kfc-t20-max-men"
+              ],
+              "source_name": "Cricket Australia PlayCricket official scorecard",
+              "match_id": "playcricket_2026_t20max_d159994f",
+              "batting": {
+                "runs": 6,
+                "balls": 4,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 150,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              }
+            },
+            {
+              "date": "2026-09-01",
+              "opponent": "South Brisbane",
+              "competition": "KFC T20 Max Men 2026",
+              "venue": "Peter Burge Oval, Brisbane, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://play.cricket.com.au/match/2704861b-a532-49df-8d67-9aca4ae08c3a/redlands-kfc-t20-max-south-brisbane-kfc-t20-max-kfc-t20-max-men",
+              "sources": [
+                "https://play.cricket.com.au/match/2704861b-a532-49df-8d67-9aca4ae08c3a/redlands-kfc-t20-max-south-brisbane-kfc-t20-max-kfc-t20-max-men"
+              ],
+              "source_name": "Cricket Australia PlayCricket official scorecard",
+              "match_id": "playcricket_2026_t20max_2704861b",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 22,
+                "wickets": 2,
+                "economy": 5.5,
+                "wides": 0,
+                "no_balls": 0
+              }
+            },
+            {
+              "date": "2026-08-28",
+              "opponent": "Sunshine Coast",
+              "competition": "KFC T20 Max Men 2026",
+              "venue": "Kerry Emery Oval, Sunshine Coast, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://play.cricket.com.au/match/2247f49d-a6b3-45ff-8db0-79f79bed2672/sunshine-coast-kfc-t20-max-redlands-kfc-t20-max-kfc-t20-max-men",
+              "sources": [
+                "https://play.cricket.com.au/match/2247f49d-a6b3-45ff-8db0-79f79bed2672/sunshine-coast-kfc-t20-max-redlands-kfc-t20-max-kfc-t20-max-men"
+              ],
+              "source_name": "Cricket Australia PlayCricket official scorecard",
+              "match_id": "playcricket_2026_t20max_2247f49d",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 2,
+                "economy": 4,
+                "wides": 0,
+                "no_balls": 0
+              }
+            },
+            {
+              "date": "2026-08-21",
+              "opponent": "Northern Suburbs",
+              "competition": "KFC T20 Max Men 2026",
+              "venue": "Peter Burge Oval, Brisbane, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://play.cricket.com.au/match/b96fc268-0b4d-4829-b970-21d72b5797c2/redlands-kfc-t20-max-northern-suburbs-kfc-t20-max-kfc-t20-max-men",
+              "sources": [
+                "https://play.cricket.com.au/match/b96fc268-0b4d-4829-b970-21d72b5797c2/redlands-kfc-t20-max-northern-suburbs-kfc-t20-max-kfc-t20-max-men"
+              ],
+              "source_name": "Cricket Australia PlayCricket official scorecard",
+              "match_id": "playcricket_2026_t20max_b96fc268",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 2,
+                "economy": 6.5,
+                "wides": 2,
+                "no_balls": 1
+              }
+            },
+            {
               "date": "2024-08-15",
               "opponent": "Pakistan Shaheens",
               "competition": "Top End T20 Series 2024",
