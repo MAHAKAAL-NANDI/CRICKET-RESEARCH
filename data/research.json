@@ -2969,8 +2969,7 @@
           ]
         }
       ],
-      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-26T09:45:05.294906+00:00"
+      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
     },
     {
       "name": "Melbourne Stars",
@@ -6298,8 +6297,7 @@
           ]
         }
       ],
-      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-26T09:45:05.294906+00:00"
+      "squad_source": "https://web.cricket-australia.pulselive.com/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
     }
   ],
   "squad_source": {
@@ -6311,7 +6309,7 @@
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
     "checked_at": "2026-12-26T09:45:05.294906+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "h2h_last_5": [
     {
@@ -6497,12 +6495,16 @@
   },
   "ground_stats": {},
   "official_playing_xi": {
-    "status": "unconfirmed",
+    "status": "pending",
     "target_match_key": "Perth Scorchers|Melbourne Stars|2026-12-26",
-    "source": null,
+    "source": "",
+    "source_type": "",
     "announced_at": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
+    "observed_at": null,
+    "teams": {
+      "Perth Scorchers": [],
+      "Melbourne Stars": []
+    }
   },
   "live_state": {
     "dismissed_players": [],
