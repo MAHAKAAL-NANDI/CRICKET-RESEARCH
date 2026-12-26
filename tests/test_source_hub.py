@@ -169,56 +169,47 @@ class CentralSourceHubTests(unittest.TestCase):
         row = query_hub(hub, record_types=["match"], sections=["h2h_last_5"])[0]
         self.assertEqual(row["verification_status"], "unverified")
 
-    def test_additional_first_party_and_api_providers_are_classified(self):
-        from source_hub import _infer_provider, SOURCE_REGISTRY
-        self.assertEqual(_infer_provider("https://www.bcci.tv/international/"), "bcci")
-        self.assertEqual(_infer_provider("https://www.ecb.co.uk/england/"), "ecb")
-        self.assertEqual(_infer_provider("https://developer.sportradar.com/cricket/reference/cricket-overview"), "sportradar")
-        self.assertEqual(_infer_provider("https://www.cricketapi.com/v5/graphql/docs"), "roanuz")
-        self.assertEqual(_infer_provider("https://stats.acscricket.com/cgi-bin/search.cgi"), "acs_online_records")
-        self.assertEqual(_infer_provider("https://opencricketapi.com/v1/players/player_cs_abc"), "opencricket")
+    def test_operational_registry_contains_only_providers_with_collectors(self):
+        from source_hub import SOURCE_REGISTRY, _infer_provider
+        expected = {
+            "cricsheet", "espncricinfo", "cricbuzz", "cricket_australia",
+            "bbl", "bpl", "sa20", "bigballsdata", "fenstats",
+            "pavilion_t20_max", "official_league_sources", "google_discovered",
+            "opencricket", "pcb",
+        }
+        self.assertEqual(set(SOURCE_REGISTRY), expected)
         self.assertEqual(SOURCE_REGISTRY["opencricket"]["integration"], "active_optional")
-        self.assertEqual(SOURCE_REGISTRY["acs_online_records"]["integration"], "candidate")
-        self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["official_league_sources"]["record_types"], ["fixture"])
-        self.assertEqual(SOURCE_REGISTRY["tigzig"]["integration"], "excluded")
-        for league in ("bbl", "bpl", "sa20"):
-            self.assertEqual(SOURCE_REGISTRY[league]["record_types"], ["fixture"])
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
-        self.assertEqual(_infer_provider("https://www.cricmetric.com/player-stats/"), "cricmetric")
-        self.assertEqual(_infer_provider("https://www.cricket.com/"), "cricket_com")
-        self.assertEqual(_infer_provider("https://www.wisden.com/cricket-news/"), "wisden")
-        self.assertEqual(_infer_provider("https://www.bbc.com/sport/cricket"), "bbc_sport_cricket")
-        self.assertEqual(_infer_provider("https://www.skysports.com/cricket"), "sky_sports_cricket")
-        self.assertEqual(_infer_provider("https://www.icc.tv/"), "icc_tv")
-        self.assertEqual(_infer_provider("https://www.youtube.com/@Cricket"), "cricket_channel")
-        self.assertEqual(_infer_provider("https://www.youtube.com/@Cricket/videos"), "cricket_channel")
-        self.assertEqual(_infer_provider("https://www.youtube.com/@fakecricket"), "other")
-        for source in ("cricmetric", "cricket_com", "wisden", "bbc_sport_cricket",
-                       "sky_sports_cricket", "icc_tv", "cricket_channel"):
-            self.assertEqual(SOURCE_REGISTRY[source]["integration"], "candidate")
-        self.assertEqual(_infer_provider("https://api.cricketdatabase.com/v1/players/joe-root/stats"), "cricket_database")
-        self.assertEqual(_infer_provider("https://github.com/patilamay/cricstats"), "cricstats")
-        self.assertEqual(_infer_provider("https://cricketwise.org/data-sources/"), "cricketwise")
-        self.assertEqual(_infer_provider("https://www.bigbash.com.au/"), "bbl")
-        self.assertEqual(_infer_provider("https://www.bplt20.com.bd/"), "bpl")
-        self.assertEqual(_infer_provider("https://www.sa20.co.za/"), "sa20")
-        self.assertEqual(SOURCE_REGISTRY["bbl"]["tier"], "first_party_league")
-        self.assertEqual(SOURCE_REGISTRY["bpl"]["tier"], "first_party_league")
-        self.assertEqual(SOURCE_REGISTRY["sa20"]["tier"], "first_party_league")
-        self.assertEqual(_infer_provider("https://www.kncb.nl/en/news/example"), "kncb")
-        self.assertEqual(_infer_provider("https://www.hkcricket.org/news/example"), "cricket_hong_kong")
-        self.assertEqual(_infer_provider("https://cricketnepal.org.np/news/example"), "cricket_nepal")
-        self.assertEqual(_infer_provider("https://www.cricketmalaysia.com/news/example"), "cricket_malaysia")
-        self.assertEqual(_infer_provider("https://www.cricketnamibia.com/news/example"), "cricket_namibia")
-        self.assertEqual(_infer_provider("https://www.cricketscotland.com/news/example"), "cricket_scotland")
-        self.assertEqual(_infer_provider("https://www.emiratescricket.com/news/example"), "emirates_cricket")
-        self.assertEqual(_infer_provider("https://usacricket.org/news/example"), "usa_cricket")
-        self.assertEqual(_infer_provider("https://www.ugandacricket.com/news/example"), "uganda_cricket")
-        self.assertEqual(SOURCE_REGISTRY["cricket_database"]["integration"], "candidate")
-        self.assertEqual(SOURCE_REGISTRY["cricket_database"]["daily_limit"], 50)
-        self.assertEqual(SOURCE_REGISTRY["cricstats"]["lineage"], "cricsheet_plus_wikipedia")
-        self.assertEqual(SOURCE_REGISTRY["cricketwise"]["lineage"], "cricsheet_derived")
+        for provider in ("bbl", "bpl", "sa20"):
+            self.assertEqual(SOURCE_REGISTRY[provider]["integration"], "active_fixture_source")
+
+    def test_inactive_sources_remain_attributable_but_are_not_operational(self):
+        from source_hub import SOURCE_REGISTRY, _infer_provider
+        known_but_unimplemented = {
+            "bcci": "https://www.bcci.tv/international/",
+            "ecb": "https://www.ecb.co.uk/england/",
+            "sportradar": "https://developer.sportradar.com/cricket/reference/cricket-overview",
+            "roanuz": "https://www.cricketapi.com/v5/graphql/docs",
+            "acs_online_records": "https://stats.acscricket.com/cgi-bin/search.cgi",
+            "cricmetric": "https://www.cricmetric.com/player-stats/",
+            "cricket_com": "https://www.cricket.com/",
+            "wisden": "https://www.wisden.com/cricket-news/",
+            "bbc_sport_cricket": "https://www.bbc.com/sport/cricket",
+            "sky_sports_cricket": "https://www.skysports.com/cricket",
+            "icc_tv": "https://www.icc.tv/",
+            "cricket_channel": "https://www.youtube.com/@Cricket",
+            "cricket_database": "https://api.cricketdatabase.com/v1/players/joe-root/stats",
+            "cricstats": "https://github.com/patilamay/cricstats",
+            "cricketwise": "https://cricketwise.org/data-sources/",
+        }
+        for provider, url in known_but_unimplemented.items():
+            with self.subTest(provider=provider):
+                self.assertEqual(_infer_provider(url), provider)
+                self.assertNotIn(provider, SOURCE_REGISTRY)
+        self.assertNotIn("tigzig", SOURCE_REGISTRY)
+        self.assertNotIn("fancode", SOURCE_REGISTRY)
+        self.assertNotIn("openrouter", SOURCE_REGISTRY)
 
     def test_official_xi_name_match_requires_complete_name_boundaries(self):
         from verify_official_board_xi import visible_name_match
