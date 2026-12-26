@@ -61,7 +61,7 @@ SECTION_ENGINES = {
 
 def run(command, timeout):
     """Run one adapter; failures are isolated so fallback sources still run."""
-    print(f"\\n[data-room] Running {command}", flush=True)
+    print(f"\n[data-room] Running {command}", flush=True)
     try:
         result = subprocess.run([PYTHON, command], cwd=ROOT, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
@@ -124,7 +124,7 @@ def main():
     status = rebuild_hub_and_status()
     incomplete = [item["section"] for item in status.get("sections", [])
                   if not item.get("complete")]
-    print("\\n=== DATA ROOM COLLECTION SUMMARY ===")
+    print("\n=== DATA ROOM COLLECTION SUMMARY ===")
     print(f"Sections: {len(status.get('sections', []))}; incomplete: {len(incomplete)}; adapter failures: {len(failures)}")
     for section in incomplete:
         print(f"- INCOMPLETE: {section}")
