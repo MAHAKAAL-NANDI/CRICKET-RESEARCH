@@ -458,7 +458,15 @@ jobs:
               existing_page and expected_stage == "final_xi" and receipt_before_kickoff
               and existing.get("report_stage") == "squad_preview"
           )
-          should_send = edit_existing or not verified_receipt
+          if expected_stage == "squad_preview":
+              # The published-squad report is an internal artifact only until
+              # both official playing XIs are source-verified. Never send or edit
+              # a Telegram page for an unconfirmed XI, even before kickoff.
+              edit_existing = False
+              should_send = False
+              print("Unconfirmed official XI; squad preview is internal-only. Telegram delivery/edit suppressed.")
+          else:
+              should_send = edit_existing or not verified_receipt
           # After kickoff, allow a first-time alert only for a complete, exact-fixture
           # verified-XI report. Unconfirmed squad previews remain internal-only.
           final_xi_post_kickoff_send = (
@@ -479,7 +487,10 @@ jobs:
           elif should_send:
               print("Sending the first validated " + expected_stage + " report before kickoff.")
           else:
-              print("No new Telegram send is permitted after kickoff.")
+              if expected_stage == "squad_preview":
+                  print("Unconfirmed official XI; internal preview only. No Telegram send/edit permitted.")
+              else:
+                  print("No new Telegram send is permitted after kickoff.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("send=" + ("true" if should_send else "false") + "\n")
               out.write("edit=" + ("true" if edit_existing and should_send else "false") + "\n")
@@ -612,8 +623,7 @@ jobs:
               if not final_ready or not xi_confirmed:
                   raise SystemExit("Refusing Telegram send: final-XI report requires verified XI and complete final readiness.")
           elif report_stage == "squad_preview":
-              if final_ready or xi_confirmed or not preview_ready:
-                  raise SystemExit("Refusing Telegram send: squad preview requires pending XI and independently passed full-squad readiness.")
+              raise SystemExit("Refusing Telegram send: unconfirmed official XI previews are internal-only.")
           else:
               raise SystemExit("Refusing Telegram send: unknown or unvalidated report stage.")
           if not report.is_file():
