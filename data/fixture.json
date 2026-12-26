@@ -1,0 +1,71 @@
+{
+  "target_match": {
+    "team_1": "Sydney Thunder",
+    "team_2": "Melbourne Renegades",
+    "date": "2026-12-27",
+    "time": "1:45 PM IST",
+    "venue": "ENGIE Stadium, Sydney, Australia",
+    "format": "T20",
+    "competition": "KFC Big Bash League 2026-27 — Match 14",
+    "bcci_match_id": "",
+    "sources": [
+      "https://www.cricket.com.au/matches/CA:40732/sydney-thunder-men-melbourne-renegades-men-kfc-bbl-16",
+      "https://www.cricket.com.au/news/4628121/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    ]
+  },
+  "squad_source": "https://www.cricket.com.au/news/4628121/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+  "squad_sources": {
+    "Sydney Thunder": "https://www.cricket.com.au/news/4628121/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "Melbourne Renegades": "https://www.cricket.com.au/news/4628121/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+  },
+  "squads": {
+    "Sydney Thunder": [
+      "David Warner",
+      "Wes Agar",
+      "Tom Andrews",
+      "Cameron Bancroft",
+      "Sam Billings",
+      "Trent Boult",
+      "Hugo Burdon",
+      "Lockie Ferguson",
+      "Matt Gilkes",
+      "Chris Green",
+      "Reiley Mark",
+      "Aidan O'Connor",
+      "Daniel Sams",
+      "Tanveer Sangha"
+    ],
+    "Melbourne Renegades": [
+      "Will Sutherland",
+      "Jonny Bairstow",
+      "Michael Bracewell",
+      "Josh Brown",
+      "Harry Dixon",
+      "Sam Elliott",
+      "Jake Fraser-McGurk",
+      "Matt Hennig",
+      "Chris Lynn",
+      "Ben Manenti",
+      "Harry Manenti",
+      "Mustafizur Rahman",
+      "Tom Rogers",
+      "Callum Stow"
+    ]
+  },
+  "player_roles": {
+    "Sydney Thunder": {},
+    "Melbourne Renegades": {}
+  },
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "Sydney Thunder|Melbourne Renegades|2026-12-27",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {
+      "Sydney Thunder": [],
+      "Melbourne Renegades": []
+    }
+  }
+}
