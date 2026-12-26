@@ -509,7 +509,7 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -659,7 +659,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -684,7 +684,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -1496,7 +1496,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1596,7 +1596,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1959,7 +1959,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 2,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2285,7 +2285,7 @@
                 "maidens": 0,
                 "runs": 11,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -2344,7 +2344,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2421,7 +2421,7 @@
                 "maidens": 1,
                 "runs": 20,
                 "wickets": 4,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2444,7 +2444,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2498,7 +2498,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2686,6 +2686,182 @@
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40908"
               ]
+            },
+            {
+              "date": "2024-08-16",
+              "opponent": "Tasmania",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35673.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35673.html",
+                "https://cricombo.com/player/r-mark-1001446917",
+                "https://www.cricketaddictor.com/cricket-live-score/tasmania-vs-melbourne-stars-academy-match-22-16-aug-2024/scorecard/"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35673",
+              "batting": {
+                "runs": 6,
+                "balls": 6,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 100,
+                "not_out": true
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 2,
+                "economy": 6.5
+              }
+            },
+            {
+              "date": "2024-08-14",
+              "opponent": "Northern Territory Strike",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35667.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35667.html",
+                "https://cricombo.com/player/r-mark-1001446917",
+                "https://www.ipl.com/matches/top-end-t20-series-128780/nt-strike-vs-melbourne-stars-academy-79076/scorecard"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35667",
+              "batting": {
+                "runs": 17,
+                "balls": 11,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 154.55,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 0,
+                "economy": 3.67
+              }
+            },
+            {
+              "date": "2024-08-13",
+              "opponent": "Adelaide Strikers Academy",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35662.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35662.html",
+                "https://cricombo.com/player/r-mark-1001446917",
+                "https://iml-t20.crictracker.com/live-scores/msa-vs-asa-match-11-t20-top-end-t20-series-13-aug-2024/"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35662",
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "lbw"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 11,
+                "wickets": 1,
+                "economy": 3.67
+              }
+            },
+            {
+              "date": "2024-08-13",
+              "opponent": "Australian Capital Territory",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35664.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35664.html",
+                "https://cricombo.com/player/r-mark-1001446917",
+                "https://www.ipl.com/matches/top-end-t20-series-128780/melbourne-stars-academy-vs-australian-capital-territory-79061/scorecard"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35664",
+              "batting": {
+                "runs": 39,
+                "balls": 32,
+                "fours": 4,
+                "sixes": 0,
+                "strike_rate": 121.88,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 14,
+                "wickets": 0,
+                "economy": 4.67
+              }
+            },
+            {
+              "date": "2024-08-11",
+              "opponent": "Pakistan Shaheens",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35653.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35653.html",
+                "https://cricombo.com/player/r-mark-1001446917",
+                "https://www.dawn.com/news/1851683"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35653",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 4,
+                "economy": 8
+              }
+            },
+            {
+              "date": "2024-08-10",
+              "opponent": "Melbourne Renegades Academy",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35651.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35651.html",
+                "https://cricombo.com/player/r-mark-1001446917",
+                "https://www.ipl.com/matches/top-end-t20-series-128780/melbourne-renegades-academy-vs-melbourne-stars-academy-79002/scorecard"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35651",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 21,
+                "wickets": 3,
+                "economy": 5.25
+              }
             }
           ],
           "history_required_records": 10,
@@ -2962,7 +3138,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 2,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2989,7 +3165,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 0,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3012,7 +3188,7 @@
                 "maidens": 0,
                 "runs": 40,
                 "wickets": 2,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3210,7 +3386,7 @@
                 "maidens": 0,
                 "runs": 27,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -4003,7 +4179,7 @@
                 "maidens": 0,
                 "runs": 38,
                 "wickets": 0,
-                "economy": 19.0
+                "economy": 19
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -4049,7 +4225,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -4130,7 +4306,7 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 2,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4157,7 +4333,7 @@
                 "maidens": 1,
                 "runs": 20,
                 "wickets": 1,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5340,13 +5516,159 @@
                 "maidens": 0,
                 "runs": 42,
                 "wickets": 1,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40719"
               ],
               "source_name": "Cricket Australia official scorecard"
+            },
+            {
+              "date": "2024-08-15",
+              "opponent": "Pakistan Shaheens",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35666.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35666.html",
+                "https://cricombo.com/player/matt-hennig-61983",
+                "https://www.crictracker.com/live-scores/mra-vs-pks-match-21-t20-top-end-t20-series-15-aug-2024/full-scorecard/"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35666",
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "caught"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              }
+            },
+            {
+              "date": "2024-08-14",
+              "opponent": "Perth Scorchers Academy",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35670.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35670.html",
+                "https://cricombo.com/player/matt-hennig-61983",
+                "https://livescore.sportzwiki.com/matches/melbourne-renegades-academy-vs-perth-scorchers-academy-79063/live/"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35670",
+              "batting": {
+                "runs": 8,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 266.67,
+                "not_out": true
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 1,
+                "economy": 9.67
+              }
+            },
+            {
+              "date": "2024-08-14",
+              "opponent": "Tasmania",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35672.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35672.html",
+                "https://cricombo.com/player/matt-hennig-61983",
+                "https://cricketaddictor.com/livescore/melbourne-renegades-academy-vs-tasmania-match-17-14-aug-2024/scorecard/"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35672",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 3,
+                "economy": 4.75
+              }
+            },
+            {
+              "date": "2024-08-13",
+              "opponent": "Northern Territory Strike",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35663.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35663.html",
+                "https://cricombo.com/player/matt-hennig-61983",
+                "https://cricketaddictor.com/livescore/nt-strike-vs-melbourne-renegades-academy-match-12-13-aug-2024/"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35663",
+              "batting": {
+                "runs": 11,
+                "balls": 10,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 110,
+                "not_out": true
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 37,
+                "wickets": 1,
+                "economy": 9.25
+              }
+            },
+            {
+              "date": "2024-08-11",
+              "opponent": "Bangladesh A",
+              "competition": "Top End T20 Series 2024",
+              "venue": "Darwin, Australia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35655.html",
+              "sources": [
+                "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35655.html",
+                "https://cricombo.com/player/matt-hennig-61983",
+                "https://iml-t20.crictracker.com/live-scores/ban-a-vs-mra-match-5-t20-top-end-t20-series-11-aug-2024/"
+              ],
+              "source_name": "Pakistan Cricket Board official scorecard",
+              "match_id": "pcb_top_end_35655",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "bowled"
+              },
+              "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 3,
+                "economy": 6.5
+              }
             }
           ],
           "history_required_records": 10,
@@ -5694,7 +6016,7 @@
                 "maidens": 0,
                 "runs": 9,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -5742,7 +6064,7 @@
                 "maidens": 0,
                 "runs": 13,
                 "wickets": 1,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5811,7 +6133,7 @@
                 "maidens": 0,
                 "runs": 9,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5834,7 +6156,7 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5861,7 +6183,7 @@
                 "maidens": 0,
                 "runs": 15,
                 "wickets": 0,
-                "economy": 15.0
+                "economy": 15
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5908,7 +6230,7 @@
                 "maidens": 0,
                 "runs": 9,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -6004,7 +6326,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 1,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -6728,7 +7050,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -6915,7 +7237,7 @@
                 "maidens": 0,
                 "runs": 8,
                 "wickets": 1,
-                "economy": 4.0
+                "economy": 4
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
