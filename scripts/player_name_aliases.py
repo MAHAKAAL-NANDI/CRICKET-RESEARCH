@@ -10,6 +10,10 @@ ALIASES = {
     "tom rogers": "tom rogers",
     "shahbaz ahamad": "shahbaz ahmed",
     "tharindu ratnayake": "tharindu rathnayake",
+    "lachy shaw": "lachlan shaw",
+    "lachlan shaw": "lachlan shaw",
+    "oli patterson": "oliver patterson",
+    "oliver patterson": "oliver patterson",
 }
 
 
