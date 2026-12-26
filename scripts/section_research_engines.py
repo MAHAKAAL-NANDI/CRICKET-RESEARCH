@@ -9,6 +9,11 @@ import json
 import re
 from pathlib import Path
 
+try:
+    from team_names import normalize_team_name as _team_norm
+except ModuleNotFoundError:
+    from scripts.team_names import normalize_team_name as _team_norm
+
 ROOT = Path(__file__).resolve().parents[1]
 HUB_PATH = ROOT / "output" / "source_hub.json"
 FIXTURE_PATH = ROOT / "data" / "fixture.json"
@@ -89,7 +94,7 @@ def section_status(hub, key, title, record_type, minimum, section_tags, fields,
             continue
         if key == "h2h_last_5":
             sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
-            if len(sides) != 2 or set(sides) != {_norm(teams[0]), _norm(teams[1])}:
+            if len(sides) != 2 or set(sides) != {_team_norm(teams[0]), _team_norm(teams[1])}:
                 continue
             if not _scorecard_complete(data):
                 continue
@@ -278,7 +283,7 @@ def build_status(hub, fixture):
             if str(data.get("gender") or "").casefold() not in {"male", "men", "m"}:
                 continue
             sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
-            if len(sides) != 2 or _norm(team) not in sides:
+            if len(sides) != 2 or _team_norm(team) not in sides:
                 continue
             fingerprint = "|".join((str(data.get("match_id") or ""),
                                     _norm(data.get("date")), "|".join(sorted(sides)),
