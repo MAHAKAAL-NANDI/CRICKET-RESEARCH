@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
@@ -105,10 +106,7 @@ def scorecard_urls(target_date):
             continue
         for href, _ in parser.links:
             if "/Scorecards/" in href:
-                if href.startswith("http"):
-                    urls.add(href)
-                else:
-                    urls.add(BASE + (href if href.startswith("/") else "/" + href))
+                urls.add(urljoin(url, href))
     return sorted(urls)
 
 
@@ -286,7 +284,7 @@ def discover_player_match_urls(players):
                 player = resolve_player(label, exact, initials)
                 if player is None:
                     continue
-                url = href if href.startswith("http") else BASE + (href if href.startswith("/") else "/" + href)
+                url = urljoin(f"{BASE}/Players/{letter}.html", href)
                 profiles[id(player)] = (player, url)
     match_urls = set()
     for player, profile_url in profiles.values():
@@ -298,7 +296,7 @@ def discover_player_match_urls(players):
                                if "statistics_lists.html" in href), "")
             if not stats_href:
                 continue
-            stats_url = stats_href if stats_href.startswith("http") else BASE + (stats_href if stats_href.startswith("/") else "/" + stats_href)
+            stats_url = urljoin(profile_url, stats_href)
             stats_parser = ArchiveParser()
             stats_parser.feed(fetch(stats_url))
             t20_href = next((href for href, label in stats_parser.links
@@ -308,13 +306,12 @@ def discover_player_match_urls(players):
                 player["nzc_archive_t20_match_list_url"] = None
                 player["nzc_archive_t20_appearances"] = 0
                 continue
-            t20_url = t20_href if t20_href.startswith("http") else BASE + (t20_href if t20_href.startswith("/") else "/" + t20_href)
+            t20_url = urljoin(stats_url, t20_href)
             player["nzc_archive_t20_match_list_url"] = t20_url
             match_parser = ArchiveParser()
             match_parser.feed(fetch(t20_url))
             rows = [href for href, _ in match_parser.links if "/Scorecards/" in href]
-            normalized = [href if href.startswith("http") else BASE + (href if href.startswith("/") else "/" + href)
-                          for href in rows]
+            normalized = [urljoin(t20_url, href) for href in rows]
             # Archive match lists are chronological; recent entries are at the end.
             match_urls.update(normalized[-20:])
             player["nzc_archive_t20_appearances"] = len(rows)
