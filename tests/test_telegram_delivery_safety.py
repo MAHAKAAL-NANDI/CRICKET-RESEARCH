@@ -77,6 +77,7 @@ class TelegramDeliverySafetyTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
         self.assertIn("source_ref: ${{ github.ref_name }}", workflow)
         self.assertIn("dry_run: ${{ github.ref_name != 'main' }}", workflow)
+        self.assertIn("cancel-in-progress: ${{ github.ref_name != 'main' }}", workflow)
 
     def test_workflow_blocks_unresolved_pending_receipt(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
