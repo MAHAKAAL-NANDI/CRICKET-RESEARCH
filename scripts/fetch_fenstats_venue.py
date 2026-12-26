@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 VENUE_SLUGS={
+    "perth stadium":"perth-stadium",
+    "perth stadium (optus stadium)":"perth-stadium",
     "sharjah cricket stadium":"sharjah-cricket-stadium",
     "junction oval":"junction-oval-melbourne",
     "junction oval melbourne":"junction-oval-melbourne",
@@ -239,7 +241,7 @@ def main():
             records.append({
                 "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
                 "venue":venue,"format":"T20","gender":page_gender,"gender_evidence":page_gender,
-                "competition":"T20 at Sydney Cricket Ground",
+                "competition":"T20 at "+venue,
                 "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams)
             })
         if len(records)<10:
