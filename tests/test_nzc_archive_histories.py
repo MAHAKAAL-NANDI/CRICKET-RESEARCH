@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.fetch_nzc_archive_histories import (
-    ArchiveParser, build_name_index, parse_scorecard, resolve_player,
+    ArchiveParser, KNOWN_PLAYER_PROFILES, build_name_index, parse_scorecard, resolve_player,
 )
 
 
@@ -14,6 +14,10 @@ class NZCArchiveHistoryTests(unittest.TestCase):
             {"name": "Lachie Harper", "recent_matches": []},
         ]
         self.exact, self.initials, self.surnames = build_name_index(self.players)
+
+    def test_known_profiles_cover_players_missing_from_alphabetical_index(self):
+        for key in ("jarrodmckay", "thornparkes", "raunaqkapur", "rhysmariu", "gusmckenzie", "mattrowe", "willorourke"):
+            self.assertTrue(KNOWN_PLAYER_PROFILES[key].startswith("https://archive.nzc.nz/Players/"))
 
     def test_initial_surname_aliases_are_unique_and_exact(self):
         self.assertIs(resolve_player("JM Cumming", self.exact, self.initials, self.surnames), self.players[0])
