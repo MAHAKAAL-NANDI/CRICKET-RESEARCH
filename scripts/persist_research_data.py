@@ -76,7 +76,12 @@ def publish(folder, target, base, local, unchanged, cleaned, expected_key):
         # Preserve those records unchanged; once a venue sample exists, never
         # persist it without all six metrics derived from that exact sample.
         if not cleaned and venue_rows:
-            from scripts.validate_research_ready import derive_ground_stats
+            try:
+                from scripts.validate_research_ready import derive_ground_stats
+            except ModuleNotFoundError:
+                # Executed as "python scripts/persist_research_data.py": in that
+                # mode scripts/ is sys.path[0], so import the sibling module.
+                from validate_research_ready import derive_ground_stats
             metrics, reason = derive_ground_stats(venue_rows)
             if metrics is None:
                 raise RuntimeError(
