@@ -119,6 +119,8 @@ def main():
         if not hub:
             return []
         filters = {"record_types": [record_type]}
+        # Section labels are provenance, not source ownership. Callers apply
+        # their own eligibility rules after retrieving the shared record pool.
         if section:
             filters["sections"] = [section]
         if player:
@@ -361,10 +363,33 @@ def main():
 
     # Keep the dedicated five-match same-ground panel separate from the last-ten
     # venue sample; these are different sections in the required report layout.
-    same_ground = data.get("same_ground_last_5") or {}
-    same_by_team = same_ground.get("by_team") or {}
+    # Build each team's own five most recent target-venue matches from the
+    # shared pool, regardless of which collector/provider originally supplied them.
+    # The venue panel above remains the separate last-ten sample across all teams.
+    target_venue_norm = " ".join(str(match.get("venue") or "").casefold().split(",")[0].split())
+    shared_match_pool = shared_rows(record_type="match")
+    shared_form_pool = shared_rows(record_type="team_form")
     for team_name in team_names[:2]:
-        same_rows = same_by_team.get(team_name) or []
+        candidates = []
+        for item in shared_match_pool:
+            sides = [normalize_player_name(x) for x in re.split(r"\\s+vs\\.?\\s+", str(item.get("teams") or ""), flags=re.I)]
+            venue_norm = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+            if normalize_player_name(team_name) in sides and target_venue_norm and target_venue_norm in venue_norm and is_completed_match_before_target(item, match.get("date")):
+                opponent = next((x for x in sides if x != normalize_player_name(team_name)), "")
+                enriched = dict(item)
+                enriched.setdefault("opponent", opponent)
+                candidates.append(enriched)
+        for item in shared_form_pool:
+            venue_norm = " ".join(str(item.get("venue") or "").casefold().split(",")[0].split())
+            if normalize_player_name(item.get("team")) == normalize_player_name(team_name) and target_venue_norm and target_venue_norm in venue_norm and is_completed_team_form_before_target(item, match.get("date")):
+                candidates.append(dict(item))
+        same_rows = sorted(candidates, key=lambda item: str(item.get("date") or ""), reverse=True)
+        # Deduplicate the same scorecard collected by different providers.
+        deduped_same = {}
+        for item in same_rows:
+            key = (str(item.get("date") or ""), normalize_player_name(item.get("opponent")), str(item.get("score") or ""))
+            deduped_same.setdefault(key, item)
+        same_rows = list(deduped_same.values())[:5]
         add_same_title = f"{team_name.upper()} — LAST 5 MATCHES AT {clean(match.get('venue'))}"
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=8)
         c = ws.cell(row, 1, add_same_title)
@@ -408,7 +433,7 @@ def main():
             f"{team_name.upper()} — LAST 5 COMPLETED MATCHES",
             ["Date", "Opponent", "Team score", "Opponent score", "Result", "Source"],
             sorted(
-                [item for item in (shared_rows("team_last_5", "team_form") or data.get("team_last_5", {}).get(team_name, []))
+                [item for item in (shared_rows(record_type="team_form") or data.get("team_last_5", {}).get(team_name, []))
                  if (not item.get("team") or item.get("team") == team_name)
                  and is_completed_team_form_before_target(item, match.get("date"))],
                 key=lambda item: str(item.get("date") or ""), reverse=True
