@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
-T20_FORMATS = {"T20", "T20I"}
-HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I"}
+T20_FORMATS = {"T20", "T20I", "IT20"}
+HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
 KNOWN_PROFILE_LINKS = {"rileykingsell": ("1431003", "riley-kingsell"), "brycejackson": ("55587", "bryce-jackson")}
 
 

@@ -29,7 +29,7 @@ class ResearchDedupTests(unittest.TestCase):
                 "score":f"{150+day}/5 (20.0) vs {140+day}/7 (20.0)",
                 "result":f"Team {day} won by {day} runs",
                 "venue":"Sydney Cricket Ground",
-                "format":"T20",
+                "format":"T20", "gender":"male", "gender_evidence":"male",
                 "source":"https://fenstats.in/venue/sydney-cricket-ground",
             })
         data={"target_match":{"team_1":"Target A","team_2":"Target B"},"venue_last_10_matches":rows[:9]}

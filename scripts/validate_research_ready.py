@@ -206,8 +206,15 @@ def main():
         raise SystemExit("Report blocked: target fixture identity/date is incomplete.")
     target_format=str(target_match.get("format") or "T20").upper()
     target_gender=fixture_gender(target_match)
-    accepted_formats={"ODI","ODM","T20","T20I","TEST","WODI","WTEST"} if target_gender=="female" else {"ODI","ODM","T20","T20I","TEST"}
-    target_format_aliases={"ODI","ODM","WODI"} if target_format in {"ODI","ODM","WODI"} else ({"TEST","WTEST"} if target_format in {"TEST","WTEST"} else {"T20","T20I"})
+    if target_format in {"T20","T20I","IT20"} and target_gender=="male":
+        accepted_formats={"T20","T20I","IT20"}
+        target_format_aliases={"T20","T20I","IT20"}
+    elif target_gender=="female":
+        accepted_formats={"WT20","WT20I","W-T20","W-T20I"}
+        target_format_aliases=accepted_formats
+    else:
+        accepted_formats={target_format}
+        target_format_aliases={target_format}
     xi=data.get("official_playing_xi") or {}
     xi_teams=xi.get("teams") or {}
     teams=data.get("teams",[])
@@ -238,7 +245,10 @@ def main():
                     raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
                 if record_format not in accepted_formats:
                     raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has unsupported format "+(record_format or "unlabelled")+".")
-                if record_format not in target_format_aliases and str(record.get("gender") or "").casefold() != target_gender:
+                record_gender=str(record.get("gender") or "").casefold()
+                if record_gender and record_gender != target_gender:
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has the wrong gender.")
+                if record_format not in target_format_aliases and record_gender != target_gender:
                     raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has no verified "+target_gender+" gender tag for cross-format history.")
                 if match_id in seen_ids:
                     raise SystemExit(f"Report blocked: {player['name']} has duplicate match ID {match_id}.")
@@ -258,8 +268,12 @@ def main():
         raise SystemExit(f"Report blocked: venue panel has {len(venue)}/10 verified matches.")
     venue_keys=[]
     for record in venue[:10]:
-        if not all(record.get(k) for k in ("date","teams","score","result","venue","source")) or str(record.get("date")) >= target_date or not secure_source(record):
+        if not all(record.get(k) for k in ("date","teams","score","result","venue","source","format","gender")) or str(record.get("date")) >= target_date or not secure_source(record):
             raise SystemExit("Report blocked: venue match record is missing a required sourced field, HTTPS provenance, or predates no target fixture.")
+        if str(record.get("format") or "").upper() not in {"T20","T20I","IT20"} or str(record.get("gender") or "").casefold() != "male":
+            raise SystemExit("Report blocked: venue sample must contain explicitly men's T20/T20I/IT20 scorecards only.")
+        if any(tag in str(record.get("result") or "").casefold() for tag in ("dls","revised target","no result","abandoned","match abandoned")):
+            raise SystemExit("Report blocked: venue sample contains a DLS, no-result or abandoned match.")
         key=venue_match_key(record)
         if key is None:
             raise SystemExit("Report blocked: venue scoreline cannot be parsed into two innings totals.")
@@ -305,6 +319,10 @@ def main():
         for record in records[:5]:
             if not all(record.get(k) for k in ("date","teams","score","result","venue","source","format","opponent")) or str(record.get("date"))>=target_date or not secure_source(record):
                 raise SystemExit(f"Report blocked: incomplete or unsourced same-ground record for {name}.")
+            if str(record.get("format") or "").upper() not in {"T20","T20I","IT20"} or str(record.get("gender") or "").casefold() != "male":
+                raise SystemExit(f"Report blocked: {name} same-ground sample must contain explicitly men's T20/T20I/IT20 records only.")
+            if any(tag in str(record.get("result") or "").casefold() for tag in ("dls","revised target","no result","abandoned","match abandoned")):
+                raise SystemExit(f"Report blocked: {name} same-ground sample contains a DLS, no-result or abandoned match.")
             if norm_team(record.get("team"))!=norm_team(name) or not norm_team(record.get("opponent")):
                 raise SystemExit(f"Report blocked: same-ground record is not bound to {name} and its opponent.")
             if norm_team(str(record.get("venue")).split(",")[0])!=norm_team(str(target_match.get("venue") or "").split(",")[0]):

@@ -47,6 +47,17 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/junction-oval-melbourne",
         )
 
+    def test_fenstats_rows_need_explicit_page_gender_evidence(self):
+        row = {
+            "format": "T20", "venue": "Sydney Cricket Ground",
+            "teams": "Sydney Sixers vs Brisbane Heat", "competition": "T20",
+            "score": "160/5 (20.0) vs 159/7 (20.0)",
+            "gender": "male", "source": "https://fenstats.in/venue/sydney-cricket-ground",
+        }
+        self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
+        row["gender_evidence"] = "male"
+        self.assertTrue(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
+
     def test_venue_sample_excludes_opposite_gender_records(self):
         row = {
             "format": "WT20",
@@ -57,6 +68,16 @@ class FenStatsVenueTests(unittest.TestCase):
         }
         self.assertFalse(MODULE.is_exact_ground_t20(row, "Junction Oval, Melbourne, Australia", "male"))
         self.assertTrue(MODULE.is_exact_ground_t20(row, "Junction Oval, Melbourne, Australia", "female"))
+
+    def test_unlabelled_generic_venue_record_is_not_assumed_mens(self):
+        row = {
+            "format": "T20",
+            "venue": "Sydney Cricket Ground, Sydney",
+            "teams": "Sydney Sixers vs Brisbane Heat",
+            "competition": "Big Bash League",
+            "score": "160/5 (20.0) vs 159/7 (20.0)",
+        }
+        self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground, Sydney", "male"))
 
     def test_target_gender_inferred_from_fixture_teams(self):
         self.assertEqual(MODULE.target_gender({"team_1":"Stars Women","team_2":"Renegades Women"}), "female")

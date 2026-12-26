@@ -56,15 +56,20 @@ def parse_date(value):
     return ""
 
 def infer_gender(text):
-    """Infer gender from explicit women's markers; default generic T20 to men's."""
+    """Return a gender only when the source text explicitly identifies it."""
     value=" ".join(str(text or "").casefold().split())
     if re.search(r"\b(women|woman|womens|wbb|wt20|w-t20|female)\b", value):
         return "female"
-    return "male"
+    if re.search(r"\b(men|mens|male|m-t20)\b", value):
+        return "male"
+    return "unknown"
 
 def target_gender(target):
     teams=" ".join(str(target.get(key) or "") for key in ("team_1","team_2","team1","team2","team_a","team_b"))
-    return infer_gender(teams)
+    labels = teams.casefold()
+    if re.search(r"\b(women|woman|womens|female)\b", labels):
+        return "female"
+    return "male"
 
 def is_exact_ground_t20(item, venue, gender=None):
     fmt=str(item.get("format") or "").strip().upper()
@@ -74,8 +79,11 @@ def is_exact_ground_t20(item, venue, gender=None):
         return False
     row_gender=str(item.get("gender") or "").casefold()
     if row_gender in ("mixed","unknown",""):
-        row_gender=infer_gender(str(item.get("teams") or "")+" "+str(item.get("competition") or ""))
-    return gender is None or row_gender == gender
+        row_gender=infer_gender(str(item.get("teams") or ""))
+    source=str(item.get("source_url") or item.get("source") or "").casefold()
+    if "fenstats.in" in source and item.get("gender_evidence") != row_gender:
+        return False
+    return row_gender in {"male", "female"} and (gender is None or row_gender == gender)
 
 def innings_runs(item):
     values=[]
@@ -193,6 +201,9 @@ def main():
         })
         with urllib.request.urlopen(req,timeout=60) as response:
             html=response.read().decode("utf-8","replace")
+        # Accept FenStats rows only when the page itself explicitly labels the
+        # gender; never infer men's status merely because the fixture is men's.
+        page_gender=infer_gender(_plain(html))
         # FenStats renders recent-match panels as HTML tables inside
         # section[data-sec=matches]. Read the Last 20 panel and select the
         # ten newest completed scorecards before the target fixture.
@@ -227,7 +238,8 @@ def main():
                 continue
             records.append({
                 "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
-                "venue":venue,"format":"T20","gender":"male","competition":"T20 at Sydney Cricket Ground",
+                "venue":venue,"format":"T20","gender":page_gender,"gender_evidence":page_gender,
+                "competition":"T20 at Sydney Cricket Ground",
                 "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams)
             })
         if len(records)<10:

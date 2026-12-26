@@ -71,13 +71,15 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
 
-    if target_gender == "female":
-        accepted_formats = {"ODI", "ODM", "T20", "T20I", "TEST", "WODI", "WTEST"}
+    if target_format in {"T20", "T20I", "IT20"} and target_gender == "male":
+        accepted_formats = {"T20", "T20I", "IT20"}
+        target_aliases = {"T20", "T20I", "IT20"}
+    elif target_gender == "female":
+        accepted_formats = {"WT20", "WT20I", "W-T20", "W-T20I"}
+        target_aliases = accepted_formats
     else:
-        accepted_formats = {"ODI", "ODM", "T20", "T20I", "TEST"}
-    target_aliases = {"ODI", "ODM", "WODI"} if target_format in {"ODI", "ODM", "WODI"} else (
-        {"TEST", "WTEST"} if target_format in {"TEST", "WTEST"} else {"T20", "T20I"}
-    )
+        accepted_formats = {target_format}
+        target_aliases = {target_format}
     seen = set()
     for index, record in enumerate(records):
         if not isinstance(record, dict):
@@ -90,7 +92,10 @@ def validate_player_history(player, target_date, target_format, target_gender, a
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] lacks a unique match ID, pre-match date, or HTTPS source.")
         if record_format not in accepted_formats:
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] has an unsupported format.")
-        if record_format not in target_aliases and str(record.get("gender") or "").casefold() != target_gender:
+        record_gender = str(record.get("gender") or "").casefold()
+        if record_gender and record_gender != target_gender:
+            raise SystemExit(f"Squad preview blocked: {name} history[{index}] has the wrong gender.")
+        if record_format not in target_aliases and record_gender != target_gender:
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] has no verified {target_gender} gender tag.")
         if match_id in seen:
             raise SystemExit(f"Squad preview blocked: {name} has duplicate history match ID {match_id}.")
@@ -139,12 +144,16 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     require_records(venue, 10, "exact-ground last ten", ("date", "teams", "score", "result", "venue", "source", "format"))
     keys = [venue_key(row) for row in venue[:10]]
     venue_name = norm(str(target_venue).split(",")[0])
-    # The venue panel is the last ten matches at this ground by any team,
-    # not a same-format-only sample. Preserve each row's actual format.
-    format_aliases = {"ODI", "ODM", "WODI", "T20", "T20I", "TEST", "WTEST"}
+    # Venue panels are restricted to men's T20-family scorecards only.
+    # ODI, Test, women's and unlabelled venue rows must never enter this sample.
+    format_aliases = {"T20", "T20I", "IT20"}
     if any(key is None for key in keys) or len(set(keys)) != 10 or any(str(r["date"]) >= target_date for r in venue[:10]):
         raise SystemExit("Squad preview blocked: exact-ground last ten must contain ten unique, pre-match scorecards.")
-    if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
+    if any(norm(str(row["venue"]).split(",")[0]) != venue_name
+           or str(row["format"]).upper() not in format_aliases
+           or str(row.get("gender") or "").casefold() != "male"
+           or any(tag in str(row.get("result") or "").casefold()
+                  for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned"))
            for row in venue[:10]):
         raise SystemExit("Squad preview blocked: venue sample contains a different ground or match format.")
     completed_venue_rows = [
@@ -169,8 +178,12 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
         same_keys = [venue_key(row) for row in same_matches[:5]]
         if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
             raise SystemExit(f"Squad preview blocked: {team} needs five unique pre-match same-ground scorecards.")
-        if any(norm(str(row["venue"]).split(",")[0]) != venue_name or str(row["format"]).upper() not in format_aliases
+        if any(norm(str(row["venue"]).split(",")[0]) != venue_name
+               or str(row["format"]).upper() not in format_aliases
+               or str(row.get("gender") or "").casefold() != "male"
                or norm(str(row.get("team") or "")) != norm(team)
+               or any(tag in str(row.get("result") or "").casefold()
+                      for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned"))
                for row in same_matches[:5]):
             raise SystemExit(f"Squad preview blocked: {team} same-ground sample has the wrong team, ground, or format.")
     for team in expected:
@@ -231,13 +244,17 @@ def main():
         names = [str(p["name"]).strip().casefold() for p in players]
         if not 11 <= len(players) <= 30 or len(set(names)) != len(names):
             raise SystemExit(f"Squad preview blocked: {team.get('name')} must have 11–30 distinct roster names; found {len(players)}.")
-        # Before the official XI is confirmed, this is a names-only
-        # squad preview. Player histories are fetched and validated only for
-        # the exact XI after the toss; do not block the preview on histories
-        # for non-playing squad members.
+        # Every published-squad member must have a complete, sourced
+        # T20-family history before the pre-toss report can be considered ready.
+        # Once the official XI is verified, the report is narrowed to those 11.
+        for player in players:
+            validate_player_history(
+                player, target_date, str(match.get("format") or "T20").upper(),
+                fixture_gender(match)
+            )
 
     validate_sections(data, expected, target_date, match.get("venue") or "", str(match.get("format") or "T20").upper())
-    print("Pre-toss names-only full-squad report ready: published squad names and every shared research panel are complete; player histories are deferred until the official XI.")
+    print("Pre-toss full-squad report ready: every published squad member has complete sourced T20-family history and every shared research panel is complete.")
 
 
 if __name__ == "__main__":
