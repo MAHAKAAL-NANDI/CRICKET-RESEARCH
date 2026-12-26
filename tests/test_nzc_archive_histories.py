@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.fetch_nzc_archive_histories import (
-    ArchiveParser, KNOWN_PLAYER_PROFILES, build_name_index, parse_scorecard, resolve_player,
+    ArchiveParser, KNOWN_PLAYER_PROFILES, KNOWN_PLAYER_ARCHIVE_T20, build_name_index, parse_scorecard, resolve_player,
 )
 
 
@@ -18,6 +18,31 @@ class NZCArchiveHistoryTests(unittest.TestCase):
     def test_known_profiles_cover_players_missing_from_alphabetical_index(self):
         for key in ("jarrodmckay", "thornparkes", "raunaqkapur", "rhysmariu", "gusmckenzie", "mattrowe", "willorourke", "lachieharper", "campaul"):
             self.assertTrue(KNOWN_PLAYER_PROFILES[key].startswith("https://archive.nzc.nz/Players/"))
+
+    def test_official_archive_fallback_has_verified_career_totals_and_scorecards(self):
+        expected = {
+            "jacobcumming": 6, "zaccumming": 3, "jarrodmckay": 1,
+            "thornparkes": 6, "lachieharper": 8, "raunaqkapur": 2,
+            "rhysmariu": 9, "campaul": 8,
+        }
+        for player, total in expected.items():
+            item = KNOWN_PLAYER_ARCHIVE_T20[player]
+            self.assertEqual(item["appearances"], total)
+            self.assertEqual(len(item["scorecards"]), total)
+            self.assertTrue(item["match_list_url"].startswith("https://archive.nzc.nz/Players/"))
+
+    def test_official_profiles_confirm_zero_t20_appearances_for_three_players(self):
+        for player in ("tobyhart", "thomasoconnor", "mattrowe"):
+            item = KNOWN_PLAYER_ARCHIVE_T20[player]
+            self.assertEqual(item["appearances"], 0)
+            self.assertIsNone(item["match_list_url"])
+            self.assertEqual(item["scorecards"], [])
+
+    def test_long_career_fallback_keeps_scorecard_scan_bounded(self):
+        self.assertEqual(KNOWN_PLAYER_ARCHIVE_T20["gusmckenzie"]["appearances"], 26)
+        self.assertGreaterEqual(len(KNOWN_PLAYER_ARCHIVE_T20["gusmckenzie"]["scorecards"]), 10)
+        self.assertEqual(KNOWN_PLAYER_ARCHIVE_T20["willorourke"]["appearances"], 53)
+        self.assertGreaterEqual(len(KNOWN_PLAYER_ARCHIVE_T20["willorourke"]["scorecards"]), 10)
 
     def test_initial_surname_aliases_are_unique_and_exact(self):
         self.assertIs(resolve_player("JM Cumming", self.exact, self.initials, self.surnames), self.players[0])
