@@ -32,7 +32,6 @@ SOURCE_REGISTRY = {
     "bpl": {"url": "https://www.bplt20.com.bd/", "record_types": ["fixture"], "integration": "active_fixture_source"},
     "sa20": {"url": "https://www.sa20.co.za/", "record_types": ["fixture"], "integration": "active_fixture_source"},
     "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"], "integration": "active"},
-    "fenstats": {"url": "https://fenstats.in/", "record_types": ["match", "venue_stats"], "integration": "active"},
     "pavilion_t20_max": {"url": "https://pavilion-cricket.com/tdcc/archive", "record_types": ["match", "player_appearance"], "integration": "active"},
     "official_league_sources": {"url": "https://www.cricket.com.au/", "record_types": ["fixture"], "integration": "active_fixture_discovery"},
     "google_discovered": {"url": "https://www.google.com/", "record_types": ["match"], "integration": "active_discovery_only"},
@@ -56,7 +55,6 @@ SOURCE_ADAPTERS = (
     {"provider": "pcb", "command": "fetch_pcb_top_end_histories.py", "timeout": 300},
     {"provider": "pavilion_t20_max", "command": "fetch_pavilion_t20_max_histories.py", "timeout": 480},
     {"provider": "bigballsdata", "command": "fetch_bigballsdata_histories.py", "timeout": 480, "env": {"BIGBALLSDATA_MAX_MATCHES": "120", "FORCE_HISTORY_REFRESH": "true"}},
-    {"provider": "fenstats", "command": "fetch_fenstats_venue.py", "timeout": 180},
     {"provider": "google_discovered", "command": "fetch_google_discovered_venue.py", "timeout": 180},
     {"provider": "official_league_sources", "command": "fetch_official_league_sources.py", "timeout": 180},
 )
