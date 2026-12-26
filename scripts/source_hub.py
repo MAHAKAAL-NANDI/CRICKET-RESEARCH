@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 HUB_OUTPUT = ROOT / "output" / "source_hub.json"
-HUB_VERSION = 1
+HUB_VERSION = 2
 
 # This is a source catalogue, not a claim that every provider is already fetched.
 # "active" means a collector already exists in this repository; "candidate" means
