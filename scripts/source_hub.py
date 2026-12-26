@@ -33,6 +33,8 @@ SOURCE_REGISTRY = {
     "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"], "integration": "active"},
     "fenstats": {"url": "https://fenstats.in/", "record_types": ["match", "venue_stats"], "integration": "active"},
     "tigzig": {"url": "https://tigzig.com/", "record_types": ["player_appearance"], "integration": "active"},
+    "pavilion_t20_max": {"url": "https://pavilion-cricket.com/tdcc/archive", "record_types": ["match", "player_appearance"], "integration": "active"},
+    "official_league_sources": {"url": "https://www.cricket.com.au/", "record_types": ["match", "squad", "playing_xi", "player_appearance"], "integration": "active_aggregator"},
     "google_discovered": {"url": "https://www.google.com/", "record_types": ["match"], "integration": "active_discovery_only"},
     # First-party governing bodies and national boards: strongest for squads/XI,
     # team announcements, fixtures and official match reports.
