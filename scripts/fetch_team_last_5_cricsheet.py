@@ -8,6 +8,16 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 
+try:
+    from team_names import normalize_team_name
+except ModuleNotFoundError:
+    from scripts.team_names import normalize_team_name
+
+
+def team_norm(value):
+    return normalize_team_name(value)
+
+
 def norm(value):
     value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", str(value or "").casefold().strip())
     return " ".join(re.sub(r"[^a-z0-9]+"," ",value).split())
@@ -93,11 +103,11 @@ def main():
             parsed=parse_match(payload)
             if not parsed or parsed["date"]>=str(match.get("date") or ""): continue
             for team in targets:
-                actual=next((side for side in parsed["teams"] if norm(side)==norm(team)),None)
+                actual=next((side for side in parsed["teams"] if team_norm(side)==team_norm(team)),None)
                 if not actual: continue
                 opponent=next(side for side in parsed["teams"] if side!=actual)
                 own=parsed["scores"][actual]; opp=parsed["scores"][opponent]
-                won=norm(parsed["winner"])==norm(actual)
+                won=team_norm(parsed["winner"])==team_norm(actual)
                 lost=bool(parsed["winner"]) and not won
                 result="Won" if won else ("Lost" if lost else parsed["result"])
                 collected[team].append({
