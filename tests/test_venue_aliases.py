@@ -9,6 +9,20 @@ class VenueAliasTests(unittest.TestCase):
         self.assertEqual(ground_norm("Perth Stadium (Optus Stadium)"), "perth stadium")
         self.assertEqual(ground_norm("Perth Stadium"), "perth stadium")
 
+    def test_google_venue_filter_canonicalizes_optus_alias(self):
+        from scripts.fetch_google_discovered_venue import is_eligible_mens_t20_venue_row
+        row = {
+            "date": "2026-12-20", "format": "T20", "gender": "male",
+            "teams": "Hobart Hurricanes vs Perth Scorchers",
+            "score": "130/10 (18.4) vs 131/4 (14.0)",
+            "result": "Perth Scorchers won by 6 wickets",
+            "venue": "Perth Stadium", "source_url": "https://fenstats.in/venue/perth-stadium",
+            "gender_evidence": "male",
+        }
+        self.assertTrue(is_eligible_mens_t20_venue_row(
+            row, "Perth Stadium (Optus Stadium), Perth, Australia", "2026-12-26"
+        ))
+
     def test_fenstats_accepts_canonical_perth_name_for_aliased_target(self):
         row = {
             "format": "T20",

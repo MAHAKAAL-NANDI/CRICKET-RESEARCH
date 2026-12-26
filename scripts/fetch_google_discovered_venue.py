@@ -251,6 +251,15 @@ def normalize_team_name(value):
     return aliases.get(normalized, normalized)
 
 
+def normalize_venue_name(value):
+    """Canonicalize venue aliases consistently across all source adapters."""
+    base = str(value or "").split(",", 1)[0]
+    base = re.sub(r"\\s*\\([^)]*\\)", "", base)
+    normalized = " ".join(base.casefold().split())
+    aliases = {"optus stadium": "perth stadium", "perth stadium": "perth stadium"}
+    return aliases.get(normalized, normalized)
+
+
 def is_eligible_mens_t20_venue_row(record, venue, target_date):
     fmt = str(record.get("format") or "").upper()
     if fmt not in {"T20", "T20I", "IT20"}:
@@ -265,8 +274,8 @@ def is_eligible_mens_t20_venue_row(record, venue, target_date):
     if any(tag in str(record.get("result") or "").casefold()
            for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned")):
         return False
-    wanted_ground = " ".join(str(venue or "").split(",")[0].casefold().split())
-    actual_ground = " ".join(str(record.get("venue") or "").split(",")[0].casefold().split())
+    wanted_ground = normalize_venue_name(venue)
+    actual_ground = normalize_venue_name(record.get("venue"))
     return bool(wanted_ground and actual_ground == wanted_ground and valid_source(record.get("source_url") or record.get("source")))
 
 
