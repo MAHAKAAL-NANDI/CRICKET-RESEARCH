@@ -40,6 +40,11 @@ on:
       - scripts/mark_nzc_archive_career_coverage.py
       - tests/test_nzc_archive_histories.py
       - tests/test_mark_nzc_archive_career_coverage.py
+      - tests/test_cricket_australia_coverage.py
+      - tests/test_player_history_coverage.py
+      - tests/test_player_history_readiness.py
+      - tests/test_player_history_aggregator.py
+      - tests/test_squad_preview_validation.py
       - scripts/fetch_cricket_australia_histories.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_opencricket_profiles.py
