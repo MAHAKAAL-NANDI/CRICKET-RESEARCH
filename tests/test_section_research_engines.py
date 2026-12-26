@@ -95,6 +95,41 @@ class SectionResearchAuditTests(unittest.TestCase):
         players = next(row for row in status["sections"] if row["section"] == "player_histories")
         self.assertTrue(players["complete"])
 
+    def test_source_audited_short_career_counts_as_complete(self):
+        records = [
+            self.source_row("squad", "squad-A", {"team": "A", "players": ["A1"]}, ["squads"]),
+            self.source_row("squad", "squad-B", {"team": "B", "players": ["B1"]}, ["squads"]),
+            self.source_row("player_profile", "profile-A1", {
+                "name": "A1", "history_status": "complete_career_under_10",
+                "history_checked_at": "2026-12-20T00:00:00Z",
+                "history_sources_checked": ["Cricket Australia", "Cricsheet"],
+                "history_career_coverage": {
+                    "career_t20_appearances": 3, "verified_match_records": 3,
+                    "coverage_complete": True,
+                    "evidence": [
+                        {"source_name": "Cricket Australia", "source_url": "https://www.cricket.com.au/players/a1", "finding": "Career has three T20 appearances."},
+                        {"source_name": "Cricsheet", "source_url": "https://cricsheet.org/players/a1", "finding": "All three appearances matched."},
+                    ],
+                },
+            }, ["player_profiles"]),
+        ]
+        for index in range(3):
+            records.append(self.source_row("player_appearance", f"A1-{index}", {
+                "date": f"2026-12-0{index + 1}", "opponent": "Other",
+                "match_id": f"A1-match-{index}", "format": "T20",
+                "batting": {"runs": 10}, "bowling": {"overs": "1"},
+            }, ["player_histories"], player="A1"))
+        for index in range(10):
+            records.append(self.source_row("player_appearance", f"B1-{index}", {
+                "date": f"2026-12-{index + 1:02d}", "opponent": "Other",
+                "match_id": f"B1-match-{index}", "format": "T20",
+                "batting": {"runs": 10}, "bowling": {"overs": "1"},
+            }, ["player_histories"], player="B1"))
+        status = build_status({"records": records}, {"target_match": self.target()})
+        players = next(row for row in status["sections"] if row["section"] == "player_histories")
+        self.assertTrue(players["players_by_team"]["A"]["complete_by_player"]["A1"])
+        self.assertTrue(players["complete"])
+
     def test_central_hub_indexes_per_team_same_ground_records(self):
         from scripts.source_hub import build_hub
         row = {
