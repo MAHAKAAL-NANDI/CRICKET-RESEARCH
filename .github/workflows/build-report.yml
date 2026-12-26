@@ -256,119 +256,15 @@ jobs:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
-      - name: Fill player histories from Cricsheet archives
+      - name: Collect from the central provider adapter registry
         if: steps.refresh.outputs.refresh == 'true'
         env:
-          # This collector expects "1"; the BigBallsData collector expects "true".
-          FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh == 'true' && '1' || '' }}
-        run: python scripts/fetch_cricsheet_histories.py
-      - name: Supplement incomplete T20/T20I player histories from Cricbuzz profiles
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 2
-        continue-on-error: true
-        run: python scripts/fetch_cricbuzz_player_histories.py
-      - name: Supplement incomplete squad histories from ESPNcricinfo scorecard profiles
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 4
-        continue-on-error: true
-        run: python scripts/fetch_espn_player_histories.py
-      - name: Optional supplement player career profiles from OpenCricket Starter API
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 6
-        continue-on-error: true
-        env:
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
-          OPENCRICKET_MAX_PLAYERS: "5"
-        run: |
-          if ! python scripts/fetch_opencricket_profiles.py; then
-            echo "::warning::Optional OpenCricket player-profile supplement failed or is not configured; no-key independent sources continue and strict history validation remains in force."
-          fi
-      - name: Fill both teams' last-five overall form from Cricsheet
-        if: steps.refresh.outputs.refresh == 'true'
-        run: |
-          if ! python scripts/fetch_team_last_5_cricsheet.py; then
-            echo "::warning::Cricsheet team-form archive unavailable; continuing to independent research collectors. Missing records remain blocked by strict readiness validation."
-          fi
-      - name: Fill exact head-to-head last-five from Cricsheet
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 5
-        continue-on-error: true
-        run: |
-          if ! python scripts/fetch_h2h_cricsheet.py; then
-            echo "::warning::Cricsheet H2H archive unavailable; existing verified H2H data is retained and strict readiness remains blocked."
-          fi
-      - name: Supplement shared match panels from OpenCricket Starter API
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 6
-        continue-on-error: true
-        env:
-          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
-          OPENCRICKET_MAX_DETAILS: "20"
-        run: |
-          if ! python scripts/fetch_opencricket_research.py; then
-            echo "::warning::OpenCricket shared-panel fallback unavailable; strict H2H, form and venue validation remains active."
-          fi
-      - name: Fill incomplete women's ODI player histories from TigZig SQL API
-        if: steps.refresh.outputs.refresh == 'true'
-        run: |
-          if ! python scripts/fetch_tigzig_odi_histories.py; then
-            echo "::warning::TigZig player-history supplement unavailable; strict readiness gate remains active."
-          fi
-      - name: Supplement player histories from official Cricket Australia scorecards
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 2
-        continue-on-error: true
-        run: |
-          if ! python scripts/fetch_cricket_australia_histories.py; then
-            echo "::warning::Cricket Australia player scorecards unavailable or did not match exact player names; strict readiness validation remains active."
-          fi
-      - name: Supplement player histories from official PCB Top End T20 scorecards
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 5
-        continue-on-error: true
-        run: |
-          if ! python scripts/fetch_pcb_top_end_histories.py; then
-            echo "::warning::PCB Top End T20 scorecard supplement unavailable; strict player-history readiness validation remains active."
-          fi
-      - name: Supplement player histories from Pavilion T20 Max archive
-        if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 8
-        continue-on-error: true
-        run: |
-          if ! python scripts/fetch_pavilion_t20_max_histories.py; then
-            echo "::warning::Pavilion Toombul T20 Max scorecards unavailable; strict player-history readiness validation remains active."
-          fi
-      - name: Supplement player histories from BigBallsData scorecards
-        if: steps.refresh.outputs.refresh == 'true'
-        env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
-          BIGBALLSDATA_MAX_MATCHES: "120"
-          FORCE_HISTORY_REFRESH: ${{ github.event.inputs.force_refresh }}
-        run: |
-          if ! python scripts/fetch_bigballsdata_histories.py; then
-            echo "::warning::BigBallsData scorecard supplement unavailable; existing verified histories are retained and strict readiness validation remains active."
-          fi
-      - name: Supplement exact-ground last ten from FenStats
-        if: steps.refresh.outputs.refresh == 'true'
-        run: |
-          if ! python scripts/fetch_fenstats_venue.py; then
-            echo "::warning::FenStats venue supplement unavailable; strict venue readiness check remains active."
-          fi
-      - name: Supplement venue records from Google-discovered scorecard sources
-        if: steps.refresh.outputs.refresh == 'true'
-        run: |
-          if ! python scripts/fetch_google_discovered_venue.py; then
-            echo "::warning::Google-discovered venue source unavailable or incomplete; retaining independently verified rows and keeping strict readiness checks."
-          fi
+        run: python scripts/run_source_adapters.py
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
-      - name: Collect official BBL BPL and SA20 fixture sources
-        if: steps.refresh.outputs.refresh == 'true'
-        continue-on-error: true
-        run: |
-          if ! python scripts/fetch_official_league_sources.py; then
-            echo "::warning::Official league source collection unavailable; existing verified data remains unchanged."
-          fi
       - name: Build central shared cricket source hub
         run: python scripts/source_hub.py
       - name: Check exact-fixture official XI provenance

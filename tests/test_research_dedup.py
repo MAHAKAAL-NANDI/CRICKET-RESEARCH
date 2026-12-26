@@ -282,18 +282,29 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
 
     def test_player_history_supplements_run_for_published_squad_before_verified_xi(self):
         workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        self.assertIn("Collect from the central provider adapter registry", workflow)
+        self.assertIn("if: steps.refresh.outputs.refresh == 'true'", workflow)
+        from source_hub import SOURCE_ADAPTERS
+        commands={item["command"] for item in SOURCE_ADAPTERS}
         for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
-                       "fetch_opencricket_profiles.py","fetch_tigzig_odi_histories.py",
-                       "fetch_cricket_australia_histories.py","fetch_pcb_top_end_histories.py",
-                       "fetch_pavilion_t20_max_histories.py","fetch_bigballsdata_histories.py"):
-            block=next(part for part in workflow.split("\n      - name: ") if "scripts/"+script in part)
-            self.assertIn("if: steps.refresh.outputs.refresh == 'true'", block)
+                       "fetch_espncricinfo_statsguru_direct.py","fetch_opencricket_profiles.py","fetch_cricket_australia_histories.py",
+                       "fetch_pcb_top_end_histories.py","fetch_pavilion_t20_max_histories.py",
+                       "fetch_bigballsdata_histories.py"):
+            self.assertIn(script, commands)
+        # Tigzig is a women’s ODI-only collector and is intentionally not run
+        # in this men’s T20 collection pipeline.
+        self.assertNotIn("fetch_tigzig_odi_histories.py", commands)
 
-    def test_each_history_collector_receives_the_force_value_it_checks(self):
-        self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh == 'true' && '1' || '' }}",
-                      self.step("fetch_cricsheet_histories.py"))
-        self.assertIn("FORCE_HISTORY_REFRESH: " + "$" + "{{ github.event.inputs.force_refresh }}\n",
-                      self.step("fetch_bigballsdata_histories.py"))
+    def test_central_registry_translates_force_refresh_for_history_collectors(self):
+        from source_hub import SOURCE_ADAPTERS
+        from pathlib import Path
+        runner=(ROOT/"scripts/run_source_adapters.py").read_text(encoding="utf-8")
+        adapters={item["command"]:item for item in SOURCE_ADAPTERS}
+        self.assertEqual(adapters["fetch_cricsheet_histories.py"]["env"]["FORCE_HISTORY_REFRESH"], "1")
+        self.assertEqual(adapters["fetch_bigballsdata_histories.py"]["env"]["FORCE_HISTORY_REFRESH"], "true")
+        self.assertIn('os.environ.get("FORCE_REFRESH", "").casefold() == "true"', runner)
+        self.assertIn('env["FORCE_HISTORY_REFRESH"] = "1"', runner)
+        self.assertIn('env["FORCE_HISTORY_REFRESH"] = "true"', runner)
 
 
 class CricsheetSameGroundTests(unittest.TestCase):

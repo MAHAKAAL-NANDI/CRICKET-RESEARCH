@@ -27,12 +27,14 @@ SOURCE_REGISTRY = {
     "espncricinfo": {"url": "https://www.espncricinfo.com/", "record_types": ["match", "player_appearance", "player_profile"], "integration": "active"},
     "cricbuzz": {"url": "https://www.cricbuzz.com/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
     "cricket_australia": {"url": "https://www.cricket.com.au/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
-    "bbl": {"url": "https://www.cricket.com.au/matches/series/CA%3A4691/kfc-big-bash-league-2026-27", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
-    "bpl": {"url": "https://www.bplt20.com.bd/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
-    "sa20": {"url": "https://www.sa20.co.za/", "record_types": ["match", "squad", "playing_xi", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "first_party_league"},
+    "bbl": {"url": "https://www.cricket.com.au/matches/series/CA%3A4691/kfc-big-bash-league-2026-27", "record_types": ["fixture"], "integration": "candidate", "tier": "first_party_league", "limitations": "Official league adapter discovers fixtures only; no verified scorecard, XI or player-history collector."},
+    "bpl": {"url": "https://www.bplt20.com.bd/", "record_types": ["fixture"], "integration": "candidate", "tier": "first_party_league", "limitations": "Official league adapter discovers fixtures only; no verified scorecard, XI or player-history collector."},
+    "sa20": {"url": "https://www.sa20.co.za/", "record_types": ["fixture"], "integration": "candidate", "tier": "first_party_league", "limitations": "Official league adapter discovers fixtures only; no verified scorecard, XI or player-history collector."},
     "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"], "integration": "active"},
     "fenstats": {"url": "https://fenstats.in/", "record_types": ["match", "venue_stats"], "integration": "active"},
-    "tigzig": {"url": "https://tigzig.com/", "record_types": ["player_appearance"], "integration": "active"},
+    "tigzig": {"url": "https://tigzig.com/", "record_types": ["player_appearance"], "integration": "excluded", "limitations": "Repository collector is Women's ODI-only and is outside the men's T20 research workflow."},
+    "pavilion_t20_max": {"url": "https://pavilion-cricket.com/tdcc/archive", "record_types": ["match", "player_appearance"], "integration": "active"},
+    "official_league_sources": {"url": "https://www.cricket.com.au/", "record_types": ["fixture"], "integration": "active_fixture_discovery", "limitations": "Discovers official league fixtures only; does not establish completed scorecards, squads, playing XIs, player histories or venue statistics."},
     "google_discovered": {"url": "https://www.google.com/", "record_types": ["match"], "integration": "active_discovery_only"},
     # First-party governing bodies and national boards: strongest for squads/XI,
     # team announcements, fixtures and official match reports.
@@ -76,6 +78,28 @@ SOURCE_REGISTRY = {
     "roanuz": {"url": "https://www.cricketapi.com/v5/graphql/docs", "record_types": ["match", "player_appearance", "player_profile", "squad", "playing_xi"], "integration": "candidate", "tier": "paid_api"},
     "api_sports": {"url": "https://www.api-sports.io/documentation/cricket/v1", "record_types": ["match", "player_appearance", "player_profile"], "integration": "candidate", "tier": "paid_api"},
 }
+
+# One execution registry for providers that have working collectors in this repo.
+# Each adapter writes evidence into data/research.json; the hub normalizes it afterward.
+# Missing/failed providers are non-fatal: other adapters continue and readiness gates
+# decide whether the combined evidence is sufficient for a report.
+SOURCE_ADAPTERS = (
+    {"provider": "cricsheet", "command": "fetch_cricsheet_histories.py", "timeout": 240, "env": {"FORCE_HISTORY_REFRESH": "1"}},
+    {"provider": "cricbuzz", "command": "fetch_cricbuzz_player_histories.py", "timeout": 120},
+    {"provider": "espncricinfo", "command": "fetch_espn_player_histories.py", "timeout": 240},
+    {"provider": "espncricinfo", "command": "fetch_espncricinfo_statsguru_direct.py", "timeout": 480},
+    {"provider": "opencricket", "command": "fetch_opencricket_profiles.py", "timeout": 360, "env": {"OPENCRICKET_MAX_PLAYERS": "5"}},
+    {"provider": "cricsheet", "command": "fetch_team_last_5_cricsheet.py", "timeout": 180},
+    {"provider": "cricsheet", "command": "fetch_h2h_cricsheet.py", "timeout": 300},
+    {"provider": "opencricket", "command": "fetch_opencricket_research.py", "timeout": 360, "env": {"OPENCRICKET_MAX_DETAILS": "20"}},
+    {"provider": "cricket_australia", "command": "fetch_cricket_australia_histories.py", "timeout": 120},
+    {"provider": "pcb", "command": "fetch_pcb_top_end_histories.py", "timeout": 300},
+    {"provider": "pavilion_t20_max", "command": "fetch_pavilion_t20_max_histories.py", "timeout": 480},
+    {"provider": "bigballsdata", "command": "fetch_bigballsdata_histories.py", "timeout": 480, "env": {"BIGBALLSDATA_MAX_MATCHES": "120", "FORCE_HISTORY_REFRESH": "true"}},
+    {"provider": "fenstats", "command": "fetch_fenstats_venue.py", "timeout": 180},
+    {"provider": "google_discovered", "command": "fetch_google_discovered_venue.py", "timeout": 180},
+    {"provider": "official_league_sources", "command": "fetch_official_league_sources.py", "timeout": 180},
+)
 
 def _norm(value):
     return " ".join(str(value or "").casefold().split())
@@ -123,7 +147,7 @@ def _infer_provider(url):
         ("cricsheet.org", "cricsheet"), ("espncricinfo.com", "espncricinfo"),
         ("cricbuzz.com", "cricbuzz"), ("cricket.com.au", "cricket_australia"), ("bigbash.com.au", "bbl"), ("bplt20.com.bd", "bpl"), ("sa20.co.za", "sa20"),
         ("bigballsdata.com", "bigballsdata"), ("fenstats.in", "fenstats"),
-        ("tigzig.com", "tigzig"), ("google.com", "google_discovered"),
+        ("tigzig.com", "tigzig"), ("pavilion-cricket.com", "pavilion_t20_max"), ("google.com", "google_discovered"),
         ("icc-cricket.com", "icc"), ("bcci.tv", "bcci"), ("ecb.co.uk", "ecb"),
         ("pcb.com.pk", "pcb"), ("cricket.co.za", "csa"), ("nzc.nz", "nzc"),
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
@@ -236,8 +260,16 @@ def build_hub(data):
             # this same match can be reused by H2H/venue/player research.
             if not enriched.get("teams") and enriched.get("opponent"):
                 enriched["teams"] = str(team) + " vs " + str(enriched.get("opponent"))
-            if not enriched.get("score") and enriched.get("opponent_score"):
-                enriched["score"] = str(enriched.get("score") or "") + " vs " + str(enriched.get("opponent_score"))
+            if enriched.get("opponent_score"):
+                own_score = str(enriched.get("score") or "").strip()
+                opponent_score = str(enriched.get("opponent_score") or "").strip()
+                if own_score and opponent_score and " vs " not in own_score.casefold():
+                    enriched["score"] = own_score + " vs " + opponent_score
+            # Publish one canonical match record as well as the team-oriented
+            # form view. This lets H2H, venue and same-ground sections reuse
+            # the same scorecard regardless of which collector supplied it.
+            if enriched.get("teams") and enriched.get("score"):
+                add("match", enriched, "team_last_5")
             add("team_form", enriched, "team_last_5")
 
     for team in data.get("teams") or []:

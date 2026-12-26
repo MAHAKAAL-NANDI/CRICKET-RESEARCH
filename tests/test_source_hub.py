@@ -41,6 +41,34 @@ class CentralSourceHubTests(unittest.TestCase):
             }],
         }
 
+    def test_central_adapter_registry_points_to_existing_collectors(self):
+        import run_source_adapters
+        for adapter in run_source_adapters.SOURCE_ADAPTERS:
+            with self.subTest(adapter=adapter["command"]):
+                self.assertTrue((ROOT / "scripts" / adapter["command"]).is_file())
+        from source_hub import SOURCE_REGISTRY, _infer_provider
+        providers = {item["provider"] for item in run_source_adapters.SOURCE_ADAPTERS}
+        self.assertTrue(providers.issubset(set(SOURCE_REGISTRY)))
+        self.assertEqual(_infer_provider("https://pavilion-cricket.com/tdcc/archive"), "pavilion_t20_max")
+        self.assertNotIn("fancode", providers)
+        self.assertNotIn("openrouter", providers)
+
+    def test_central_adapter_runner_continues_after_provider_failure(self):
+        import subprocess
+        import run_source_adapters
+        adapters = (
+            {"provider": "provider_a", "command": "one.py", "timeout": 1},
+            {"provider": "provider_b", "command": "two.py", "timeout": 1},
+        )
+        outcomes = [
+            subprocess.CompletedProcess(args=[], returncode=1),
+            subprocess.CompletedProcess(args=[], returncode=0),
+        ]
+        with patch.object(run_source_adapters, "SOURCE_ADAPTERS", adapters):
+            with patch.object(run_source_adapters.subprocess, "run", side_effect=outcomes) as mocked:
+                self.assertEqual(run_source_adapters.run_adapters(), 0)
+        self.assertEqual(mocked.call_count, 2)
+
     def test_completed_match_filter_excludes_future_scheduled_and_incomplete_rows(self):
         target = "2026-12-24"
         completed = {"date": "2026-12-01", "teams": "A vs B", "score": "160/5 vs 155/8", "result": "A won by 5 runs"}
@@ -111,6 +139,29 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(rows[0]["player"], "Player One")
         self.assertEqual(rows[0]["data"]["batting"]["runs"], 40)
 
+    def test_team_form_scorecard_is_reusable_by_h2h_and_venue_queries(self):
+        data = self.sample()
+        data["h2h_last_5"] = []
+        data["venue_last_10_matches"] = []
+        data["same_ground_last_5"] = {"matches": []}
+        data["team_last_5"] = {
+            "A": [{
+                "date": "2026-12-01", "team": "A", "opponent": "B",
+                "score": "160/5", "opponent_score": "155/8",
+                "result": "A won by 5 runs", "venue": "Ground X",
+                "source": "https://www.espncricinfo.com/series/x/scorecard/1",
+            }],
+            "B": [],
+        }
+        hub = build_hub(data)
+        matches = query_hub(hub, record_types=["match"], providers=["espncricinfo"])
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["data"]["teams"], "A vs B")
+        self.assertEqual(matches[0]["data"]["score"], "160/5 vs 155/8")
+        self.assertIn("team_last_5", matches[0]["sections"])
+        form = query_hub(hub, record_types=["team_form"], providers=["espncricinfo"])
+        self.assertEqual(len(form), 1)
+
     def test_unprovenanced_records_are_not_marked_source_present(self):
         data = self.sample()
         data["h2h_last_5"][0].pop("source")
@@ -129,6 +180,10 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(SOURCE_REGISTRY["opencricket"]["integration"], "active_optional")
         self.assertEqual(SOURCE_REGISTRY["acs_online_records"]["integration"], "candidate")
         self.assertEqual(SOURCE_REGISTRY["bcci"]["integration"], "candidate")
+        self.assertEqual(SOURCE_REGISTRY["official_league_sources"]["record_types"], ["fixture"])
+        self.assertEqual(SOURCE_REGISTRY["tigzig"]["integration"], "excluded")
+        for league in ("bbl", "bpl", "sa20"):
+            self.assertEqual(SOURCE_REGISTRY[league]["record_types"], ["fixture"])
         self.assertEqual(SOURCE_REGISTRY["cricsheet"]["integration"], "active")
         self.assertEqual(_infer_provider("https://www.cricmetric.com/player-stats/"), "cricmetric")
         self.assertEqual(_infer_provider("https://www.cricket.com/"), "cricket_com")
@@ -303,7 +358,8 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertTrue(all(row["verification_status"] == "official_page_structured_event"
                             for row in data["official_league_records"]))
         hub = build_hub(data)
-        self.assertEqual(len(query_hub(hub, record_types=["match"], providers=["bbl"])), 1)
+        self.assertEqual(len(query_hub(hub, record_types=["fixture"], providers=["bbl"])), 1)
+        self.assertEqual(query_hub(hub, record_types=["match"], providers=["bbl"]), [])
 
     def test_official_league_collector_does_not_invent_match_without_structured_data(self):
         class EmptyPage:
@@ -382,7 +438,7 @@ if __name__ == "__main__":
 
 class OfficialLeagueFailureRetentionTests(unittest.TestCase):
     def test_all_official_endpoint_failures_retain_previous_records(self):
-        previous = [{"record_type": "match", "teams": "A vs B", "date": "2026-12-24",
+        previous = [{"record_type": "fixture", "teams": "A vs B", "date": "2026-12-24",
                      "source": "https://www.bigbash.com.au/matches/1"}]
         data = {"target_match": {"team_1": "A", "team_2": "B"},
                 "official_league_records": previous}
