@@ -21,6 +21,7 @@ on:
       - tests/test_research_dedup.py
       - tests/test_source_hub.py
       - scripts/section_research_engines.py
+      - scripts/import_research_artifact.py
       - scripts/run_section_research.py
       - scripts/source_hub.py
       - scripts/fetch_cricbuzz_player_histories.py
@@ -28,6 +29,8 @@ on:
       - scripts/fetch_pavilion_t20_max_histories.py
       - scripts/fetch_bigballsdata_histories.py
       - tests/test_section_research_engines.py
+      - tests/test_import_research_artifact.py
+      - tests/test_telegram_delivery_safety.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
