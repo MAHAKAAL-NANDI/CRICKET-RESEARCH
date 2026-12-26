@@ -245,7 +245,10 @@ def main():
                     raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
                 if record_format not in accepted_formats:
                     raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has unsupported format "+(record_format or "unlabelled")+".")
-                if record_format not in target_format_aliases and str(record.get("gender") or "").casefold() != target_gender:
+                record_gender=str(record.get("gender") or "").casefold()
+                if record_gender and record_gender != target_gender:
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has the wrong gender.")
+                if record_format not in target_format_aliases and record_gender != target_gender:
                     raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has no verified "+target_gender+" gender tag for cross-format history.")
                 if match_id in seen_ids:
                     raise SystemExit(f"Report blocked: {player['name']} has duplicate match ID {match_id}.")
