@@ -63,6 +63,16 @@ class ImportResearchArtifactTests(unittest.TestCase):
                 import_research_artifact(artifact, expected, destination)
             self.assertFalse((destination / "data/research.json").exists())
 
+    def test_reusable_report_workflow_imports_upstream_artifact(self):
+        root = Path(__file__).resolve().parents[1]
+        caller = (root / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
+        reusable = (root / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        self.assertIn("use_research_artifact: true", caller)
+        self.assertIn("actions/download-artifact@v4", reusable)
+        self.assertIn("python scripts/import_research_artifact.py", reusable)
+        self.assertIn("artifact_imported and not artifact_complete", reusable)
+        self.assertIn("inputs.use_research_artifact != true", reusable)
+
     def test_rejects_artifact_missing_section_audit(self):
         fixture = {"target_match": {
             "team_1": "Sydney Thunder", "team_2": "Melbourne Renegades",
