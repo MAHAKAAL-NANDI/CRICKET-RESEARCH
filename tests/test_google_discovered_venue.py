@@ -126,6 +126,18 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
                 {"espncricinfo.com", "www.espncricinfo.com"}),
                 "https://www.espncricinfo.com/cricket/records/ground/test-ground-123")
 
+    def test_discovery_falls_back_to_raw_href_when_anchor_markup_is_incomplete(self):
+        html = '<a href="https://www.espncricinfo.com/cricket/records/ground/test-ground-123'
+        with patch.object(google_venue, "fetch", return_value=html):
+            self.assertEqual(google_venue.discover_source_url("venue query", "test-ground-123",
+                {"espncricinfo.com", "www.espncricinfo.com"}),
+                "https://www.espncricinfo.com/cricket/records/ground/test-ground-123")
+
+    def test_google_uddg_redirect_parameter_is_unwrapped(self):
+        href = "/url?sa=t&uddg=https%3A%2F%2Fwww.espncricinfo.com%2Fcricket%2Frecords%2Fground%2Ftest-ground-123"
+        self.assertEqual(google_venue.clean_google_url(href, {"espncricinfo.com", "www.espncricinfo.com"}),
+                         "https://www.espncricinfo.com/cricket/records/ground/test-ground-123")
+
     def test_discovery_raises_when_no_slug_match_is_found(self):
         html = '<a href="https://www.espncricinfo.com/cricket/records/ground/other-ground-9">Other</a>'
         with patch.object(google_venue, "fetch", return_value=html):
