@@ -170,14 +170,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/fetch_google_discovered_venue.py
-      - name: Calculate and require venue sample metrics before report validation
-        run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements and source hub
         run: |
           python scripts/enforce_t20_histories.py --mark
           python scripts/source_hub.py
       - name: Audit report sections against central Sources Hub
         run: python scripts/run_section_research.py
+      - name: Calculate and require venue sample metrics after all source fallbacks
+        run: python scripts/calculate_venue_sample_stats.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
