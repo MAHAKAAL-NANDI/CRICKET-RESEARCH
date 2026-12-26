@@ -150,7 +150,7 @@ def validate_player_history_coverage(player):
             return False
         urls=set()
         hosts=set()
-        official_hosts={"cricket.com.au","icc-cricket.com","sydneythunder.com.au"}
+        official_hosts={"cricket.com.au","icc-cricket.com","sydneythunder.com.au","archive.nzc.nz"}
         independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
         for item in items:
             if not isinstance(item,dict):
@@ -169,6 +169,21 @@ def validate_player_history_coverage(player):
     if len(records)==10:
         if status != "complete_last_10":
             return False, f"{name} has ten records but an inconsistent history status."
+        return True, ""
+
+    if len(records) == 0 and status == "no_prior_appearances_confirmed":
+        coverage=player.get("history_career_coverage") or {}
+        try:
+            career_total=int(coverage.get("career_t20_appearances"))
+            record_total=int(coverage.get("verified_match_records"))
+        except (TypeError,ValueError):
+            return False, f"{name} has no valid zero-appearance career audit."
+        if coverage.get("coverage_complete") is not True or career_total != 0 or record_total != 0:
+            return False, f"{name} zero-appearance coverage is not fully verified."
+        if not valid_audit(coverage.get("evidence")):
+            return False, f"{name} zero-appearance coverage requires distinct official and independent source audits."
+        if not player.get("history_checked_at") or not player.get("history_sources_checked"):
+            return False, f"{name} zero-appearance coverage is missing its source-check timestamp or source list."
         return True, ""
 
     if 1 <= len(records) < 10:
