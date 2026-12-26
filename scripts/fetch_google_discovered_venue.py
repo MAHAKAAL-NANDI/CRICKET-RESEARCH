@@ -312,6 +312,9 @@ def main():
     # Only men's T20-family scorecards belong in the venue panel.
     # ODI and Test records are never fallback samples for a T20 fixture.
     formats = [
+        # Domestic men's T20 is the required scope for Super Smash venues;
+        # T20I-only discovery cannot fill a domestic-ground sample.
+        ("T20", "Men's Twenty20 matches"),
         ("T20I", "Men's Twenty20 Internationals"),
     ]
     for match_format, label in formats:
@@ -319,6 +322,18 @@ def main():
             known_pages = KNOWN_VENUE_RECORD_PAGES.get(slug, {}).get(match_format)
             if known_pages:
                 results_url, totals_url = known_pages
+            elif match_format == "T20":
+                # ESPNcricinfo venue record pages include domestic T20, unlike
+                # PrimeCaptain's international-only venue records.
+                approved_cricinfo = {"espncricinfo.com", "www.espncricinfo.com", "cricinfo.com", "www.cricinfo.com"}
+                results_url = discover_source_url(
+                    f"site:espncricinfo.com/cricket/records/ground/ {slug} {label} match results",
+                    slug, approved_cricinfo,
+                )
+                totals_url = discover_source_url(
+                    f"site:espncricinfo.com/cricket/records/ground/ {slug} {label} innings totals",
+                    slug, approved_cricinfo,
+                )
             else:
                 results_url = discover_primecaptain_url(
                     f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Match results",
