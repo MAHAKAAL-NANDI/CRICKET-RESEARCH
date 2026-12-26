@@ -4,6 +4,11 @@ import json
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
+
+try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
 from zoneinfo import ZoneInfo
 
 try:
