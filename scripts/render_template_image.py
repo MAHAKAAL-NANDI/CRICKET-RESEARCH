@@ -5,6 +5,10 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
+try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
@@ -172,11 +176,11 @@ def venue():
     x,y,w,h=LX,SY+158,LW,198
     panel(x,y,w,h)
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
-    venue_key=norm(str(MATCH.get("venue") or "").split(",")[0])
+    venue_key=canonical_ground(MATCH.get("venue"))
     rows=sorted(
-        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key == norm(str(r.get("venue") or "").split(",")[0])],
+        [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key == canonical_ground(r.get("venue"))],
         key=lambda r:str(r.get("date") or ""),reverse=True
-    )[:10] or [r for r in (DATA.get("venue_last_10_matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in norm(str(r.get("venue") or "").split(",")[0])][:10]
+    )[:10] or [r for r in (DATA.get("venue_last_10_matches") or []) if is_completed_match_before_target(r, MATCH.get("date")) and venue_key and venue_key in canonical_ground(r.get("venue"))][:10]
     parsed=[]
     month_names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
     for r in rows:

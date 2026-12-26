@@ -4,6 +4,10 @@ import json, re, sys, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
@@ -90,13 +94,8 @@ def selected_page_gender(html):
 
 def is_exact_ground_t20(item, venue, gender=None):
     fmt=str(item.get("format") or "").strip().upper()
-    row_venue=" ".join(str(item.get("venue") or "").casefold().split())
-    target_ground=" ".join(str(venue or "").split(",")[0].casefold().split())
-    # Parenthetical names and historical ground names are aliases, not
-    # separate venues. ENGIE Stadium was formerly Sydney Showground Stadium.
-    target_ground=re.sub(r"\s*\([^)]*\)", "", target_ground).strip()
-    row_venue = row_venue.replace("sydney showground stadium", "engie stadium")
-    target_ground = target_ground.replace("sydney showground stadium", "engie stadium")
+    row_venue=canonical_ground(item.get("venue"))
+    target_ground=canonical_ground(venue)
     if target_ground == "optus stadium":
         target_ground = "perth stadium"
     if fmt not in ALLOWED_FORMATS or not target_ground or target_ground not in row_venue:

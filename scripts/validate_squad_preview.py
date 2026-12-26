@@ -4,6 +4,11 @@ import json
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
+
+try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
 from zoneinfo import ZoneInfo
 
 try:
@@ -143,13 +148,13 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     venue = data.get("venue_last_10_matches") or []
     require_records(venue, 10, "exact-ground last ten", ("date", "teams", "score", "result", "venue", "source", "format"))
     keys = [venue_key(row) for row in venue[:10]]
-    venue_name = norm(str(target_venue).split(",")[0])
+    venue_name = canonical_ground(target_venue)
     # Venue panels are restricted to men's T20-family scorecards only.
     # ODI, Test, women's and unlabelled venue rows must never enter this sample.
     format_aliases = {"T20", "T20I", "IT20"}
     if any(key is None for key in keys) or len(set(keys)) != 10 or any(str(r["date"]) >= target_date for r in venue[:10]):
         raise SystemExit("Squad preview blocked: exact-ground last ten must contain ten unique, pre-match scorecards.")
-    if any(norm(str(row["venue"]).split(",")[0]) != venue_name
+    if any(canonical_ground(row["venue"]) != venue_name
            or str(row["format"]).upper() not in format_aliases
            or str(row.get("gender") or "").casefold() != "male"
            or any(tag in str(row.get("result") or "").casefold()
@@ -178,7 +183,7 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
         same_keys = [venue_key(row) for row in same_matches[:5]]
         if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
             raise SystemExit(f"Squad preview blocked: {team} needs five unique pre-match same-ground scorecards.")
-        if any(norm(str(row["venue"]).split(",")[0]) != venue_name
+        if any(canonical_ground(row["venue"]) != venue_name
                or str(row["format"]).upper() not in format_aliases
                or str(row.get("gender") or "").casefold() != "male"
                or norm(str(row.get("team") or "")) != norm(team)
