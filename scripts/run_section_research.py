@@ -123,6 +123,11 @@ def main():
         else:
             print(f"::warning::DATA ROOM exhausted configured sources for {section}; section remains incomplete.", flush=True)
 
+    # Reconcile NZC's official career totals after all fallback sources have
+    # had their turn, then aggregate the complete history set.
+    if not run("scripts/mark_nzc_archive_career_coverage.py", 120):
+        failures.append(("player_histories", "scripts/mark_nzc_archive_career_coverage.py"))
+
     # Canonical player-history aggregation runs after every configured player
     # source has had its turn. It merges provider-specific scorecard IDs into
     # unique appearances and retains the ten latest eligible T20 records for
