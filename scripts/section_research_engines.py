@@ -45,11 +45,11 @@ def _source_urls(record):
     return sorted(set(urls))
 
 def _scorecard_complete(data):
-    sides = re.split(r"\\s+vs\\.?\\s+", str(data.get("teams") or ""), flags=re.I)
-    scores = re.split(r"\\s+vs\\.?\\s+", str(data.get("score") or ""), flags=re.I)
+    sides = re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)
+    scores = re.split(r"\s+vs\.?\s+", str(data.get("score") or ""), flags=re.I)
     if len(sides) != 2 or len(scores) != 2 or not all(_norm(x) for x in sides):
         return False
-    if not all(re.match(r"^\\s*\\d+", str(x)) for x in scores):
+    if not all(re.match(r"^\s*\d+", str(x)) for x in scores):
         return False
     result = _norm(data.get("result"))
     return bool(result) and result not in {
@@ -73,7 +73,7 @@ def section_status(hub, key, title, record_type, minimum, section_tags, fields,
         if record_type in {"match", "team_form", "player_appearance"} and not day:
             continue
         if key == "h2h_last_5":
-            sides = [_norm(x) for x in re.split(r"\\s+vs\\.?\\s+", str(data.get("teams") or ""), flags=re.I)]
+            sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
             if len(sides) != 2 or set(sides) != {_norm(teams[0]), _norm(teams[1])}:
                 continue
             if not _scorecard_complete(data):
@@ -81,9 +81,9 @@ def section_status(hub, key, title, record_type, minimum, section_tags, fields,
         elif key == "team_form_last_5":
             if _norm(data.get("team")) not in {_norm(teams[0]), _norm(teams[1])}:
                 continue
-            if not data.get("opponent") or not re.match(r"^\\s*\\d+", str(data.get("score") or "")):
+            if not data.get("opponent") or not re.match(r"^\s*\d+", str(data.get("score") or "")):
                 continue
-            if not re.match(r"^\\s*\\d+", str(data.get("opponent_score") or "")) or not _norm(data.get("result")):
+            if not re.match(r"^\s*\d+", str(data.get("opponent_score") or "")) or not _norm(data.get("result")):
                 continue
         elif key == "venue_last_10":
             if _norm(target_venue) not in _norm(data.get("venue")) or not _scorecard_complete(data):
@@ -155,8 +155,8 @@ def build_status(hub, fixture):
     form_counts = {team: len({row.get("record_id") for row in form_rows
                               if _norm((row.get("data") or {}).get("team")) == _norm(team)
                               and (row.get("data") or {}).get("opponent")
-                              and re.match(r"^\\s*\\d+", str((row.get("data") or {}).get("score") or ""))
-                              and re.match(r"^\\s*\\d+", str((row.get("data") or {}).get("opponent_score") or ""))
+                              and re.match(r"^\s*\d+", str((row.get("data") or {}).get("score") or ""))
+                              and re.match(r"^\s*\d+", str((row.get("data") or {}).get("opponent_score") or ""))
                               and _norm((row.get("data") or {}).get("result"))})
                    for team in teams}
     form_section = next(item for item in sections if item["section"] == "team_form_last_5")
@@ -195,7 +195,7 @@ def build_status(hub, fixture):
                 continue
             if _norm(target_venue) not in _norm(data.get("venue")) or not _scorecard_complete(data):
                 continue
-            sides = [_norm(x) for x in re.split(r"\\s+vs\\.?\\s+", str(data.get("teams") or ""), flags=re.I)]
+            sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
             if len(sides) == 2 and _norm(team) in sides:
                 fingerprint = "|".join((str(data.get("match_id") or ""),
                                         _norm(data.get("date")), "|".join(sorted(sides)),
@@ -221,7 +221,7 @@ def main():
     fixture = json.loads(args.fixture.read_text(encoding="utf-8"))
     status = build_status(hub, fixture)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     incomplete = [item["section"] for item in status["sections"] if not item.get("complete")]
     print("Section research audit: " + ("all sections meet audit contracts" if not incomplete
           else "incomplete: " + ", ".join(incomplete)))
