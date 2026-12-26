@@ -193,6 +193,7 @@ jobs:
       - name: Normalize T20 player history requirements and source hub
         run: |
           python scripts/enforce_t20_histories.py --mark
+          python scripts/mark_nzc_archive_career_coverage.py
           python scripts/source_hub.py
       - name: Audit report sections against central Sources Hub
         # Section engines re-run adapters in a separate process; explicitly pass
