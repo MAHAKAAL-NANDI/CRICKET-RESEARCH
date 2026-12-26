@@ -256,6 +256,67 @@ def merge(player, incoming):
     player["recent_matches"] = sorted(rows, key=lambda row: str(row.get("date") or ""), reverse=True)[:10]
 
 
+
+def discover_player_match_urls(players):
+    """Resolve exact squad identities through NZC's alphabetical player register.
+
+    Each NZC profile links to its official Twenty20 match list. This expands
+    beyond Super Smash to every NZC-archived men's T20 appearance for the player.
+    """
+    profiles = {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = {pool.submit(fetch, f"{BASE}/Players/{letter}.html"): letter
+                   for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}
+        for future in as_completed(futures):
+            letter = futures[future]
+            try:
+                parser = ArchiveParser()
+                parser.feed(future.result())
+            except Exception:
+                continue
+            for href, label in parser.links:
+                if "/Players/" not in href or "statistics_lists" in href or href.endswith(".html") is False:
+                    continue
+                player = resolve_player(label, *build_name_index(players))
+                if player is None:
+                    continue
+                url = href if href.startswith("http") else BASE + (href if href.startswith("/") else "/" + href)
+                profiles[id(player)] = (player, url)
+    match_urls = set()
+    for player, profile_url in profiles.values():
+        player["nzc_archive_profile_url"] = profile_url
+        try:
+            profile_parser = ArchiveParser()
+            profile_parser.feed(fetch(profile_url))
+            stats_href = next((href for href, _ in profile_parser.links
+                               if "statistics_lists.html" in href), "")
+            if not stats_href:
+                continue
+            stats_url = stats_href if stats_href.startswith("http") else BASE + (stats_href if stats_href.startswith("/") else "/" + stats_href)
+            stats_parser = ArchiveParser()
+            stats_parser.feed(fetch(stats_url))
+            t20_href = next((href for href, label in stats_parser.links
+                             if "Twenty20_Matches.html" in href or
+                             ("Twenty20 Matches" in label and "played by" in label)), "")
+            if not t20_href:
+                player["nzc_archive_t20_match_list_url"] = None
+                player["nzc_archive_t20_appearances"] = 0
+                continue
+            t20_url = t20_href if t20_href.startswith("http") else BASE + (t20_href if t20_href.startswith("/") else "/" + t20_href)
+            player["nzc_archive_t20_match_list_url"] = t20_url
+            match_parser = ArchiveParser()
+            match_parser.feed(fetch(t20_url))
+            rows = [href for href, _ in match_parser.links if "/Scorecards/" in href]
+            normalized = [href if href.startswith("http") else BASE + (href if href.startswith("/") else "/" + href)
+                          for href in rows]
+            # Archive match lists are chronological; recent entries are at the end.
+            match_urls.update(normalized[-20:])
+            player["nzc_archive_t20_appearances"] = len(rows)
+        except Exception as exc:
+            print(f"NZC player profile unavailable for {player.get('name')}: {str(exc)[:120]}")
+    return match_urls
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
@@ -266,7 +327,9 @@ def main():
     players = [player for team in data.get("teams") or [] for player in team.get("players") or []]
     exact, initials = build_name_index(players)
     urls = scorecard_urls(target_date)
-    print(f"NZC archive: discovered {len(urls)} Super Smash scorecards across {MAX_SEASONS} seasons.")
+    profile_urls = discover_player_match_urls(players)
+    urls = sorted(set(urls) | profile_urls)
+    print(f"NZC archive: discovered {len(urls)} official scorecards from Super Smash seasons and squad-player T20 lists.")
     collected = {}
     failures = 0
     with ThreadPoolExecutor(max_workers=12) as pool:
