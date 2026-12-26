@@ -41,6 +41,31 @@ class CentralSourceHubTests(unittest.TestCase):
             }],
         }
 
+    def test_central_adapter_registry_points_to_existing_collectors(self):
+        import run_source_adapters
+        for adapter in run_source_adapters.SOURCE_ADAPTERS:
+            with self.subTest(adapter=adapter["command"]):
+                self.assertTrue((ROOT / "scripts" / adapter["command"]).is_file())
+        providers = {item["provider"] for item in run_source_adapters.SOURCE_ADAPTERS}
+        self.assertNotIn("fancode", providers)
+        self.assertNotIn("openrouter", providers)
+
+    def test_central_adapter_runner_continues_after_provider_failure(self):
+        import subprocess
+        import run_source_adapters
+        adapters = (
+            {"provider": "provider_a", "command": "one.py", "timeout": 1},
+            {"provider": "provider_b", "command": "two.py", "timeout": 1},
+        )
+        outcomes = [
+            subprocess.CompletedProcess(args=[], returncode=1),
+            subprocess.CompletedProcess(args=[], returncode=0),
+        ]
+        with patch.object(run_source_adapters, "SOURCE_ADAPTERS", adapters), \\
+             patch.object(run_source_adapters.subprocess, "run", side_effect=outcomes) as mocked:
+            self.assertEqual(run_source_adapters.run_adapters(), 0)
+        self.assertEqual(mocked.call_count, 2)
+
     def test_completed_match_filter_excludes_future_scheduled_and_incomplete_rows(self):
         target = "2026-12-24"
         completed = {"date": "2026-12-01", "teams": "A vs B", "score": "160/5 vs 155/8", "result": "A won by 5 runs"}
