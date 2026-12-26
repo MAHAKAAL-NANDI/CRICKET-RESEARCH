@@ -206,6 +206,22 @@ def build_status(hub, fixture):
     form_section["complete"] = all(count >= 5 for count in form_counts.values())
     form_section["records_found"] = sum(form_counts.values())
 
+    xi_section = next(item for item in sections if item["section"] == "official_playing_xi")
+    xi_by_team = {}
+    for row in hub.get("records") or []:
+        if row.get("record_type") != "playing_xi" or not _source_urls(row):
+            continue
+        data = row.get("data") or {}
+        if data.get("target_match_key") != match_key:
+            continue
+        xi_by_team[_norm(data.get("team"))] = [str(name).strip() for name in (data.get("players") or []) if str(name or "").strip()]
+    xi_section["players_by_team"] = {team: len(xi_by_team.get(_norm(team), [])) for team in teams}
+    xi_section["complete"] = all(
+        len(xi_by_team.get(_norm(team), [])) == 11
+        and len({_norm(name) for name in xi_by_team.get(_norm(team), [])}) == 11
+        for team in teams
+    )
+
     squads, player_coverage, player_complete = _player_history_coverage(hub, teams)
     player_section = next(item for item in sections if item["section"] == "player_histories")
     player_section["players_by_team"] = {
