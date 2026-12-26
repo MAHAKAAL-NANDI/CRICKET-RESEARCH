@@ -67,6 +67,26 @@ def publish(folder, target, base, local, unchanged, cleaned, expected_key):
             return False
         remote = json.loads(target.read_text(encoding="utf-8")) if target.is_file() else {}
         merged = remote if unchanged else merge(base, local, remote)
+        # Venue metrics are a deterministic derivative of the canonical last-ten
+        # scorecards. Recompute after the conflict-safe merge so an older remote
+        # snapshot or a concurrent collector cannot silently erase the six values.
+        venue_rows = merged.get("venue_last_10_matches") or []
+        # Some independent match slots may hold only a fixture marker or test
+        # payload before research collection has populated venue scorecards.
+        # Preserve those records unchanged; once a venue sample exists, never
+        # persist it without all six metrics derived from that exact sample.
+        if not cleaned and venue_rows:
+            from scripts.validate_research_ready import derive_ground_stats
+            metrics, reason = derive_ground_stats(venue_rows)
+            if metrics is None:
+                raise RuntimeError(
+                    "Refusing to persist research without derivable metrics for the exact "
+                    "ten-match venue sample: " + reason
+                )
+            metrics["sample_description"] = (
+                "10 most recent completed matches at target venue, any teams, before target match"
+            )
+            merged["ground_stats"] = metrics
         text = json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
         DATA.write_text(text, encoding="utf-8")
         if unchanged:
