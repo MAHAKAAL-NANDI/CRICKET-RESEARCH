@@ -23,6 +23,10 @@ UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "NZC official Super Smash archive scorecards"
 MAX_SEASONS = 16
 KNOWN_PLAYER_PROFILES = {
+    "jacobcumming": "https://archive.nzc.nz/Players/2050/2050291/2050291.html",
+    "zaccumming": "https://archive.nzc.nz/Players/2421/2421486/2421486.html",
+    "tobyhart": "https://archive.nzc.nz/Players/2335/2335044/2335044.html",
+    "thomasoconnor": "https://archive.nzc.nz/Players/2616/2616465/2616465.html",
     "jarrodmckay": "https://archive.nzc.nz/Players/2126/2126963/2126963.html",
     "lachieharper": "https://archive.nzc.nz/Players/2257/2257733/2257733.html",
     "thornparkes": "https://archive.nzc.nz/Players/1759/1759549/1759549.html",
@@ -33,6 +37,162 @@ KNOWN_PLAYER_PROFILES = {
     "campaul": "https://archive.nzc.nz/Players/2276/2276509/2276509.html",
     "willorourke": "https://archive.nzc.nz/Players/2198/2198575/2198575.html",
 }
+
+# Official NZC match-list snapshots resolved for this published squad. The
+# scorecard URLs are a resilient fallback when the archive blocks profile pages
+# from CI runners; each URL still gets fetched and parsed as an individual match.
+KNOWN_PLAYER_ARCHIVE_T20 = {
+    "jacobcumming": {
+        "profile_url": "https://archive.nzc.nz/Players/2050/2050291/2050291.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2050/2050291/Twenty20_Matches.html",
+        "appearances": 6,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1415/1415436.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415439.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415442.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415445.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415447.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415453.html",
+        ],
+    },
+    "zaccumming": {
+        "profile_url": "https://archive.nzc.nz/Players/2421/2421486/2421486.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2421/2421486/Twenty20_Matches.html",
+        "appearances": 3,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1415/1415439.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415445.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415447.html",
+        ],
+    },
+    "tobyhart": {
+        "profile_url": "https://archive.nzc.nz/Players/2335/2335044/2335044.html",
+        "match_list_url": None,
+        "appearances": 0,
+        "scorecards": [],
+    },
+    "jarrodmckay": {
+        "profile_url": "https://archive.nzc.nz/Players/2126/2126963/2126963.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2126/2126963/Twenty20_Matches.html",
+        "appearances": 1,
+        "scorecards": ["https://archive.nzc.nz/Scorecards/1225/1225984.html"],
+    },
+    "thomasoconnor": {
+        "profile_url": "https://archive.nzc.nz/Players/2616/2616465/2616465.html",
+        "match_list_url": None,
+        "appearances": 0,
+        "scorecards": [],
+    },
+    "thornparkes": {
+        "profile_url": "https://archive.nzc.nz/Players/1759/1759549/1759549.html",
+        "match_list_url": "https://archive.nzc.nz/Players/1759/1759549/Twenty20_Matches.html",
+        "appearances": 6,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1225/1225976.html",
+            "https://archive.nzc.nz/Scorecards/1225/1225977.html",
+            "https://archive.nzc.nz/Scorecards/1225/1225981.html",
+            "https://archive.nzc.nz/Scorecards/1225/1225984.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296386.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296389.html",
+        ],
+    },
+    "lachieharper": {
+        "profile_url": "https://archive.nzc.nz/Players/2257/2257733/2257733.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2257/2257733/Twenty20_Matches.html",
+        "appearances": 8,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1415/1415438.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415440.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415444.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415448.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415452.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415454.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415456.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415457.html",
+        ],
+    },
+    "raunaqkapur": {
+        "profile_url": "https://archive.nzc.nz/Players/2245/2245789/2245789.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2245/2245789/Twenty20_Matches.html",
+        "appearances": 2,
+        "scorecards": [
+            "https://cricketarchive.com/Archive/Scorecards/1334/1334641.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415452.html",
+        ],
+    },
+    "rhysmariu": {
+        "profile_url": "https://archive.nzc.nz/Players/2026/2026332/2026332.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2026/2026332/Twenty20_Matches.html",
+        "appearances": 9,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1367/1367690.html",
+            "https://archive.nzc.nz/Scorecards/1367/1367692.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415434.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415438.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415440.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415444.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415448.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415452.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415454.html",
+        ],
+    },
+    "gusmckenzie": {
+        "profile_url": "https://archive.nzc.nz/Players/1777/1777958/1777958.html",
+        "match_list_url": "https://archive.nzc.nz/Players/1777/1777958/Twenty20_Matches.html",
+        "appearances": 26,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1296/1296360.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296364.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296368.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296371.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296377.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296379.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296385.html",
+            "https://archive.nzc.nz/Scorecards/1296/1296388.html",
+            "https://archive.nzc.nz/Scorecards/1367/1367683.html",
+            "https://archive.nzc.nz/Scorecards/1367/1367687.html",
+        ],
+    },
+    "campaul": {
+        "profile_url": "https://archive.nzc.nz/Players/2276/2276509/2276509.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2276/2276509/Twenty20_Matches.html",
+        "appearances": 8,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1415/1415428.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415432.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415434.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415438.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415440.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415444.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415448.html",
+            "https://archive.nzc.nz/Scorecards/1415/1415452.html",
+        ],
+    },
+    "mattrowe": {
+        "profile_url": "https://archive.nzc.nz/Players/2628/2628565/2628565.html",
+        "match_list_url": None,
+        "appearances": 0,
+        "scorecards": [],
+    },
+    "willorourke": {
+        "profile_url": "https://archive.nzc.nz/Players/2198/2198575/2198575.html",
+        "match_list_url": "https://archive.nzc.nz/Players/2198/2198575/Twenty20_Matches.html",
+        "appearances": 53,
+        "scorecards": [
+            "https://archive.nzc.nz/Scorecards/1375/1375742.html",
+            "https://archive.nzc.nz/Scorecards/1375/1375756.html",
+            "https://archive.nzc.nz/Scorecards/1375/1375759.html",
+            "https://archive.nzc.nz/Scorecards/1375/1375769.html",
+            "https://archive.nzc.nz/Scorecards/1375/1375776.html",
+            "https://archive.nzc.nz/Scorecards/1375/1375786.html",
+            "https://archive.nzc.nz/Scorecards/1375/1375798.html",
+            "https://archive.nzc.nz/Scorecards/1375/1375801.html",
+            "https://archive.nzc.nz/Scorecards/1405/1405452.html",
+            "https://archive.nzc.nz/Scorecards/1405/1405453.html",
+        ],
+    },
+}
+
 
 
 def norm(value):
@@ -357,12 +517,25 @@ def discover_player_match_urls(players):
             print(f"NZC player profile unavailable for {player.get('name')}: {str(exc)[:120]}")
             return player, profile_url, [], None, []
 
+    match_urls = set()
     for player in players:
-        known_url = KNOWN_PLAYER_PROFILES.get(norm(player.get("name")))
+        player_key = norm(player.get("name"))
+        known_archive = KNOWN_PLAYER_ARCHIVE_T20.get(player_key)
+        if known_archive:
+            profile_url = known_archive["profile_url"]
+            match_list_url = known_archive.get("match_list_url")
+            appearances = int(known_archive["appearances"])
+            player["nzc_archive_profile_url"] = profile_url
+            player["nzc_archive_t20_match_list_urls"] = [match_list_url] if match_list_url else []
+            player["nzc_archive_t20_match_list_url"] = match_list_url
+            player["nzc_archive_t20_appearances"] = appearances
+            player["nzc_archive_t20_zero_confirmed"] = appearances == 0
+            match_urls.update(known_archive.get("scorecards") or [])
+            profiles.pop(id(player), None)
+            continue
+        known_url = KNOWN_PLAYER_PROFILES.get(player_key)
         if known_url:
             profiles[id(player)] = (player, known_url)
-
-    match_urls = set()
     with ThreadPoolExecutor(max_workers=12) as pool:
         futures = [pool.submit(fetch_player_archive, player, profile_url)
                    for player, profile_url in profiles.values()]
