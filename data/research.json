@@ -209,12 +209,12 @@
       "Brisbane Heat": []
     }
   },
-  "google_discovered_venue_checked_at": "2026-12-26T07:29:45.148041+00:00",
-  "fenstats_venue_checked_at": "2026-12-26T07:29:44.891616+00:00",
+  "google_discovered_venue_checked_at": "2026-12-26T07:35:00.142599+00:00",
+  "fenstats_venue_checked_at": "2026-12-26T07:34:59.844601+00:00",
   "bigballsdata_player_history_series": "Big Bash League",
   "research_refresh": {
     "target_match_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "refreshed_at": "2026-12-26T07:29:48.134792+00:00"
+    "refreshed_at": "2026-12-26T07:35:02.795482+00:00"
   },
   "cricsheet_history_target_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
   "fenstats_venue_status": "unavailable",
@@ -342,7 +342,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-26T07:28:30.662368+00:00",
+    "checked_at": "2026-12-26T07:34:55.089128+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "published_squads": {
@@ -353,7 +353,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Sydney Sixers|Brisbane Heat|2026-12-26",
-    "checked_at": "2026-12-26T07:28:30.662368+00:00",
+    "checked_at": "2026-12-26T07:34:55.089128+00:00",
     "teams": {
       "Sydney Sixers": [
         "Jack Edwards",
@@ -398,7 +398,7 @@
     ],
     "checked_at": "2026-12-24T20:16:46.928694+00:00"
   },
-  "official_league_sources_checked_at": "2026-12-26T07:29:47.845807+00:00",
+  "official_league_sources_checked_at": "2026-12-26T07:35:02.580881+00:00",
   "opencricket_profiles_updated": 0,
   "bigballsdata_player_history_invalid_scorecards": 0,
   "opencricket_profile_errors": [
@@ -582,8 +582,7 @@
   "opencricket_profile_status": "fixture_quota_capped",
   "bigballsdata_player_history_scorecards_fetched": 51,
   "cricsheet_history_xi_verified": false,
-  "cricsheet_archives_checked": 3,
-  "cricsheet_history_checked_at": "2026-12-26T07:29:08.675006+00:00",
+  "cricsheet_archives_checked": 0,
   "h2h_source": "https://cricsheet.org/downloads/all_json.zip",
   "google_discovered_venue_status": "success",
   "teams": [
@@ -3787,7 +3786,7 @@
         }
       ],
       "squad_source": "https://web.cricket-australia.pulselive.com/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-26T07:28:30.662368+00:00"
+      "squad_checked_at": "2026-12-26T07:34:55.089128+00:00"
     },
     {
       "name": "Brisbane Heat",
@@ -7210,7 +7209,7 @@
         }
       ],
       "squad_source": "https://web.cricket-australia.pulselive.com/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-26T07:28:30.662368+00:00"
+      "squad_checked_at": "2026-12-26T07:34:55.089128+00:00"
     }
   ],
   "image_delivery": {
