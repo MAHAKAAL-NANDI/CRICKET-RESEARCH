@@ -247,6 +247,9 @@ def normalize_team_name(value):
         "stars": "melbourne stars", "renegades": "melbourne renegades",
         "scorchers": "perth scorchers", "strikers": "adelaide strikers",
         "hurricanes": "hobart hurricanes", "thunder": "sydney thunder",
+        "otago volts": "otago", "canterbury kings": "canterbury",
+        "auckland aces": "auckland", "central stags": "central districts",
+        "northern brave": "northern districts", "wellington firebirds": "wellington",
     }
     return aliases.get(normalized, normalized)
 
