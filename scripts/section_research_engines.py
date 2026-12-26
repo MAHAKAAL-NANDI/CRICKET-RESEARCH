@@ -181,7 +181,11 @@ def build_status(hub, fixture):
 
     squad_section = next(item for item in sections if item["section"] == "squads")
     squad_section["teams_found"] = {team: len(squads.get(_norm(team), [])) for team in teams}
-    squad_section["complete"] = all(\n        len(squads.get(_norm(team), [])) > 0\n        and len({_norm(name) for name in squads.get(_norm(team), [])}) == len(squads.get(_norm(team), []))\n        for team in teams\n    )
+    squad_section["complete"] = all(
+        len(squads.get(_norm(team), [])) > 0
+        and len({_norm(name) for name in squads.get(_norm(team), [])}) == len(squads.get(_norm(team), []))
+        for team in teams
+    )
 
     same_ground = []
     same_ground_counts = {}
