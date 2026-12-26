@@ -143,6 +143,31 @@ class SectionResearchAuditTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertIn("same_ground_last_5", matches[0]["sections"])
 
+    def test_venue_audit_matches_ground_name_when_fixture_appends_city_country(self):
+        records = []
+        for team, opponent in (("A", "C"), ("B", "D")):
+            for index in range(5):
+                records.append(self.source_row("match", f"{team}-{index}", {
+                    "date": f"2026-12-{index + 1:02d}",
+                    "teams": f"{team} vs {opponent}",
+                    "score": "150/5 vs 145/8",
+                    "result": f"{team} won by 5 runs",
+                    "venue": "ENGIE Stadium, Sydney" if index else "Sydney Showground Stadium",
+                    "format": "T20", "gender": "male",
+                }, ["venue_last_10_matches", "same_ground_last_5"]))
+        fixture = {"target_match": {
+            "team_1": "A", "team_2": "B", "date": "2026-12-24",
+            "venue": "ENGIE Stadium, Sydney, Australia",
+        }}
+        status = build_status({"records": records}, fixture)
+        venue = next(row for row in status["sections"] if row["section"] == "venue_last_10")
+        same_ground = next(row for row in status["sections"]
+                           if row["section"] == "same_ground_each_team_last_5")
+        self.assertEqual(venue["records_found"], 10)
+        self.assertTrue(venue["complete"])
+        self.assertEqual(same_ground["records_by_team"], {"A": 5, "B": 5})
+        self.assertTrue(same_ground["complete"])
+
     def test_venue_audit_rejects_scheduled_or_unscored_matches(self):
         records = [self.source_row("match", f"venue-{index}", {
             "date": f"2026-12-{index + 1:02d}", "teams": "A vs C",
