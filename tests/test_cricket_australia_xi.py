@@ -103,6 +103,34 @@ class CricketAustraliaOfficialXITests(unittest.TestCase):
         ])
         self.assertEqual(_direct_fixture_ids(target), ["40731"])
 
+    def test_excludes_designated_fielders_from_the_playing_xi(self):
+        # Cricket Australia lists the designated fielder separately from the
+        # eleven players who take part in the match.
+        players = list(self.players)
+        players.extend([
+            {
+                "id": 999001, "teamId": 105,
+                "displayName": "Renegades Designated Fielder",
+                "isTwelthMan": False, "isDesignatedFielder": True,
+            },
+            {
+                "id": 999002, "teamId": 110,
+                "displayName": "Hurricanes Designated Fielder",
+                "isTwelthMan": False, "isDesignatedFielder": True,
+            },
+        ])
+        result = extract_official_xi(
+            {"fixture": self.fixture, "players": players},
+            self.target,
+            "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728",
+            "2026-12-24T09:00:00+00:00",
+        )
+        self.assertIsNotNone(result)
+        self.assertEqual(len(result["teams"]["Melbourne Renegades"]), 11)
+        self.assertEqual(len(result["teams"]["Hobart Hurricanes"]), 11)
+        self.assertNotIn("Renegades Designated Fielder", result["teams"]["Melbourne Renegades"])
+        self.assertNotIn("Hurricanes Designated Fielder", result["teams"]["Hobart Hurricanes"])
+
     def test_rejects_wrong_teams(self):
         card = {"fixture": dict(self.fixture, awayTeam={"id": 110, "name": "Sydney Sixers"}), "players": self.players}
         self.assertIsNone(extract_official_xi(card, self.target, "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728"))
