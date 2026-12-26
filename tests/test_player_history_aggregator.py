@@ -62,6 +62,30 @@ class PlayerHistoryAggregatorTests(unittest.TestCase):
         self.assertEqual(coverage["retained_latest_appearances"], 0)
         self.assertEqual(player["history_status"], "no_verified_records_in_checked_sources")
 
+    def test_preserves_verified_zero_t20_career(self):
+        player = {
+            "name": "Debutant",
+            "recent_matches": [],
+            "history_status": "no_prior_appearances_confirmed",
+            "history_required_records": 10,
+            "history_verified_records": 0,
+            "history_career_coverage": {
+                "career_t20_appearances": 0,
+                "verified_match_records": 0,
+                "coverage_complete": True,
+                "evidence": [
+                    {"source_url": "https://archive.nzc.nz/Players/example.html",
+                     "source_name": "NZC official career archive", "finding": "No T20 career listed."},
+                    {"source_url": "https://cricsheet.org/downloads/all_json.zip",
+                     "source_name": "Cricsheet men's T20 archive", "finding": "No matching appearance found."},
+                ],
+            },
+        }
+        coverage = aggregator.aggregate_player(player, "2026-12-01")
+        self.assertTrue(coverage["complete_short_career"])
+        self.assertEqual(coverage["retained_latest_appearances"], 0)
+        self.assertEqual(player["history_status"], "no_prior_appearances_confirmed")
+
     def test_main_processes_every_published_squad_player_without_xi_filter(self):
         payload = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-01", "format": "T20"},
