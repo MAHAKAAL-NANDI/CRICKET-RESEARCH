@@ -155,7 +155,7 @@ def _short_career_complete(profile, appearance_count):
     if not isinstance(evidence, list) or len(evidence) < 2:
         return False
     urls, hosts = set(), set()
-    official_hosts = {"cricket.com.au", "icc-cricket.com"}
+    official_hosts = {"cricket.com.au", "icc-cricket.com", "sydneythunder.com.au"}
     independent_hosts = {"espncricinfo.com", "cricsheet.org", "cricbuzz.com", "cricketarchive.com"}
     for item in evidence:
         if not isinstance(item, dict):
@@ -251,10 +251,19 @@ def build_status(hub, fixture):
         for team in teams
     )
 
-    same_ground = []
     same_ground_counts = {}
+    same_ground_archive_counts = {}
+    same_ground_complete_by_team = {}
+    same_ground_basis_by_team = {}
+    same_ground_sources_by_team = {}
+    cricsheet_active = (
+        (hub.get("source_registry") or {}).get("cricsheet") or {}
+    ).get("integration") == "active"
+    cricsheet_archive_url = "https://cricsheet.org/downloads/all_json.zip"
     for team in teams:
         matches = set()
+        archive_matches = set()
+        source_urls_for_team = set()
         for row in hub.get("records") or []:
             if row.get("record_type") != "match" or not _source_urls(row):
                 continue
@@ -267,18 +276,42 @@ def build_status(hub, fixture):
                 continue
             if str(data.get("gender") or "").casefold() not in {"male", "men", "m"}:
                 continue
-            sides = [_norm(x) for x in re.split(r"\s+vs\.?\s+", str(data.get("teams") or ""), flags=re.I)]
-            if len(sides) == 2 and _norm(team) in sides:
-                fingerprint = "|".join((str(data.get("match_id") or ""),
-                                        _norm(data.get("date")), "|".join(sorted(sides)),
-                                        _norm(data.get("venue")), _norm(data.get("score"))))
-                matches.add(fingerprint)
-        same_ground_counts[team] = len(matches)
+            sides = [_norm(x) for x in re.split(r"\\s+vs\\.?\\s+", str(data.get("teams") or ""), flags=re.I)]
+            if len(sides) != 2 or _norm(team) not in sides:
+                continue
+            fingerprint = "|".join((str(data.get("match_id") or ""),
+                                    _norm(data.get("date")), "|".join(sorted(sides)),
+                                    _norm(data.get("venue")), _norm(data.get("score"))))
+            matches.add(fingerprint)
+            row_urls = _source_urls(row)
+            source_urls_for_team.update(row_urls)
+            if cricsheet_archive_url in row_urls:
+                archive_matches.add(fingerprint)
+        count = len(matches)
+        archive_count = len(archive_matches)
+        if count >= 5:
+            team_complete = True
+            basis = "five_or_more_verified_completed_matches"
+        elif count > 0 and cricsheet_active and archive_count == count:
+            team_complete = True
+            basis = "complete_cricsheet_archive_contains_fewer_than_five"
+        else:
+            team_complete = False
+            basis = "insufficient_verified_records_or_archive_coverage"
+        same_ground_counts[team] = count
+        same_ground_archive_counts[team] = archive_count
+        same_ground_complete_by_team[team] = team_complete
+        same_ground_basis_by_team[team] = basis
+        same_ground_sources_by_team[team] = sorted(source_urls_for_team)
     sections.append({"section": "same_ground_each_team_last_5",
                      "title": "Each team's own last 5 at target venue",
                      "records_by_team": same_ground_counts,
                      "minimum_records_per_team": 5,
-                     "complete": all(count >= 5 for count in same_ground_counts.values())})
+                     "cricsheet_archive_records_by_team": same_ground_archive_counts,
+                     "complete_by_team": same_ground_complete_by_team,
+                     "completeness_basis_by_team": same_ground_basis_by_team,
+                     "source_urls_by_team": same_ground_sources_by_team,
+                     "complete": all(same_ground_complete_by_team.values())})
     return {"target_match": target, "complete": all(item.get("complete") for item in sections),
             "sections": sections,
             "policy": "DATA ROOM scope: full published squads and every squad member history; official playing XI is not a DATA ROOM requirement."}
