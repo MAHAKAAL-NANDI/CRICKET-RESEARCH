@@ -17,7 +17,7 @@ class NZCArchiveHistoryTests(unittest.TestCase):
 
     def test_known_profiles_cover_players_missing_from_alphabetical_index(self):
         for key in ("jarrodmckay", "thornparkes", "raunaqkapur", "rhysmariu", "gusmckenzie", "mattrowe", "willorourke", "lachieharper", "campaul"):
-            self.assertTrue(KNOWN_PLAYER_PROFILES[key].startswith("https://archive.nzc.nz/Players/"))
+            self.assertTrue(KNOWN_PLAYER_PROFILES[key].startswith("https://archive.blackcaps.co.nz/Players/"))
 
     def test_official_archive_fallback_has_verified_career_totals_and_scorecards(self):
         expected = {
@@ -29,7 +29,7 @@ class NZCArchiveHistoryTests(unittest.TestCase):
             item = KNOWN_PLAYER_ARCHIVE_T20[player]
             self.assertEqual(item["appearances"], total)
             self.assertEqual(len(item["scorecards"]), total)
-            self.assertTrue(item["match_list_url"].startswith("https://archive.nzc.nz/Players/"))
+            self.assertTrue(item["match_list_url"].startswith("https://archive.blackcaps.co.nz/Players/"))
 
     def test_official_profiles_confirm_zero_t20_appearances_for_three_players(self):
         for player in ("tobyhart", "thomasoconnor", "mattrowe"):
@@ -56,6 +56,15 @@ class NZCArchiveHistoryTests(unittest.TestCase):
 
     def test_unique_surname_resolves_bowler_only_rows(self):
         self.assertIs(resolve_player("Harper", self.exact, self.initials, self.surnames), self.players[3])
+
+    def test_ci_source_uses_official_nzc_archive_mirror(self):
+        from scripts.fetch_nzc_archive_histories import BASE
+        self.assertEqual(BASE, "https://archive.blackcaps.co.nz")
+        for item in KNOWN_PLAYER_ARCHIVE_T20.values():
+            self.assertTrue(item["profile_url"].startswith(BASE + "/Players/"))
+            for url in item["scorecards"]:
+                if "cricketarchive.com" not in url:
+                    self.assertTrue(url.startswith(BASE + "/Scorecards/"))
 
     def test_parser_discovers_scorecard_links(self):
         parser = ArchiveParser()
@@ -84,7 +93,7 @@ class NZCArchiveHistoryTests(unittest.TestCase):
         from unittest.mock import patch
         with patch("scripts.fetch_nzc_archive_histories.fetch", return_value=html):
             records = parse_scorecard(
-                "https://archive.nzc.nz/Scorecards/1415/1415428.html",
+                "https://archive.blackcaps.co.nz/Scorecards/1415/1415428.html",
                 "2026-12-27", self.exact, self.initials, self.surnames,
             )
         by_player = {row["_player_key"]: row for row in records}
@@ -104,7 +113,7 @@ class NZCArchiveHistoryTests(unittest.TestCase):
         from unittest.mock import patch
         with patch("scripts.fetch_nzc_archive_histories.fetch", return_value=html):
             records = parse_scorecard(
-                "https://archive.nzc.nz/Scorecards/1415/1415428.html",
+                "https://archive.blackcaps.co.nz/Scorecards/1415/1415428.html",
                 "2026-12-27", self.exact, self.initials,
             )
         self.assertEqual(records, [])
