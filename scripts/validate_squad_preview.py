@@ -178,7 +178,7 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
         same_keys = [venue_key(row) for row in same_matches[:5]]
         if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
             raise SystemExit(f"Squad preview blocked: {team} needs five unique pre-match same-ground scorecards.")
-        if any(norm(str(row["venue"]).split(",")[0]) != venue_name
+        if any(canonical_ground(row["venue"]) != venue_name
                or str(row["format"]).upper() not in format_aliases
                or str(row.get("gender") or "").casefold() != "male"
                or norm(str(row.get("team") or "")) != norm(team)
