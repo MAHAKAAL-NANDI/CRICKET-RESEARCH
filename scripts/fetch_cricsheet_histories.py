@@ -749,7 +749,7 @@ def main():
     )
     same_ground["source"] = "Cricsheet exact-ground all-format ball-by-ball archives; five latest appearances per target team."
     data["same_ground_last_5"] = same_ground
-    print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
+    print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(all_ground_rows)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
     # Only a successful, validated download starts the six-hour cooldown.
     if archive_successes:
