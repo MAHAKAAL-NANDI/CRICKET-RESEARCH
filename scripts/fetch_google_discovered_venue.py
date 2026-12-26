@@ -170,7 +170,7 @@ def discover_source_url(query, venue_slug, allowed_hosts):
     parser.feed(html)
     # Combine parser anchors with raw href extraction to tolerate Google markup variants.
     hrefs = [href for href, _label in parser.links]
-    hrefs.extend(re.findall(r'href\s*=\s*["\\']([^"\\']+)["\\']', html, flags=re.I))
+    hrefs.extend(re.findall(r"""href\s*=\s*["']([^"'<>\s]+)""", html, flags=re.I))
     seen = set()
     for href in hrefs:
         href = html_lib.unescape(href)
