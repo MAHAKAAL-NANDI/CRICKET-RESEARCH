@@ -297,6 +297,11 @@ def build_hub(data):
                     "opencricket_matches": (player.get("opencricket_profile") or {}).get("matches"),
                     "opencricket_source": (player.get("opencricket_profile") or {}).get("source_url"),
                     "opencricket_sources": (player.get("opencricket_profile") or {}).get("sources") or [],
+                    "history_status": player.get("history_status"),
+                    "history_required_records": player.get("history_required_records"),
+                    "history_career_coverage": player.get("history_career_coverage") or {},
+                    "history_checked_at": player.get("history_checked_at"),
+                    "history_sources_checked": player.get("history_sources_checked") or [],
                     "source_url": (player.get("opencricket_profile") or {}).get("source_url"),
                     "sources": (player.get("opencricket_profile") or {}).get("sources") or [],
                 }, "player_profiles", player_name)
