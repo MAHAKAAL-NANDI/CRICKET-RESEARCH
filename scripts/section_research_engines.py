@@ -144,7 +144,7 @@ def _published_squads(hub, teams):
     return found
 
 def _short_career_complete(profile, appearance_count):
-    if not isinstance(profile, dict) or not (1 <= appearance_count < 10):
+    if not isinstance(profile, dict) or not (0 <= appearance_count < 10):
         return False
     # Source adapters may downgrade the summary label to
     # "partial_verified_history" while preserving a fully verified career
@@ -163,7 +163,7 @@ def _short_career_complete(profile, appearance_count):
     if not isinstance(evidence, list) or len(evidence) < 2:
         return False
     urls, hosts = set(), set()
-    official_hosts = {"cricket.com.au", "icc-cricket.com", "sydneythunder.com.au"}
+    official_hosts = {"cricket.com.au", "icc-cricket.com", "sydneythunder.com.au", "archive.nzc.nz"}
     independent_hosts = {"espncricinfo.com", "cricsheet.org", "cricbuzz.com", "cricketarchive.com"}
     for item in evidence:
         if not isinstance(item, dict):
