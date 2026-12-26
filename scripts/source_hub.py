@@ -263,6 +263,7 @@ def build_hub(data):
                     "history_sources_checked": player.get("history_sources_checked") or [],
                     "nzc_archive_profile_url": player.get("nzc_archive_profile_url"),
                     "nzc_archive_t20_match_list_url": player.get("nzc_archive_t20_match_list_url"),
+                    "nzc_archive_t20_match_list_urls": player.get("nzc_archive_t20_match_list_urls") or [],
                     "nzc_archive_t20_appearances": player.get("nzc_archive_t20_appearances"),
                     "nzc_archive_t20_zero_confirmed": player.get("nzc_archive_t20_zero_confirmed"),
                     "source_url": (player.get("opencricket_profile") or {}).get("source_url") or player.get("nzc_archive_profile_url"),
