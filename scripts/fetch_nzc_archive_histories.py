@@ -166,10 +166,13 @@ def parse_scorecard(url, target_date, exact, initials):
     result = result_match.group(1).strip() if result_match else ""
     if not result or re.search(r"no result|abandoned|cancelled|match not played", result, re.I):
         return []
-    title_match = re.search(r"([A-Za-z][A-Za-z .&'-]+?)\s+v\s+([A-Za-z][A-Za-z .&'-]+?)\s+Venue", flattened)
-    if not title_match:
+    matchup = next((cell.strip() for row in rows for cell in row
+                    if re.search(r"^[A-Za-z][A-Za-z .&'-]+\s+v\s+[A-Za-z][A-Za-z .&'-]+$", cell.strip())), "")
+    if not matchup:
         return []
-    teams = [title_match.group(1).strip(), title_match.group(2).strip()]
+    teams = [part.strip() for part in re.split(r"\s+v\s+", matchup, maxsplit=1)]
+    if len(teams) != 2:
+        return []
     if norm(teams[0]) == norm(teams[1]):
         return []
     records = {}
