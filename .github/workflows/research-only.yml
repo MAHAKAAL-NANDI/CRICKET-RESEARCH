@@ -25,6 +25,8 @@ on:
       - scripts/run_section_research.py
       - scripts/source_hub.py
       - scripts/fetch_cricbuzz_player_histories.py
+      - scripts/fetch_espn_player_histories.py
+      - tests/test_espn_player_histories.py
       - scripts/fetch_pcb_top_end_histories.py
       - scripts/fetch_pavilion_t20_max_histories.py
       - scripts/fetch_bigballsdata_histories.py
@@ -158,6 +160,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Supplement published-squad histories from ESPNcricinfo
+        continue-on-error: true
+        run: python scripts/fetch_espn_player_histories.py
       - name: Supplement player profiles from OpenCricket
         continue-on-error: true
         timeout-minutes: 2
