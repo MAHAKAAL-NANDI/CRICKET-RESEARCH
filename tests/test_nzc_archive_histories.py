@@ -16,7 +16,7 @@ class NZCArchiveHistoryTests(unittest.TestCase):
         self.exact, self.initials, self.surnames = build_name_index(self.players)
 
     def test_known_profiles_cover_players_missing_from_alphabetical_index(self):
-        for key in ("jarrodmckay", "thornparkes", "raunaqkapur", "rhysmariu", "gusmckenzie", "mattrowe", "willorourke"):
+        for key in ("jarrodmckay", "thornparkes", "raunaqkapur", "rhysmariu", "gusmckenzie", "mattrowe", "willorourke", "lachieharper", "campaul"):
             self.assertTrue(KNOWN_PLAYER_PROFILES[key].startswith("https://archive.nzc.nz/Players/"))
 
     def test_initial_surname_aliases_are_unique_and_exact(self):
