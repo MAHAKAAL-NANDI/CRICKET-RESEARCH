@@ -60,11 +60,14 @@ def infer_gender(text):
     value=" ".join(str(text or "").casefold().split())
     if re.search(r"\b(women|woman|womens|wbb|wt20|w-t20|female)\b", value):
         return "female"
-    return "male"
+    return "unknown"
 
 def target_gender(target):
     teams=" ".join(str(target.get(key) or "") for key in ("team_1","team_2","team1","team2","team_a","team_b"))
-    return infer_gender(teams)
+    labels = teams.casefold()
+    if re.search(r"\b(women|woman|womens|female)\b", labels):
+        return "female"
+    return "male"
 
 def is_exact_ground_t20(item, venue, gender=None):
     fmt=str(item.get("format") or "").strip().upper()
@@ -75,7 +78,7 @@ def is_exact_ground_t20(item, venue, gender=None):
     row_gender=str(item.get("gender") or "").casefold()
     if row_gender in ("mixed","unknown",""):
         row_gender=infer_gender(str(item.get("teams") or "")+" "+str(item.get("competition") or ""))
-    return gender is None or row_gender == gender
+    return row_gender in {"male", "female"} and (gender is None or row_gender == gender)
 
 def innings_runs(item):
     values=[]
