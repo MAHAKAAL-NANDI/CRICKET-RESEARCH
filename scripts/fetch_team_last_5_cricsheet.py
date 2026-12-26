@@ -65,6 +65,9 @@ def main():
     TARGET_FORMAT=str(match.get("format") or "T20").upper()
     TARGET_GENDER="female" if "women" in str(match.get("team_1") or "").casefold() else "male"
     archive_url=ARCHIVE_URL
+    competition=str(match.get("competition") or "").casefold()
+    if "super smash" in competition and TARGET_FORMAT in {"T20","IT20"}:
+        archive_url="https://cricsheet.org/downloads/ssm_json.zip"
     if TARGET_FORMAT in {"ODI","WODI"} and TARGET_GENDER=="female":
         archive_url="https://cricsheet.org/downloads/odis_female_json.zip"
     elif TARGET_FORMAT in {"ODI","WODI"}:
