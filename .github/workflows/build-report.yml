@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: "main"
+      use_research_artifact:
+        description: "Import the exact-fixture research artifact produced by an upstream research job"
+        required: false
+        type: boolean
+        default: false
       dry_run:
         description: "Run final readiness, render and delivery guards without contacting Telegram or recording a receipt"
         required: false
@@ -106,6 +111,16 @@ jobs:
               summary.write(f"- Date: {staged['date']}\n")
               summary.write(f"- Venue: {staged['venue']}\n")
           PY
+      - name: Download research-only artifact for this match slot
+        if: inputs.use_research_artifact == true
+        uses: actions/download-artifact@v4
+        with:
+          name: cricket-research-only-results-${{ inputs.slot || '1' }}
+          path: .research-artifact
+      - name: Import and verify exact-fixture research artifact
+        id: import_research_artifact
+        if: inputs.use_research_artifact == true
+        run: python scripts/import_research_artifact.py --artifact-dir .research-artifact --expected-fixture data/fixture.json
       - name: Load active fixture from data/fixture.json
         run: python scripts/load_fixture_json.py
       - name: Bind Cricbuzz match ID when available (optional source)
@@ -153,6 +168,8 @@ jobs:
         id: refresh
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
+          USE_RESEARCH_ARTIFACT: ${{ steps.import_research_artifact.outputs.imported || 'false' }}
+          RESEARCH_ARTIFACT_COMPLETE: ${{ steps.import_research_artifact.outputs.complete || 'false' }}
         run: |
           python - <<'PY'
           import json, os, re
@@ -251,7 +268,13 @@ jobs:
               for team in data.get("teams",[])[:2]
           )
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
-          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 17) or (cricket_australia_version != 2) or (not bigballsdata_current)
+          artifact_imported=os.getenv("USE_RESEARCH_ARTIFACT","").casefold()=="true"
+          artifact_complete=os.getenv("RESEARCH_ARTIFACT_COMPLETE","").casefold()=="true"
+          stale_or_version_mismatch=(not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 17) or (cricket_australia_version != 2) or (not bigballsdata_current)
+          # The upstream artifact was collected and audited in this same run.
+          # Avoid duplicate source-adapter collection when that artifact is complete;
+          # if its audit is incomplete, retain the normal fallback refresh path.
+          refresh=force or research_incomplete or (artifact_imported and not artifact_complete) or (not artifact_imported and stale_or_version_mismatch)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("xi_verified="+("true" if xi_valid else "false")+"\n")
               out.write("refresh="+("true" if refresh else "false")+"\n")
@@ -499,14 +522,20 @@ jobs:
               out.write("existing_message_id=" + (str(message_id) if edit_existing and should_send else "") + "\n")
           PY
       - name: Build A3 landscape Excel report
-        if: steps.report_gate.outputs.ready == 'true'
+        if: steps.report_gate.outputs.ready == 'true' && inputs.use_research_artifact != true
         run: python scripts/build_report.py
       - name: Render exact reference-layout PNG
-        if: steps.report_gate.outputs.ready == 'true'
+        if: steps.report_gate.outputs.ready == 'true' && inputs.use_research_artifact != true
         run: python scripts/render_template_image.py
       - name: Validate rendered reference-format image
-        if: steps.report_gate.outputs.ready == 'true'
+        if: steps.report_gate.outputs.ready == 'true' && inputs.use_research_artifact != true
         run: python scripts/validate_rendered_report.py
+      - name: Validate imported exact-format report artifacts
+        if: steps.report_gate.outputs.ready == 'true' && inputs.use_research_artifact == true
+        run: |
+          test -f output/cricket_match_analysis.png
+          test -f output/cricket_research_report.xlsx
+          python scripts/validate_rendered_report.py
       - name: Upload exact-format report image
         if: steps.report_gate.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
