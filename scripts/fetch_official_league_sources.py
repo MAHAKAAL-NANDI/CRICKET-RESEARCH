@@ -112,7 +112,7 @@ def collect(data,get=fetch):
     for card in bbl_cards(page,wanted):
      source=card["source_url"]
      if source.startswith("/"): source="https://www.cricket.com.au"+source
-     records.append({"record_type":"match","teams":card["teams"],"date":card["date"],
+     records.append({"record_type":"fixture","teams":card["teams"],"date":card["date"],
       "venue":card["venue"],"result":None,"source":source,"source_url":source,
       "sources":[{"provider":"bbl","url":source},{"provider":"cricket_australia","url":url}],
       "verification_status":"official_fixture_listing","competition":"BBL",
@@ -120,7 +120,7 @@ def collect(data,get=fetch):
    # SA20 fixture records from the official embedded payload; exact teams/date only.
    if provider=="sa20":
     for card in sa20_embedded_matches(page,wanted):
-     records.append({"record_type":"match","teams":card["teams"],"date":card["date"],
+     records.append({"record_type":"fixture","teams":card["teams"],"date":card["date"],
       "venue":card["venue"],"result":None,"source":url,"source_url":url,
       "sources":[{"provider":"sa20","url":url}],"match_id":card["match_id"],
       "verification_status":"official_fixture_listing","competition":"SA20",
@@ -134,7 +134,7 @@ def collect(data,get=fetch):
      if not wanted.issubset({norm(n) for n in names}): continue
      loc=obj.get("location") or {}
      source=obj.get("url") or url
-     records.append({"record_type":"match","teams":" vs ".join(names[:2]),"date":obj.get("startDate"),
+     records.append({"record_type":"fixture","teams":" vs ".join(names[:2]),"date":obj.get("startDate"),
       "venue":loc.get("name") if isinstance(loc,dict) else None,"result":obj.get("description") or obj.get("name"),
       "source":source,"source_url":source,"sources":[{"provider":provider,"url":source}],
       "verification_status":"official_page_structured_event","competition":provider.upper(),
