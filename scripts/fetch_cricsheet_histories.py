@@ -350,6 +350,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
         "result": result, "format": str(info.get("match_type") or "T20"),
         "competition": (info.get("event") or {}).get("name") or archive_name,
         "venue": venue, "source": BASE_URL + slug, "match_id": Path(filename).stem,
+        "gender": TARGET_GENDER,
     }
 
 
