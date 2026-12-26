@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 HUB_OUTPUT = ROOT / "output" / "source_hub.json"
-HUB_VERSION = 1
+HUB_VERSION = 2
 
 # This is a source catalogue, not a claim that every provider is already fetched.
 # "active" means a collector already exists in this repository; "candidate" means
@@ -252,6 +252,13 @@ def build_hub(data):
     same = data.get("same_ground_last_5") or {}
     for row in same.get("matches") or []:
         add("match", row, "same_ground_last_5")
+    # The current collector stores the correct per-team panel under by_team;
+    # index those records independently of the all-teams venue-last-ten sample.
+    for team, rows in (same.get("by_team") or {}).items():
+        for row in rows or []:
+            enriched = dict(row)
+            enriched.setdefault("team", team)
+            add("match", enriched, "same_ground_last_5")
 
     for team, rows in (data.get("team_last_5") or {}).items():
         for row in rows or []:
@@ -290,6 +297,11 @@ def build_hub(data):
                     "opencricket_matches": (player.get("opencricket_profile") or {}).get("matches"),
                     "opencricket_source": (player.get("opencricket_profile") or {}).get("source_url"),
                     "opencricket_sources": (player.get("opencricket_profile") or {}).get("sources") or [],
+                    "history_status": player.get("history_status"),
+                    "history_required_records": player.get("history_required_records"),
+                    "history_career_coverage": player.get("history_career_coverage") or {},
+                    "history_checked_at": player.get("history_checked_at"),
+                    "history_sources_checked": player.get("history_sources_checked") or [],
                     "source_url": (player.get("opencricket_profile") or {}).get("source_url"),
                     "sources": (player.get("opencricket_profile") or {}).get("sources") or [],
                 }, "player_profiles", player_name)

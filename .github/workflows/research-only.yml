@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feat/central-source-hub
+      - implement-section-engines
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -19,6 +20,14 @@ on:
       - tests/test_cricket_australia_xi.py
       - tests/test_research_dedup.py
       - tests/test_source_hub.py
+      - scripts/section_research_engines.py
+      - scripts/run_section_research.py
+      - scripts/source_hub.py
+      - scripts/fetch_cricbuzz_player_histories.py
+      - scripts/fetch_pcb_top_end_histories.py
+      - scripts/fetch_pavilion_t20_max_histories.py
+      - scripts/fetch_bigballsdata_histories.py
+      - tests/test_section_research_engines.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
@@ -166,12 +175,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/fetch_google_discovered_venue.py
-      - name: Calculate and require venue sample metrics before report validation
-        run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements and source hub
         run: |
           python scripts/enforce_t20_histories.py --mark
           python scripts/source_hub.py
+      - name: Audit report sections against central Sources Hub
+        run: python scripts/run_section_research.py
+      - name: Calculate and require venue sample metrics after all source fallbacks
+        run: python scripts/calculate_venue_sample_stats.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
@@ -248,6 +259,7 @@ jobs:
             data/fixture.json
             data/research.json
             output/source_hub.json
+            output/section_research_status.json
             output/venue_last10_stats.json
             output/cricket_match_analysis.png
             output/cricket_research_report.xlsx
