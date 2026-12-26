@@ -280,6 +280,24 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
+    def test_rejects_wrong_gender_player_history(self):
+        data = self.sample()
+        data["teams"][0]["players"][0]["recent_matches"][0]["gender"] = "female"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_unlabelled_gender_venue_record(self):
+        data = self.sample()
+        data["venue_last_10_matches"][0].pop("gender")
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_dls_venue_record(self):
+        data = self.sample()
+        data["venue_last_10_matches"][0]["result"] = "Team won by 5 wickets (DLS method)"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
 
 if __name__ == "__main__":
     unittest.main()
