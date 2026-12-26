@@ -39,6 +39,28 @@ class SectionResearchAuditTests(unittest.TestCase):
         self.assertEqual(same_ground["records_by_team"], {"A": 5, "B": 5})
         self.assertTrue(same_ground["complete"])
 
+
+    def test_same_ground_matches_domestic_franchise_aliases(self):
+        records = []
+        for index in range(5):
+            records.append(self.source_row("match", f"otago-{index}", {
+                "date": f"2026-12-{index + 1:02d}",
+                "teams": "Otago vs Canterbury",
+                "score": "150/5 vs 145/8",
+                "result": "Otago won by 5 runs",
+                "venue": "Molyneux Park",
+                "format": "T20", "gender": "male",
+            }, ["same_ground_last_5"]))
+        fixture = {"target_match": {
+            "team_1": "Otago Volts", "team_2": "Canterbury Kings",
+            "date": "2026-12-24", "venue": "Molyneux Park",
+        }}
+        status = build_status({"records": records}, fixture)
+        same = next(row for row in status["sections"]
+                    if row["section"] == "same_ground_each_team_last_5")
+        self.assertEqual(same["records_by_team"]["Otago Volts"], 5)
+        self.assertEqual(same["records_by_team"]["Canterbury Kings"], 5)
+
     def test_same_ground_ignores_rows_without_completed_scorecards(self):
         records = [self.source_row("match", f"A-{index}", {
             "date": f"2026-12-{index + 1:02d}", "teams": "A vs C",
