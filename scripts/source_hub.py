@@ -18,68 +18,27 @@ DATA = ROOT / "data" / "research.json"
 HUB_OUTPUT = ROOT / "output" / "source_hub.json"
 HUB_VERSION = 2
 
-# This is a source catalogue, not a claim that every provider is already fetched.
-# "active" means a collector already exists in this repository; "candidate" means
-# a documented source to add through a dedicated adapter after access is tested.
+# Only providers with a real repository collector are exposed as operational.
+# League keys are retained because fetch_official_league_sources.py actively
+# discovers fixture records from the BBL, BPL and SA20 official sites.
+# Provider attribution mappings below remain broader so historical evidence
+# from externally supplied URLs is still classified correctly.
 SOURCE_REGISTRY = {
-    # Existing repository collectors
     "cricsheet": {"url": "https://cricsheet.org/", "record_types": ["match", "player_appearance"], "integration": "active"},
     "espncricinfo": {"url": "https://www.espncricinfo.com/", "record_types": ["match", "player_appearance", "player_profile"], "integration": "active"},
     "cricbuzz": {"url": "https://www.cricbuzz.com/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
     "cricket_australia": {"url": "https://www.cricket.com.au/", "record_types": ["match", "player_appearance", "squad", "playing_xi"], "integration": "active"},
-    "bbl": {"url": "https://www.cricket.com.au/matches/series/CA%3A4691/kfc-big-bash-league-2026-27", "record_types": ["fixture"], "integration": "candidate", "tier": "first_party_league", "limitations": "Official league adapter discovers fixtures only; no verified scorecard, XI or player-history collector."},
-    "bpl": {"url": "https://www.bplt20.com.bd/", "record_types": ["fixture"], "integration": "candidate", "tier": "first_party_league", "limitations": "Official league adapter discovers fixtures only; no verified scorecard, XI or player-history collector."},
-    "sa20": {"url": "https://www.sa20.co.za/", "record_types": ["fixture"], "integration": "candidate", "tier": "first_party_league", "limitations": "Official league adapter discovers fixtures only; no verified scorecard, XI or player-history collector."},
+    "bbl": {"url": "https://www.cricket.com.au/matches/series/CA%3A4691/kfc-big-bash-league-2026-27", "record_types": ["fixture"], "integration": "active_fixture_source"},
+    "bpl": {"url": "https://www.bplt20.com.bd/", "record_types": ["fixture"], "integration": "active_fixture_source"},
+    "sa20": {"url": "https://www.sa20.co.za/", "record_types": ["fixture"], "integration": "active_fixture_source"},
     "bigballsdata": {"url": "https://bigballsdata.com/", "record_types": ["match", "player_appearance"], "integration": "active"},
     "fenstats": {"url": "https://fenstats.in/", "record_types": ["match", "venue_stats"], "integration": "active"},
-    "tigzig": {"url": "https://tigzig.com/", "record_types": ["player_appearance"], "integration": "excluded", "limitations": "Repository collector is Women's ODI-only and is outside the men's T20 research workflow."},
     "pavilion_t20_max": {"url": "https://pavilion-cricket.com/tdcc/archive", "record_types": ["match", "player_appearance"], "integration": "active"},
-    "official_league_sources": {"url": "https://www.cricket.com.au/", "record_types": ["fixture"], "integration": "active_fixture_discovery", "limitations": "Discovers official league fixtures only; does not establish completed scorecards, squads, playing XIs, player histories or venue statistics."},
+    "official_league_sources": {"url": "https://www.cricket.com.au/", "record_types": ["fixture"], "integration": "active_fixture_discovery"},
     "google_discovered": {"url": "https://www.google.com/", "record_types": ["match"], "integration": "active_discovery_only"},
-    # First-party governing bodies and national boards: strongest for squads/XI,
-    # team announcements, fixtures and official match reports.
-    "icc": {"url": "https://www.icc-cricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "bcci": {"url": "https://www.bcci.tv/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "ecb": {"url": "https://www.ecb.co.uk/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "pcb": {"url": "https://www.pcb.com.pk/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "csa": {"url": "https://cricket.co.za/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "nzc": {"url": "https://www.nzc.nz/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "cwi": {"url": "https://www.windiescricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "bcb": {"url": "https://www.tigercricket.com.bd/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "slc": {"url": "https://srilankacricket.lk/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "acb": {"url": "https://cricket.af/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "cricket_ireland": {"url": "https://www.cricketireland.ie/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "kncb": {"url": "https://www.kncb.nl/en/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "cricket_hong_kong": {"url": "https://www.hkcricket.org/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "cricket_nepal": {"url": "https://cricketnepal.org.np/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "cricket_malaysia": {"url": "https://www.cricketmalaysia.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "cricket_namibia": {"url": "https://www.cricketnamibia.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "cricket_scotland": {"url": "https://www.cricketscotland.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "emirates_cricket": {"url": "https://www.emiratescricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "usa_cricket": {"url": "https://usacricket.org/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    "uganda_cricket": {"url": "https://www.ugandacricket.com/", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "first_party"},
-    # Free/open web statistics, news and broadcaster/channel sources (candidate adapters).
-    "cricmetric": {"url": "https://www.cricmetric.com/", "record_types": ["player_profile", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "public_statistics"},
-    "cricket_com": {"url": "https://www.cricket.com/", "record_types": ["match", "player_profile", "player_appearance", "squad", "playing_xi"], "integration": "candidate", "tier": "public_statistics"},
-    "wisden": {"url": "https://www.wisden.com/", "record_types": ["match", "player_profile", "squad"], "integration": "candidate", "tier": "cricket_media"},
-    "bbc_sport_cricket": {"url": "https://www.bbc.com/sport/cricket", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "cricket_media"},
-    "sky_sports_cricket": {"url": "https://www.skysports.com/cricket", "record_types": ["match", "squad", "playing_xi"], "integration": "candidate", "tier": "cricket_broadcaster"},
-    "icc_tv": {"url": "https://www.icc.tv/", "record_types": ["match", "video", "broadcast"], "integration": "candidate", "tier": "official_cricket_channel"},
-    "cricket_channel": {"url": "https://www.youtube.com/@Cricket", "record_types": ["video", "broadcast", "match"], "integration": "candidate", "tier": "cricket_channel"},
-    # Independent statistical archives and licensed data APIs.
-    "howstat": {"url": "https://www.howstat.com/Cricket/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "statistics_archive"},
-    "opencricket": {"url": "https://opencricketapi.com/", "record_types": ["player_profile", "match"], "integration": "active_optional", "tier": "free_api", "monthly_limit": 1000},
-    "cricket_database": {"url": "https://cricketdatabase.com/", "record_types": ["match", "player_profile", "venue_stats"], "integration": "candidate", "tier": "free_api", "daily_limit": 50, "full_scorecard_window_days": 30},
-    "cricinnings": {"url": "https://cricinnings.in/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_scorecard_provider", "limitations": "Public venue and scorecard pages are available; each record's format, gender, exact venue and coverage must be validated before use. No repository collector is active yet."},
-    "cricstats": {"url": "https://github.com/patilamay/cricstats", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_dataset", "lineage": "cricsheet_plus_wikipedia"},
-    "cricketwise": {"url": "https://cricketwise.org/data-sources/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "public_dataset", "lineage": "cricsheet_derived"},
-    "acs_online_records": {"url": "https://acscricket.com/?page_id=5580", "record_types": ["match", "player_appearance", "venue_stats"], "integration": "candidate", "tier": "free_public_records"},
-    "cricketarchive": {"url": "https://cricketarchive.com/", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "licensed_archive"},
-    "sportradar": {"url": "https://developer.sportradar.com/cricket/reference/cricket-overview", "record_types": ["match", "player_appearance", "player_profile", "venue_stats"], "integration": "candidate", "tier": "paid_api"},
-    "roanuz": {"url": "https://www.cricketapi.com/v5/graphql/docs", "record_types": ["match", "player_appearance", "player_profile", "squad", "playing_xi"], "integration": "candidate", "tier": "paid_api"},
-    "api_sports": {"url": "https://www.api-sports.io/documentation/cricket/v1", "record_types": ["match", "player_appearance", "player_profile"], "integration": "candidate", "tier": "paid_api"},
+    "opencricket": {"url": "https://opencricketapi.com/", "record_types": ["player_profile", "match"], "integration": "active_optional", "monthly_limit": 1000},
+    "pcb": {"url": "https://www.pcb.com.pk/", "record_types": ["match", "player_appearance"], "integration": "active"},
 }
-
 # One execution registry for providers that have working collectors in this repo.
 # Each adapter writes evidence into data/research.json; the hub normalizes it afterward.
 # Missing/failed providers are non-fatal: other adapters continue and readiness gates
