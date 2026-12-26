@@ -56,9 +56,6 @@ def eligible(row, target_date):
         return False
     if not isinstance(row.get("bowling"), dict) or not row["bowling"]:
         return False
-    result = str(row.get("result") or "").strip().casefold()
-    if result in BAD_RESULTS:
-        return False
     return True
 
 
