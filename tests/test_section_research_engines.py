@@ -209,7 +209,7 @@ class SectionResearchAuditTests(unittest.TestCase):
                      "finding": "Official profile reports two Big Bash matches played."},
                     {"source_name": "Cricsheet men's T20 archive",
                      "source_url": "https://cricsheet.org/downloads/all_json.zip",
-                     "finding": "Two appearance records independently corroborated."},
+                     "finding": "The archive corroborates the 16 Jan 2026 appearance; the second record is from Cricket Australia's official scorecard and the franchise profile reports two matches played."},
                 ],
             },
         }
