@@ -121,7 +121,7 @@ def scorecard_urls(target_date):
                 print(f"NZC archive season unavailable ({season}): {str(exc)[:120]}")
                 continue
             for href, _ in parser.links:
-                if "/Scorecards/" in href:
+                if "Scorecards/" in href:
                     urls.add(urljoin(url, href))
     return sorted(urls)
 
@@ -139,7 +139,9 @@ def parse_match_date(text):
 def build_name_index(players):
     exact = {}
     initials = {}
+    surnames = {}
     collisions = set()
+    surname_collisions = set()
     for player in players:
         name = str(player.get("name") or "").strip()
         key = norm(name)
@@ -150,6 +152,14 @@ def build_name_index(players):
         if key == "gusmckenzie":
             aliases.append("Angus McKenzie")
         for alias_name in aliases:
+            words = re.findall(r"[A-Za-z]+", str(alias_name).replace("’", "'"))
+            if len(words) >= 2:
+                surname_keys = {norm(words[-1]), norm(" ".join(words[1:]))}
+                for surname_key in surname_keys:
+                    if surname_key in surnames and surnames[surname_key] is not player:
+                        surname_collisions.add(surname_key)
+                    else:
+                        surnames[surname_key] = player
             initial, surname = initials_surname(alias_name)
             if initial and surname:
                 alias = initial + surname
@@ -158,21 +168,26 @@ def build_name_index(players):
                 else:
                     initials[alias] = player
     initials = {key: player for key, player in initials.items() if key not in collisions}
-    return {key: rows[0] for key, rows in exact.items() if len(rows) == 1}, initials
+    surnames = {key: player for key, player in surnames.items() if key not in surname_collisions}
+    return {key: rows[0] for key, rows in exact.items() if len(rows) == 1}, initials, surnames
 
 
-def resolve_player(raw, exact, initials):
+def resolve_player(raw, exact, initials, surnames=None):
     raw = re.sub(r"^[+*†‡]+", "", str(raw or "")).strip()
     key = norm(raw)
     if key in exact:
         return exact[key]
     initial, surname = initials_surname(raw)
     if initial and surname:
-        return initials.get(initial + surname)
+        match = initials.get(initial + surname)
+        if match is not None:
+            return match
+    if surnames and key in surnames:
+        return surnames[key]
     return None
 
 
-def parse_scorecard(url, target_date, exact, initials):
+def parse_scorecard(url, target_date, exact, initials, surnames=None):
     parser = ArchiveParser()
     parser.feed(fetch(url))
     rows = [cell for table in parser.tables for cell in table]
@@ -216,7 +231,7 @@ def parse_scorecard(url, target_date, exact, initials):
                 continue
         if current_section not in {"batting", "bowling"} or len(row) < 2:
             continue
-        player = resolve_player(head, exact, initials)
+        player = resolve_player(head, exact, initials, surnames)
         if player is None:
             continue
         name = str(player.get("name") or "")
@@ -283,7 +298,7 @@ def discover_player_match_urls(players):
     beyond Super Smash to every NZC-archived men's T20 appearance for the player.
     """
     profiles = {}
-    exact, initials = build_name_index(players)
+    exact, initials, surnames = build_name_index(players)
     with ThreadPoolExecutor(max_workers=12) as pool:
         futures = {pool.submit(fetch, f"{BASE}/Players/{letter}.html"): letter
                    for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}
@@ -297,7 +312,7 @@ def discover_player_match_urls(players):
             for href, label in parser.links:
                 if "statistics_lists" in href or not href.endswith(".html"):
                     continue
-                player = resolve_player(label, exact, initials)
+                player = resolve_player(label, exact, initials, surnames)
                 if player is None:
                     continue
                 url = urljoin(f"{BASE}/Players/{letter}.html", href)
@@ -332,7 +347,7 @@ def discover_player_match_urls(players):
                 match_entries = [(href, label) for href, label in match_parser.links
                                  if re.search(r"\b(?:v|vs)\b", label, re.I)]
                 total_appearances += len(match_entries)
-                scorecard_hrefs = [href for href, _ in match_entries if "/Scorecards/" in href]
+                scorecard_hrefs = [href for href, _ in match_entries if "Scorecards/" in href]
                 normalized = [urljoin(t20_url, href) for href in scorecard_hrefs]
                 match_urls.update(normalized[-20:])
             return player, profile_url, t20_urls, total_appearances, sorted(match_urls)
