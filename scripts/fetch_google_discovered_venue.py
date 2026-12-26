@@ -9,6 +9,7 @@ import json
 import html as html_lib
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -163,6 +164,23 @@ def clean_google_url(href, allowed_hosts=None):
     return href.split("#", 1)[0]
 
 
+def log_google_response(status, final_url, raw):
+    """Diagnostic only. Query strings are dropped because run logs are public."""
+    text = raw.decode("utf-8", "replace")
+    lowered = text.lower()
+    title = ""
+    start = lowered.find("<title")
+    if start != -1:
+        start = lowered.find(">", start) + 1
+        end = lowered.find("</title", start)
+        if start and end != -1:
+            words = " ".join(text[start:end].split())
+            title = "".join(ch for ch in words if ch.isprintable())[:200]
+    parts = urlparse(final_url)
+    print(f"[google-diagnostic] status={status} url={parts.scheme}://{parts.netloc}{parts.path} "
+          f"title={title!r} body_bytes={len(raw)}")
+
+
 def discover_source_url(query, venue_slug, allowed_hosts):
     url = "https://www.google.com/search?" + urllib.parse.urlencode({"q": query, "num": "10"})
     html = fetch(url)
@@ -171,6 +189,14 @@ def discover_source_url(query, venue_slug, allowed_hosts):
     # Combine parser anchors with raw href extraction to tolerate Google markup variants.
     hrefs = [href for href, _label in parser.links]
     hrefs.extend(re.findall(r"""href\s*=\s*["']([^"'<>\s]+)""", html, flags=re.I))
+    hosts = set()
+    for h in hrefs:
+        try:
+            hosts.add(urlparse(html_lib.unescape(h)).hostname or "(relative)")
+        except ValueError:
+            hosts.add("(malformed)")
+    hosts = sorted(hosts)
+    print(f"[google-diagnostic] link_hostnames={hosts}")
     seen = set()
     for href in hrefs:
         href = html_lib.unescape(href)
@@ -193,10 +219,21 @@ def fetch(url):
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "en-US,en;q=0.9",
     })
-    with urllib.request.urlopen(req, timeout=35) as response:
-        if response.status != 200:
-            raise RuntimeError("HTTP " + str(response.status) + " for " + url)
-        return response.read().decode("utf-8", "replace")
+    is_google = url.startswith("https://www.google.com/search?")
+    try:
+        with urllib.request.urlopen(req, timeout=35) as response:
+            if response.status != 200:
+                if is_google:
+                    log_google_response(response.status, response.geturl(), response.read())
+                raise RuntimeError("HTTP " + str(response.status) + " for " + url)
+            raw = response.read()
+            if is_google:
+                log_google_response(response.status, response.geturl(), raw)
+            return raw.decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        if is_google:
+            log_google_response(exc.code, exc.geturl(), exc.read())
+        raise
 
 
 def norm_header(value):
