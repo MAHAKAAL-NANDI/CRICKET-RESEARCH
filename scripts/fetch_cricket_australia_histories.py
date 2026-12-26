@@ -251,7 +251,7 @@ def history_coverage_satisfied(player):
         if row.get("source"): sources.append(row.get("source"))
         if (row.get("match_id") and any(str(src).startswith("https://") for src in sources)
                 and isinstance(row.get("batting"),dict) and row.get("batting")
-                and isinstance(row.get("bowling"),dict) and row.get("bowling)):
+                and isinstance(row.get("bowling"),dict) and row.get("bowling")):
             verified += 1
     return verified >= 10
 
