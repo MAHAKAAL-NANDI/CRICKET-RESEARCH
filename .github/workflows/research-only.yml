@@ -96,10 +96,12 @@ jobs:
           if ! python scripts/fetch_match_squads.py; then
             echo "::warning::Published squad collector failed; keeping the fixture squads."
           fi
-      - name: Poll official playing XI after toss (up to five minutes for Big Bash)
+      - name: Check official playing XI once during this research run
+        # The dedicated scheduled watcher owns the five-minute cadence. This
+        # research workflow may make one exact-fixture check, never a retry loop.
         id: xi_poll
         continue-on-error: true
-        run: python scripts/poll_official_xi.py --timeout-seconds 300 --interval-seconds 30
+        run: python scripts/poll_official_xi.py --timeout-seconds 0
       - name: Collect Cricsheet player, H2H, venue and same-ground research
         env:
           FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
