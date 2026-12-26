@@ -146,7 +146,7 @@ def _infer_provider(url):
         ("cricsheet.org", "cricsheet"), ("espncricinfo.com", "espncricinfo"),
         ("cricbuzz.com", "cricbuzz"), ("cricket.com.au", "cricket_australia"), ("bigbash.com.au", "bbl"), ("bplt20.com.bd", "bpl"), ("sa20.co.za", "sa20"),
         ("bigballsdata.com", "bigballsdata"), ("fenstats.in", "fenstats"),
-        ("tigzig.com", "tigzig"), ("google.com", "google_discovered"),
+        ("tigzig.com", "tigzig"), ("pavilion-cricket.com", "pavilion_t20_max"), ("google.com", "google_discovered"),
         ("icc-cricket.com", "icc"), ("bcci.tv", "bcci"), ("ecb.co.uk", "ecb"),
         ("pcb.com.pk", "pcb"), ("cricket.co.za", "csa"), ("nzc.nz", "nzc"),
         ("windiescricket.com", "cwi"), ("tigercricket.com.bd", "bcb"),
