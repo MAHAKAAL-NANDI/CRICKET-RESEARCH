@@ -132,6 +132,8 @@ jobs:
         env:
           FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Certify NZC short careers before supplemental player scans
+        run: python scripts/mark_nzc_archive_career_coverage.py
       - name: Collect both teams' last-five overall form
         run: |
           if ! python scripts/fetch_team_last_5_cricsheet.py; then
