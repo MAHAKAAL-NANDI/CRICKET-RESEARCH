@@ -178,7 +178,21 @@ def apply_filtered_rows(data, venue, fresh_records):
     same=data.get("same_ground_last_5") or {}
     target=data.get("target_match") or {}
     team_names=[target.get("team_1"), target.get("team_2")]
-    by_team=build_same_ground_by_team(sorted(merged_unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True), team_names)
+    # Preserve independently collected team-specific history when a provider's
+    # latest-ten venue window is narrower than the five appearances needed per team.
+    candidates=list(merged_unique.values())
+    prior_by_team=same.get("by_team") or {}
+    for prior_rows in prior_by_team.values():
+        candidates.extend(row for row in (prior_rows or [])
+                          if is_exact_ground_t20(row,venue,gender)
+                          and innings_within_t20_limit(row.get("score")))
+    candidate_unique={}
+    for item in candidates:
+        runs=innings_runs(item)
+        date=str(item.get("date") or "")
+        if date and runs is not None:
+            candidate_unique.setdefault((date,runs),item)
+    by_team=build_same_ground_by_team(sorted(candidate_unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True), team_names)
     same["by_team"]=by_team
     same.pop("matches", None)
     same["verified"]=len(team_names)==2 and all(len(by_team.get(name) or [])==5 for name in team_names)
