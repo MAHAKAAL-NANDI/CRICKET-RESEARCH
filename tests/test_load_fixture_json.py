@@ -74,6 +74,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         fixture.pop("squads")
         fixture.pop("squad_source")
         research=self.research()
+        research["google_squad_verification_status"]="complete"
         research["google_verified_squads"]={
             "Team A":[f"A{i}" for i in range(14)],
             "Team B":[f"B{i}" for i in range(14)],
