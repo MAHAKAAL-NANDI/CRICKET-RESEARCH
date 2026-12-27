@@ -253,6 +253,60 @@ def _revalidate_existing_canonical(existing_rows, provenance_records, identity, 
     return retained[:10]
 
 
+def _verified_primary_venue_rows(existing_rows, target):
+    """Keep independently sourced scorecards; Google discovery must never erase them."""
+    from scripts.fetch_fenstats_venue import is_exact_ground_t20, innings_within_t20_limit
+
+    target_date = str(target.get("date") or "")
+    target_venue = str(target.get("venue") or "")
+    retained = []
+    for row in existing_rows or []:
+        if not isinstance(row, dict) or row.get("google_discovered") is True:
+            continue
+        date_text = str(row.get("date") or "")
+        source = str(row.get("source_url") or row.get("source") or "")
+        if (not date_text or not target_date or date_text >= target_date
+                or not source.startswith("https://")
+                or not row.get("match_id")
+                or not all(row.get(key) for key in ("teams", "score", "result", "venue", "format", "gender"))):
+            continue
+        if str(row.get("format") or "").upper() not in QUALIFYING_FORMATS:
+            continue
+        if str(row.get("gender") or "").casefold() != "male":
+            continue
+        if EXCLUDED_RESULT.search(str(row.get("result") or "")):
+            continue
+        if not is_exact_ground_t20(row, target_venue, "male"):
+            continue
+        if not innings_within_t20_limit(row.get("score")):
+            continue
+        sides = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        if len(sides) != 2 or len(scores) != 2:
+            continue
+        if not all(re.match(r"^\\s*\\d+", part) for part in scores):
+            continue
+        retained.append(dict(row))
+    return retained
+
+
+def _merge_venue_rows(*groups):
+    """Deduplicate verified scorecards across providers without requiring Google IDs."""
+    merged = {}
+    for row in (item for group in groups for item in (group or [])):
+        if not isinstance(row, dict):
+            continue
+        date_text = str(row.get("date") or row.get("match_date") or "")
+        sides = tuple(sorted(" ".join(part.casefold().split()) for part in
+                             re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)))
+        totals = tuple(sorted(re.findall(r"^\\s*(\\d+)", part)[0] for part in
+                              re.split(r"\\s+vs\\s+", str(row.get("score") or ""), flags=re.I)
+                              if re.findall(r"^\\s*(\\d+)", part)))
+        if date_text and len(sides) == 2 and len(totals) == 2:
+            merged.setdefault((date_text, sides, totals), row)
+    return sorted(merged.values(), key=lambda row: str(row.get("date") or row.get("match_date") or ""), reverse=True)
+
+
 def _atomic_write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp_path = None
@@ -565,9 +619,12 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     prior_missing = research.get("google_scorecard_records_missing_identifiers") or []
     all_raw = _merge_by_match(prior_raw, imported_with_ids)
     all_missing = _append_unique_records(prior_missing, imported_missing_ids)
+    existing_venue_rows = research.get("venue_last_10_matches") or []
+    # Preserve primary-source scorecards after independent validation. Only
+    # Google-attributed rows require the Google provenance revalidation below.
+    primary_existing = _verified_primary_venue_rows(existing_venue_rows, target)
     canonical_existing = _revalidate_existing_canonical(
-        research.get("venue_last_10_matches") or [], prior_raw, identity,
-        str(target.get("date") or ""),
+        existing_venue_rows, prior_raw, identity, str(target.get("date") or ""),
     )
     new_venue_rows = [
         row for row in (collected.get("records") or [])
@@ -575,11 +632,8 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         and str(row.get("venue_id") or "") == identity["venue_id"]
         and str(row.get("venue_slug") or "") == identity["venue_slug"]
     ]
-    merged_venue = _merge_by_match(canonical_existing, new_venue_rows)
-    venue_rows = sorted(
-        merged_venue, key=lambda row: str(row.get("date") or row.get("match_date") or ""),
-        reverse=True,
-    )[:10]
+    merged_venue = _merge_venue_rows(primary_existing, canonical_existing, new_venue_rows)
+    venue_rows = merged_venue[:10]
     qualifying_records = collected.get("qualifying_records") or collected.get("records") or []
     matched_venue_keys = {_record_key(row) for row in qualifying_records if _record_key(row)}
     missing_venue_rows = len(accepted_keys - matched_venue_keys) + len(accepted_missing_id)
