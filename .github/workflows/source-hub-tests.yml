@@ -12,6 +12,8 @@ on:
       - "scripts/run_source_adapters.py"
       - "scripts/fetch_cricsheet_histories.py"
       - ".github/workflows/research-only.yml"
+      - ".github/workflows/build-report.yml"
+      - "tests/test_delivery_policy.py"
       - "tests/test_report_player_history_merge.py"
       - "tests/test_same_ground_coverage_merge.py"
       - "tests/test_source_hub.py"
@@ -52,3 +54,4 @@ jobs:
           python -m unittest tests/test_report_player_history_merge.py -v
           python -m unittest tests/test_same_ground_coverage_merge.py -v
           python -m unittest tests/test_report_player_selection.py -v
+          python -m unittest tests/test_delivery_policy.py -v
