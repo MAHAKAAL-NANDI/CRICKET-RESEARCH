@@ -10,6 +10,22 @@ SPEC.loader.exec_module(google_venue)
 
 
 class GoogleDiscoveredVenueTests(unittest.TestCase):
+    def test_http_200_zero_urls_and_ten_stale_rows_stays_blocked_for_telegram(self):
+        from importlib.util import spec_from_file_location
+        validator_path = Path(__file__).resolve().parents[1] / "scripts" / "validate_research_ready.py"
+        spec = spec_from_file_location("research_ready", validator_path)
+        validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validator)
+        stale_rows = [{"date": "2025-01-01"} for _ in range(10)]
+        status = google_venue.resolve_discovery_status([], [], "")
+        data = {"google_discovered_venue_status": status,
+                "google_discovered_venue_source_urls": [],
+                "venue_last_10_matches": stale_rows}
+        self.assertEqual(status, "empty_discovery")
+        readiness_ok, reason = validator.validate_google_venue_discovery(data)
+        self.assertFalse(readiness_ok)
+        self.assertIn("not success", reason)
+
     def test_empty_google_discovery_with_ten_existing_rows_fails_readiness(self):
         from importlib.util import spec_from_file_location
         validator_path = Path(__file__).resolve().parents[1] / "scripts" / "validate_research_ready.py"
