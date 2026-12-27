@@ -284,9 +284,16 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
                     "source": "https://cricsheet.org/downloads/all_json.zip",
                     "match_id": f"primary-{index}",
                 })
+            unverified_google_row = {
+                "date": "2026-12-11", "teams": "Side A vs Side B",
+                "score": "155/4 (20.0) vs 140/8 (20.0)",
+                "result": "Side A won by 15 runs", "venue": "ENGIE Stadium, Sydney",
+                "format": "T20", "gender": "male", "source": URL,
+                "source_url": URL, "match_id": "unverified-google-row",
+            }
             original = {
                 "target_match": TARGET,
-                "venue_last_10_matches": primary_rows,
+                "venue_last_10_matches": primary_rows + [unverified_google_row],
             }
             research.write_text(json.dumps(original))
             empty = {
