@@ -157,7 +157,7 @@ class GooglePlayerSearchParser(HTMLParser):
             parsed=urllib.parse.urlsplit(href)
             host=(parsed.hostname or "").casefold()
             match=re.search(r"/ci/engine/player/(\d+)",parsed.path)
-            if host in {"stats.espncricinfo.com","www.espncricinfo.com"} and match:
+            if parsed.scheme=="https" and host in {"stats.espncricinfo.com","www.espncricinfo.com"} and match:
                 self.current={"id":match.group(1),"name":[]}
     def handle_data(self,data):
         if self.current is not None: self.current["name"].append(data)
