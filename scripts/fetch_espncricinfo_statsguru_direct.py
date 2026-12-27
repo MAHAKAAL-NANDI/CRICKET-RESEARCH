@@ -285,12 +285,42 @@ def main():
                     prior.setdefault("batting",{}); prior.setdefault("bowling",{})
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
-                player["recent_matches"]=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
-                if rows:
-                    player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + Cricsheet"
+                ordered=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
+                # Statsguru batting and bowling tables are separate. A player may
+                # appear in one table but not the other; retain the appearance and
+                # mark the absent discipline explicitly rather than leaving an
+                # empty dict that downstream coverage checks cannot interpret.
+                for record in ordered:
+                    record.setdefault("gender","male")
+                    record.setdefault("format","T20")
+                    if not isinstance(record.get("batting"),dict) or not record.get("batting"):
+                        record["batting"]={"status":"did_not_bat"}
+                    if not isinstance(record.get("bowling"),dict) or not record.get("bowling"):
+                        record["bowling"]={"status":"did_not_bowl"}
+                    record.setdefault("sources",[])
+                    if record.get("source") and record["source"] not in record["sources"]:
+                        record["sources"].append(record["source"])
+                player["recent_matches"]=ordered
+                verified=[r for r in ordered if r.get("match_id")
+                          and isinstance(r.get("batting"),dict) and r["batting"]
+                          and isinstance(r.get("bowling"),dict) and r["bowling"]
+                          and any(str(u).startswith("https://") for u in
+                                  (list(r.get("sources") or [])+[r.get("source")]))]
                 player["history_required_records"]=10
+                player["history_verified_records"]=len(verified)
+                player["history_status"]=("complete_last_10" if len(verified)==10 else
+                                          "partial_verified_history" if verified else
+                                          "no_verified_records_in_checked_sources")
+                player["history_checked_at"]=datetime.now(timezone.utc).isoformat()
+                checked_sources=list(player.get("history_sources_checked") or [])
+                label="ESPNcricinfo Statsguru direct T20 innings logs"
+                if label not in checked_sources:
+                    checked_sources.append(label)
+                player["history_sources_checked"]=checked_sources
+                player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + existing verified sources"
+                player["history_coverage_note"]=f"{len(verified)}/10 sourced T20 records after ESPNcricinfo supplementation."
                 successes+=1
-                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)}/10 T20 innings records.")
+                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)} rows; retained {len(verified)}/10 verified T20 records.")
             except Exception as exc:
                 player_name=str(player.get("name") or "")
                 failures[player_name]=str(exc)
