@@ -281,7 +281,7 @@ def _verified_primary_venue_rows(existing_rows, target):
         if not innings_within_t20_limit(row.get("score")):
             continue
         sides = re.split(r"\s+vs\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
-        scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
         if len(sides) != 2 or len(scores) != 2:
             continue
         if not all(re.match(r"^\s*\d+", part) for part in scores):
@@ -298,10 +298,10 @@ def _merge_venue_rows(*groups):
             continue
         date_text = str(row.get("date") or row.get("match_date") or "")
         sides = tuple(sorted(" ".join(part.casefold().split()) for part in
-                             re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)))
+                             re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)))
         totals = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in
-                              re.split(r"\\s+vs\\s+", str(row.get("score") or ""), flags=re.I)
-                              if re.findall(r"^\\s*(\\d+)", part)))
+                              re.split(r"\s+vs\s+", str(row.get("score") or ""), flags=re.I)
+                              if re.findall(r"^\s*(\d+)", part)))
         if date_text and len(sides) == 2 and len(totals) == 2:
             merged.setdefault((date_text, sides, totals), row)
     return sorted(merged.values(), key=lambda row: str(row.get("date") or row.get("match_date") or ""), reverse=True)
