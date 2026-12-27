@@ -22,6 +22,24 @@ def squad_html():
     return "".join(parts)
 
 
+def cricbuzz_two_column_html():
+    parts = [
+        "<html><head><title>Brisbane Heat vs Adelaide Strikers, 15th Match, Big Bash League 2026-27 - Squads</title></head><body>",
+        "<div><span>Series:</span> Big Bash League 2026-27</div>",
+        "<div><span>Venue:</span> The Gabba, Brisbane</div>",
+        '<img alt="brisbane-heat"><img alt="adelaide-strikers">',
+        "<h1>BRH</h1><h1>ADS</h1><h1>Squad</h1><div class='w-full flex'>",
+        "<div class='w-1/2'>",
+    ]
+    for i in range(14):
+        parts.append(f'<a href="https://www.cricbuzz.com/profiles/{i}/player-a-{i}">Alpha Player {i}</a>')
+    parts.append("</div><div class='w-1/2'>")
+    for i in range(14):
+        parts.append(f'<a href="https://www.cricbuzz.com/profiles/{i+20}/player-b-{i}">Beta Player {i}</a>')
+    parts.append("</div></div></body></html>")
+    return "".join(parts)
+
+
 class FakeHeaders(dict):
     def get_content_charset(self):
         return "utf-8"
@@ -71,6 +89,32 @@ class GoogleSquadSourceTests(unittest.TestCase):
         self.assertEqual(result["players"][0], "Alpha Player 0")
         self.assertEqual(result["status"], "verified_published_squad")
         self.assertEqual(result["fixture_match"], "both teams, exact date and venue matched; competition corroborated")
+
+    def test_parses_real_cricbuzz_two_column_rosters_using_team_logo_alts_and_match_id(self):
+        html = cricbuzz_two_column_html()
+        target = {
+            **self.target,
+            "team_1": "Brisbane Heat",
+            "team_2": "Adelaide Strikers",
+            "venue": "The Gabba, Brisbane, Australia",
+            "competition": "Big Bash League 2026-27",
+            "cricbuzz_match_id": "167537",
+        }
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(html)):
+            first = verify_candidate({
+                "team": "Brisbane Heat",
+                "url": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match",
+            }, target)
+            second = verify_candidate({
+                "team": "Adelaide Strikers",
+                "url": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match",
+            }, target)
+        self.assertEqual(len(first["players"]), 14)
+        self.assertEqual(len(second["players"]), 14)
+        self.assertEqual(first["players"][0], "Alpha Player 0")
+        self.assertEqual(second["players"][0], "Beta Player 0")
+        self.assertIn("provider match ID", first["fixture_match"])
 
     def test_rejects_wrong_fixture_date_even_when_both_teams_match(self):
         wrong = squad_html().replace("28 December 2026", "27 December 2026")
