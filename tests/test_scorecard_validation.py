@@ -101,10 +101,19 @@ class ScorecardPipelineTests(unittest.TestCase):
                     fetched_at TEXT NOT NULL, http_status INTEGER NOT NULL,
                     content_type TEXT NOT NULL, body TEXT NOT NULL
                 )""")
+                db.execute(
+                    "INSERT INTO fetched_pages VALUES (?, ?, ?, ?, ?, ?)",
+                    ("legacy-key", "https://espncricinfo.com/scorecard/old",
+                     "2025-01-01T00:00:00+00:00", 200, "text/html", "old body"),
+                )
             ScorecardCache(path)
             with sqlite3.connect(path) as db:
                 columns = {row[1] for row in db.execute("PRAGMA table_info(fetched_pages)")}
+                legacy_rows = db.execute(
+                    "SELECT COUNT(*) FROM fetched_pages WHERE cache_key='legacy-key'"
+                ).fetchone()[0]
             self.assertTrue({"cache_tier", "match_status", "expires_at"}.issubset(columns))
+            self.assertEqual(legacy_rows, 0)
 
     def test_query_templates_cover_venue_players_and_h2h(self):
         queries = discovery_queries("Eden Park", 2026, ["Player One"], "Side A", "Side B")
