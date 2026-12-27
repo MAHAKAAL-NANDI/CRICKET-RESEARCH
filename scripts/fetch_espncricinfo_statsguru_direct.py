@@ -191,7 +191,11 @@ def resolve_player_id_google(name):
 
 def resolve_player_id(name):
     """Resolve ESPN ID from metadata, direct Statsguru search, then Google as final discovery fallback."""
-    meta_id=find_id_in_meta(name,load_player_meta_rows())
+    try:
+        meta_id=find_id_in_meta(name,load_player_meta_rows())
+    except Exception as exc:
+        meta_id=None
+        print("ESPN public player metadata unavailable; continuing to direct lookup: "+str(exc),file=sys.stderr)
     if meta_id:
         print("Resolved ESPNcricinfo ID from public metadata registry: "+str(name)+" -> "+meta_id)
         return meta_id
