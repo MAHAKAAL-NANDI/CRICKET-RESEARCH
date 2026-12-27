@@ -2,6 +2,7 @@ import copy
 import json
 import tempfile
 import unittest
+import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -56,9 +57,8 @@ class GoogleITHandoffManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(manifest, "RESEARCH", path):
-                self.assertEqual(manifest.main_for_test() if hasattr(manifest, "main_for_test") else 0, 0)
-                manifest.verify(json.loads(path.read_text(encoding="utf-8")))
+            with patch.object(manifest, "RESEARCH", path), patch.object(sys, "argv", ["google_it_handoff_manifest.py", "--verify"]):
+                self.assertEqual(manifest.main(), 0)
 
 
 if __name__ == "__main__":
