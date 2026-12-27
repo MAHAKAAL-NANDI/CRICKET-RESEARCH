@@ -168,5 +168,31 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         self.assertEqual(rows_before_2024[0]["date"], "2023-01-07")
 
 
+    def test_google_is_skipped_only_for_ten_verified_primary_scorecards(self):
+        rows = []
+        for index in range(10):
+            rows.append({
+                "date": f"2026-01-{index + 1:02d}",
+                "teams": f"Team {index} vs Opponent {index}",
+                "score": "150/5 vs 140/8",
+                "result": f"Team {index} won by 10 runs",
+                "venue": "Sydney Cricket Ground",
+                "format": "T20",
+                "gender": "male",
+                "source": "https://scores.example/results",
+                "source_url": "https://scores.example/scorecard",
+                "match_id": f"primary-{index}",
+                "validation_status": "verified",
+                "scorecard_verified": True,
+            })
+        self.assertTrue(google_venue.primary_venue_sample_complete(
+            rows, "Sydney Cricket Ground", "2026-12-31"
+        ))
+        rows[0]["validation_status"] = "aggregate_summary_not_scorecard_reconciled"
+        self.assertFalse(google_venue.primary_venue_sample_complete(
+            rows, "Sydney Cricket Ground", "2026-12-31"
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()
