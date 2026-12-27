@@ -15,11 +15,11 @@ class GooglePlayerDiscoveryTests(unittest.TestCase):
         self.assertEqual(parser.anchors, [])
 
     def test_metadata_and_direct_lookup_failures_fall_through_to_google(self):
-        with patch("scripts.fetch_espncricinfo_statsguru_direct.load_player_meta_rows",
+        with patch("scripts.google_it.fetch_espncricinfo_statsguru_direct.load_player_meta_rows",
                    side_effect=RuntimeError("metadata offline")), \
-             patch("scripts.fetch_espncricinfo_statsguru_direct.fetch",
+             patch("scripts.google_it.fetch_espncricinfo_statsguru_direct.fetch",
                    side_effect=RuntimeError("direct Statsguru unavailable")), \
-             patch("scripts.fetch_espncricinfo_statsguru_direct.resolve_player_id_google",
+             patch("scripts.google_it.fetch_espncricinfo_statsguru_direct.resolve_player_id_google",
                    return_value="12345") as google:
             self.assertEqual(resolve_player_id("Shreyas Iyer"), "12345")
             google.assert_called_once_with("Shreyas Iyer")
