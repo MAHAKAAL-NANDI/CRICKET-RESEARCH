@@ -7,6 +7,8 @@ on:
       - "scripts/build_report.py"
       - "scripts/verify_official_board_xi.py"
       - "scripts/render_template_image.py"
+      - "scripts/fixture_time.py"
+      - "tests/test_fixture_time.py"
       - "scripts/report_player_selection.py"
       - "tests/test_report_player_selection.py"
       - "scripts/run_source_adapters.py"
