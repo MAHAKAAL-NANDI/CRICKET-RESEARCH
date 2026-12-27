@@ -119,6 +119,12 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
                 try:
                     result = run_bridge(section=section, search_round=search_round)
                     print(f"Google section {section}: {result}", flush=True)
+                    if section in {"venue", "ground_metrics"}:
+                        try:
+                            from scripts.fetch_google_discovered_venue import main as google_venue_main
+                            google_venue_main()
+                        except Exception as exc:
+                            print(f"Additional Google venue discovery failed; next round will retry: {exc}", flush=True)
                 except Exception as exc:
                     print(f"Google section {section} search failed; next round will retry: {exc}", flush=True)
             elif section == "player_histories":
