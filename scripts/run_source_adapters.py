@@ -31,6 +31,10 @@ PROVIDER_PRIORITY = {
     "pcb": 8, "pavilion_t20_max": 9, "espncricinfo": 10,
 }
 
+# Reserve the final Google gap-fill window so a slow primary source cannot
+# consume the entire collection budget before discovery gets its turn.
+GOOGLE_GAP_FILL_RESERVE_SECONDS = PROVIDER_TIMEOUT_CAPS["google_discovered"]
+
 
 def run_adapters():
     failures = []
@@ -41,12 +45,16 @@ def run_adapters():
     )
     for _, adapter in adapters:
         remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            failures.append((adapter["provider"], adapter["command"], "collection budget exhausted; skipped"))
-            print("Collection time budget exhausted; skipping remaining providers.", flush=True)
-            continue
         provider = adapter["provider"]
         command = adapter["command"]
+        if provider != "google_discovered" and remaining <= GOOGLE_GAP_FILL_RESERVE_SECONDS:
+            failures.append((provider, command, "reserved final collection window for Google gap-fill"))
+            print("Reserving the final collection window for Google gap-fill; skipping remaining primary adapters.", flush=True)
+            continue
+        if remaining <= 0:
+            failures.append((provider, command, "collection budget exhausted; skipped"))
+            print("Collection time budget exhausted; skipping remaining providers.", flush=True)
+            continue
         env = os.environ.copy()
         env.update(adapter.get("env") or {})
         # Preserve the workflow's force-refresh switch while translating each
@@ -65,7 +73,8 @@ def run_adapters():
             timeout = min(
                 int(adapter.get("timeout", 90)),
                 PROVIDER_TIMEOUT_CAPS.get(provider, 60),
-                max(1, int(remaining)),
+                max(1, int(remaining if provider == "google_discovered"
+                              else remaining - GOOGLE_GAP_FILL_RESERVE_SECONDS)),
             )
             print(f"Provider time limit: {timeout}s; collection budget remaining: {int(remaining)}s.", flush=True)
             result = subprocess.run(
