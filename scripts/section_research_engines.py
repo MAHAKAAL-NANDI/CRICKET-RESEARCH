@@ -13,8 +13,10 @@ from pathlib import Path
 
 try:
     from team_names import normalize_team_name as _team_norm
+    from venue_names import canonical_ground
 except ModuleNotFoundError:
     from scripts.team_names import normalize_team_name as _team_norm
+    from scripts.venue_names import canonical_ground
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB_PATH = ROOT / "output" / "source_hub.json"
@@ -38,17 +40,8 @@ def _norm(value):
     return " ".join(str(value or "").casefold().split())
 
 def _venue_key(value):
-    """Canonicalize venue labels while ignoring appended city/country metadata."""
-    raw = _norm(value)
-    if not raw:
-        return ""
-    first_segment = raw.split(",", 1)[0].strip()
-    compact = re.sub(r"[^a-z0-9]+", " ", first_segment).strip()
-    aliases = {
-        "engie stadium": "sydney showground stadium",
-        "sydney showground stadium": "sydney showground stadium",
-    }
-    return aliases.get(compact, compact)
+    """Use the repository-wide canonical ground aliases for every section."""
+    return canonical_ground(value)
 
 def _same_venue(left, right):
     left_key, right_key = _venue_key(left), _venue_key(right)
