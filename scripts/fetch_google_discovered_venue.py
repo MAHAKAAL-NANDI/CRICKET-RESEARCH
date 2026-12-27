@@ -235,6 +235,10 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
             "format": match_format, "gender": "male", "competition": "Men's Twenty20 Internationals",
             "venue": venue, "source": results_url, "source_url": totals_url,
             "match_id": ("cricinfo" if "cricinfo.com" in results_url else "primecaptain") + ":" + date + ":" + team1 + ":" + team2,
+            "record_type": "aggregate_venue_summary",
+            "source_tier": "venue_aggregate_only",
+            "validation_status": "aggregate_summary_not_scorecard_reconciled",
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
         })
     return output
 
@@ -305,7 +309,7 @@ def main():
     venue, target_date = str(match.get("venue") or ""), str(match.get("date") or "")
     slug = venue_slug(venue)
     if not venue or not target_date or not slug:
-        raise SystemExit("Google-discovered venue source: target venue/date missing.")
+        raise SystemExit("Google-discovered aggregate venue source: target venue/date missing.")
 
     fresh = []
     failures = []
@@ -330,7 +334,7 @@ def main():
                 )
             rows = collect_rows(results_url, totals_url, venue, target_date, match_format)
             fresh.extend(rows)
-            print(f"PrimeCaptain {match_format}: collected {len(rows)} verified exact-ground scorecards.")
+            print(f"PrimeCaptain {match_format}: collected {len(rows)} exact-ground aggregate venue summaries (not batter/bowler-reconciled scorecards).")
         except Exception as exc:
             failures.append(f"{match_format}: {exc}")
             print(f"PrimeCaptain {match_format} venue source unavailable: {exc}", file=sys.stderr)
@@ -386,7 +390,7 @@ def main():
         str(row.get("source_url") or "") for row in fresh if row.get("source_url")
     })
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Verified men's T20-family exact-ground sample: {len(ordered)}/10.")
+    print(f"Eligible men's T20-family exact-ground venue summaries: {len(ordered)}/10 (aggregate source tier).")
     if failures:
         print("Venue source warnings: " + "; ".join(failures), file=sys.stderr)
     if len(ordered) < 10:
