@@ -1,0 +1,139 @@
+import unittest
+from unittest.mock import patch
+
+from scripts.google_it_squad_source import (
+    SquadPageParser, apply_verified_squads, fixture_page_matches,
+    verify_candidate, verify_google_squad_candidates,
+)
+
+
+def squad_html():
+    parts = [
+        "<html><head><title>Team A vs Team B T20 League - 28 December 2026</title></head><body>",
+        "<h1>Team A vs Team B</h1><p>T20 League 28 December 2026</p>",
+        "<h3>Team A</h3>",
+    ]
+    for i in range(11):
+        parts.append(f'<a href="/profiles/{i}/player-a-{i}">Alpha Player {i}</a>')
+    parts.append("<h3>Team B</h3>")
+    for i in range(11):
+        parts.append(f'<a href="/profiles/{i+20}/player-b-{i}">Beta Player {i}</a>')
+    parts.append("</body></html>")
+    return "".join(parts)
+
+
+class FakeHeaders(dict):
+    def get_content_charset(self):
+        return "utf-8"
+
+
+class FakeResponse:
+    status = 200
+    headers = FakeHeaders({"Content-Type": "text/html; charset=utf-8"})
+
+    def __init__(self, body, final_url="https://www.cricbuzz.com/cricket-match-squads/123"):
+        self.body = body.encode("utf-8")
+        self.final_url = final_url
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def geturl(self):
+        return self.final_url
+
+    def read(self, size=-1):
+        return self.body[:size]
+
+
+class GoogleSquadSourceTests(unittest.TestCase):
+    def setUp(self):
+        self.target = {
+            "team_1": "Team A", "team_2": "Team B",
+            "date": "2026-12-28", "competition": "T20 League",
+            "format": "T20", "gender": "male",
+        }
+
+    def test_extracts_only_team_labelled_profile_links_after_fixture_match(self):
+        html = squad_html()
+        parser = SquadPageParser()
+        parser.feed(html)
+        self.assertEqual(len(parser.profile_rows), 22)
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(html)):
+            result = verify_candidate({
+                "team": "Team A",
+                "url": "https://www.cricbuzz.com/cricket-match-squads/123",
+            }, self.target)
+        self.assertEqual(len(result["players"]), 11)
+        self.assertEqual(result["players"][0], "Alpha Player 0")
+        self.assertEqual(result["status"], "verified_published_squad")
+        self.assertEqual(result["fixture_match"], "both teams and exact date matched; competition corroborated")
+
+    def test_rejects_wrong_fixture_date_even_when_both_teams_match(self):
+        wrong = squad_html().replace("28 December 2026", "27 December 2026")
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(wrong)):
+            with self.assertRaisesRegex(ValueError, "exact fixture date"):
+                verify_candidate({
+                    "team": "Team A",
+                    "url": "https://www.cricbuzz.com/cricket-match-squads/123",
+                }, self.target)
+
+    def test_rejects_redirect_outside_approved_cricket_domains(self):
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(squad_html(), "https://example.com/redirect")):
+            with self.assertRaisesRegex(ValueError, "redirected outside"):
+                verify_candidate({
+                    "team": "Team A",
+                    "url": "https://www.cricbuzz.com/cricket-match-squads/123",
+                }, self.target)
+
+    def test_rejects_roster_without_team_heading_attribution(self):
+        html = squad_html().replace("<h3>Team A</h3>", "<h3>Players</h3>")
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(html)):
+            with self.assertRaisesRegex(ValueError, "found 0/11-30"):
+                verify_candidate({
+                    "team": "Team A",
+                    "url": "https://www.cricbuzz.com/cricket-match-squads/123",
+                }, self.target)
+
+    def test_two_verified_squads_are_bound_to_fixture_and_preserve_evidence(self):
+        verified = {}
+        for team, prefix in (("Team A", "Alpha"), ("Team B", "Beta")):
+            verified[team] = {
+                "team": team, "players": [f"{prefix} Player {i}" for i in range(11)],
+                "source_url": f"https://www.cricbuzz.com/cricket-match-squads/{team[-1]}",
+                "retrieved_at": "2026-12-28T00:00:00+00:00",
+                "content_sha256": "a" * 64, "status": "verified_published_squad",
+            }
+        data = {"target_match": self.target}
+        result = apply_verified_squads(data, verified)
+        self.assertEqual(result["google_squad_verification_status"], "complete")
+        self.assertEqual(len(result["google_verified_squads"]["Team A"]), 11)
+        self.assertEqual(result["google_verified_squad_sources"]["Team B"]["content_sha256"], "a" * 64)
+
+    def test_google_candidates_are_fetched_and_rejected_or_verified_not_trusted_as_snippets(self):
+        html = squad_html()
+        data = {
+            "target_match": self.target,
+            "google_squad_source_candidates": [
+                {"team": "Team A", "url": "https://www.cricbuzz.com/cricket-match-squads/123"},
+                {"team": "Team B", "url": "https://www.cricbuzz.com/cricket-match-squads/123"},
+            ],
+        }
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(html)):
+            result = verify_google_squad_candidates(data)
+        self.assertEqual(result["google_squad_verification_status"], "complete")
+        self.assertTrue(all(item["status"] == "verified_published_squad"
+                            for item in result["google_squad_source_candidates"]))
+        self.assertTrue(all(item["verification"]["content_sha256"]
+                            for item in result["google_squad_source_candidates"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
