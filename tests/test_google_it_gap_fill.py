@@ -29,7 +29,7 @@ class GoogleITSquadDiscoveryTests(unittest.TestCase):
             }
         }
         html = '<html><a href="https://example.com/fake-squad">Fake roster</a></html>'
-        with patch("scripts.google_it_bridge._google_search_html", return_value=html):
+        with patch("scripts.google_it_gap_fill._google_search_html", return_value=html):
             result = discover_squad_source_candidates(data, 0)
         self.assertEqual(result["google_squad_source_candidates"], [])
 
