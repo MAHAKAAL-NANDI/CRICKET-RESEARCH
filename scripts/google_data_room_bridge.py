@@ -373,7 +373,17 @@ def _team_form_row(row: dict, team: str) -> dict | None:
         result = "Tied"
     elif "won" in result_lower:
         winner = result_lower.split(" won", 1)[0].strip()
-        result = "Won" if winner == wanted else "Lost"
+        other = normalized[other_index]
+        if winner == wanted:
+            result = "Won"
+        elif winner == other:
+            result = "Lost"
+        else:
+            own_runs = re.match(r"\s*(\d+)", scores[own_index])
+            opponent_runs = re.match(r"\s*(\d+)", scores[other_index])
+            if not own_runs or not opponent_runs or own_runs.group(1) == opponent_runs.group(1):
+                return None
+            result = "Won" if int(own_runs.group(1)) > int(opponent_runs.group(1)) else "Lost"
     else:
         return None
     return {
