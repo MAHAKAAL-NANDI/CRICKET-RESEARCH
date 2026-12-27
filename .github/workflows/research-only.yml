@@ -178,14 +178,9 @@ jobs:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
         run: python scripts/fetch_bigballsdata_histories.py
-      - name: Google discovery for exact-ground scorecard gaps
-        continue-on-error: true
-        timeout-minutes: 20
-        run: python scripts/fetch_google_discovered_venue.py
-      - name: Google discovery for H2H, team-form and venue scorecard gaps
-        continue-on-error: true
-        timeout-minutes: 20
-        run: python scripts/google_it_bridge.py
+      - name: Continue independent Google gap-fill until all sections are complete
+        timeout-minutes: 350
+        run: python scripts/google_it_gap_fill.py
       - name: Calculate and require venue sample metrics before report validation
         run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements
