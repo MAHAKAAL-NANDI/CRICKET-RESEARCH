@@ -17,17 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Bound the total collection window so slow public endpoints cannot hold the
 # report pipeline for the sum of every provider's maximum timeout.
-TOTAL_BUDGET_SECONDS = 15 * 60
+TOTAL_BUDGET_SECONDS = 45 * 60
 PROVIDER_TIMEOUT_CAPS = {
-    "cricsheet": 180, "cricbuzz": 90, "opencricket": 90,
-    "cricket_australia": 90, "bigballsdata": 90, "fenstats": 90,
-    "google_discovered": 90, "official_league_sources": 90,
-    "pcb": 60, "pavilion_t20_max": 60, "espncricinfo": 60,
+    "cricsheet": 180, "cricbuzz": 120, "opencricket": 240,
+    "cricket_australia": 120, "bigballsdata": 180, "fenstats": 120,
+    "google_discovered": 180, "official_league_sources": 120,
+    "pcb": 120, "pavilion_t20_max": 120, "espncricinfo": 480,
 }
 PROVIDER_PRIORITY = {
     "cricsheet": 0, "cricbuzz": 1, "opencricket": 2,
     "cricket_australia": 3, "bigballsdata": 4, "fenstats": 5,
-    "google_discovered": 6, "official_league_sources": 7,
+    "google_discovered": 99, "official_league_sources": 7,
     "pcb": 8, "pavilion_t20_max": 9, "espncricinfo": 10,
 }
 
