@@ -6,6 +6,7 @@ import re
 from datetime import date
 
 from scripts.scorecard_validation import canonicalize_url
+from scripts.fetch_google_discovered_venue import resolve_discovery_status
 from scripts.validate_research_ready import derive_ground_stats
 
 QUALIFYING_FORMATS = {"T20", "T20I", "IT20"}
@@ -59,8 +60,19 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
 
     discovered = {_canonical_https(url) for url in google_discovered_source_urls or []}
     discovered.discard("")
-    if not discovered:
+    validated_discovery_rows = [
+        row for row in (records or [])
+        if isinstance(row, dict)
+        and _canonical_https(row.get("source_url")) in discovered
+        and row.get("validation_status") in {"verified", "dls_verified", "excluded_no_result"}
+    ]
+    discovery_status = resolve_discovery_status(
+        sorted(discovered), validated_discovery_rows
+    )
+    if discovery_status == "empty_discovery":
         return {"status": "empty_discovery", "records": [], "ground_stats": None}
+    if discovery_status == "blocked_or_challenge":
+        return {"status": "blocked_or_challenge", "records": [], "ground_stats": None}
 
     qualifying = {}
     for record in records or []:
@@ -99,7 +111,7 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
     if len(ordered) < 10:
         return {"status": "incomplete_sample", "records": ordered,
                 "ground_stats": None, "qualifying_count": len(ordered),
-                "required_count": 10}
+                "required_count": 10, "discovery_status": discovery_status}
 
     selected = ordered[:10]
     metrics, reason = derive_ground_stats(selected)
@@ -110,4 +122,4 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
     return {"status": "verified", "records": selected,
             "ground_stats": metrics, "qualifying_count": len(ordered),
             "required_count": 10, "venue_id": str(venue_id),
-            "venue_slug": str(venue_slug)}
+            "venue_slug": str(venue_slug), "discovery_status": discovery_status}
