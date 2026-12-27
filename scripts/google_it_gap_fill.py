@@ -149,6 +149,7 @@ def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
                         seen.add(candidate_key)
                         candidates.append({
                             "team": team, "url": href, "query": query,
+                            "fixture_key": "|".join([teams[0], teams[1], str(target.get("date") or ""), str(target.get("venue") or "")]),
                             "discovered_at": datetime.now(timezone.utc).isoformat(),
                             "status": "candidate_not_verified",
                         })
