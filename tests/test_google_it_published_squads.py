@@ -6,8 +6,14 @@ from pathlib import Path
 from scripts.google_it.published_squad_collector import collect_published_squads
 
 
+PLAYER_WORDS = (
+    "One", "Two", "Three", "Four", "Five", "Six",
+    "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+)
+
+
 def roster_html(team, suffix):
-    names = [f"{suffix} Player {index}" for index in range(1, 13)]
+    names = [f"{suffix} Player {word}" for word in PLAYER_WORDS]
     items = "".join(f"<li>{name}</li>" for name in names)
     return f"<html><h1>{team} full squad announcement</h1><ul>{items}</ul></html>"
 
@@ -29,7 +35,7 @@ class GoogleItSquadHistoryBridgeTests(unittest.TestCase):
                 "teams": [{
                     "name": "Team Alpha",
                     "players": [{
-                        "name": "Alpha Player 1",
+                        "name": "Alpha Player One",
                         "recent_matches": [{"date": "2026-12-01", "source": "https://source.example"}],
                     }],
                 }],
@@ -46,7 +52,7 @@ class GoogleItSquadHistoryBridgeTests(unittest.TestCase):
             stored = json.loads(research.read_text(encoding="utf-8"))
             alpha = next(team for team in stored["teams"] if team["name"] == "Team Alpha")
             beta = next(team for team in stored["teams"] if team["name"] == "Team Beta")
-            alpha_player = next(player for player in alpha["players"] if player["name"] == "Alpha Player 1")
+            alpha_player = next(player for player in alpha["players"] if player["name"] == "Alpha Player One")
             self.assertEqual(alpha_player["recent_matches"][0]["date"], "2026-12-01")
             self.assertEqual(len(alpha["players"]), 12)
             self.assertEqual(len(beta["players"]), 12)
