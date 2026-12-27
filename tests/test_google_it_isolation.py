@@ -15,6 +15,7 @@ COPIED_MODULES = (
     "venue_metrics.py",
     "venue_names.py",
     "readiness.py",
+    "venue_filters.py",
     "run_google_it.py",
 )
 
@@ -50,7 +51,7 @@ class GoogleItIsolationTests(unittest.TestCase):
         self.assertIn('data/google_it/fixture.json', bridge)
         self.assertIn('data/google_it/research.json', bridge)
         self.assertIn('data/google_it/scorecard-cache.sqlite', bridge)
-        self.assertIn('data" / "google_it" / "research.json', player)
+        self.assertIn('"data"/"google_it"/"research.json"', player)
         self.assertIn('data" / "google_it"', runner)
         readiness = (PACKAGE / "readiness.py").read_text(encoding="utf-8")
         self.assertNotIn("data/research.json", readiness)
