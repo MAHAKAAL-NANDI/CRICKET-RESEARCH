@@ -77,9 +77,21 @@ def main():
     checked = datetime.now(timezone.utc).isoformat()
     output = []
     for team in expected:
-        # GOOGLE IT always researches the entire published squad. Official XI
-        # evidence is stored separately and must never shrink the research roster.
-        selected = [str(name).strip() for name in squads[team] if str(name).strip()]
+        # GOOGLE IT is the men's T20-family first setup: preserve every published
+        # squad member even when XI evidence is present. Other formats retain the
+        # legacy XI selection behavior used by their independent report workflows.
+        target_format = str(target.get("format") or "T20").upper()
+        target_gender = str(target.get("gender") or "").casefold()
+        labels = " ".join(str(target.get(k) or "") for k in ("team_1", "team_2", "competition")).casefold()
+        if not target_gender:
+            target_gender = "female" if any(token in labels for token in ("women", "woman", "female")) else "male"
+        full_squad_research = target_format in {"T20", "T20I", "IT20"} and target_gender == "male"
+        if xi_confirmed and not full_squad_research:
+            selected = [str(name).strip() for name in (xi_teams.get(team) or [])]
+            if len(selected) != 11 or len({norm(name) for name in selected}) != 11:
+                raise SystemExit(f"Fixture squad loader: confirmed XI for {team} is malformed.")
+        else:
+            selected = [str(name).strip() for name in squads[team] if str(name).strip()]
         old_players = {
             norm(player.get("name")): player
             for player in (prior_teams.get(team) or {}).get("players", [])
@@ -113,10 +125,10 @@ def main():
     data["teams"] = output
     data["squad_source"] = {
         "source": source, "sources": team_sources,
-        "status": "published_match_squads",
+        "status": "published_match_squads" if full_squad_research or not xi_confirmed else "official_playing_xi",
         "fixture_key": key,
         "checked_at": checked,
-        "note": "Full published squads retained for research independently of official playing XI status."
+        "note": ("Full published squads retained for men's T20-family research independently of official XI status." if full_squad_research else ("Verified XI selected for this non-GOOGLE-IT format." if xi_confirmed else "Published squads loaded; official XI remains unconfirmed."))
     }
     data["published_squads"] = {
         "source": source, "sources": team_sources, "status": "published_match_squads",
