@@ -232,6 +232,32 @@ class GoogleSquadSourceTests(unittest.TestCase):
         self.assertEqual(len(result["google_verified_squads"]["Team A"]), 11)
         self.assertEqual(result["google_verified_squad_sources"]["Team B"]["content_sha256"], "a" * 64)
 
+    def test_partial_verified_team_is_saved_and_not_refetched_while_other_team_retries(self):
+        data = {
+            "target_match": self.target,
+            "google_squad_source_candidates": [
+                {"team": "Team A", "url": "https://www.cricbuzz.com/cricket-match-squads/123",
+                 "fixture_key": "Team A|Team B|2026-12-28|Ground"},
+                {"team": "Team B", "url": "https://example.com/not-a-cricket-source",
+                 "fixture_key": "Team A|Team B|2026-12-28|Ground"},
+            ],
+        }
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(squad_html())) as fetch:
+            first = verify_google_squad_candidates(data)
+        self.assertEqual(first["google_squad_verification_status"], "pending")
+        self.assertIn("Team A", first["google_verified_squad_sources"])
+        self.assertNotIn("Team B", first["google_verified_squad_sources"])
+        self.assertEqual(fetch.call_count, 1)
+
+        first["google_squad_source_candidates"][1]["url"] = "https://www.cricbuzz.com/cricket-match-squads/123"
+        with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                   return_value=FakeResponse(squad_html())) as fetch:
+            second = verify_google_squad_candidates(first)
+        self.assertEqual(second["google_squad_verification_status"], "complete")
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(set(second["google_verified_squads"]), {"Team A", "Team B"})
+
     def test_google_candidates_are_fetched_and_rejected_or_verified_not_trusted_as_snippets(self):
         html = squad_html()
         data = {
