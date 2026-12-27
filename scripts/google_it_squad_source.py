@@ -33,7 +33,9 @@ def norm(value: str) -> str:
 
 def allowed_url(url: str) -> bool:
     parsed = urlparse(str(url or ""))
-    host = (parsed.hostname or "").lower().removeprefix("www.")
+    host = (parsed.hostname or "").lower().removeprefix("www.").rstrip(".")
+    if parsed.username or parsed.password or parsed.port not in (None, 443):
+        return False
     return parsed.scheme == "https" and any(
         host == domain or host.endswith("." + domain) for domain in ALLOWED_DOMAINS
     )
@@ -165,7 +167,11 @@ def fixture_page_matches(text: str, target: dict, source_url: str = "") -> tuple
         return False, "fixture date is invalid"
     date_matched = any(norm(token) in folded_norm for token in tokens)
     match_id = str(target.get("cricbuzz_match_id") or "").strip()
-    id_matched = bool(match_id and match_id in urlparse(str(source_url)).path.strip("/").split("/"))
+    source_parsed = urlparse(str(source_url))
+    source_host = (source_parsed.hostname or "").casefold().removeprefix("www.")
+    id_matched = bool(match_id and match_id in source_parsed.path.strip("/").split("/"))
+    if match_id and source_host.endswith("cricbuzz.com") and not id_matched:
+        return False, "Cricbuzz source does not carry the exact configured fixture match ID"
     if not date_matched and not id_matched:
         return False, "exact fixture date absent and exact provider match ID not present in source URL"
     competition = str(target.get("competition") or "").strip()
