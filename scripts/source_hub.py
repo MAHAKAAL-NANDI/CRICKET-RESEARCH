@@ -98,7 +98,7 @@ SOURCE_ADAPTERS = (
     {"provider": "pavilion_t20_max", "command": "fetch_pavilion_t20_max_histories.py", "timeout": 480},
     {"provider": "bigballsdata", "command": "fetch_bigballsdata_histories.py", "timeout": 480, "env": {"BIGBALLSDATA_MAX_MATCHES": "120", "FORCE_HISTORY_REFRESH": "true"}},
     {"provider": "fenstats", "command": "fetch_fenstats_venue.py", "timeout": 180},
-    {"provider": "google_discovered", "command": "fetch_google_discovered_venue.py", "timeout": 180},
+    {"provider": "google_discovered", "command": "google_data_room_bridge.py", "timeout": 180},
     {"provider": "official_league_sources", "command": "fetch_official_league_sources.py", "timeout": 180},
 )
 
