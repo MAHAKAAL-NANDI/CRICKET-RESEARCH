@@ -23,18 +23,38 @@ def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     verified_google = data.get("google_verified_squads") or {}
     verified_sources = data.get("google_verified_squad_sources") or {}
+    google_fixture_key = "|".join([
+        str(target.get("team_1") or ""), str(target.get("team_2") or ""),
+        str(target.get("date") or ""), str(target.get("venue") or ""),
+    ])
+    use_google_verified = (
+        data.get("google_squad_verification_status") == "complete"
+        and all(
+            team in verified_google
+            and str((verified_sources.get(team) or {}).get("fixture_key") or "") == google_fixture_key
+            and (verified_sources.get(team) or {}).get("status") == "verified_published_squad"
+            for team in expected
+        )
+    )
     source = str(fixture.get("squad_source") or "").strip()
     squad_sources = fixture.get("squad_sources") or {}
-    squads = fixture.get("squads") or verified_google
+    squads = verified_google if use_google_verified else (fixture.get("squads") or {})
     if not all(expected) or expected[0] == expected[1] or not date:
         raise SystemExit("Fixture squad loader: data/fixture.json has no valid target fixture.")
-    if not source:
-        source = next((str((verified_sources.get(team) or {}).get("source_url") or "") for team in expected
-                       if (verified_sources.get(team) or {}).get("source_url")), "")
-    team_sources = {
-        team: str(squad_sources.get(team) or source or (verified_sources.get(team) or {}).get("source_url") or "").strip()
-        for team in expected
-    }
+    if use_google_verified:
+        source = str((verified_sources.get(expected[0]) or {}).get("source_url") or "")
+        team_sources = {
+            team: str((verified_sources.get(team) or {}).get("source_url") or "").strip()
+            for team in expected
+        }
+    else:
+        if not source:
+            source = next((str((verified_sources.get(team) or {}).get("source_url") or "") for team in expected
+                           if (verified_sources.get(team) or {}).get("source_url")), "")
+        team_sources = {
+            team: str(squad_sources.get(team) or source or (verified_sources.get(team) or {}).get("source_url") or "").strip()
+            for team in expected
+        }
     for team in expected:
         names = [str(name).strip() for name in squads.get(team, []) if str(name).strip()]
         if len(names) < 11 or len({norm(name) for name in names}) != len(names):
