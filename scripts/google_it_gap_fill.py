@@ -109,10 +109,11 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
             try:
                 validate_all_sections()
             except SystemExit as exc:
-                print(f"Final correction/completeness audit still fails: {exc}", flush=True)
-                return 1
-            print("GOOGLE IT all sections passed the final completeness and correction audit.", flush=True)
-            return 0
+                print(f"Final correction/completeness audit still fails; continue independent section searches: {exc}", flush=True)
+                pending = list(SECTIONS)
+            else:
+                print("GOOGLE IT all sections passed the final completeness and correction audit.", flush=True)
+                return 0
 
         for section in pending:
             if section in SEARCHABLE_MATCH_SECTIONS:
