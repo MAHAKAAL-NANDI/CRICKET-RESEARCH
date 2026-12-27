@@ -145,6 +145,7 @@ jobs:
             echo "::warning::BigBallsData authentication or coverage check failed. Continuing with independent research sources; BigBallsData data will not be trusted for this run."
           fi
       - name: Populate full published squads (not XI)
+        if: inputs.handoff_package != true
         run: python scripts/fetch_match_squads.py
       - name: Verify candidate XI against official ICC or board page
         run: python scripts/verify_official_board_xi.py
@@ -152,10 +153,13 @@ jobs:
         id: playing_xi
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Revalidate published squads while keeping official XI separate
+        if: inputs.handoff_package != true
         run: python scripts/fetch_match_squads.py
       - name: Enforce men's T20/T20I player-history format
+        if: inputs.handoff_package != true
         run: python scripts/enforce_t20_histories.py
       - name: Check whether full research refresh is due
+        if: inputs.handoff_package != true
         id: refresh
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
@@ -766,7 +770,7 @@ jobs:
           exit 1
 
       - name: Persist refreshed research data
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub') && inputs.handoff_package != true
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
           PERSIST_BRANCH: ${{ github.ref_name }}
