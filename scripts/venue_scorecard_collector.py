@@ -4,10 +4,15 @@ from __future__ import annotations
 
 import re
 from datetime import date
+from urllib.parse import urlsplit
+import urllib.request
 
-from scripts.scorecard_validation import canonicalize_url
+from scripts.scorecard_validation import ScorecardCache, canonicalize_url, is_scorecard_candidate
 from scripts.fetch_google_discovered_venue import resolve_discovery_status
 from scripts.validate_research_ready import derive_ground_stats
+from scripts.espncricinfo_scorecard_parser import (
+    cache_finalized_scorecard, validate_espncricinfo_html,
+)
 
 QUALIFYING_FORMATS = {"T20", "T20I", "IT20"}
 
@@ -123,3 +128,52 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
             "ground_stats": metrics, "qualifying_count": len(ordered),
             "required_count": 10, "venue_id": str(venue_id),
             "venue_slug": str(venue_slug), "discovery_status": discovery_status}
+
+def _fetch_scorecard_html(url):
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "Mozilla/5.0 (compatible; CricketResearch/1.0)"}
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        if response.status != 200:
+            raise RuntimeError(f"scorecard HTTP status {response.status}")
+        return response.read().decode("utf-8", errors="strict")
+
+
+def collect_from_discovered_urls(discovered_scorecard_urls, *, venue_id,
+                                 venue_slug, target_date, cache: ScorecardCache,
+                                 fetcher=None):
+    """Retrieve Google-discovered ESPN scorecards, validate, cache, then gate sample.
+
+    Search results are URL candidates only. The parser validates every fetched
+    page before its record can be considered by collect_last_ten.
+    """
+    fetcher = fetcher or _fetch_scorecard_html
+    canonical_urls = sorted({
+        _canonical_https(url) for url in (discovered_scorecard_urls or [])
+    } - {""})
+    records = []
+    for url in canonical_urls:
+        parsed_url = urlsplit(url)
+        host = (parsed_url.hostname or "").casefold()
+        if not is_scorecard_candidate(url) or not host.endswith("espncricinfo.com"):
+            continue
+        cached = cache.get(url)
+        try:
+            html = cached["body"] if cached else fetcher(url)
+            if not isinstance(html, str) or not html.strip():
+                continue
+            record = validate_espncricinfo_html(html, url)
+            records.append(record)
+            if record.get("validation_status") in ScorecardCache.PERMANENT_STATUSES:
+                cache_finalized_scorecard(cache, html, url, record)
+        except Exception:
+            # One unavailable or malformed candidate must not prevent other
+            # discovered scorecards from being independently validated.
+            continue
+    result = collect_last_ten(
+        records, venue_id=venue_id, venue_slug=venue_slug,
+        target_date=target_date, google_discovered_source_urls=canonical_urls,
+    )
+    result["candidate_url_count"] = len(canonical_urls)
+    result["retrieved_scorecard_count"] = len(records)
+    return result
