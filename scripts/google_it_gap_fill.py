@@ -8,7 +8,11 @@ the section-specific Google search entry point only for sections still incomplet
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.google_it_bridge import run_bridge
@@ -95,7 +99,11 @@ def section_completeness(data: dict) -> dict[str, bool]:
 
 
 def run_gap_fill(*, sleep_seconds: int = 20) -> int:
-    search_round = 0
+    try:
+        initial = json.loads(DATA.read_text(encoding="utf-8"))
+        search_round = max(0, int(initial.get("google_it_search_round") or 0))
+    except (OSError, json.JSONDecodeError, TypeError, ValueError):
+        search_round = 0
     while True:
         try:
             data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -144,6 +152,23 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
                     squad_main()
                 except Exception as exc:
                     print(f"Published-squad source retry failed: {exc}", flush=True)
+        # Persist the search cursor and partial evidence after each cycle so a
+        # runner interruption resumes from the next query expansion, not round 0.
+        try:
+            latest = json.loads(DATA.read_text(encoding="utf-8"))
+            latest["google_it_search_round"] = search_round + 1
+            latest["google_it_search_round_updated_at"] = datetime.now(timezone.utc).isoformat()
+            DATA.write_text(json.dumps(latest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            branch_name = os.getenv("GITHUB_REF_NAME", "").strip()
+            if branch_name:
+                env = os.environ.copy()
+                env["PERSIST_BRANCH"] = branch_name
+                subprocess.run(
+                    [sys.executable, str(ROOT / "scripts" / "persist_research_data.py")],
+                    cwd=ROOT, env=env, check=False,
+                )
+        except Exception as exc:
+            print(f"Could not persist the Google search cursor this cycle: {exc}", flush=True)
         search_round += 1
         time.sleep(max(1, int(sleep_seconds)))
 
