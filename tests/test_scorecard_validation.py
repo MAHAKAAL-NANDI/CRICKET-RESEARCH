@@ -1,0 +1,119 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.scorecard_validation import (
+    ScorecardCache, canonicalize_url, cache_key, discovery_queries,
+    is_scorecard_candidate, section_gates, telegram_delivery_allowed,
+    validate_scorecard,
+)
+
+
+def innings(total=150, batter_runs=140, extras=None, legal_balls=120,
+            overs="20.0", conceded=None):
+    extras = extras or {"wides": 5, "no_balls": 5}
+    return {
+        "total_runs": total,
+        "batters": [{"name": "Batter", "runs": batter_runs}],
+        "extras": extras,
+        "legal_balls": legal_balls,
+        "bowlers": [{"name": "Bowler", "overs": overs,
+                     "runs_conceded": conceded if conceded is not None else total - extras.get("byes", 0) - extras.get("legbyes", 0) - extras.get("penalty", 0)}],
+    }
+
+
+def valid_match():
+    return {
+        "match_id": "test:1", "format": "T20", "gender": "male",
+        "result": "Side A won by 10 runs",
+        "innings": [innings(), innings()],
+    }
+
+
+class ScorecardPipelineTests(unittest.TestCase):
+    def test_canonical_url_strips_tracking_fragment_and_trailing_slash(self):
+        self.assertEqual(
+            canonicalize_url("https://ESPNcricinfo.com/scorecard/123/?utm_source=x&gclid=abc#summary"),
+            "https://espncricinfo.com/scorecard/123",
+        )
+        self.assertEqual(
+            cache_key("https://espncricinfo.com/scorecard/123?fbclid=x"),
+            cache_key("https://espncricinfo.com/scorecard/123/"),
+        )
+
+    def test_sqlite_cache_deduplicates_canonical_urls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ScorecardCache(Path(directory) / "pages.sqlite")
+            cache.put("https://espncricinfo.com/scorecard/123/?utm_campaign=a", "<html>scorecard</html>")
+            found = cache.get("https://espncricinfo.com/scorecard/123#tab")
+            self.assertEqual(found["body"], "<html>scorecard</html>")
+            self.assertEqual(found["source_url"], "https://espncricinfo.com/scorecard/123")
+
+    def test_query_templates_cover_venue_players_and_h2h(self):
+        queries = discovery_queries("Eden Park", 2026, ["Player One"], "Side A", "Side B")
+        self.assertTrue(any('"Eden Park" "full scorecard" T20 2026' in q for q in queries))
+        self.assertTrue(any('"Player One" T20 batting bowling' in q for q in queries))
+        self.assertTrue(any('"Side A" vs "Side B" T20 head to head' in q for q in queries))
+
+    def test_candidate_filter_rejects_news_and_commentary(self):
+        self.assertTrue(is_scorecard_candidate("https://www.espncricinfo.com/series/x/match/123/full-scorecard"))
+        self.assertFalse(is_scorecard_candidate("https://www.espncricinfo.com/news/example"))
+        self.assertFalse(is_scorecard_candidate("https://example.com/full-scorecard/123"))
+
+    def test_standard_completed_t20_reconciles(self):
+        result = validate_scorecard(valid_match(), "https://www.espncricinfo.com/scorecard/123?utm_source=google")
+        self.assertEqual(result["validation_status"], "verified")
+        self.assertEqual(result["source_url"], "https://www.espncricinfo.com/scorecard/123")
+        self.assertTrue(result["fetched_at"])
+
+    def test_dls_is_explicitly_verified_not_rejected(self):
+        match = valid_match()
+        match["dls_applied"] = True
+        match["result"] = "Side A won by 8 runs (DLS method)"
+        self.assertEqual(validate_scorecard(match, "https://cricbuzz.com/scorecard/123")["validation_status"], "dls_verified")
+
+    def test_abandoned_no_result_is_explicitly_excluded(self):
+        match = valid_match()
+        match["result"] = "No result - match abandoned"
+        self.assertEqual(validate_scorecard(match, "https://cricbuzz.com/scorecard/123")["validation_status"], "excluded_no_result")
+
+    def test_broken_or_incomplete_scorecard_is_rejected_with_parse_reason(self):
+        match = valid_match()
+        match["innings"][0]["extras"]["wides"] = 20
+        result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
+        self.assertEqual(result["validation_status"], "rejected")
+        self.assertIn("batter runs plus extras", result["validation_reason"])
+
+    def test_bowler_over_reconciliation_is_required(self):
+        match = valid_match()
+        match["innings"][0]["bowlers"][0]["overs"] = "19.5"
+        result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
+        self.assertEqual(result["validation_status"], "rejected")
+        self.assertIn("bowler overs", result["validation_reason"])
+
+    def test_venue_success_does_not_open_other_section_gates_or_telegram(self):
+        statuses = {
+            "venue_scorecards": {"complete": True, "validation_status": "verified"},
+            "player_histories": {"complete": False, "validation_status": "needs_review"},
+            "h2h": {"complete": False, "validation_status": "needs_review"},
+            "team_form": {"complete": False, "validation_status": "needs_review"},
+        }
+        gates = section_gates(statuses)
+        self.assertTrue(gates["venue_scorecards"])
+        self.assertFalse(gates["player_histories"])
+        self.assertFalse(gates["h2h"])
+        self.assertFalse(gates["team_form"])
+        self.assertFalse(telegram_delivery_allowed(statuses))
+
+    def test_telegram_opens_only_when_every_section_is_verified(self):
+        statuses = {
+            name: {"complete": True, "validation_status": "verified"}
+            for name in ("venue_scorecards", "player_histories", "h2h", "team_form")
+        }
+        self.assertTrue(telegram_delivery_allowed(statuses))
+        statuses["player_histories"]["complete"] = False
+        self.assertFalse(telegram_delivery_allowed(statuses))
+
+
+if __name__ == "__main__":
+    unittest.main()
