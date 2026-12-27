@@ -185,10 +185,51 @@ def collect_published_squads(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
                 })
             except Exception as exc:
                 errors.append(f"{url}: {exc}")
-        # Candidate selection alone never marks a squad verified. It stores the
-        # best source record while the section gate remains closed.
-        best = max(candidates, key=lambda item: len(item["players"]), default=None)
-        if best:
+        # Corroborate a roster across independent allowlisted source hosts.
+        # One candidate page alone can never pass the published-squad gate.
+        def roster_key(value):
+            return " ".join(str(value or "").casefold().split())
+
+        corroborated = []
+        for candidate in candidates:
+            candidate_names = {roster_key(name) for name in candidate["players"] if roster_key(name)}
+            candidate_host = str(candidate.get("source_host") or "").casefold()
+            independent = []
+            for other in candidates:
+                other_host = str(other.get("source_host") or "").casefold()
+                if not other_host or other_host == candidate_host:
+                    continue
+                other_names = {roster_key(name) for name in other["players"] if roster_key(name)}
+                if not candidate_names or not other_names:
+                    continue
+                overlap = len(candidate_names & other_names) / max(len(candidate_names), len(other_names))
+                if overlap >= 0.85:
+                    independent.append(other)
+            if independent:
+                corroborated.append((candidate, independent))
+
+        best_pair = max(
+            corroborated,
+            key=lambda pair: len(pair[0]["players"]),
+            default=None,
+        )
+        if best_pair:
+            best, corroborators = best_pair
+            best = dict(best)
+            best["verified"] = True
+            best["verification_status"] = "independently_corroborated_roster"
+            best["independent_verification"] = {
+                "method": "player-name roster overlap >= 0.85 across distinct allowlisted hosts",
+                "source_urls": [best["source_url"]] + [item["source_url"] for item in corroborators],
+                "source_hosts": [best["source_host"]] + [item["source_host"] for item in corroborators],
+                "verified_at": datetime.now(timezone.utc).isoformat(),
+            }
+            report[team] = best
+        elif candidates:
+            best = max(candidates, key=lambda item: len(item["players"]))
+            best = dict(best)
+            best["verified"] = False
+            best["verification_status"] = "candidate_requires_independent_roster_verification"
             report[team] = best
         else:
             report[team] = {
