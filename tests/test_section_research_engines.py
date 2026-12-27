@@ -61,6 +61,28 @@ class SectionResearchAuditTests(unittest.TestCase):
         self.assertEqual(same["records_by_team"]["Otago Volts"], 5)
         self.assertEqual(same["records_by_team"]["Canterbury Kings"], 5)
 
+    def test_same_ground_uses_shared_eden_park_outer_oval_alias(self):
+        records = []
+        for index in range(5):
+            records.append(self.source_row("match", f"eden-{index}", {
+                "date": f"2026-12-{index + 1:02d}", "teams": "A vs C",
+                "score": "150/5 vs 145/8", "result": "A won by 5 runs",
+                "venue": "Eden Park Outer Oval", "format": "T20", "gender": "male",
+            }, ["same_ground_last_5"]))
+        fixture = {"target_match": {
+            "team_1": "A", "team_2": "B", "date": "2026-12-24",
+            "venue": "Kennards Hire Community Oval, Auckland, New Zealand",
+        }}
+        status = build_status({"records": records}, fixture)
+        same = next(row for row in status["sections"]
+                    if row["section"] == "same_ground_each_team_last_5")
+        self.assertEqual(same["records_by_team"]["A"], 5)
+        self.assertEqual(same["records_by_team"]["B"], 0)
+        self.assertNotEqual(
+            __import__("scripts.section_research_engines", fromlist=["_venue_key"])._venue_key("Eden Park"),
+            __import__("scripts.section_research_engines", fromlist=["_venue_key"])._venue_key("Eden Park Outer Oval"),
+        )
+
     def test_same_ground_ignores_rows_without_completed_scorecards(self):
         records = [self.source_row("match", f"A-{index}", {
             "date": f"2026-12-{index + 1:02d}", "teams": "A vs C",
