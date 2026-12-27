@@ -5,6 +5,8 @@ from scripts.google_it_squad_source import (
     SquadPageParser, apply_verified_squads, fixture_page_matches,
     seed_fixture_squad_source_candidates, verify_candidate, verify_google_squad_candidates,
 )
+from scripts import fetch_match_squads
+from scripts.google_it_gap_fill import _valid_squad
 
 
 def squad_html():
@@ -144,6 +146,57 @@ class GoogleSquadSourceTests(unittest.TestCase):
                     "team": "Team A",
                     "url": "https://www.cricbuzz.com/cricket-match-squads/123",
                 }, self.target)
+
+    def test_end_to_end_fixture_url_fetch_verify_and_load_full_published_squads(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        target = {
+            "team_1": "Brisbane Heat", "team_2": "Adelaide Strikers",
+            "date": "2026-12-28", "time": "1:45 PM IST",
+            "venue": "The Gabba, Brisbane, Australia",
+            "competition": "Big Bash League 2026-27",
+            "format": "T20", "gender": "male", "cricbuzz_match_id": "167537",
+        }
+        source = "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match"
+        fixture = {
+            "target_match": {**target, "cricbuzz_squad_url": source},
+            "squad_source": source,
+            "squad_sources": {"Brisbane Heat": source, "Adelaide Strikers": source},
+            "squads": {},
+            "player_roles": {},
+        }
+        research = {
+            "target_match": dict(target),
+            "teams": [],
+            "official_playing_xi": {"status": "unconfirmed", "teams": {}},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data_dir = root / "data"
+            data_dir.mkdir()
+            fixture_path = data_dir / "fixture.json"
+            research_path = data_dir / "research.json"
+            fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
+            research_path.write_text(json.dumps(research), encoding="utf-8")
+            research = seed_fixture_squad_source_candidates(research, fixture)
+            with patch("scripts.google_it_squad_source.urllib.request.urlopen",
+                       return_value=FakeResponse(
+                           cricbuzz_two_column_html(),
+                           "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match",
+                       )):
+                research = verify_google_squad_candidates(research)
+            self.assertEqual(research["google_squad_verification_status"], "complete")
+            research_path.write_text(json.dumps(research), encoding="utf-8")
+            with patch.object(fetch_match_squads, "DATA", research_path), \
+                 patch.object(fetch_match_squads, "FIXTURE", fixture_path):
+                fetch_match_squads.main()
+            loaded = json.loads(research_path.read_text(encoding="utf-8"))
+            self.assertTrue(_valid_squad(loaded))
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]], [14, 14])
+            self.assertEqual(loaded["published_squads"]["verification"]["Brisbane Heat"]["status"],
+                             "verified_published_squad")
 
     def test_fixture_configured_squad_urls_are_candidates_not_automatically_trusted(self):
         data = {"target_match": self.target}
