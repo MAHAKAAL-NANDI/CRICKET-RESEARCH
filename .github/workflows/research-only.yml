@@ -214,4 +214,16 @@ jobs:
           echo "- Telegram/report delivery: owned by the second setup; not part of GOOGLE IT." >> "$GITHUB_STEP_SUMMARY"
           echo "- Handoff: permitted only after the all-sections gate passes." >> "$GITHUB_STEP_SUMMARY"
           echo "- All-sections gate: ${{ steps.complete.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-
+  # This is a handoff to setup 2. GOOGLE IT itself does not render or send Telegram.
+  deliver:
+    needs: research
+    if: needs.research.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ${{ fromJSON(format('["{0}"]', inputs.slot || '1')) }}
+    uses: ./.github/workflows/build-report.yml
+    with:
+      slot: ${{ matrix.slot }}
+      source_ref: ${{ github.ref_name }}
+    secrets: inherit
