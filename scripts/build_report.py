@@ -10,7 +10,10 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
-from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
+try:
+    from research_data_utils import is_completed_match_before_target, is_completed_team_form_before_target
+except ModuleNotFoundError:
+    from scripts.research_data_utils import is_completed_match_before_target, is_completed_team_form_before_target
 try:
     from venue_names import canonical_ground
 except ModuleNotFoundError:
@@ -125,20 +128,40 @@ def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    hub_path = ROOT / "output" / "source_hub.json"
-    hub = json.loads(hub_path.read_text(encoding="utf-8")) if hub_path.is_file() else None
+    match = data.get("target_match", {})
+    teams = data.get("teams", [])[:2]
 
     def shared_rows(section=None, record_type="match", player=None):
-        if not hub:
-            return []
-        filters = {"record_types": [record_type]}
-        # Section labels are provenance, not source ownership. Callers apply
-        # their own eligibility rules after retrieving the shared record pool.
-        if section:
-            filters["sections"] = [section]
-        if player:
-            filters["player"] = player
-        return [item.get("data", {}) for item in query_hub(hub, **filters)]
+        """Read directly from the validated section records; never route through a hub."""
+        if record_type == "player_appearance":
+            wanted = normalize_player_name(player)
+            return [
+                row for team in teams for item in team.get("players", [])
+                if normalize_player_name(item.get("name")) == wanted
+                for row in (item.get("recent_matches") or [])
+            ]
+        if record_type == "team_form":
+            rows = []
+            for team_name, records in (data.get("team_last_5") or {}).items():
+                rows.extend(dict(row, team=team_name) for row in (records or []))
+            return rows
+        if record_type == "match":
+            rows = list(data.get("venue_last_10_matches") or [])
+            rows.extend(data.get("h2h_last_5") or [])
+            same = data.get("same_ground_last_5") or {}
+            for team_rows in (same.get("by_team") or {}).values():
+                rows.extend(team_rows or [])
+            unique = {}
+            for row in rows:
+                key = (
+                    str(row.get("date") or ""),
+                    " ".join(str(row.get("teams") or "").casefold().split()),
+                    " ".join(str(row.get("score") or "").casefold().split()),
+                )
+                if all(key):
+                    unique.setdefault(key, row)
+            return list(unique.values())
+        return []
 
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
