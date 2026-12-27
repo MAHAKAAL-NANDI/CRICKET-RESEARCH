@@ -37,7 +37,7 @@ The current Google-assisted implementation has been copied into the isolated pac
 - `google_scorecard_bridge.py`: multi-query Google discovery of ESPNcricinfo scorecards, scorecard retrieval, validation, and merging of verified H2H, team-form, venue, and same-ground panels.
 - `fetch_google_discovered_venue.py`: Google discovery of venue-record pages. This legacy path yields aggregate venue summaries and is not accepted as proof of a complete scorecard-reconciled venue sample.
 - `fetch_espncricinfo_statsguru_direct.py`: ESPNcricinfo T20 innings history retrieval with Google-assisted player-ID discovery as its fallback.
-- Isolated dependencies: `scorecard_validation.py`, `espncricinfo_scorecard_parser.py`, `venue_scorecard_collector.py`, `venue_metrics.py`, `venue_names.py`, and `readiness.py`.
+- Isolated dependencies: `scorecard_validation.py`, `espncricinfo_scorecard_parser.py`, `venue_scorecard_collector.py`, `venue_metrics.py`, `venue_names.py`, `venue_filters.py`, and `readiness.py`.
 - `run_google_it.py`: executes the isolated scorecard bridge and player-history collector using only GOOGLE IT fixture, research and cache paths.
 - Copied regression tests live under `tests/test_google_it_*.py`.
 
