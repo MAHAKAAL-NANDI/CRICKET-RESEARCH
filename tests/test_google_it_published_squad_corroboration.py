@@ -9,7 +9,7 @@ from scripts.google_it.published_squad_collector import collect_published_squads
 class PublishedSquadCorroborationTests(unittest.TestCase):
     def test_roster_is_verified_only_when_distinct_hosts_corroborate_names(self):
         teams = ("Team Alpha", "Team Beta")
-        players = [f"Player Name{i}" for i in range(1, 12)]
+        players = ["Player Name " + name for name in ("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven")]
         urls = {
             team: [
                 f"https://www.espncricinfo.com/{team.lower().replace(' ', '-')}-squad",
