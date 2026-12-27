@@ -275,12 +275,16 @@ def validate_espncricinfo_html(html: str, requested_url: str, fetched_at=None):
             "validation_status": "rejected",
             "validation_reason": f'parser_error: {parsed["parser_error"]}',
         }
-    return validate_scorecard(parsed, requested_url, fetched_at)
+    result = validate_scorecard(parsed, requested_url, fetched_at)
+    # Keep both provenance fields canonical and identical for downstream gates.
+    result["source"] = result["source_url"]
+    return result
 
 
 def cache_finalized_scorecard(cache: ScorecardCache, html: str, requested_url: str,
-                              validation_result: dict, fetched_at=None):
-    """Persist HTML permanently only after a finalized validator status."""
+                              validation_result: dict | None = None, fetched_at=None):
+    """Persist HTML permanently only after this parser obtains a finalized validator status."""
+    validation_result = validate_espncricinfo_html(html, requested_url, fetched_at)
     status = validation_result.get("validation_status")
     if status not in ScorecardCache.PERMANENT_STATUSES:
         return None
