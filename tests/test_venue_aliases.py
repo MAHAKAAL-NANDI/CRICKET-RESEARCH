@@ -22,6 +22,11 @@ class VenueAliasTests(unittest.TestCase):
         self.assertEqual(ground_norm("Sydney Showground Stadium"), "sydney showground stadium")
         self.assertEqual(ground_norm("Sydney Showground Stadium, Sydney"), "sydney showground stadium")
 
+    def test_gabba_matches_brisbane_cricket_ground_archive_alias(self):
+        self.assertEqual(ground_norm("The Gabba, Brisbane, Australia"), "brisbane cricket ground")
+        self.assertEqual(ground_norm("Gabba"), "brisbane cricket ground")
+        self.assertEqual(ground_norm("Brisbane Cricket Ground"), "brisbane cricket ground")
+
     def test_fenstats_accepts_historical_sydney_showground_alias(self):
         row = {
             "format": "T20", "venue": "Sydney Showground Stadium",
