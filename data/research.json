@@ -281,10 +281,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Abhishek Sharma",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -293,16 +294,259 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-24",
+              "opponent": "SL",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Cuttack",
+              "format": "T20I",
+              "batting": {
+                "runs": 26,
+                "balls": 11,
+                "fours": 3,
+                "sixes": 2,
+                "strike_rate": 236.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-12-24:SL:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-22",
+              "opponent": "SL",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Rajkot",
+              "format": "T20I",
+              "batting": {
+                "runs": 23,
+                "balls": 9,
+                "fours": 2,
+                "sixes": 2,
+                "strike_rate": 255.5
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-12-22:SL:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-27",
+              "opponent": "NZ",
+              "competition": "India tour of New Zealand 2026",
+              "venue": "Wellington",
+              "format": "T20I",
+              "batting": {
+                "runs": 45,
+                "balls": 19,
+                "fours": 4,
+                "sixes": 4,
+                "strike_rate": 236.8
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-10-27:NZ:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-24",
+              "opponent": "NZ",
+              "competition": "India tour of New Zealand 2026",
+              "venue": "Christchurch",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-10-24:NZ:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-03",
+              "opponent": "PAK",
+              "competition": "Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 15,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 2,
+                "strike_rate": 166.6
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-10-03:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-01",
+              "opponent": "SL",
+              "competition": "Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 38,
+                "balls": 21,
+                "fours": 6,
+                "sixes": 2,
+                "strike_rate": 180.9
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-10-01:SL:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-26",
+              "opponent": "ZIM",
+              "competition": "India tour of Zimbabwe 2026",
+              "venue": "Harare",
+              "format": "T20I",
+              "batting": {
+                "runs": 81,
+                "balls": 49,
+                "fours": 8,
+                "sixes": 4,
+                "strike_rate": 165.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-07-26:ZIM:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-25",
+              "opponent": "ZIM",
+              "competition": "India tour of Zimbabwe 2026",
+              "venue": "Harare",
+              "format": "T20I",
+              "batting": {
+                "runs": 20,
+                "balls": 9,
+                "fours": 3,
+                "sixes": 1,
+                "strike_rate": 222.2
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-07-25:ZIM:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-23",
+              "opponent": "ZIM",
+              "competition": "India tour of Zimbabwe 2026",
+              "venue": "Harare",
+              "format": "T20I",
+              "batting": {
+                "runs": 50,
+                "balls": 19,
+                "fours": 4,
+                "sixes": 4,
+                "strike_rate": 263.1
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-07-23:ZIM:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-09",
+              "opponent": "ENG",
+              "competition": "India tour of England, 2026",
+              "venue": "Bristol",
+              "format": "T20I",
+              "batting": {
+                "runs": 15,
+                "balls": 10,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 150.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+              "match_id": "cricbuzz-profile:51791:2026-07-09:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/51791/vaibhav-sooryavanshi/all-matches/bowling"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
+          ],
+          "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
         {
           "name": "Tilak Varma",
@@ -543,10 +787,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Tilak Varma",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -700,10 +945,11 @@
           "history_verified_records": 6,
           "cricsheet_canonical_name": "SS Iyer",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -869,10 +1115,11 @@
           "history_verified_records": 6,
           "cricsheet_canonical_name": "AR Patel",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -1138,10 +1385,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Shahbaz Ahmed",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -1303,10 +1551,11 @@
           "history_verified_records": 6,
           "cricsheet_canonical_name": "Naman Dhir",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -1580,10 +1829,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "S Dube",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -1714,10 +1964,11 @@
           "history_verified_records": 5,
           "cricsheet_canonical_name": "Ishan Kishan",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -1963,10 +2214,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "P Simran Singh",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -1975,16 +2227,263 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-24",
+              "opponent": "SL",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Cuttack",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 34,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 8.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-12-24:SL:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-22",
+              "opponent": "SL",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Rajkot",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 20,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 5.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-12-22:SL:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-11-01",
+              "opponent": "NZ",
+              "competition": "India tour of New Zealand 2026",
+              "venue": "Hamilton",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 45,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 11.2
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-11-01:NZ:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "AFG",
+              "competition": "Afghanistan vs India in India 2026",
+              "venue": "Delhi",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 16,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 4.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-09-13:AFG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-07",
+              "opponent": "ENG",
+              "competition": "India tour of England, 2026",
+              "venue": "Nottingham",
+              "format": "T20I",
+              "batting": {
+                "runs": 5,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 71.4
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 35,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 11.6
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-07-07:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-04",
+              "opponent": "ENG",
+              "competition": "India tour of England, 2026",
+              "venue": "Manchester",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 37,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 9.2
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-07-04:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-01",
+              "opponent": "ENG",
+              "competition": "India tour of England, 2026",
+              "venue": "Chester-le-Street",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-07-01:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-05-24",
+              "opponent": "DC",
+              "competition": "Indian Premier League 2026",
+              "venue": "Kolkata",
+              "format": "T20",
+              "batting": {
+                "runs": 5,
+                "balls": 5,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 100.0
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 35,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 8.7
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-05-24:DC:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-05-20",
+              "opponent": "MI",
+              "competition": "Indian Premier League 2026",
+              "venue": "Kolkata",
+              "format": "T20",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 28,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 7.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-05-20:MI:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-05-16",
+              "opponent": "GT",
+              "competition": "Indian Premier League 2026",
+              "venue": "Kolkata",
+              "format": "T20",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 47,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 11.7
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+              "match_id": "cricbuzz-profile:12926:2026-05-16:GT:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/bowling"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
+          ],
+          "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
         {
           "name": "Arshdeep Singh",
@@ -2122,10 +2621,11 @@
           "history_verified_records": 5,
           "cricsheet_canonical_name": "Arshdeep Singh",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2391,10 +2891,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Prince Yadav",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2506,10 +3007,11 @@
           "history_verified_records": 4,
           "cricsheet_canonical_name": "Mohammed Siraj",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2524,15 +3026,16 @@
           "history_verified_records": 0,
           "cricsheet_canonical_name": "Gurnoor Brar",
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         }
       ],
       "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-27T11:37:16.060181+00:00"
+      "squad_checked_at": "2026-12-27T11:43:41.052220+00:00"
     },
     {
       "name": "Sri Lanka",
@@ -2573,10 +3076,11 @@
           "history_verified_records": 1,
           "cricsheet_canonical_name": "BKG Mendis",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2684,10 +3188,11 @@
           "history_verified_records": 4,
           "cricsheet_canonical_name": "P Nissanka",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2696,16 +3201,211 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-24",
+              "opponent": "IND",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Cuttack",
+              "format": "T20I",
+              "batting": {
+                "runs": 1,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-12-24:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-22",
+              "opponent": "IND",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Rajkot",
+              "format": "T20I",
+              "batting": {
+                "runs": 45,
+                "balls": 34,
+                "fours": 6,
+                "sixes": 0,
+                "strike_rate": 132.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-12-22:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-13",
+              "opponent": "PAK",
+              "competition": "Sri Lanka tour of Pakistan, 2026",
+              "venue": "Rawalpindi",
+              "format": "T20I",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-10-13:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "PAK",
+              "competition": "Sri Lanka tour of Pakistan, 2026",
+              "venue": "Rawalpindi",
+              "format": "T20I",
+              "batting": {
+                "runs": 5,
+                "balls": 4,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 125.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-10-11:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-09",
+              "opponent": "PAK",
+              "competition": "Sri Lanka tour of Pakistan, 2026",
+              "venue": "Rawalpindi",
+              "format": "T20I",
+              "batting": {
+                "runs": 91,
+                "balls": 55,
+                "fours": 11,
+                "sixes": 1,
+                "strike_rate": 165.4
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-10-09:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "ENG",
+              "competition": "Sri Lanka tour of England, 2026",
+              "venue": "Manchester",
+              "format": "T20I",
+              "batting": {
+                "runs": 10,
+                "balls": 7,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 142.8
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-09-19:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-17",
+              "opponent": "ENG",
+              "competition": "Sri Lanka tour of England, 2026",
+              "venue": "Cardiff",
+              "format": "T20I",
+              "batting": {
+                "runs": 21,
+                "balls": 20,
+                "fours": 5,
+                "sixes": 0,
+                "strike_rate": 105.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-09-17:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-15",
+              "opponent": "ENG",
+              "competition": "Sri Lanka tour of England, 2026",
+              "venue": "Southampton",
+              "format": "T20I",
+              "batting": {
+                "runs": 5,
+                "balls": 7,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 71.4
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+              "match_id": "cricbuzz-profile:15586:2026-09-15:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15586/lahiru-udara/all-matches/bowling"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_verified_records": 8,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
+          ],
+          "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
         {
           "name": "Sineth Jayawardena",
@@ -2904,10 +3604,11 @@
           "history_verified_records": 8,
           "cricsheet_canonical_name": "Sineth Jayawardena",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2916,16 +3617,71 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-24",
+              "opponent": "IND",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Cuttack",
+              "format": "T20I",
+              "batting": {
+                "runs": 36,
+                "balls": 32,
+                "fours": 4,
+                "sixes": 1,
+                "strike_rate": 112.5
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/10940/kamindu-mendis/all-matches/batting",
+              "match_id": "cricbuzz-profile:10940:2026-12-24:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10940/kamindu-mendis/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10940/kamindu-mendis/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-22",
+              "opponent": "IND",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Rajkot",
+              "format": "T20I",
+              "batting": {
+                "runs": 58,
+                "balls": 26,
+                "fours": 7,
+                "sixes": 4,
+                "strike_rate": 223.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 11,
+                "overs": "0.3",
+                "maidens": 0,
+                "economy": 36.6
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/10940/kamindu-mendis/all-matches/batting",
+              "match_id": "cricbuzz-profile:10940:2026-12-22:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10940/kamindu-mendis/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10940/kamindu-mendis/all-matches/bowling"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_verified_records": 2,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
+          ],
+          "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
         {
           "name": "Chamindu Wickramasinghe",
@@ -2933,16 +3689,171 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-22",
+              "opponent": "IND",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Rajkot",
+              "format": "T20I",
+              "batting": {
+                "runs": 10,
+                "balls": 14,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 71.4
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+              "match_id": "cricbuzz-profile:15116:2026-12-22:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-13",
+              "opponent": "PAK",
+              "competition": "Sri Lanka tour of Pakistan, 2026",
+              "venue": "Rawalpindi",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+              "match_id": "cricbuzz-profile:15116:2026-10-13:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "PAK",
+              "competition": "Sri Lanka tour of Pakistan, 2026",
+              "venue": "Rawalpindi",
+              "format": "T20I",
+              "batting": {
+                "runs": 29,
+                "balls": 24,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 120.8
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+              "match_id": "cricbuzz-profile:15116:2026-10-11:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-01-02",
+              "opponent": "NZ",
+              "competition": "Sri Lanka tour of New Zealand, 2024-25",
+              "venue": "Nelson",
+              "format": "T20I",
+              "batting": {
+                "runs": 6,
+                "balls": 6,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 100.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 11,
+                "overs": "1",
+                "maidens": 0,
+                "economy": 11.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+              "match_id": "cricbuzz-profile:15116:2025-01-02:NZ:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2024-10-13",
+              "opponent": "WI",
+              "competition": "West Indies tour of Sri Lanka, 2024",
+              "venue": "Dambulla",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 133.3
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 27,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 13.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+              "match_id": "cricbuzz-profile:15116:2024-10-13:WI:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2024-07-30",
+              "opponent": "IND",
+              "competition": "India tour of Sri Lanka, 2024",
+              "venue": "Pallekele",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 200.0
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 17,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 4.2
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+              "match_id": "cricbuzz-profile:15116:2024-07-30:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/bowling"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_verified_records": 6,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
+          ],
+          "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
         {
           "name": "Dasun Shanaka",
@@ -3007,10 +3918,11 @@
           "history_verified_records": 2,
           "cricsheet_canonical_name": "MD Shanaka",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -3025,10 +3937,11 @@
           "history_verified_records": 0,
           "cricsheet_canonical_name": "J Liyanage",
           "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -3236,10 +4149,11 @@
           "history_verified_records": 8,
           "cricsheet_canonical_name": "V Viyaskanth",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -3248,16 +4162,187 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-12-24",
+              "opponent": "IND",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Cuttack",
+              "format": "T20I",
+              "batting": {
+                "runs": 50,
+                "balls": 32,
+                "fours": 1,
+                "sixes": 5,
+                "strike_rate": 156.2
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 37,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 9.2
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+              "match_id": "cricbuzz-profile:18515:2026-12-24:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-22",
+              "opponent": "IND",
+              "competition": "Sri Lanka tour of India, 2026",
+              "venue": "Rajkot",
+              "format": "T20I",
+              "batting": {
+                "runs": 15,
+                "balls": 11,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 136.3
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 36,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 9.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+              "match_id": "cricbuzz-profile:18515:2026-12-22:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-03",
+              "opponent": "BAN",
+              "competition": "Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 65,
+                "balls": 32,
+                "fours": 7,
+                "sixes": 5,
+                "strike_rate": 203.1
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 18,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 6.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+              "match_id": "cricbuzz-profile:18515:2026-10-03:BAN:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-01",
+              "opponent": "IND",
+              "competition": "Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 5,
+                "balls": 15,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 33.3
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 32,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 8.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+              "match_id": "cricbuzz-profile:18515:2026-10-01:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "ENG",
+              "competition": "Sri Lanka tour of England, 2026",
+              "venue": "Manchester",
+              "format": "T20I",
+              "batting": {
+                "runs": 3,
+                "balls": 8,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 37.5
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 28,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 14.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+              "match_id": "cricbuzz-profile:18515:2026-09-19:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-17",
+              "opponent": "ENG",
+              "competition": "Sri Lanka tour of England, 2026",
+              "venue": "Cardiff",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 57.1
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 25,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 12.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+              "match_id": "cricbuzz-profile:18515:2026-09-17:ENG:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/bowling"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_verified_records": 6,
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
+          ],
+          "history_coverage_note": "8 verified cross-format scorecards found; no records were padded."
         },
         {
           "name": "Maheesh Theekshana",
@@ -3499,10 +4584,11 @@
           "history_verified_records": 9,
           "cricsheet_canonical_name": "M Theekshana",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -3691,10 +4777,11 @@
           "history_verified_records": 7,
           "cricsheet_canonical_name": "PVD Chameera",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -3703,16 +4790,279 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "date": "2026-10-13",
+              "opponent": "PAK",
+              "competition": "Sri Lanka tour of Pakistan, 2026",
+              "venue": "Rawalpindi",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 45,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 11.2
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2026-10-13:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-11",
+              "opponent": "PAK",
+              "competition": "Sri Lanka tour of Pakistan, 2026",
+              "venue": "Rawalpindi",
+              "format": "T20I",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 42,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 10.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2026-10-11:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-01",
+              "opponent": "IND",
+              "competition": "Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 37,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 12.3
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2026-10-01:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-09-07",
+              "opponent": "ZIM",
+              "competition": "Sri Lanka tour of Zimbabwe, 2025",
+              "venue": "Harare",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 48,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 12.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2025-09-07:ZIM:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-09-06",
+              "opponent": "ZIM",
+              "competition": "Sri Lanka tour of Zimbabwe, 2025",
+              "venue": "Harare",
+              "format": "T20I",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 14,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 4.6
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2025-09-06:ZIM:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-07-16",
+              "opponent": "BAN",
+              "competition": "Bangladesh tour of Sri Lanka, 2025",
+              "venue": "Colombo",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 11,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 5.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2025-07-16:BAN:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-07-13",
+              "opponent": "BAN",
+              "competition": "Bangladesh tour of Sri Lanka, 2025",
+              "venue": "Dambulla",
+              "format": "T20I",
+              "batting": {
+                "runs": 6,
+                "balls": 9,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 66.6
+              },
+              "bowling": {
+                "wickets": 3,
+                "runs": 31,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 7.7
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2025-07-13:BAN:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-07-10",
+              "opponent": "BAN",
+              "competition": "Bangladesh tour of Sri Lanka, 2025",
+              "venue": "Pallekele",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 22,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 7.3
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2025-07-10:BAN:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-01-02",
+              "opponent": "NZ",
+              "competition": "Sri Lanka tour of New Zealand, 2024-25",
+              "venue": "Nelson",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 43,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 10.7
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2025-01-02:NZ:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2024-12-30",
+              "opponent": "NZ",
+              "competition": "Sri Lanka tour of New Zealand, 2024-25",
+              "venue": "Mount Maunganui",
+              "format": "T20I",
+              "batting": {
+                "runs": 3,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 60.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 37,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 9.2
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+              "match_id": "cricbuzz-profile:9498:2024-12-30:NZ:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/bowling"
+              ]
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
-          "history_status": "no_verified_records_in_checked_sources",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
-          ]
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
+          ],
+          "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
         {
           "name": "Nuwan Thushara",
@@ -3969,10 +5319,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "N Thushara",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -4088,15 +5439,16 @@
           "history_verified_records": 4,
           "cricsheet_canonical_name": "E Malinga",
           "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+          "history_checked_at": "2026-12-27T11:44:10.844461+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         }
       ],
       "squad_source": "https://www.icc-cricket.com/news/india-announce-white-ball-squads-for-sri-lanka-series?appview=true",
-      "squad_checked_at": "2026-12-27T11:37:16.060181+00:00"
+      "squad_checked_at": "2026-12-27T11:43:41.052220+00:00"
     }
   ],
   "squad_source": {
@@ -4107,7 +5459,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-27",
-    "checked_at": "2026-12-27T11:37:16.060181+00:00",
+    "checked_at": "2026-12-27T11:43:41.052220+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "h2h_last_5": [
@@ -4436,6 +5788,34 @@
           "gender": "male",
           "team": "India",
           "opponent": "Sri Lanka"
+        },
+        {
+          "date": "2020-01-10",
+          "teams": "India vs Sri Lanka",
+          "score": "201/6 (20.0) vs 123/10 (15.5)",
+          "result": "India won by 78 runs",
+          "format": "T20",
+          "competition": "Sri Lanka tour of India",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1202244",
+          "gender": "male",
+          "team": "India",
+          "opponent": "Sri Lanka"
+        },
+        {
+          "date": "2016-02-09",
+          "teams": "India vs Sri Lanka",
+          "score": "101/10 (18.5) vs 105/5 (18.0)",
+          "result": "Sri Lanka won by 5 wickets",
+          "format": "T20",
+          "competition": "Sri Lanka in India T20I Series",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "963697",
+          "gender": "male",
+          "team": "India",
+          "opponent": "Sri Lanka"
         }
       ],
       "Sri Lanka": [
@@ -4449,6 +5829,34 @@
           "venue": "Maharashtra Cricket Association Stadium, Pune",
           "source": "https://cricsheet.org/downloads/all_json.zip",
           "match_id": "1348641",
+          "gender": "male",
+          "team": "Sri Lanka",
+          "opponent": "India"
+        },
+        {
+          "date": "2020-01-10",
+          "teams": "India vs Sri Lanka",
+          "score": "201/6 (20.0) vs 123/10 (15.5)",
+          "result": "India won by 78 runs",
+          "format": "T20",
+          "competition": "Sri Lanka tour of India",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1202244",
+          "gender": "male",
+          "team": "Sri Lanka",
+          "opponent": "India"
+        },
+        {
+          "date": "2016-02-09",
+          "teams": "India vs Sri Lanka",
+          "score": "101/10 (18.5) vs 105/5 (18.0)",
+          "result": "Sri Lanka won by 5 wickets",
+          "format": "T20",
+          "competition": "Sri Lanka in India T20I Series",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "963697",
           "gender": "male",
           "team": "Sri Lanka",
           "opponent": "India"
@@ -4487,7 +5895,7 @@
   },
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-27",
-    "refreshed_at": "2026-12-27T11:39:04.392462+00:00"
+    "refreshed_at": "2026-12-27T11:46:27.808006+00:00"
   },
   "selected_fixture": {
     "fixture_key": "India|Sri Lanka|2026-12-27",
@@ -4506,7 +5914,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-27",
-    "checked_at": "2026-12-27T11:37:16.060181+00:00",
+    "checked_at": "2026-12-27T11:43:41.052220+00:00",
     "teams": {
       "India": [
         "Abhishek Sharma",
@@ -4564,18 +5972,18 @@
   "opencricket_profile_errors": [
     "Abhishek Sharma: HTTP 429"
   ],
-  "pcb_top_end_history_checked_at": "2026-12-27T11:38:52.016739+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-27T11:45:55.485828+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "India|Sri Lanka|2026-12-27",
-  "pavilion_t20_max_checked_at": "2026-12-27T11:38:59.517354+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-27T11:46:04.133476+00:00",
   "pavilion_t20_max_target_key": "India|Sri Lanka|2026-12-27",
   "bigballsdata_player_history_target_key": "India|Sri Lanka|2026-12-27",
-  "bigballsdata_player_history_attempted_at": "2026-12-27T11:38:59.600277+00:00",
-  "google_discovered_venue_checked_at": "2026-12-27T11:39:01.148370+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-27T11:46:04.230369+00:00",
+  "google_discovered_venue_checked_at": "2026-12-27T11:46:25.285619+00:00",
   "google_discovered_venue_status": "empty_discovery",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-27T11:39:04.150401+00:00",
+  "official_league_sources_checked_at": "2026-12-27T11:46:27.537133+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "bigballsdata_player_history_series": "Sri Lanka in India 2026/27 — 3rd T20I",
   "bigballsdata_player_history_matches_checked": 0,
@@ -4583,69 +5991,32 @@
   "bigballsdata_player_history_unavailable_scorecards": 7,
   "bigballsdata_player_history_invalid_scorecards": 0,
   "bigballsdata_player_history_version": 1,
-  "google_discovered_venue_discovery_attempts": [
-    {
-      "query": "site:primecaptain.com/cricket/records/venues-grounds/ \"maharashtra-cricket-association-stadium\" \"Men's Twenty20 Internationals\" Match results",
-      "raw_result_count": 3,
-      "after_domain_filter_count": 0,
-      "after_page_type_filter_count": 0,
-      "canonical_url_count": 0
-    },
-    {
-      "query": "site:primecaptain.com/cricket/records/venues-grounds/ Maharashtra Cricket Association Stadium T20 match results",
-      "raw_result_count": 3,
-      "after_domain_filter_count": 0,
-      "after_page_type_filter_count": 0,
-      "canonical_url_count": 0
-    }
-  ],
+  "google_discovered_venue_discovery_attempts": [],
   "google_discovered_venue_funnel": {
-    "raw_result_count": 6,
+    "raw_result_count": 0,
     "after_domain_filter_count": 0,
     "after_page_type_filter_count": 0,
     "canonical_url_count": 0
   },
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "India|Sri Lanka|2026-12-27",
-  "cricsheet_archives_checked": 0,
+  "cricsheet_archives_checked": 3,
   "espncricinfo_direct_failures": {
-    "Naman Dhir": "HTTP Error 403: Forbidden",
-    "Vaibhav Sooryavanshi": "HTTP Error 403: Forbidden",
-    "Shreyas Iyer": "HTTP Error 403: Forbidden",
-    "Axar Patel": "HTTP Error 403: Forbidden",
-    "Ishan Kishan": "HTTP Error 403: Forbidden",
-    "Varun Chakaravarthy": "HTTP Error 403: Forbidden",
-    "Mohammed Siraj": "HTTP Error 403: Forbidden",
-    "Arshdeep Singh": "HTTP Error 403: Forbidden",
-    "Kusal Mendis": "HTTP Error 403: Forbidden",
-    "Pathum Nissanka": "HTTP Error 403: Forbidden",
-    "Gurnoor Brar": "HTTP Error 403: Forbidden",
-    "Lahiru Udara": "HTTP Error 403: Forbidden",
-    "Sineth Jayawardena": "HTTP Error 403: Forbidden",
-    "Chamindu Wickramasinghe": "HTTP Error 403: Forbidden",
-    "Kamindu Mendis": "HTTP Error 403: Forbidden",
-    "Dasun Shanaka": "HTTP Error 403: Forbidden",
-    "Janith Liyanage": "HTTP Error 403: Forbidden",
-    "Vijayakanth Viyaskanth": "HTTP Error 403: Forbidden",
-    "Tharindu Ratnayake": "HTTP Error 403: Forbidden",
-    "Maheesh Theekshana": "HTTP Error 403: Forbidden",
-    "Dushmantha Chameera": "HTTP Error 403: Forbidden",
-    "Binura Fernando": "HTTP Error 403: Forbidden",
-    "Eshan Malinga": "HTTP Error 403: Forbidden"
+    "Tharindu Ratnayake": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-27T11:37:22.422148+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-27T11:44:18.747455+00:00",
   "espncricinfo_direct_version": 12,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-27T11:31:27.934758+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-27T11:38:49.451784+00:00",
+  "team_last_5_checked_at": "2026-12-27T11:44:40.310418+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-27T11:45:53.186705+00:00",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-27",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-27T11:38:49.451784+00:00",
+      "checked_at": "2026-12-27T11:45:53.186705+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -4695,11 +6066,11 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-27T11:38:52.016739+00:00"
+      "checked_at": "2026-12-27T11:45:55.485828+00:00"
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-27T11:38:59.517354+00:00",
+      "checked_at": "2026-12-27T11:46:04.133476+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -4739,8 +6110,9 @@
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-27T11:39:00.926169+00:00",
+  "fenstats_venue_checked_at": "2026-12-27T11:46:05.454087+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
-  "bigballsdata_player_history_checked_at": "2026-12-27T11:38:59.770727+00:00"
+  "cricsheet_history_checked_at": "2026-12-27T11:44:10.844461+00:00",
+  "bigballsdata_player_history_checked_at": "2026-12-27T11:46:04.288983+00:00"
 }
