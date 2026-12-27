@@ -144,6 +144,9 @@ jobs:
       - name: Verify GOOGLE IT complete-package manifest before setup 2 uses handoff data
         if: inputs.handoff_package == true
         run: python scripts/google_it_handoff_manifest.py --verify
+      - name: Re-run full GOOGLE IT section and correction audit on handoff package
+        if: inputs.handoff_package == true
+        run: python scripts/validate_squad_preview.py
       - name: Test dismissal logic
         run: python -m unittest discover -s tests -v
       - name: Verify optional BigBallsData API key and cricket coverage
