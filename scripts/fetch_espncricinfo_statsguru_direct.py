@@ -144,28 +144,79 @@ def stats_guru_name_match(query_name,candidate_name):
         return False
     return all(t==c or (c and c[0]==t[0]) for t,c in zip(target_middle,candidate_middle))
 
+class GooglePlayerSearchParser(HTMLParser):
+    """Extract ESPN player IDs from Google result links, never from snippets as stats."""
+    def __init__(self):
+        super().__init__(); self.current=None; self.anchors=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            href=dict(attrs).get("href") or ""
+            if href.startswith("/url?"):
+                params=urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
+                href=(params.get("q") or params.get("url") or [""])[0]
+            parsed=urllib.parse.urlsplit(href)
+            host=(parsed.hostname or "").casefold()
+            match=re.search(r"/ci/engine/player/(\d+)",parsed.path)
+            if parsed.scheme=="https" and host in {"stats.espncricinfo.com","www.espncricinfo.com"} and match:
+                self.current={"id":match.group(1),"name":[]}
+    def handle_data(self,data):
+        if self.current is not None: self.current["name"].append(data)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.current is not None:
+            self.current["name"]=" ".join(" ".join(self.current["name"]).split())
+            self.anchors.append(self.current); self.current=None
+
+
+def resolve_player_id_google(name):
+    """Last-resort Google discovery of an ESPN player profile; stats still come from Statsguru."""
+    query=urllib.parse.urlencode({"q":'site:stats.espncricinfo.com/ci/engine/player "'+str(name or "").strip()+'"',"num":"10"})
+    url="https://www.google.com/search?"+query
+    html=fetch(url)
+    lowered=str(html or "").casefold()
+    if any(term in lowered for term in ("unusual traffic","recaptcha","captcha","consent.google.com")):
+        raise RuntimeError("Google player-ID discovery was blocked by a challenge.")
+    parser=GooglePlayerSearchParser(); parser.feed(html)
+    wanted=" ".join(str(name or "").casefold().split())
+    candidates=[row for row in parser.anchors
+                if " ".join(str(row.get("name") or "").casefold().split())==wanted
+                or wanted in " ".join(str(row.get("name") or "").casefold().split())
+                or stats_guru_name_match(name,row.get("name"))]
+    ids={row["id"] for row in candidates}
+    if len(ids)!=1:
+        raise RuntimeError("Google did not identify one unambiguous ESPN player profile for "+str(name)+".")
+    resolved=next(iter(ids))
+    print("Resolved ESPNcricinfo ID via last-resort Google discovery: "+str(name)+" -> "+resolved)
+    return resolved
+
+
 def resolve_player_id(name):
-    """Resolve an ESPN ID from the public player metadata registry, exact names only."""
-    meta_id=find_id_in_meta(name,load_player_meta_rows())
+    """Resolve ESPN ID from metadata, direct Statsguru search, then Google as final discovery fallback."""
+    try:
+        meta_id=find_id_in_meta(name,load_player_meta_rows())
+    except Exception as exc:
+        meta_id=None
+        print("ESPN public player metadata unavailable; continuing to direct lookup: "+str(exc),file=sys.stderr)
     if meta_id:
         print("Resolved ESPNcricinfo ID from public metadata registry: "+str(name)+" -> "+meta_id)
         return meta_id
     print("No exact ESPN metadata name match; attempting public Statsguru search for "+str(name))
     query=urllib.parse.quote(str(name or "").strip())
     url="https://stats.espncricinfo.com/ci/engine/stats/analysis.html?search="+query+";template=analysis"
-    html=fetch(url)
-    parser=PlayerSearchParser(); parser.feed(html)
-    wanted=" ".join(str(name or "").casefold().split())
-    exact=[row for row in parser.anchors if " ".join(str(row.get("name") or "").casefold().split())==wanted]
-    candidates=exact or [row for row in parser.anchors if stats_guru_name_match(name,row.get("name"))]
-    ids={row["id"] for row in candidates}
-    if len(ids)==1:
-        resolved=next(iter(ids))
-        matched_name=next((str(row.get("name") or "") for row in candidates if row["id"]==resolved),"")
-        print("Resolved ESPNcricinfo ID by Statsguru name match: "+str(name)+" ["+matched_name+"] -> "+resolved)
-        return resolved
-    print("Statsguru player search candidates for "+str(name)+": "+repr(parser.anchors[:12]))
-    raise RuntimeError("Statsguru player search did not return one unambiguous name/initials ID for "+str(name)+".")
+    try:
+        html=fetch(url)
+        parser=PlayerSearchParser(); parser.feed(html)
+        wanted=" ".join(str(name or "").casefold().split())
+        exact=[row for row in parser.anchors if " ".join(str(row.get("name") or "").casefold().split())==wanted]
+        candidates=exact or [row for row in parser.anchors if stats_guru_name_match(name,row.get("name"))]
+        ids={row["id"] for row in candidates}
+        if len(ids)==1:
+            resolved=next(iter(ids))
+            matched_name=next((str(row.get("name") or "") for row in candidates if row["id"]==resolved),"")
+            print("Resolved ESPNcricinfo ID by Statsguru name match: "+str(name)+" ["+matched_name+"] -> "+resolved)
+            return resolved
+    except Exception as exc:
+        print("Direct Statsguru player lookup failed; trying Google discovery: "+str(exc),file=sys.stderr)
+    return resolve_player_id_google(name)
 
 def stats_url(pid,kind):
     query=urllib.parse.urlencode({"class":"6","template":"results","type":kind,"view":"innings","size":"200"})
