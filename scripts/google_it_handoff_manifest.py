@@ -84,9 +84,14 @@ def verify(data: dict) -> None:
         raise ValueError("research package SHA-256 does not match the handoff manifest")
     created_at = str(manifest.get("created_at") or "")
     try:
-        datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+        created = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+        if created.tzinfo is None:
+            raise ValueError("timestamp has no timezone")
     except ValueError as exc:
-        raise ValueError("handoff manifest timestamp is missing or malformed") from exc
+        raise ValueError("handoff manifest timestamp is missing, malformed or timezone-naive") from exc
+    age_seconds = (datetime.now(timezone.utc) - created.astimezone(timezone.utc)).total_seconds()
+    if age_seconds < -300 or age_seconds > 24 * 60 * 60:
+        raise ValueError("handoff manifest is from the future or older than the 24-hour handoff window")
 
 
 def main() -> int:
