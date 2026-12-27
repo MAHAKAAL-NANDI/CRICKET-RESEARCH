@@ -233,6 +233,27 @@ def load_player(player):
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
+def finalize_history_rows(records):
+    """Fill explicit discipline statuses and return source-backed history count."""
+    ordered=sorted(records,key=lambda x:x.get("date") or "",reverse=True)[:10]
+    for record in ordered:
+        record.setdefault("gender","male")
+        record.setdefault("format","T20")
+        if not isinstance(record.get("batting"),dict) or not record.get("batting"):
+            record["batting"]={"status":"did_not_bat"}
+        if not isinstance(record.get("bowling"),dict) or not record.get("bowling"):
+            record["bowling"]={"status":"did_not_bowl"}
+        record.setdefault("sources",[])
+        if record.get("source") and record["source"] not in record["sources"]:
+            record["sources"].append(record["source"])
+    verified=[r for r in ordered if r.get("match_id")
+              and isinstance(r.get("batting"),dict) and r["batting"]
+              and isinstance(r.get("bowling"),dict) and r["bowling"]
+              and any(str(u).startswith("https://") for u in
+                      (list(r.get("sources") or [])+[r.get("source")]))]
+    return ordered,len(verified)
+
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     def unique_history_count(player):
@@ -285,21 +306,7 @@ def main():
                     prior.setdefault("batting",{}); prior.setdefault("bowling",{})
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
-                ordered=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
-                # Statsguru batting and bowling tables are separate. A player may
-                # appear in one table but not the other; retain the appearance and
-                # mark the absent discipline explicitly rather than leaving an
-                # empty dict that downstream coverage checks cannot interpret.
-                for record in ordered:
-                    record.setdefault("gender","male")
-                    record.setdefault("format","T20")
-                    if not isinstance(record.get("batting"),dict) or not record.get("batting"):
-                        record["batting"]={"status":"did_not_bat"}
-                    if not isinstance(record.get("bowling"),dict) or not record.get("bowling"):
-                        record["bowling"]={"status":"did_not_bowl"}
-                    record.setdefault("sources",[])
-                    if record.get("source") and record["source"] not in record["sources"]:
-                        record["sources"].append(record["source"])
+                ordered,verified_count=finalize_history_rows(list(existing.values()))
                 player["recent_matches"]=ordered
                 verified=[r for r in ordered if r.get("match_id")
                           and isinstance(r.get("batting"),dict) and r["batting"]
@@ -307,9 +314,9 @@ def main():
                           and any(str(u).startswith("https://") for u in
                                   (list(r.get("sources") or [])+[r.get("source")]))]
                 player["history_required_records"]=10
-                player["history_verified_records"]=len(verified)
-                player["history_status"]=("complete_last_10" if len(verified)==10 else
-                                          "partial_verified_history" if verified else
+                player["history_verified_records"]=verified_count
+                player["history_status"]=("complete_last_10" if verified_count==10 else
+                                          "partial_verified_history" if verified_count else
                                           "no_verified_records_in_checked_sources")
                 player["history_checked_at"]=datetime.now(timezone.utc).isoformat()
                 checked_sources=list(player.get("history_sources_checked") or [])
@@ -318,9 +325,9 @@ def main():
                     checked_sources.append(label)
                 player["history_sources_checked"]=checked_sources
                 player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + existing verified sources"
-                player["history_coverage_note"]=f"{len(verified)}/10 sourced T20 records after ESPNcricinfo supplementation."
+                player["history_coverage_note"]=f"{verified_count}/10 sourced T20 records after ESPNcricinfo supplementation."
                 successes+=1
-                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)} rows; retained {len(verified)}/10 verified T20 records.")
+                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)} rows; retained {verified_count}/10 verified T20 records.")
             except Exception as exc:
                 player_name=str(player.get("name") or "")
                 failures[player_name]=str(exc)
