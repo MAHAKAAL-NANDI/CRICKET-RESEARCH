@@ -358,12 +358,12 @@ def primary_venue_sample_complete(rows, venue, target_date):
         date = str(row.get("date") or "")
         teams = frozenset(
             normalize_team_name(part)
-            for part in re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)
+            for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)
         )
         scores = tuple(sorted(
-            re.findall(r"^\\s*(\\d+)", part)[0]
-            for part in re.split(r"\\s+vs\\s+", str(row.get("score") or ""), flags=re.I)
-            if re.match(r"^\\s*\\d+", part)
+            re.findall(r"^\s*(\d+)", part)[0]
+            for part in re.split(r"\s+vs\s+", str(row.get("score") or ""), flags=re.I)
+            if re.match(r"^\s*\d+", part)
         ))
         if date and len(teams) == 2 and len(scores) == 2:
             keys.add((date, teams, scores))
@@ -403,7 +403,7 @@ def main():
         data["google_discovered_venue_status"] = "skipped_primary_sources_complete"
         data["google_discovered_venue_source_urls"] = []
         data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
-        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("Primary sources already supplied ten verified exact-ground scorecards; Google gap-fill skipped.")
         return
 
