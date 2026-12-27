@@ -126,7 +126,9 @@ def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
         "iplt20.com", "thehundred.com",
     )
     candidates = list(data.get("google_squad_source_candidates") or [])
-    seen = {(str(item.get("team") or ""), str(item.get("url") or "")) for item in candidates if isinstance(item, dict)}
+    active_fixture_key = "|".join([teams[0], teams[1], str(target.get("date") or ""), str(target.get("venue") or "")])
+    seen = {(str(item.get("team") or ""), str(item.get("url") or ""), str(item.get("fixture_key") or ""))
+            for item in candidates if isinstance(item, dict)}
     for team, opponent in ((teams[0], teams[1]), (teams[1], teams[0])):
         queries = (
             f'"{team}" "{opponent}" "{target.get("competition") or ""}" "{phrase}" T20 {search_year}',
@@ -144,7 +146,7 @@ def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
                     host = (parsed.hostname or "").lower().removeprefix("www.")
                     if parsed.scheme != "https" or not any(host == domain or host.endswith("." + domain) for domain in allowed_domains):
                         continue
-                    candidate_key = (team, href)
+                    candidate_key = (team, href, active_fixture_key)
                     if candidate_key not in seen:
                         seen.add(candidate_key)
                         candidates.append({
