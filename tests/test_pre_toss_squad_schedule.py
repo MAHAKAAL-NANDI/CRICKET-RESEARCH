@@ -17,7 +17,9 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         self.assertIn("active=watch_start <= now", workflow)
         self.assertIn("steps.window.outputs.pre_match == 'true'", workflow)
         self.assertIn("steps.verify.outputs.confirmed != 'true'", workflow)
-        preview = workflow.split("      - name: Dispatch complete squad preview for this fixture", 1)[1]
+        preview = workflow.split("      - name: Dispatch complete squad preview for this fixture", 1)[1].split(
+            "      - name: Dispatch final XI report build for this fixture", 1
+        )[0]
         self.assertIn("gh workflow run research-only.yml", preview)
         self.assertIn("no Telegram message is permitted before verified official XIs", preview)
         self.assertNotIn("gh workflow run build-report.yml", preview)
