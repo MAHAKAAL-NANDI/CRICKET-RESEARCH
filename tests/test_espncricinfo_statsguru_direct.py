@@ -76,6 +76,19 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertEqual(normalized, [])
         self.assertEqual(count, 0)
 
+    def test_rows_on_or_after_fixture_date_are_excluded(self):
+        rows = [{
+            "date": day,
+            "opponent": "Opponent",
+            "match_id": "espn:" + day,
+            "source": "https://stats.espncricinfo.com/ci/engine/player/123.html?class=6",
+            "batting": {"runs": 10},
+            "bowling": {"status": "did_not_bowl"},
+        } for day in ("2026-12-25", "2026-12-27", "2026-12-28")]
+        normalized, count = finalize_history_rows(rows, before_date="2026-12-27")
+        self.assertEqual(count, 1)
+        self.assertEqual([row["date"] for row in normalized], ["2026-12-25"])
+
     def test_history_is_capped_at_latest_ten_records(self):
         rows = [{
             "date": f"2026-12-{day:02d}",
