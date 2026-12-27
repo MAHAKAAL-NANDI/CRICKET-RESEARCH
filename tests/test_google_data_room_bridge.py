@@ -76,6 +76,64 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
             self.assertEqual(result["status"], "fixture_mismatch")
             self.assertFalse((root / "cache.sqlite").exists())
 
+    def test_google_discovery_queries_both_teams_for_h2h_and_form_scorecards(self):
+        queries = []
+        html = f'<html><body><a href="{URL}">scorecard</a></body></html>'
+        def searcher(query):
+            queries.append(query)
+            return html
+        found = bridge.discover_scorecard_urls(
+            "ENGIE Stadium, Sydney, Australia", "2026-12-27", searcher,
+            ["Side A", "Side B"],
+        )
+        self.assertEqual(found, [URL])
+        self.assertTrue(any('"Side A" "Side B"' in query for query in queries))
+        self.assertTrue(any('"Side A"' in query for query in queries))
+        self.assertTrue(any('"Side B"' in query for query in queries))
+
+    def test_validated_google_scorecards_fill_h2h_and_both_team_form_panels(self):
+        record = raw_record()
+        record["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        research = {
+            "h2h_last_5": [],
+            "team_last_5": {"Side A": [], "Side B": []},
+        }
+        result = bridge._merge_google_panels(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"},
+        )
+        self.assertEqual(result["h2h_count"], 1)
+        self.assertEqual(result["team_form_counts"], {"Side A": 1, "Side B": 1})
+        self.assertEqual(research["h2h_last_5"][0]["match_id"], "98765")
+        self.assertEqual(research["team_last_5"]["Side A"][0]["result"], "Won")
+        self.assertEqual(research["team_last_5"]["Side B"][0]["result"], "Lost")
+        self.assertEqual(research["team_last_5"]["Side B"][0]["score"], "140/8 (20.0)")
+
+    def test_google_panel_fallback_rejects_women_dls_future_and_non_t20_records(self):
+        base = raw_record()
+        base["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        rejected = [
+            dict(base, match_id="women", match_gender="female"),
+            dict(base, match_id="dls", dls_applied=True),
+            dict(base, match_id="future", match_date="2026-12-27"),
+            dict(base, match_id="odi", match_format="ODI"),
+            dict(base, match_id="abandoned", match_result="Match abandoned"),
+        ]
+        research = {"h2h_last_5": [], "team_last_5": {"Side A": [], "Side B": []}}
+        result = bridge._merge_google_panels(
+            research, rejected,
+            {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"},
+        )
+        self.assertEqual(result["candidate_scorecards"], 0)
+        self.assertEqual(result["h2h_count"], 0)
+        self.assertEqual(result["team_form_counts"], {"Side A": 0, "Side B": 0})
+
     def test_import_gate_requires_exact_identity_mens_t20_completed_before_target(self):
         candidates = [
             raw_record(),
