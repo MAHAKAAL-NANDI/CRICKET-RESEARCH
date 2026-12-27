@@ -11,6 +11,7 @@ on:
       - "scripts/render_template_image.py"
       - "tests/test_source_hub.py"
       - "tests/test_report_player_history_merge.py"
+      - "tests/test_same_ground_coverage_merge.py"
       - ".github/workflows/source-hub-tests.yml"
   push:
     branches:
@@ -45,3 +46,4 @@ jobs:
         run: |
           python -m unittest tests/test_source_hub.py -v
           python -m unittest tests/test_report_player_history_merge.py -v
+          python -m unittest tests/test_same_ground_coverage_merge.py -v
