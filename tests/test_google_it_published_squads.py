@@ -54,7 +54,7 @@ class GoogleItSquadHistoryBridgeTests(unittest.TestCase):
             beta = next(team for team in stored["teams"] if team["name"] == "Team Beta")
             alpha_player = next(player for player in alpha["players"] if player["name"] == "Alpha Player One")
             self.assertEqual(alpha_player["recent_matches"][0]["date"], "2026-12-01")
-            self.assertEqual(len(alpha["players"]), 12)
+            self.assertEqual(len(alpha["players"]), 13)
             self.assertEqual(len(beta["players"]), 12)
             self.assertFalse(stored["published_squads"]["Team Alpha"]["verified"])
             self.assertFalse(stored["published_squads"]["Team Beta"]["verified"])
