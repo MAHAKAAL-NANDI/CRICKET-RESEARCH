@@ -41,13 +41,70 @@ class ScorecardPipelineTests(unittest.TestCase):
             cache_key("https://espncricinfo.com/scorecard/123/"),
         )
 
-    def test_sqlite_cache_deduplicates_canonical_urls(self):
+    def test_sqlite_cache_deduplicates_permanent_completed_history(self):
         with tempfile.TemporaryDirectory() as directory:
             cache = ScorecardCache(Path(directory) / "pages.sqlite")
-            cache.put("https://espncricinfo.com/scorecard/123/?utm_campaign=a", "<html>scorecard</html>")
+            cache.put(
+                "https://espncricinfo.com/scorecard/123/?utm_campaign=a",
+                "<html>scorecard</html>", permanent=True, match_status="verified",
+            )
             found = cache.get("https://espncricinfo.com/scorecard/123#tab")
             self.assertEqual(found["body"], "<html>scorecard</html>")
             self.assertEqual(found["source_url"], "https://espncricinfo.com/scorecard/123")
+            self.assertEqual(found["cache_tier"], "completed_historical")
+            self.assertIsNone(found["expires_at"])
+
+    def test_permanent_cache_requires_a_finalized_match_status(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ScorecardCache(Path(directory) / "pages.sqlite")
+            for status in (None, "live", "rain_delayed", "rejected", "pending"):
+                with self.subTest(status=status):
+                    with self.assertRaisesRegex(ValueError, "finalized status"):
+                        cache.put(
+                            "https://espncricinfo.com/scorecard/123", "page",
+                            permanent=True, match_status=status,
+                        )
+
+    def test_transient_cache_requires_ttl_and_expires_as_a_miss(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ScorecardCache(Path(directory) / "pages.sqlite")
+            url = "https://espncricinfo.com/scorecard/123"
+            with self.assertRaisesRegex(ValueError, "positive ttl_seconds"):
+                cache.put(url, "live page", permanent=False)
+            cache.put(url, "live page", permanent=False, ttl_seconds=300)
+            self.assertEqual(cache.get(url)["cache_tier"], "transient")
+            with cache._connect() as db:
+                db.execute(
+                    "UPDATE fetched_pages SET expires_at=? WHERE cache_key=?",
+                    ("2000-01-01T00:00:00+00:00", cache_key(url)),
+                )
+            self.assertIsNone(cache.get(url))
+            with cache._connect() as db:
+                self.assertIsNone(db.execute(
+                    "SELECT 1 FROM fetched_pages WHERE cache_key=?", (cache_key(url),)
+                ).fetchone())
+
+    def test_uncacheable_live_or_unparsed_page_bypasses_storage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ScorecardCache(Path(directory) / "pages.sqlite")
+            url = "https://espncricinfo.com/scorecard/live"
+            self.assertIsNone(cache.put(url, "unparsed", permanent=False, cacheable=False))
+            self.assertIsNone(cache.get(url))
+
+    def test_cache_migrates_existing_foundation_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "legacy.sqlite"
+            import sqlite3
+            with sqlite3.connect(path) as db:
+                db.execute("""CREATE TABLE fetched_pages (
+                    cache_key TEXT PRIMARY KEY, canonical_url TEXT NOT NULL,
+                    fetched_at TEXT NOT NULL, http_status INTEGER NOT NULL,
+                    content_type TEXT NOT NULL, body TEXT NOT NULL
+                )""")
+            ScorecardCache(path)
+            with sqlite3.connect(path) as db:
+                columns = {row[1] for row in db.execute("PRAGMA table_info(fetched_pages)")}
+            self.assertTrue({"cache_tier", "match_status", "expires_at"}.issubset(columns))
 
     def test_query_templates_cover_venue_players_and_h2h(self):
         queries = discovery_queries("Eden Park", 2026, ["Player One"], "Side A", "Side B")
@@ -90,6 +147,42 @@ class ScorecardPipelineTests(unittest.TestCase):
         result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
         self.assertEqual(result["validation_status"], "rejected")
         self.assertIn("bowler overs", result["validation_reason"])
+
+    def test_base_six_split_bowler_overs_exact_rollover(self):
+        match = valid_match()
+        for inn in match["innings"]:
+            inn["legal_balls"] = 36
+            inn["bowlers"] = [
+                {"name": "Bowler A", "overs": "3.4", "runs_conceded": 70},
+                {"name": "Bowler B", "overs": "2.2", "runs_conceded": 70},
+            ]
+        result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
+        self.assertEqual(result["validation_status"], "verified")
+
+    def test_base_six_full_twenty_over_split_across_six_bowlers(self):
+        match = valid_match()
+        figures = ("4.0", "4.0", "3.5", "3.4", "2.3", "2.0")
+        for inn in match["innings"]:
+            inn["legal_balls"] = 120
+            inn["bowlers"] = [
+                {"name": f"Bowler {index}", "overs": overs,
+                 "runs_conceded": 140 if index == 0 else 0}
+                for index, overs in enumerate(figures)
+            ]
+        result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
+        self.assertEqual(result["validation_status"], "verified")
+
+    def test_invalid_ball_digit_in_split_overs_is_rejected(self):
+        match = valid_match()
+        for inn in match["innings"]:
+            inn["legal_balls"] = 36
+            inn["bowlers"] = [
+                {"name": "Bowler A", "overs": "3.4", "runs_conceded": 70},
+                {"name": "Bowler B", "overs": "2.6", "runs_conceded": 70},
+            ]
+        result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
+        self.assertEqual(result["validation_status"], "rejected")
+        self.assertIn("more than five balls", result["validation_reason"])
 
     def test_venue_success_does_not_open_other_section_gates_or_telegram(self):
         statuses = {
