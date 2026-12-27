@@ -12,11 +12,16 @@ ALIASES = {
     "subrata roy sahara stadium": "maharashtra cricket association stadium",
     "maharashtra cricket association stadium gahunje": "maharashtra cricket association stadium",
     "mca international stadium": "maharashtra cricket association stadium",
+    # The Gabba is also listed in scorecard archives as Brisbane Cricket Ground.
+    # These are the same exact venue; normalize both names before venue filtering.
+    "the gabba": "brisbane cricket ground",
+    "gabba": "brisbane cricket ground",
+    "brisbane cricket ground": "brisbane cricket ground",
 }
 
 
 def canonical_ground(value):
     """Drop the city suffix and parenthetical alias, then resolve known names."""
-    base = re.sub(r"\s*\([^)]*\)", "", str(value or "").split(",", 1)[0])
+    base = re.sub(r"\\s*\\([^)]*\\)", "", str(value or "").split(",", 1)[0])
     key = " ".join(re.sub(r"[^a-z0-9]+", " ", base.casefold()).split())
     return ALIASES.get(key, key)
