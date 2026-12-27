@@ -334,7 +334,7 @@ def _merge_recent_rows(existing, incoming, limit=5):
 
 
 def _team_form_row(row: dict, team: str) -> dict | None:
-    sides = [part.strip() for part in re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)]
+    sides = [part.strip() for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
     if len(sides) != 2:
         return None
     normalized = [" ".join(side.casefold().split()) for side in sides]
@@ -343,12 +343,12 @@ def _team_form_row(row: dict, team: str) -> dict | None:
         return None
     own_index = normalized.index(wanted)
     other_index = 1 - own_index
-    scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
     if len(scores) != 2:
         return None
     result_text = str(row.get("result") or "")
     result_lower = result_text.casefold()
-    if "tied" in result_lower or re.search(r"\\btie\\b", result_lower):
+    if "tied" in result_lower or re.search(r"\btie\b", result_lower):
         result = "Tied"
     elif "won" in result_lower:
         winner = result_lower.split(" won", 1)[0].strip()
@@ -387,7 +387,7 @@ def _merge_google_panels(research: dict, raw_records, target: dict) -> dict:
     if len(expected) == 2 and all(target_teams):
         for row in candidates:
             sides = {" ".join(side.casefold().split())
-                     for side in re.split(r"\\s+vs\\s+", row["teams"], flags=re.I)}
+                     for side in re.split(r"\s+vs\s+", row["teams"], flags=re.I)}
             if sides == expected:
                 h2h_rows.append(row)
     research["h2h_last_5"] = _merge_recent_rows(
@@ -440,7 +440,8 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         return {"status": "fixture_mismatch", "exit_code": 2}
 
     try:
-        urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher,\n                                       [target.get("team_1"), target.get("team_2")])
+        urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher,
+                                       [target.get("team_1"), target.get("team_2")])
         cache = ScorecardCache(cache_path)
         collected = collect_from_discovered_urls(
             urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
