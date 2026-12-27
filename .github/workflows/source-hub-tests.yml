@@ -5,6 +5,7 @@ on:
     paths:
       - "scripts/source_hub.py"
       - "scripts/run_source_adapters.py"
+      - "scripts/fetch_cricsheet_histories.py"
       - ".github/workflows/research-only.yml"
       - "scripts/build_report.py"
       - "scripts/verify_official_board_xi.py"
