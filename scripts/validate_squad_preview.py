@@ -204,6 +204,68 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
             raise SystemExit(f"GOOGLE IT incomplete: {team} overall form contains a non-pre-match record.")
 
 
+def validate_correction_audit(data, expected, target_date):
+    """Cross-check identity, duplicate keys and conflicting scorecard facts across panels."""
+    panels = []
+    h2h = data.get("h2h_last_5") or []
+    venue = data.get("venue_last_10_matches") or []
+    forms = data.get("team_last_5") or {}
+    same = (data.get("same_ground_last_5") or {}).get("by_team") or {}
+    panels.append(("head-to-head", h2h))
+    panels.append(("exact-ground", venue))
+    for team in expected:
+        panels.append((f"{team} form", forms.get(team) or []))
+        panels.append((f"{team} same-ground", same.get(team) or []))
+
+    seen_by_panel = {}
+    cross_source = {}
+    allowed_formats = {"T20", "T20I", "IT20"}
+    rejected_results = ("dls", "revised target", "no result", "abandoned", "match abandoned")
+    for label, rows in panels:
+        if not isinstance(rows, list):
+            raise SystemExit(f"GOOGLE IT correction audit failed: {label} is not a record list.")
+        seen = set()
+        for index, row in enumerate(rows):
+            if not isinstance(row, dict):
+                raise SystemExit(f"GOOGLE IT correction audit failed: {label}[{index}] is not a record.")
+            match_id = str(row.get("match_id") or row.get("provider_match_id") or "").strip()
+            date = str(row.get("date") or "")
+            score = norm(row.get("score") or "")
+            teams_text = norm(row.get("teams") or "")
+            opponent = norm(row.get("opponent") or "")
+            row_team = norm(row.get("team") or "")
+            fallback = (date, teams_text or row_team, opponent, score)
+            identity = ("id", match_id) if match_id else ("row", fallback)
+            if identity in seen:
+                raise SystemExit(f"GOOGLE IT correction audit failed: duplicate match record in {label}: {match_id or fallback}.")
+            seen.add(identity)
+
+            result = str(row.get("result") or "").casefold()
+            if any(token in result for token in rejected_results):
+                raise SystemExit(f"GOOGLE IT correction audit failed: excluded result type appears in {label}.")
+            row_format = str(row.get("format") or "").upper()
+            if row_format and row_format not in allowed_formats:
+                raise SystemExit(f"GOOGLE IT correction audit failed: non-men's-T20 format appears in {label}.")
+            row_gender = str(row.get("gender") or "").casefold()
+            if row_gender and row_gender != "male":
+                raise SystemExit(f"GOOGLE IT correction audit failed: non-men's record appears in {label}.")
+            if row_team and row_team not in {norm(team) for team in expected}:
+                raise SystemExit(f"GOOGLE IT correction audit failed: unexpected target-team identity in {label}.")
+            if date and date >= target_date:
+                raise SystemExit(f"GOOGLE IT correction audit failed: post-fixture or same-day record appears in {label}.")
+
+            if match_id:
+                signature = (date, score, canonical_ground(row.get("venue")) if row.get("venue") else "")
+                previous = cross_source.get(match_id)
+                if previous is not None and previous != signature:
+                    raise SystemExit(
+                        f"GOOGLE IT correction audit failed: conflicting date/score/venue for match ID {match_id}."
+                    )
+                cross_source[match_id] = signature
+        seen_by_panel[label] = len(seen)
+    return {"panels_checked": len(panels), "match_ids_cross_checked": len(cross_source)}
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     match = data.get("target_match") or {}
@@ -259,6 +321,8 @@ def main():
             )
 
     validate_sections(data, expected, target_date, match.get("venue") or "", str(match.get("format") or "T20").upper())
+    audit = validate_correction_audit(data, expected, target_date)
+    print("GOOGLE IT correction audit passed: " + str(audit))
     print("GOOGLE IT complete: every published-squad member has complete sourced T20-family history and every required research panel is verified.")
 
 
