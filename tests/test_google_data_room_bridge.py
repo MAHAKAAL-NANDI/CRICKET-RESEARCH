@@ -264,6 +264,45 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
             self.assertEqual(saved["google_scorecard_records"][0]["match_id"], "98765")
             self.assertEqual(saved["venue_last_10_matches"][0]["match_id"], "98765")
 
+    def test_empty_google_gap_fill_preserves_verified_primary_venue_scorecards(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = root / "fixture.json"
+            research = root / "research.json"
+            fixture.write_text(json.dumps({"target_match": TARGET}))
+            primary_rows = []
+            for index in range(10):
+                day = index + 1
+                primary_rows.append({
+                    "date": f"2026-12-{day:02d}",
+                    "teams": "Side A vs Side B",
+                    "score": "150/5 (20.0) vs 140/8 (20.0)",
+                    "result": "Side A won by 10 runs",
+                    "venue": "ENGIE Stadium, Sydney",
+                    "format": "T20",
+                    "gender": "male",
+                    "source": "https://cricsheet.org/downloads/all_json.zip",
+                    "match_id": f"primary-{index}",
+                })
+            original = {
+                "target_match": TARGET,
+                "venue_last_10_matches": primary_rows,
+            }
+            research.write_text(json.dumps(original))
+            empty = {
+                "scorecard_records": [], "records": [], "qualifying_records": [],
+                "candidate_url_count": 0, "retrieved_scorecard_count": 0,
+                "ground_stats": None,
+            }
+            with patch.object(bridge, "discover_scorecard_urls", return_value=[]), patch.object(
+                bridge, "collect_from_discovered_urls", return_value=empty
+            ):
+                result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
+            saved = json.loads(research.read_text())
+            self.assertEqual(result["status"], "no_validated_matches")
+            self.assertEqual(len(saved["venue_last_10_matches"]), 10)
+            self.assertTrue(all(not row.get("google_discovered") for row in saved["venue_last_10_matches"]))
+
     def test_atomic_replace_failure_preserves_original_and_cleans_temp(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
