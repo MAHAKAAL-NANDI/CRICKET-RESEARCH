@@ -42,6 +42,8 @@ on:
       - tests/test_load_fixture_json.py
       - tests/test_fenstats_venue.py
       - tests/test_google_discovered_venue.py
+      - scripts/scorecard_validation.py
+      - tests/test_scorecard_validation.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
       - tests/test_match_slots.py
