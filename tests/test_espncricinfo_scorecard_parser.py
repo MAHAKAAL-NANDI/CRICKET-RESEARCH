@@ -42,6 +42,8 @@ class ESPNcricinfoParserTests(unittest.TestCase):
         self.assertEqual(parsed["innings"][1]["total_runs"], 131)
         result = validate_espncricinfo_html(html, STANDARD_URL)
         self.assertEqual(result["validation_status"], "verified", result)
+        self.assertEqual(result["source"], result["source_url"])
+        self.assertTrue(result["source"].startswith("https://www.espncricinfo.com/"))
 
     def test_dnb_rows_are_excluded_and_dls_is_verified(self):
         html = read_fixture("sri-lanka-india-dls-2024.html")
@@ -132,8 +134,9 @@ class ESPNcricinfoParserTests(unittest.TestCase):
         html = read_fixture("india-pakistan-asia-cup-2025.html")
         with tempfile.TemporaryDirectory() as directory:
             cache = ScorecardCache(Path(directory) / "scorecards.sqlite")
-            rejected = {"validation_status": "rejected"}
-            self.assertIsNone(cache_finalized_scorecard(cache, html, STANDARD_URL, rejected))
+            damaged = html.replace("127/9", "126/9")
+            rejected = {"validation_status": "verified"}  # caller-supplied status must not override parser validation
+            self.assertIsNone(cache_finalized_scorecard(cache, damaged, STANDARD_URL, rejected))
             self.assertIsNone(cache.get(STANDARD_URL))
             verified = validate_espncricinfo_html(html, STANDARD_URL)
             self.assertEqual(verified["validation_status"], "verified")
