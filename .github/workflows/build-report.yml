@@ -112,8 +112,10 @@ jobs:
               summary.write(f"- Venue: {staged['venue']}\n")
           PY
       - name: Load active fixture from data/fixture.json
+        if: inputs.handoff_package != true
         run: python scripts/load_fixture_json.py
       - name: Bind Cricbuzz match ID when available (optional source)
+        if: inputs.handoff_package != true
         run: |
           python - <<'PY'
           import json, os
@@ -268,6 +270,7 @@ jobs:
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
       - name: Mark reduced verified T20 history targets
+        if: inputs.handoff_package != true
         run: python scripts/enforce_t20_histories.py --mark
       - name: Check exact-fixture official XI provenance
         id: xi_gate
