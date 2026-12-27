@@ -162,8 +162,8 @@ class ScorecardPipelineTests(unittest.TestCase):
         for inn in match["innings"]:
             inn["legal_balls"] = 36
             inn["bowlers"] = [
-                {"name": "Bowler A", "overs": "3.4", "runs_conceded": 70},
-                {"name": "Bowler B", "overs": "2.2", "runs_conceded": 70},
+                {"name": "Bowler A", "overs": "3.4", "runs_conceded": 75},
+                {"name": "Bowler B", "overs": "2.2", "runs_conceded": 75},
             ]
         result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
         self.assertEqual(result["validation_status"], "verified")
