@@ -129,7 +129,7 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
         parser = _AnchorParser()
         parser.feed(body)
         found.update(url for href in parser.links if (url := canonical_scorecard_url(href)))
-    return sorted(found)
+    return sorted(found)[:30]
 
 
 def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
@@ -312,6 +312,17 @@ def _scorecard_panel_row(record: dict) -> dict | None:
 
 
 def _panel_row_key(row: dict):
+    sides = [part.strip() for part in re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)]
+    score_parts = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    totals = []
+    for part in score_parts:
+        match = re.match(r"\\s*(\\d+)", part)
+        if match:
+            totals.append(match.group(1))
+    if len(sides) == 2 and len(totals) == 2 and row.get("date"):
+        return ("match", str(row.get("date")),
+                tuple(sorted(" ".join(side.casefold().split()) for side in sides)),
+                tuple(sorted(totals)))
     match_id = str(row.get("match_id") or "").strip()
     if match_id:
         return ("id", match_id)
