@@ -209,7 +209,7 @@ def get_rows(html,source_url,kind):
     html_preview=re.sub(r"\\s+"," ",str(html)[:700])
     raise RuntimeError("Statsguru batting innings table not found; parsed table headers="+repr(header_samples)+"; HTML preview="+repr(html_preview)+".")
 
-def load_player(player):
+def load_player(player, before_date=None):
     name=player.get("name") or ""
     pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
     if not pid:
@@ -218,6 +218,9 @@ def load_player(player):
     bowling_url=stats_url(pid,"bowling")
     batting=get_rows(fetch(batting_url),batting_url,"batting")
     bowling=get_rows(fetch(bowling_url),bowling_url,"bowling")
+    if before_date:
+        batting=[row for row in batting if str(row.get("date") or "") < str(before_date)]
+        bowling=[row for row in bowling if str(row.get("date") or "") < str(before_date)]
     if not batting and not bowling:
         raise RuntimeError("Statsguru returned no T20 batting or bowling appearances.")
     merged={}
@@ -233,9 +236,10 @@ def load_player(player):
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
-def finalize_history_rows(records):
-    """Fill explicit discipline statuses and return source-backed history count."""
-    ordered=sorted(records,key=lambda x:x.get("date") or "",reverse=True)[:10]
+def finalize_history_rows(records, before_date=None):
+    """Fill discipline statuses and count only sourced pre-fixture T20 records."""
+    eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
+    ordered=sorted(eligible,key=lambda x:x.get("date") or "",reverse=True)[:10]
     for record in ordered:
         record.setdefault("gender","male")
         record.setdefault("format","T20")
@@ -269,7 +273,7 @@ def main():
     successes=0
     failures={}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures={pool.submit(load_player,p):p for p in players}
+        futures={pool.submit(load_player,p,str((data.get("target_match") or {}).get("date") or "")):p for p in players}
         for future in as_completed(futures):
             player=futures[future]
             try:
@@ -306,7 +310,7 @@ def main():
                     prior.setdefault("batting",{}); prior.setdefault("bowling",{})
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
-                ordered,verified_count=finalize_history_rows(list(existing.values()))
+                ordered,verified_count=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
                 player["recent_matches"]=ordered
                 player["history_required_records"]=10
                 player["history_verified_records"]=verified_count
@@ -330,7 +334,7 @@ def main():
     data["espncricinfo_direct_failures"]=failures
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=13
+    data["espncricinfo_direct_version"]=14
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
