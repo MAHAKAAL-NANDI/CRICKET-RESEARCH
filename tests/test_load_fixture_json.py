@@ -79,8 +79,8 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             "Team B":[f"B{i}" for i in range(14)],
         }
         research["google_verified_squad_sources"]={
-            "Team A":{"source_url":"https://www.cricbuzz.com/cricket-match-squads/123","status":"verified_published_squad"},
-            "Team B":{"source_url":"https://www.cricbuzz.com/cricket-match-squads/123","status":"verified_published_squad"},
+            "Team A":{"source_url":"https://www.cricbuzz.com/cricket-match-squads/123","status":"verified_published_squad","fixture_key":"Team A|Team B|2099-12-20|Ground"},
+            "Team B":{"source_url":"https://www.cricbuzz.com/cricket-match-squads/123","status":"verified_published_squad","fixture_key":"Team A|Team B|2099-12-20|Ground"},
         }
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.prepare(root,fixture,research)
