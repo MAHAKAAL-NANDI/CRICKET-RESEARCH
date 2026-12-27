@@ -7742,13 +7742,13 @@
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
-    "Callum Vidler": "HTTP Error 403: Forbidden",
     "Mitchell Perry": "HTTP Error 403: Forbidden",
+    "Callum Vidler": "HTTP Error 403: Forbidden",
     "Oli Patterson": "Google did not identify one unambiguous ESPN player profile for Oli Patterson.",
     "Lachlan Bangs": "Google did not identify one unambiguous ESPN player profile for Lachlan Bangs."
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-27T22:50:45.030371+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-27T22:51:07.853008+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_checked_at": "2026-12-27T22:44:47.499207+00:00",
   "google_squad_source_candidates": [
@@ -7886,6 +7886,6 @@
   },
   "google_squad_verification_status": "complete",
   "google_squad_verified_at": "2026-12-27T22:47:42.557701+00:00",
-  "google_it_search_round": 9,
-  "google_it_search_round_updated_at": "2026-12-27T22:50:45.038473+00:00"
+  "google_it_search_round": 10,
+  "google_it_search_round_updated_at": "2026-12-27T22:51:07.861167+00:00"
 }
