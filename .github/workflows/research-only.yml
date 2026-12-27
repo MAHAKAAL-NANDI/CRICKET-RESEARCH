@@ -177,11 +177,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/fetch_fenstats_venue.py
-      - name: Supplement exact-ground venue sample from discovered scorecards
+      - name: Google gap-fill for remaining exact-ground venue scorecards
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/fetch_google_discovered_venue.py
-      - name: Import validated Google-discovered scorecards into DATA ROOM
+      - name: Import only validated Google-discovered scorecards into DATA ROOM
         run: |
           if ! python scripts/google_data_room_bridge.py; then
             echo "::warning::Google-to DATA ROOM bridge did not complete; continuing with independent collectors."

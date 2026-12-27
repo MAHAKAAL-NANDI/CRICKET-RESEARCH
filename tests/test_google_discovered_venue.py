@@ -10,7 +10,7 @@ SPEC.loader.exec_module(google_venue)
 
 
 class GoogleDiscoveredVenueTests(unittest.TestCase):
-    def test_http_200_zero_urls_and_ten_stale_rows_stays_blocked_for_telegram(self):
+    def test_empty_google_discovery_is_not_a_readiness_gate(self):
         from importlib.util import spec_from_file_location
         validator_path = Path(__file__).resolve().parents[1] / "scripts" / "validate_research_ready.py"
         spec = spec_from_file_location("research_ready", validator_path)
@@ -23,10 +23,9 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
                 "venue_last_10_matches": stale_rows}
         self.assertEqual(status, "empty_discovery")
         readiness_ok, reason = validator.validate_google_venue_discovery(data)
-        self.assertFalse(readiness_ok)
-        self.assertIn("not success", reason)
+        self.assertTrue(readiness_ok, reason)
 
-    def test_empty_google_discovery_with_ten_existing_rows_fails_readiness(self):
+    def test_primary_collector_rows_do_not_require_google_discovery(self):
         from importlib.util import spec_from_file_location
         validator_path = Path(__file__).resolve().parents[1] / "scripts" / "validate_research_ready.py"
         spec = spec_from_file_location("research_ready", validator_path)
@@ -36,8 +35,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
                 "google_discovered_venue_source_urls": [],
                 "venue_last_10_matches": [{"date": "2025-01-01"} for _ in range(10)]}
         ok, reason = validator.validate_google_venue_discovery(data)
-        self.assertFalse(ok)
-        self.assertIn("not success", reason)
+        self.assertTrue(ok, reason)
 
     def test_google_credited_row_must_match_both_canonical_urls(self):
         from importlib.util import spec_from_file_location
@@ -168,6 +166,32 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
             rows_before_2024 = google_venue.collect_rows("https://primecaptain.com/results", "https://primecaptain.com/totals", "Niranjan Shah Stadium, Rajkot, India", "2024-01-01")
         self.assertEqual(len(rows_before_2024), 1)
         self.assertEqual(rows_before_2024[0]["date"], "2023-01-07")
+
+
+    def test_google_is_skipped_only_for_ten_verified_primary_scorecards(self):
+        rows = []
+        for index in range(10):
+            rows.append({
+                "date": f"2026-01-{index + 1:02d}",
+                "teams": f"Team {index} vs Opponent {index}",
+                "score": "150/5 vs 140/8",
+                "result": f"Team {index} won by 10 runs",
+                "venue": "Sydney Cricket Ground",
+                "format": "T20",
+                "gender": "male",
+                "source": "https://scores.example/results",
+                "source_url": "https://scores.example/scorecard",
+                "match_id": f"primary-{index}",
+                "validation_status": "verified",
+                "scorecard_verified": True,
+            })
+        self.assertTrue(google_venue.primary_venue_sample_complete(
+            rows, "Sydney Cricket Ground", "2026-12-31"
+        ))
+        rows[0]["validation_status"] = "aggregate_summary_not_scorecard_reconciled"
+        self.assertFalse(google_venue.primary_venue_sample_complete(
+            rows, "Sydney Cricket Ground", "2026-12-31"
+        ))
 
 
 if __name__ == "__main__":

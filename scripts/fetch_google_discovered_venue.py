@@ -342,6 +342,33 @@ def is_eligible_mens_t20_venue_row(record, venue, target_date):
     return bool(wanted_ground and actual_ground == wanted_ground and valid_source(record.get("source_url") or record.get("source")))
 
 
+
+def primary_venue_sample_complete(rows, venue, target_date):
+    """Return true only for ten unique, explicitly verified primary scorecards."""
+    accepted = []
+    for row in rows or []:
+        if not isinstance(row, dict) or row.get("validation_status") != "verified":
+            continue
+        if not row.get("match_id") or not row.get("scorecard_verified", True):
+            continue
+        if is_eligible_mens_t20_venue_row(row, venue, target_date):
+            accepted.append(row)
+    keys = set()
+    for row in accepted:
+        date = str(row.get("date") or "")
+        teams = frozenset(
+            normalize_team_name(part)
+            for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)
+        )
+        scores = tuple(sorted(
+            re.findall(r"^\s*(\d+)", part)[0]
+            for part in re.split(r"\s+vs\s+", str(row.get("score") or ""), flags=re.I)
+            if re.match(r"^\s*\d+", part)
+        ))
+        if date and len(teams) == 2 and len(scores) == 2:
+            keys.add((date, teams, scores))
+    return len(keys) >= 10
+
 def build_same_ground_by_team(rows, team_names):
     """Return each finalist's five latest men's T20-family appearances at this venue."""
     result = {}
@@ -369,6 +396,16 @@ def main():
     slug = venue_slug(venue)
     if not venue or not target_date or not slug:
         raise SystemExit("Google-discovered aggregate venue source: target venue/date missing.")
+
+    # This step runs after every primary/alternative collector. Search with
+    # Google only if those collectors still leave a verified exact-ground gap.
+    if primary_venue_sample_complete(data.get("venue_last_10_matches") or [], venue, target_date):
+        data["google_discovered_venue_status"] = "skipped_primary_sources_complete"
+        data["google_discovered_venue_source_urls"] = []
+        data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("Primary sources already supplied ten verified exact-ground scorecards; Google gap-fill skipped.")
+        return
 
     fresh = []
     failures = []
@@ -482,10 +519,11 @@ def main():
     if failures:
         print("Venue source warnings: " + "; ".join(failures), file=sys.stderr)
     if discovery_status != "success":
-        raise SystemExit("Venue discovery gate blocked: " + discovery_status + "; canonical Google URLs="
-                         + str(len(canonical_google_urls)) + ".")
+        print("Google gap-fill did not produce validated venue rows (" + discovery_status
+              + "); independent source collection remains authoritative.", file=sys.stderr)
     if len(ordered) < 10:
-        raise SystemExit("Exact-ground all-format sample remains incomplete; strict report delivery stays blocked.")
+        print("Venue sample remains " + str(len(ordered)) + "/10 after Google gap-fill; "
+              "the final strict readiness validator will block an incomplete report.", file=sys.stderr)
 
 
 def valid_source(value):

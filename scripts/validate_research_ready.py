@@ -192,23 +192,30 @@ def validate_player_history_coverage(player):
     return False, f"{name} has no verified player-history records; the player panel is incomplete."
 
 def validate_google_venue_discovery(data):
-    """Require a successful Google discovery and provenance for every credited row."""
+    """Audit Google provenance only when Google actually contributed venue rows.
+
+    Google is a gap-filling discovery route, not a prerequisite for research
+    readiness. The primary and alternative collectors run first; the ordinary
+    venue-panel validator independently enforces the complete ten-match sample.
+    Any rows credited to Google must still have canonical, matching provenance.
+    """
+    credited = [row for row in (data.get("venue_last_10_matches") or [])
+                if isinstance(row, dict) and row.get("google_discovered") is True]
+    if not credited:
+        return True, ""
+
     status = str(data.get("google_discovered_venue_status") or "")
-    urls = data.get("google_discovered_venue_source_urls")
     if status != "success":
-        return False, "Google venue discovery status is " + (status or "missing") + ", not success."
+        return False, "Google-contributed venue rows have discovery status " + (status or "missing") + ", not success."
+    urls = data.get("google_discovered_venue_source_urls")
     if not isinstance(urls, list) or not urls:
-        return False, "Google venue discovery has no canonical source URLs."
+        return False, "Google-contributed venue rows have no canonical source URLs."
     canonical = set()
     for value in urls:
         parsed = urlparse(str(value or ""))
         if parsed.scheme != "https" or not parsed.netloc or parsed.fragment:
             return False, "Google venue discovery contains a non-canonical or invalid source URL."
         canonical.add(str(value))
-    credited = [row for row in (data.get("venue_last_10_matches") or [])
-                if row.get("google_discovered") is True]
-    if not credited:
-        return False, "No venue records are explicitly validated as Google-discovered."
     for row in credited:
         row_urls = {str(row.get("source") or ""), str(row.get("source_url") or "")}
         if not row_urls.issubset(canonical):
@@ -218,6 +225,9 @@ def validate_google_venue_discovery(data):
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
+    # Google is optional: primary and alternative source collectors run first.
+    # If Google contributed rows, their canonical provenance is still audited;
+    # full venue completeness is enforced below from the actual ten records.
     google_ok, google_reason = validate_google_venue_discovery(data)
     if not google_ok:
         raise SystemExit("Report blocked: " + google_reason)
