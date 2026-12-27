@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "data" / "fixture.json"
-TIME_RE = re.compile(r"^(?:[01]?\d|2[0-3]):[0-5]\d(?:\s?(?:AM|PM))?(?:\s+(?:IST|UTC|GMT))?$", re.I)
+TIME_RE = re.compile(r"^(?:[01]?\d|2[0-3]):[0-5]\d(?:\s?(?:AM|PM))?(?:\s+(?:IST|UTC|GMT))$", re.I)
 WOMEN_MARKERS = ("women", "woman", "female", "girls", "u19 women", "women's")
 
 
