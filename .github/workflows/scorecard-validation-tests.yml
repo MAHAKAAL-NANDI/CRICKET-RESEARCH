@@ -1,0 +1,27 @@
+name: Scorecard Validation Tests
+
+on:
+  push:
+    branches:
+      - feat/google-scorecard-validation-pipeline
+    paths:
+      - scripts/scorecard_validation.py
+      - tests/test_scorecard_validation.py
+  pull_request:
+    paths:
+      - scripts/scorecard_validation.py
+      - tests/test_scorecard_validation.py
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run scorecard validation unit tests
+        run: python -m unittest tests.test_scorecard_validation -v
