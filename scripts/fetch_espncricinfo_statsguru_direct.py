@@ -308,11 +308,6 @@ def main():
                     merge_stat(prior["bowling"],item.get("bowling"))
                 ordered,verified_count=finalize_history_rows(list(existing.values()))
                 player["recent_matches"]=ordered
-                verified=[r for r in ordered if r.get("match_id")
-                          and isinstance(r.get("batting"),dict) and r["batting"]
-                          and isinstance(r.get("bowling"),dict) and r["bowling"]
-                          and any(str(u).startswith("https://") for u in
-                                  (list(r.get("sources") or [])+[r.get("source")]))]
                 player["history_required_records"]=10
                 player["history_verified_records"]=verified_count
                 player["history_status"]=("complete_last_10" if verified_count==10 else
@@ -335,7 +330,7 @@ def main():
     data["espncricinfo_direct_failures"]=failures
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=12
+    data["espncricinfo_direct_version"]=13
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
