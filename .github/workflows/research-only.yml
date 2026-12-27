@@ -193,6 +193,9 @@ jobs:
         run: |
           echo "::error::GOOGLE IT handoff blocked: one or more required sections are incomplete or failed verification."
           exit 1
+      - name: Create and verify immutable complete-package manifest
+        if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
+        run: python scripts/google_it_handoff_manifest.py
       - name: Persist complete verified package on the feature branch for setup 2
         if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
         env:
