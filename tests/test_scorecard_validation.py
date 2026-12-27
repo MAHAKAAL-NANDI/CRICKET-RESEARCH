@@ -175,7 +175,7 @@ class ScorecardPipelineTests(unittest.TestCase):
             inn["legal_balls"] = 120
             inn["bowlers"] = [
                 {"name": f"Bowler {index}", "overs": overs,
-                 "runs_conceded": 140 if index == 0 else 0}
+                 "runs_conceded": 150 if index == 0 else 0}
                 for index, overs in enumerate(figures)
             ]
         result = validate_scorecard(match, "https://cricbuzz.com/scorecard/123")
