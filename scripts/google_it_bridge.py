@@ -130,14 +130,14 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
     form_queries = []
     for team in teams[:2]:
         form_queries.extend([
-            f'site:espncricinfo.com/series/ "{team}" "full scorecard" {format_label} {search_year}',
-            f'site:espncricinfo.com "{team}" "{format_label}" "scorecard" {search_year}',
+            f'site:espncricinfo.com/series/ "{team}" "{scorecard_phrase}" {format_label} {search_year}',
+            f'site:espncricinfo.com "{team}" "{format_label}" "{scorecard_phrase}" {search_year}',
         ])
     same_ground_queries = []
     for team in teams[:2]:
         same_ground_queries.extend([
-            f'site:espncricinfo.com "{team}" "{venue}" "full scorecard" {format_label}',
-            f'site:espncricinfo.com/series/ "{team}" "{venue}" scorecard {search_year}',
+            f'site:espncricinfo.com "{team}" "{venue}" "{scorecard_phrase}" {format_label}',
+            f'site:espncricinfo.com/series/ "{team}" "{venue}" "{scorecard_phrase}" {search_year}',
         ])
     query_sets = {
         "venue": venue_queries,
