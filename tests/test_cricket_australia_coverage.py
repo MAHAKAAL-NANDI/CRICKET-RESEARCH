@@ -103,6 +103,23 @@ class AnnotateCoverageTests(unittest.TestCase):
         )
 
 
+    def test_does_not_collapse_distinct_t20_formats_on_same_date_and_opponent(self):
+        player = {
+            "name": "Example Player",
+            "recent_matches": [
+                {**record(0), "date": "2024-01-01", "opponent": "Opponent",
+                 "format": "T20", "match_id": "t20-match"},
+                {**record(1), "date": "2024-01-01", "opponent": "Opponent",
+                 "format": "T20I", "match_id": "t20i-match"},
+            ],
+        }
+        merge(player, [])
+        self.assertEqual(len(player["recent_matches"]), 2)
+        self.assertEqual(
+            {row["format"] for row in player["recent_matches"]},
+            {"T20", "T20I"},
+        )
+
     def test_history_coverage_requires_ten_sourced_records(self):
         self.assertFalse(history_coverage_satisfied({"recent_matches": [record(i) for i in range(9)]}))
         self.assertTrue(history_coverage_satisfied({"recent_matches": [record(i) for i in range(10)]}))

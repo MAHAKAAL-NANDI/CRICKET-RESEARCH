@@ -190,11 +190,16 @@ def merge(player,incoming):
                 old[field]=current
     unique={}
     for row in rows:
-        # Date + normalized opponent is the cross-provider fixture identity;
-        # provider venue labels and match IDs often differ for the same game.
-        key=(str(row.get("date") or ""),opponent_key(row.get("opponent")))
+        # Preserve distinct formats on the same date against the same opponent.
+        # Cricket Australia supplements run after Cricbuzz/ESPN and must never
+        # collapse valid T20/T20I appearances merely because venue labels or
+        # provider match IDs differ. Format is part of the appearance identity.
+        key=(str(row.get("date") or ""),opponent_key(row.get("opponent")),
+             str(row.get("format") or "").upper())
         unique.setdefault(key,row)
-    player["recent_matches"]=sorted(unique.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
+    player["recent_matches"]=sorted(
+        unique.values(), key=lambda r: str(r.get("date") or ""), reverse=True
+    )[:10]
 
 def annotate_coverage(data, checked_at):
     checked_sources=[]
