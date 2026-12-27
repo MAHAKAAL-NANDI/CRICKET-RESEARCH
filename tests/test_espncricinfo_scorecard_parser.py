@@ -72,7 +72,7 @@ class ESPNcricinfoParserTests(unittest.TestCase):
 
     def test_visible_html_total_mismatch_fails_closed(self):
         html = read_fixture("india-pakistan-asia-cup-2025.html")
-        damaged = html.replace("127/9", "126/9", 1)
+        damaged = html.replace("127/9", "126/9")
         result = validate_espncricinfo_html(damaged, STANDARD_URL)
         self.assertEqual(result["validation_status"], "rejected")
         self.assertIn("visible HTML", result["validation_reason"])
