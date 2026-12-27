@@ -164,7 +164,7 @@ def fixture_page_matches(text: str, target: dict, source_url: str = "") -> tuple
         return False, "fixture date is invalid"
     date_matched = any(norm(token) in folded_norm for token in tokens)
     match_id = str(target.get("cricbuzz_match_id") or "").strip()
-    id_matched = bool(match_id and re.search(rf"(?<!\d){re.escape(match_id)}(?!\d)", str(source_url)))
+    id_matched = bool(match_id and match_id in urlparse(str(source_url)).path.strip("/").split("/"))
     if not date_matched and not id_matched:
         return False, "exact fixture date absent and exact provider match ID not present in source URL"
     competition = str(target.get("competition") or "").strip()
