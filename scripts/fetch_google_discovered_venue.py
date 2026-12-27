@@ -22,6 +22,12 @@ ALLOWED_HOSTS = {"primecaptain.com", "www.primecaptain.com", "cricinfo.com", "ww
 # Stable, directly verified PrimeCaptain pages for grounds where search-engine
 # discovery is unreliable. Keep the source pages explicit and format-specific.
 KNOWN_VENUE_RECORD_PAGES = {
+    "ind-maharashtra-cricket-association-stadium-pune": {
+        "T20I": (
+            "https://primecaptain.com/cricket/records/venues-grounds/ind-maharashtra-cricket-association-stadium-pune/twenty20-internationals-52734/",
+            "https://primecaptain.com/cricket/records/venues-grounds/ind-maharashtra-cricket-association-stadium-pune/twenty20-internationals-52740/",
+        ),
+    },
     "ind-barabati-stadium-cuttack": {
         "ODI": (
             "https://primecaptain.com/cricket/records/venues-grounds/ind-barabati-stadium-cuttack/one-day-internationals-30954/",
@@ -215,6 +221,7 @@ def parse_margin(value):
 def venue_slug(venue):
     base = str(venue or "").split(",")[0].strip().casefold()
     aliases = {
+        "maharashtra cricket association stadium": "ind-maharashtra-cricket-association-stadium-pune",
         "niranjan shah stadium": "ind-niranjan-shah-stadium-rajkot",
         "saurashtra cricket association stadium": "ind-niranjan-shah-stadium-rajkot",
         "barabati stadium": "ind-barabati-stadium-cuttack",
