@@ -31,6 +31,10 @@ class GoogleITSquadDiscoveryTests(unittest.TestCase):
         self.assertIn('gh workflow run research-only.yml', workflow)
         self.assertIn('-f resume_google_gap_fill=true', workflow)
         self.assertIn("needs.research.outputs.google_it_continuation != 'true'", workflow)
+        self.assertLess(
+            workflow.index("Persist search cursor and derived metrics before continuation"),
+            workflow.index("Dispatch continuation without repeating initial source collection"),
+        )
 
     def test_google_redirect_links_are_unwrapped_before_domain_validation(self):
         redirect = "https://www.google.com/url?q=https%3A%2F%2Fwww.cricbuzz.com%2Fcricket-match-squads%2F123"
