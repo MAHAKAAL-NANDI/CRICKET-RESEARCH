@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import call, patch
 
 from scripts.fetch_espncricinfo_statsguru_direct import finalize_history_rows, load_player
 from unittest.mock import patch
@@ -24,8 +25,8 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
              patch("scripts.fetch_espncricinfo_statsguru_direct.get_rows", side_effect=[batting, bowling]):
             name, pid, rows = load_player(player, "2026-12-27")
         self.assertEqual(google.call_args_list, [
-            unittest.mock.call("Example Player", "batting"),
-            unittest.mock.call("Example Player", "bowling"),
+            call("Example Player", "batting"),
+            call("Example Player", "bowling"),
         ])
         self.assertEqual(pid, "123")
         self.assertEqual(len(rows), 2)
