@@ -91,6 +91,22 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
         self.assertTrue(any('"Side A"' in query for query in queries))
         self.assertTrue(any('"Side B"' in query for query in queries))
 
+    def test_google_discovery_prioritizes_exact_ground_and_expands_candidate_cap(self):
+        queries = []
+        links = "".join(
+            f'<a href="https://www.espncricinfo.com/series/s/match/{1000+i}/m/full-scorecard">scorecard</a>'
+            for i in range(61)
+        )
+        def searcher(query):
+            queries.append(query)
+            return links
+        found = bridge.discover_scorecard_urls(
+            "The Gabba, Brisbane, Australia", "2026-12-27", searcher,
+            ["Brisbane Heat", "Adelaide Strikers"],
+        )
+        self.assertIn('"The Gabba, Brisbane, Australia" "full scorecard" T20', queries[0])
+        self.assertEqual(len(found), 60)
+
     def test_validated_google_scorecards_fill_h2h_and_both_team_form_panels(self):
         record = raw_record()
         record["innings"] = [
