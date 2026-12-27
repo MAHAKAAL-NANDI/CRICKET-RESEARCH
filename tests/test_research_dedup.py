@@ -85,6 +85,18 @@ class ResearchDedupTests(unittest.TestCase):
         self.assertIsNotNone(parse_ground_match(payload,"match.json","archive","2026-12-22","Sydney Cricket Ground"))
         self.assertIsNotNone(parse_ground_match(payload,"match.json","archive","2026-12-22","SCG"))
         self.assertEqual(ground_norm("SCG"),ground_norm("Sydney Cricket Ground, Sydney"))
+        self.assertEqual(
+            ground_norm("Subrata Roy Sahara Stadium"),
+            ground_norm("Maharashtra Cricket Association Stadium, Pune"),
+        )
+        pune_payload = {
+            "info": dict(base_info, venue="Subrata Roy Sahara Stadium"),
+            "innings": payload["innings"],
+        }
+        self.assertIsNotNone(parse_ground_match(
+            pune_payload, "pune-ipl.json", "Cricsheet IPL archive",
+            "2026-12-22", "Maharashtra Cricket Association Stadium, Pune"
+        ))
         self.assertIsNone(parse_ground_match(payload,"match.json","archive","2026-12-22","Sydney Showground"))
         for match_type,gender in (("Test","male"),("ODI","male"),("T20","female")):
             rejected={"info":dict(base_info,match_type=match_type,gender=gender),"innings":payload["innings"]}
