@@ -1,0 +1,204 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import google_data_room_bridge as bridge
+from scripts import venue_scorecard_collector as collector
+from scripts.scorecard_validation import ScorecardCache
+
+
+IDENTITY = {"venue_id": "12345", "venue_slug": "engie-stadium-sydney"}
+TARGET = {
+    "team_1": "Side A", "team_2": "Side B", "date": "2026-12-27",
+    "venue": "ENGIE Stadium, Sydney, Australia", **IDENTITY,
+}
+URL = "https://www.espncricinfo.com/series/example/match/98765/example/full-scorecard"
+
+
+def raw_record(**overrides):
+    record = {
+        "record_type": "innings_scorecard", "source_tier": "retrieved_scorecard",
+        "validation_status": "verified", "match_id": "98765", "source_url": URL,
+        "source": URL, "match_format": "T20", "match_gender": "male",
+        "match_date": "2026-12-20", "match_result": "Side A won by 10 runs",
+        "venue_id": IDENTITY["venue_id"], "venue_slug": IDENTITY["venue_slug"],
+        "venue_name": "ENGIE Stadium", "dls_applied": False,
+        "innings": [
+            {"team": "Side A", "total_runs": 150, "wickets": 5},
+            {"team": "Side B", "total_runs": 140, "wickets": 8},
+        ],
+    }
+    record.update(overrides)
+    return record
+
+
+class GoogleDataRoomBridgeTests(unittest.TestCase):
+    def test_google_redirect_is_unwrapped_after_html_unescape(self):
+        href = "https://www.google.com/url?q=https%3A%2F%2Fwww.espncricinfo.com%2Fseries%2Fx%2Fmatch%2F98765%2Fx%2Ffull-scorecard%3Futm_source%3Dgoogle%26gclid%3Dabc"
+        self.assertEqual(
+            bridge.canonical_scorecard_url(href),
+            "https://www.espncricinfo.com/series/x/match/98765/x/full-scorecard",
+        )
+
+    def test_canonical_url_rejects_http_lookalikes_and_non_scorecards(self):
+        self.assertEqual(bridge.canonical_scorecard_url("http://www.espncricinfo.com/x/full-scorecard"), "")
+        self.assertEqual(bridge.canonical_scorecard_url("https://espncricinfo.com.evil.test/x/full-scorecard"), "")
+        self.assertEqual(bridge.canonical_scorecard_url("https://www.espncricinfo.com/news/example"), "")
+
+    def test_missing_venue_identity_stops_before_network_or_writes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = root / "fixture.json"
+            research = root / "research.json"
+            fixture.write_text(json.dumps({"target_match": {"venue": "ENGIE Stadium"}}))
+            original = {"target_match": {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"}}
+            research.write_text(json.dumps(original))
+            with patch.object(bridge, "discover_scorecard_urls", side_effect=AssertionError("network called")):
+                result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
+            self.assertEqual(result["status"], "missing_venue_identity")
+            self.assertFalse((root / "cache.sqlite").exists())
+            self.assertEqual(json.loads(research.read_text()), original)
+
+    def test_malformed_venue_identity_is_rejected(self):
+        self.assertEqual(bridge._venue_identity({"target_match": {"venue_id": "abc", "venue_slug": "Bad Slug"}})[1], "invalid_venue_identity")
+
+    def test_fixture_mismatch_stops_before_google_discovery(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = root / "fixture.json"
+            research = root / "research.json"
+            fixture.write_text(json.dumps({"target_match": TARGET}))
+            research.write_text(json.dumps({"target_match": {**TARGET, "team_1": "Different Team"}}))
+            with patch.object(bridge, "discover_scorecard_urls", side_effect=AssertionError("network called")):
+                result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
+            self.assertEqual(result["status"], "fixture_mismatch")
+            self.assertFalse((root / "cache.sqlite").exists())
+
+    def test_import_gate_requires_exact_identity_mens_t20_completed_before_target(self):
+        candidates = [
+            raw_record(),
+            raw_record(match_id="wrong-ground", venue_id="999"),
+            raw_record(match_id="women", match_gender="female"),
+            raw_record(match_id="odi", match_format="ODI"),
+            raw_record(match_id="future", match_date="2026-12-27"),
+            raw_record(match_id="dls", dls_applied=True),
+            raw_record(match_id="abandoned", match_result="Match abandoned"),
+            raw_record(match_id="unverified", validation_status="rejected"),
+        ]
+        accepted = bridge._importable_records(candidates, IDENTITY, "2026-12-27")
+        self.assertEqual([row["match_id"] for row in accepted], ["98765"])
+
+    def test_missing_identifier_is_counted_and_preserved_separately(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = root / "fixture.json"
+            research = root / "research.json"
+            fixture.write_text(json.dumps({"target_match": TARGET}))
+            research.write_text(json.dumps({"target_match": {k: TARGET.get(k, "") for k in ("team_1", "team_2", "date", "venue", "format")}, "venue_last_10_matches": []}))
+            incomplete = raw_record()
+            incomplete.pop("source_url")
+            incomplete.pop("source")
+            collected = {
+                "scorecard_records": [raw_record(), incomplete],
+                "records": [{
+                    "date": "2026-12-20", "teams": "Side A vs Side B", "score": "150/5 vs 140/8",
+                    "result": "Side A won by 10 runs", "venue_id": IDENTITY["venue_id"],
+                    "venue_slug": IDENTITY["venue_slug"], "venue": "ENGIE Stadium",
+                    "format": "T20", "gender": "male", "source": URL,
+                    "source_url": URL, "match_id": "98765", "validation_status": "verified",
+                }],
+                "candidate_url_count": 1, "retrieved_scorecard_count": 2,
+                "ground_stats": None,
+            }
+            with patch.object(bridge, "discover_scorecard_urls", return_value=[URL]), patch.object(
+                bridge, "collect_from_discovered_urls", return_value=collected
+            ):
+                result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
+            saved = json.loads(research.read_text())
+            self.assertEqual(result["status"], "imported_partial_canonical")
+            self.assertEqual(saved["google_scorecard_import"]["accepted_missing_id_count"], 1)
+            self.assertEqual(saved["google_scorecard_import"]["missing_venue_row_count"], 1)
+            self.assertEqual(len(saved["venue_last_10_matches"]), 1)
+            self.assertIn(incomplete, saved["google_scorecard_records_missing_identifiers"])
+
+    def test_synthetic_end_to_end_import_merges_validated_scorecard(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = root / "fixture.json"
+            research = root / "research.json"
+            fixture.write_text(json.dumps({"target_match": TARGET}))
+            original = {
+                "target_match": {k: TARGET.get(k, "") for k in ("team_1", "team_2", "date", "venue", "format")},
+                "operator_note": "preserve me",
+                "venue_last_10_matches": [],
+            }
+            research.write_text(json.dumps(original))
+            record = raw_record()
+            summary = {
+                "date": record["match_date"], "teams": "Side A vs Side B",
+                "score": "150/5 vs 140/8", "result": record["match_result"],
+                "venue_id": IDENTITY["venue_id"], "venue_slug": IDENTITY["venue_slug"],
+                "venue": "ENGIE Stadium", "format": "T20", "gender": "male",
+                "source": URL, "source_url": URL, "match_id": "98765",
+                "validation_status": "verified",
+            }
+            collected = {
+                "scorecard_records": [record], "records": [summary],
+                "qualifying_records": [summary], "candidate_url_count": 1,
+                "retrieved_scorecard_count": 1, "ground_stats": None,
+            }
+            with patch.object(bridge, "discover_scorecard_urls", return_value=[URL]), patch.object(
+                bridge, "collect_from_discovered_urls", return_value=collected
+            ):
+                result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
+            saved = json.loads(research.read_text())
+            self.assertEqual(result["status"], "ok")
+            self.assertTrue(saved["google_scorecard_import"]["canonical_import_complete"])
+            self.assertEqual(saved["operator_note"], "preserve me")
+            self.assertEqual(saved["google_discovered_scorecard_urls"], [URL])
+            self.assertEqual(saved["google_scorecard_records"][0]["match_id"], "98765")
+            self.assertEqual(saved["venue_last_10_matches"][0]["match_id"], "98765")
+
+    def test_atomic_replace_failure_preserves_original_and_cleans_temp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "research.json"
+            original = '{"keep": true}\n'
+            path.write_text(original)
+            with patch.object(bridge.os, "replace", side_effect=OSError("simulated replace failure")):
+                with self.assertRaises(OSError):
+                    bridge._atomic_write_json(path, {"new": True})
+            self.assertEqual(path.read_text(), original)
+            self.assertEqual(list(Path(directory).glob(".research.json.*.tmp")), [])
+
+    def test_second_collector_run_reuses_same_sqlite_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ScorecardCache(Path(directory) / "cache.sqlite")
+            fetched = []
+            record = raw_record()
+            def fetcher(url):
+                fetched.append(url)
+                return "synthetic scorecard html"
+            def persist(cache_obj, body, url, validation_result=None):
+                cache_obj.put(url, body, permanent=True, match_status="verified")
+            with patch.object(collector, "validate_espncricinfo_html", return_value=record), patch.object(
+                collector, "cache_finalized_scorecard", side_effect=persist
+            ):
+                first = collector.collect_from_discovered_urls(
+                    [URL], venue_id=IDENTITY["venue_id"], venue_slug=IDENTITY["venue_slug"],
+                    target_date="2026-12-27", cache=cache, fetcher=fetcher,
+                )
+                second = collector.collect_from_discovered_urls(
+                    [URL], venue_id=IDENTITY["venue_id"], venue_slug=IDENTITY["venue_slug"],
+                    target_date="2026-12-27", cache=cache, fetcher=fetcher,
+                )
+            self.assertEqual(len(fetched), 1)
+            self.assertEqual(first["retrieved_scorecard_count"], 1)
+            self.assertEqual(second["retrieved_scorecard_count"], 1)
+            self.assertEqual(second["scorecard_records"][0]["match_id"], "98765")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
