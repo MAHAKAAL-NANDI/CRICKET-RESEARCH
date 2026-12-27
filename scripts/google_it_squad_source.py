@@ -132,11 +132,13 @@ def fixture_page_matches(text: str, target: dict) -> tuple[bool, str]:
         return False, "fixture date is invalid"
     if not any(norm(token) in norm(folded) for token in tokens):
         return False, "exact fixture date not present on source page"
+    venue = str(target.get("venue") or "").strip()
+    if venue and norm(venue) not in norm(folded):
+        return False, f"exact fixture venue not present on source page: {venue}"
     competition = str(target.get("competition") or "").strip()
-    # Competition is corroborative when present; team/date are mandatory.
     if competition and norm(competition) in norm(folded):
-        return True, "both teams and exact date matched; competition corroborated"
-    return True, "both teams and exact date matched"
+        return True, "both teams, exact date and venue matched; competition corroborated"
+    return True, "both teams, exact date and venue matched"
 
 
 def extract_team_roster(parser: SquadPageParser, team: str) -> list[str]:
@@ -189,6 +191,7 @@ def verify_candidate(candidate: dict, target: dict) -> dict:
         raise ValueError(f"team-labelled player profile links found {len(roster)}/11-30")
     return {
         "team": team,
+        "fixture_key": "|".join([str(target.get("team_1") or ""), str(target.get("team_2") or ""), str(target.get("date") or ""), str(target.get("venue") or "")]),
         "players": roster,
         "source_url": final_url,
         "page_title": parser.title,
@@ -207,7 +210,11 @@ def apply_verified_squads(data: dict, verified: dict[str, dict]) -> dict:
     all_names = [norm(name) for team in teams for name in verified[team]["players"]]
     if len(all_names) != len(set(all_names)):
         raise ValueError("verified squad pages contain duplicate player identities across the two teams")
-    prior = data.get("google_verified_squad_sources") or {}
+    fixture_key = "|".join([str(target.get("team_1") or ""), str(target.get("team_2") or ""), str(target.get("date") or ""), str(target.get("venue") or "")])
+    if any(str(verified[team].get("fixture_key") or "") != fixture_key for team in teams):
+        raise ValueError("verified squad evidence is not bound to the active fixture identity")
+    prior = {team: row for team, row in (data.get("google_verified_squad_sources") or {}).items()
+             if str(row.get("fixture_key") or "") == fixture_key}
     prior.update(verified)
     data["google_verified_squad_sources"] = prior
     data["google_verified_squads"] = {
@@ -221,7 +228,9 @@ def apply_verified_squads(data: dict, verified: dict[str, dict]) -> dict:
 def verify_google_squad_candidates(data: dict) -> dict:
     target = data.get("target_match") or {}
     candidates = data.get("google_squad_source_candidates") or []
-    verified = dict(data.get("google_verified_squad_sources") or {})
+    fixture_key = "|".join([str(target.get("team_1") or ""), str(target.get("team_2") or ""), str(target.get("date") or ""), str(target.get("venue") or "")])
+    verified = {team: row for team, row in (data.get("google_verified_squad_sources") or {}).items()
+                if str(row.get("fixture_key") or "") == fixture_key}
     expected_teams = [str(target.get("team_1") or ""), str(target.get("team_2") or "")]
     for team in expected_teams:
         if team in verified and verified[team].get("status") == "verified_published_squad":
@@ -230,7 +239,16 @@ def verify_google_squad_candidates(data: dict) -> dict:
             if str(candidate.get("team") or "") != team:
                 continue
             try:
+                if str(candidate.get("fixture_key") or "") != fixture_key:
+                    continue
                 accepted = verify_candidate(candidate, target)
+                accepted["verification"] = {
+                    "status": "verified_published_squad",
+                    "source_url": accepted["source_url"],
+                    "retrieved_at": accepted["retrieved_at"],
+                    "content_sha256": accepted["content_sha256"],
+                    "fixture_match": accepted["fixture_match"],
+                }
                 verified[team] = accepted
                 candidate["status"] = "verified_published_squad"
                 candidate["verification"] = {
