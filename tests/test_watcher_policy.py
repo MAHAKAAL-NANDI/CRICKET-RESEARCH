@@ -16,6 +16,9 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
         self.assertIn("source_ref: ${{ github.ref_name }}", deliver)
         self.assertIn("handoff_package:", second)
         self.assertIn("inputs.handoff_package != true", second)
+        self.assertGreaterEqual(second.count("if: inputs.handoff_package != true"), 5)
+        persist = second.split("      - name: Persist refreshed research data", 1)[1].split("      - name:", 1)[0]
+        self.assertIn("inputs.handoff_package != true", persist)
         self.assertIn("Telegram/report delivery: owned by the second setup", first)
         self.assertNotIn("run: python scripts/source_hub.py", first)
 
