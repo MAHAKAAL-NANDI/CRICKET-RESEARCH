@@ -10,7 +10,7 @@ from scripts.google_it_squad_source import (
 def squad_html():
     parts = [
         "<html><head><title>Team A vs Team B T20 League - 28 December 2026</title></head><body>",
-        "<h1>Team A vs Team B</h1><p>T20 League 28 December 2026</p>",
+        "<h1>Team A vs Team B</h1><p>T20 League 28 December 2026 Ground</p>",
         "<h3>Team A</h3>",
     ]
     for i in range(11):
@@ -52,7 +52,7 @@ class GoogleSquadSourceTests(unittest.TestCase):
     def setUp(self):
         self.target = {
             "team_1": "Team A", "team_2": "Team B",
-            "date": "2026-12-28", "competition": "T20 League",
+            "date": "2026-12-28", "competition": "T20 League", "venue": "Ground",
             "format": "T20", "gender": "male",
         }
 
@@ -108,7 +108,7 @@ class GoogleSquadSourceTests(unittest.TestCase):
                 "team": team, "players": [f"{prefix} Player {i}" for i in range(11)],
                 "source_url": f"https://www.cricbuzz.com/cricket-match-squads/{team[-1]}",
                 "retrieved_at": "2026-12-28T00:00:00+00:00",
-                "content_sha256": "a" * 64, "status": "verified_published_squad",
+                "content_sha256": "a" * 64, "status": "verified_published_squad",\n                "fixture_key": "Team A|Team B|2026-12-28|Ground",
             }
         data = {"target_match": self.target}
         result = apply_verified_squads(data, verified)
@@ -121,8 +121,8 @@ class GoogleSquadSourceTests(unittest.TestCase):
         data = {
             "target_match": self.target,
             "google_squad_source_candidates": [
-                {"team": "Team A", "url": "https://www.cricbuzz.com/cricket-match-squads/123"},
-                {"team": "Team B", "url": "https://www.cricbuzz.com/cricket-match-squads/123"},
+                {"team": "Team A", "url": "https://www.cricbuzz.com/cricket-match-squads/123", "fixture_key": "Team A|Team B|2026-12-28|Ground"},
+                {"team": "Team B", "url": "https://www.cricbuzz.com/cricket-match-squads/123", "fixture_key": "Team A|Team B|2026-12-28|Ground"},
             ],
         }
         with patch("scripts.google_it_squad_source.urllib.request.urlopen",
