@@ -1,7 +1,7 @@
 # GOOGLE IT — Independent Research System v2
 
 ## Status
-Architecture and migration contract. This document does not claim that the migration is implemented. The branch must remain unmerged until each section collector, workflow gate, and test suite proves the contract below.
+Migration contract and implementation tracker. The branch remains unready and unmerged until every section collector, continuous Google gap-fill loop, handoff gate, and test suite proves the contract below.
 
 ## Non-negotiable architecture
 There is no Central Sources Hub, Everything Hub, central source router, or central source orchestrator in the target system. Do not recreate one under another name.
@@ -28,12 +28,12 @@ A shared evidence/data store is permitted. It stores records and provenance only
    - each published-squad player's batting history;
    - each published-squad player's bowling history.
 4. **Collect broadly first** — each collector independently queries all configured and credible alternative sources. Do not make Google a prerequisite for this first pass.
-5. **Google gap-fill per section** — after its first pass, each collector starts its own Google discovery/retrieval loop for missing fields and records. Google results are candidates, not automatically trusted evidence. Fetch and validate the underlying source page/scorecard.
-6. **Continue until complete or explicitly blocked** — keep searching/retrying credible alternatives while useful sources remain. If no verifiable evidence exists, mark the field unresolved and keep the section incomplete. Never invent data or falsely mark complete.
+5. **Google gap-fill per section** — after its first pass, each collector starts its own Google discovery/retrieval loop for missing fields and records. Keep searching with expanded queries, format aliases and historical windows until every required field in that section is populated with verified evidence. Google results are candidates, not automatically trusted evidence. Fetch and validate the underlying source page/scorecard.
+6. **Continuous search rule** — Google searches are not a one-shot operation, a fixed number of retries, or a short time-box. Continue independent searches for each incomplete section until all required data fields are filled and verified. Never stop a section merely because one search cycle ended. If platform execution limits interrupt a run, preserve the section's incomplete state and resume the search on the next run. Never invent data or falsely mark complete.
 7. **Automatic correction audit** — check fixture/date/time/venue mismatches, team/player identity, format/gender, duplicate match IDs and scorecards, conflicting source records, missing batting/bowling figures, invalid result types, score parsing, numeric metric types, arithmetic consistency, stale records and provenance.
 8. **Section gates** — every required field must be present, verified and correction-audited. A search process ending does not mean a section is complete.
 9. **Global forwarding gate** — forward to report setup only if every required section has status `COMPLETE`, every required field has accepted evidence, all audits pass, and the fixture identity matches. No partial report, preview, placeholder or incomplete package may be forwarded.
-10. **Second setup** — render the approved report from the immutable validated package; revalidate before delivery.
+10. **Second setup** — receive only the complete immutable validated package, render the approved report, and perform final report validation. Report delivery and Telegram are exclusively owned by the second setup.
 
 ## Evidence contract
 Every accepted fact/record retains source name, source URL, retrieved_at, last_independently_verified_at (null if not independently verified), raw evidence reference, normalized value, fixture/player identity, validation result and deduplication key. Conflicts are retained for review; do not silently overwrite them.
@@ -47,11 +47,17 @@ Every accepted fact/record retains source name, source URL, retrieved_at, last_i
 - Squads: collect the full published squad, not just the final XI. Every published-squad player is part of the research scope. XI confirmation is a separate downstream state and must not reduce or defer squad-history collection.
 - Player histories: preserve batting and bowling evidence independently; never treat a blank section as complete.
 
-## Delivery and XI safety
-- Incomplete research must never reach the report-generation setup or Telegram.
-- Telegram remains disabled/blocked unless the complete report passes all gates and the existing explicit delivery authorization is satisfied.
+## First/second setup boundary
+- GOOGLE IT is the first setup. It owns fixture checking, research, Google gap-fill, evidence validation, correction audits and the mandatory complete-data handoff gate only.
+- GOOGLE IT does not render reports, send Telegram messages, or own delivery credentials. Those responsibilities belong exclusively to the second setup.
+- Incomplete research must never reach the second setup.
 - Official-XI watcher remains separate from research completeness: start at scheduled kickoff minus one hour; check official sources once per five-minute cycle until both XIs are verified. No 20-second retry loop and no four-minute timeout.
 - No FanCode and no OpenRouter.
+
+## Implementation checkpoint (2026-12-28)
+- Implemented on the feature branch: the research workflow no longer calls the Central Sources Hub runner or invokes the report-build/delivery workflow; it calls retained collectors as separate workflow steps; official-XI polling is removed from the first setup; the squad loader retains full published squads; the all-section validator is no longer blocked by kickoff or XI status; a continuous section-search loop and independent section query sets have been added.
+- Still outstanding: Google squad-source discovery and verified roster-page parsing; ensuring Google is independently queried for every player batting and bowling gap rather than only unresolved Statsguru profile IDs; complete repository-wide dependency migration/removal of the legacy hub; a real immutable handoff integration to the second setup; tests and workflow run must pass.
+- The continuous search loop runs within GitHub Actions execution limits; when a run is interrupted, the next run must resume from the persisted incomplete research state.
 
 ## Migration rules
 - Do not delete stable collectors, fixtures, research data, credentials, report templates, slot handling, or delivery safeguards merely because they are not part of the target architecture.
