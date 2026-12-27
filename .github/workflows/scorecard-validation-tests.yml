@@ -26,6 +26,8 @@ on:
       - tests/fixtures/espncricinfo/**
       - scripts/venue_scorecard_collector.py
       - tests/test_venue_scorecard_collector.py
+      - scripts/team_form_collector.py
+      - tests/test_team_form_collector.py
 
 permissions:
   contents: read
