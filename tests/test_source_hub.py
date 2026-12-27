@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from source_hub import build_hub, query_hub, is_completed_match_before_target, is_completed_team_form_before_target
+from source_hub import SOURCE_ADAPTERS, build_hub, query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 from unittest.mock import patch
 import fetch_opencricket_profiles as opencricket
 import fetch_official_league_sources as official_leagues
