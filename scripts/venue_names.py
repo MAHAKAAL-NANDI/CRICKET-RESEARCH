@@ -9,6 +9,9 @@ ALIASES = {
     "sydney cricket ground sydney": "sydney cricket ground",
     "sydney cricket ground sydney australia": "sydney cricket ground",
     "eden park outer oval": "kennards hire community oval",
+    "subrata roy sahara stadium": "maharashtra cricket association stadium",
+    "maharashtra cricket association stadium gahunje": "maharashtra cricket association stadium",
+    "mca international stadium": "maharashtra cricket association stadium",
 }
 
 
