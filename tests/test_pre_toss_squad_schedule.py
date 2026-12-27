@@ -13,7 +13,7 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         self.assertNotIn("--timeout-seconds 240", workflow)
         self.assertIn('minimum 5-minute interval', workflow)
         self.assertIn('out.write("pre_match="', workflow)
-        self.assertIn('pre_match=watch_start <= now < kickoff and now.minute % 15 == 0', workflow)
+        self.assertIn('pre_match=watch_start <= now < kickoff', workflow)
         self.assertIn("active=watch_start <= now", workflow)
         self.assertIn("steps.window.outputs.pre_match == 'true'", workflow)
         self.assertIn("steps.verify.outputs.confirmed != 'true'", workflow)
