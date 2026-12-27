@@ -6,6 +6,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class OfficialXIWatcherPolicyTests(unittest.TestCase):
+    def test_google_it_handoff_is_complete_gate_only_and_second_setup_owns_delivery(self):
+        first = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
+        second = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        deliver = first.split("  deliver:", 1)[1]
+        self.assertIn("needs: research", deliver)
+        self.assertIn("if: needs.research.result == 'success'", deliver)
+        self.assertIn("handoff_package: true", deliver)
+        self.assertIn("source_ref: ${{ github.ref_name }}", deliver)
+        self.assertIn("handoff_package:", second)
+        self.assertIn("inputs.handoff_package != true", second)
+        self.assertIn("Telegram/report delivery: owned by the second setup", first)
+        self.assertNotIn("run: python scripts/source_hub.py", first)
+
     def test_watcher_runs_on_five_minute_schedule_and_activates_one_hour_before_kickoff(self):
         workflow = (ROOT / ".github/workflows/official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 * * * *"', workflow)
