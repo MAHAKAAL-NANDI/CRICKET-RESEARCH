@@ -21,16 +21,25 @@ class _TextExtractor(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.parts = []
         self.in_title = False
+        self.skip_tag = None
 
     def handle_starttag(self, tag, attrs):
-        if tag.lower() == "title":
+        tag = tag.lower()
+        if tag == "title":
             self.in_title = True
+        if tag in {"script", "style"}:
+            self.skip_tag = tag
 
     def handle_endtag(self, tag):
-        if tag.lower() == "title":
+        tag = tag.lower()
+        if tag == "title":
             self.in_title = False
+        if tag == self.skip_tag:
+            self.skip_tag = None
 
     def handle_data(self, data):
+        if self.skip_tag:
+            return
         text = " ".join(str(data).split())
         if text:
             self.parts.append(text)
@@ -199,7 +208,7 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
         ):
             scorecard = {
                 "match_id": requested_id, "format": match.get("format", ""),
-                "gender": "male", "result": result or status,
+                "gender": "unknown", "result": result or status,
                 "innings": [], "dls_applied": False,
             }
         else:
@@ -220,7 +229,7 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
                 "match_id": requested_id,
                 "format": match.get("format") or "",
                 "gender": "female" if re.search(
-                    r"women", str(match.get("series", {}).get("slug", "")) + " " + requested_slug, re.I
+                    r"women", str((match.get("series") or {}).get("slug", "")) + " " + requested_slug, re.I
                 ) else "unknown",
                 "result": result,
                 "dls_applied": dls_applied,
