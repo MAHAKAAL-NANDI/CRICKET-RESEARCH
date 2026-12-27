@@ -5,6 +5,14 @@ from scripts.fetch_fenstats_venue import is_exact_ground_t20
 
 
 class VenueAliasTests(unittest.TestCase):
+
+    def test_historical_eden_park_outer_oval_alias_maps_to_kennards_hire_community_oval(self):
+        self.assertEqual(ground_norm("Eden Park Outer Oval"), "kennards hire community oval")
+        self.assertEqual(ground_norm("Kennards Hire Community Oval"), "kennards hire community oval")
+
+    def test_eden_park_main_ground_does_not_match_outer_oval(self):
+        self.assertNotEqual(ground_norm("Eden Park"), ground_norm("Eden Park Outer Oval"))
+
     def test_perth_optus_alias_matches_cricsheet_ground(self):
         self.assertEqual(ground_norm("Perth Stadium (Optus Stadium)"), "perth stadium")
         self.assertEqual(ground_norm("Perth Stadium"), "perth stadium")
