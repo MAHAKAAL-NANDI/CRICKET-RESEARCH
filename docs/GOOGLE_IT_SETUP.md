@@ -41,7 +41,7 @@ The current Google-assisted implementation has been copied into the isolated pac
 - `run_google_it.py`: executes the isolated scorecard bridge and player-history collector using only GOOGLE IT fixture, research and cache paths.
 - Copied regression tests live under `tests/test_google_it_*.py`.
 
-The copied system is the existing Google implementation, not a claim that it already searches every required section to completion. In particular, the current code does not yet provide an independent Google-powered full published-squad collector, and player histories still depend on ESPNcricinfo Statsguru availability after player-ID resolution. Those gaps must be implemented and tested before GOOGLE IT can pass acceptance.
+The copied system is the existing Google implementation, not a claim that it already searches every required section to completion. A new isolated `published_squad_collector.py` has been added. It runs multi-query Google discovery, retrieves candidate pages from an explicit cricket-source host allowlist, records source URLs and retrieval timestamps, and preserves candidate rosters as unverified until independent verification is completed. The new `end_to_end_gate.py` evaluates all report sections (including both teams' squads, both batting and bowling history per squad member, and numeric venue metrics) fail-closed; its output hard-codes Telegram as disallowed. The live end-to-end workflow still needs integration validation and real-fixture evidence before the setup can pass acceptance.
 
 The aggregate-only venue discovery script is copied for completeness but is deliberately excluded from the main runner because its output is not equivalent to individually retrieved and validated scorecards.
 
