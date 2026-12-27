@@ -7,6 +7,7 @@ other providers from contributing. Final section validators decide sufficiency.
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from source_hub import SOURCE_ADAPTERS
@@ -14,9 +15,36 @@ from source_hub import SOURCE_ADAPTERS
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Bound the total collection window so slow public endpoints cannot hold the
+# report pipeline for the sum of every provider's maximum timeout.
+TOTAL_BUDGET_SECONDS = 15 * 60
+PROVIDER_TIMEOUT_CAPS = {
+    "cricsheet": 180, "cricbuzz": 90, "opencricket": 90,
+    "cricket_australia": 90, "bigballsdata": 90, "fenstats": 90,
+    "google_discovered": 90, "official_league_sources": 90,
+    "pcb": 60, "pavilion_t20_max": 60, "espncricinfo": 60,
+}
+PROVIDER_PRIORITY = {
+    "cricsheet": 0, "cricbuzz": 1, "opencricket": 2,
+    "cricket_australia": 3, "bigballsdata": 4, "fenstats": 5,
+    "google_discovered": 6, "official_league_sources": 7,
+    "pcb": 8, "pavilion_t20_max": 9, "espncricinfo": 10,
+}
+
+
 def run_adapters():
     failures = []
-    for adapter in SOURCE_ADAPTERS:
+    deadline = time.monotonic() + TOTAL_BUDGET_SECONDS
+    adapters = sorted(
+        enumerate(SOURCE_ADAPTERS),
+        key=lambda item: (PROVIDER_PRIORITY.get(item[1]["provider"], 99), item[0]),
+    )
+    for _, adapter in adapters:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            failures.append((adapter["provider"], adapter["command"], "collection budget exhausted; skipped"))
+            print("Collection time budget exhausted; skipping remaining providers.", flush=True)
+            continue
         provider = adapter["provider"]
         command = adapter["command"]
         env = os.environ.copy()
@@ -34,9 +62,15 @@ def run_adapters():
             env["BIGBALLSDATA_API_KEY"] = os.environ["BIGBALLSDATA_API_KEY"]
         print(f"\n=== SOURCE ADAPTER: {provider} :: {command} ===", flush=True)
         try:
+            timeout = min(
+                int(adapter.get("timeout", 90)),
+                PROVIDER_TIMEOUT_CAPS.get(provider, 60),
+                max(1, int(remaining)),
+            )
+            print(f"Provider time limit: {timeout}s; collection budget remaining: {int(remaining)}s.", flush=True)
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / command)],
-                cwd=ROOT, env=env, timeout=int(adapter.get("timeout", 180)),
+                cwd=ROOT, env=env, timeout=timeout,
                 check=False,
             )
         except subprocess.TimeoutExpired:
