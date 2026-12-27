@@ -134,6 +134,10 @@ def collect_published_squads(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
     fetcher = fetcher or _fetch
     stored = research.get("published_squads") or {}
     evidence = research.get("google_it_squad_evidence") or {}
+    section_ledger = research.get("google_it_section_search_ledger") or {}
+    section_squad_urls = (
+        (section_ledger.get("published_squads") or {}).get("candidate_urls") or []
+    )
     report = {}
     for team in teams:
         prior = stored.get(team) if isinstance(stored, dict) else None
@@ -147,6 +151,11 @@ def collect_published_squads(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
             f'"{team}" squad announcement cricket official',
         ]
         urls, errors = [], []
+        for candidate_url in section_squad_urls:
+            parsed = urllib.parse.urlsplit(str(candidate_url or ""))
+            host = (parsed.hostname or "").casefold().rstrip(".")
+            if parsed.scheme == "https" and host in ALLOWED_HOSTS and candidate_url not in urls:
+                urls.append(candidate_url)
         for query in queries:
             try:
                 for url in _google_urls(query, searcher=searcher):
