@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
+      - .github/workflows/official-xi-watcher.yml
       - scripts/persist_research_data.py
       - .github/workflows/send-squad-preview.yml
       - .github/workflows/cricbuzz-dismissal-monitor.yml
@@ -34,6 +35,7 @@ on:
       - scripts/espncricinfo_scorecard_parser.py
       - tests/test_google_it_bridge.py
       - tests/test_watcher_policy.py
+      - tests/test_pre_toss_squad_schedule.py
       - tests/test_delivery_policy.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_cricket_australia_histories.py
