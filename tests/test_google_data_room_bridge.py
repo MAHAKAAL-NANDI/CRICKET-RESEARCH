@@ -26,8 +26,8 @@ def raw_record(**overrides):
         "venue_id": IDENTITY["venue_id"], "venue_slug": IDENTITY["venue_slug"],
         "venue_name": "ENGIE Stadium", "dls_applied": False,
         "innings": [
-            {"team": "Side A", "total_runs": 150, "wickets": 5},
-            {"team": "Side B", "total_runs": 140, "wickets": 8},
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
         ],
     }
     record.update(overrides)
