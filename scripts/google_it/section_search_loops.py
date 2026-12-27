@@ -149,10 +149,12 @@ def run_section_search_loops(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
         added_this_run = 0
         errors = list(section_state.get("errors") or [])
         # Each section searches separately, cycling its query set and wording.
+        starting_round = int(section_state.get("rounds") or 0)
         for round_index in range(1, max_rounds_per_section + 1):
+            absolute_round = starting_round + round_index
             novel_in_round = 0
             for base in plans[section]:
-                query = base if round_index == 1 else _query_round(base, round_index, urls)
+                query = base if absolute_round == 1 else _query_round(base, absolute_round, urls)
                 if query in known_queries:
                     continue
                 known_queries.add(query)
@@ -166,7 +168,7 @@ def run_section_search_loops(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
                             added_this_run += 1
                 except Exception as exc:
                     errors.append(f"round {round_index}: {query}: {exc}")
-            section_state["rounds"] = int(section_state.get("rounds") or 0) + 1
+            section_state["rounds"] = absolute_round
             # If this query round adds no new links, try more query formulations
             # during this run; saved query ledger allows later resumption.
             if novel_in_round == 0 and round_index == max_rounds_per_section:
