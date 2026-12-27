@@ -100,14 +100,31 @@ def _google_search_html(query: str) -> str:
         return response.read().decode("utf-8", errors="replace")
 
 
-def discover_scorecard_urls(venue: str, target_date: str, searcher=None) -> list[str]:
-    """Discover candidate URLs only; never parse or import search snippets."""
+def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
+                           team_names=()) -> list[str]:
+    """Discover candidate URLs for H2H, team form, then venue gaps.
+
+    Google output is only a URL hint. Every candidate is fetched and validated
+    before it can contribute statistics to any report panel.
+    """
     searcher = searcher or _google_search_html
-    queries = [
+    year = str(target_date or "")[:4]
+    teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
+    queries = []
+    for team in teams[:2]:
+        queries.extend([
+            f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
+            f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}',
+        ])
+    if len(teams) == 2:
+        queries.append(
+            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20'
+        )
+    queries.extend([
         f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {target_date[:4]}',
-    ]
-    found = set()
+        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
+    ])
+    found, seen = [], set()
     for query in queries:
         body = searcher(query)
         lowered = body.casefold()
@@ -118,9 +135,14 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None) -> list
             raise DiscoveryError("Google returned a consent/CAPTCHA challenge")
         parser = _AnchorParser()
         parser.feed(body)
-        found.update(url for href in parser.links if (url := canonical_scorecard_url(href)))
-    return sorted(found)
-
+        for href in parser.links:
+            url = canonical_scorecard_url(href)
+            if url and url not in seen:
+                seen.add(url)
+                found.append(url)
+                if len(found) >= 20:
+                    return found
+    return found
 
 def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
     target = fixture.get("target_match") if isinstance(fixture, dict) else None
@@ -251,6 +273,245 @@ def _atomic_write_json(path: Path, payload: dict) -> None:
             temp_path.unlink(missing_ok=True)
 
 
+def _scorecard_panel_row(record: dict) -> dict | None:
+    """Convert a validated two-innings scorecard into shared panel evidence."""
+    if not isinstance(record, dict) or record.get("validation_status") != "verified":
+        return None
+    if record.get("dls_applied") is True:
+        return None
+    if str(record.get("match_format") or "").upper() not in QUALIFYING_FORMATS:
+        return None
+    if str(record.get("match_gender") or "").casefold() != "male":
+        return None
+    try:
+        match_date = date.fromisoformat(str(record.get("match_date") or "")[:10])
+    except (TypeError, ValueError):
+        return None
+    innings = record.get("innings")
+    if not isinstance(innings, list) or len(innings) != 2:
+        return None
+    teams, scores = [], []
+    for inning in innings:
+        if not isinstance(inning, dict):
+            return None
+        team = str(inning.get("team") or "").strip()
+        runs, wickets = inning.get("total_runs"), inning.get("wickets")
+        balls = inning.get("legal_balls")
+        if not team or isinstance(runs, bool) or not isinstance(runs, int):
+            return None
+        if isinstance(wickets, bool) or not isinstance(wickets, int):
+            return None
+        if isinstance(balls, bool) or not isinstance(balls, int) or balls <= 0:
+            return None
+        overs = f"{balls // 6}.{balls % 6}"
+        teams.append(team)
+        scores.append(f"{runs}/{wickets} ({overs})")
+    source_url = str(record.get("source_url") or "").strip()
+    match_id = str(record.get("match_id") or "").strip()
+    result = str(record.get("match_result") or "").strip()
+    if len(set(teams)) != 2 or not source_url.startswith("https://") or not match_id or not result:
+        return None
+    if EXCLUDED_RESULT.search(result):
+        return None
+    return {
+        "date": match_date.isoformat(), "teams": " vs ".join(teams),
+        "score": " vs ".join(scores), "result": result,
+        "venue": str(record.get("venue_name") or ""),
+        "format": str(record.get("match_format") or "").upper(),
+        "gender": "male", "source": source_url, "source_url": source_url,
+        "match_id": match_id,
+    }
+
+
+def _panel_row_key(row: dict):
+    sides = [part.strip() for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
+    if len(sides) != 2 and row.get("team") and row.get("opponent"):
+        sides = [str(row.get("team")).strip(), str(row.get("opponent")).strip()]
+    score_parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    if len(score_parts) != 2 and row.get("opponent_score"):
+        score_parts = [str(row.get("score") or ""), str(row.get("opponent_score") or "")]
+    totals = []
+    for part in score_parts:
+        match = re.match(r"\s*(\d+)", part)
+        if match:
+            totals.append(match.group(1))
+    if len(sides) == 2 and len(totals) == 2 and row.get("date"):
+        return ("match", str(row.get("date")),
+                tuple(sorted(" ".join(side.casefold().split()) for side in sides)),
+                tuple(sorted(totals)))
+    match_id = str(row.get("match_id") or "").strip()
+    if match_id:
+        return ("id", match_id)
+    return ("score", str(row.get("date") or ""), str(row.get("teams") or ""),
+            str(row.get("score") or ""))
+
+
+def _merge_recent_rows(existing, incoming, limit=5):
+    unique = {}
+    for row in list(existing or []) + list(incoming or []):
+        if not isinstance(row, dict) or not row.get("date") or not str(row.get("source") or "").startswith("https://"):
+            continue
+        key = _panel_row_key(row)
+        prior = unique.setdefault(key, dict(row))
+        if prior is not row:
+            for field, value in row.items():
+                if prior.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
+                    prior[field] = value
+    return sorted(unique.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:limit]
+
+
+def _team_form_row(row: dict, team: str) -> dict | None:
+    sides = [part.strip() for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
+    if len(sides) != 2:
+        return None
+    normalized = [" ".join(side.casefold().split()) for side in sides]
+    wanted = " ".join(str(team or "").casefold().split())
+    if wanted not in normalized:
+        return None
+    own_index = normalized.index(wanted)
+    other_index = 1 - own_index
+    scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    if len(scores) != 2:
+        return None
+    result_text = str(row.get("result") or "")
+    result_lower = result_text.casefold()
+    if "tied" in result_lower or re.search(r"\btie\b", result_lower):
+        result = "Tied"
+    elif "won" in result_lower:
+        winner = result_lower.split(" won", 1)[0].strip()
+        other = normalized[other_index]
+        if winner == wanted:
+            result = "Won"
+        elif winner == other:
+            result = "Lost"
+        else:
+            own_runs = re.match(r"\s*(\d+)", scores[own_index])
+            opponent_runs = re.match(r"\s*(\d+)", scores[other_index])
+            if not own_runs or not opponent_runs or own_runs.group(1) == opponent_runs.group(1):
+                return None
+            result = "Won" if int(own_runs.group(1)) > int(opponent_runs.group(1)) else "Lost"
+    else:
+        return None
+    return {
+        "date": row["date"], "team": team, "opponent": sides[other_index],
+        "score": scores[own_index], "opponent_score": scores[other_index],
+        "result": result, "venue": row.get("venue") or "",
+        "format": row.get("format") or "", "gender": "male",
+        "source": row["source"], "source_url": row["source"],
+        "match_id": row["match_id"],
+    }
+
+
+def _merge_google_panels(research: dict, raw_records, target: dict) -> dict:
+    target_date = str(target.get("date") or "")
+    try:
+        cutoff = date.fromisoformat(target_date[:10])
+    except ValueError:
+        return {"h2h_count": 0, "team_form_counts": {}}
+    target_teams = [str(target.get("team_1") or "").strip(),
+                    str(target.get("team_2") or "").strip()]
+    candidates = []
+    for raw in raw_records or []:
+        row = _scorecard_panel_row(raw)
+        if not row:
+            continue
+        if date.fromisoformat(row["date"]) >= cutoff:
+            continue
+        candidates.append(row)
+
+    h2h_rows = []
+    expected = {" ".join(name.casefold().split()) for name in target_teams}
+    if len(expected) == 2 and all(target_teams):
+        for row in candidates:
+            sides = {" ".join(side.casefold().split())
+                     for side in re.split(r"\s+vs\s+", row["teams"], flags=re.I)}
+            if sides == expected:
+                h2h_rows.append(row)
+    research["h2h_last_5"] = _merge_recent_rows(
+        research.get("h2h_last_5") or [], h2h_rows, 5
+    )
+
+    forms = research.get("team_last_5") or {}
+    counts = {}
+    for team in target_teams:
+        if not team:
+            continue
+        additions = [item for row in candidates
+                     if (item := _team_form_row(row, team)) is not None]
+        forms[team] = _merge_recent_rows(forms.get(team) or [], additions, 5)
+        counts[team] = len(forms[team])
+    research["team_last_5"] = forms
+    return {"h2h_count": len(research["h2h_last_5"]),
+            "team_form_counts": counts, "candidate_scorecards": len(candidates)}
+
+
+def _merge_google_same_ground(research: dict, venue_records, target: dict,
+                               venue_identity: dict) -> dict:
+    """Use validated venue scorecards to fill audited per-team same-ground rows.
+
+    Google search results cannot prove exhaustive coverage. This helper preserves
+    the independent ground-index audit and marks the panel verified only when
+    its per-team audited counts exactly reconcile with retained scorecards.
+    """
+    same = dict(research.get("same_ground_last_5") or {})
+    existing = same.get("by_team") or {}
+    coverage = same.get("coverage_by_team") or {}
+    coverage_url = str(same.get("coverage_source_url") or "")
+    target_teams = [str(target.get("team_1") or "").strip(),
+                    str(target.get("team_2") or "").strip()]
+    audit_ok = (
+        same.get("coverage_complete") is True
+        and coverage_url.startswith("https://")
+        and str(venue_identity.get("venue_slug") or "").casefold()
+            in urlsplit(coverage_url).path.casefold()
+        and len(target_teams) == 2 and all(target_teams)
+    )
+    additions = {team: [] for team in target_teams}
+    for raw in venue_records or []:
+        if (str(raw.get("venue_id") or "") != str(venue_identity.get("venue_id") or "")
+                or str(raw.get("venue_slug") or "") != str(venue_identity.get("venue_slug") or "")):
+            continue
+        row = _scorecard_panel_row(raw)
+        if not row:
+            continue
+        sides = [part.strip() for part in re.split(r"\s+vs\s+", row["teams"], flags=re.I)]
+        normalized = [" ".join(side.casefold().split()) for side in sides]
+        if len(sides) != 2:
+            continue
+        for team in target_teams:
+            wanted = " ".join(team.casefold().split())
+            if wanted not in normalized:
+                continue
+            opponent_index = 1 - normalized.index(wanted)
+            additions[team].append({
+                **row, "team": team, "opponent": sides[opponent_index],
+            })
+    merged_by_team = {}
+    for team in target_teams:
+        merged = _merge_recent_rows(existing.get(team) or [], additions.get(team) or [], 1000)
+        try:
+            expected_count = coverage.get(team)
+        except AttributeError:
+            expected_count = None
+        if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
+                or expected_count < 1 or expected_count > 5):
+            audit_ok = False
+            merged_by_team[team] = merged[:5]
+        else:
+            if len(merged) != expected_count:
+                audit_ok = False
+            merged_by_team[team] = merged[:expected_count]
+    same["by_team"] = merged_by_team
+    same["verified"] = bool(audit_ok)
+    research["same_ground_last_5"] = same
+    return {
+        "verified": bool(audit_ok),
+        "coverage_by_team": {
+            team: len(merged_by_team.get(team) or []) for team in target_teams
+        },
+    }
+
+
 def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
                cache_path=CACHE_PATH, *, searcher=None, fetcher=None) -> dict:
     """Run against explicit paths; callers can supply isolated synthetic paths."""
@@ -283,7 +544,8 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         return {"status": "fixture_mismatch", "exit_code": 2}
 
     try:
-        urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher)
+        urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher,
+                                       [target.get("team_1"), target.get("team_2")])
         cache = ScorecardCache(cache_path)
         collected = collect_from_discovered_urls(
             urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
@@ -338,6 +600,17 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         "checked_at": datetime.now(timezone.utc).isoformat(),
     }
     research["venue_last_10_matches"] = venue_rows
+    panel_import = _merge_google_panels(research, raw_records, target)
+    same_ground_import = _merge_google_same_ground(
+        research, collected.get("qualifying_records") or collected.get("records") or [],
+        target, identity,
+    )
+    research["google_panel_scorecard_import"] = {
+        **panel_import,
+        "same_ground": same_ground_import,
+        "candidate_url_count": len(urls),
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+    }
     if collected.get("ground_stats") is not None and len(venue_rows) == 10:
         research["ground_stats"] = collected["ground_stats"]
     _atomic_write_json(research_path, research)

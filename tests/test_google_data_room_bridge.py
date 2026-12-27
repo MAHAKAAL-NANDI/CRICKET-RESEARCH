@@ -26,8 +26,8 @@ def raw_record(**overrides):
         "venue_id": IDENTITY["venue_id"], "venue_slug": IDENTITY["venue_slug"],
         "venue_name": "ENGIE Stadium", "dls_applied": False,
         "innings": [
-            {"team": "Side A", "total_runs": 150, "wickets": 5},
-            {"team": "Side B", "total_runs": 140, "wickets": 8},
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
         ],
     }
     record.update(overrides)
@@ -75,6 +75,109 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
                 result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
             self.assertEqual(result["status"], "fixture_mismatch")
             self.assertFalse((root / "cache.sqlite").exists())
+
+    def test_google_discovery_queries_both_teams_for_h2h_and_form_scorecards(self):
+        queries = []
+        html = f'<html><body><a href="{URL}">scorecard</a></body></html>'
+        def searcher(query):
+            queries.append(query)
+            return html
+        found = bridge.discover_scorecard_urls(
+            "ENGIE Stadium, Sydney, Australia", "2026-12-27", searcher,
+            ["Side A", "Side B"],
+        )
+        self.assertEqual(found, [URL])
+        self.assertTrue(any('"Side A" "Side B"' in query for query in queries))
+        self.assertTrue(any('"Side A"' in query for query in queries))
+        self.assertTrue(any('"Side B"' in query for query in queries))
+
+    def test_validated_google_scorecards_fill_h2h_and_both_team_form_panels(self):
+        record = raw_record()
+        record["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        research = {
+            "h2h_last_5": [],
+            "team_last_5": {"Side A": [], "Side B": []},
+        }
+        result = bridge._merge_google_panels(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"},
+        )
+        self.assertEqual(result["h2h_count"], 1)
+        self.assertEqual(result["team_form_counts"], {"Side A": 1, "Side B": 1})
+        self.assertEqual(research["h2h_last_5"][0]["match_id"], "98765")
+        self.assertEqual(research["team_last_5"]["Side A"][0]["result"], "Won")
+        self.assertEqual(research["team_last_5"]["Side B"][0]["result"], "Lost")
+        self.assertEqual(research["team_last_5"]["Side B"][0]["score"], "140/8 (20.0)")
+
+    def test_google_panel_fallback_rejects_women_dls_future_and_non_t20_records(self):
+        base = raw_record()
+        base["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        rejected = [
+            dict(base, match_id="women", match_gender="female"),
+            dict(base, match_id="dls", dls_applied=True),
+            dict(base, match_id="future", match_date="2026-12-27"),
+            dict(base, match_id="odi", match_format="ODI"),
+            dict(base, match_id="abandoned", match_result="Match abandoned"),
+        ]
+        research = {"h2h_last_5": [], "team_last_5": {"Side A": [], "Side B": []}}
+        result = bridge._merge_google_panels(
+            research, rejected,
+            {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"},
+        )
+        self.assertEqual(result["candidate_scorecards"], 0)
+        self.assertEqual(result["h2h_count"], 0)
+        self.assertEqual(result["team_form_counts"], {"Side A": 0, "Side B": 0})
+
+    def test_google_venue_scorecards_fill_same_ground_rows_only_with_reconciled_audit(self):
+        record = raw_record()
+        record["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        research = {
+            "same_ground_last_5": {
+                "coverage_complete": True,
+                "coverage_source_url": "https://www.espncricinfo.com/records/ground/team-match-results/engie-stadium-sydney",
+                "coverage_by_team": {"Side A": 1, "Side B": 1},
+                "by_team": {"Side A": [], "Side B": []},
+            }
+        }
+        result = bridge._merge_google_same_ground(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B"},
+            IDENTITY,
+        )
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
+        self.assertEqual(research["same_ground_last_5"]["by_team"]["Side A"][0]["opponent"], "Side B")
+
+    def test_google_search_results_cannot_claim_exhaustive_same_ground_coverage(self):
+        record = raw_record()
+        record["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        research = {
+            "same_ground_last_5": {
+                "coverage_complete": True,
+                "coverage_source_url": "https://www.espncricinfo.com/records/ground/team-match-results/engie-stadium-sydney",
+                "coverage_by_team": {"Side A": 2, "Side B": 1},
+                "by_team": {"Side A": [], "Side B": []},
+            }
+        }
+        result = bridge._merge_google_same_ground(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B"},
+            {"venue_slug": "engie-stadium-sydney"},
+        )
+        self.assertFalse(result["verified"])
+        self.assertFalse(research["same_ground_last_5"]["verified"])
 
     def test_import_gate_requires_exact_identity_mens_t20_completed_before_target(self):
         candidates = [
