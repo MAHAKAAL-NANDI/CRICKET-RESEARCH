@@ -339,7 +339,7 @@ def validate_espncricinfo_html(html: str, requested_url: str, fetched_at=None):
     result["match_gender"] = parsed.get("gender", result.get("gender", ""))
     result["match_result"] = parsed.get("result", result.get("result", ""))
     for field in ("venue_id", "venue_slug", "venue_name", "match_date",
-                  "dls_applied", "innings"):
+                  "dls_applied", "innings", "teams"):
         if field in parsed:
             result[field] = parsed[field]
     return result
