@@ -70,7 +70,7 @@ class GoogleSquadSourceTests(unittest.TestCase):
         self.assertEqual(len(result["players"]), 11)
         self.assertEqual(result["players"][0], "Alpha Player 0")
         self.assertEqual(result["status"], "verified_published_squad")
-        self.assertEqual(result["fixture_match"], "both teams and exact date matched; competition corroborated")
+        self.assertEqual(result["fixture_match"], "both teams, exact date and venue matched; competition corroborated")
 
     def test_rejects_wrong_fixture_date_even_when_both_teams_match(self):
         wrong = squad_html().replace("28 December 2026", "27 December 2026")
@@ -108,7 +108,8 @@ class GoogleSquadSourceTests(unittest.TestCase):
                 "team": team, "players": [f"{prefix} Player {i}" for i in range(11)],
                 "source_url": f"https://www.cricbuzz.com/cricket-match-squads/{team[-1]}",
                 "retrieved_at": "2026-12-28T00:00:00+00:00",
-                "content_sha256": "a" * 64, "status": "verified_published_squad",\n                "fixture_key": "Team A|Team B|2026-12-28|Ground",
+                "content_sha256": "a" * 64, "status": "verified_published_squad",
+                "fixture_key": "Team A|Team B|2026-12-28|Ground",
             }
         data = {"target_match": self.target}
         result = apply_verified_squads(data, verified)
