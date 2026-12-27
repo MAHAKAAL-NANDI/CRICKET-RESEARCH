@@ -49,6 +49,14 @@ class ESPNcricinfoParserTests(unittest.TestCase):
         self.assertEqual(result["match_date"], "2025-09-14")
         self.assertEqual(result["match_format"], "T20")
         self.assertEqual(result["match_gender"], "male")
+        self.assertEqual(
+            {(team["team_id"], team["team_slug"]) for team in parse_espncricinfo_scorecard(html, STANDARD_URL)["teams"]},
+            {("6", "india"), ("7", "pakistan")},
+        )
+        self.assertEqual(
+            {(inning["team_id"], inning["team_slug"]) for inning in parsed["innings"]},
+            {("6", "india"), ("7", "pakistan")},
+        )
 
     def test_dnb_rows_are_excluded_and_dls_is_verified(self):
         html = read_fixture("sri-lanka-india-dls-2024.html")
