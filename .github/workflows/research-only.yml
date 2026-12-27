@@ -5,7 +5,7 @@ on:
   push:
     branches:
       - main
-      - feat/central-source-hub
+      - feat/google-it-independent-research-v2
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -133,23 +133,63 @@ jobs:
         id: xi_poll
         continue-on-error: true
         run: python scripts/poll_official_xi.py --timeout-seconds 0
-      - name: Run independent collectors through the Central Sources Hub
-        # Primary and alternative sources run first; Google discovery is ordered last
-        # and only fills gaps left by the other providers.
-        timeout-minutes: 45
+      - name: Collect H2H records from Cricsheet
+        continue-on-error: true
+        run: python scripts/fetch_h2h_cricsheet.py
+      - name: Collect team form records from Cricsheet
+        continue-on-error: true
+        run: python scripts/fetch_team_last_5_cricsheet.py
+      - name: Collect shared match panels from OpenCricket
+        continue-on-error: true
         env:
-          FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_DETAILS: "20"
+        run: python scripts/fetch_opencricket_research.py
+      - name: Collect exact-ground scorecards from Fenstats
+        continue-on-error: true
+        run: python scripts/fetch_fenstats_venue.py
+      - name: Collect full published-squad player histories from Cricsheet
+        continue-on-error: true
+        env:
+          FORCE_REFRESH: "true"
+        run: python scripts/fetch_cricsheet_histories.py
+      - name: Collect player histories from Cricbuzz
+        continue-on-error: true
+        run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Collect player histories from ESPNcricinfo
+        continue-on-error: true
+        run: |
+          python scripts/fetch_espn_player_histories.py
+          python scripts/fetch_espncricinfo_statsguru_direct.py
+      - name: Collect player histories from Cricket Australia
+        continue-on-error: true
+        run: python scripts/fetch_cricket_australia_histories.py
+      - name: Collect player histories from OpenCricket
+        continue-on-error: true
+        env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_PLAYERS: "5"
+        run: python scripts/fetch_opencricket_profiles.py
+      - name: Collect player histories from additional verified archives
+        continue-on-error: true
+        env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
-        run: python scripts/run_source_adapters.py
+        run: |
+          python scripts/fetch_pcb_top_end_histories.py
+          python scripts/fetch_pavilion_t20_max_histories.py
+          python scripts/fetch_bigballsdata_histories.py
+      - name: Google discovery for exact-ground and shared match-panel gaps
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          python scripts/google_it_bridge.py
+          python scripts/fetch_google_discovered_venue.py
       - name: Calculate and require venue sample metrics before report validation
         run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements and source hub
         run: |
           python scripts/enforce_t20_histories.py --mark
-          python scripts/source_hub.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
@@ -163,8 +203,7 @@ jobs:
           valid, reason = validate_official_xi(data)
           import os
           if valid:
-              subprocess.run(["python", "scripts/fetch_match_squads.py"], check=True)
-              print("Verified XI applied; squad extras removed before readiness validation.")
+              print("Verified XI recorded separately; published-squad research roster is preserved.")
               value = "true"
           else:
               print("XI still unconfirmed; preserving published squads for preview only: " + reason)
@@ -192,7 +231,6 @@ jobs:
           python scripts/fetch_pavilion_t20_max_histories.py || echo "::warning::Pavilion T20 Max player-history refresh failed."
           python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
           python scripts/enforce_t20_histories.py --mark
-          python scripts/source_hub.py
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |
@@ -206,23 +244,35 @@ jobs:
               output.write("confirmed=" + ("true" if valid else "false") + "\n")
           print("Official XI verified." if valid else "XI pending; proceeding with full-squad readiness, not blocking on toss: " + reason)
           PY
-      - name: Validate final XI readiness
-        id: final
-        if: steps.xi_gate.outputs.confirmed == 'true'
-        continue-on-error: true
-        run: python scripts/validate_research_ready.py
-      - name: Validate published-squad preview readiness
-        id: preview
-        if: steps.final.outcome != 'success'
+      - name: Validate all-section published-squad research completeness
+        id: complete
         continue-on-error: true
         run: python scripts/validate_squad_preview.py
-      - name: Build and validate exact-format preview
-        if: steps.final.outcome == 'success' || steps.preview.outcome == 'success'
+      - name: Retain internal research evidence for diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-it-internal-research-evidence-${{ matrix.slot }}
+          path: |
+            data/fixture.json
+            data/research.json
+            output/venue_last10_stats.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Enforce mandatory all-sections gate
+        if: steps.complete.outcome != 'success'
         run: |
-          python scripts/build_report.py
-          python scripts/render_template_image.py
-          python scripts/validate_rendered_report.py
-      - name: Upload research data and preview artifacts
+          echo "::error::GOOGLE IT handoff blocked: one or more required sections are incomplete or failed verification."
+          exit 1
+      - name: Publish GOOGLE IT readiness summary
+        if: always()
+        run: |
+          echo "## GOOGLE IT — match slot ${{ matrix.slot }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Responsibility: fixture validation, independent research and complete-data verification only." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Telegram/report delivery: owned by the second setup; not part of GOOGLE IT." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Handoff: permitted only after the all-sections gate passes." >> "$GITHUB_STEP_SUMMARY"
+          echo "- All-sections gate: ${{ steps.complete.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -236,27 +286,3 @@ jobs:
             output/cricket_research_report.xlsx
           if-no-files-found: warn
           retention-days: 7
-      - name: Fail research job when neither final XI nor squad preview is ready
-        if: steps.final.outcome != 'success' && steps.preview.outcome != 'success'
-        run: |
-          echo "::error::Research readiness failed: neither final-XI nor published-squad preview validation passed. Artifacts retained for diagnosis; delivery must not proceed."
-          exit 1
-      - name: Publish readiness summary
-        if: always()
-        run: |
-          echo "## Research-only run, match slot ${{ matrix.slot }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Telegram delivery: chained workflow sends only after full official-XI readiness" >> "$GITHUB_STEP_SUMMARY"
-          echo "- PR merge or publishing: not performed" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Final XI validation: ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Squad preview validation: ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-  deliver:
-    needs: research
-    if: needs.research.result == 'success'
-    strategy:
-      fail-fast: false
-      matrix:
-        slot: ${{ fromJSON(format('["{0}"]', inputs.slot || '1')) }}
-    uses: ./.github/workflows/build-report.yml
-    with:
-      slot: ${{ matrix.slot }}
-    secrets: inherit
