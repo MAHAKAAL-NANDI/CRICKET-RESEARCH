@@ -294,6 +294,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         data = self.sample()
         same = data["same_ground_last_5"]
         same["coverage_complete"] = True
+        same["coverage_source_url"] = ""
         same["coverage_by_team"] = {"Team A": 5, "Team B": 3}
         same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
         with self.assertRaises(SystemExit):
