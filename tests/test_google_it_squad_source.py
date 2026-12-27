@@ -88,7 +88,7 @@ class GoogleSquadSourceTests(unittest.TestCase):
         self.assertEqual(len(result["players"]), 11)
         self.assertEqual(result["players"][0], "Alpha Player 0")
         self.assertEqual(result["status"], "verified_published_squad")
-        self.assertEqual(result["fixture_match"], "both teams, exact date and venue matched; competition corroborated")
+        self.assertEqual(result["fixture_match"], "both teams, venue and exact date/provider match ID matched; competition corroborated")
 
     def test_parses_real_cricbuzz_two_column_rosters_using_team_logo_alts_and_match_id(self):
         html = cricbuzz_two_column_html()
