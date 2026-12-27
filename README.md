@@ -1,4 +1,4 @@
-# NANDI Research — Cricket Match Preparation
+# GOOGLE IT — Cricket Match Preparation
 
 ## Mandatory Telegram alert format — non-negotiable
 
