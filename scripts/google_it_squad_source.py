@@ -371,6 +371,12 @@ def verify_google_squad_candidates(data: dict) -> dict:
     if all(team in verified for team in expected_teams):
         data = apply_verified_squads(data, verified)
     else:
+        # Preserve independently verified team evidence while the other team
+        # continues searching; never expose a partial roster as complete.
+        data["google_verified_squad_sources"] = verified
+        data["google_verified_squads"] = {
+            team: verified[team]["players"] for team in expected_teams if team in verified
+        }
         data["google_squad_verification_status"] = "pending"
         data["google_squad_missing_teams"] = [team for team in expected_teams if team not in verified]
     data["google_squad_source_candidates"] = candidates[-100:]
