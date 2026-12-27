@@ -167,9 +167,10 @@ class GooglePlayerSearchParser(HTMLParser):
             self.anchors.append(self.current); self.current=None
 
 
-def resolve_player_id_google(name):
+def resolve_player_id_google(name, discipline=None):
     """Last-resort Google discovery of an ESPN player profile; stats still come from Statsguru."""
-    query=urllib.parse.urlencode({"q":'site:stats.espncricinfo.com/ci/engine/player "'+str(name or "").strip()+'"',"num":"10"})
+    suffix = (" T20 " + str(discipline).strip()) if discipline in {"batting", "bowling"} else ""
+    query=urllib.parse.urlencode({"q":'site:stats.espncricinfo.com/ci/engine/player "'+str(name or "").strip()+'"'+suffix,"num":"10"})
     url="https://www.google.com/search?"+query
     html=fetch(url)
     lowered=str(html or "").casefold()
@@ -268,19 +269,18 @@ def load_player(player, before_date=None):
         # Every incomplete player gets an independent Google identity check,
         # even when another provider already supplied an ESPN ID.
         google_discovery_attempted = True
-        try:
-            google_pid = resolve_player_id_google(name)
-            if google_pid and google_pid != pid:
-                raise RuntimeError(
-                    "Google and existing player-ID evidence conflict for "
-                    + str(name) + ": " + pid + " vs " + google_pid
-                )
-            if google_pid:
-                pid = google_pid
-        except Exception as exc:
-            if "conflict" in str(exc).casefold():
-                raise
-            print("Google player identity discovery did not resolve " + str(name) + "; continuing with independently sourced ID: " + str(exc), file=sys.stderr)
+        for discipline in ("batting", "bowling"):
+            try:
+                google_pid = resolve_player_id_google(name, discipline)
+                if google_pid and google_pid != pid:
+                    raise RuntimeError(
+                        "Google and existing player-ID evidence conflict for "
+                        + str(name) + " (" + discipline + "): " + pid + " vs " + google_pid
+                    )
+            except Exception as exc:
+                if "conflict" in str(exc).casefold():
+                    raise
+                print("Google " + discipline + " identity discovery did not resolve " + str(name) + "; continuing with independently sourced ID: " + str(exc), file=sys.stderr)
     if not pid:
         google_discovery_attempted = True
         pid=resolve_player_id(name)
