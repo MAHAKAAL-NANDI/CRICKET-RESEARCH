@@ -14,10 +14,13 @@ def record(match_id, day, **overrides):
         "dls_applied": False, "validation_status": "verified",
         "source": f"https://www.espncricinfo.com/series/x/match/{match_id}/match-{match_id}/full-scorecard",
         "source_url": f"https://www.espncricinfo.com/series/x/match/{match_id}/match-{match_id}/full-scorecard",
-        "innings": [
-            {"team": "Team A", "total_runs": 160 + day, "wickets": 5},
-            {"team": "Team B", "total_runs": 150 + day, "wickets": 8},
-        ],
+        "innings": (
+            [{"team": "Team A", "total_runs": 160 + day, "wickets": 5},
+             {"team": "Team B", "total_runs": 150 + day, "wickets": 8}]
+            if day % 2 else
+            [{"team": "Team A", "total_runs": 150 + day, "wickets": 8},
+             {"team": "Team B", "total_runs": 160 + day, "wickets": 5}]
+        ),
     }
     row.update(overrides)
     return row
