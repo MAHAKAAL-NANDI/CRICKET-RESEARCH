@@ -7,6 +7,13 @@ on:
       - "scripts/build_report.py"
       - "scripts/verify_official_board_xi.py"
       - "scripts/render_template_image.py"
+      - "scripts/report_player_selection.py"
+      - "tests/test_report_player_selection.py"
+      - "scripts/run_source_adapters.py"
+      - "scripts/fetch_cricsheet_histories.py"
+      - ".github/workflows/research-only.yml"
+      - "tests/test_report_player_history_merge.py"
+      - "tests/test_same_ground_coverage_merge.py"
       - "tests/test_source_hub.py"
       - "scripts/fetch_espncricinfo_statsguru_direct.py"
       - "tests/test_google_player_history_discovery.py"
@@ -35,7 +42,13 @@ jobs:
           python-version: "3.12"
       - name: Install workbook test dependency
         run: python -m pip install "openpyxl>=3.1,<4"
+      - name: Validate research workflow YAML
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/research-only.yml", aliases: true); puts "research-only.yml YAML syntax is valid."'
       - name: Run central source hub tests
         run: |
           python -m unittest tests/test_source_hub.py -v
           python -m unittest tests/test_google_player_history_discovery.py -v
+          python -m unittest tests/test_report_player_history_merge.py -v
+          python -m unittest tests/test_same_ground_coverage_merge.py -v
+          python -m unittest tests/test_report_player_selection.py -v
