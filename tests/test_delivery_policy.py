@@ -14,6 +14,17 @@ class TelegramDeliveryPolicyTests(unittest.TestCase):
         self.assertIn('stage=squad_preview_internal_only', gate)
         self.assertNotIn('echo "ready=true" >> "$GITHUB_OUTPUT"\n            echo "stage=squad_preview"', gate)
 
+    def test_research_workflow_fails_closed_when_readiness_validation_fails(self):
+        workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
+        final_gate = workflow.split("      - name: Validate final XI readiness", 1)[1].split(
+            "      - name: Validate published-squad preview readiness", 1
+        )[0]
+        preview_gate = workflow.split("      - name: Validate published-squad preview readiness", 1)[1].split(
+            "      - name: Build and validate exact-format preview", 1
+        )[0]
+        self.assertNotIn("continue-on-error: true", final_gate)
+        self.assertNotIn("continue-on-error: true", preview_gate)
+
     def test_delivery_script_fails_closed_without_verified_xi(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn('if not (xi_confirmed and final_ready):', workflow)
