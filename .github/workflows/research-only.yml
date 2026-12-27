@@ -25,6 +25,8 @@ on:
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_cricket_australia_histories.py
+      - scripts/fetch_espncricinfo_statsguru_direct.py
+      - tests/test_espncricinfo_statsguru_direct.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_opencricket_profiles.py
       - tests/test_player_name_aliases.py
@@ -163,6 +165,14 @@ jobs:
           BIGBALLSDATA_MAX_MATCHES: "120"
           FORCE_HISTORY_REFRESH: ${{ github.event_name == 'push' || inputs.force_refresh }}
         run: python scripts/fetch_bigballsdata_histories.py
+      - name: Supplement published-squad player histories from ESPNcricinfo Statsguru
+        # Run after the other player-history providers so ESPN's verified innings
+        # can fill remaining gaps across every published-squad member.
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/fetch_espncricinfo_statsguru_direct.py
+      - name: Recalculate player-history completeness after all supplements
+        run: python scripts/enforce_t20_histories.py --mark
       - name: Supplement exact-ground venue sample from FenStats
         continue-on-error: true
         timeout-minutes: 2
