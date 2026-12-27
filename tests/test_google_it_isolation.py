@@ -52,6 +52,9 @@ class GoogleItIsolationTests(unittest.TestCase):
         self.assertIn('data/google_it/scorecard-cache.sqlite', bridge)
         self.assertIn('data" / "google_it" / "research.json', player)
         self.assertIn('data" / "google_it"', runner)
+        readiness = (PACKAGE / "readiness.py").read_text(encoding="utf-8")
+        self.assertNotIn("data/research.json", readiness)
+        self.assertNotIn("scripts.validate_research_ready", readiness)
 
     def test_runner_does_not_execute_aggregate_only_venue_fallback(self):
         runner = (PACKAGE / "run_google_it.py").read_text(encoding="utf-8")
