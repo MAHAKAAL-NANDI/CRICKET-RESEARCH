@@ -109,19 +109,27 @@ def _normalize_player(value: str) -> str:
     return value
 
 def _extract_names(parser: PageParser, team: str) -> list[str]:
-    # Prefer roster list items, then table-like page text lines. Do not infer names
-    # from search snippets or generic article paragraphs.
-    candidates = list(parser.list_items)
-    candidates.extend(parser.text)
-    names, seen = [], set()
-    for raw in candidates:
-        raw = re.sub(r"^[\d.)\-•]+\s*", "", raw)
-        name = _normalize_player(raw)
-        key = " ".join(name.casefold().split())
-        if name and key not in seen:
-            seen.add(key)
-            names.append(name)
-    return names
+    # Roster list entries are the strongest page-local structure. If a list
+    # yields a squad-sized set, return it alone: mixing in all page text would
+    # promote headlines (e.g. "Team Beta full squad announcement") to players.
+    def extract(candidates: list[str]) -> list[str]:
+        names, seen = [], set()
+        for raw in candidates:
+            raw = re.sub(r"^[\d.)\-•]+\s*", "", raw)
+            name = _normalize_player(raw)
+            key = " ".join(name.casefold().split())
+            if name and key not in seen:
+                seen.add(key)
+                names.append(name)
+        return names
+
+    list_names = extract(parser.list_items)
+    if len(list_names) >= 11:
+        return list_names
+
+    # Fallback only when the structured list is absent/inadequate. Avoid
+    # blending fallback text with a valid list roster.
+    return extract(parser.text)
 
 def collect_published_squads(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
                              *, searcher=None, fetcher=None) -> dict:
