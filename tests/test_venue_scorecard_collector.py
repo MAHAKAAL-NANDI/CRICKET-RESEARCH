@@ -1,6 +1,9 @@
 import unittest
+from pathlib import Path
+import tempfile
 
-from scripts.venue_scorecard_collector import collect_last_ten
+from scripts.scorecard_validation import ScorecardCache
+from scripts.venue_scorecard_collector import collect_last_ten, collect_from_discovered_urls
 
 
 def record(match_id, day, **overrides):
@@ -90,6 +93,26 @@ class VenueScorecardCollectorTests(unittest.TestCase):
         result = self.collect(rows, target="2025-01-31")
         self.assertEqual(result["status"], "incomplete_sample")
         self.assertEqual(result["qualifying_count"], 9)
+
+
+    def test_real_espn_fixture_is_fetched_parsed_and_cached(self):
+        fixture = (Path(__file__).parent / "fixtures" / "espncricinfo" /
+                   "india-pakistan-asia-cup-2025.html").read_text(encoding="utf-8")
+        url = ("https://www.espncricinfo.com/series/men-s-t20-asia-cup-2025-1496919/"
+               "india-vs-pakistan-6th-match-group-a-1496925/full-scorecard")
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ScorecardCache(Path(directory) / "scorecards.sqlite")
+            result = collect_from_discovered_urls(
+                [url], venue_id="392627",
+                venue_slug="dubai-international-cricket-stadium",
+                target_date="2025-09-15", cache=cache,
+                fetcher=lambda requested: fixture,
+            )
+            self.assertEqual(result["status"], "incomplete_sample")
+            self.assertEqual(result["retrieved_scorecard_count"], 1)
+            self.assertEqual(result["records"][0]["match_id"], "1496925")
+            self.assertEqual(result["records"][0]["venue_id"], "392627")
+            self.assertIsNotNone(cache.get(url))
 
 
 if __name__ == "__main__":
