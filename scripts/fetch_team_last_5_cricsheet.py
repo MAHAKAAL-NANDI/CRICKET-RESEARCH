@@ -8,6 +8,16 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 
+try:
+    from team_names import normalize_team_name
+except ModuleNotFoundError:
+    from scripts.team_names import normalize_team_name
+
+
+def team_norm(value):
+    return normalize_team_name(value)
+
+
 def norm(value):
     value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", str(value or "").casefold().strip())
     return " ".join(re.sub(r"[^a-z0-9]+"," ",value).split())
@@ -65,6 +75,9 @@ def main():
     TARGET_FORMAT=str(match.get("format") or "T20").upper()
     TARGET_GENDER="female" if "women" in str(match.get("team_1") or "").casefold() else "male"
     archive_url=ARCHIVE_URL
+    competition=str(match.get("competition") or "").casefold()
+    if "super smash" in competition and TARGET_FORMAT in {"T20","IT20"}:
+        archive_url="https://cricsheet.org/downloads/ssm_json.zip"
     if TARGET_FORMAT in {"ODI","WODI"} and TARGET_GENDER=="female":
         archive_url="https://cricsheet.org/downloads/odis_female_json.zip"
     elif TARGET_FORMAT in {"ODI","WODI"}:
@@ -90,11 +103,11 @@ def main():
             parsed=parse_match(payload)
             if not parsed or parsed["date"]>=str(match.get("date") or ""): continue
             for team in targets:
-                actual=next((side for side in parsed["teams"] if norm(side)==norm(team)),None)
+                actual=next((side for side in parsed["teams"] if team_norm(side)==team_norm(team)),None)
                 if not actual: continue
                 opponent=next(side for side in parsed["teams"] if side!=actual)
                 own=parsed["scores"][actual]; opp=parsed["scores"][opponent]
-                won=norm(parsed["winner"])==norm(actual)
+                won=team_norm(parsed["winner"])==team_norm(actual)
                 lost=bool(parsed["winner"]) and not won
                 result="Won" if won else ("Lost" if lost else parsed["result"])
                 collected[team].append({

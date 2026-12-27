@@ -271,8 +271,12 @@ def main():
                     for k in range(10):
                         value = match_value(matches[k], kind) if k < len(matches) else ""
                         if not matches:
-                            if str(p.get("history_status") or "") == "no_verified_records_in_checked_sources":
+                            if str(p.get("history_status") or "") == "no_prior_appearances_confirmed":
+                                value = "No prior T20 appearances — verified by NZC archive and Cricsheet"
+                            elif str(p.get("history_status") or "") == "no_verified_records_in_checked_sources":
                                 value = "No verified records retrieved; prior appearances are not ruled out"
+                            elif str(p.get("history_status") or "") == "complete_career_under_10":
+                                value = "No further T20 appearance in the complete verified career"
                             else:
                                 value = "No verified appearance in retained history"
                         ws.cell(subrow, base+2+k, value)

@@ -6,6 +6,8 @@ on:
     branches:
       - main
       - feat/central-source-hub
+      - implement-section-engines
+      - review/section-engines-clean-port
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -19,11 +21,33 @@ on:
       - tests/test_cricket_australia_xi.py
       - tests/test_research_dedup.py
       - tests/test_source_hub.py
+      - scripts/section_research_engines.py
+      - scripts/import_research_artifact.py
+      - scripts/run_section_research.py
+      - scripts/source_hub.py
+      - scripts/fetch_cricbuzz_player_histories.py
+      - scripts/fetch_espn_player_histories.py
+      - tests/test_espn_player_histories.py
+      - scripts/fetch_pcb_top_end_histories.py
+      - scripts/fetch_pavilion_t20_max_histories.py
+      - scripts/fetch_bigballsdata_histories.py
+      - tests/test_section_research_engines.py
+      - tests/test_import_research_artifact.py
+      - tests/test_telegram_delivery_safety.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
+      - scripts/fetch_nzc_archive_histories.py
+      - scripts/mark_nzc_archive_career_coverage.py
+      - tests/test_nzc_archive_histories.py
+      - tests/test_mark_nzc_archive_career_coverage.py
+      - tests/test_cricket_australia_coverage.py
+      - tests/test_player_history_coverage.py
+      - tests/test_player_history_readiness.py
+      - tests/test_player_history_aggregator.py
+      - tests/test_squad_preview_validation.py
       - scripts/fetch_cricket_australia_histories.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_opencricket_profiles.py
@@ -34,6 +58,10 @@ on:
       - tests/test_official_board_xi_verifier.py
       - tests/test_opencricket_profiles.py
       - scripts/fetch_team_last_5_cricsheet.py
+      - scripts/fetch_h2h_cricsheet.py
+      - scripts/team_names.py
+      - tests/test_h2h_collector.py
+      - tests/test_womens_odi_source_routing.py
       - scripts/match_slot.py
       - scripts/load_fixture_json.py
       - scripts/validate_research_ready.py
@@ -59,7 +87,9 @@ permissions:
 
 concurrency:
   group: nandi-cricket-research-only
-  cancel-in-progress: false
+  # Branch research is read-only/dry-run and can be superseded safely; main
+  # production runs remain non-cancellable to protect Telegram send receipts.
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
 
 jobs:
   research:
@@ -102,10 +132,16 @@ jobs:
         id: xi_poll
         continue-on-error: true
         run: python scripts/poll_official_xi.py --timeout-seconds 0
+      - name: Supplement published-squad histories from official NZC Super Smash archive
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/fetch_nzc_archive_histories.py
       - name: Collect Cricsheet player, H2H, venue and same-ground research
         env:
           FORCE_HISTORY_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && '1' || '' }}
         run: python scripts/fetch_cricsheet_histories.py
+      - name: Certify NZC short careers before supplemental player scans
+        run: python scripts/mark_nzc_archive_career_coverage.py
       - name: Collect both teams' last-five overall form
         run: |
           if ! python scripts/fetch_team_last_5_cricsheet.py; then
@@ -125,6 +161,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Supplement published-squad histories from ESPNcricinfo
+        continue-on-error: true
+        run: python scripts/fetch_espn_player_histories.py
       - name: Supplement player profiles from OpenCricket
         continue-on-error: true
         timeout-minutes: 2
@@ -132,9 +171,13 @@ jobs:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_PLAYERS: "5"
         run: python scripts/fetch_opencricket_profiles.py
+      - name: Reconcile NZC career totals before Cricket Australia history scan
+        run: python scripts/mark_nzc_archive_career_coverage.py
       - name: Supplement published-squad player histories from Cricket Australia
         # Cricket Australia scorecards are collected for the full published squads
         # before toss; the XI gate applies only to final report delivery.
+        env:
+          CRICKET_AUSTRALIA_MAX_MATCHES: "120"
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/fetch_cricket_australia_histories.py
@@ -166,12 +209,23 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/fetch_google_discovered_venue.py
-      - name: Calculate and require venue sample metrics before report validation
-        run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements and source hub
         run: |
           python scripts/enforce_t20_histories.py --mark
+          python scripts/mark_nzc_archive_career_coverage.py
           python scripts/source_hub.py
+      - name: Audit report sections against central Sources Hub
+        # Section engines re-run adapters in a separate process; explicitly pass
+        # provider credentials here as well as in the first-pass collector steps.
+        env:
+          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
+          OPENCRICKET_MAX_PLAYERS: "5"
+          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          BIGBALLSDATA_MAX_MATCHES: "120"
+          FORCE_HISTORY_REFRESH: "true"
+        run: python scripts/run_section_research.py
+      - name: Calculate and require venue sample metrics after all source fallbacks
+        run: python scripts/calculate_venue_sample_stats.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
@@ -248,6 +302,7 @@ jobs:
             data/fixture.json
             data/research.json
             output/source_hub.json
+            output/section_research_status.json
             output/venue_last10_stats.json
             output/cricket_match_analysis.png
             output/cricket_research_report.xlsx
@@ -267,4 +322,9 @@ jobs:
     uses: ./.github/workflows/build-report.yml
     with:
       slot: "1"
+      source_ref: ${{ github.ref_name }}
+      use_research_artifact: true
+      # Non-main branch validation is read-only/dry-run; production delivery
+      # occurs only from main after the final-XI gate is satisfied.
+      dry_run: ${{ github.ref_name != 'main' }}
     secrets: inherit

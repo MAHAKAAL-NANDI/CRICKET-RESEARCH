@@ -50,6 +50,19 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         row.pop("gender")
         self.assertFalse(google_venue.is_eligible_mens_t20_venue_row(row, "Sydney Cricket Ground", "2025-12-31"))
 
+    def test_molyneux_park_uses_verified_nzc_archive_scorecard_fallback(self):
+        rows = google_venue.known_archive_scorecards("Molyneux Park, Alexandra, New Zealand")
+        self.assertEqual(len(rows), 4)
+        self.assertEqual({row["match_id"] for row in rows}, {
+            "nzc:tt8605", "espn:1233999", "espn:1409485", "espn:1452590"
+        })
+        for row in rows:
+            self.assertTrue(google_venue.is_eligible_mens_t20_venue_row(
+                row, "Molyneux Park, Alexandra, New Zealand", "2026-12-27"
+            ))
+            self.assertTrue(row["source_url"].startswith("https://"))
+        self.assertEqual(rows[0]["date"], "2019-12-30")
+
     def test_barabati_stadium_resolves_to_known_exact_ground_records(self):
         self.assertEqual(
             google_venue.venue_slug("Barabati Stadium, Cuttack, India"),

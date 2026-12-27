@@ -17,6 +17,19 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
             "samelliott": "1219974",
             "matthennig": "1446921",
             "callumstow": "1446918",
+            "jacobcumming": "1294587",
+            "zaccumming": "1412752",
+            "tobyhart": "1458143",
+            "jarrodmckay": "1205097",
+            "thomasoconnor": "1476858",
+            "thornparkes": "1300569",
+            "raunaqkapur": "1161034",
+            "rhysmariu": "1193528",
+            "campaul": "1410575",
+            "mattrowe": "1412743",
+            "matthenry": "506612",
+            "willorourke": "1211825",
+            "gusmckenzie": "1129664",
         }
         for name, player_id in expected.items():
             self.assertEqual(PROFILE_IDS[name][0], player_id)

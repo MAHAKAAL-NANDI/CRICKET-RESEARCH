@@ -21,6 +21,72 @@ ALLOWED_HOSTS = {"primecaptain.com", "www.primecaptain.com", "cricinfo.com", "ww
 
 # Stable, directly verified PrimeCaptain pages for grounds where search-engine
 # discovery is unreliable. Keep the source pages explicit and format-specific.
+# Directly verified New Zealand Cricket archive scorecard omitted by the
+# Cricsheet ground collector. It is a completed men's domestic T20 at the
+# exact target ground and is eligible when it falls inside the latest-ten window.
+KNOWN_ARCHIVE_SCORECARDS = {
+    "molyneux park": [
+        {
+            "date": "2019-12-30",
+            "teams": "Otago vs Canterbury",
+            "score": "190/5 (20.0) vs 139/10 (18.5)",
+            "result": "Otago won by 51 runs",
+            "format": "T20",
+            "gender": "male",
+            "competition": "Dream11 Super Smash 2019/20",
+            "venue": "Molyneux Park, Alexandra, New Zealand",
+            "source": "https://archive.nzc.nz/Scorecards/1117/1117275.html",
+            "source_url": "https://archive.nzc.nz/Scorecards/1117/1117275.html",
+            "match_id": "nzc:tt8605",
+        },
+        {
+            "date": "2020-12-28",
+            "teams": "Otago vs Auckland",
+            "score": "219/7 (20.0) vs 174/10 (19.5)",
+            "result": "Otago won by 45 runs",
+            "format": "T20",
+            "gender": "male",
+            "competition": "Super Smash 2020/21",
+            "venue": "Molyneux Park, Alexandra, New Zealand",
+            "source": "https://www.espncricinfo.com/series/super-smash-2020-21-1233984/otago-vs-auckland-3rd-match-1233999/full-scorecard",
+            "source_url": "https://www.espncricinfo.com/series/super-smash-2020-21-1233984/otago-vs-auckland-3rd-match-1233999/full-scorecard",
+            "match_id": "espn:1233999",
+        },
+        {
+            "date": "2024-01-03",
+            "teams": "Otago vs Canterbury",
+            "score": "171/5 (20.0) vs 175/6 (18.5)",
+            "result": "Canterbury won by 4 wickets",
+            "format": "T20",
+            "gender": "male",
+            "competition": "Super Smash 2023/24",
+            "venue": "Molyneux Park, Alexandra, New Zealand",
+            "source": "https://www.espncricinfo.com/series/super-smash-2023-24-1409472/otago-vs-canterbury-12th-match-1409485/full-scorecard",
+            "source_url": "https://www.espncricinfo.com/series/super-smash-2023-24-1409472/otago-vs-canterbury-12th-match-1409485/full-scorecard",
+            "match_id": "espn:1409485",
+        },
+        {
+            "date": "2024-12-27",
+            "teams": "Otago vs Canterbury",
+            "score": "165/9 (20.0) vs 155/10 (20.0)",
+            "result": "Otago won by 10 runs",
+            "format": "T20",
+            "gender": "male",
+            "competition": "Super Smash 2024/25",
+            "venue": "Molyneux Park, Alexandra, New Zealand",
+            "source": "https://www.espncricinfo.com/series/super-smash-2024-25-1452555/otago-vs-canterbury-2nd-match-1452590/full-scorecard",
+            "source_url": "https://www.espncricinfo.com/series/super-smash-2024-25-1452555/otago-vs-canterbury-2nd-match-1452590/full-scorecard",
+            "match_id": "espn:1452590",
+        },
+    ],
+}
+
+
+def known_archive_scorecards(venue):
+    base = str(venue or "").split(",")[0].strip().casefold()
+    return [dict(row) for row in KNOWN_ARCHIVE_SCORECARDS.get(base, [])]
+
+
 KNOWN_VENUE_RECORD_PAGES = {
     "ind-barabati-stadium-cuttack": {
         "ODI": (
@@ -247,6 +313,9 @@ def normalize_team_name(value):
         "stars": "melbourne stars", "renegades": "melbourne renegades",
         "scorchers": "perth scorchers", "strikers": "adelaide strikers",
         "hurricanes": "hobart hurricanes", "thunder": "sydney thunder",
+        "otago volts": "otago", "canterbury kings": "canterbury",
+        "auckland aces": "auckland", "central stags": "central districts",
+        "northern brave": "northern districts", "wellington firebirds": "wellington",
     }
     return aliases.get(normalized, normalized)
 
@@ -307,11 +376,16 @@ def main():
     if not venue or not target_date or not slug:
         raise SystemExit("Google-discovered venue source: target venue/date missing.")
 
-    fresh = []
+    fresh = known_archive_scorecards(venue)
+    if fresh:
+        print(f"New Zealand Cricket archive supplied {len(fresh)} verified exact-ground scorecard(s).")
     failures = []
     # Only men's T20-family scorecards belong in the venue panel.
     # ODI and Test records are never fallback samples for a T20 fixture.
     formats = [
+        # Domestic men's T20 is the required scope for Super Smash venues;
+        # T20I-only discovery cannot fill a domestic-ground sample.
+        ("T20", "Men's Twenty20 matches"),
         ("T20I", "Men's Twenty20 Internationals"),
     ]
     for match_format, label in formats:
@@ -319,6 +393,18 @@ def main():
             known_pages = KNOWN_VENUE_RECORD_PAGES.get(slug, {}).get(match_format)
             if known_pages:
                 results_url, totals_url = known_pages
+            elif match_format == "T20":
+                # ESPNcricinfo venue record pages include domestic T20, unlike
+                # PrimeCaptain's international-only venue records.
+                approved_cricinfo = {"espncricinfo.com", "www.espncricinfo.com", "cricinfo.com", "www.cricinfo.com"}
+                results_url = discover_source_url(
+                    f"site:espncricinfo.com/cricket/records/ground/ {slug} {label} match results",
+                    slug, approved_cricinfo,
+                )
+                totals_url = discover_source_url(
+                    f"site:espncricinfo.com/cricket/records/ground/ {slug} {label} innings totals",
+                    slug, approved_cricinfo,
+                )
             else:
                 results_url = discover_primecaptain_url(
                     f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Match results",

@@ -45,7 +45,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         }
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
-        self.assertIn("no verified player-history records", reason)
+        self.assertIn("no valid zero-appearance career audit", reason)
 
     def test_supplemental_collectors_research_published_squads_before_xi(self):
         root = Path(__file__).resolve().parents[1]
