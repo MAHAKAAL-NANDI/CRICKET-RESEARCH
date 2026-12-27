@@ -10,7 +10,7 @@ GOOGLE IT uses Google as its sole discovery/search engine. Google results are di
 
 - Do not import DATA ROOM collectors, adapters, persistence helpers, caches, or validators.
 - Do not read from or write to `data/research.json`, `data/fixture.json`, DATA ROOM output files, or its cache.
-- Use only the separate `data/google_it/` namespace for GOOGLE IT state and evidence.
+- Use only the separate `data/google_it/` namespace for GOOGLE IT state and evidence. The copied modules are rooted under `scripts/google_it/` and import their copied dependencies from that package.
 - Do not change existing workflows, production schedules, Telegram settings, or DATA ROOM code while building this setup.
 - No Telegram delivery from GOOGLE IT during the experiment.
 - Keep the approved report design and all existing data-quality rules.
@@ -30,6 +30,20 @@ Each section has its own query planner, evidence collection, parser, validator, 
 9. Player history: verified batting and bowling history for every player in both published squads.
 
 The exact-ground sample excludes Tests, ODIs, women's matches, unknown-gender records, no-results, abandoned matches, DLS/revised-target matches, and shortened matches. Score and wickets remain separate numeric fields. Ground metrics must be numeric values calculated from the validated sample, not copied from unrelated all-time aggregates.
+
+## Existing Google system copied into GOOGLE IT
+
+The current Google-assisted implementation has been copied into the isolated package:
+- `google_scorecard_bridge.py`: multi-query Google discovery of ESPNcricinfo scorecards, scorecard retrieval, validation, and merging of verified H2H, team-form, venue, and same-ground panels.
+- `fetch_google_discovered_venue.py`: Google discovery of venue-record pages. This legacy path yields aggregate venue summaries and is not accepted as proof of a complete scorecard-reconciled venue sample.
+- `fetch_espncricinfo_statsguru_direct.py`: ESPNcricinfo T20 innings history retrieval with Google-assisted player-ID discovery as its fallback.
+- Isolated dependencies: `scorecard_validation.py`, `espncricinfo_scorecard_parser.py`, `venue_scorecard_collector.py`, `venue_metrics.py`, `venue_names.py`, and `readiness.py`.
+- `run_google_it.py`: executes the isolated scorecard bridge and player-history collector using only GOOGLE IT fixture, research and cache paths.
+- Copied regression tests live under `tests/test_google_it_*.py`.
+
+The copied system is the existing Google implementation, not a claim that it already searches every required section to completion. In particular, the current code does not yet provide an independent Google-powered full published-squad collector, and player histories still depend on ESPNcricinfo Statsguru availability after player-ID resolution. Those gaps must be implemented and tested before GOOGLE IT can pass acceptance.
+
+The aggregate-only venue discovery script is copied for completeness but is deliberately excluded from the main runner because its output is not equivalent to individually retrieved and validated scorecards.
 
 ## Google-led gap-search loop
 
