@@ -68,7 +68,7 @@ class SquadPageParser(HTMLParser):
                 self.column_count += 1
         elif tag == "img":
             alt = str(attrs.get("alt") or "").strip()
-            if alt and not self.in_squad_section:
+            if alt and not self.in_squad_section and norm(alt) not in {norm(item) for item in self.team_image_alts}:
                 self.team_image_alts.append(alt)
         elif tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             self.heading_tag = tag
