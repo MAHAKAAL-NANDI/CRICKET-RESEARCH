@@ -419,6 +419,70 @@ def _merge_google_panels(research: dict, raw_records, target: dict) -> dict:
             "team_form_counts": counts, "candidate_scorecards": len(candidates)}
 
 
+def _merge_google_same_ground(research: dict, venue_records, target: dict,
+                               venue_identity: dict) -> dict:
+    """Use validated venue scorecards to fill audited per-team same-ground rows.
+
+    Google search results cannot prove exhaustive coverage. This helper preserves
+    the independent ground-index audit and marks the panel verified only when
+    its per-team audited counts exactly reconcile with retained scorecards.
+    """
+    same = dict(research.get("same_ground_last_5") or {})
+    existing = same.get("by_team") or {}
+    coverage = same.get("coverage_by_team") or {}
+    coverage_url = str(same.get("coverage_source_url") or "")
+    target_teams = [str(target.get("team_1") or "").strip(),
+                    str(target.get("team_2") or "").strip()]
+    audit_ok = (
+        same.get("coverage_complete") is True
+        and coverage_url.startswith("https://")
+        and str(venue_identity.get("venue_slug") or "").casefold()
+            in urlsplit(coverage_url).path.casefold()
+        and len(target_teams) == 2 and all(target_teams)
+    )
+    additions = {team: [] for team in target_teams}
+    for raw in venue_records or []:
+        row = _scorecard_panel_row(raw)
+        if not row:
+            continue
+        sides = [part.strip() for part in re.split(r"\\s+vs\\s+", row["teams"], flags=re.I)]
+        normalized = [" ".join(side.casefold().split()) for side in sides]
+        if len(sides) != 2:
+            continue
+        for team in target_teams:
+            wanted = " ".join(team.casefold().split())
+            if wanted not in normalized:
+                continue
+            opponent_index = 1 - normalized.index(wanted)
+            additions[team].append({
+                **row, "team": team, "opponent": sides[opponent_index],
+            })
+    merged_by_team = {}
+    for team in target_teams:
+        merged = _merge_recent_rows(existing.get(team) or [], additions.get(team) or [], 1000)
+        try:
+            expected_count = coverage.get(team)
+        except AttributeError:
+            expected_count = None
+        if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
+                or expected_count < 1 or expected_count > 5):
+            audit_ok = False
+            merged_by_team[team] = merged[:5]
+        else:
+            if len(merged) != expected_count:
+                audit_ok = False
+            merged_by_team[team] = merged[:expected_count]
+    same["by_team"] = merged_by_team
+    same["verified"] = bool(audit_ok)
+    research["same_ground_last_5"] = same
+    return {
+        "verified": bool(audit_ok),
+        "coverage_by_team": {
+            team: len(merged_by_team.get(team) or []) for team in target_teams
+        },
+    }
+
+
 def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
                cache_path=CACHE_PATH, *, searcher=None, fetcher=None) -> dict:
     """Run against explicit paths; callers can supply isolated synthetic paths."""
@@ -508,8 +572,13 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     }
     research["venue_last_10_matches"] = venue_rows
     panel_import = _merge_google_panels(research, raw_records, target)
+    same_ground_import = _merge_google_same_ground(
+        research, collected.get("qualifying_records") or collected.get("records") or [],
+        target, identity,
+    )
     research["google_panel_scorecard_import"] = {
         **panel_import,
+        "same_ground": same_ground_import,
         "candidate_url_count": len(urls),
         "checked_at": datetime.now(timezone.utc).isoformat(),
     }
