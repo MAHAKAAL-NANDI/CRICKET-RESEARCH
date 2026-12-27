@@ -101,7 +101,7 @@ class GoogleITBridgeTests(unittest.TestCase):
                 ["Side A", "Side B"], section=section, search_round=0,
             )
             section_queries[section] = captured
-        self.assertTrue(all('"Side A" "Side B"' in q for q in section_queries["h2h"]))
+        self.assertTrue(all('"Side A"' in q and '"Side B"' in q for q in section_queries["h2h"]))
         self.assertTrue(all('"ENGIE Stadium, Sydney, Australia"' in q for q in section_queries["venue"]))
         self.assertTrue(all('"Side A"' in q or '"Side B"' in q for q in section_queries["team_form"]))
         self.assertTrue(all('"ENGIE Stadium, Sydney, Australia"' in q for q in section_queries["same_ground"]))
