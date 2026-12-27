@@ -51,10 +51,26 @@ class SquadPageParser(HTMLParser):
         self.profile_rows = []
         self.title_parts = []
         self.in_title = False
+        self.in_squad_section = False
+        self.column_count = 0
+        self.current_column = None
+        self.div_stack = []
+        self.team_image_alts = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+        if tag == "div":
+            is_column = self.in_squad_section and "w-1/2" in str(attrs.get("class") or "").split()
+            previous = self.current_column
+            self.div_stack.append((is_column, previous))
+            if is_column:
+                self.current_column = self.column_count
+                self.column_count += 1
+        elif tag == "img":
+            alt = str(attrs.get("alt") or "").strip()
+            if alt and not self.in_squad_section:
+                self.team_image_alts.append(alt)
+        elif tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             self.heading_tag = tag
             self.heading_parts = []
         elif tag == "title":
@@ -83,14 +99,24 @@ class SquadPageParser(HTMLParser):
             heading = " ".join(self.heading_parts).strip()
             if heading:
                 self.current_heading = heading
+                if norm(heading) == "squad":
+                    self.in_squad_section = True
+                    self.column_count = 0
             self.heading_tag = None
             self.heading_parts = []
         elif tag == "a" and self.anchor_href:
             name = " ".join(self.anchor_parts).strip()
             if name:
-                self.profile_rows.append({"heading": self.current_heading, "name": name, "href": self.anchor_href})
+                self.profile_rows.append({
+                    "heading": self.current_heading, "name": name,
+                    "href": self.anchor_href, "column": self.current_column,
+                })
             self.anchor_href = ""
             self.anchor_parts = []
+        elif tag == "div" and self.div_stack:
+            is_column, previous = self.div_stack.pop()
+            if is_column:
+                self.current_column = previous
         elif tag == "title":
             self.in_title = False
 
@@ -120,30 +146,57 @@ def date_tokens(target_date: str) -> list[str]:
     ]
 
 
-def fixture_page_matches(text: str, target: dict) -> tuple[bool, str]:
+def fixture_page_matches(text: str, target: dict, source_url: str = "") -> tuple[bool, str]:
     folded = " ".join(text.casefold().split())
+    folded_norm = norm(folded)
     teams = [str(target.get("team_1") or "").strip(), str(target.get("team_2") or "").strip()]
     for team in teams:
-        if norm(team) not in norm(folded):
+        if norm(team) not in folded_norm:
             return False, f"fixture team not present on source page: {team}"
+    venue = str(target.get("venue") or "").strip()
+    if venue:
+        venue_parts = [part.strip() for part in venue.split(",") if part.strip()]
+        if not all(norm(part) in folded_norm for part in venue_parts[:2]):
+            return False, f"exact fixture venue not present on source page: {venue}"
     try:
         tokens = date_tokens(str(target.get("date") or ""))
     except ValueError:
         return False, "fixture date is invalid"
-    if not any(norm(token) in norm(folded) for token in tokens):
-        return False, "exact fixture date not present on source page"
-    venue = str(target.get("venue") or "").strip()
-    if venue and norm(venue) not in norm(folded):
-        return False, f"exact fixture venue not present on source page: {venue}"
+    date_matched = any(norm(token) in folded_norm for token in tokens)
+    match_id = str(target.get("cricbuzz_match_id") or "").strip()
+    id_matched = bool(match_id and re.search(rf"(?<!\\d){re.escape(match_id)}(?!\\d)", str(source_url)))
+    if not date_matched and not id_matched:
+        return False, "exact fixture date absent and exact provider match ID not present in source URL"
     competition = str(target.get("competition") or "").strip()
-    if competition and norm(competition) in norm(folded):
-        return True, "both teams, exact date and venue matched; competition corroborated"
-    return True, "both teams, exact date and venue matched"
+    if competition and norm(competition) in folded_norm:
+        return True, "both teams, venue and exact date/provider match ID matched; competition corroborated"
+    return True, "both teams, venue and exact date/provider match ID matched"
 
 
-def extract_team_roster(parser: SquadPageParser, team: str) -> list[str]:
+def extract_team_roster(parser: SquadPageParser, team: str, target: dict | None = None) -> list[str]:
     team_key = norm(team)
     rows = []
+    if parser.team_image_alts and len(parser.team_image_alts) >= 2:
+        target_teams = [
+            str((target or {}).get("team_1") or "").strip(),
+            str((target or {}).get("team_2") or "").strip(),
+        ]
+        if len(target_teams) == 2:
+            column_for_team = {}
+            for index, alt in enumerate(parser.team_image_alts[:2]):
+                alt_key = norm(alt)
+                matches = [candidate for candidate in target_teams
+                           if alt_key and (alt_key in norm(candidate) or norm(candidate) in alt_key)]
+                if len(matches) == 1:
+                    column_for_team[norm(matches[0])] = index
+            column = column_for_team.get(team_key)
+            if column is not None:
+                for row in parser.profile_rows:
+                    if row.get("column") == column:
+                        name = re.sub(r"\s*\([^)]*\)\s*$", "", row["name"]).strip()
+                        if name and norm(name) not in {norm(existing) for existing in rows}:
+                            rows.append(name)
+                return rows
     for row in parser.profile_rows:
         heading = norm(row["heading"])
         if heading and (heading == team_key or team_key in heading or heading in team_key):
@@ -183,10 +236,10 @@ def verify_candidate(candidate: dict, target: dict) -> dict:
     final_url, html = fetch_page(url)
     parser = SquadPageParser()
     parser.feed(html)
-    fixture_ok, fixture_reason = fixture_page_matches(parser.text + " " + parser.title, target)
+    fixture_ok, fixture_reason = fixture_page_matches(parser.text + " " + parser.title, target, final_url)
     if not fixture_ok:
         raise ValueError(fixture_reason)
-    roster = extract_team_roster(parser, team)
+    roster = extract_team_roster(parser, team, target)
     if not 11 <= len(roster) <= 30:
         raise ValueError(f"team-labelled player profile links found {len(roster)}/11-30")
     return {
