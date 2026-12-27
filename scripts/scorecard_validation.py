@@ -10,7 +10,7 @@ import hashlib
 import json
 import re
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -47,7 +47,9 @@ def cache_key(url: str) -> str:
 
 
 class ScorecardCache:
-    """Small SQLite page cache keyed by canonical source URL."""
+    """SQLite page cache with explicit permanent-history or expiring-page policy."""
+
+    PERMANENT_STATUSES = {"verified", "dls_verified", "excluded_no_result"}
 
     def __init__(self, path: str | Path):
         self.path = str(path)
@@ -59,32 +61,87 @@ class ScorecardCache:
                 fetched_at TEXT NOT NULL,
                 http_status INTEGER NOT NULL,
                 content_type TEXT NOT NULL,
-                body TEXT NOT NULL
+                body TEXT NOT NULL,
+                cache_tier TEXT NOT NULL DEFAULT 'legacy',
+                match_status TEXT,
+                expires_at TEXT
             )""")
+            # Migrate databases created by the first foundation commit.
+            columns = {row[1] for row in db.execute("PRAGMA table_info(fetched_pages)")}
+            for name, declaration in (
+                ("cache_tier", "TEXT NOT NULL DEFAULT 'legacy'"),
+                ("match_status", "TEXT"),
+                ("expires_at", "TEXT"),
+            ):
+                if name not in columns:
+                    db.execute(f"ALTER TABLE fetched_pages ADD COLUMN {name} {declaration}")
 
     def _connect(self):
         return sqlite3.connect(self.path)
 
     def get(self, url: str):
         key = cache_key(url)
+        now = datetime.now(timezone.utc)
         with self._connect() as db:
             row = db.execute(
-                "SELECT canonical_url, fetched_at, http_status, content_type, body "
+                "SELECT canonical_url, fetched_at, http_status, content_type, body, "
+                "cache_tier, match_status, expires_at "
                 "FROM fetched_pages WHERE cache_key=?", (key,)
             ).fetchone()
+            if row and row[7]:
+                expires_at = datetime.fromisoformat(row[7])
+                if expires_at.tzinfo is None:
+                    expires_at = expires_at.replace(tzinfo=timezone.utc)
+                if expires_at <= now:
+                    db.execute("DELETE FROM fetched_pages WHERE cache_key=?", (key,))
+                    return None
         if not row:
             return None
-        return dict(zip(("source_url", "fetched_at", "http_status", "content_type", "body"), row))
+        return dict(zip(
+            ("source_url", "fetched_at", "http_status", "content_type", "body",
+             "cache_tier", "match_status", "expires_at"),
+            row,
+        ))
 
     def put(self, url: str, body: str, http_status: int = 200,
-            content_type: str = "text/html", fetched_at: str | None = None):
+            content_type: str = "text/html", fetched_at: str | None = None,
+            *, permanent: bool, match_status: str | None = None,
+            ttl_seconds: int | None = None, cacheable: bool = True):
+        """Cache finalized history permanently, transient pages only for a TTL.
+
+        Callers must explicitly choose permanent=True or a positive ttl_seconds.
+        Set cacheable=False to bypass storage for live/unparsed pages entirely.
+        """
+        if not cacheable:
+            return None
+        if permanent:
+            if match_status not in self.PERMANENT_STATUSES:
+                raise ValueError(
+                    "permanent cache requires finalized status: verified, "
+                    "dls_verified, or excluded_no_result"
+                )
+            if ttl_seconds is not None:
+                raise ValueError("permanent cache entries must not specify ttl_seconds")
+            cache_tier, expires_at = "completed_historical", None
+        else:
+            if ttl_seconds is None or int(ttl_seconds) <= 0:
+                raise ValueError("non-permanent cache entries require positive ttl_seconds")
+            cache_tier = "transient"
+            expires_at = (
+                datetime.now(timezone.utc) + timedelta(seconds=int(ttl_seconds))
+            ).isoformat()
+
         canonical = canonicalize_url(url)
         stamp = fetched_at or datetime.now(timezone.utc).isoformat()
         with self._connect() as db:
             db.execute(
-                "INSERT OR REPLACE INTO fetched_pages VALUES (?, ?, ?, ?, ?, ?)",
+                """INSERT OR REPLACE INTO fetched_pages
+                   (cache_key, canonical_url, fetched_at, http_status, content_type,
+                    body, cache_tier, match_status, expires_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
-                 canonical, stamp, int(http_status), content_type, body),
+                 canonical, stamp, int(http_status), content_type, body,
+                 cache_tier, match_status, expires_at),
             )
         return canonical
 
