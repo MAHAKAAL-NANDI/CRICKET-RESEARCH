@@ -137,7 +137,7 @@ def _extract_innings(raw_innings):
             player = row.get("player") or {}
             total_balls = row.get("balls")
             if total_balls is None:
-                total_balls = _int(row.get("overs", 0), "bowler overs") * 6
+                raise ValueError("missing bowler legal-ball count")
             bowlers.append({
                 "name": player.get("name") or player.get("longName") or "Unknown",
                 "overs": _overs_from_balls(total_balls),
@@ -156,6 +156,8 @@ def _extract_innings(raw_innings):
             "total_runs": _int(raw.get("runs"), "innings runs"),
             "wickets": _int(raw.get("wickets") or 0, "innings wickets"),
             "legal_balls": _int(raw.get("balls"), "innings legal balls"),
+            "target": _int(raw.get("target") or 0, "innings target"),
+            "scheduled_overs": _int(raw.get("totalOvers") or raw.get("overs") or 0, "scheduled innings overs"),
             "batters": batters,
             "bowlers": bowlers,
             "extras": extras,
@@ -202,17 +204,28 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
             }
         else:
             raw_innings = content.get("innings")
+            extracted_innings = _extract_innings(raw_innings)
+            dls_target_note = next(
+                (note.strip() for note in note_text.split("  ")
+                 if re.search(r"(revised|DLS target|target)", note, re.I)), ""
+            )
+            if dls_applied and not dls_target_note and len(extracted_innings) >= 2:
+                chase = extracted_innings[1]
+                if chase["target"] > 0 and chase["scheduled_overs"] > 0:
+                    dls_target_note = (
+                        f'Revised DLS Target - {chase["target"]} runs '
+                        f'in {chase["scheduled_overs"]} overs'
+                    )
             scorecard = {
                 "match_id": requested_id,
                 "format": match.get("format") or "",
-                "gender": "male",
+                "gender": "female" if re.search(
+                    r"women", str(match.get("series", {}).get("slug", "")) + " " + requested_slug, re.I
+                ) else "unknown",
                 "result": result,
                 "dls_applied": dls_applied,
-                "dls_target_note": next(
-                    (note for note in note_text.split("  ")
-                     if re.search(r"(revised|DLS target|target)", note, re.I)), ""
-                ),
-                "innings": _extract_innings(raw_innings),
+                "dls_target_note": dls_target_note,
+                "innings": extracted_innings,
             }
 
         visible = _page_text(html)
