@@ -154,6 +154,53 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_checked_at", None)
         with self.assertRaises(SystemExit):
             self.validate(data)
+    def test_accepts_verified_zero_t20_career_with_nzc_and_cricsheet_audits(self):
+        data = self.sample()
+        player = data["teams"][0]["players"][0]
+        player["recent_matches"] = []
+        player["history_status"] = "no_prior_appearances_confirmed"
+        player["history_verified_records"] = 0
+        player["history_required_records"] = 10
+        player["history_sources_checked"] = ["NZC official player career archive", "Cricsheet men's T20 archive"]
+        player["history_career_coverage"] = {
+            "career_t20_appearances": 0,
+            "verified_match_records": 0,
+            "coverage_complete": True,
+            "evidence": [
+                {"source_name": "NZC official player career archive",
+                 "source_url": "https://archive.nzc.nz/Players/example.html",
+                 "finding": "No Twenty20 career or T20 match list appears in the official player archive."},
+                {"source_name": "Cricsheet men's T20 archive",
+                 "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                 "finding": "Independent men's T20 archive checked; no appearances found for the exact player."},
+            ],
+        }
+        self.validate(data)
+
+    def test_accepts_partial_status_with_complete_short_career_evidence(self):
+        data = self.sample()
+        player = data["teams"][0]["players"][0]
+        player["recent_matches"] = player["recent_matches"][:2]
+        player["history_status"] = "partial_verified_history"
+        player["history_verified_records"] = 2
+        player["history_sources_checked"] = [
+            "Sydney Thunder official Big Bash career stats", "Cricsheet men's T20 archive"
+        ]
+        player["history_career_coverage"] = {
+            "career_t20_appearances": 2,
+            "verified_match_records": 2,
+            "coverage_complete": True,
+            "evidence": [
+                {"source_name": "Sydney Thunder official Big Bash career stats",
+                 "source_url": "https://www.sydneythunder.com.au/players/CA%3A14599",
+                 "finding": "Overall Big Bash Career Stats reports two Matches Played."},
+                {"source_name": "Cricsheet men's T20 archive",
+                 "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                 "finding": "Archive corroborates one appearance; official franchise stats establish the career total."},
+            ],
+        }
+        self.validate(data)
+
     def test_accepts_full_histories_for_every_published_squad_member(self):
         self.validate(self.sample())
     def test_rejects_missing_history_audit_before_official_xi(self):

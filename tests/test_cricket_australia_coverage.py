@@ -2,6 +2,7 @@ import unittest
 
 from scripts.fetch_cricket_australia_histories import (
     KNOWN_MENS_T20_COMPETITIONS,
+    MAX_SCORECARDS_PER_RUN,
     annotate_coverage,
     history_coverage_satisfied,
     is_supported_mens_t20_competition,
@@ -22,6 +23,9 @@ def record(index):
 
 
 class AnnotateCoverageTests(unittest.TestCase):
+    def test_official_scorecard_scan_has_a_bounded_default(self):
+        self.assertEqual(MAX_SCORECARDS_PER_RUN, 120)
+
     def test_official_top_end_t20_series_is_a_supported_mens_competition(self):
         self.assertEqual(KNOWN_MENS_T20_COMPETITIONS["4708"], "Study NT Top End T20 Series 2026")
         self.assertTrue(is_supported_mens_t20_competition("Study NT Top End T20 Series"))
@@ -56,13 +60,21 @@ class AnnotateCoverageTests(unittest.TestCase):
             "name": "Example Player",
             "recent_matches": [],
             "history_status": "no_prior_appearances_confirmed",
-            "history_no_appearances_evidence": [
-                {"source_url": "https://cricket.com.au/a"},
-                {"source_url": "https://espncricinfo.com/b"},
-            ],
+            "history_career_coverage": {
+                "career_t20_appearances": 0,
+                "verified_match_records": 0,
+                "coverage_complete": True,
+                "evidence": [
+                    {"source_url": "https://archive.nzc.nz/Players/example.html",
+                     "source_name": "NZC official career archive", "finding": "No T20 career listed."},
+                    {"source_url": "https://cricsheet.org/downloads/all_json.zip",
+                     "source_name": "Cricsheet men's T20 archive", "finding": "No T20 appearances found."},
+                ],
+            },
         }
         annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
         self.assertEqual(player["history_status"], "no_prior_appearances_confirmed")
+        self.assertTrue(history_coverage_satisfied(player))
 
     def test_does_not_preserve_zero_appearance_status_when_records_exist(self):
         player = {
@@ -110,7 +122,14 @@ class AnnotateCoverageTests(unittest.TestCase):
     def test_history_coverage_accepts_audited_short_career(self):
         self.assertTrue(history_coverage_satisfied({
             "history_status": "complete_career_under_10",
-            "history_career_coverage": {"coverage_complete": True},
+            "recent_matches": [record(1), record(2)],
+            "history_career_coverage": {
+                "career_t20_appearances": 2,
+                "verified_match_records": 2,
+                "coverage_complete": True,
+                "evidence": [{"source_url": "https://archive.nzc.nz/a"},
+                             {"source_url": "https://cricsheet.org/downloads/all_json.zip"}],
+            },
         }))
 
     def test_history_coverage_rejects_unverified_short_career(self):

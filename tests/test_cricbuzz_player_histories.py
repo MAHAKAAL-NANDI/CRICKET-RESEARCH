@@ -4,11 +4,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkParser
+from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkParser, KNOWN_PROFILE_LINKS
 from fetch_espn_player_histories import rows_from_html, to_record
 
 
 class CricbuzzPlayerHistoryTests(unittest.TestCase):
+    def test_verified_player_profiles_are_available_without_fixture_match_binding(self):
+        expected = {
+            "jacobcumming": "23056",
+            "zaccumming": "53814",
+            "tobyhart": "1433296",
+            "jarrodmckay": "15704",
+            "thomasoconnor": "1451578",
+            "thornparkes": "24311",
+            "raunaqkapur": "14236",
+            "rhysmariu": "15204",
+            "mattrowe": "53832",
+            "matthenry": "9067",
+            "willorourke": "15925",
+        }
+        for name, player_id in expected.items():
+            self.assertEqual(KNOWN_PROFILE_LINKS[name][0], player_id)
+
     def test_batting_parser_keeps_pre_fixture_cross_format_records(self):
         html = """
         <table><thead><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr></thead>

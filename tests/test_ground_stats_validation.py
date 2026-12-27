@@ -43,6 +43,19 @@ class GroundStatsValidationTests(unittest.TestCase):
         self.assertEqual(derived, self.valid_stats())
         self.assertEqual(validate_ground_stats(self.venue_records(), {}), (True, ""))
 
+    def test_no_result_scorecard_is_excluded_from_both_innings_averages(self):
+        rows = self.venue_records()
+        rows[0]["score"] = "999/0 vs 1/0"
+        rows[0]["result"] = "no result"
+        derived, reason = derive_ground_stats(rows)
+        self.assertEqual(reason, "")
+        completed = rows[1:]
+        expected_first = round(sum(int(row["score"].split(" vs ")[0]) for row in completed) / 9, 1)
+        expected_second = round(sum(int(row["score"].split(" vs ")[1]) for row in completed) / 9, 1)
+        self.assertEqual(derived["sample_size"], 9)
+        self.assertEqual(derived["average_first_innings"], expected_first)
+        self.assertEqual(derived["average_second_innings"], expected_second)
+
     def test_rejects_missing_ground_metric(self):
         stats = self.valid_stats()
         del stats["average_second_innings"]
