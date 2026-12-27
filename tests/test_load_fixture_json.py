@@ -32,6 +32,28 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             "cricket_australia_h2h_records_found":20,"fenstats_venue_status":"unavailable","espncricinfo_direct_success_count":0,
             "image_delivery":{"target_match_key":"Team A|Team B|2099-12-20","sent_at":"2026-12-20T10:00:00+00:00"}}
 
+    def test_missing_published_squads_stays_pending_without_blocking_fixture_load(self):
+        fixture=self.fixture()
+        fixture.pop("squads")
+        fixture.pop("squad_source")
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,{})
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["target_match"]["team_1"],"Team A")
+            self.assertEqual(loaded["squad_source"]["status"],"pending")
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[0,0])
+
+    def test_same_fixture_missing_squad_source_preserves_existing_player_history(self):
+        fixture=self.fixture()
+        fixture.pop("squads")
+        fixture.pop("squad_source")
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,self.research())
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["squad_source"]["status"],"pending")
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[11,11])
+            self.assertTrue(all(player["recent_matches"] for team in loaded["teams"] for player in team["players"]))
+
     def test_loader_twice_preserves_research_and_verified_xi(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.prepare(root,self.fixture(),self.research())
