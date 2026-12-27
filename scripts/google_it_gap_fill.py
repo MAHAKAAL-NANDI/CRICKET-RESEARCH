@@ -37,15 +37,26 @@ def _valid_squad(data: dict) -> bool:
     squad = data.get("squad_source") or {}
     key = "|".join(expected + [str(target.get("date") or "")])
     teams = data.get("teams") or []
+    published = data.get("published_squads") or {}
+    published_teams = published.get("teams") or {}
+    published_sources = published.get("sources") or {}
     if (squad.get("fixture_key") != key or squad.get("status") != "published_match_squads"
+            or published.get("fixture_key") != key or published.get("status") != "published_match_squads"
             or len(teams) != 2):
         return False
     for index, team in enumerate(teams):
-        if str(team.get("name") or "") != expected[index]:
+        name = expected[index]
+        if str(team.get("name") or "") != name:
             return False
         players = team.get("players") or []
         names = [str(p.get("name") or "").strip().casefold() for p in players if isinstance(p, dict)]
+        roster = [str(value).strip().casefold() for value in published_teams.get(name, [])]
+        source_url = str(published_sources.get(name) or "")
         if not 11 <= len(names) <= 30 or len(set(names)) != len(names):
+            return False
+        if names != [value for value in roster if value]:
+            return False
+        if not source_url.startswith("https://"):
             return False
     return True
 
@@ -216,6 +227,14 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
                     DATA.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 except Exception as exc:
                     print(f"Google squad-source discovery failed; next round will retry: {exc}", flush=True)
+                try:
+                    try:
+                        from google_it_squad_source import main as verify_squads_main
+                    except ModuleNotFoundError:
+                        from scripts.google_it_squad_source import main as verify_squads_main
+                    verify_squads_main()
+                except Exception as exc:
+                    print(f"Google-discovered squad-page verification failed; next round will retry: {exc}", flush=True)
                 try:
                     try:
                         from fetch_match_squads import main as squad_main
