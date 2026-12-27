@@ -266,7 +266,10 @@ def validate_correction_audit(data, expected, target_date):
             row_gender = str(row.get("gender") or "").casefold()
             if row_gender and row_gender != "male":
                 raise SystemExit(f"GOOGLE IT correction audit failed: non-men's record appears in {label}.")
-            if row_team and row_team not in {norm(team) for team in expected}:
+            # The exact-ground last-10 panel intentionally includes matches
+            # played by any teams. Only target-team-specific panels constrain
+            # the row's team field to the two fixture sides.
+            if label != "exact-ground" and row_team and row_team not in {norm(team) for team in expected}:
                 raise SystemExit(f"GOOGLE IT correction audit failed: unexpected target-team identity in {label}.")
             if date and date >= target_date:
                 raise SystemExit(f"GOOGLE IT correction audit failed: post-fixture or same-day record appears in {label}.")
