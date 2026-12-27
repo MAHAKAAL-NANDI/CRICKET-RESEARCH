@@ -252,9 +252,13 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
 
         visible = _page_text(html)
         title = str(match.get("title") or "").strip()
-        page_title = " ".join(re.findall(r"[^\s]+", visible[:1000]))
-        if title and title.casefold() not in visible.casefold():
-            raise ValueError("visible HTML title does not match extracted match title")
+        visible_title = _visible_html_title(html)
+        if not title:
+            raise ValueError("structured match title is missing")
+        if not visible_title:
+            raise ValueError("visible HTML title is missing")
+        if title.casefold() not in visible_title.casefold():
+            raise ValueError("visible HTML title does not match structured match title")
         if not result or result.casefold() not in visible.casefold():
             raise ValueError("visible HTML result string does not match extracted result")
         for inn in scorecard["innings"]:
