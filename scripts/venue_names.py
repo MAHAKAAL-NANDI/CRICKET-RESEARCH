@@ -22,6 +22,6 @@ ALIASES = {
 
 def canonical_ground(value):
     """Drop the city suffix and parenthetical alias, then resolve known names."""
-    base = re.sub(r"\\s*\\([^)]*\\)", "", str(value or "").split(",", 1)[0])
+    base = re.sub(r"\s*\([^)]*\)", "", str(value or "").split(",", 1)[0])
     key = " ".join(re.sub(r"[^a-z0-9]+", " ", base.casefold()).split())
     return ALIASES.get(key, key)
