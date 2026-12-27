@@ -14,6 +14,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 from scripts.google_it_bridge import run_bridge
 from scripts.validate_research_ready import validate_player_history_coverage, validate_ground_stats
@@ -66,6 +67,56 @@ def _valid_player_histories(data: dict) -> bool:
                                   for row in records if isinstance(row, dict)):
                 return False
     return True
+
+
+def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
+    """Run squad-section Google discovery; URLs remain unverified candidates."""
+    from scripts.google_it_bridge import _AnchorParser, _google_search_html
+
+    target = data.get("target_match") or {}
+    teams = [str(target.get("team_1") or "").strip(), str(target.get("team_2") or "").strip()]
+    if not all(teams):
+        return data
+    year = str(target.get("date") or "")[:4]
+    phrases = ("official squad", "published squad", "full squad", "match squads", "players list", "team squad")
+    phrase = phrases[max(0, int(search_round)) % len(phrases)]
+    allowed_domains = (
+        "cricbuzz.com", "espncricinfo.com", "icc-cricket.com", "bcci.tv",
+        "cricket.com.au", "ecb.co.uk", "pcb.com.pk", "srilankacricket.lk",
+        "nzcricket.co.nz", "bcb.gov.bd", "windiescricket.com",
+        "afghanistancricketboard.com", "emiratescricket.com", "sa20.co.za",
+        "iplt20.com", "thehundred.com",
+    )
+    candidates = list(data.get("google_squad_source_candidates") or [])
+    seen = {str(item.get("url") or "") for item in candidates if isinstance(item, dict)}
+    for team, opponent in ((teams[0], teams[1]), (teams[1], teams[0])):
+        queries = (
+            f'"{team}" "{opponent}" "{target.get("competition") or ""}" "{phrase}" T20 {year}',
+            f'site:cricbuzz.com/cricket-match-squads "{team}" "{opponent}" {phrase} {year}',
+            f'site:espncricinfo.com "{team}" "{opponent}" squad T20 {year}',
+        )
+        for query in queries:
+            try:
+                body = _google_search_html(query)
+                parser = _AnchorParser()
+                parser.feed(body)
+                for href in parser.links:
+                    parsed = urlparse(href)
+                    host = (parsed.hostname or "").lower().removeprefix("www.")
+                    if parsed.scheme != "https" or not any(host == domain or host.endswith("." + domain) for domain in allowed_domains):
+                        continue
+                    if href not in seen:
+                        seen.add(href)
+                        candidates.append({
+                            "team": team, "url": href, "query": query,
+                            "discovered_at": datetime.now(timezone.utc).isoformat(),
+                            "status": "candidate_not_verified",
+                        })
+            except Exception as exc:
+                print(f"Google squad-source discovery failed for {team}: {exc}", flush=True)
+    data["google_squad_source_candidates"] = candidates[-100:]
+    data["google_squad_discovery_checked_at"] = datetime.now(timezone.utc).isoformat()
+    return data
 
 
 def section_completeness(data: dict) -> dict[str, bool]:
@@ -145,13 +196,20 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
                 except Exception as exc:
                     print(f"Google player-history discovery failed; next round will retry: {exc}", flush=True)
             elif section == "squads":
-                # Re-read the manually configured fixture squad source; never
-                # substitute an unverified roster or a guessed XI.
+                # Search Google independently for each team's published squad
+                # sources. Candidate links are not evidence until fetched,
+                # parsed and roster identity is verified.
+                try:
+                    current = json.loads(DATA.read_text(encoding="utf-8"))
+                    current = discover_squad_source_candidates(current, search_round)
+                    DATA.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                except Exception as exc:
+                    print(f"Google squad-source discovery failed; next round will retry: {exc}", flush=True)
                 try:
                     from scripts.fetch_match_squads import main as squad_main
                     squad_main()
                 except Exception as exc:
-                    print(f"Published-squad source retry failed: {exc}", flush=True)
+                    print(f"Published-squad source retry failed; next round will retry: {exc}", flush=True)
         # Persist the search cursor and partial evidence after each cycle so a
         # runner interruption resumes from the next query expansion, not round 0.
         try:
