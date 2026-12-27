@@ -43,14 +43,17 @@ def main() -> int:
     bridge = run_bridge(FIXTURE, RESEARCH, CACHE)
     print(json.dumps({"collector": "google_scorecard_bridge", **bridge}, sort_keys=True))
 
-    player_exit = _run_child(
-        "google_player_history_statsguru",
-        ROOT / "scripts" / "google_it" / "fetch_espncricinfo_statsguru_direct.py",
-        env,
-    )
+    # Discover published squads before running player-history enrichment. This
+    # ordering ensures the history stage sees the latest roster state rather
+    # than only a stale/pre-existing player list.
     squad_exit = _run_child(
         "google_published_squads",
         ROOT / "scripts" / "google_it" / "published_squad_collector.py",
+        env,
+    )
+    player_exit = _run_child(
+        "google_player_history_statsguru",
+        ROOT / "scripts" / "google_it" / "fetch_espncricinfo_statsguru_direct.py",
         env,
     )
 
