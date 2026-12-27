@@ -134,6 +134,51 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
         self.assertEqual(result["h2h_count"], 0)
         self.assertEqual(result["team_form_counts"], {"Side A": 0, "Side B": 0})
 
+    def test_google_venue_scorecards_fill_same_ground_rows_only_with_reconciled_audit(self):
+        record = raw_record()
+        record["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        research = {
+            "same_ground_last_5": {
+                "coverage_complete": True,
+                "coverage_source_url": "https://www.espncricinfo.com/records/ground/team-match-results/engie-stadium-sydney",
+                "coverage_by_team": {"Side A": 1, "Side B": 1},
+                "by_team": {"Side A": [], "Side B": []},
+            }
+        }
+        result = bridge._merge_google_same_ground(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B"},
+            {"venue_slug": "engie-stadium-sydney"},
+        )
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
+        self.assertEqual(research["same_ground_last_5"]["by_team"]["Side A"][0]["opponent"], "Side B")
+
+    def test_google_search_results_cannot_claim_exhaustive_same_ground_coverage(self):
+        record = raw_record()
+        record["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        research = {
+            "same_ground_last_5": {
+                "coverage_complete": True,
+                "coverage_source_url": "https://www.espncricinfo.com/records/ground/team-match-results/engie-stadium-sydney",
+                "coverage_by_team": {"Side A": 2, "Side B": 1},
+                "by_team": {"Side A": [], "Side B": []},
+            }
+        }
+        result = bridge._merge_google_same_ground(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B"},
+            {"venue_slug": "engie-stadium-sydney"},
+        )
+        self.assertFalse(result["verified"])
+        self.assertFalse(research["same_ground_last_5"]["verified"])
+
     def test_import_gate_requires_exact_identity_mens_t20_completed_before_target(self):
         candidates = [
             raw_record(),
