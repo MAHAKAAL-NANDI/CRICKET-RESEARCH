@@ -250,7 +250,7 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
                 "innings": extracted_innings,
             }
 
-        raw_teams = page.get("teams")
+        raw_teams = match.get("teams")
         if not isinstance(raw_teams, list) or len(raw_teams) != 2:
             raise ValueError("structured match team identities are missing")
         team_identities = []
