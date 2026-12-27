@@ -1,81 +1,80 @@
 {
   "target_match": {
-    "team_1": "India",
-    "team_2": "Sri Lanka",
-    "date": "2026-12-27",
-    "time": "7:00 PM IST",
-    "venue": "Maharashtra Cricket Association Stadium, Pune, India",
-    "format": "T20I",
-    "competition": "Sri Lanka in India 2026/27 — 3rd T20I",
-    "cricbuzz_match_id": "151668",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/151668/ind-vs-sl-3rd-t20i-india-v-sri-lanka",
-    "bcci_match_id": "a22a8c66-5014-4f14-9ce8-dd38bb7f6c5a",
-    "bcci_match_url": "https://www.bcci.tv/matches/a22a8c66-5014-4f14-9ce8-dd38bb7f6c5a/india-vs-sri-lanka",
+    "team_1": "Brisbane Heat",
+    "team_2": "Adelaide Strikers",
+    "date": "2026-12-28",
+    "time": "1:45 PM IST",
+    "venue": "The Gabba, Brisbane, Australia",
+    "format": "T20",
+    "competition": "KFC Big Bash League 2026/27 — Match 15",
+    "cricbuzz_match_id": "167537",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
+    "cricket_australia_match_id": "CA:40733",
+    "cricket_australia_match_url": "https://web.cricket-australia.pulselive.com/matches/CA%3A40733/brisbane-heat-men-adelaide-strikers-men-match-15",
     "sources": [
-      "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "https://www.icc-cricket.com/news/india-announce-white-ball-squads-for-sri-lanka-series?appview=true",
-      "https://www.cricbuzz.com/cricket-match-squads/151668/ind-vs-sl-3rd-t20i-india-v-sri-lanka"
+      "https://www.cricbuzz.com/cricket-match-facts/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
+      "https://web.cricket-australia.pulselive.com/news/4628315/brisbane-heat-adelaide-strikers-gabba-copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "https://www.brisbaneheat.com.au/matches",
+      "https://www.adelaidestrikers.com.au/matches"
     ],
-    "venue_id": "545380",
-    "venue_slug": "maharashtra-cricket-association-stadium-pune",
-    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/151668/ind-vs-sl-3rd-t20i-india-v-sri-lanka"
+    "venue_id": "The-Gabba",
+    "venue_slug": "the-gabba-brisbane",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
   },
-  "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
+  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
   "squad_sources": {
-    "India": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-    "Sri Lanka": "https://www.icc-cricket.com/news/india-announce-white-ball-squads-for-sri-lanka-series?appview=true"
+    "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
+    "Adelaide Strikers": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
   },
   "squads": {
-    "India": [
-      "Abhishek Sharma",
-      "Vaibhav Sooryavanshi",
-      "Tilak Varma",
-      "Shreyas Iyer",
-      "Axar Patel",
-      "Shahbaz Ahmed",
-      "Naman Dhir",
-      "Shivam Dube",
-      "Ishan Kishan",
-      "Prabhsimran Singh",
-      "Varun Chakaravarthy",
-      "Arshdeep Singh",
-      "Prince Yadav",
-      "Mohammed Siraj",
-      "Gurnoor Brar"
+    "Brisbane Heat": [
+      "Hugh Weibgen",
+      "Jack Wildermuth",
+      "Tim Robinson",
+      "Nathan McSweeney",
+      "Bevon Jacobs",
+      "Marnus Labuschagne",
+      "Max Bryant",
+      "Tom Curran",
+      "Thomas Balkin",
+      "Spencer Johnson",
+      "Xavier Bartlett",
+      "Jimmy Peirson",
+      "Oli Patterson",
+      "Callum Vidler"
     ],
-    "Sri Lanka": [
-      "Kusal Mendis",
-      "Pathum Nissanka",
-      "Lahiru Udara",
-      "Sineth Jayawardena",
-      "Kamindu Mendis",
-      "Chamindu Wickramasinghe",
-      "Dasun Shanaka",
-      "Janith Liyanage",
-      "Vijayakanth Viyaskanth",
-      "Tharindu Ratnayake",
-      "Maheesh Theekshana",
-      "Dushmantha Chameera",
-      "Binura Fernando",
-      "Nuwan Thushara",
-      "Eshan Malinga"
+    "Adelaide Strikers": [
+      "Matthew Short",
+      "Ben Stokes",
+      "Mackenzie Harvey",
+      "Liam Scott",
+      "Mark Chapman",
+      "Jason Sangha",
+      "Jerrssis Wadia",
+      "Lachlan Bangs",
+      "Nathan McAndrew",
+      "Haris Rauf",
+      "Lloyd Pope",
+      "Harry Nielsen",
+      "Mitchell Perry",
+      "Connor Carroll"
     ]
   },
   "player_roles": {
-    "India": {},
-    "Sri Lanka": {}
+    "Brisbane Heat": {},
+    "Adelaide Strikers": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "India|Sri Lanka|2026-12-27",
+    "target_match_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "India": [],
-      "Sri Lanka": []
+      "Brisbane Heat": [],
+      "Adelaide Strikers": []
     }
   },
-  "research_workflow_refresh": "2026-12-27T11:25:00Z"
+  "research_workflow_refresh": "2026-12-27T14:10:28.591Z"
 }
