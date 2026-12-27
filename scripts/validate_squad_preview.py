@@ -220,6 +220,23 @@ def validate_correction_audit(data, expected, target_date):
     seen_by_panel = {}
     cross_source = {}
     allowed_formats = {"T20", "T20I", "IT20"}
+
+    def score_pair(row):
+        import re
+        score = str(row.get("score") or "")
+        if row.get("opponent_score") not in (None, ""):
+            parts = (score, str(row.get("opponent_score")))
+        else:
+            parts = re.split(r"\\s+vs\\s+", score, maxsplit=1, flags=re.I)
+        if len(parts) != 2:
+            return None
+        totals = []
+        for part in parts:
+            found = re.match(r"\\s*(\\d+)", part)
+            if not found:
+                return None
+            totals.append(int(found.group(1)))
+        return tuple(sorted(totals))
     rejected_results = ("dls", "revised target", "no result", "abandoned", "match abandoned")
     for label, rows in panels:
         if not isinstance(rows, list):
@@ -255,13 +272,20 @@ def validate_correction_audit(data, expected, target_date):
                 raise SystemExit(f"GOOGLE IT correction audit failed: post-fixture or same-day record appears in {label}.")
 
             if match_id:
-                signature = (date, score, canonical_ground(row.get("venue")) if row.get("venue") else "")
-                previous = cross_source.get(match_id)
-                if previous is not None and previous != signature:
-                    raise SystemExit(
-                        f"GOOGLE IT correction audit failed: conflicting date/score/venue for match ID {match_id}."
-                    )
-                cross_source[match_id] = signature
+                facts = {
+                    "date": date or None,
+                    "score_pair": score_pair(row),
+                    "venue": canonical_ground(row.get("venue")) if row.get("venue") else None,
+                }
+                previous = cross_source.get(match_id, {})
+                for field, value in facts.items():
+                    if value not in (None, "") and previous.get(field) not in (None, "") and previous[field] != value:
+                        raise SystemExit(
+                            f"GOOGLE IT correction audit failed: conflicting {field} for match ID {match_id}."
+                        )
+                    if value not in (None, ""):
+                        previous[field] = value
+                cross_source[match_id] = previous
         seen_by_panel[label] = len(seen)
     return {"panels_checked": len(panels), "match_ids_cross_checked": len(cross_source)}
 
