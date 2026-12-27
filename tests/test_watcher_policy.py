@@ -16,9 +16,18 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
         self.assertIn("source_ref: ${{ github.ref_name }}", deliver)
         self.assertIn("handoff_package:", second)
         self.assertIn("inputs.handoff_package != true", second)
-        self.assertGreaterEqual(second.count("if: inputs.handoff_package != true"), 5)
+        self.assertGreaterEqual(second.count("if: inputs.handoff_package != true"), 8)
         persist = second.split("      - name: Persist refreshed research data", 1)[1].split("      - name:", 1)[0]
         self.assertIn("inputs.handoff_package != true", persist)
+        for step_name in (
+            "Load active fixture from data/fixture.json",
+            "Bind Cricbuzz match ID when available (optional source)",
+            "Mark reduced verified T20 history targets",
+            "Populate full published squads (not XI)",
+            "Enforce men's T20/T20I player-history format",
+        ):
+            block = second.split("      - name: " + step_name, 1)[1].split("      - name:", 1)[0]
+            self.assertIn("if: inputs.handoff_package != true", block)
         self.assertIn("Telegram/report delivery: owned by the second setup", first)
         self.assertNotIn("run: python scripts/source_hub.py", first)
 
