@@ -126,7 +126,7 @@ def _extract_innings(raw_innings):
                 continue
             # DNB and absent rows have no score; retired-hurt rows may have
             # zero balls and remain valid when a numeric score is present.
-            if str(row.get("battedType") or "").upper() in {"DNB", "ABSENT"}:
+            if str(row.get("battedType") or "").upper() in {"DNB", "ABSENT", "ABSENT HURT"}:
                 continue
             if row.get("runs") is None:
                 continue
@@ -214,10 +214,14 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
         else:
             raw_innings = content.get("innings")
             extracted_innings = _extract_innings(raw_innings)
-            dls_target_note = next(
-                (note.strip() for note in note_text.split("  ")
-                 if re.search(r"(revised|DLS target|target)", note, re.I)), ""
-            )
+            dls_note_candidates = [
+                str(note).strip()
+                for group in notes.get("groups", [])
+                if isinstance(group, dict)
+                for note in (group.get("notes") or [])
+                if re.search(r"(revised|DLS target|target)", str(note), re.I)
+            ]
+            dls_target_note = dls_note_candidates[0] if dls_note_candidates else ""
             if dls_applied and not dls_target_note and len(extracted_innings) >= 2:
                 chase = extracted_innings[1]
                 if chase["target"] > 0 and chase["scheduled_overs"] > 0:
