@@ -44,6 +44,11 @@ class ESPNcricinfoParserTests(unittest.TestCase):
         self.assertEqual(result["validation_status"], "verified", result)
         self.assertEqual(result["source"], result["source_url"])
         self.assertTrue(result["source"].startswith("https://www.espncricinfo.com/"))
+        self.assertEqual(result["venue_id"], "392627")
+        self.assertEqual(result["venue_slug"], "dubai-international-cricket-stadium")
+        self.assertEqual(result["match_date"], "2025-09-14")
+        self.assertEqual(result["match_format"], "T20")
+        self.assertEqual(result["match_gender"], "male")
 
     def test_dnb_rows_are_excluded_and_dls_is_verified(self):
         html = read_fixture("sri-lanka-india-dls-2024.html")
