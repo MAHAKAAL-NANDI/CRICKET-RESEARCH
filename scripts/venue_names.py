@@ -1,8 +1,10 @@
 """One canonical ground name for every collector, validator and report."""
 import re
 
-# Sponsor, short and city-qualified names -> the name used by Cricsheet.
+# Sponsor, historical, short and city-qualified names -> one canonical ground name.
 ALIASES = {
+    # Renamed in 2021; canonical target avoids matching the main Eden Park stadium.
+    "eden park outer oval": "kennards hire community oval",
     "engie stadium": "sydney showground stadium",
     "optus stadium": "perth stadium",
     "scg": "sydney cricket ground",
