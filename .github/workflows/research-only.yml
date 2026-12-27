@@ -18,7 +18,6 @@ on:
       - scripts/poll_official_xi.py
       - tests/test_cricket_australia_xi.py
       - tests/test_research_dedup.py
-      - tests/test_source_hub.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
@@ -27,8 +26,6 @@ on:
       - scripts/fixture_time.py
       - tests/test_renderer_paths.py
       - tests/test_fixture_time.py
-      - scripts/source_hub.py
-      - scripts/run_source_adapters.py
       - scripts/google_it_bridge.py
       - scripts/google_it_gap_fill.py
       - scripts/scorecard_validation.py
