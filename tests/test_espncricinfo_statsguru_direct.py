@@ -1,9 +1,33 @@
 import unittest
 
-from scripts.fetch_espncricinfo_statsguru_direct import finalize_history_rows
+from scripts.fetch_espncricinfo_statsguru_direct import finalize_history_rows, load_player
+from unittest.mock import patch
 
 
 class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
+    def test_google_identity_discovery_runs_for_every_incomplete_player_with_existing_id(self):
+        player = {"name": "Example Player", "espncricinfo_id": "123", "history_sources_checked": []}
+        batting = [{
+            "date": "2026-12-20", "opponent": "Opponent", "venue": "Ground",
+            "format": "T20", "competition": "T20 all competitions",
+            "source": "https://stats.espncricinfo.com/ci/engine/player/123.html",
+            "sources": [], "batting": {"runs": 24}, "bowling": {},
+        }]
+        bowling = [{
+            "date": "2026-12-19", "opponent": "Opponent 2", "venue": "Ground",
+            "format": "T20", "competition": "T20 all competitions",
+            "source": "https://stats.espncricinfo.com/ci/engine/player/123.html",
+            "sources": [], "batting": {}, "bowling": {"wickets": 2},
+        }]
+        with patch("scripts.fetch_espncricinfo_statsguru_direct.resolve_player_id_google", return_value="123") as google, \
+             patch("scripts.fetch_espncricinfo_statsguru_direct.fetch", return_value="<html></html>"), \
+             patch("scripts.fetch_espncricinfo_statsguru_direct.get_rows", side_effect=[batting, bowling]):
+            name, pid, rows = load_player(player, "2026-12-27")
+        google.assert_called_once_with("Example Player")
+        self.assertEqual(pid, "123")
+        self.assertEqual(len(rows), 2)
+        self.assertIn("Google player-profile discovery (candidate identity only)", player["history_sources_checked"])
+
     def test_batting_only_rows_get_explicit_did_not_bowl_status(self):
         rows = [{
             "date": "2026-12-20",
