@@ -88,12 +88,13 @@ def main():
         "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
         "bcci_match_id":str(target.get("bcci_match_id") or ""),"bcci_match_url":str(target.get("bcci_match_url") or ""),
         "icc_match_url":str(target.get("icc_match_url") or ""),
-        "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
+        "sources":list(dict.fromkeys([value for value in [source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else []) if value]))}
     if same_fixture:
         prior_squad=data.get("squad_source") or {}
-        data["squad_source"]={**prior_squad,"status":"published_match_squads" if squad_complete else "pending","fixture_key":key,"source":source,
+        same_squad_status=("official_playing_xi" if xi_confirmed and not full_squad_research else ("published_match_squads" if squad_complete else "pending"))
+        data["squad_source"]={**prior_squad,"status":same_squad_status,"fixture_key":key,"source":source,
             "checked_at":prior_squad.get("checked_at") or datetime.now(timezone.utc).isoformat(),"sources":team_sources,
-            "note":"Published match squads for this exact fixture." if squad_complete else "Published squad source is incomplete; other research sections continue independently."}
+            "note":("Verified XI for this exact fixture." if xi_confirmed and not full_squad_research else ("Published match squads for this exact fixture." if squad_complete else "Published squad source is incomplete; other research sections continue independently."))}
         team_records=[]
         for name in names:
             prior_players={norm(p.get("name")):p for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name")}
