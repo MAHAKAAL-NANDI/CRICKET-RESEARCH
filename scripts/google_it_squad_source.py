@@ -50,6 +50,9 @@ class SquadPageParser(HTMLParser):
         self.current_heading = ""
         self.anchor_href = ""
         self.anchor_parts = []
+        self.anchor_fallback_parts = []
+        self.anchor_name_span_seen = False
+        self.anchor_in_name_span = False
         self.text_parts = []
         self.profile_rows = []
         self.title_parts = []
@@ -84,6 +87,12 @@ class SquadPageParser(HTMLParser):
             if any(marker in href.casefold() for marker in PLAYER_PATH_MARKERS):
                 self.anchor_href = href
                 self.anchor_parts = []
+                self.anchor_fallback_parts = []
+                self.anchor_name_span_seen = False
+                self.anchor_in_name_span = False
+        elif tag == "span" and self.anchor_href and not self.anchor_name_span_seen:
+            self.anchor_name_span_seen = True
+            self.anchor_in_name_span = True
 
     def handle_data(self, data):
         value = " ".join(str(data or "").split())
@@ -93,7 +102,10 @@ class SquadPageParser(HTMLParser):
         if self.heading_tag:
             self.heading_parts.append(value)
         if self.anchor_href:
-            self.anchor_parts.append(value)
+            if self.anchor_in_name_span:
+                self.anchor_parts.append(value)
+            elif not self.anchor_name_span_seen and not self.anchor_fallback_parts:
+                self.anchor_fallback_parts.append(value)
         if self.in_title:
             self.title_parts.append(value)
 
@@ -107,8 +119,10 @@ class SquadPageParser(HTMLParser):
                     self.column_count = 0
             self.heading_tag = None
             self.heading_parts = []
+        elif tag == "span" and self.anchor_in_name_span:
+            self.anchor_in_name_span = False
         elif tag == "a" and self.anchor_href:
-            name = " ".join(self.anchor_parts).strip()
+            name = " ".join(self.anchor_parts or self.anchor_fallback_parts).strip()
             if name:
                 self.profile_rows.append({
                     "heading": self.current_heading, "name": name,
@@ -116,6 +130,9 @@ class SquadPageParser(HTMLParser):
                 })
             self.anchor_href = ""
             self.anchor_parts = []
+            self.anchor_fallback_parts = []
+            self.anchor_name_span_seen = False
+            self.anchor_in_name_span = False
         elif tag == "div" and self.div_stack:
             is_column, previous = self.div_stack.pop()
             if is_column:
