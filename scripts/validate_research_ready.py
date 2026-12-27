@@ -191,8 +191,36 @@ def validate_player_history_coverage(player):
     # this final-report validator.
     return False, f"{name} has no verified player-history records; the player panel is incomplete."
 
+def validate_google_venue_discovery(data):
+    """Require a successful Google discovery and provenance for every credited row."""
+    status = str(data.get("google_discovered_venue_status") or "")
+    urls = data.get("google_discovered_venue_source_urls")
+    if status != "success":
+        return False, "Google venue discovery status is " + (status or "missing") + ", not success."
+    if not isinstance(urls, list) or not urls:
+        return False, "Google venue discovery has no canonical source URLs."
+    canonical = set()
+    for value in urls:
+        parsed = urlparse(str(value or ""))
+        if parsed.scheme != "https" or not parsed.netloc or parsed.fragment:
+            return False, "Google venue discovery contains a non-canonical or invalid source URL."
+        canonical.add(str(value))
+    credited = [row for row in (data.get("venue_last_10_matches") or [])
+                if row.get("google_discovered") is True]
+    if not credited:
+        return False, "No venue records are explicitly validated as Google-discovered."
+    for row in credited:
+        row_urls = {str(row.get("source") or ""), str(row.get("source_url") or "")}
+        if not row_urls.issubset(canonical):
+            return False, "A Google-credited venue row references a URL absent from the canonical discovery list."
+    return True, ""
+
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
+    google_ok, google_reason = validate_google_venue_discovery(data)
+    if not google_ok:
+        raise SystemExit("Report blocked: " + google_reason)
     # Research completeness is independent of delivery timing. A completed
     # scorecard/XI can be validated after kickoff; the Telegram delivery gate
     # separately decides whether to create a new page or edit an existing one.

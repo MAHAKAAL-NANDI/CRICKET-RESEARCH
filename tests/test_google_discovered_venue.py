@@ -10,6 +10,62 @@ SPEC.loader.exec_module(google_venue)
 
 
 class GoogleDiscoveredVenueTests(unittest.TestCase):
+    def test_empty_google_discovery_with_ten_existing_rows_fails_readiness(self):
+        from importlib.util import spec_from_file_location
+        validator_path = Path(__file__).resolve().parents[1] / "scripts" / "validate_research_ready.py"
+        spec = spec_from_file_location("research_ready", validator_path)
+        validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validator)
+        data = {"google_discovered_venue_status": "empty_discovery",
+                "google_discovered_venue_source_urls": [],
+                "venue_last_10_matches": [{"date": "2025-01-01"} for _ in range(10)]}
+        ok, reason = validator.validate_google_venue_discovery(data)
+        self.assertFalse(ok)
+        self.assertIn("not success", reason)
+
+    def test_google_credited_row_must_match_both_canonical_urls(self):
+        from importlib.util import spec_from_file_location
+        validator_path = Path(__file__).resolve().parents[1] / "scripts" / "validate_research_ready.py"
+        spec = spec_from_file_location("research_ready", validator_path)
+        validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validator)
+        data = {"google_discovered_venue_status": "success",
+                "google_discovered_venue_source_urls": ["https://primecaptain.com/results"],
+                "venue_last_10_matches": [{"google_discovered": True,
+                    "source": "https://primecaptain.com/results",
+                    "source_url": "https://primecaptain.com/totals"}]}
+        ok, reason = validator.validate_google_venue_discovery(data)
+        self.assertFalse(ok)
+        self.assertIn("absent", reason)
+
+    def test_consent_and_captcha_html_are_blocked_challenges(self):
+        for html in ("<html><body>Before you continue to Google</body></html>",
+                     "<html><body>Our systems have detected unusual traffic <div class='g-recaptcha'></div></body></html>"):
+            with patch.object(google_venue, "fetch", return_value=html):
+                with self.assertRaises(google_venue.DiscoveryError) as caught:
+                    google_venue.discover_source_url("exact query", "venue-slug", {"primecaptain.com"})
+            self.assertEqual(caught.exception.status, "blocked_or_challenge")
+
+    def test_exact_zero_hits_alias_retry_hits_and_logs_both_funnels(self):
+        exact = "<html><body><a href='https://example.org/other'>other</a></body></html>"
+        alias = '<html><body><a href="https://primecaptain.com/cricket/records/venues-grounds/venue-slug/twenty20-internationals-1/">Venue</a></body></html>'
+        attempts = []
+        with patch.object(google_venue, "fetch", side_effect=[exact, alias]):
+            found = google_venue.discover_source_url("exact quoted query", "venue-slug",
+                {"primecaptain.com"}, alias_query="broad venue alias", attempts=attempts)
+        self.assertIn("venue-slug", found)
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0]["canonical_url_count"], 0)
+        self.assertEqual(attempts[1]["canonical_url_count"], 1)
+
+    def test_zero_hits_after_alias_retry_is_empty_discovery(self):
+        html = "<html><body><a href='https://example.org/other'>other</a></body></html>"
+        with patch.object(google_venue, "fetch", return_value=html):
+            with self.assertRaises(google_venue.DiscoveryError) as caught:
+                google_venue.discover_source_url("exact", "venue-slug", {"primecaptain.com"},
+                                                  alias_query="broad")
+        self.assertEqual(caught.exception.status, "empty_discovery")
+
     def test_same_ground_history_is_separate_for_each_team(self):
         rows = [
             {"date":f"2025-01-{i:02d}", "teams":teams, "score":"150/5 vs 140/8"}
