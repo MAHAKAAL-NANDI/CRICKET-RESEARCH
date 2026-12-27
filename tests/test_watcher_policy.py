@@ -27,6 +27,9 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
         self.assertIn('options:\n          - "1"\n          - "2"', workflow)
         self.assertIn("inputs.slot || '1'", workflow)
+        deliver = workflow.split("  deliver:", 1)[1]
+        self.assertIn("slot: ${{ matrix.slot }}", deliver)
+        self.assertNotIn('slot: "1"', deliver)
 
 
 if __name__ == "__main__":
