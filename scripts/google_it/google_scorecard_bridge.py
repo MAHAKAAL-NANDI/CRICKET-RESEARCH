@@ -257,7 +257,7 @@ def _revalidate_existing_canonical(existing_rows, provenance_records, identity, 
 
 def _verified_primary_venue_rows(existing_rows, target):
     """Keep independently sourced scorecards; Google discovery must never erase them."""
-    from scripts.fetch_fenstats_venue import is_exact_ground_t20, innings_within_t20_limit
+    from scripts.google_it.venue_filters import is_exact_ground_t20, innings_within_t20_limit
 
     target_date = str(target.get("date") or "")
     target_venue = str(target.get("venue") or "")
