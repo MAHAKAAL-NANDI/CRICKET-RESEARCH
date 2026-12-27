@@ -148,6 +148,7 @@ jobs:
         continue-on-error: true
         env:
           FORCE_REFRESH: "true"
+          FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
       - name: Collect player histories from Cricbuzz
         continue-on-error: true
@@ -178,6 +179,7 @@ jobs:
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
+          FORCE_HISTORY_REFRESH: "true"
         run: python scripts/fetch_bigballsdata_histories.py
       - name: Continue independent Google gap-fill until all sections are complete
         timeout-minutes: 350
