@@ -75,6 +75,9 @@ class ScorecardCache:
             ):
                 if name not in columns:
                     db.execute(f"ALTER TABLE fetched_pages ADD COLUMN {name} {declaration}")
+            # Old rows have no proven match status or expiry policy; never trust them
+            # as permanent historical records after this policy migration.
+            db.execute("DELETE FROM fetched_pages WHERE cache_tier='legacy'")
 
     def _connect(self):
         return sqlite3.connect(self.path)
