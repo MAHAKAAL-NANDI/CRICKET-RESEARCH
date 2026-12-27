@@ -109,7 +109,7 @@ class GoogleITBridgeTests(unittest.TestCase):
         round_three = []
         bridge.discover_scorecard_urls(
             "ENGIE Stadium", "2026-12-27", lambda query: round_three.append(query) or "",
-            ["Side A", "Side B"], section="venue", search_round=3,
+            ["Side A", "Side B"], section="venue", search_round=6,
         )
         self.assertNotEqual(section_queries["venue"][0], round_three[0])
         self.assertIn("2025", round_three[0])
