@@ -445,7 +445,7 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
         row = _scorecard_panel_row(raw)
         if not row:
             continue
-        sides = [part.strip() for part in re.split(r"\\s+vs\\s+", row["teams"], flags=re.I)]
+        sides = [part.strip() for part in re.split(r"\s+vs\s+", row["teams"], flags=re.I)]
         normalized = [" ".join(side.casefold().split()) for side in sides]
         if len(sides) != 2:
             continue
