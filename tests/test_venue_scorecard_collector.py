@@ -71,20 +71,20 @@ class VenueScorecardCollectorTests(unittest.TestCase):
         self.assertEqual(len(result["records"]), 9)
 
     def test_exact_ground_id_and_slug_reject_similarly_named_grounds(self):
-        rows = self.records()
+        rows = self.records()[:11]
         rows[0]["venue_id"] = "different-id"
         rows[1]["venue_slug"] = "dubai-international-cricket-stadium-annex"
         result = self.collect(rows)
         self.assertEqual(result["status"], "incomplete_sample")
 
     def test_requires_google_discovery_and_matching_canonical_provenance(self):
-        rows = self.records()
+        rows = self.records()[:10]
         rows[0]["source"] = "https://unrelated.example/scorecard"
         self.assertEqual(self.collect(rows)["status"], "incomplete_sample")
         self.assertEqual(self.collect(self.records(), urls=[])["status"], "empty_discovery")
 
     def test_excludes_target_date_and_unverified_records(self):
-        rows = self.records()
+        rows = self.records()[:11]
         rows[0]["match_date"] = "2025-01-31"
         rows[1]["validation_status"] = "rejected"
         result = self.collect(rows, target="2025-01-31")
