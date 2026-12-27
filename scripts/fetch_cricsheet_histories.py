@@ -527,6 +527,65 @@ def build_same_ground_by_team(rows, team_names):
     return result
 
 
+
+def merge_same_ground_coverage(existing, discovered_rows, team_names):
+    """Merge scorecards without discarding an independently verified venue audit.
+
+    The coverage index may prove that a team has fewer than five T20-family
+    appearances at the ground. In that case the exact audited count is complete;
+    it must not be downgraded merely because it is below five.
+    """
+    same = dict(existing or {})
+    old_by_team = same.get("by_team") or {}
+    discovered_by_team = build_same_ground_by_team(discovered_rows or [], team_names)
+    coverage = same.get("coverage_by_team") or {}
+    merged_by_team = {}
+    audit_ok = (
+        same.get("coverage_complete") is True
+        and str(same.get("coverage_source_url") or "").startswith("https://")
+        and len(team_names) == 2
+    )
+    for team in team_names:
+        candidates = []
+        for row in list(old_by_team.get(team) or []) + list(discovered_by_team.get(team) or []):
+            if not isinstance(row, dict) or norm(row.get("team")) != norm(team):
+                continue
+            candidates.append(dict(row))
+        unique = {}
+        for row in sorted(candidates, key=lambda item: str(item.get("date") or ""), reverse=True):
+            match_id = str(row.get("match_id") or "").strip()
+            key = ("id", match_id) if match_id else (
+                "score", str(row.get("date") or ""), norm(row.get("teams")),
+                norm(row.get("score")),
+            )
+            prior = unique.setdefault(key, row)
+            if prior is not row:
+                for field, value in row.items():
+                    if prior.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
+                        prior[field] = value
+        try:
+            expected_count = coverage.get(team)
+        except AttributeError:
+            expected_count = None
+        if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
+                or expected_count < 1 or expected_count > 5):
+            audit_ok = False
+            selected = list(unique.values())[:5]
+        else:
+            selected = list(unique.values())[:expected_count]
+            if len(selected) != expected_count:
+                audit_ok = False
+        merged_by_team[team] = selected
+    same.pop("matches", None)
+    same["by_team"] = merged_by_team
+    same["verified"] = bool(audit_ok)
+    same.setdefault(
+        "source",
+        "Verified men's T20-family ground index and retrieved scorecards; each team's audited appearances retained.",
+    )
+    return same
+
+
 def official_xi_players(data, xi_verified):
     """Return incomplete published-squad histories pre-toss, or only the verified XI post-toss."""
     match = data.get("target_match") or {}
@@ -729,14 +788,9 @@ def main():
     # Keep the dedicated same-ground panel separate from the all-team last-ten
     # venue sample. Each target team gets its own five newest appearances.
     teams = [str(t.get("name") or "") for t in data.get("teams", [])[:2]]
-    by_team = build_same_ground_by_team(merged_venue, teams)
-    same_ground = data.get("same_ground_last_5") or {}
-    same_ground.pop("matches", None)
-    same_ground["by_team"] = by_team
-    same_ground["verified"] = (
-        len(teams) == 2 and all(len(by_team.get(team) or []) == 5 for team in teams)
+    same_ground = merge_same_ground_coverage(
+        data.get("same_ground_last_5") or {}, merged_venue, teams
     )
-    same_ground["source"] = "Cricsheet exact-ground all-format ball-by-ball archives; five latest appearances per target team."
     data["same_ground_last_5"] = same_ground
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
