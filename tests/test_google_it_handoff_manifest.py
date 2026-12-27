@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -51,6 +52,14 @@ class GoogleITHandoffManifestTests(unittest.TestCase):
         data["target_match"]["time"] = ""
         with self.assertRaisesRegex(ValueError, "time"):
             manifest.create(data)
+
+    def test_rejects_stale_manifest(self):
+        data = manifest.create(sample_package())
+        data[manifest.MANIFEST_KEY]["created_at"] = (
+            datetime.now(timezone.utc) - timedelta(hours=25)
+        ).isoformat()
+        with self.assertRaisesRegex(ValueError, "24-hour"):
+            manifest.verify(data)
 
     def test_rejects_incomplete_section_status(self):
         data = manifest.create(sample_package())
