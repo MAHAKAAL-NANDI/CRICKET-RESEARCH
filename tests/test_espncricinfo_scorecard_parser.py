@@ -1,0 +1,100 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.scorecard_validation import ScorecardCache
+from scripts.espncricinfo_scorecard_parser import (
+    cache_finalized_scorecard,
+    parse_espncricinfo_scorecard,
+    validate_espncricinfo_html,
+)
+
+
+FIXTURES = Path(__file__).parent / "fixtures" / "espncricinfo"
+STANDARD_URL = (
+    "https://www.espncricinfo.com/series/men-s-t20-asia-cup-2025-1496919/"
+    "india-vs-pakistan-6th-match-group-a-1496925/full-scorecard"
+)
+DLS_URL = (
+    "https://www.espncricinfo.com/series/india-in-sri-lanka-2024-1442984/"
+    "sri-lanka-vs-india-2nd-t20i-1442988/full-scorecard"
+)
+NO_RESULT_URL = (
+    "https://www.espncricinfo.com/series/west-indies-in-india-2026-27-1529215/"
+    "india-vs-west-indies-5th-t20i-1529234/full-scorecard"
+)
+
+
+def read_fixture(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+class ESPNcricinfoParserTests(unittest.TestCase):
+    def test_real_standard_t20_fixture_extracts_and_reconciles(self):
+        html = read_fixture("india-pakistan-asia-cup-2025.html")
+        parsed = parse_espncricinfo_scorecard(html, STANDARD_URL)
+        self.assertNotIn("parser_error", parsed)
+        self.assertEqual(parsed["match_id"], "1496925")
+        self.assertEqual(parsed["format"], "T20")
+        self.assertEqual(len(parsed["innings"]), 2)
+        self.assertEqual(parsed["innings"][0]["total_runs"], 127)
+        self.assertEqual(parsed["innings"][1]["total_runs"], 131)
+        result = validate_espncricinfo_html(html, STANDARD_URL)
+        self.assertEqual(result["validation_status"], "verified", result)
+
+    def test_dnb_rows_are_excluded_and_dls_is_verified(self):
+        html = read_fixture("sri-lanka-india-dls-2024.html")
+        parsed = parse_espncricinfo_scorecard(html, DLS_URL)
+        self.assertNotIn("parser_error", parsed)
+        self.assertTrue(parsed["dls_applied"])
+        self.assertTrue(parsed["dls_target_note"])
+        for innings in parsed["innings"]:
+            self.assertTrue(all(row["runs"] >= 0 for row in innings["batters"]))
+            self.assertFalse(any(row["status"].upper() == "DNB" for row in innings["batters"]))
+        result = validate_espncricinfo_html(html, DLS_URL)
+        self.assertEqual(result["validation_status"], "dls_verified", result)
+
+    def test_real_no_result_fixture_is_excluded_without_inventing_two_innings(self):
+        html = read_fixture("india-west-indies-no-result-2026.html")
+        parsed = parse_espncricinfo_scorecard(html, NO_RESULT_URL)
+        self.assertNotIn("parser_error", parsed)
+        self.assertEqual(parsed["innings"], [])
+        result = validate_espncricinfo_html(html, NO_RESULT_URL)
+        self.assertEqual(result["validation_status"], "excluded_no_result")
+
+    def test_requested_match_id_and_slug_are_both_enforced(self):
+        html = read_fixture("india-pakistan-asia-cup-2025.html")
+        wrong_id = STANDARD_URL.replace("1496925", "1496926")
+        wrong_slug = STANDARD_URL.replace("india-vs-pakistan-6th-match-group-a", "other-match")
+        self.assertIn("match objectId", parse_espncricinfo_scorecard(html, wrong_id)["parser_error"])
+        self.assertIn("match slug", parse_espncricinfo_scorecard(html, wrong_slug)["parser_error"])
+
+    def test_visible_html_total_mismatch_fails_closed(self):
+        html = read_fixture("india-pakistan-asia-cup-2025.html")
+        damaged = html.replace("127/9", "126/9", 1)
+        result = validate_espncricinfo_html(damaged, STANDARD_URL)
+        self.assertEqual(result["validation_status"], "rejected")
+        self.assertIn("visible HTML", result["validation_reason"])
+
+    def test_missing_or_malformed_next_data_fails_closed(self):
+        for html in ("<html><title>scorecard</title></html>",
+                     '<script id="__NEXT_DATA__" type="application/json">{broken}</script>'):
+            result = validate_espncricinfo_html(html, STANDARD_URL)
+            self.assertEqual(result["validation_status"], "rejected")
+            self.assertIn("parser_error", result["validation_reason"])
+
+    def test_permanent_cache_write_requires_finalized_validation_status(self):
+        html = read_fixture("india-pakistan-asia-cup-2025.html")
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ScorecardCache(Path(directory) / "scorecards.sqlite")
+            rejected = {"validation_status": "rejected"}
+            self.assertIsNone(cache_finalized_scorecard(cache, html, STANDARD_URL, rejected))
+            self.assertIsNone(cache.get(STANDARD_URL))
+            verified = validate_espncricinfo_html(html, STANDARD_URL)
+            self.assertEqual(verified["validation_status"], "verified")
+            self.assertIsNotNone(cache_finalized_scorecard(cache, html, STANDARD_URL, verified))
+            self.assertEqual(cache.get(STANDARD_URL)["match_status"], "verified")
+
+
+if __name__ == "__main__":
+    unittest.main()
