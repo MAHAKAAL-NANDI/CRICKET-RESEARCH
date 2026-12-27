@@ -10,6 +10,11 @@ on:
       - "scripts/report_player_selection.py"
       - "tests/test_report_player_selection.py"
       - "scripts/run_source_adapters.py"
+      - "scripts/google_data_room_bridge.py"
+      - "scripts/scorecard_validation.py"
+      - "scripts/venue_scorecard_collector.py"
+      - "scripts/espncricinfo_scorecard_parser.py"
+      - "tests/test_google_data_room_bridge.py"
       - "scripts/fetch_cricsheet_histories.py"
       - ".github/workflows/research-only.yml"
       - ".github/workflows/build-report.yml"
@@ -53,6 +58,7 @@ jobs:
         run: |
           python -m unittest tests/test_source_hub.py -v
           python -m unittest tests/test_google_player_history_discovery.py -v
+          python -m unittest tests/test_google_data_room_bridge.py -v
           python -m unittest tests/test_report_player_history_merge.py -v
           python -m unittest tests/test_same_ground_coverage_merge.py -v
           python -m unittest tests/test_report_player_selection.py -v
