@@ -1,0 +1,82 @@
+# GOOGLE IT — Independent Research Setup
+
+## Purpose
+
+GOOGLE IT is a new, isolated research setup built alongside DATA ROOM. It is an experimental candidate for permanent Setup 1. DATA ROOM remains unchanged and operational during the experiment.
+
+GOOGLE IT uses Google as its sole discovery/search engine. Google results are discovery hints only: report values must be extracted from the underlying cricket source pages and validated before they are accepted.
+
+## Non-negotiable isolation
+
+- Do not import DATA ROOM collectors, adapters, persistence helpers, caches, or validators.
+- Do not read from or write to `data/research.json`, `data/fixture.json`, DATA ROOM output files, or its cache.
+- Use only the separate `data/google_it/` namespace for GOOGLE IT state and evidence.
+- Do not change existing workflows, production schedules, Telegram settings, or DATA ROOM code while building this setup.
+- No Telegram delivery from GOOGLE IT during the experiment.
+- Keep the approved report design and all existing data-quality rules.
+
+## Research sections
+
+Each section has its own query planner, evidence collection, parser, validator, completeness calculation, and gap list:
+
+1. Head-to-head: latest five actual meetings between the two target teams.
+2. Team A overall form: latest five completed matches before the target fixture.
+3. Team B overall form: latest five completed matches before the target fixture.
+4. Exact-ground sample: latest ten qualifying men's T20/T20I/IT20 matches at the exact target ground, involving any teams, before the fixture.
+5. Exact-ground metrics calculated from that same ten-match sample: average first innings, average second innings, highest completed innings, lowest completed innings, highest successful chase, and lowest successful defence.
+6. Team A same-ground form: latest five qualifying completed matches at the exact target ground.
+7. Team B same-ground form: latest five qualifying completed matches at the exact target ground.
+8. Published squads: full published squad for each team, not merely the playing XI.
+9. Player history: verified batting and bowling history for every player in both published squads.
+
+The exact-ground sample excludes Tests, ODIs, women's matches, unknown-gender records, no-results, abandoned matches, DLS/revised-target matches, and shortened matches. Score and wickets remain separate numeric fields. Ground metrics must be numeric values calculated from the validated sample, not copied from unrelated all-time aggregates.
+
+## Google-led gap-search loop
+
+For each incomplete section:
+
+1. Generate multiple targeted Google queries using distinct wording, team/player names, fixture identity, venue aliases, competition, date range, and source-specific terms.
+2. Search Google and collect candidate result URLs.
+3. Follow result links to underlying source pages and discover linked scorecards, player profiles, squad announcements, and venue records.
+4. Extract source records with URL, source name, retrieval timestamp, page/match identity, and relevant raw evidence.
+5. Validate identity, format, gender, venue, date, result, innings, player identity, and eligibility rules.
+6. Deduplicate by stable match/player identity without collapsing distinct formats or appearances.
+7. Update only that section's evidence store and recompute completeness.
+8. Build the next Google query round from the exact missing fields and failed candidates.
+9. Continue while new useful discovery paths are being found. A section is complete only when every required field is verified. If Google returns no further usable evidence or access is blocked, retain an explicit unresolved status; never fabricate data or claim completion.
+
+Google snippets, search rankings, prediction pages, unverified aggregates, and generic team pages are not report evidence.
+
+## Evidence and storage contract
+
+All state is namespaced under `data/google_it/`. Preserve raw candidate URLs, canonical URLs, retrieval timestamps, source page identity, extraction status, validation failures, and the independent verification timestamp when available. Never overwrite a verified record with weaker or older evidence.
+
+A missing field is not zero. A failed search is not proof that a statistic does not exist. Distinguish:
+- `complete_verified`
+- `incomplete_searching`
+- `blocked_source_access`
+- `not_found_after_exhaustive_search`
+- `rejected_invalid_evidence`
+
+## Readiness and safety gates
+
+GOOGLE IT is not ready until:
+- every required report section passes its own completeness and validation checks;
+- the full published squads are verified;
+- each squad player's batting and bowling history is independently checked, with genuine non-participation distinguished from missing data;
+- exact-ground records and all six metrics are calculated from the same validated ten-match sample;
+- a full real-fixture dry run generates the report from GOOGLE IT storage only;
+- regression tests prove DATA ROOM files and state are unchanged;
+- no Telegram send can be triggered by this experimental setup.
+
+## Promotion plan
+
+1. Build GOOGLE IT on an isolated feature branch.
+2. Review the implementation diff before merge.
+3. Run unit, integration, isolation, and real-fixture tests.
+4. Compare its complete report against independently verified source evidence.
+5. Keep DATA ROOM intact until GOOGLE IT passes all gates.
+6. Only after explicit user approval, remove DATA ROOM and promote GOOGLE IT to permanent Setup 1.
+7. Start Setup 2 only after that promotion is verified.
+
+This document records the design boundary and acceptance criteria. It does not claim that the collectors or live Google search loop are already implemented or passed.
