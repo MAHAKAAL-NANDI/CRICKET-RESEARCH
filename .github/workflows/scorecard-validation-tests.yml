@@ -21,6 +21,8 @@ on:
       - scripts/espncricinfo_scorecard_parser.py
       - tests/test_espncricinfo_scorecard_parser.py
       - tests/fixtures/espncricinfo/**
+      - scripts/venue_scorecard_collector.py
+      - tests/test_venue_scorecard_collector.py
 
 permissions:
   contents: read
