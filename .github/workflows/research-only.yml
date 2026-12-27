@@ -23,6 +23,10 @@ on:
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
       - scripts/build_report.py
+      - scripts/render_template_image.py
+      - scripts/fixture_time.py
+      - tests/test_renderer_paths.py
+      - tests/test_fixture_time.py
       - scripts/source_hub.py
       - scripts/run_source_adapters.py
       - scripts/google_data_room_bridge.py
