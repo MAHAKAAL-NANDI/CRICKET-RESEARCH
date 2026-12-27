@@ -30,6 +30,7 @@ on:
       - scripts/source_hub.py
       - scripts/run_source_adapters.py
       - scripts/google_it_bridge.py
+      - scripts/google_it_gap_fill.py
       - scripts/scorecard_validation.py
       - scripts/venue_scorecard_collector.py
       - scripts/espncricinfo_scorecard_parser.py
