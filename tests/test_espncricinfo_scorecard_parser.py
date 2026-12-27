@@ -7,6 +7,7 @@ from scripts.espncricinfo_scorecard_parser import (
     cache_finalized_scorecard,
     parse_espncricinfo_scorecard,
     validate_espncricinfo_html,
+    _extract_innings,
 )
 
 
@@ -82,6 +83,27 @@ class ESPNcricinfoParserTests(unittest.TestCase):
             result = validate_espncricinfo_html(html, STANDARD_URL)
             self.assertEqual(result["validation_status"], "rejected")
             self.assertIn("parser_error", result["validation_reason"])
+
+    def test_retired_hurt_zero_ball_row_is_kept_and_absent_hurt_is_skipped(self):
+        innings = _extract_innings([{
+            "runs": 12, "wickets": 0, "balls": 6, "target": 0,
+            "totalOvers": 1, "byes": 0, "legbyes": 0, "wides": 0,
+            "noballs": 0, "penalties": 0,
+            "inningBatsmen": [
+                {"player": {"name": "Retired Hurt Batter"}, "battedType": "yes",
+                 "runs": 0, "balls": 0, "dismissalText": None},
+                {"player": {"name": "Absent Hurt Batter"}, "battedType": "ABSENT HURT",
+                 "runs": None, "balls": None},
+                {"player": {"name": "Not Out Batter"}, "battedType": "yes",
+                 "runs": 12, "balls": 6, "dismissalText": {"long": "not out"}},
+            ],
+            "inningBowlers": [
+                {"player": {"name": "Bowler"}, "balls": 6, "conceded": 12}
+            ],
+        }])
+        self.assertEqual([row["name"] for row in innings[0]["batters"]],
+                         ["Retired Hurt Batter", "Not Out Batter"])
+        self.assertEqual(innings[0]["batters"][0]["balls"], 0)
 
     def test_permanent_cache_write_requires_finalized_validation_status(self):
         html = read_fixture("india-pakistan-asia-cup-2025.html")
