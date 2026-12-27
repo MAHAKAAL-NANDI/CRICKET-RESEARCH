@@ -16,7 +16,7 @@ COPIED_MODULES = (
     "venue_names.py",
     "readiness.py",
     "venue_filters.py",
-    "run_google_it.py",
+    "run_google_it.py",\n    "section_search_loops.py",\n    "published_squad_collector.py",\n    "end_to_end_gate.py",
 )
 
 
@@ -59,8 +59,8 @@ class GoogleItIsolationTests(unittest.TestCase):
 
     def test_runner_does_not_execute_aggregate_only_venue_fallback(self):
         runner = (PACKAGE / "run_google_it.py").read_text(encoding="utf-8")
-        self.assertIn("aggregate summaries", runner)
-        self.assertNotIn("fetch_google_discovered_venue.py", runner)
+        self.assertIn("Aggregate-only venue summaries", runner)
+        self.assertNotIn("fetch_google_discovered_venue.py", runner)\n        self.assertIn("run_section_search_loops", runner)\n        self.assertIn("published_squad_collector.py", runner)\n        self.assertIn("evaluate_report", runner)
 
 
 if __name__ == "__main__":
