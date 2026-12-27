@@ -232,4 +232,5 @@ jobs:
     with:
       slot: ${{ matrix.slot }}
       source_ref: ${{ github.ref_name }}
+      handoff_package: true
     secrets: inherit
