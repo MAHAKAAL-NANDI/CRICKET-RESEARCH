@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -79,8 +80,18 @@ class ScorecardCache:
             # as permanent historical records after this policy migration.
             db.execute("DELETE FROM fetched_pages WHERE cache_tier='legacy'")
 
+    @contextmanager
     def _connect(self):
-        return sqlite3.connect(self.path)
+        """Open a short-lived SQLite connection and always close it."""
+        db = sqlite3.connect(self.path)
+        try:
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def get(self, url: str):
         key = cache_key(url)
