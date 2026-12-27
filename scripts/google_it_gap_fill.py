@@ -86,6 +86,10 @@ def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
     if not all(teams):
         return data
     year = str(target.get("date") or "")[:4]
+    try:
+        search_year = str(max(2003, int(year) - (max(0, int(search_round)) // 6)))
+    except ValueError:
+        search_year = year
     phrases = ("official squad", "published squad", "full squad", "match squads", "players list", "team squad")
     phrase = phrases[max(0, int(search_round)) % len(phrases)]
     allowed_domains = (
@@ -96,12 +100,12 @@ def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
         "iplt20.com", "thehundred.com",
     )
     candidates = list(data.get("google_squad_source_candidates") or [])
-    seen = {str(item.get("url") or "") for item in candidates if isinstance(item, dict)}
+    seen = {(str(item.get("team") or ""), str(item.get("url") or "")) for item in candidates if isinstance(item, dict)}
     for team, opponent in ((teams[0], teams[1]), (teams[1], teams[0])):
         queries = (
-            f'"{team}" "{opponent}" "{target.get("competition") or ""}" "{phrase}" T20 {year}',
-            f'site:cricbuzz.com/cricket-match-squads "{team}" "{opponent}" {phrase} {year}',
-            f'site:espncricinfo.com "{team}" "{opponent}" squad T20 {year}',
+            f'"{team}" "{opponent}" "{target.get("competition") or ""}" "{phrase}" T20 {search_year}',
+            f'site:cricbuzz.com/cricket-match-squads "{team}" "{opponent}" {phrase} {search_year}',
+            f'site:espncricinfo.com "{team}" "{opponent}" squad T20 {search_year}',
         )
         for query in queries:
             try:
@@ -113,8 +117,9 @@ def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
                     host = (parsed.hostname or "").lower().removeprefix("www.")
                     if parsed.scheme != "https" or not any(host == domain or host.endswith("." + domain) for domain in allowed_domains):
                         continue
-                    if href not in seen:
-                        seen.add(href)
+                    candidate_key = (team, href)
+                    if candidate_key not in seen:
+                        seen.add(candidate_key)
                         candidates.append({
                             "team": team, "url": href, "query": query,
                             "discovered_at": datetime.now(timezone.utc).isoformat(),
@@ -197,7 +202,7 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
                     print(f"Google section {section} search failed; next round will retry: {exc}", flush=True)
             elif section == "player_histories":
                 # Statsguru performs an individual Google profile lookup for each
-                # player whose direct metadata/profile lookup cannot resolve an ID.
+                # player's batting and bowling histories, even when another source supplied the player ID.
                 try:
                     try:
                         from fetch_espncricinfo_statsguru_direct import main as stats_guru_main
