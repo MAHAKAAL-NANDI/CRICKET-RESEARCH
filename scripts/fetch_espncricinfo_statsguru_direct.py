@@ -263,7 +263,26 @@ def get_rows(html,source_url,kind):
 def load_player(player, before_date=None):
     name=player.get("name") or ""
     pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
+    google_discovery_attempted = False
+    if pid:
+        # Every incomplete player gets an independent Google identity check,
+        # even when another provider already supplied an ESPN ID.
+        google_discovery_attempted = True
+        try:
+            google_pid = resolve_player_id_google(name)
+            if google_pid and google_pid != pid:
+                raise RuntimeError(
+                    "Google and existing player-ID evidence conflict for "
+                    + str(name) + ": " + pid + " vs " + google_pid
+                )
+            if google_pid:
+                pid = google_pid
+        except RuntimeError as exc:
+            if "conflict" in str(exc).casefold():
+                raise
+            print("Google player identity discovery did not resolve " + str(name) + "; continuing with independently sourced ID: " + str(exc), file=sys.stderr)
     if not pid:
+        google_discovery_attempted = True
         pid=resolve_player_id(name)
     batting_url=stats_url(pid,"batting")
     bowling_url=stats_url(pid,"bowling")
@@ -285,6 +304,11 @@ def load_player(player, before_date=None):
             if source and source not in rec["sources"]: rec["sources"].append(source)
         if any(v not in (None,"") for v in row["batting"].values()): rec["batting"].update({k:v for k,v in row["batting"].items() if v not in (None,"")})
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
+    if google_discovery_attempted:
+        player.setdefault("history_sources_checked", [])
+        google_label = "Google player-profile discovery (candidate identity only)"
+        if google_label not in player["history_sources_checked"]:
+            player["history_sources_checked"].append(google_label)
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
 def finalize_history_rows(records, before_date=None):
