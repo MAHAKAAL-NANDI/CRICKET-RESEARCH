@@ -85,7 +85,7 @@ permissions:
 concurrency:
   # Keep slot 1 and slot 2 independent; newer research for the same slot
   # supersedes stale work rather than waiting behind a long collector run.
-  group: nandi-cricket-research-only-${{ inputs.slot || '1' }}
+  group: nandi-cricket-research-only-v3-${{ inputs.slot || '1' }}
   cancel-in-progress: true
 
 jobs:
