@@ -4,10 +4,13 @@ on:
   pull_request:
     paths:
       - "scripts/source_hub.py"
+      - "scripts/run_source_adapters.py"
+      - ".github/workflows/research-only.yml"
       - "scripts/build_report.py"
       - "scripts/verify_official_board_xi.py"
       - "scripts/render_template_image.py"
       - "tests/test_source_hub.py"
+      - "tests/test_report_player_history_merge.py"
       - "tests/test_report_player_history_merge.py"
       - ".github/workflows/source-hub-tests.yml"
   push:
