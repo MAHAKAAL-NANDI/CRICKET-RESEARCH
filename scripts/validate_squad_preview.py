@@ -175,21 +175,27 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     forms = data.get("team_last_5") or {}
     same = data.get("same_ground_last_5") or {}
     same_by_team = same.get("by_team") or {}
-    if same.get("verified") is not True:
-        raise SystemExit("Squad preview blocked: per-team same-ground history is not verified.")
+    if (same.get("verified") is not True or same.get("coverage_complete") is not True
+            or not valid_https(same.get("coverage_source_url"))):
+        raise SystemExit("Squad preview blocked: per-team same-ground history lacks an exhaustive source audit.")
+    coverage_by_team = same.get("coverage_by_team") or {}
     for team in expected:
         same_matches = same_by_team.get(team) or []
-        require_records(same_matches, 5, f"{team} same-ground matches", ("date", "teams", "score", "result", "venue", "source", "format", "opponent"))
-        same_keys = [venue_key(row) for row in same_matches[:5]]
-        if any(key is None for key in same_keys) or len(set(same_keys)) != 5 or any(str(r["date"]) >= target_date for r in same_matches[:5]):
-            raise SystemExit(f"Squad preview blocked: {team} needs five unique pre-match same-ground scorecards.")
+        expected_count = coverage_by_team.get(team)
+        if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
+                or expected_count < 1 or expected_count > 5 or len(same_matches) != expected_count):
+            raise SystemExit(f"Squad preview blocked: {team} same-ground coverage count does not reconcile with the audited venue index.")
+        require_records(same_matches, expected_count, f"{team} same-ground matches", ("date", "teams", "score", "result", "venue", "source", "format", "opponent"))
+        same_keys = [venue_key(row) for row in same_matches]
+        if any(key is None for key in same_keys) or len(set(same_keys)) != expected_count or any(str(r["date"]) >= target_date for r in same_matches):
+            raise SystemExit(f"Squad preview blocked: {team} needs {expected_count} unique pre-match same-ground scorecards.")
         if any(canonical_ground(row["venue"]) != venue_name
                or str(row["format"]).upper() not in format_aliases
                or str(row.get("gender") or "").casefold() != "male"
                or norm(str(row.get("team") or "")) != norm(team)
                or any(tag in str(row.get("result") or "").casefold()
                       for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned"))
-               for row in same_matches[:5]):
+               for row in same_matches):
             raise SystemExit(f"Squad preview blocked: {team} same-ground sample has the wrong team, ground, or format.")
     for team in expected:
         rows = forms.get(team) or []
