@@ -53,6 +53,13 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertNotIn("fancode", providers)
         self.assertNotIn("openrouter", providers)
 
+    def test_google_discovery_runs_after_primary_source_adapters(self):
+        import run_source_adapters
+        priorities = run_source_adapters.PROVIDER_PRIORITY
+        self.assertGreater(priorities["google_discovered"], priorities["espncricinfo"])
+        self.assertGreater(priorities["google_discovered"], priorities["fenstats"])
+        self.assertGreater(priorities["google_discovered"], priorities["official_league_sources"])
+
     def test_central_adapter_runner_continues_after_provider_failure(self):
         import subprocess
         import run_source_adapters
