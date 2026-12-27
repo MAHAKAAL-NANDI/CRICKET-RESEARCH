@@ -104,7 +104,7 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
             "The Gabba, Brisbane, Australia", "2026-12-27", searcher,
             ["Brisbane Heat", "Adelaide Strikers"],
         )
-        self.assertIn('"The Gabba" "full scorecard" T20', queries[0])
+        self.assertIn('"The Gabba, Brisbane, Australia" "full scorecard" T20', queries[0])
         self.assertEqual(len(found), 60)
 
     def test_validated_google_scorecards_fill_h2h_and_both_team_form_panels(self):
