@@ -20,6 +20,7 @@ class _TextExtractor(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
+        self.title_parts = []
         self.in_title = False
         self.skip_tag = None
 
@@ -43,6 +44,8 @@ class _TextExtractor(HTMLParser):
         text = " ".join(str(data).split())
         if text:
             self.parts.append(text)
+            if self.in_title:
+                self.title_parts.append(text)
 
 
 class _NextDataExtractor(HTMLParser):
@@ -76,6 +79,12 @@ def _page_text(html: str):
     parser = _TextExtractor()
     parser.feed(html)
     return " ".join(parser.parts)
+
+
+def _visible_html_title(html: str):
+    parser = _TextExtractor()
+    parser.feed(html)
+    return " ".join(parser.title_parts).strip()
 
 
 def _next_data(html: str):
@@ -252,7 +261,7 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
             expected_total = f'{inn["total_runs"]}/{inn["wickets"]}'
             if expected_total not in visible:
                 raise ValueError(f"visible HTML is missing innings total {expected_total}")
-        if not page_title:
+        if not visible.strip():
             raise ValueError("visible HTML text is empty")
 
         return scorecard
