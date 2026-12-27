@@ -79,6 +79,21 @@ class ESPNcricinfoParserTests(unittest.TestCase):
         self.assertEqual(result["validation_status"], "rejected")
         self.assertIn("visible HTML", result["validation_reason"])
 
+    def test_missing_structured_or_visible_title_is_rejected_and_never_cached(self):
+        html = read_fixture("india-pakistan-asia-cup-2025.html")
+        cases = (
+            html.replace("\\\"title\\\":\\\"6th Match, Group A\\\"", "\\\"title\\\":\\\"\\\""),
+            html.replace("<title>IND vs PAK Cricket Scorecard, 6th Match, Group A at Dubai, September 14, 2025</title>", ""),
+        )
+        for damaged in cases:
+            result = validate_espncricinfo_html(damaged, STANDARD_URL)
+            self.assertEqual(result["validation_status"], "rejected", result)
+            self.assertIn("title", result["validation_reason"].lower())
+            with tempfile.TemporaryDirectory() as directory:
+                cache = ScorecardCache(Path(directory) / "scorecards.sqlite")
+                self.assertIsNone(cache_finalized_scorecard(cache, damaged, STANDARD_URL))
+                self.assertIsNone(cache.get(STANDARD_URL))
+
     def test_missing_or_malformed_next_data_fails_closed(self):
         for html in ("<html><title>scorecard</title></html>",
                      '<script id="__NEXT_DATA__" type="application/json">{broken}</script>'):
