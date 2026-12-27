@@ -102,7 +102,7 @@ def _google_search_html(query: str) -> str:
 
 def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
                            team_names=()) -> list[str]:
-    """Discover candidate URLs for H2H, team form, then venue gaps.
+    """Discover exact-venue scorecards first, then H2H and team-form candidates.
 
     Google output is only a URL hint. Every candidate is fetched and validated
     before it can contribute statistics to any report panel.
@@ -110,7 +110,13 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
     searcher = searcher or _google_search_html
     year = str(target_date or "")[:4]
     teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
-    queries = []
+    # Fill the report's most constrained gap first: exact-ground scorecards.
+    # Team/H2H queries follow only after venue discovery has had priority.
+    queries = [
+        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
+        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
+        f'site:espncricinfo.com "{venue}" "T20" "innings" "result"',
+    ]
     for team in teams[:2]:
         queries.extend([
             f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
@@ -120,10 +126,6 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
         queries.append(
             f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20'
         )
-    queries.extend([
-        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
-    ])
     found, seen = [], set()
     for query in queries:
         body = searcher(query)
@@ -140,7 +142,7 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
             if url and url not in seen:
                 seen.add(url)
                 found.append(url)
-                if len(found) >= 20:
+                if len(found) >= 60:
                     return found
     return found
 
