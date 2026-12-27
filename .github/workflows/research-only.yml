@@ -17,9 +17,15 @@ on:
         required: false
         type: boolean
         default: true
+      resume_google_gap_fill:
+        description: "Resume the saved independent Google searches without repeating initial source collection"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   # Keep slot 1 and slot 2 independent; newer research for the same slot
@@ -29,6 +35,8 @@ concurrency:
 
 jobs:
   research:
+    outputs:
+      google_it_continuation: ${{ steps.gapfill.outputs.continuation }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -61,58 +69,72 @@ jobs:
       - name: Load exact active fixture
         run: python scripts/load_fixture_json.py
       - name: Load published squads independently
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: |
           if ! python scripts/fetch_match_squads.py; then
             echo "::warning::Published squad collector failed; other independent sections continue."
           fi
       - name: Collect H2H records from Cricsheet
+        if: inputs.resume_google_gap_fill != true
 
         continue-on-error: true
         run: python scripts/fetch_h2h_cricsheet.py
       - name: Collect team form records from Cricsheet
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_team_last_5_cricsheet.py
       - name: Collect shared match panels from OpenCricket
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_DETAILS: "20"
         run: python scripts/fetch_opencricket_research.py
       - name: Collect exact-ground scorecards from Fenstats
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_fenstats_venue.py
       - name: Collect full published-squad player histories from Cricsheet
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         env:
           FORCE_REFRESH: "true"
           FORCE_HISTORY_REFRESH: "1"
         run: python scripts/fetch_cricsheet_histories.py
       - name: Collect player histories from Cricbuzz
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Collect player histories from ESPNcricinfo scorecards
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_espn_player_histories.py
       - name: Collect player histories from ESPNcricinfo Statsguru
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_espncricinfo_statsguru_direct.py
       - name: Collect player histories from Cricket Australia
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_cricket_australia_histories.py
       - name: Collect player histories from OpenCricket
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         env:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_PLAYERS: "5"
         run: python scripts/fetch_opencricket_profiles.py
       - name: Collect player histories from PCB Top End archive
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_pcb_top_end_histories.py
       - name: Collect player histories from Pavilion T20 Max archive
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         run: python scripts/fetch_pavilion_t20_max_histories.py
       - name: Collect player histories from BigBallsData
+        if: inputs.resume_google_gap_fill != true
         continue-on-error: true
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
@@ -120,14 +142,33 @@ jobs:
           FORCE_HISTORY_REFRESH: "true"
         run: python scripts/fetch_bigballsdata_histories.py
       - name: Continue independent Google gap-fill until all sections are complete
-        timeout-minutes: 350
-        run: python scripts/google_it_gap_fill.py
+        id: gapfill
+        env:
+          GOOGLE_IT_MAX_RUNTIME_SECONDS: "18000"
+        run: |
+          set +e
+          python scripts/google_it_gap_fill.py
+          code=$?
+          if [ "$code" -eq 75 ]; then
+            echo "continuation=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "continuation=false" >> "$GITHUB_OUTPUT"
+          exit "$code"
+      - name: Dispatch continuation without repeating initial source collection
+        if: steps.gapfill.outputs.continuation == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run research-only.yml --ref "$GITHUB_REF_NAME" \
+            -f slot="$MATCH_SLOT" -f force_refresh=false -f resume_google_gap_fill=true
       - name: Calculate and require venue sample metrics before report validation
         run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements
         run: |
           python scripts/enforce_t20_histories.py --mark
       - name: Validate all-section published-squad research completeness
+        if: steps.gapfill.outputs.continuation != 'true'
         id: complete
         continue-on-error: true
         run: python scripts/validate_squad_preview.py
@@ -143,12 +184,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Enforce mandatory all-sections gate
-        if: steps.complete.outcome != 'success'
+        if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome != 'success'
         run: |
           echo "::error::GOOGLE IT handoff blocked: one or more required sections are incomplete or failed verification."
           exit 1
       - name: Persist complete verified package on the feature branch for setup 2
-        if: steps.complete.outcome == 'success'
+        if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
         env:
           PERSIST_BRANCH: ${{ github.ref_name }}
         run: python scripts/persist_research_data.py
@@ -159,11 +200,12 @@ jobs:
           echo "- Responsibility: fixture validation, independent research and complete-data verification only." >> "$GITHUB_STEP_SUMMARY"
           echo "- Telegram/report delivery: owned by the second setup; not part of GOOGLE IT." >> "$GITHUB_STEP_SUMMARY"
           echo "- Handoff: permitted only after the all-sections gate passes." >> "$GITHUB_STEP_SUMMARY"
-          echo "- All-sections gate: ${{ steps.complete.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Google continuation: ${{ steps.gapfill.outputs.continuation || 'false' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- All-sections gate: ${{ steps.complete.outcome || 'deferred to continuation' }}" >> "$GITHUB_STEP_SUMMARY"
   # This is a handoff to setup 2. GOOGLE IT itself does not render or send Telegram.
   deliver:
     needs: research
-    if: needs.research.result == 'success'
+    if: needs.research.result == 'success' && needs.research.outputs.google_it_continuation != 'true'
     strategy:
       fail-fast: false
       matrix:
