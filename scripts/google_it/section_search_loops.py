@@ -41,7 +41,7 @@ def _fetch(url: str) -> str:
 
 def _extract_urls(body: str) -> list[str]:
     found = []
-    for href in re.findall(r'href=["\\']([^"\\']+)["\\']', body, re.I):
+    for href in re.findall(r"""href=["']([^"']+)["']""", body, re.I):
         parsed = urllib.parse.urlsplit(urllib.parse.urljoin("https://www.google.com", href))
         if parsed.hostname in {"google.com", "www.google.com"} and parsed.path == "/url":
             args = urllib.parse.parse_qs(parsed.query)
