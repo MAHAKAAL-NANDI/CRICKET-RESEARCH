@@ -27,7 +27,7 @@ def cricbuzz_two_column_html():
         "<html><head><title>Brisbane Heat vs Adelaide Strikers, 15th Match, Big Bash League 2026-27 - Squads</title></head><body>",
         "<div><span>Series:</span> Big Bash League 2026-27</div>",
         "<div><span>Venue:</span> The Gabba, Brisbane</div>",
-        '<img alt="brisbane-heat"><img alt="adelaide-strikers">',
+        '<img alt="brisbane-heat"><img alt="brisbane-heat"><img alt="adelaide-strikers"><img alt="adelaide-strikers">',
         "<h1>BRH</h1><h1>ADS</h1><h1>Squad</h1><div class='w-full flex'>",
         "<div class='w-1/2'>",
     ]
