@@ -11,12 +11,13 @@ except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 from fixture_time import parse_fixture_kickoff
-from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
+try:
+    from research_data_utils import is_completed_match_before_target, is_completed_team_form_before_target
+except ModuleNotFoundError:
+    from scripts.research_data_utils import is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
-HUB_PATH=ROOT/"output"/"source_hub.json"
-HUB=json.loads(HUB_PATH.read_text(encoding="utf-8")) if HUB_PATH.is_file() else None
 def shared_rows(record_type="match", sections=None, player=None):
     # Alert rendering consumes only canonical records already checked by the
     # strict readiness validator. Unvalidated source-hub rows must not replace
