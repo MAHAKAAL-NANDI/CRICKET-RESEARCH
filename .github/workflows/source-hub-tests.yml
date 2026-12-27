@@ -7,6 +7,8 @@ on:
       - "scripts/build_report.py"
       - "scripts/verify_official_board_xi.py"
       - "scripts/render_template_image.py"
+      - "scripts/report_player_selection.py"
+      - "tests/test_report_player_selection.py"
       - "tests/test_source_hub.py"
       - "scripts/fetch_espncricinfo_statsguru_direct.py"
       - "tests/test_google_player_history_discovery.py"
