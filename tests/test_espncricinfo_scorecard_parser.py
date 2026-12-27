@@ -48,7 +48,7 @@ class ESPNcricinfoParserTests(unittest.TestCase):
         parsed = parse_espncricinfo_scorecard(html, DLS_URL)
         self.assertNotIn("parser_error", parsed)
         self.assertTrue(parsed["dls_applied"])
-        self.assertTrue(parsed["dls_target_note"])
+        self.assertEqual(parsed["dls_target_note"], "Revised DLS Target - 78 runs in 8 overs")
         for innings in parsed["innings"]:
             self.assertTrue(all(row["runs"] >= 0 for row in innings["batters"]))
             self.assertFalse(any(row["status"].upper() == "DNB" for row in innings["batters"]))
@@ -83,6 +83,29 @@ class ESPNcricinfoParserTests(unittest.TestCase):
             result = validate_espncricinfo_html(html, STANDARD_URL)
             self.assertEqual(result["validation_status"], "rejected")
             self.assertIn("parser_error", result["validation_reason"])
+
+    def test_byes_and_legbyes_are_not_charged_to_bowler(self):
+        from scripts.scorecard_validation import validate_scorecard
+        match = {
+            "match_id": "extras:1", "format": "T20", "gender": "male",
+            "result": "Side A won by 1 run",
+            "innings": [
+                {
+                    "total_runs": 100, "batters": [{"name": "Batter", "runs": 90}],
+                    "extras": {"byes": 3, "legbyes": 2, "wides": 3, "no_balls": 2, "penalty": 0},
+                    "legal_balls": 6,
+                    "bowlers": [{"name": "Bowler", "overs": "1.0", "runs_conceded": 95}],
+                },
+                {
+                    "total_runs": 99, "batters": [{"name": "Batter", "runs": 89}],
+                    "extras": {"byes": 3, "legbyes": 2, "wides": 3, "no_balls": 2, "penalty": 0},
+                    "legal_balls": 6,
+                    "bowlers": [{"name": "Bowler", "overs": "1.0", "runs_conceded": 94}],
+                },
+            ],
+        }
+        result = validate_scorecard(match, STANDARD_URL)
+        self.assertEqual(result["validation_status"], "verified", result)
 
     def test_retired_hurt_zero_ball_row_is_kept_and_absent_hurt_is_skipped(self):
         innings = _extract_innings([{
