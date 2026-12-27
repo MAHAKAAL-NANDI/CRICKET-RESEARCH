@@ -18,10 +18,16 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+# Direct execution (`python scripts/google_data_room_bridge.py`) puts the
+# scripts directory, not the repository root, on sys.path. Ensure package
+# imports resolve identically in Actions and local module execution.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in __import__('sys').path:
+    __import__('sys').path.insert(0, str(ROOT))
+
 from scripts.scorecard_validation import ScorecardCache, canonicalize_url
 from scripts.venue_scorecard_collector import collect_from_discovered_urls
 
-ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_PATH = Path(os.environ.get("CRICKET_FIXTURE_PATH", ROOT / "data/fixture.json"))
 RESEARCH_PATH = Path(os.environ.get("CRICKET_RESEARCH_PATH", ROOT / "data/research.json"))
 CACHE_PATH = Path(os.environ.get("CRICKET_SCORECARD_CACHE_PATH", ROOT / "data/scorecard-cache.sqlite"))
