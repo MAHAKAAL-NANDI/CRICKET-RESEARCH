@@ -82,7 +82,7 @@ class ESPNcricinfoParserTests(unittest.TestCase):
     def test_missing_structured_or_visible_title_is_rejected_and_never_cached(self):
         html = read_fixture("india-pakistan-asia-cup-2025.html")
         cases = (
-            html.replace("\\\"title\\\":\\\"6th Match, Group A\\\"", "\\\"title\\\":\\\"\\\""),
+            html.replace('"title":"6th Match, Group A"', '"title":""'),
             html.replace("<title>IND vs PAK Cricket Scorecard, 6th Match, Group A at Dubai, September 14, 2025</title>", ""),
         )
         for damaged in cases:
