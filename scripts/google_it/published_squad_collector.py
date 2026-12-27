@@ -201,6 +201,63 @@ def collect_published_squads(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
             "retrieved_candidate_count": len(candidates),
             "errors": errors, "checked_at": datetime.now(timezone.utc).isoformat(),
         }
+    # Feed discovered roster names into the isolated research team's player
+    # collection input. Candidate rosters stay explicitly unverified; this is
+    # a discovery bridge, not a verification shortcut. Preserve any prior
+    # player history/metadata while adding missing roster names.
+    research_teams = research.get("teams")
+    if not isinstance(research_teams, list):
+        research_teams = []
+    for team_name in teams:
+        squad = report.get(team_name) or {}
+        roster = squad.get("players") or []
+        team_record = next(
+            (item for item in research_teams
+             if isinstance(item, dict)
+             and str(item.get("name") or item.get("team") or "").strip().casefold()
+                 == team_name.casefold()),
+            None,
+        )
+        if team_record is None:
+            team_record = {"name": team_name, "players": []}
+            research_teams.append(team_record)
+        prior_players = team_record.get("players")
+        if not isinstance(prior_players, list):
+            prior_players = []
+        by_name = {
+            " ".join(str(item.get("name") or "").casefold().split()): item
+            for item in prior_players if isinstance(item, dict) and item.get("name")
+        }
+        for roster_player in roster:
+            player_name = str(
+                roster_player.get("name") if isinstance(roster_player, dict)
+                else roster_player or ""
+            ).strip()
+            if not player_name:
+                continue
+            key = " ".join(player_name.casefold().split())
+            if key not in by_name:
+                player_record = {
+                    "name": player_name,
+                    "history_required_records": 10,
+                    "history_status": "incomplete_searching",
+                    "published_squad_source_url": squad.get("source_url") or "",
+                    "published_squad_verified": squad.get("verified") is True,
+                }
+                prior_players.append(player_record)
+                by_name[key] = player_record
+            else:
+                existing_player = by_name[key]
+                existing_player.setdefault("history_required_records", 10)
+                existing_player["published_squad_source_url"] = (
+                    existing_player.get("published_squad_source_url")
+                    or squad.get("source_url") or ""
+                )
+                existing_player["published_squad_verified"] = (
+                    squad.get("verified") is True
+                )
+        team_record["players"] = prior_players
+    research["teams"] = research_teams
     research["published_squads"] = report
     research["google_it_squad_evidence"] = evidence
     research["google_it_published_squad_status"] = (
