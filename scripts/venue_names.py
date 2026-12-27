@@ -8,6 +8,7 @@ ALIASES = {
     "scg": "sydney cricket ground",
     "sydney cricket ground sydney": "sydney cricket ground",
     "sydney cricket ground sydney australia": "sydney cricket ground",
+    "eden park outer oval": "kennards hire community oval",
 }
 
 
