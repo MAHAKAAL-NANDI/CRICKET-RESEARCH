@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Strict exact-ground last-ten collector over individually validated scorecards."""
+from __future__ import annotations
+
+import re
+from datetime import date
+
+from scripts.scorecard_validation import canonicalize_url
+from scripts.validate_research_ready import derive_ground_stats
+
+QUALIFYING_FORMATS = {"T20", "T20I", "IT20"}
+
+
+def _canonical_https(value):
+    try:
+        return canonicalize_url(value)
+    except (TypeError, ValueError):
+        return ""
+
+
+def _to_venue_row(record):
+    innings = record.get("innings")
+    if not isinstance(innings, list) or len(innings) != 2:
+        return None
+    teams, scores = [], []
+    for inning in innings:
+        if not isinstance(inning, dict):
+            return None
+        team = str(inning.get("team") or "").strip()
+        runs, wickets = inning.get("total_runs"), inning.get("wickets")
+        if not team or isinstance(runs, bool) or not isinstance(runs, int):
+            return None
+        if isinstance(wickets, bool) or not isinstance(wickets, int):
+            return None
+        teams.append(team)
+        scores.append(f"{runs}/{wickets}")
+    if len(set(teams)) != 2:
+        return None
+    return {
+        "date": record["match_date"], "teams": " vs ".join(teams),
+        "score": " vs ".join(scores), "result": record["match_result"],
+        "venue_id": record["venue_id"], "venue_slug": record["venue_slug"],
+        "venue": record["venue_name"], "format": record["match_format"],
+        "gender": record["match_gender"], "source": record["source"],
+        "source_url": record["source_url"], "match_id": record["match_id"],
+        "validation_status": record["validation_status"],
+    }
+
+
+def collect_last_ten(records, *, venue_id, venue_slug, target_date,
+                     google_discovered_source_urls):
+    """Apply every exclusion before slicing; never backfill excluded records."""
+    if not venue_id or not venue_slug:
+        return {"status": "invalid_venue_identity", "records": [], "ground_stats": None}
+    try:
+        cutoff = date.fromisoformat(str(target_date)[:10])
+    except (TypeError, ValueError):
+        return {"status": "invalid_target_date", "records": [], "ground_stats": None}
+
+    discovered = {_canonical_https(url) for url in google_discovered_source_urls or []}
+    discovered.discard("")
+    if not discovered:
+        return {"status": "empty_discovery", "records": [], "ground_stats": None}
+
+    qualifying = {}
+    for record in records or []:
+        if not isinstance(record, dict) or record.get("validation_status") != "verified":
+            continue
+        if record.get("dls_applied") is True:
+            continue
+        if str(record.get("match_format") or "").upper() not in QUALIFYING_FORMATS:
+            continue
+        if str(record.get("match_gender") or "").casefold() != "male":
+            continue
+        if str(record.get("venue_id") or "") != str(venue_id):
+            continue
+        if str(record.get("venue_slug") or "") != str(venue_slug):
+            continue
+        result = str(record.get("match_result") or "").strip()
+        if not result or re.search(r"\b(no result|abandoned|cancelled)\b", result, re.I):
+            continue
+        try:
+            match_date = date.fromisoformat(str(record.get("match_date") or "")[:10])
+        except (TypeError, ValueError):
+            continue
+        if match_date >= cutoff:
+            continue
+        source_url = _canonical_https(record.get("source_url"))
+        source = _canonical_https(record.get("source"))
+        if not source_url or source != source_url or source_url not in discovered:
+            continue
+        row = _to_venue_row(record)
+        match_id = str(record.get("match_id") or "")
+        if row is not None and match_id:
+            qualifying.setdefault(match_id, row)
+
+    ordered = sorted(qualifying.values(),
+                     key=lambda row: (row["date"], row["match_id"]), reverse=True)
+    if len(ordered) < 10:
+        return {"status": "incomplete_sample", "records": ordered,
+                "ground_stats": None, "qualifying_count": len(ordered),
+                "required_count": 10}
+
+    selected = ordered[:10]
+    metrics, reason = derive_ground_stats(selected)
+    if metrics is None:
+        return {"status": "invalid_ground_metrics", "records": selected,
+                "ground_stats": None, "reason": reason,
+                "qualifying_count": len(ordered)}
+    return {"status": "verified", "records": selected,
+            "ground_stats": metrics, "qualifying_count": len(ordered),
+            "required_count": 10, "venue_id": str(venue_id),
+            "venue_slug": str(venue_slug)}
