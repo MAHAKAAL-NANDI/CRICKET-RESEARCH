@@ -45,6 +45,11 @@ on:
         required: false
         type: boolean
         default: false
+      handoff_package:
+        description: "Consume the complete GOOGLE IT package without rerunning first-stage research"
+        required: false
+        type: boolean
+        default: false
       dry_run:
         description: "Run final readiness, render and delivery guards without contacting Telegram or recording a receipt"
         required: false
