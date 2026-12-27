@@ -259,6 +259,7 @@ jobs:
           PY
       - name: Collect from the central provider adapter registry
         if: steps.refresh.outputs.refresh == 'true'
+        timeout-minutes: 16
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
