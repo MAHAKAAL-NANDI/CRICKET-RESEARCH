@@ -5,6 +5,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from fixture_time import parse_fixture_kickoff
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
@@ -26,22 +27,6 @@ ROLE_ORDER = ("Batsman", "All rounder", "Bowler", "Unverified")
 def clean(x):
     return "" if x is None else x
 
-
-def parse_fixture_kickoff(match):
-    """Parse fixture local time without truncating AM/PM or timezone labels."""
-    date_text = str(match.get("date") or "").strip()
-    time_text = str(match.get("time") or "00:00").strip().upper()
-    tz = ZoneInfo("Asia/Kolkata")
-    if time_text.endswith(" UTC"):
-        time_text = time_text[:-4].strip()
-        tz = timezone.utc
-    elif time_text.endswith(" IST"):
-        time_text = time_text[:-4].strip()
-    if time_text.endswith((" AM", " PM")):
-        parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %I:%M %p")
-    else:
-        parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %H:%M")
-    return parsed.replace(tzinfo=tz)
 
 def role_group(role, verified=True):
     if verified is False:
