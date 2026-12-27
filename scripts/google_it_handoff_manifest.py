@@ -35,7 +35,7 @@ def fixture_identity(data: dict) -> dict:
     identity = {field: str(match.get(field) or "").strip() for field in FIXTURE_FIELDS}
     if not identity["team_1"] or not identity["team_2"] or identity["team_1"].casefold() == identity["team_2"].casefold():
         raise ValueError("target fixture must contain two distinct team names")
-    for field in ("date", "venue", "format"):
+    for field in ("competition", "date", "time", "venue", "format"):
         if not identity[field]:
             raise ValueError(f"target fixture is missing {field}")
     return identity
