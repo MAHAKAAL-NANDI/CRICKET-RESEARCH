@@ -278,6 +278,11 @@ def ground():
             cell(xx,yy+14,half,13,f"{record.get('score','')} • {record.get('result','')}",bg,7,False,INK,"left")
 # Player table panels at right side
 RX,RW=20,1112
+def select_report_players(team_players, partial_squad_report):
+    """Keep every published squad member pre-XI; narrow only after confirmed XI."""
+    return list(team_players or []) if partial_squad_report else list(team_players or [])[:11]
+
+
 def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
     yy=y+42; namew=250; typew=150; colw=(RW-8-namew-typew)/10
@@ -286,7 +291,7 @@ def players(team,x,y,h,headcolor):
     for j in range(10):
         cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),NAVY,15,True,WHITE)
     yy+=28
-    selected=team["players"] if partial_squad_report else team["players"][:11]
+    selected=select_report_players(team["players"], partial_squad_report)
     categories=("Batsman","All rounder","Bowler")
     def normalize_role(role, verified=True):
         if verified is False:
