@@ -12,6 +12,11 @@ ALIASES = {
     "subrata roy sahara stadium": "maharashtra cricket association stadium",
     "maharashtra cricket association stadium gahunje": "maharashtra cricket association stadium",
     "mca international stadium": "maharashtra cricket association stadium",
+    # The Gabba is also listed in scorecard archives as Brisbane Cricket Ground.
+    # These are the same exact venue; normalize both names before venue filtering.
+    "the gabba": "brisbane cricket ground",
+    "gabba": "brisbane cricket ground",
+    "brisbane cricket ground": "brisbane cricket ground",
 }
 
 
