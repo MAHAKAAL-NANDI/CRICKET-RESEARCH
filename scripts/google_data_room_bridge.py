@@ -265,6 +265,11 @@ def _verified_primary_venue_rows(existing_rows, target):
             continue
         date_text = str(row.get("date") or "")
         source = str(row.get("source_url") or row.get("source") or "")
+        source_host = (urlsplit(source).hostname or "").casefold()
+        # ESPN full-scorecard rows discovered by Google must be revalidated
+        # against google_scorecard_records, not admitted as primary evidence.
+        if source_host == ESPN_ROOT or source_host.endswith("." + ESPN_ROOT):
+            continue
         if (not date_text or not target_date or date_text >= target_date
                 or not source.startswith("https://")
                 or not row.get("match_id")
