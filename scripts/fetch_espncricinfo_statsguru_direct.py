@@ -277,7 +277,7 @@ def load_player(player, before_date=None):
                 )
             if google_pid:
                 pid = google_pid
-        except RuntimeError as exc:
+        except Exception as exc:
             if "conflict" in str(exc).casefold():
                 raise
             print("Google player identity discovery did not resolve " + str(name) + "; continuing with independently sourced ID: " + str(exc), file=sys.stderr)
