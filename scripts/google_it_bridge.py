@@ -140,6 +140,7 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
         ])
     query_sets = {
         "venue": venue_queries,
+        "ground_metrics": venue_queries,
         "h2h": h2h_queries,
         "team_form": form_queries,
         "same_ground": same_ground_queries,
