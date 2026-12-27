@@ -140,7 +140,10 @@ def main():
         "fixture_key": key, "checked_at": checked,
         "teams": {team: [str(n).strip() for n in squads[team] if str(n).strip()] for team in expected},
         "verification": {
-            team: (verified_sources.get(team) or {}).get("verification", {"status": "fixture_supplied_source"})
+            team: (verified_sources.get(team) or {}).get("verification", {
+                "status": (verified_sources.get(team) or {}).get("status", "fixture_supplied_source"),
+                "source_url": (verified_sources.get(team) or {}).get("source_url")
+            })
             for team in expected
         }
     }
