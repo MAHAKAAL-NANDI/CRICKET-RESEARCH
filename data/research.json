@@ -281,10 +281,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Abhishek Sharma",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -539,10 +540,11 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -785,10 +787,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Tilak Varma",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -945,11 +948,12 @@
           "history_target_records": 10,
           "history_verified_records": 6,
           "cricsheet_canonical_name": "SS Iyer",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -1125,11 +1129,12 @@
           "history_target_records": 10,
           "history_verified_records": 6,
           "cricsheet_canonical_name": "AR Patel",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -1396,10 +1401,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Shahbaz Ahmed",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -1616,11 +1622,12 @@
           "history_target_records": 10,
           "history_verified_records": 8,
           "cricsheet_canonical_name": "Naman Dhir",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -1895,10 +1902,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "S Dube",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2033,11 +2041,12 @@
           "history_target_records": 10,
           "history_verified_records": 5,
           "cricsheet_canonical_name": "Ishan Kishan",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -2284,10 +2293,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "P Simran Singh",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -2546,10 +2556,11 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -2697,11 +2708,12 @@
           "history_target_records": 10,
           "history_verified_records": 5,
           "cricsheet_canonical_name": "Arshdeep Singh",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -2968,10 +2980,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Prince Yadav",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -3056,17 +3069,41 @@
                 "https://m.cricbuzz.com/profiles/10808/mohammed-siraj/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/10808/mohammed-siraj/all-matches/bowling"
               ]
+            },
+            {
+              "date": "2026-05-21",
+              "opponent": "Chennai Super Kings",
+              "competition": "Indian Premier League",
+              "venue": "Narendra Modi Stadium, Ahmedabad",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://cricsheet.org/downloads/ipl_json.zip",
+              "match_id": "1529309",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "overs": "3.0",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 3,
+                "economy": 8.67
+              },
+              "sources": [
+                "https://cricsheet.org/downloads/ipl_json.zip"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 3,
+          "history_verified_records": 4,
           "cricsheet_canonical_name": "Mohammed Siraj",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -3081,17 +3118,18 @@
           "history_target_records": 10,
           "history_verified_records": 0,
           "cricsheet_canonical_name": "Gurnoor Brar",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "no_verified_records_in_checked_sources",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         }
       ],
       "squad_source": "https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced",
-      "squad_checked_at": "2026-12-27T12:08:07.116859+00:00"
+      "squad_checked_at": "2026-12-27T12:28:38.038265+00:00"
     },
     {
       "name": "Sri Lanka",
@@ -3179,11 +3217,12 @@
           "history_target_records": 10,
           "history_verified_records": 3,
           "cricsheet_canonical_name": "BKG Mendis",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -3295,11 +3334,12 @@
           "history_target_records": 10,
           "history_verified_records": 4,
           "cricsheet_canonical_name": "P Nissanka",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -3506,11 +3546,12 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 8,
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -3762,10 +3803,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Sineth Jayawardena",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -3832,11 +3874,12 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 2,
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -4003,11 +4046,12 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 6,
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -4079,11 +4123,12 @@
           "history_target_records": 10,
           "history_verified_records": 2,
           "cricsheet_canonical_name": "MD Shanaka",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -4147,11 +4192,12 @@
           "history_target_records": 10,
           "history_verified_records": 2,
           "cricsheet_canonical_name": "J Liyanage",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -4414,10 +4460,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "V Viyaskanth",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -4600,13 +4647,12 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 6,
-          "history_status": "complete_career_under_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
-            "ICC official player profile",
-            "Cricbuzz complete T20 career summary"
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "8 verified cross-format scorecards found; no records were padded.",
           "history_career_coverage": {
@@ -4794,83 +4840,76 @@
               ]
             },
             {
-              "date": "2026-06-14",
-              "opponent": "WI",
-              "competition": "Sri Lanka tour of West Indies 2026",
-              "venue": "Kingston, Jamaica",
-              "format": "T20I",
+              "date": "2026-09-03",
+              "opponent": "St Kitts and Nevis Patriots",
+              "competition": "Caribbean Premier League",
+              "venue": "Warner Park, St Kitts",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1534203",
               "batting": {
-                "runs": 4,
-                "balls": 4,
-                "fours": 1,
+                "runs": 2,
+                "balls": 3,
+                "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100
+                "dismissal": "caught"
               },
               "bowling": {
+                "overs": "4.0",
+                "maidens": 0,
+                "runs": 48,
                 "wickets": 1,
-                "runs": 26,
-                "overs": "4",
-                "maidens": 1,
-                "economy": 6.5
+                "economy": 12.0
               },
-              "gender": "male",
-              "source": "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
-              "match_id": "cricbuzz-profile:18504:2026-06-14:WI:T20I",
               "sources": [
-                "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
-                "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/bowling"
+                "https://cricsheet.org/downloads/all_json.zip"
               ]
             },
             {
-              "date": "2026-06-13",
-              "opponent": "WI",
-              "competition": "Sri Lanka tour of West Indies 2026",
-              "venue": "Kingston, Jamaica",
-              "format": "T20I",
+              "date": "2026-08-26",
+              "opponent": "Trinbago Knight Riders",
+              "competition": "Caribbean Premier League",
+              "venue": "Queen's Park Oval, Port of Spain, Trinidad",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1534195",
               "batting": {
                 "status": "did_not_bat"
               },
               "bowling": {
-                "wickets": 1,
-                "runs": 34,
-                "overs": "4",
+                "overs": "4.0",
                 "maidens": 0,
-                "economy": 8.5
+                "runs": 49,
+                "wickets": 0,
+                "economy": 12.25
               },
-              "gender": "male",
-              "source": "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
-              "match_id": "cricbuzz-profile:18504:2026-06-13:WI:T20I",
               "sources": [
-                "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
-                "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/bowling"
+                "https://cricsheet.org/downloads/all_json.zip"
               ]
             },
             {
-              "date": "2026-06-11",
-              "opponent": "WI",
-              "competition": "Sri Lanka tour of West Indies 2026",
-              "venue": "Kingston, Jamaica",
-              "format": "T20I",
+              "date": "2026-08-21",
+              "opponent": "Jamaica Kingsmen",
+              "competition": "Caribbean Premier League",
+              "venue": "Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://cricsheet.org/downloads/all_json.zip",
+              "match_id": "1534191",
               "batting": {
-                "runs": 1,
-                "balls": 5,
-                "fours": 0,
-                "sixes": 0,
-                "strike_rate": 20
+                "status": "did_not_bat"
               },
               "bowling": {
-                "wickets": 0,
-                "runs": 20,
-                "overs": "4",
+                "overs": "4.0",
                 "maidens": 0,
-                "economy": 5
+                "runs": 31,
+                "wickets": 1,
+                "economy": 7.75
               },
-              "gender": "male",
-              "source": "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
-              "match_id": "cricbuzz-profile:18504:2026-06-11:WI:T20I",
               "sources": [
-                "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
-                "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/bowling"
+                "https://cricsheet.org/downloads/all_json.zip"
               ]
             }
           ],
@@ -4878,11 +4917,12 @@
           "history_target_records": 10,
           "history_verified_records": 9,
           "cricsheet_canonical_name": "M Theekshana",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -5072,11 +5112,12 @@
           "history_target_records": 10,
           "history_verified_records": 7,
           "cricsheet_canonical_name": "PVD Chameera",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -5352,10 +5393,11 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         },
@@ -5614,10 +5656,11 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "N Thushara",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ]
         },
         {
@@ -5756,17 +5799,18 @@
           "history_target_records": 10,
           "history_verified_records": 5,
           "cricsheet_canonical_name": "E Malinga",
-          "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+          "history_status": "partial_verified_history",
+          "history_checked_at": "2026-12-27T12:29:13.172707+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "Cricsheet match archives"
           ],
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         }
       ],
       "squad_source": "https://www.icc-cricket.com/news/india-announce-white-ball-squads-for-sri-lanka-series?appview=true",
-      "squad_checked_at": "2026-12-27T12:08:07.116859+00:00"
+      "squad_checked_at": "2026-12-27T12:28:38.038265+00:00"
     }
   ],
   "squad_source": {
@@ -5777,7 +5821,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-27",
-    "checked_at": "2026-12-27T12:08:07.116859+00:00",
+    "checked_at": "2026-12-27T12:28:38.038265+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "h2h_last_5": [
@@ -6076,7 +6120,7 @@
     ]
   },
   "same_ground_last_5": {
-    "verified": true,
+    "verified": false,
     "by_team": {
       "India": [
         {
@@ -6084,75 +6128,56 @@
           "teams": "India vs England",
           "score": "181/9 (20.0) vs 166/10 (19.4)",
           "result": "India won by 15 runs",
-          "team": "India",
-          "opponent": "England",
-          "source": "https://www.cricsheet.org/downloads/all_json.zip",
-          "match_id": "1439902",
-          "format": "T20I",
-          "gender": "male",
+          "format": "T20",
+          "competition": "England tour of India",
           "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricsheet.org/downloads/all_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1439902",
+          "gender": "male",
+          "team": "India",
+          "opponent": "England"
         },
         {
           "date": "2023-01-05",
           "teams": "Sri Lanka vs India",
           "score": "206/6 (20.0) vs 190/8 (20.0)",
           "result": "Sri Lanka won by 16 runs",
-          "team": "India",
-          "opponent": "Sri Lanka",
-          "source": "https://www.cricsheet.org/downloads/all_json.zip",
-          "match_id": "1348641",
-          "format": "T20I",
-          "gender": "male",
+          "format": "T20",
+          "competition": "Sri Lanka tour of India",
           "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricsheet.org/downloads/all_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1348641",
+          "gender": "male",
+          "team": "India",
+          "opponent": "Sri Lanka"
         },
         {
           "date": "2020-01-10",
           "teams": "India vs Sri Lanka",
           "score": "201/6 (20.0) vs 123/10 (15.5)",
           "result": "India won by 78 runs",
-          "team": "India",
-          "opponent": "Sri Lanka",
-          "source": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard",
-          "match_id": "1202244",
-          "format": "T20I",
-          "gender": "male",
+          "format": "T20",
+          "competition": "Sri Lanka tour of India",
           "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard"
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1202244",
+          "gender": "male",
+          "team": "India",
+          "opponent": "Sri Lanka"
         },
         {
           "date": "2016-02-09",
           "teams": "India vs Sri Lanka",
           "score": "101/10 (18.5) vs 105/5 (18.0)",
           "result": "Sri Lanka won by 5 wickets",
-          "team": "India",
-          "opponent": "Sri Lanka",
-          "source": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016",
-          "match_id": "16329",
-          "format": "T20I",
-          "gender": "male",
+          "format": "T20",
+          "competition": "Sri Lanka in India T20I Series",
           "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016"
-        },
-        {
-          "date": "2012-12-20",
-          "teams": "England vs India",
-          "score": "157/6 (20.0) vs 158/5 (17.5)",
-          "result": "India won by 5 wickets",
-          "team": "India",
-          "opponent": "England",
-          "source": "https://www.cricbuzz.com/live-cricket-scorecard/11350/ind-vs-eng-1st-t20i-england-tour-of-india-2012-13",
-          "match_id": "11350",
-          "format": "T20I",
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "963697",
           "gender": "male",
-          "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/11350/ind-vs-eng-1st-t20i-england-tour-of-india-2012-13"
+          "team": "India",
+          "opponent": "Sri Lanka"
         }
       ],
       "Sri Lanka": [
@@ -6161,49 +6186,46 @@
           "teams": "Sri Lanka vs India",
           "score": "206/6 (20.0) vs 190/8 (20.0)",
           "result": "Sri Lanka won by 16 runs",
-          "team": "Sri Lanka",
-          "opponent": "India",
-          "source": "https://www.cricsheet.org/downloads/all_json.zip",
-          "match_id": "1348641",
-          "format": "T20I",
-          "gender": "male",
+          "format": "T20",
+          "competition": "Sri Lanka tour of India",
           "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricsheet.org/downloads/all_json.zip"
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1348641",
+          "gender": "male",
+          "team": "Sri Lanka",
+          "opponent": "India"
         },
         {
           "date": "2020-01-10",
           "teams": "India vs Sri Lanka",
           "score": "201/6 (20.0) vs 123/10 (15.5)",
           "result": "India won by 78 runs",
-          "team": "Sri Lanka",
-          "opponent": "India",
-          "source": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard",
-          "match_id": "1202244",
-          "format": "T20I",
-          "gender": "male",
+          "format": "T20",
+          "competition": "Sri Lanka tour of India",
           "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard"
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "1202244",
+          "gender": "male",
+          "team": "Sri Lanka",
+          "opponent": "India"
         },
         {
           "date": "2016-02-09",
           "teams": "India vs Sri Lanka",
           "score": "101/10 (18.5) vs 105/5 (18.0)",
           "result": "Sri Lanka won by 5 wickets",
-          "team": "Sri Lanka",
-          "opponent": "India",
-          "source": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016",
-          "match_id": "16329",
-          "format": "T20I",
-          "gender": "male",
+          "format": "T20",
+          "competition": "Sri Lanka in India T20I Series",
           "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "competition": "Men's T20 Internationals",
-          "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016"
+          "source": "https://cricsheet.org/downloads/all_json.zip",
+          "match_id": "963697",
+          "gender": "male",
+          "team": "Sri Lanka",
+          "opponent": "India"
         }
       ]
     },
-    "source": "ESPNcricinfo complete men's T20I ground-results index plus individual scorecards; all available appearances per target team.",
+    "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist.",
     "coverage_complete": true,
     "coverage_source_url": "https://www.cricinfo.com/records/ground/team-match-results/ind-maharashtra-cricket-association-stadium-pune-2677/twenty20-internationals-3",
     "coverage_by_team": {
@@ -6242,7 +6264,7 @@
   },
   "research_refresh": {
     "target_match_key": "India|Sri Lanka|2026-12-27",
-    "refreshed_at": "2026-12-27T12:10:26.199355+00:00"
+    "refreshed_at": "2026-12-27T12:31:51.764413+00:00"
   },
   "selected_fixture": {
     "fixture_key": "India|Sri Lanka|2026-12-27",
@@ -6261,7 +6283,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "India|Sri Lanka|2026-12-27",
-    "checked_at": "2026-12-27T12:08:07.116859+00:00",
+    "checked_at": "2026-12-27T12:28:38.038265+00:00",
     "teams": {
       "India": [
         "Abhishek Sharma",
@@ -6319,18 +6341,18 @@
   "opencricket_profile_errors": [
     "Abhishek Sharma: HTTP 429"
   ],
-  "pcb_top_end_history_checked_at": "2026-12-27T12:10:17.488994+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-27T12:31:43.094486+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "India|Sri Lanka|2026-12-27",
-  "pavilion_t20_max_checked_at": "2026-12-27T12:10:24.733144+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-27T12:31:50.405605+00:00",
   "pavilion_t20_max_target_key": "India|Sri Lanka|2026-12-27",
   "bigballsdata_player_history_target_key": "India|Sri Lanka|2026-12-27",
-  "bigballsdata_player_history_attempted_at": "2026-12-27T12:09:51.468595+00:00",
-  "google_discovered_venue_checked_at": "2026-12-27T12:10:12.374897+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-27T12:31:17.197043+00:00",
+  "google_discovered_venue_checked_at": "2026-12-27T12:31:38.008374+00:00",
   "google_discovered_venue_status": "empty_discovery",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-27T12:10:14.977189+00:00",
+  "official_league_sources_checked_at": "2026-12-27T12:31:40.572235+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "bigballsdata_player_history_series": "Sri Lanka in India 2026/27 — 3rd T20I",
   "bigballsdata_player_history_matches_checked": 0,
@@ -6347,23 +6369,23 @@
   },
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "India|Sri Lanka|2026-12-27",
-  "cricsheet_archives_checked": 0,
+  "cricsheet_archives_checked": 3,
   "espncricinfo_direct_failures": {
     "Tharindu Ratnayake": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-27T12:10:25.850866+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-27T12:31:51.425818+00:00",
   "espncricinfo_direct_version": 14,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-27T11:48:21.124181+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-27T12:09:51.395554+00:00",
+  "team_last_5_checked_at": "2026-12-27T12:29:42.463262+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-27T12:31:17.102302+00:00",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "India|Sri Lanka|2026-12-27",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-27T12:09:51.395554+00:00",
+      "checked_at": "2026-12-27T12:31:17.102302+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -6413,11 +6435,11 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-27T12:10:17.488994+00:00"
+      "checked_at": "2026-12-27T12:31:43.094486+00:00"
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-27T12:10:24.733144+00:00",
+      "checked_at": "2026-12-27T12:31:50.405605+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -6457,8 +6479,9 @@
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-27T12:09:52.828289+00:00",
+  "fenstats_venue_checked_at": "2026-12-27T12:31:18.535837+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
-  "bigballsdata_player_history_checked_at": "2026-12-27T12:09:51.673535+00:00"
+  "cricsheet_history_checked_at": "2026-12-27T12:29:13.172707+00:00",
+  "bigballsdata_player_history_checked_at": "2026-12-27T12:31:17.396213+00:00"
 }
