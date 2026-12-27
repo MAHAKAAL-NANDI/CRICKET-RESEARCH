@@ -30,6 +30,8 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
         deliver = workflow.split("  deliver:", 1)[1]
         self.assertIn("slot: ${{ matrix.slot }}", deliver)
         self.assertNotIn('slot: "1"', deliver)
+        self.assertIn("nandi-cricket-research-only-${{ inputs.slot || '1' }}", workflow)
+        self.assertIn("cancel-in-progress: true", workflow)
 
 
 if __name__ == "__main__":
