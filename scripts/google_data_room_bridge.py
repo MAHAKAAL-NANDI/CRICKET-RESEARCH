@@ -96,18 +96,15 @@ def _google_search_html(query: str) -> str:
 
 def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
                            team_names=()) -> list[str]:
-    """Discover scorecard URLs for venue, H2H and team-form gaps.
+    """Discover candidate URLs for H2H, team form, then venue gaps.
 
-    Google output is used only for canonical ESPN URL discovery. Every scorecard
-    is fetched and validated independently before any panel can use its data.
+    Google output is only a URL hint. Every candidate is fetched and validated
+    before it can contribute statistics to any report panel.
     """
     searcher = searcher or _google_search_html
     year = str(target_date or "")[:4]
-    queries = [
-        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
-    ]
     teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
+    queries = []
     for team in teams[:2]:
         queries.extend([
             f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
@@ -117,7 +114,11 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
         queries.append(
             f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20'
         )
-    found = set()
+    queries.extend([
+        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
+        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
+    ])
+    found, seen = [], set()
     for query in queries:
         body = searcher(query)
         lowered = body.casefold()
@@ -128,9 +129,14 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
             raise DiscoveryError("Google returned a consent/CAPTCHA challenge")
         parser = _AnchorParser()
         parser.feed(body)
-        found.update(url for href in parser.links if (url := canonical_scorecard_url(href)))
-    return sorted(found)[:30]
-
+        for href in parser.links:
+            url = canonical_scorecard_url(href)
+            if url and url not in seen:
+                seen.add(url)
+                found.append(url)
+                if len(found) >= 20:
+                    return found
+    return found
 
 def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
     target = fixture.get("target_match") if isinstance(fixture, dict) else None
@@ -446,6 +452,9 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
     )
     additions = {team: [] for team in target_teams}
     for raw in venue_records or []:
+        if (str(raw.get("venue_id") or "") != str(venue_identity.get("venue_id") or "")
+                or str(raw.get("venue_slug") or "") != str(venue_identity.get("venue_slug") or "")):
+            continue
         row = _scorecard_panel_row(raw)
         if not row:
             continue
