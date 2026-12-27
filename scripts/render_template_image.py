@@ -278,10 +278,7 @@ def ground():
             cell(xx,yy+14,half,13,f"{record.get('score','')} • {record.get('result','')}",bg,7,False,INK,"left")
 # Player table panels at right side
 RX,RW=20,1112
-def select_report_players(team_players, partial_squad_report):
-    """Keep every published squad member pre-XI; narrow only after confirmed XI."""
-    return list(team_players or []) if partial_squad_report else list(team_players or [])[:11]
-
+from report_player_selection import select_report_players
 
 def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
