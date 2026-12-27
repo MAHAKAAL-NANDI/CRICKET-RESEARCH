@@ -41,6 +41,7 @@ def _valid_squad(data: dict) -> bool:
     published = data.get("published_squads") or {}
     published_teams = published.get("teams") or {}
     published_sources = published.get("sources") or {}
+    published_verification = published.get("verification") or {}
     if (squad.get("fixture_key") != key or squad.get("status") != "published_match_squads"
             or published.get("fixture_key") != key or published.get("status") != "published_match_squads"
             or len(teams) != 2):
@@ -58,6 +59,9 @@ def _valid_squad(data: dict) -> bool:
         if names != [value for value in roster if value]:
             return False
         if not source_url.startswith("https://"):
+            return False
+        evidence = published_verification.get(name) or {}
+        if evidence.get("status") != "verified_published_squad":
             return False
     return True
 
