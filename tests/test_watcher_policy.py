@@ -31,9 +31,9 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
     def test_watcher_poll_is_lightweight_and_previews_are_internal(self):
         workflow = (ROOT / ".github/workflows/official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertNotIn("pip install -r requirements.txt", workflow)
-        self.assertIn("gh workflow run research-only.yml", workflow)
+        self.assertNotIn("gh workflow run research-only.yml", workflow)
         self.assertNotIn("dry_run=true", workflow)
-        self.assertIn("no Telegram message is permitted before verified official XIs", workflow)
+        self.assertIn("gh workflow run build-report.yml", workflow)
         self.assertIn("steps.verify.outputs.confirmed == 'true'", workflow)
 
     def test_manual_internal_preview_supports_both_configured_slots(self):
