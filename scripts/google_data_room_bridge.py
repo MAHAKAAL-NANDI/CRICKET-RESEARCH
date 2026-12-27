@@ -313,7 +313,11 @@ def _scorecard_panel_row(record: dict) -> dict | None:
 
 def _panel_row_key(row: dict):
     sides = [part.strip() for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
+    if len(sides) != 2 and row.get("team") and row.get("opponent"):
+        sides = [str(row.get("team")).strip(), str(row.get("opponent")).strip()]
     score_parts = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    if len(score_parts) != 2 and row.get("opponent_score"):
+        score_parts = [str(row.get("score") or ""), str(row.get("opponent_score") or "")]
     totals = []
     for part in score_parts:
         match = re.match(r"\s*(\d+)", part)
