@@ -23,7 +23,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
              patch("scripts.fetch_espncricinfo_statsguru_direct.fetch", return_value="<html></html>"), \
              patch("scripts.fetch_espncricinfo_statsguru_direct.get_rows", side_effect=[batting, bowling]):
             name, pid, rows = load_player(player, "2026-12-27")
-        google.assert_called_once_with("Example Player")
+        self.assertEqual(google.call_args_list, [\n            unittest.mock.call("Example Player", "batting"),\n            unittest.mock.call("Example Player", "bowling"),\n        ])
         self.assertEqual(pid, "123")
         self.assertEqual(len(rows), 2)
         self.assertIn("Google player-profile discovery (candidate identity only)", player["history_sources_checked"])
