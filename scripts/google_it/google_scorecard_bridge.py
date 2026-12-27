@@ -607,6 +607,19 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     try:
         urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher,
                                        [target.get("team_1"), target.get("team_2")])
+        # Consume candidate scorecards from each section's separately persisted
+        # Google search ledger. URL discovery is a hint only; the collector below
+        # retrieves and validates every accepted scorecard before data is merged.
+        section_ledger = research.get("google_it_section_search_ledger") or {}
+        ledger_urls = []
+        for section_state in section_ledger.values():
+            if not isinstance(section_state, dict):
+                continue
+            for candidate_url in section_state.get("candidate_urls") or []:
+                canonical = canonical_scorecard_url(str(candidate_url or ""))
+                if canonical and canonical not in urls and canonical not in ledger_urls:
+                    ledger_urls.append(canonical)
+        urls.extend(ledger_urls[:200])
         cache = ScorecardCache(cache_path)
         collected = collect_from_discovered_urls(
             urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
