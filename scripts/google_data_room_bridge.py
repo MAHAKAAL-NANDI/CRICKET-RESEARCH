@@ -94,13 +94,29 @@ def _google_search_html(query: str) -> str:
         return response.read().decode("utf-8", errors="replace")
 
 
-def discover_scorecard_urls(venue: str, target_date: str, searcher=None) -> list[str]:
-    """Discover candidate URLs only; never parse or import search snippets."""
+def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
+                           team_names=()) -> list[str]:
+    """Discover scorecard URLs for venue, H2H and team-form gaps.
+
+    Google output is used only for canonical ESPN URL discovery. Every scorecard
+    is fetched and validated independently before any panel can use its data.
+    """
     searcher = searcher or _google_search_html
+    year = str(target_date or "")[:4]
     queries = [
         f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {target_date[:4]}',
+        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
     ]
+    teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
+    for team in teams[:2]:
+        queries.extend([
+            f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
+            f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}',
+        ])
+    if len(teams) == 2:
+        queries.append(
+            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20'
+        )
     found = set()
     for query in queries:
         body = searcher(query)
@@ -245,6 +261,153 @@ def _atomic_write_json(path: Path, payload: dict) -> None:
             temp_path.unlink(missing_ok=True)
 
 
+def _scorecard_panel_row(record: dict) -> dict | None:
+    """Convert a validated two-innings scorecard into shared panel evidence."""
+    if not isinstance(record, dict) or record.get("validation_status") != "verified":
+        return None
+    if record.get("dls_applied") is True:
+        return None
+    if str(record.get("match_format") or "").upper() not in QUALIFYING_FORMATS:
+        return None
+    if str(record.get("match_gender") or "").casefold() != "male":
+        return None
+    try:
+        match_date = date.fromisoformat(str(record.get("match_date") or "")[:10])
+    except (TypeError, ValueError):
+        return None
+    innings = record.get("innings")
+    if not isinstance(innings, list) or len(innings) != 2:
+        return None
+    teams, scores = [], []
+    for inning in innings:
+        if not isinstance(inning, dict):
+            return None
+        team = str(inning.get("team") or "").strip()
+        runs, wickets = inning.get("total_runs"), inning.get("wickets")
+        balls = inning.get("legal_balls")
+        if not team or isinstance(runs, bool) or not isinstance(runs, int):
+            return None
+        if isinstance(wickets, bool) or not isinstance(wickets, int):
+            return None
+        if isinstance(balls, bool) or not isinstance(balls, int) or balls <= 0:
+            return None
+        overs = f"{balls // 6}.{balls % 6}"
+        teams.append(team)
+        scores.append(f"{runs}/{wickets} ({overs})")
+    source_url = str(record.get("source_url") or "").strip()
+    match_id = str(record.get("match_id") or "").strip()
+    result = str(record.get("match_result") or "").strip()
+    if len(set(teams)) != 2 or not source_url.startswith("https://") or not match_id or not result:
+        return None
+    if EXCLUDED_RESULT.search(result):
+        return None
+    return {
+        "date": match_date.isoformat(), "teams": " vs ".join(teams),
+        "score": " vs ".join(scores), "result": result,
+        "venue": str(record.get("venue_name") or ""),
+        "format": str(record.get("match_format") or "").upper(),
+        "gender": "male", "source": source_url, "source_url": source_url,
+        "match_id": match_id,
+    }
+
+
+def _panel_row_key(row: dict):
+    match_id = str(row.get("match_id") or "").strip()
+    if match_id:
+        return ("id", match_id)
+    return ("score", str(row.get("date") or ""), str(row.get("teams") or ""),
+            str(row.get("score") or ""))
+
+
+def _merge_recent_rows(existing, incoming, limit=5):
+    unique = {}
+    for row in list(existing or []) + list(incoming or []):
+        if not isinstance(row, dict) or not row.get("date") or not row.get("source", "").startswith("https://"):
+            continue
+        key = _panel_row_key(row)
+        prior = unique.setdefault(key, dict(row))
+        if prior is not row:
+            for field, value in row.items():
+                if prior.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
+                    prior[field] = value
+    return sorted(unique.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:limit]
+
+
+def _team_form_row(row: dict, team: str) -> dict | None:
+    sides = [part.strip() for part in re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)]
+    if len(sides) != 2:
+        return None
+    normalized = [" ".join(side.casefold().split()) for side in sides]
+    wanted = " ".join(str(team or "").casefold().split())
+    if wanted not in normalized:
+        return None
+    own_index = normalized.index(wanted)
+    other_index = 1 - own_index
+    scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+    if len(scores) != 2:
+        return None
+    result_text = str(row.get("result") or "")
+    result_lower = result_text.casefold()
+    if "tied" in result_lower or re.search(r"\\btie\\b", result_lower):
+        result = "Tied"
+    elif "won" in result_lower:
+        winner = result_lower.split(" won", 1)[0].strip()
+        result = "Won" if winner == wanted else "Lost"
+    else:
+        return None
+    return {
+        "date": row["date"], "team": team, "opponent": sides[other_index],
+        "score": scores[own_index], "opponent_score": scores[other_index],
+        "result": result, "venue": row.get("venue") or "",
+        "format": row.get("format") or "", "gender": "male",
+        "source": row["source"], "source_url": row["source"],
+        "match_id": row["match_id"],
+    }
+
+
+def _merge_google_panels(research: dict, raw_records, target: dict) -> dict:
+    target_date = str(target.get("date") or "")
+    try:
+        cutoff = date.fromisoformat(target_date[:10])
+    except ValueError:
+        return {"h2h_count": 0, "team_form_counts": {}}
+    target_teams = [str(target.get("team_1") or "").strip(),
+                    str(target.get("team_2") or "").strip()]
+    candidates = []
+    for raw in raw_records or []:
+        row = _scorecard_panel_row(raw)
+        if not row:
+            continue
+        if date.fromisoformat(row["date"]) >= cutoff:
+            continue
+        candidates.append(row)
+
+    h2h_rows = []
+    expected = {" ".join(name.casefold().split()) for name in target_teams}
+    if len(expected) == 2 and all(target_teams):
+        for row in candidates:
+            sides = {" ".join(side.casefold().split())
+                     for side in re.split(r"\\s+vs\\s+", row["teams"], flags=re.I)}
+            if sides == expected:
+                h2h_rows.append(row)
+    research["h2h_last_5"] = _merge_recent_rows(
+        research.get("h2h_last_5") or [], h2h_rows, 5
+    )
+
+    forms = research.get("team_last_5") or {}
+    counts = {}
+    for team in target_teams:
+        if not team:
+            continue
+        additions = [item for row in candidates
+                     if (item := _team_form_row(row, team)) is not None]
+        forms[team] = _merge_recent_rows(forms.get(team) or [], additions, 5)
+        counts[team] = len(forms[team])
+    research["team_last_5"] = forms
+    return {"h2h_count": len(research["h2h_last_5"]),
+            "team_form_counts": counts, "candidate_scorecards": len(candidates)}
+
+
 def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
                cache_path=CACHE_PATH, *, searcher=None, fetcher=None) -> dict:
     """Run against explicit paths; callers can supply isolated synthetic paths."""
@@ -277,7 +440,7 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         return {"status": "fixture_mismatch", "exit_code": 2}
 
     try:
-        urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher)
+        urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher,\n                                       [target.get("team_1"), target.get("team_2")])
         cache = ScorecardCache(cache_path)
         collected = collect_from_discovered_urls(
             urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
@@ -332,6 +495,12 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         "checked_at": datetime.now(timezone.utc).isoformat(),
     }
     research["venue_last_10_matches"] = venue_rows
+    panel_import = _merge_google_panels(research, raw_records, target)
+    research["google_panel_scorecard_import"] = {
+        **panel_import,
+        "candidate_url_count": len(urls),
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+    }
     if collected.get("ground_stats") is not None and len(venue_rows) == 10:
         research["ground_stats"] = collected["ground_stats"]
     _atomic_write_json(research_path, research)
