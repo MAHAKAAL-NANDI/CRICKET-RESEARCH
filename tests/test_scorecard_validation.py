@@ -114,6 +114,14 @@ class ScorecardPipelineTests(unittest.TestCase):
         statuses["player_histories"]["complete"] = False
         self.assertFalse(telegram_delivery_allowed(statuses))
 
+    def test_production_telegram_step_requires_passed_report_gate(self):
+        workflow = Path(".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        telegram_step = workflow[workflow.index("- name: Send exact-format report image to Telegram"):]
+        telegram_condition = telegram_step.split("run: |", 1)[0]
+        self.assertIn("github.ref == 'refs/heads/main'", telegram_condition)
+        self.assertIn("steps.report_gate.outputs.ready == 'true'", telegram_condition)
+        self.assertIn("steps.delivery.outputs.send == 'true'", telegram_condition)
+
 
 if __name__ == "__main__":
     unittest.main()
