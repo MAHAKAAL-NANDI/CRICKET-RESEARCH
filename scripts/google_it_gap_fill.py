@@ -196,7 +196,16 @@ def section_completeness(data: dict) -> dict[str, bool]:
     }
 
 
+def runtime_budget_exhausted(started_at: float, max_runtime_seconds: int, now: float | None = None) -> bool:
+    return bool(max_runtime_seconds > 0 and (time.monotonic() if now is None else now) - started_at >= max_runtime_seconds)
+
+
 def run_gap_fill(*, sleep_seconds: int = 20) -> int:
+    started_at = time.monotonic()
+    try:
+        max_runtime_seconds = max(0, int(os.getenv("GOOGLE_IT_MAX_RUNTIME_SECONDS", "0")))
+    except (TypeError, ValueError):
+        max_runtime_seconds = 0
     try:
         initial = json.loads(DATA.read_text(encoding="utf-8"))
         search_round = max(0, int(initial.get("google_it_search_round") or 0))
@@ -289,6 +298,9 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
         except Exception as exc:
             print(f"Could not persist the Google search cursor this cycle: {exc}", flush=True)
         search_round += 1
+        if runtime_budget_exhausted(started_at, max_runtime_seconds):
+            print("GOOGLE IT runner time budget reached; evidence and search cursor saved for automatic continuation.", flush=True)
+            return 75
         time.sleep(max(1, int(sleep_seconds)))
 
 
