@@ -189,7 +189,7 @@ def run_section_search_loops(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
         }
     research["google_it_section_search_ledger"] = ledger
     research["google_it_section_search_checked_at"] = datetime.now(timezone.utc).isoformat()
-    Path(research_path).write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    Path(research_path).write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {"status": "search_rounds_completed", "section_summaries": summaries, "exit_code": 0}
 
 if __name__ == "__main__":
