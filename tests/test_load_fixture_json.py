@@ -69,6 +69,27 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
                         self.assertTrue(player["recent_matches"] and player["batting"] and player["bowling"])
                     else:
                         self.assertEqual(player["recent_matches"],[])
+    def test_google_verified_squads_feed_published_squad_loader_without_fixture_roster(self):
+        fixture=self.fixture()
+        fixture.pop("squads")
+        fixture.pop("squad_source")
+        research=self.research()
+        research["google_verified_squads"]={
+            "Team A":[f"A{i}" for i in range(14)],
+            "Team B":[f"B{i}" for i in range(14)],
+        }
+        research["google_verified_squad_sources"]={
+            "Team A":{"source_url":"https://www.cricbuzz.com/cricket-match-squads/123","status":"verified_published_squad"},
+            "Team B":{"source_url":"https://www.cricbuzz.com/cricket-match-squads/123","status":"verified_published_squad"},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,research)
+            loaded=self.run_squad_loader(root)
+            self.assertEqual(loaded["squad_source"]["status"],"published_match_squads")
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
+            self.assertEqual(loaded["published_squads"]["teams"]["Team A"],[f"A{i}" for i in range(14)])
+            self.assertEqual(loaded["published_squads"]["verification"]["Team A"]["status"],"verified_published_squad")
+
     def test_role_mapping_survives_both_loaders_and_keeps_bryce_unverified(self):
         fixture=self.fixture()
         fixture["player_roles"]={
