@@ -44,6 +44,9 @@ on:
       - tests/test_google_discovered_venue.py
       - scripts/scorecard_validation.py
       - tests/test_scorecard_validation.py
+      - scripts/google_data_room_bridge.py
+      - tests/test_google_data_room_bridge.py
+      - scripts/venue_scorecard_collector.py
       - scripts/calculate_venue_sample_stats.py
       - tests/test_squad_preview_validation.py
       - tests/test_match_slots.py
@@ -168,6 +171,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/fetch_google_discovered_venue.py
+      - name: Import validated Google-discovered scorecards into DATA ROOM
+        run: |
+          if ! python scripts/google_data_room_bridge.py; then
+            echo "::warning::Google-to DATA ROOM bridge did not complete; continuing with independent collectors."
+          fi
       - name: Calculate and require venue sample metrics before report validation
         run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements and source hub

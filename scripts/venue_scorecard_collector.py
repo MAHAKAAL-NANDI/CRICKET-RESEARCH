@@ -114,9 +114,10 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
     ordered = sorted(qualifying.values(),
                      key=lambda row: (row["date"], row["match_id"]), reverse=True)
     if len(ordered) < 10:
-        return {"status": "incomplete_sample", "records": ordered,
-                "ground_stats": None, "qualifying_count": len(ordered),
-                "required_count": 10, "discovery_status": discovery_status}
+        return {"status": "incomplete_sample", "records": ordered[:10],
+                "qualifying_records": ordered, "ground_stats": None,
+                "qualifying_count": len(ordered), "required_count": 10,
+                "discovery_status": discovery_status}
 
     selected = ordered[:10]
     metrics, reason = derive_ground_stats(selected)
@@ -125,7 +126,8 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
                 "ground_stats": None, "reason": reason,
                 "qualifying_count": len(ordered)}
     return {"status": "verified", "records": selected,
-            "ground_stats": metrics, "qualifying_count": len(ordered),
+            "qualifying_records": ordered, "ground_stats": metrics,
+            "qualifying_count": len(ordered),
             "required_count": 10, "venue_id": str(venue_id),
             "venue_slug": str(venue_slug), "discovery_status": discovery_status}
 
@@ -176,4 +178,7 @@ def collect_from_discovered_urls(discovered_scorecard_urls, *, venue_id,
     )
     result["candidate_url_count"] = len(canonical_urls)
     result["retrieved_scorecard_count"] = len(records)
+    # Preserve raw validated provenance for the Google-to-DATA ROOM bridge.
+    # The display panel remains the independently filtered last-ten summary.
+    result["scorecard_records"] = records
     return result
