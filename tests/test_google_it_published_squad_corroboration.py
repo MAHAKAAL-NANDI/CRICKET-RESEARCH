@@ -45,7 +45,7 @@ class PublishedSquadCorroborationTests(unittest.TestCase):
 
     def test_single_host_candidate_remains_unverified(self):
         team = "Team Alpha"
-        players = [f"Player Name{i}" for i in range(1, 12)]
+        players = ["Player Name " + name for name in ("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven")]
         url = "https://www.espncricinfo.com/team-alpha-squad"
         def searcher(_google_url):
             return f'<a href="{url}">squad</a>'
