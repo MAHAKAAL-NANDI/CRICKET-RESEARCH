@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
-DATA=ROOT/"data"/"google_it"/"research.json"
+DATA=Path(os.environ.get("GOOGLE_IT_RESEARCH_PATH", ROOT/"data"/"google_it"/"research.json"))
 PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
 PLAYER_META_URL="https://raw.githubusercontent.com/robjhyndman/cricketdata/master/data/player_meta.rda"
 PLAYER_META_ROWS=None
