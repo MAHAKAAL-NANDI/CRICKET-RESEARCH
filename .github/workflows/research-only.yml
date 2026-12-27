@@ -193,14 +193,22 @@ jobs:
         run: |
           echo "::error::GOOGLE IT handoff blocked: one or more required sections are incomplete or failed verification."
           exit 1
-      - name: Create and verify immutable complete-package manifest
-        if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
-        run: python scripts/google_it_handoff_manifest.py
-      - name: Persist complete verified package on the feature branch for setup 2
+      - name: Persist complete verified research package on the feature branch
         if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
         env:
           PERSIST_BRANCH: ${{ github.ref_name }}
         run: python scripts/persist_research_data.py
+      - name: Create and verify immutable complete-package manifest
+        if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
+        run: python scripts/google_it_handoff_manifest.py
+      - name: Persist manifest-bearing package for setup 2
+        if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
+        env:
+          PERSIST_BRANCH: ${{ github.ref_name }}
+        run: python scripts/persist_research_data.py
+      - name: Verify persisted package integrity after branch sync
+        if: steps.gapfill.outputs.continuation != 'true' && steps.complete.outcome == 'success'
+        run: python scripts/google_it_handoff_manifest.py --verify
       - name: Publish GOOGLE IT readiness summary
         if: always()
         run: |
