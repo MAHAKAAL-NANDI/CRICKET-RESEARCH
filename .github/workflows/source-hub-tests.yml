@@ -5,9 +5,12 @@ on:
     paths:
       - "scripts/source_hub.py"
       - "scripts/build_report.py"
+      - "scripts/render_template_image.py"
+      - "scripts/report_player_selection.py"
       - "scripts/verify_official_board_xi.py"
       - "scripts/render_template_image.py"
       - "tests/test_source_hub.py"
+      - "tests/test_report_player_selection.py"
       - ".github/workflows/source-hub-tests.yml"
   push:
     branches:
