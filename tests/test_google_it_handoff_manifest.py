@@ -46,6 +46,12 @@ class GoogleITHandoffManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fixture identity"):
             manifest.verify(data)
 
+    def test_rejects_missing_competition_or_scheduled_time(self):
+        data = sample_package()
+        data["target_match"]["time"] = ""
+        with self.assertRaisesRegex(ValueError, "time"):
+            manifest.create(data)
+
     def test_rejects_incomplete_section_status(self):
         data = manifest.create(sample_package())
         data[manifest.MANIFEST_KEY]["section_status"]["venue"] = "PENDING"
