@@ -1,9 +1,17 @@
 import unittest
 
-from scripts.build_report import unique_recent_matches
+from scripts.build_report import parse_fixture_kickoff, unique_recent_matches
 
 
 class ReportPlayerHistoryMergeTests(unittest.TestCase):
+    def test_fixture_kickoff_parses_12_hour_time_correctly(self):
+        start = parse_fixture_kickoff({"date": "2026-12-28", "time": "1:45 PM IST"})
+        self.assertEqual((start.hour, start.minute), (13, 45))
+
+    def test_fixture_kickoff_parses_24_hour_time_correctly(self):
+        start = parse_fixture_kickoff({"date": "2026-12-28", "time": "13:45"})
+        self.assertEqual((start.hour, start.minute), (13, 45))
+
     def test_distinct_t20_formats_on_same_date_and_opponent_are_preserved(self):
         rows = [
             {"date": "2026-01-01", "opponent": "Opponent", "format": "T20",
