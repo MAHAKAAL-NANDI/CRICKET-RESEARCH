@@ -1,7 +1,8 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from scripts.google_it_gap_fill import _valid_squad, discover_squad_source_candidates, section_completeness, unwrap_google_result_url
+from scripts.google_it_gap_fill import _valid_squad, discover_squad_source_candidates, runtime_budget_exhausted, section_completeness, unwrap_google_result_url
 
 
 class GoogleITSquadDiscoveryTests(unittest.TestCase):
@@ -20,6 +21,16 @@ class GoogleITSquadDiscoveryTests(unittest.TestCase):
         self.assertEqual({item["team"] for item in candidates}, {"Team A", "Team B"})
         self.assertTrue(all(item["status"] == "candidate_not_verified" for item in candidates))
         self.assertFalse(section_completeness(result)["squads"])
+
+    def test_google_gap_fill_requests_continuation_before_runner_limit(self):
+        self.assertFalse(runtime_budget_exhausted(100.0, 18000, now=18099.0))
+        self.assertTrue(runtime_budget_exhausted(100.0, 18000, now=18100.0))
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "research-only.yml").read_text(encoding="utf-8")
+        self.assertIn('resume_google_gap_fill:', workflow)
+        self.assertIn('GOOGLE_IT_MAX_RUNTIME_SECONDS: "18000"', workflow)
+        self.assertIn('gh workflow run research-only.yml', workflow)
+        self.assertIn('-f resume_google_gap_fill=true', workflow)
+        self.assertIn("needs.research.outputs.google_it_continuation != 'true'", workflow)
 
     def test_google_redirect_links_are_unwrapped_before_domain_validation(self):
         redirect = "https://www.google.com/url?q=https%3A%2F%2Fwww.cricbuzz.com%2Fcricket-match-squads%2F123"
