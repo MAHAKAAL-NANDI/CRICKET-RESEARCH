@@ -84,37 +84,24 @@ class MatchSlotTests(unittest.TestCase):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         self.assertNotIn("fetch_opencricket_profiles.py", monitor)
 
-    def test_telegram_delivery_supports_validated_squad_preview_and_final_xi(self):
+    def test_telegram_delivery_requires_verified_xi_and_previews_stay_internal(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         step = text.split("- name: Send exact-format report image to Telegram")[1]
         condition = next(line for line in step.splitlines() if line.strip().startswith("if:"))
         self.assertIn("steps.report_gate.outputs.ready == 'true'", condition)
         self.assertIn("steps.delivery.outputs.send == 'true'", condition)
-        self.assertIn("id: report_gate", text)
-        self.assertIn("FINAL_READY: ${{ steps.readiness.outputs.ready }}", text)
-        self.assertIn("XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}", text)
-        self.assertIn("PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}", text)
         self.assertIn('echo "stage=final_xi" >> "$GITHUB_OUTPUT"', text)
-        self.assertIn('echo "stage=squad_preview" >> "$GITHUB_OUTPUT"', text)
-        self.assertIn("steps.delivery.outputs.send == 'true'", condition)
+        self.assertIn('stage=squad_preview_internal_only', text)
+        self.assertNotIn('echo "stage=squad_preview" >> "$GITHUB_OUTPUT"', text)
+        self.assertIn('if not (xi_confirmed and final_ready):', text)
         self.assertIn('expected_stage = "final_xi"', text)
-        self.assertIn('expected_stage = "squad_preview"', text)
-        self.assertIn('if report_stage == "final_xi":', text)
-        self.assertIn('elif report_stage == "squad_preview":', text)
-        self.assertIn("PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}", text)
-        self.assertIn("Verify full-squad preview readiness", text)
-        self.assertIn("validate_squad_preview.py", text)
-        self.assertIn("squad_preview (validated complete published-squad report)", text)
-        receipt = text.split("- name: Record confirmed Telegram report delivery")[1]
-        receipt_condition = next(line for line in receipt.splitlines() if line.strip().startswith("if:"))
-        self.assertIn("steps.report_gate.outputs.ready == 'true'", receipt_condition)
-        self.assertIn("steps.delivery.outputs.send == 'true'", receipt_condition)
+        self.assertNotIn('expected_stage = "squad_preview"', text)
+        self.assertNotIn('elif report_stage == "squad_preview":', text)
         preview = (ROOT / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
-        self.assertIn("Full-Squad Pre-Toss Report Refresh", preview)
-        self.assertIn("gh workflow run build-report.yml", preview)
+        self.assertIn("gh workflow run research-only.yml", preview)
+        self.assertNotIn("gh workflow run build-report.yml", preview)
         self.assertNotIn("api.telegram.org", preview)
-        self.assertNotIn("sendPhoto", preview)
-
+        self.assertIn("No Telegram message is sent for an unconfirmed XI.", preview)
 
 if __name__ == "__main__":
     unittest.main()
