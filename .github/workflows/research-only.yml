@@ -24,6 +24,7 @@ on:
       - scripts/fetch_match_squads.py
       - scripts/build_report.py
       - scripts/fetch_cricsheet_histories.py
+      - tests/test_same_ground_coverage_merge.py
       - scripts/fetch_cricket_australia_histories.py
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
