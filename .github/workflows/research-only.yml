@@ -206,6 +206,11 @@ jobs:
         run: |
           echo "::error::GOOGLE IT handoff blocked: one or more required sections are incomplete or failed verification."
           exit 1
+      - name: Persist complete verified package on the feature branch for setup 2
+        if: steps.complete.outcome == 'success'
+        env:
+          PERSIST_BRANCH: ${{ github.ref_name }}
+        run: python scripts/persist_research_data.py
       - name: Publish GOOGLE IT readiness summary
         if: always()
         run: |
