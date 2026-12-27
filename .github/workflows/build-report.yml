@@ -322,7 +322,6 @@ jobs:
         if: always()
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
-          PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
         run: |
           if [ "$FINAL_READY" = "true" ]; then
             echo "STAGE=final_xi" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -608,15 +607,10 @@ jobs:
           report_stage = os.environ.get("REPORT_STAGE", "")
           final_ready = os.environ.get("FINAL_READY") == "true"
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
-          preview_ready = os.environ.get("PREVIEW_READY") == "true"
-          if report_stage == "final_xi":
-              if not final_ready or not xi_confirmed:
-                  raise SystemExit("Refusing Telegram send: final-XI report requires verified XI and complete final readiness.")
-          elif report_stage == "squad_preview":
-              if final_ready or xi_confirmed or not preview_ready:
-                  raise SystemExit("Refusing Telegram send: squad preview requires pending XI and independently passed full-squad readiness.")
-          else:
-              raise SystemExit("Refusing Telegram send: unknown or unvalidated report stage.")
+          if report_stage != "final_xi" or not final_ready or not xi_confirmed:
+              raise SystemExit(
+                  "Refusing Telegram send: only a complete report with both verified official XIs may be delivered."
+              )
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
           if not token or not chat_id:
@@ -706,15 +700,12 @@ jobs:
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           report_stage = os.environ.get("REPORT_STAGE", "")
-          if report_stage not in {"final_xi", "squad_preview"}:
-              raise SystemExit("Refusing to record a receipt for an unknown report stage.")
+          if report_stage != "final_xi":
+              raise SystemExit("Refusing to record a receipt for any non-final report stage.")
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
           final_ready = os.environ.get("FINAL_READY") == "true"
-          preview_ready = os.environ.get("PREVIEW_READY") == "true"
-          if report_stage == "final_xi" and not (final_ready and xi_confirmed):
-              raise SystemExit("Refusing final-XI receipt without confirmed XI and final readiness.")
-          if report_stage == "squad_preview" and (final_ready or xi_confirmed or not preview_ready):
-              raise SystemExit("Refusing squad-preview receipt without pending XI and full-squad readiness.")
+          if not (final_ready and xi_confirmed):
+              raise SystemExit("Refusing final-XI receipt without both verified official XIs and final readiness.")
           field = "image_delivery"
           status = "telegram_confirmed"
           message_id = int(os.environ.get("MESSAGE_ID", "0"))
