@@ -209,7 +209,7 @@ def get_rows(html,source_url,kind):
     html_preview=re.sub(r"\\s+"," ",str(html)[:700])
     raise RuntimeError("Statsguru batting innings table not found; parsed table headers="+repr(header_samples)+"; HTML preview="+repr(html_preview)+".")
 
-def load_player(player):
+def load_player(player, before_date=None):
     name=player.get("name") or ""
     pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
     if not pid:
@@ -218,6 +218,9 @@ def load_player(player):
     bowling_url=stats_url(pid,"bowling")
     batting=get_rows(fetch(batting_url),batting_url,"batting")
     bowling=get_rows(fetch(bowling_url),bowling_url,"bowling")
+    if before_date:
+        batting=[row for row in batting if str(row.get("date") or "") < str(before_date)]
+        bowling=[row for row in bowling if str(row.get("date") or "") < str(before_date)]
     if not batting and not bowling:
         raise RuntimeError("Statsguru returned no T20 batting or bowling appearances.")
     merged={}
@@ -232,6 +235,28 @@ def load_player(player):
         if any(v not in (None,"") for v in row["batting"].values()): rec["batting"].update({k:v for k,v in row["batting"].items() if v not in (None,"")})
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
+
+def finalize_history_rows(records, before_date=None):
+    """Fill discipline statuses and count only sourced pre-fixture T20 records."""
+    eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
+    ordered=sorted(eligible,key=lambda x:x.get("date") or "",reverse=True)[:10]
+    for record in ordered:
+        record.setdefault("gender","male")
+        record.setdefault("format","T20")
+        if not isinstance(record.get("batting"),dict) or not record.get("batting"):
+            record["batting"]={"status":"did_not_bat"}
+        if not isinstance(record.get("bowling"),dict) or not record.get("bowling"):
+            record["bowling"]={"status":"did_not_bowl"}
+        record.setdefault("sources",[])
+        if record.get("source") and record["source"] not in record["sources"]:
+            record["sources"].append(record["source"])
+    verified=[r for r in ordered if r.get("match_id")
+              and isinstance(r.get("batting"),dict) and r["batting"]
+              and isinstance(r.get("bowling"),dict) and r["bowling"]
+              and any(str(u).startswith("https://") for u in
+                      (list(r.get("sources") or [])+[r.get("source")]))]
+    return ordered,len(verified)
+
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
@@ -248,7 +273,7 @@ def main():
     successes=0
     failures={}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures={pool.submit(load_player,p):p for p in players}
+        futures={pool.submit(load_player,p,str((data.get("target_match") or {}).get("date") or "")):p for p in players}
         for future in as_completed(futures):
             player=futures[future]
             try:
@@ -285,12 +310,23 @@ def main():
                     prior.setdefault("batting",{}); prior.setdefault("bowling",{})
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
-                player["recent_matches"]=sorted(existing.values(),key=lambda x:x.get("date") or "",reverse=True)[:10]
-                if rows:
-                    player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + Cricsheet"
+                ordered,verified_count=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
+                player["recent_matches"]=ordered
                 player["history_required_records"]=10
+                player["history_verified_records"]=verified_count
+                player["history_status"]=("complete_last_10" if verified_count==10 else
+                                          "partial_verified_history" if verified_count else
+                                          "no_verified_records_in_checked_sources")
+                player["history_checked_at"]=datetime.now(timezone.utc).isoformat()
+                checked_sources=list(player.get("history_sources_checked") or [])
+                label="ESPNcricinfo Statsguru direct T20 innings logs"
+                if label not in checked_sources:
+                    checked_sources.append(label)
+                player["history_sources_checked"]=checked_sources
+                player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + existing verified sources"
+                player["history_coverage_note"]=f"{verified_count}/10 sourced T20 records after ESPNcricinfo supplementation."
                 successes+=1
-                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)}/10 T20 innings records.")
+                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)} rows; retained {verified_count}/10 verified T20 records.")
             except Exception as exc:
                 player_name=str(player.get("name") or "")
                 failures[player_name]=str(exc)
@@ -298,7 +334,7 @@ def main():
     data["espncricinfo_direct_failures"]=failures
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
-    data["espncricinfo_direct_version"]=12
+    data["espncricinfo_direct_version"]=14
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Direct Statsguru completed for {successes}/{len(players)} incomplete players.")
 
