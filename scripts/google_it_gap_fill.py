@@ -17,11 +17,11 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 try:
-    from google_it_bridge import run_bridge
+    from google_it_bridge import run_bridge, _AnchorParser, _google_search_html
     from validate_research_ready import validate_player_history_coverage, validate_ground_stats
     from validate_squad_preview import main as validate_all_sections
 except ModuleNotFoundError:
-    from scripts.google_it_bridge import run_bridge
+    from scripts.google_it_bridge import run_bridge, _AnchorParser, _google_search_html
     from scripts.validate_research_ready import validate_player_history_coverage, validate_ground_stats
     from scripts.validate_squad_preview import main as validate_all_sections
 
@@ -76,11 +76,6 @@ def _valid_player_histories(data: dict) -> bool:
 
 def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
     """Run squad-section Google discovery; URLs remain unverified candidates."""
-    try:
-        from google_it_bridge import _AnchorParser, _google_search_html
-    except ModuleNotFoundError:
-        from scripts.google_it_bridge import _AnchorParser, _google_search_html
-
     target = data.get("target_match") or {}
     teams = [str(target.get("team_1") or "").strip(), str(target.get("team_2") or "").strip()]
     if not all(teams):
