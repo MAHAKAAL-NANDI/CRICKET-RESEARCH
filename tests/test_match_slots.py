@@ -95,7 +95,7 @@ class MatchSlotTests(unittest.TestCase):
         self.assertIn("gh workflow run research-only.yml", preview)
         self.assertNotIn("gh workflow run build-report.yml", preview)
         self.assertNotIn("api.telegram.org", preview)
-        self.assertIn("No Telegram message is sent for an unconfirmed XI.", preview)
+        self.assertIn("No preview/report is sent from GOOGLE IT.", preview)
 
 if __name__ == "__main__":
     unittest.main()
