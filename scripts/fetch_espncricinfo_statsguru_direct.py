@@ -156,7 +156,7 @@ class GooglePlayerSearchParser(HTMLParser):
                 href=(params.get("q") or params.get("url") or [""])[0]
             parsed=urllib.parse.urlsplit(href)
             host=(parsed.hostname or "").casefold()
-            match=re.search(r"/ci/engine/player/(\\d+)",parsed.path)
+            match=re.search(r"/ci/engine/player/(\d+)",parsed.path)
             if host in {"stats.espncricinfo.com","www.espncricinfo.com"} and match:
                 self.current={"id":match.group(1),"name":[]}
     def handle_data(self,data):
