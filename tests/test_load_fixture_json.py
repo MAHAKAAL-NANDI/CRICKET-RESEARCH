@@ -90,6 +90,27 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["published_squads"]["teams"]["Team A"],[f"A{i}" for i in range(14)])
             self.assertEqual(loaded["published_squads"]["verification"]["Team A"]["status"],"verified_published_squad")
 
+    def test_verified_google_roster_overrides_stale_manual_candidate_roster(self):
+        fixture=self.fixture()
+        fixture["squads"]={"Team A":[f"OldA{i}" for i in range(11)],"Team B":[f"OldB{i}" for i in range(11)]}
+        fixture["squad_source"]="https://www.cricbuzz.com/cricket-match-squads/123"
+        research=self.research()
+        verified={"Team A":[f"A{i}" for i in range(14)],"Team B":[f"B{i}" for i in range(14)]}
+        fixture_key="Team A|Team B|2099-12-20|Ground"
+        research["google_squad_verification_status"]="complete"
+        research["google_verified_squads"]=verified
+        research["google_verified_squad_sources"]={
+            team:{"team":team,"fixture_key":fixture_key,"source_url":"https://www.cricbuzz.com/cricket-match-squads/123",
+                  "status":"verified_published_squad","verification":{"status":"verified_published_squad"}}
+            for team in ("Team A","Team B")
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,research)
+            loaded=self.run_squad_loader(root)
+            self.assertEqual(loaded["published_squads"]["teams"],verified)
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
+            self.assertNotIn("OldA0",{p["name"] for p in loaded["teams"][0]["players"]})
+
     def test_role_mapping_survives_both_loaders_and_keeps_bryce_unverified(self):
         fixture=self.fixture()
         fixture["player_roles"]={
