@@ -42,7 +42,7 @@ def main() -> int:
     # The copied PrimeCaptain aggregate discovery module is intentionally not
     # run here: its rows are aggregate summaries, not scorecard-reconciled
     # evidence and therefore cannot satisfy the strict venue sample gate.
-    return 0 if bridge.get("exit_code") == 0 and player.returncode == 0 else 1
+    return 0 if bridge.get("exit_code") == 0 and player.returncode == 0 and squad.returncode == 0 and acceptance.get("status") == "complete_verified" else 1
 
 
 if __name__ == "__main__":
