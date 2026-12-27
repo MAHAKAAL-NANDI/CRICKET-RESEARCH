@@ -95,16 +95,68 @@ def clean_google_url(href, allowed_hosts=None):
     return href.split("#", 1)[0]
 
 
-def discover_source_url(query, venue_slug, allowed_hosts):
+class DiscoveryError(RuntimeError):
+    def __init__(self, status, message, attempts=None):
+        super().__init__(message)
+        self.status = status
+        self.attempts = attempts or []
+
+
+def _search_attempt(query, venue_slug, allowed_hosts):
     url = "https://www.google.com/search?" + urllib.parse.urlencode({"q": query, "num": "10"})
     html = fetch(url)
+    lowered = str(html or "").casefold()
+    challenge_terms = ("our systems have detected unusual traffic", "unusual traffic from your computer",
+                       "before you continue to google", "consent.google.com", "recaptcha",
+                       "g-recaptcha", "captcha")
+    if any(term in lowered for term in challenge_terms):
+        raise DiscoveryError("blocked_or_challenge", "Google returned consent/CAPTCHA challenge HTML.")
+    if not isinstance(html, str) or "<" not in html or not re.search(r"<a\b", html, re.I):
+        raise DiscoveryError("blocked_or_challenge", "Google response did not have the expected HTML search-result structure.")
     parser = PageParser()
     parser.feed(html)
+    raw_count = len(parser.links)
+    domain_links = []
     for href, label in parser.links:
         candidate = clean_google_url(href, allowed_hosts)
-        if candidate and venue_slug.casefold() in candidate.casefold():
-            return candidate
-    raise RuntimeError("Google did not return a matching approved venue record page.")
+        if candidate:
+            domain_links.append(candidate)
+    page_links = [u for u in domain_links if (
+        "/records/ground/" in u.casefold()
+        or "/cricket/records/venues-grounds/" in u.casefold()
+    )]
+    canonical = sorted({u.split("#", 1)[0] for u in page_links
+                        if venue_slug.casefold() in u.casefold()})
+    counts = {"query": query, "raw_result_count": raw_count,
+              "after_domain_filter_count": len(domain_links),
+              "after_page_type_filter_count": len(page_links),
+              "canonical_url_count": len(canonical)}
+    print("Google venue discovery funnel: " + json.dumps(counts, sort_keys=True))
+    return canonical, counts
+
+
+def resolve_discovery_status(canonical_urls, validated_records, blocked_status=""):
+    """Discovery succeeds only when canonical URLs and records validated from them exist."""
+    if blocked_status:
+        return blocked_status
+    if not canonical_urls:
+        return "empty_discovery"
+    if not validated_records:
+        return "partial"
+    return "success"
+
+
+def discover_source_url(query, venue_slug, allowed_hosts, alias_query=None, attempts=None):
+    attempts = attempts if attempts is not None else []
+    queries = [query] + ([alias_query] if alias_query and alias_query != query else [])
+    for candidate_query in queries:
+        urls, counts = _search_attempt(candidate_query, venue_slug, allowed_hosts)
+        attempts.append(counts)
+        if urls:
+            return urls[0]
+    raise DiscoveryError("empty_discovery",
+                         "Google returned a valid search response but no canonical venue source URL after fallback.",
+                         attempts)
 
 
 
@@ -313,6 +365,9 @@ def main():
 
     fresh = []
     failures = []
+    google_discovery_attempts = []
+    google_discovered_urls = []
+    discovery_block_status = ""
     # Only men's T20-family scorecards belong in the venue panel.
     # ODI and Test records are never fallback samples for a T20 fixture.
     formats = [
@@ -324,17 +379,30 @@ def main():
             if known_pages:
                 results_url, totals_url = known_pages
             else:
-                results_url = discover_primecaptain_url(
-                    f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Match results",
-                    slug,
+                results_query = f'site:primecaptain.com/cricket/records/venues-grounds/ "{slug}" "{label}" Match results'
+                totals_query = f'site:primecaptain.com/cricket/records/venues-grounds/ "{slug}" "{label}" Team Highest Innings Totals'
+                results_url = discover_source_url(
+                    results_query, slug, {"primecaptain.com", "www.primecaptain.com"},
+                    alias_query=f"site:primecaptain.com/cricket/records/venues-grounds/ {venue.split(',')[0]} T20 match results",
+                    attempts=google_discovery_attempts,
                 )
-                totals_url = discover_primecaptain_url(
-                    f"site:primecaptain.com/cricket/records/venues-grounds/ {slug} {label} Team Highest Innings Totals",
-                    slug,
+                google_discovered_urls.append(results_url)
+                totals_url = discover_source_url(
+                    totals_query, slug, {"primecaptain.com", "www.primecaptain.com"},
+                    alias_query=f"site:primecaptain.com/cricket/records/venues-grounds/ {venue.split(',')[0]} T20 innings totals",
+                    attempts=google_discovery_attempts,
                 )
+                google_discovered_urls.append(totals_url)
             rows = collect_rows(results_url, totals_url, venue, target_date, match_format)
+            if results_url in google_discovered_urls and totals_url in google_discovered_urls:
+                for row in rows:
+                    row["google_discovered"] = True
             fresh.extend(rows)
             print(f"PrimeCaptain {match_format}: collected {len(rows)} exact-ground aggregate venue summaries (not batter/bowler-reconciled scorecards).")
+        except DiscoveryError as exc:
+            discovery_block_status = exc.status
+            failures.append(f"{match_format}: {exc}")
+            print(f"Google venue discovery {exc.status}: {exc}", file=sys.stderr)
         except Exception as exc:
             failures.append(f"{match_format}: {exc}")
             print(f"PrimeCaptain {match_format} venue source unavailable: {exc}", file=sys.stderr)
@@ -383,16 +451,32 @@ def main():
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
-    data["google_discovered_venue_status"] = "success" if len(ordered) == 10 else "partial"
-    data["google_discovered_venue_source_urls"] = sorted({
-        str(row.get("source") or "") for row in fresh if row.get("source")
-    } | {
-        str(row.get("source_url") or "") for row in fresh if row.get("source_url")
-    })
+    validated_google_rows = [
+        row for row in fresh if row.get("google_discovered") is True
+        and row.get("source") in google_discovered_urls
+        and row.get("source_url") in google_discovered_urls
+        and is_eligible_mens_t20_venue_row(row, venue, target_date)
+    ]
+    canonical_google_urls = sorted(set(google_discovered_urls))
+    discovery_status = resolve_discovery_status(
+        canonical_google_urls, validated_google_rows, discovery_block_status
+    )
+    data["google_discovered_venue_status"] = discovery_status
+    data["google_discovered_venue_source_urls"] = canonical_google_urls
+    data["google_discovered_venue_discovery_attempts"] = google_discovery_attempts
+    data["google_discovered_venue_funnel"] = {
+        "raw_result_count": sum(x["raw_result_count"] for x in google_discovery_attempts),
+        "after_domain_filter_count": sum(x["after_domain_filter_count"] for x in google_discovery_attempts),
+        "after_page_type_filter_count": sum(x["after_page_type_filter_count"] for x in google_discovery_attempts),
+        "canonical_url_count": len(canonical_google_urls),
+    }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Eligible men's T20-family exact-ground venue summaries: {len(ordered)}/10 (aggregate source tier).")
     if failures:
         print("Venue source warnings: " + "; ".join(failures), file=sys.stderr)
+    if discovery_status != "success":
+        raise SystemExit("Venue discovery gate blocked: " + discovery_status + "; canonical Google URLs="
+                         + str(len(canonical_google_urls)) + ".")
     if len(ordered) < 10:
         raise SystemExit("Exact-ground all-format sample remains incomplete; strict report delivery stays blocked.")
 
