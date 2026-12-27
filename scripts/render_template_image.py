@@ -10,6 +10,7 @@ try:
 except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+from fixture_time import parse_fixture_kickoff
 from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
 ROOT=Path(__file__).resolve().parents[1]
@@ -39,6 +40,9 @@ if partial_squad_report:
         if len([p for p in team.get("players",[]) if p.get("name")]) < 11:
             raise SystemExit(f"Render blocked: published squad for {team.get('name')} is incomplete.")
 else:
+    expected_key="|".join([str(MATCH.get("team_1") or ""),str(MATCH.get("team_2") or ""),str(MATCH.get("date") or "")])
+    if XI.get("target_match_key") != expected_key:
+        raise SystemExit("Render blocked: confirmed XI is not bound to this exact fixture.")
     for team in TEAMS:
         xi_names=xi_teams.get(team.get("name"),[])
         by_name={player_key(p.get("name")):p for p in team.get("players",[]) if p.get("name")}
@@ -51,8 +55,7 @@ else:
 live_state=DATA.get("live_state") or {}
 try:
     local_now=datetime.now(ZoneInfo("Asia/Kolkata"))
-    time_text=str(MATCH.get("time") or "00:00").strip().split()[0]
-    kickoff=datetime.strptime(str(MATCH.get("date") or "")+" "+time_text,"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    kickoff=parse_fixture_kickoff(MATCH)
     match_id=str(MATCH.get("cricbuzz_match_id") or "")
     snapshot_match_id=str(live_state.get("match_id") or "")
     dismissal_snapshot_fresh=(local_now>=kickoff and bool(match_id) and snapshot_match_id==match_id)
