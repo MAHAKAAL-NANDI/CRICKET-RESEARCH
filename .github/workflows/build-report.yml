@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: "main"
+      handoff_package:
+        description: "Use the complete verified package persisted by GOOGLE IT; skip all first-stage source routing and collection"
+        required: false
+        type: boolean
+        default: false
       dry_run:
         description: "Run final readiness, render and delivery guards without contacting Telegram or recording a receipt"
         required: false
@@ -258,7 +263,7 @@ jobs:
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
       - name: Collect from the central provider adapter registry
-        if: steps.refresh.outputs.refresh == 'true'
+        if: steps.refresh.outputs.refresh == 'true' && inputs.handoff_package != true
         timeout-minutes: 16
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
@@ -268,6 +273,7 @@ jobs:
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
       - name: Build central shared cricket source hub
+        if: inputs.handoff_package != true
         run: python scripts/source_hub.py
       - name: Check exact-fixture official XI provenance
         id: xi_gate
