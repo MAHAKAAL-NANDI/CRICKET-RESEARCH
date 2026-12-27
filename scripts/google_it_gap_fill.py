@@ -7,6 +7,7 @@ the section-specific Google search entry point only for sections still incomplet
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import subprocess
@@ -14,7 +15,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urljoin, urlparse, urlsplit
 
 try:
     from google_it_bridge import run_bridge, _AnchorParser, _google_search_html
@@ -85,6 +86,25 @@ def _valid_player_histories(data: dict) -> bool:
     return True
 
 
+def unwrap_google_result_url(href: str) -> str:
+    value = html.unescape(str(href or "")).strip()
+    parsed = urlsplit(value)
+    host = (parsed.hostname or "").casefold().rstrip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    if host.startswith("google.") or host in {"google.com", "google.co.uk", "google.co.in"}:
+        if parsed.path == "/url":
+            query = parse_qs(parsed.query)
+            value = (query.get("q") or query.get("url") or [""])[0]
+    elif not parsed.scheme and not parsed.netloc:
+        value = urljoin("https://www.google.com", value)
+        parsed = urlsplit(value)
+        if parsed.path == "/url":
+            query = parse_qs(parsed.query)
+            value = (query.get("q") or query.get("url") or [""])[0]
+    return value
+
+
 def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
     """Run squad-section Google discovery; URLs remain unverified candidates."""
     target = data.get("target_match") or {}
@@ -118,7 +138,8 @@ def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
                 body = _google_search_html(query)
                 parser = _AnchorParser()
                 parser.feed(body)
-                for href in parser.links:
+                for raw_href in parser.links:
+                    href = unwrap_google_result_url(raw_href)
                     parsed = urlparse(href)
                     host = (parsed.hostname or "").lower().removeprefix("www.")
                     if parsed.scheme != "https" or not any(host == domain or host.endswith("." + domain) for domain in allowed_domains):
