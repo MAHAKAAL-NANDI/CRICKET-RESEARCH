@@ -51,7 +51,7 @@ def fixture():
 
 
 class RendererPathTests(unittest.TestCase):
-    def render(self):
+    def render(self, _legacy_hub_flag=None):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
         shutil.copytree(ROOT / "scripts", tmp / "scripts")
