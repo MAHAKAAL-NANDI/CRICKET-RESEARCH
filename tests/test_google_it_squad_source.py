@@ -101,7 +101,7 @@ class GoogleSquadSourceTests(unittest.TestCase):
             "cricbuzz_match_id": "167537",
         }
         with patch("scripts.google_it_squad_source.urllib.request.urlopen",
-                   return_value=FakeResponse(html)):
+                   return_value=FakeResponse(html, "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match")):
             first = verify_candidate({
                 "team": "Brisbane Heat",
                 "url": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match",
