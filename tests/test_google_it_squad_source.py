@@ -34,10 +34,10 @@ def cricbuzz_two_column_html():
         "<div class='w-1/2'>",
     ]
     for i in range(14):
-        parts.append(f'<a href="https://www.cricbuzz.com/profiles/{i}/player-a-{i}">Alpha Player {i}</a>')
+        parts.append(f'<a href="https://www.cricbuzz.com/profiles/{i}/player-a-{i}"><span>Alpha Player {i}</span><span>(C)</span><div>Bowling Allrounder</div></a>')
     parts.append("</div><div class='w-1/2'>")
     for i in range(14):
-        parts.append(f'<a href="https://www.cricbuzz.com/profiles/{i+20}/player-b-{i}">Beta Player {i}</a>')
+        parts.append(f'<a href="https://www.cricbuzz.com/profiles/{i+20}/player-b-{i}"><span>Beta Player {i}</span><span>(WK)</span><div>WK-Batter</div></a>')
     parts.append("</div></div></body></html>")
     return "".join(parts)
 
