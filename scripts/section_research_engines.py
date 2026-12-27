@@ -45,6 +45,7 @@ def _venue_key(value):
     first_segment = raw.split(",", 1)[0].strip()
     compact = re.sub(r"[^a-z0-9]+", " ", first_segment).strip()
     aliases = {
+        "eden park outer oval": "kennards hire community oval",
         "engie stadium": "sydney showground stadium",
         "sydney showground stadium": "sydney showground stadium",
     }
