@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
-from scripts.scorecard_validation import ScorecardCache, validate_scorecard
+from scripts.scorecard_validation import ScorecardCache, canonicalize_url, validate_scorecard
 
 
 class _TextExtractor(HTMLParser):
@@ -208,7 +208,7 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
         ):
             scorecard = {
                 "match_id": requested_id, "format": match.get("format", ""),
-                "gender": "unknown", "result": result or status,
+                "gender": "female" if re.search(r"women", str((match.get("series") or {}).get("slug", "")) + " " + requested_slug, re.I) else "male", "result": result or status,
                 "innings": [], "dls_applied": False,
             }
         else:
@@ -234,7 +234,7 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
                 "format": match.get("format") or "",
                 "gender": "female" if re.search(
                     r"women", str((match.get("series") or {}).get("slug", "")) + " " + requested_slug, re.I
-                ) else "unknown",
+                ) else "male",
                 "result": result,
                 "dls_applied": dls_applied,
                 "dls_target_note": dls_target_note,
@@ -270,7 +270,8 @@ def validate_espncricinfo_html(html: str, requested_url: str, fetched_at=None):
         return {
             "record_type": "innings_scorecard",
             "source_tier": "retrieved_scorecard",
-            "source_url": requested_url,
+            "source_url": canonicalize_url(requested_url),
+            "source": canonicalize_url(requested_url),
             "fetched_at": fetched_at or datetime.now(timezone.utc).isoformat(),
             "validation_status": "rejected",
             "validation_reason": f'parser_error: {parsed["parser_error"]}',
