@@ -91,6 +91,29 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertTrue(any('"Side A"' in query for query in queries))
         self.assertTrue(any('"Side B"' in query for query in queries))
 
+    def test_google_searches_are_independent_by_section_and_expand_across_rounds(self):
+        section_queries = {}
+        for section in ("h2h", "team_form", "venue", "same_ground", "ground_metrics"):
+            captured = []
+            bridge.discover_scorecard_urls(
+                "ENGIE Stadium, Sydney, Australia", "2026-12-27",
+                lambda query: captured.append(query) or "",
+                ["Side A", "Side B"], section=section, search_round=0,
+            )
+            section_queries[section] = captured
+        self.assertTrue(all('"Side A" "Side B"' in q for q in section_queries["h2h"]))
+        self.assertTrue(all('"ENGIE Stadium, Sydney, Australia"' in q for q in section_queries["venue"]))
+        self.assertTrue(all('"Side A"' in q or '"Side B"' in q for q in section_queries["team_form"]))
+        self.assertTrue(all('"ENGIE Stadium, Sydney, Australia"' in q for q in section_queries["same_ground"]))
+        self.assertEqual(section_queries["ground_metrics"], section_queries["venue"])
+        round_three = []
+        bridge.discover_scorecard_urls(
+            "ENGIE Stadium", "2026-12-27", lambda query: round_three.append(query) or "",
+            ["Side A", "Side B"], section="venue", search_round=3,
+        )
+        self.assertNotEqual(section_queries["venue"][0], round_three[0])
+        self.assertIn("2025", round_three[0])
+
     def test_google_discovery_prioritizes_exact_ground_and_expands_candidate_cap(self):
         queries = []
         links = "".join(
