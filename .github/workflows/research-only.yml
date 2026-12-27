@@ -236,6 +236,11 @@ jobs:
             output/cricket_research_report.xlsx
           if-no-files-found: warn
           retention-days: 7
+      - name: Fail research job when neither final XI nor squad preview is ready
+        if: steps.final.outcome != 'success' && steps.preview.outcome != 'success'
+        run: |
+          echo "::error::Research readiness failed: neither final-XI nor published-squad preview validation passed. Artifacts retained for diagnosis; delivery must not proceed."
+          exit 1
       - name: Publish readiness summary
         if: always()
         run: |
