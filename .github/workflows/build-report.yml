@@ -151,7 +151,7 @@ jobs:
       - name: Poll Cricbuzz live scorecard for confirmed playing XI
         id: playing_xi
         run: python scripts/poll_cricbuzz_playing_xi.py
-      - name: Apply verified XI and remove non-playing squad members
+      - name: Revalidate published squads while keeping official XI separate
         run: python scripts/fetch_match_squads.py
       - name: Enforce men's T20/T20I player-history format
         run: python scripts/enforce_t20_histories.py
