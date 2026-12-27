@@ -20,8 +20,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
 def shared_rows(record_type="match", sections=None, player=None):
     # Alert rendering consumes only canonical records already checked by the
-    # strict readiness validator. Unvalidated source-hub rows must not replace
-    # the exact records whose completeness authorized Telegram delivery.
+    # strict readiness validator. Research data is read directly from the
+    # verified section payloads whose completeness authorized delivery.
     return []
 
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
