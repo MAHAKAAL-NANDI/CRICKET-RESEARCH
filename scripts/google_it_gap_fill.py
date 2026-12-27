@@ -16,9 +16,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from scripts.google_it_bridge import run_bridge
-from scripts.validate_research_ready import validate_player_history_coverage, validate_ground_stats
-from scripts.validate_squad_preview import main as validate_all_sections
+try:
+    from google_it_bridge import run_bridge
+    from validate_research_ready import validate_player_history_coverage, validate_ground_stats
+    from validate_squad_preview import main as validate_all_sections
+except ModuleNotFoundError:
+    from scripts.google_it_bridge import run_bridge
+    from scripts.validate_research_ready import validate_player_history_coverage, validate_ground_stats
+    from scripts.validate_squad_preview import main as validate_all_sections
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
@@ -71,7 +76,10 @@ def _valid_player_histories(data: dict) -> bool:
 
 def discover_squad_source_candidates(data: dict, search_round: int) -> dict:
     """Run squad-section Google discovery; URLs remain unverified candidates."""
-    from scripts.google_it_bridge import _AnchorParser, _google_search_html
+    try:
+        from google_it_bridge import _AnchorParser, _google_search_html
+    except ModuleNotFoundError:
+        from scripts.google_it_bridge import _AnchorParser, _google_search_html
 
     target = data.get("target_match") or {}
     teams = [str(target.get("team_1") or "").strip(), str(target.get("team_2") or "").strip()]
@@ -191,7 +199,10 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
                 # Statsguru performs an individual Google profile lookup for each
                 # player whose direct metadata/profile lookup cannot resolve an ID.
                 try:
-                    from scripts.fetch_espncricinfo_statsguru_direct import main as stats_guru_main
+                    try:
+                        from fetch_espncricinfo_statsguru_direct import main as stats_guru_main
+                    except ModuleNotFoundError:
+                        from scripts.fetch_espncricinfo_statsguru_direct import main as stats_guru_main
                     stats_guru_main()
                 except Exception as exc:
                     print(f"Google player-history discovery failed; next round will retry: {exc}", flush=True)
@@ -206,7 +217,10 @@ def run_gap_fill(*, sleep_seconds: int = 20) -> int:
                 except Exception as exc:
                     print(f"Google squad-source discovery failed; next round will retry: {exc}", flush=True)
                 try:
-                    from scripts.fetch_match_squads import main as squad_main
+                    try:
+                        from fetch_match_squads import main as squad_main
+                    except ModuleNotFoundError:
+                        from scripts.fetch_match_squads import main as squad_main
                     squad_main()
                 except Exception as exc:
                     print(f"Published-squad source retry failed; next round will retry: {exc}", flush=True)
