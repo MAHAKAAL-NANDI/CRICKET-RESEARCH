@@ -81,6 +81,9 @@ class SquadPreviewValidationTests(unittest.TestCase):
             "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
             "same_ground_last_5": {
                 "verified": True,
+                "coverage_complete": True,
+                "coverage_source_url": "https://www.espncricinfo.com/records/ground/team-match-results/example",
+                "coverage_by_team": {"Team A": 5, "Team B": 5},
                 "by_team": {
                     team: [
                         {"date": f"2026-09-{i:02d}", "team": team,
@@ -275,6 +278,25 @@ class SquadPreviewValidationTests(unittest.TestCase):
     def test_rejects_unverified_same_ground_section(self):
         data = self.sample()
         data["same_ground_last_5"]["verified"] = False
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_accepts_audited_shorter_same_ground_history_when_fewer_exist(self):
+        data = self.sample()
+        same = data["same_ground_last_5"]
+        same["coverage_complete"] = True
+        same["coverage_source_url"] = "https://www.espncricinfo.com/records/ground/team-match-results/example"
+        same["coverage_by_team"] = {"Team A": 5, "Team B": 3}
+        same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
+        self.validate(data)
+
+    def test_rejects_shorter_same_ground_history_without_exhaustive_source_audit(self):
+        data = self.sample()
+        same = data["same_ground_last_5"]
+        same["coverage_complete"] = True
+        same["coverage_source_url"] = ""
+        same["coverage_by_team"] = {"Team A": 5, "Team B": 3}
+        same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
         with self.assertRaises(SystemExit):
             self.validate(data)
 

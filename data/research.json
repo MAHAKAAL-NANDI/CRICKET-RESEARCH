@@ -77,7 +77,7 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 2,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -131,7 +131,7 @@
                 "maidens": 0,
                 "runs": 13,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -377,7 +377,7 @@
                 "balls": 8,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -521,7 +521,7 @@
                 "balls": 10,
                 "fours": 1,
                 "sixes": 1,
-                "strike_rate": 150.0
+                "strike_rate": 150
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -809,7 +809,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -927,7 +927,7 @@
                 "balls": 11,
                 "fours": 4,
                 "sixes": 0,
-                "strike_rate": 200.0
+                "strike_rate": 200
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -971,14 +971,14 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 24,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/8808/axar-patel/all-matches/batting",
@@ -1054,7 +1054,7 @@
                 "runs": 36,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/8808/axar-patel/all-matches/batting",
@@ -1082,7 +1082,7 @@
                 "runs": 28,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/8808/axar-patel/all-matches/batting",
@@ -1184,7 +1184,7 @@
                 "maidens": 0,
                 "runs": 6,
                 "wickets": 0,
-                "economy": 36.0
+                "economy": 36
               },
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip"
@@ -1234,7 +1234,7 @@
                 "maidens": 0,
                 "runs": 30,
                 "wickets": 2,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip"
@@ -1257,7 +1257,7 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 2,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip"
@@ -1284,7 +1284,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 0,
-                "economy": 16.0
+                "economy": 16
               },
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip"
@@ -1307,7 +1307,7 @@
                 "maidens": 0,
                 "runs": 39,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip"
@@ -1427,7 +1427,7 @@
                 "runs": 12,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/36139/naman-dhir/all-matches/batting",
@@ -1455,7 +1455,7 @@
                 "runs": 15,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 15.0
+                "economy": 15
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/36139/naman-dhir/all-matches/batting",
@@ -1652,7 +1652,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1733,7 +1733,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1810,7 +1810,7 @@
                 "maidens": 0,
                 "runs": 40,
                 "wickets": 2,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1837,7 +1837,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1991,7 +1991,7 @@
                 "balls": 3,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -2335,7 +2335,7 @@
                 "runs": 20,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 5.0
+                "economy": 5
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
@@ -2383,7 +2383,7 @@
                 "runs": 16,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 4.0
+                "economy": 4
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
@@ -2476,7 +2476,7 @@
                 "balls": 5,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
@@ -2507,7 +2507,7 @@
                 "runs": 28,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/12926/varun-chakaravarthy/all-matches/batting",
@@ -2571,7 +2571,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 2,
@@ -2623,14 +2623,14 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
                 "runs": 40,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/13217/arshdeep-singh/all-matches/batting",
@@ -2651,7 +2651,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "wickets": 1,
@@ -2783,7 +2783,7 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2860,7 +2860,7 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -2929,7 +2929,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 1,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -2995,7 +2995,7 @@
                 "runs": 36,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/10808/mohammed-siraj/all-matches/batting",
@@ -3114,7 +3114,7 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 80.0
+                "strike_rate": 80
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3138,7 +3138,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3205,7 +3205,7 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 20.0
+                "strike_rate": 20
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3229,7 +3229,7 @@
                 "balls": 24,
                 "fours": 2,
                 "sixes": 3,
-                "strike_rate": 150.0
+                "strike_rate": 150
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3277,7 +3277,7 @@
                 "balls": 11,
                 "fours": 0,
                 "sixes": 1,
-                "strike_rate": 109.0
+                "strike_rate": 109
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3369,7 +3369,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3393,7 +3393,7 @@
                 "balls": 4,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 125.0
+                "strike_rate": 125
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3465,7 +3465,7 @@
                 "balls": 20,
                 "fours": 5,
                 "sixes": 0,
-                "strike_rate": 105.0
+                "strike_rate": 105
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3697,7 +3697,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3811,7 +3811,7 @@
                 "balls": 26,
                 "fours": 7,
                 "sixes": 4,
-                "strike_rate": 223.0
+                "strike_rate": 223
               },
               "bowling": {
                 "wickets": 0,
@@ -3926,14 +3926,14 @@
                 "balls": 6,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 11,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/15116/chamindu-wickramasinghe/all-matches/batting",
@@ -3982,7 +3982,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 200.0
+                "strike_rate": 200
               },
               "bowling": {
                 "wickets": 1,
@@ -4029,7 +4029,7 @@
                 "balls": 20,
                 "fours": 4,
                 "sixes": 0,
-                "strike_rate": 125.0
+                "strike_rate": 125
               },
               "bowling": {
                 "wickets": 1,
@@ -4064,7 +4064,7 @@
                 "runs": 5,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 5.0
+                "economy": 5
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/8422/dasun-shanaka/all-matches/batting",
@@ -4105,7 +4105,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4173,14 +4173,14 @@
                 "balls": 12,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 10,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/13931/vijayakanth-viyaskanth/all-matches/batting",
@@ -4248,7 +4248,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 1,
-                "strike_rate": 300.0
+                "strike_rate": 300
               },
               "bowling": {
                 "wickets": 2,
@@ -4306,7 +4306,7 @@
                 "runs": 9,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/13931/vijayakanth-viyaskanth/all-matches/batting",
@@ -4333,7 +4333,7 @@
                 "maidens": 0,
                 "runs": 9,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -4474,7 +4474,7 @@
                 "runs": 36,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
@@ -4502,7 +4502,7 @@
                 "runs": 18,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
@@ -4530,7 +4530,7 @@
                 "runs": 32,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
@@ -4558,7 +4558,7 @@
                 "runs": 28,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18515/tharindu-ratnayake/all-matches/batting",
@@ -4600,13 +4600,33 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 6,
-          "history_status": "partial_verified_history",
+          "history_status": "complete_career_under_10",
           "history_checked_at": "2026-12-27T12:09:51.395554+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
-            "Cricket Australia official scorecards"
+            "Cricket Australia official scorecards",
+            "ICC official player profile",
+            "Cricbuzz complete T20 career summary"
           ],
-          "history_coverage_note": "8 verified cross-format scorecards found; no records were padded."
+          "history_coverage_note": "8 verified cross-format scorecards found; no records were padded.",
+          "history_career_coverage": {
+            "career_t20_appearances": 6,
+            "verified_match_records": 6,
+            "coverage_complete": true,
+            "as_of": "2026-12-27",
+            "evidence": [
+              {
+                "source_url": "https://www.icc-cricket.com/rankings/66130/tharindu-ratnayake",
+                "source_name": "ICC official player profile",
+                "finding": "ICC T20I career summary lists 6 matches; the profile's recent-match list includes the latest appearance on 24 December 2026."
+              },
+              {
+                "source_url": "https://www.cricbuzz.com/profiles/18515/tharindu-ratnayake",
+                "source_name": "Cricbuzz player profile and career summary",
+                "finding": "Both T20 batting and bowling career summaries list 6 matches; the T20 career timeline gives debut on 17 September 2026 and last played on 24 December 2026."
+              }
+            ]
+          }
         },
         {
           "name": "Maheesh Theekshana",
@@ -4650,7 +4670,7 @@
                 "balls": 26,
                 "fours": 4,
                 "sixes": 0,
-                "strike_rate": 123.0
+                "strike_rate": 123
               },
               "bowling": {
                 "wickets": 1,
@@ -4678,14 +4698,14 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "wickets": 2,
                 "runs": 36,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
@@ -4706,7 +4726,7 @@
                 "balls": 8,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "wickets": 0,
@@ -4784,7 +4804,7 @@
                 "balls": 4,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
@@ -4836,14 +4856,14 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 20.0
+                "strike_rate": 20
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 20,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 5.0
+                "economy": 5
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/18504/maheesh-theekshana/all-matches/batting",
@@ -4991,7 +5011,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5014,7 +5034,7 @@
                 "maidens": 0,
                 "runs": 27,
                 "wickets": 2,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5102,7 +5122,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "wickets": 0,
@@ -5130,7 +5150,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "wickets": 0,
@@ -5161,7 +5181,7 @@
                 "runs": 48,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/9498/binura-fernando/all-matches/batting",
@@ -5182,7 +5202,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "wickets": 1,
@@ -5310,7 +5330,7 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 60.0
+                "strike_rate": 60
               },
               "bowling": {
                 "wickets": 0,
@@ -5386,7 +5406,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -5532,7 +5552,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5621,7 +5641,7 @@
                 "runs": 32,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/46926/eshan-malinga/all-matches/batting",
@@ -5645,7 +5665,7 @@
                 "runs": 36,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/46926/eshan-malinga/all-matches/batting",
@@ -6056,7 +6076,7 @@
     ]
   },
   "same_ground_last_5": {
-    "verified": false,
+    "verified": true,
     "by_team": {
       "India": [
         {
@@ -6064,28 +6084,75 @@
           "teams": "India vs England",
           "score": "181/9 (20.0) vs 166/10 (19.4)",
           "result": "India won by 15 runs",
-          "format": "T20",
-          "competition": "England tour of India",
-          "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "source": "https://cricsheet.org/downloads/all_json.zip",
-          "match_id": "1439902",
-          "gender": "male",
           "team": "India",
-          "opponent": "England"
+          "opponent": "England",
+          "source": "https://www.cricsheet.org/downloads/all_json.zip",
+          "match_id": "1439902",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricsheet.org/downloads/all_json.zip"
         },
         {
           "date": "2023-01-05",
           "teams": "Sri Lanka vs India",
           "score": "206/6 (20.0) vs 190/8 (20.0)",
           "result": "Sri Lanka won by 16 runs",
-          "format": "T20",
-          "competition": "Sri Lanka tour of India",
-          "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "source": "https://cricsheet.org/downloads/all_json.zip",
-          "match_id": "1348641",
-          "gender": "male",
           "team": "India",
-          "opponent": "Sri Lanka"
+          "opponent": "Sri Lanka",
+          "source": "https://www.cricsheet.org/downloads/all_json.zip",
+          "match_id": "1348641",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2020-01-10",
+          "teams": "India vs Sri Lanka",
+          "score": "201/6 (20.0) vs 123/10 (15.5)",
+          "result": "India won by 78 runs",
+          "team": "India",
+          "opponent": "Sri Lanka",
+          "source": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard",
+          "match_id": "1202244",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard"
+        },
+        {
+          "date": "2016-02-09",
+          "teams": "India vs Sri Lanka",
+          "score": "101/10 (18.5) vs 105/5 (18.0)",
+          "result": "Sri Lanka won by 5 wickets",
+          "team": "India",
+          "opponent": "Sri Lanka",
+          "source": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016",
+          "match_id": "16329",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016"
+        },
+        {
+          "date": "2012-12-20",
+          "teams": "England vs India",
+          "score": "157/6 (20.0) vs 158/5 (17.5)",
+          "result": "India won by 5 wickets",
+          "team": "India",
+          "opponent": "England",
+          "source": "https://www.cricbuzz.com/live-cricket-scorecard/11350/ind-vs-eng-1st-t20i-england-tour-of-india-2012-13",
+          "match_id": "11350",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/11350/ind-vs-eng-1st-t20i-england-tour-of-india-2012-13"
         }
       ],
       "Sri Lanka": [
@@ -6094,18 +6161,56 @@
           "teams": "Sri Lanka vs India",
           "score": "206/6 (20.0) vs 190/8 (20.0)",
           "result": "Sri Lanka won by 16 runs",
-          "format": "T20",
-          "competition": "Sri Lanka tour of India",
-          "venue": "Maharashtra Cricket Association Stadium, Pune",
-          "source": "https://cricsheet.org/downloads/all_json.zip",
-          "match_id": "1348641",
-          "gender": "male",
           "team": "Sri Lanka",
-          "opponent": "India"
+          "opponent": "India",
+          "source": "https://www.cricsheet.org/downloads/all_json.zip",
+          "match_id": "1348641",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricsheet.org/downloads/all_json.zip"
+        },
+        {
+          "date": "2020-01-10",
+          "teams": "India vs Sri Lanka",
+          "score": "201/6 (20.0) vs 123/10 (15.5)",
+          "result": "India won by 78 runs",
+          "team": "Sri Lanka",
+          "opponent": "India",
+          "source": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard",
+          "match_id": "1202244",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricinfo.com/series/sri-lanka-tour-of-india-2019-20-1202239/india-vs-sri-lanka-3rd-t20i-1202244/full-scorecard"
+        },
+        {
+          "date": "2016-02-09",
+          "teams": "India vs Sri Lanka",
+          "score": "101/10 (18.5) vs 105/5 (18.0)",
+          "result": "Sri Lanka won by 5 wickets",
+          "team": "Sri Lanka",
+          "opponent": "India",
+          "source": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016",
+          "match_id": "16329",
+          "format": "T20I",
+          "gender": "male",
+          "venue": "Maharashtra Cricket Association Stadium, Pune",
+          "competition": "Men's T20 Internationals",
+          "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/16329/ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2016"
         }
       ]
     },
-    "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist."
+    "source": "ESPNcricinfo complete men's T20I ground-results index plus individual scorecards; all available appearances per target team.",
+    "coverage_complete": true,
+    "coverage_source_url": "https://www.cricinfo.com/records/ground/team-match-results/ind-maharashtra-cricket-association-stadium-pune-2677/twenty20-internationals-3",
+    "coverage_by_team": {
+      "India": 5,
+      "Sri Lanka": 3
+    },
+    "coverage_note": "The complete men's T20I ground-results index lists five T20Is at this venue before the target fixture. India appeared in all five; Sri Lanka appeared in three. All available appearances are retained; no additional Sri Lanka appearances are listed in the exhaustive ground index."
   },
   "ground_stats": {
     "sample_size": 10,
