@@ -109,19 +109,36 @@ def _normalize_player(value: str) -> str:
     return value
 
 def _extract_names(parser: PageParser, team: str) -> list[str]:
-    # Prefer roster list items, then table-like page text lines. Do not infer names
-    # from search snippets or generic article paragraphs.
-    candidates = list(parser.list_items)
-    candidates.extend(parser.text)
-    names, seen = [], set()
-    for raw in candidates:
-        raw = re.sub(r"^[\d.)\-•]+\s*", "", raw)
-        name = _normalize_player(raw)
-        key = " ".join(name.casefold().split())
-        if name and key not in seen:
-            seen.add(key)
-            names.append(name)
-    return names
+    # Structured roster list items are the strongest extraction signal. When
+    # they provide a full squad, do not mix in page headings/body text: that
+    # previously promoted announcement headlines into extra "players".
+    def extract(candidates):
+        names, seen = [], set()
+        for raw in candidates:
+            raw = re.sub(r"^[\d.)\-•]+\s*", "", raw)
+            name = _normalize_player(raw)
+            key = " ".join(name.casefold().split())
+            if name and key not in seen:
+                seen.add(key)
+                names.append(name)
+        return names
+
+    list_names = extract(parser.list_items)
+    if len(list_names) >= 11:
+        return list_names
+
+    # Fallback for sources whose roster is rendered as table/page lines.
+    # Exclude team headings and announcement labels explicitly.
+    team_key = " ".join(str(team or "").casefold().split())
+    fallback = []
+    for raw in parser.text:
+        normalized = " ".join(str(raw or "").casefold().split())
+        if team_key and team_key in normalized:
+            continue
+        if re.search(r"\b(full squad|squad announcement|team announcement|published squad|players named)\b", normalized):
+            continue
+        fallback.append(raw)
+    return extract(fallback)
 
 def collect_published_squads(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
                              *, searcher=None, fetcher=None) -> dict:
