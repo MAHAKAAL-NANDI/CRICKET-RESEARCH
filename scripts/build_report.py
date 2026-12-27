@@ -26,6 +26,20 @@ ROLE_ORDER = ("Batsman", "All rounder", "Bowler", "Unverified")
 def clean(x):
     return "" if x is None else x
 
+
+def parse_fixture_kickoff(match):
+    """Parse fixture local time without truncating AM/PM or timezone labels."""
+    date_text = str(match.get("date") or "").strip()
+    time_text = str(match.get("time") or "00:00").strip().upper()
+    for suffix in (" IST", " UTC"):
+        time_text = time_text.replace(suffix, "")
+    time_text = time_text.strip()
+    if time_text.endswith((" AM", " PM")):
+        parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %I:%M %p")
+    else:
+        parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %H:%M")
+    return parsed.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+
 def role_group(role, verified=True):
     if verified is False:
         return "Unverified"
@@ -141,8 +155,7 @@ def main():
     snapshot_is_fresh = False
     try:
         local_now = datetime.now(ZoneInfo("Asia/Kolkata"))
-        time_text = str(match.get("time") or "00:00").strip().split()[0]
-        start = datetime.strptime(str(match.get("date") or "") + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        start = parse_fixture_kickoff(match)
         match_started = local_now >= start
         updated_text = str(live_state.get("last_updated") or "")
         updated_at = datetime.fromisoformat(updated_text.replace("Z","+00:00"))
