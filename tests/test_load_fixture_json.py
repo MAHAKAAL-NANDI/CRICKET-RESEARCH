@@ -61,9 +61,14 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats","research_refresh","cricsheet_history_checked_at","fenstats_venue_checked_at","official_playing_xi","image_delivery"):
                 self.assertEqual(second[field],first[field],field)
             for team in second["teams"]:
-                self.assertEqual(len(team["players"]),11)
-                self.assertEqual(len({p["name"] for p in team["players"]}),11)
-                self.assertTrue(all(p["recent_matches"] and p["batting"] and p["bowling"] for p in team["players"]))
+                self.assertEqual(len(team["players"]),14)
+                self.assertEqual(len({p["name"] for p in team["players"]}),14)
+                prior_xi_names=set(self.research()["official_playing_xi"]["teams"][team["name"]])
+                for player in team["players"]:
+                    if player["name"] in prior_xi_names:
+                        self.assertTrue(player["recent_matches"] and player["batting"] and player["bowling"])
+                    else:
+                        self.assertEqual(player["recent_matches"],[])
     def test_role_mapping_survives_both_loaders_and_keeps_bryce_unverified(self):
         fixture=self.fixture()
         fixture["player_roles"]={
