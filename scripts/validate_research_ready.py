@@ -341,8 +341,13 @@ def main():
     for team in teams:
         name=str(team.get("name") or "")
         records=same_by_team.get(name) or []
-        if not same.get("verified") or len(records)<5:
-            raise SystemExit(f"Report blocked: {name} same-ground history has {len(records)}/5 matches.")
+        coverage_count=(same.get("coverage_by_team") or {}).get(name)
+        coverage_source=same.get("coverage_source_url")
+        if (same.get("verified") is not True or same.get("coverage_complete") is not True
+                or not secure_source({"source": coverage_source})
+                or not isinstance(coverage_count, int) or isinstance(coverage_count, bool)
+                or coverage_count < 1 or coverage_count > 5 or len(records) != coverage_count):
+            raise SystemExit(f"Report blocked: {name} same-ground history coverage is not independently complete ({len(records)}/{coverage_count or 5}).")
         keys=set()
         for record in records[:5]:
             if not all(record.get(k) for k in ("date","teams","score","result","venue","source","format","opponent")) or str(record.get("date"))>=target_date or not secure_source(record):
