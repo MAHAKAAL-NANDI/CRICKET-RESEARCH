@@ -18,8 +18,9 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         self.assertIn("steps.window.outputs.pre_match == 'true'", workflow)
         self.assertIn("steps.verify.outputs.confirmed != 'true'", workflow)
         preview = workflow.split("      - name: Dispatch complete squad preview for this fixture", 1)[1]
-        self.assertIn("gh workflow run build-report.yml", preview)
-        self.assertIn('live_refresh=false', preview)
+        self.assertIn("gh workflow run research-only.yml", preview)
+        self.assertIn("no Telegram message is permitted before verified official XIs", preview)
+        self.assertNotIn("gh workflow run build-report.yml", preview)
 
     def test_final_xi_delivery_requires_verified_xi(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
