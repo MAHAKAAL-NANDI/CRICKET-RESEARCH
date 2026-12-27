@@ -227,12 +227,12 @@ def validate_correction_audit(data, expected, target_date):
         if row.get("opponent_score") not in (None, ""):
             parts = (score, str(row.get("opponent_score")))
         else:
-            parts = re.split(r"\\s+vs\\s+", score, maxsplit=1, flags=re.I)
+            parts = re.split(r"\s+vs\s+", score, maxsplit=1, flags=re.I)
         if len(parts) != 2:
             return None
         totals = []
         for part in parts:
-            found = re.match(r"\\s*(\\d+)", part)
+            found = re.match(r"\s*(\d+)", part)
             if not found:
                 return None
             totals.append(int(found.group(1)))
