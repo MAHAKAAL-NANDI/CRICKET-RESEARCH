@@ -114,17 +114,18 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
         round_number = max(0, int(search_round))
     except (TypeError, ValueError):
         year_number, round_number = 0, 0
-    search_year = str(year_number - (round_number // 3)) if year_number else year
+    search_year = str(max(2003, year_number - (round_number // 6))) if year_number else year
     format_label = ("T20", "T20I", "IT20")[round_number % 3]
+    scorecard_phrase = ("full scorecard", "match scorecard", "innings scorecard", "T20 result", "complete scorecard", "scorecard")[round_number % 6]
     teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
     venue_queries = [
-        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" {format_label} {search_year}',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" {format_label} {search_year}',
+        f'site:espncricinfo.com/series/ "{venue}" "{scorecard_phrase}" {format_label} {search_year}',
+        f'site:espncricinfo.com "{venue}" "{scorecard_phrase}" {format_label} {search_year}',
         f'site:espncricinfo.com "{venue}" "{format_label}" "innings" "result" {search_year}',
     ]
     h2h_queries = ([
-        f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" {format_label}',
-        f'site:espncricinfo.com "{teams[1]}" "{teams[0]}" "scorecard" {format_label} {search_year}',
+        f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "{scorecard_phrase}" {format_label}',
+        f'site:espncricinfo.com "{teams[1]}" "{teams[0]}" "{scorecard_phrase}" {format_label} {search_year}',
     ] if len(teams) == 2 else [])
     form_queries = []
     for team in teams[:2]:
