@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from scripts.google_it_squad_source import (
     SquadPageParser, apply_verified_squads, fixture_page_matches,
-    verify_candidate, verify_google_squad_candidates,
+    seed_fixture_squad_source_candidates, verify_candidate, verify_google_squad_candidates,
 )
 
 
@@ -144,6 +144,24 @@ class GoogleSquadSourceTests(unittest.TestCase):
                     "team": "Team A",
                     "url": "https://www.cricbuzz.com/cricket-match-squads/123",
                 }, self.target)
+
+    def test_fixture_configured_squad_urls_are_candidates_not_automatically_trusted(self):
+        data = {"target_match": self.target}
+        fixture = {
+            "target_match": {"cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/123"},
+            "squad_source": "https://www.cricbuzz.com/cricket-match-squads/123",
+            "squad_sources": {
+                "Team A": "https://www.cricbuzz.com/cricket-match-squads/123",
+                "Team B": "https://www.cricbuzz.com/cricket-match-squads/123",
+            },
+            "squads": {"Team A": ["manually supplied name"]},
+        }
+        result = seed_fixture_squad_source_candidates(data, fixture)
+        self.assertEqual(len(result["google_squad_source_candidates"]), 2)
+        self.assertTrue(all(row["status"] == "candidate_not_verified"
+                            for row in result["google_squad_source_candidates"]))
+        self.assertTrue(all(row["fixture_key"] == "Team A|Team B|2026-12-28|Ground"
+                            for row in result["google_squad_source_candidates"]))
 
     def test_two_verified_squads_are_bound_to_fixture_and_preserve_evidence(self):
         verified = {}
