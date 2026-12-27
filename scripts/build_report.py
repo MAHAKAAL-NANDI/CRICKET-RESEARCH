@@ -26,6 +26,20 @@ ROLE_ORDER = ("Batsman", "All rounder", "Bowler", "Unverified")
 def clean(x):
     return "" if x is None else x
 
+
+def parse_fixture_kickoff(match):
+    """Parse fixture local time without truncating AM/PM or timezone labels."""
+    date_text = str(match.get("date") or "").strip()
+    time_text = str(match.get("time") or "00:00").strip().upper()
+    for suffix in (" IST", " UTC"):
+        time_text = time_text.replace(suffix, "")
+    time_text = time_text.strip()
+    if time_text.endswith((" AM", " PM")):
+        parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %I:%M %p")
+    else:
+        parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %H:%M")
+    return parsed.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+
 def role_group(role, verified=True):
     if verified is False:
         return "Unverified"
@@ -58,14 +72,15 @@ def verified_xi_names(xi, team_name, match_key):
     return set(normalized)
 
 def unique_recent_matches(records):
-    """Collapse provider duplicates by one player appearance per date/opponent."""
+    """Collapse provider duplicates without merging distinct T20 formats."""
     unique = {}
     for match in records or []:
         date = str(match.get("date") or "")
         opponent = normalize_player_name(match.get("opponent"))
+        match_format = str(match.get("format") or "").upper()
         if not date or not opponent:
             continue
-        key = (date, opponent)
+        key = (date, opponent, match_format)
         prior = unique.setdefault(key, match)
         if prior is match:
             continue
@@ -140,8 +155,7 @@ def main():
     snapshot_is_fresh = False
     try:
         local_now = datetime.now(ZoneInfo("Asia/Kolkata"))
-        time_text = str(match.get("time") or "00:00").strip().split()[0]
-        start = datetime.strptime(str(match.get("date") or "") + " " + time_text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        start = parse_fixture_kickoff(match)
         match_started = local_now >= start
         updated_text = str(live_state.get("last_updated") or "")
         updated_at = datetime.fromisoformat(updated_text.replace("Z","+00:00"))
@@ -263,7 +277,10 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                history_rows = shared_rows(record_type="player_appearance", player=p.get("name")) or p.get("recent_matches", [])
+                # The hub is an index, not the sole owner of player history.
+                # Merge its rows with verified records retained on the squad row.
+                history_rows = shared_rows(record_type="player_appearance", player=p.get("name"))
+                history_rows.extend(p.get("recent_matches") or [])
                 matches = unique_recent_matches(history_rows)[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
