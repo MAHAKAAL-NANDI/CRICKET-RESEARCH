@@ -105,14 +105,28 @@ def fetch(url):
         return response.read().decode("utf-8", errors="replace")
 
 
-def profile_map(scorecard_url):
-    parser = ProfileLinkParser()
-    parser.feed(fetch(scorecard_url))
+def profile_map(profile_source_urls):
+    """Discover player IDs from published squad pages first, then scorecards."""
+    if isinstance(profile_source_urls, str):
+        profile_source_urls = [profile_source_urls]
     result = {}
-    for name, player_id, slug in parser.links:
-        result.setdefault(profile_norm(name), (player_id, slug))
+    failures = []
+    for source_url in dict.fromkeys(
+        str(url or "").strip() for url in profile_source_urls if str(url or "").strip()
+    ):
+        try:
+            parser = ProfileLinkParser()
+            parser.feed(fetch(source_url))
+            for name, player_id, slug in parser.links:
+                result.setdefault(profile_norm(name), (player_id, slug))
+        except Exception as exc:
+            failures.append(f"{source_url}: {exc}")
     for name, profile in KNOWN_PROFILE_LINKS.items():
         result.setdefault(name, profile)
+    if not result and failures:
+        raise RuntimeError("No Cricbuzz player profiles discovered; " + " | ".join(failures))
+    if failures:
+        print("Some Cricbuzz profile discovery pages failed: " + " | ".join(failures))
     return result
 
 
@@ -265,11 +279,26 @@ def main():
         print("Cricbuzz player-history supplement skipped: target date is invalid.")
         return 0
     scorecard_url = str(match.get("cricbuzz_match_url") or "").strip()
-    if not scorecard_url.startswith("https://www.cricbuzz.com/"):
-        print("Cricbuzz player-history supplement skipped: fixture-bound squad URL is unavailable.")
+    squad_url = str(match.get("cricbuzz_squad_url") or "").strip()
+    if not squad_url:
+        fixture_sources = match.get("sources") or []
+        if isinstance(fixture_sources, str):
+            fixture_sources = [fixture_sources]
+        squad_url = next(
+            (str(url) for url in fixture_sources
+             if "/cricket-match-squads/" in str(url)
+             and str(url).startswith("https://www.cricbuzz.com/")),
+            "",
+        )
+    profile_sources = [
+        url for url in (squad_url, scorecard_url)
+        if url.startswith("https://www.cricbuzz.com/")
+    ]
+    if not profile_sources:
+        print("Cricbuzz player-history supplement skipped: fixture-bound squad/scorecard URLs are unavailable.")
         return 0
     try:
-        profiles = profile_map(scorecard_url)
+        profiles = profile_map(profile_sources)
     except Exception as exc:
         print("Cricbuzz profile-link discovery unavailable: " + str(exc))
         return 0
