@@ -84,7 +84,7 @@ def unique_recent_matches(records):
 
 
 def merge_player_history_rows(shared_records, retained_records):
-    """Merge the hub index with verified player-row history before rendering."""
+    """Merge independently collected player rows with the published-squad history before rendering."""
     return unique_recent_matches(list(shared_records or []) + list(retained_records or []))
 
 
@@ -294,7 +294,7 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                # The hub is an index, not the sole owner of player history.
+                # Player histories are retained directly with each published-squad player.
                 matches = merge_player_history_rows(
                     shared_rows(record_type="player_appearance", player=p.get("name")),
                     p.get("recent_matches"),
@@ -327,7 +327,7 @@ def main():
     header_row = row
     all_match_rows = [item for item in shared_rows() if is_completed_match_before_target(item, match.get('date'))]
     target_venue = canonical_ground(match.get("venue"))
-    # Merge source-hub scorecards with the independently collected venue panel.
+    # Merge independently collected scorecards from the venue and H2H panels.
     # A partial hub result must never suppress the verified fallback sample.
     venue_candidates = all_match_rows + [
         item for item in (data.get("venue_last_10_matches") or [])
@@ -408,7 +408,7 @@ def main():
     # shared pool, regardless of which collector/provider originally supplied them.
     # The venue panel above remains the separate last-ten sample across all teams.
     target_venue_norm = canonical_ground(match.get("venue"))
-    # Team-form scorecards are also normalized into match records by source_hub;
+    # Team-form scorecards remain in their own section payload;
     # query the canonical match pool once to avoid duplicate team-oriented copies.
     shared_match_pool = shared_rows(record_type="match")
     for team_name in team_names[:2]:
