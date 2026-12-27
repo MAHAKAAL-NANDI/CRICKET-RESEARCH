@@ -187,11 +187,17 @@ class SquadPreviewValidationTests(unittest.TestCase):
         data["teams"][0]["players"][0]["recent_matches"][1]["match_id"] = data["teams"][0]["players"][0]["recent_matches"][0]["match_id"]
         with self.assertRaises(SystemExit):
             self.validate(data)
-    def test_rejects_preview_after_official_xi_confirmation(self):
+    def test_accepts_complete_published_squad_research_after_official_xi_confirmation(self):
         data = self.sample()
         data["official_playing_xi"] = {"status": "confirmed"}
-        with self.assertRaises(SystemExit):
-            self.validate(data)
+        self.validate(data)
+
+    def test_official_xi_status_does_not_reduce_full_squad_research_scope(self):
+        data = self.sample()
+        data["official_playing_xi"] = {"status": "confirmed", "teams": {"Team A": ["Team A Player 0"]}}
+        self.validate(data)
+        self.assertEqual(len(data["teams"][0]["players"]), 23)
+        self.assertEqual(len(data["teams"][1]["players"]), 23)
 
     def test_rejects_fixture_key_mismatch(self):
         data = self.sample()
