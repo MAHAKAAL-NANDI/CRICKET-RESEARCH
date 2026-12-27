@@ -2,7 +2,7 @@
 """Build one consolidated, side-by-side cricket research Excel sheet."""
 import json
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from openpyxl import Workbook
@@ -31,14 +31,17 @@ def parse_fixture_kickoff(match):
     """Parse fixture local time without truncating AM/PM or timezone labels."""
     date_text = str(match.get("date") or "").strip()
     time_text = str(match.get("time") or "00:00").strip().upper()
-    for suffix in (" IST", " UTC"):
-        time_text = time_text.replace(suffix, "")
-    time_text = time_text.strip()
+    tz = ZoneInfo("Asia/Kolkata")
+    if time_text.endswith(" UTC"):
+        time_text = time_text[:-4].strip()
+        tz = timezone.utc
+    elif time_text.endswith(" IST"):
+        time_text = time_text[:-4].strip()
     if time_text.endswith((" AM", " PM")):
         parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %I:%M %p")
     else:
         parsed = datetime.strptime(date_text + " " + time_text, "%Y-%m-%d %H:%M")
-    return parsed.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    return parsed.replace(tzinfo=tz)
 
 def role_group(role, verified=True):
     if verified is False:
@@ -90,6 +93,12 @@ def unique_recent_matches(records):
                 if value not in (None, "") and target.get(stat) in (None, ""):
                     target[stat] = value
     return sorted(unique.values(), key=lambda item: str(item.get("date") or ""), reverse=True)
+
+
+def merge_player_history_rows(shared_records, retained_records):
+    """Merge the hub index with verified player-row history before rendering."""
+    return unique_recent_matches(list(shared_records or []) + list(retained_records or []))
+
 
 def match_value(match, kind):
     data = match.get(kind) or {}
@@ -278,10 +287,10 @@ def main():
                     continue
                 p = plist[idx]
                 # The hub is an index, not the sole owner of player history.
-                # Merge its rows with verified records retained on the squad row.
-                history_rows = shared_rows(record_type="player_appearance", player=p.get("name"))
-                history_rows.extend(p.get("recent_matches") or [])
-                matches = unique_recent_matches(history_rows)[:10]
+                matches = merge_player_history_rows(
+                    shared_rows(record_type="player_appearance", player=p.get("name")),
+                    p.get("recent_matches"),
+                )[:10]
                 for subrow, kind, label in ((row, "batting", "Batting"), (row+1, "bowling", "Bowling")):
                     ws.cell(subrow, base, clean(p.get("name")))
                     ws.cell(subrow, base+1, label)
