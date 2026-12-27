@@ -157,8 +157,6 @@ class RendererPathTests(unittest.TestCase):
         self.assertIn("BAT", rendered)
         self.assertIn("BALL", rendered)
         self.assertIn("10", rendered)
-        self.assertNotIn("BAT", rendered)
-        self.assertNotIn("BALL", rendered)
         self.assertNotIn("LAST 10 MATCHES", rendered)
 
     def test_workbook_builds(self):
