@@ -4,9 +4,13 @@ on:
   push:
     branches:
       - feat/google-scorecard-validation-pipeline
+      - feat/espncricinfo-full-scorecard-parser
     paths:
       - scripts/scorecard_validation.py
       - tests/test_scorecard_validation.py
+      - scripts/espncricinfo_scorecard_parser.py
+      - tests/test_espncricinfo_scorecard_parser.py
+      - tests/fixtures/espncricinfo/**
   pull_request:
     paths:
       - scripts/scorecard_validation.py
