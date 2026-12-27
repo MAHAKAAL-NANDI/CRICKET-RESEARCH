@@ -170,6 +170,11 @@ class RendererPathTests(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr[-2000:])
 
+    def test_renderer_rejects_stale_xi_and_uses_shared_fixture_time(self):
+        source = (ROOT / "scripts/render_template_image.py").read_text(encoding="utf-8")
+        self.assertIn('XI.get("target_match_key") != expected_key', source)
+        self.assertIn("kickoff=parse_fixture_kickoff(MATCH)", source)
+
 
 if __name__ == "__main__":
     unittest.main()
