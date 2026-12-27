@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.google_it_gap_fill import discover_squad_source_candidates, section_completeness, unwrap_google_result_url
+from scripts.google_it_gap_fill import _valid_squad, discover_squad_source_candidates, section_completeness, unwrap_google_result_url
 
 
 class GoogleITSquadDiscoveryTests(unittest.TestCase):
@@ -27,6 +27,30 @@ class GoogleITSquadDiscoveryTests(unittest.TestCase):
             unwrap_google_result_url(redirect),
             "https://www.cricbuzz.com/cricket-match-squads/123",
         )
+
+    def test_squad_section_requires_fetched_and_verified_source_evidence_for_both_teams(self):
+        key = "Team A|Team B|2026-12-28"
+        players = {
+            "Team A": [f"A{i}" for i in range(11)],
+            "Team B": [f"B{i}" for i in range(11)],
+        }
+        data = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-28"},
+            "squad_source": {"fixture_key": key, "status": "published_match_squads"},
+            "teams": [{"name": team, "players": [{"name": name} for name in players[team]]}
+                      for team in ("Team A", "Team B")],
+            "published_squads": {
+                "fixture_key": key, "status": "published_match_squads", "teams": players,
+                "sources": {team: "https://www.cricbuzz.com/cricket-match-squads/123"
+                            for team in ("Team A", "Team B")},
+                "verification": {team: {"status": "fixture_supplied_source"}
+                                 for team in ("Team A", "Team B")},
+            },
+        }
+        self.assertFalse(_valid_squad(data))
+        for team in ("Team A", "Team B"):
+            data["published_squads"]["verification"][team] = {"status": "verified_published_squad"}
+        self.assertTrue(_valid_squad(data))
 
     def test_non_allowlisted_google_urls_are_not_saved_as_squad_candidates(self):
         data = {
