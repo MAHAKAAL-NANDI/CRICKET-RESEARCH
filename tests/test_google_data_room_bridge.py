@@ -151,7 +151,7 @@ class GoogleDataRoomBridgeTests(unittest.TestCase):
         result = bridge._merge_google_same_ground(
             research, [record],
             {"team_1": "Side A", "team_2": "Side B"},
-            {"venue_slug": "engie-stadium-sydney"},
+            IDENTITY,
         )
         self.assertTrue(result["verified"])
         self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
