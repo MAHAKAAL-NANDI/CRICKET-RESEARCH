@@ -27,7 +27,7 @@ PROVIDER_TIMEOUT_CAPS = {
 PROVIDER_PRIORITY = {
     "cricsheet": 0, "cricbuzz": 1, "opencricket": 2,
     "cricket_australia": 3, "bigballsdata": 4, "fenstats": 5,
-    "google_discovered": 6, "official_league_sources": 7,
+    "google_discovered": 99, "official_league_sources": 7,
     "pcb": 8, "pavilion_t20_max": 9, "espncricinfo": 10,
 }
 
