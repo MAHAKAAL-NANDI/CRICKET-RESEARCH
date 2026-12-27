@@ -155,6 +155,16 @@ jobs:
           fi
           echo "continuation=false" >> "$GITHUB_OUTPUT"
           exit "$code"
+      - name: Calculate and require venue sample metrics before report validation
+        run: python scripts/calculate_venue_sample_stats.py
+      - name: Normalize T20 player history requirements
+        run: |
+          python scripts/enforce_t20_histories.py --mark
+      - name: Persist search cursor and derived metrics before continuation
+        if: steps.gapfill.outputs.continuation == 'true'
+        env:
+          PERSIST_BRANCH: ${{ github.ref_name }}
+        run: python scripts/persist_research_data.py
       - name: Dispatch continuation without repeating initial source collection
         if: steps.gapfill.outputs.continuation == 'true'
         env:
@@ -162,11 +172,6 @@ jobs:
         run: |
           gh workflow run research-only.yml --ref "$GITHUB_REF_NAME" \
             -f slot="$MATCH_SLOT" -f force_refresh=false -f resume_google_gap_fill=true
-      - name: Calculate and require venue sample metrics before report validation
-        run: python scripts/calculate_venue_sample_stats.py
-      - name: Normalize T20 player history requirements
-        run: |
-          python scripts/enforce_t20_histories.py --mark
       - name: Validate all-section published-squad research completeness
         if: steps.gapfill.outputs.continuation != 'true'
         id: complete
