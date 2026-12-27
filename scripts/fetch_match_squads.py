@@ -20,22 +20,27 @@ def main():
     expected = [str(target.get("team_1") or "").strip(), str(target.get("team_2") or "").strip()]
     date = str(target.get("date") or "").strip()
     key = "|".join(expected + [date])
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    verified_google = data.get("google_verified_squads") or {}
+    verified_sources = data.get("google_verified_squad_sources") or {}
     source = str(fixture.get("squad_source") or "").strip()
     squad_sources = fixture.get("squad_sources") or {}
-    squads = fixture.get("squads") or {}
+    squads = fixture.get("squads") or verified_google
     if not all(expected) or expected[0] == expected[1] or not date:
         raise SystemExit("Fixture squad loader: data/fixture.json has no valid target fixture.")
-    if not source.startswith("https://"):
-        raise SystemExit("Fixture squad loader: squad_source must be an HTTPS source.")
-    team_sources = {team: str(squad_sources.get(team) or source).strip() for team in expected}
-    if any(not value.startswith("https://") for value in team_sources.values()):
-        raise SystemExit("Fixture squad loader: each team squad source must be HTTPS.")
+    if not source:
+        source = next((str((verified_sources.get(team) or {}).get("source_url") or "") for team in expected
+                       if (verified_sources.get(team) or {}).get("source_url")), "")
+    team_sources = {
+        team: str(squad_sources.get(team) or source or (verified_sources.get(team) or {}).get("source_url") or "").strip()
+        for team in expected
+    }
     for team in expected:
         names = [str(name).strip() for name in squads.get(team, []) if str(name).strip()]
         if len(names) < 11 or len({norm(name) for name in names}) != len(names):
             raise SystemExit(f"Fixture squad loader: {team} needs at least 11 unique published squad names.")
-
-    data = json.loads(DATA.read_text(encoding="utf-8"))
+        if not team_sources[team].startswith("https://"):
+            raise SystemExit(f"Fixture squad loader: {team} needs a verified HTTPS published-squad source.")
     match = data.get("target_match") or {}
     active_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     if active_key != key:
@@ -133,7 +138,11 @@ def main():
     data["published_squads"] = {
         "source": source, "sources": team_sources, "status": "published_match_squads",
         "fixture_key": key, "checked_at": checked,
-        "teams": {team: [str(n).strip() for n in squads[team] if str(n).strip()] for team in expected}
+        "teams": {team: [str(n).strip() for n in squads[team] if str(n).strip()] for team in expected},
+        "verification": {
+            team: (verified_sources.get(team) or {}).get("verification", {"status": "fixture_supplied_source"})
+            for team in expected
+        }
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = [len(team["players"]) for team in output]
