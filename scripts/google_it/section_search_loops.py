@@ -155,11 +155,15 @@ def run_section_search_loops(fixture_path=FIXTURE_PATH, research_path=RESEARCH_P
             novel_in_round = 0
             for base in plans[section]:
                 query = base if absolute_round == 1 else _query_round(base, absolute_round, urls)
-                if query in known_queries:
+                start_offset = max(0, (absolute_round - 1) * 10)
+                query_key = f"{query} :: google_start={start_offset}"
+                if query_key in known_queries:
                     continue
-                known_queries.add(query)
+                known_queries.add(query_key)
                 try:
-                    html = searcher(GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "30"}))
+                    html = searcher(GOOGLE_URL + urllib.parse.urlencode({
+                        "q": query, "num": "30", "start": str(start_offset),
+                    }))
                     discovered = _extract_urls(html)
                     for url in discovered:
                         if url not in urls:
