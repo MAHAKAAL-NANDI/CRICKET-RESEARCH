@@ -37,13 +37,6 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt
       - name: Stage selected match slot
         id: stage
         env:
@@ -163,8 +156,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
-          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=false -f dry_run=true
-          echo "Dispatched internal-only squad preview build for slot $MATCH_SLOT; Telegram delivery is disabled until official XIs are verified."
+          gh workflow run research-only.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true
+          echo "Dispatched internal-only squad research for slot $MATCH_SLOT; no Telegram message is permitted before verified official XIs."
 
       - name: Dispatch final XI report build for this fixture
         if: steps.stage.outputs.active == 'true' && steps.verify.outputs.confirmed == 'true' && steps.persist.outputs.dispatch == 'true'
