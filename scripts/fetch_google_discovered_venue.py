@@ -135,6 +135,17 @@ def _search_attempt(query, venue_slug, allowed_hosts):
     return canonical, counts
 
 
+def resolve_discovery_status(canonical_urls, validated_records, blocked_status=""):
+    """Discovery succeeds only when canonical URLs and records validated from them exist."""
+    if blocked_status:
+        return blocked_status
+    if not canonical_urls:
+        return "empty_discovery"
+    if not validated_records:
+        return "partial"
+    return "success"
+
+
 def discover_source_url(query, venue_slug, allowed_hosts, alias_query=None, attempts=None):
     attempts = attempts if attempts is not None else []
     queries = [query] + ([alias_query] if alias_query and alias_query != query else [])
@@ -447,14 +458,9 @@ def main():
         and is_eligible_mens_t20_venue_row(row, venue, target_date)
     ]
     canonical_google_urls = sorted(set(google_discovered_urls))
-    if discovery_block_status:
-        discovery_status = discovery_block_status
-    elif not canonical_google_urls:
-        discovery_status = "empty_discovery"
-    elif not validated_google_rows:
-        discovery_status = "partial"
-    else:
-        discovery_status = "success"
+    discovery_status = resolve_discovery_status(
+        canonical_google_urls, validated_google_rows, discovery_block_status
+    )
     data["google_discovered_venue_status"] = discovery_status
     data["google_discovered_venue_source_urls"] = canonical_google_urls
     data["google_discovered_venue_discovery_attempts"] = google_discovery_attempts
