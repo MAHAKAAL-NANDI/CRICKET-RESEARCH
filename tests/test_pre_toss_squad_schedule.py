@@ -27,6 +27,7 @@ class OfficialXIWatcherScheduleTests(unittest.TestCase):
         self.assertIn("steps.persist.outputs.dispatch == 'true'", dispatch)
         self.assertIn("gh workflow run build-report.yml", dispatch)
         self.assertIn("dry_run=false", dispatch)
+        self.assertIn("-f handoff_package=true", dispatch)
 
     def test_watch_activation_is_one_hour_before_kickoff_with_timezone_conversion(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
