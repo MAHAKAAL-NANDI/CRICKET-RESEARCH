@@ -139,7 +139,7 @@ class RendererPathTests(unittest.TestCase):
         self.assertIn("H. CHASE: 118", output)
         self.assertIn("L. DEFENCE: 100", output)
 
-    def test_pre_xi_squad_table_shows_names_without_empty_history_columns(self):
+    def test_pre_xi_squad_table_shows_full_bat_ball_history_columns(self):
         namespace = self.render(False)
         texts = []
         real = ImageDraw.ImageDraw.text
@@ -153,7 +153,10 @@ class RendererPathTests(unittest.TestCase):
         rendered = "\\n".join(texts)
         self.assertIn("PUBLISHED SQUAD PLAYER", rendered)
         self.assertIn("A Player 0", rendered)
-        self.assertNotIn("SOURCED", rendered)
+        self.assertIn("SOURCED", rendered)
+        self.assertIn("BAT", rendered)
+        self.assertIn("BALL", rendered)
+        self.assertIn("10", rendered)
         self.assertNotIn("BAT", rendered)
         self.assertNotIn("BALL", rendered)
         self.assertNotIn("LAST 10 MATCHES", rendered)
