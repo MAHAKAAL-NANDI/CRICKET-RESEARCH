@@ -7,6 +7,7 @@ on:
       - "scripts/build_report.py"
       - "scripts/verify_official_board_xi.py"
       - "scripts/render_template_image.py"
+      - "tests/test_renderer_paths.py"
       - "scripts/fixture_time.py"
       - "tests/test_fixture_time.py"
       - "scripts/report_player_selection.py"
@@ -62,6 +63,8 @@ jobs:
           python -m unittest tests/test_google_player_history_discovery.py -v
           python -m unittest tests/test_google_data_room_bridge.py -v
           python -m unittest tests/test_report_player_history_merge.py -v
+          python -m unittest tests/test_renderer_paths.py -v
+          python -m unittest tests/test_fixture_time.py -v
           python -m unittest tests/test_same_ground_coverage_merge.py -v
           python -m unittest tests/test_report_player_selection.py -v
           python -m unittest tests/test_delivery_policy.py -v
