@@ -34,6 +34,43 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertEqual(count, 1)
         self.assertEqual(normalized[0]["batting"], {"status": "did_not_bat"})
 
+    def test_final_normalizer_downgrades_stale_complete_status_for_six_records(self):
+        from scripts.enforce_t20_histories import normalize_histories
+        from scripts.validate_research_ready import validate_player_history_coverage
+
+        key = "India|Sri Lanka|2026-12-27"
+        player = {
+            "name": "Example Player",
+            "history_required_records": 10,
+            "history_verified_records": 6,
+            "history_status": "complete_last_10",
+            "recent_matches": [{
+                "date": f"2026-12-{day:02d}",
+                "opponent": f"Opponent {day}",
+                "format": "T20",
+                "gender": "male",
+                "match_id": f"m{day}",
+                "source": f"https://cricsheet.org/matches/m{day}",
+                "batting": {"runs": day},
+                "bowling": {"status": "did_not_bowl"},
+            } for day in range(1, 7)],
+        }
+        data = {
+            "target_match": {
+                "team_1": "India", "team_2": "Sri Lanka",
+                "date": "2026-12-27", "format": "T20I",
+            },
+            "cricsheet_history_target_key": key,
+            "cricsheet_history_checked_at": "2026-12-27T12:00:00+00:00",
+            "teams": [{"name": "India", "players": [player]}],
+        }
+        normalize_histories(data, mark=True, checked="2026-12-27T12:00:00+00:00")
+        self.assertEqual(player["history_status"], "partial_verified_history")
+        self.assertEqual(player["history_verified_records"], 6)
+        valid, reason = validate_player_history_coverage(player)
+        self.assertFalse(valid)
+        self.assertIn("partial histories block report readiness", reason)
+
     def test_zero_records_never_become_complete(self):
         normalized, count = finalize_history_rows([])
         self.assertEqual(normalized, [])
