@@ -322,7 +322,7 @@ def _panel_row_key(row: dict):
 def _merge_recent_rows(existing, incoming, limit=5):
     unique = {}
     for row in list(existing or []) + list(incoming or []):
-        if not isinstance(row, dict) or not row.get("date") or not row.get("source", "").startswith("https://"):
+        if not isinstance(row, dict) or not row.get("date") or not str(row.get("source") or "").startswith("https://"):
             continue
         key = _panel_row_key(row)
         prior = unique.setdefault(key, dict(row))
