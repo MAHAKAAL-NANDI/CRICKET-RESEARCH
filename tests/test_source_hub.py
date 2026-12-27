@@ -59,6 +59,10 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertGreater(priorities["google_discovered"], priorities["espncricinfo"])
         self.assertGreater(priorities["google_discovered"], priorities["fenstats"])
         self.assertGreater(priorities["google_discovered"], priorities["official_league_sources"])
+        self.assertEqual(
+            run_source_adapters.GOOGLE_GAP_FILL_RESERVE_SECONDS,
+            run_source_adapters.PROVIDER_TIMEOUT_CAPS["google_discovered"],
+        )
 
     def test_central_adapter_runner_continues_after_provider_failure(self):
         import subprocess
