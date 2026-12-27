@@ -123,7 +123,8 @@ jobs:
         run: |
           if ! python scripts/google_data_room_bridge.py; then
             echo "::warning::Google-to DATA ROOM bridge did not complete; strict readiness validation remains active."
-          fi      - name: Calculate and require venue sample metrics before report validation
+          fi
+      - name: Calculate and require venue sample metrics before report validation
         run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements and source hub
         run: |
