@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+FIXTURE = ROOT / "data" / "fixture.json"
 MAX_BYTES = 4 * 1024 * 1024
 TIMEOUT = 25
 USER_AGENT = "Mozilla/5.0 (compatible; GOOGLE-IT-CricketResearch/2.0)"
@@ -278,6 +279,35 @@ def apply_verified_squads(data: dict, verified: dict[str, dict]) -> dict:
     return data
 
 
+def seed_fixture_squad_source_candidates(data: dict, fixture: dict) -> dict:
+    """Treat configured URLs as candidates too; never trust fixture roster names without fetching."""
+    target = data.get("target_match") or {}
+    teams = [str(target.get("team_1") or ""), str(target.get("team_2") or "")]
+    fixture_target = fixture.get("target_match") or {}
+    key = "|".join([teams[0], teams[1], str(target.get("date") or ""), str(target.get("venue") or "")])
+    common = str(fixture.get("squad_source") or fixture_target.get("cricbuzz_squad_url") or "").strip()
+    team_sources = fixture.get("squad_sources") or {}
+    candidates = list(data.get("google_squad_source_candidates") or [])
+    seen = {
+        (str(item.get("team") or ""), str(item.get("url") or ""), str(item.get("fixture_key") or ""))
+        for item in candidates if isinstance(item, dict)
+    }
+    for team in teams:
+        url = str(team_sources.get(team) or common).strip()
+        if not url:
+            continue
+        identity = (team, url, key)
+        if identity not in seen:
+            candidates.append({
+                "team": team, "url": url, "query": "fixture-configured squad source",
+                "fixture_key": key, "discovered_at": datetime.now(timezone.utc).isoformat(),
+                "status": "candidate_not_verified",
+            })
+            seen.add(identity)
+    data["google_squad_source_candidates"] = candidates[-100:]
+    return data
+
+
 def verify_google_squad_candidates(data: dict) -> dict:
     target = data.get("target_match") or {}
     candidates = data.get("google_squad_source_candidates") or []
@@ -327,8 +357,10 @@ def verify_google_squad_candidates(data: dict) -> dict:
 def main() -> int:
     try:
         data = json.loads(DATA.read_text(encoding="utf-8"))
+        fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        raise SystemExit(f"GOOGLE IT squad verifier cannot read research.json: {exc}")
+        raise SystemExit(f"GOOGLE IT squad verifier cannot read fixture/research data: {exc}")
+    data = seed_fixture_squad_source_candidates(data, fixture)
     updated = verify_google_squad_candidates(data)
     DATA.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     status = updated.get("google_squad_verification_status")
