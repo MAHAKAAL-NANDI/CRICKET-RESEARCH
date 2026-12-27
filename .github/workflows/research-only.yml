@@ -241,7 +241,11 @@ jobs:
   deliver:
     needs: research
     if: needs.research.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ${{ fromJSON(format('["{0}"]', inputs.slot || '1')) }}
     uses: ./.github/workflows/build-report.yml
     with:
-      slot: "1"
+      slot: ${{ matrix.slot }}
     secrets: inherit
