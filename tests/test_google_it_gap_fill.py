@@ -13,7 +13,7 @@ class GoogleITSquadDiscoveryTests(unittest.TestCase):
             }
         }
         html = '<html><a href="https://www.cricbuzz.com/cricket-match-squads/123">Published squads</a></html>'
-        with patch("scripts.google_it_bridge._google_search_html", return_value=html) as search:
+        with patch("scripts.google_it_gap_fill._google_search_html", return_value=html) as search:
             result = discover_squad_source_candidates(data, 0)
         self.assertEqual(search.call_count, 6)
         candidates = result["google_squad_source_candidates"]
