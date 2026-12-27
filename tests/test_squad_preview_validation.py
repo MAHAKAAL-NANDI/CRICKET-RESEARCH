@@ -81,6 +81,9 @@ class SquadPreviewValidationTests(unittest.TestCase):
             "team_last_5": {n: form_rows(n, "Opponent ") for n in names},
             "same_ground_last_5": {
                 "verified": True,
+                "coverage_complete": True,
+                "coverage_source_url": "https://www.espncricinfo.com/records/ground/team-match-results/example",
+                "coverage_by_team": {"Team A": 5, "Team B": 5},
                 "by_team": {
                     team: [
                         {"date": f"2026-09-{i:02d}", "team": team,
