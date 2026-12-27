@@ -101,31 +101,51 @@ def _google_search_html(query: str) -> str:
 
 
 def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
-                           team_names=()) -> list[str]:
-    """Discover exact-venue scorecards first, then H2H and team-form candidates.
+                           team_names=(), *, section="all", search_round=0) -> list[str]:
+    """Discover scorecards with a separate query set for each report section.
 
-    Google output is only a URL hint. Every candidate is fetched and validated
-    before it can contribute statistics to any report panel.
+    Search rounds vary format labels and historical year windows. Google results
+    remain URL hints; scorecards are fetched and validated before use.
     """
     searcher = searcher or _google_search_html
     year = str(target_date or "")[:4]
+    try:
+        year_number = int(year)
+        round_number = max(0, int(search_round))
+    except (TypeError, ValueError):
+        year_number, round_number = 0, 0
+    search_year = str(year_number - (round_number // 3)) if year_number else year
+    format_label = ("T20", "T20I", "IT20")[round_number % 3]
     teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
-    # Fill the report's most constrained gap first: exact-ground scorecards.
-    # Team/H2H queries follow only after venue discovery has had priority.
-    queries = [
-        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
-        f'site:espncricinfo.com "{venue}" "T20" "innings" "result"',
+    venue_queries = [
+        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" {format_label} {search_year}',
+        f'site:espncricinfo.com "{venue}" "full-scorecard" {format_label} {search_year}',
+        f'site:espncricinfo.com "{venue}" "{format_label}" "innings" "result" {search_year}',
     ]
+    h2h_queries = ([
+        f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" {format_label}',
+        f'site:espncricinfo.com "{teams[1]}" "{teams[0]}" "scorecard" {format_label} {search_year}',
+    ] if len(teams) == 2 else [])
+    form_queries = []
     for team in teams[:2]:
-        queries.extend([
-            f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
-            f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}',
+        form_queries.extend([
+            f'site:espncricinfo.com/series/ "{team}" "full scorecard" {format_label} {search_year}',
+            f'site:espncricinfo.com "{team}" "{format_label}" "scorecard" {search_year}',
         ])
-    if len(teams) == 2:
-        queries.append(
-            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20'
-        )
+    same_ground_queries = []
+    for team in teams[:2]:
+        same_ground_queries.extend([
+            f'site:espncricinfo.com "{team}" "{venue}" "full scorecard" {format_label}',
+            f'site:espncricinfo.com/series/ "{team}" "{venue}" scorecard {search_year}',
+        ])
+    query_sets = {
+        "venue": venue_queries,
+        "h2h": h2h_queries,
+        "team_form": form_queries,
+        "same_ground": same_ground_queries,
+        "all": venue_queries + form_queries + h2h_queries + same_ground_queries,
+    }
+    queries = query_sets.get(str(section or "all"), query_sets["all"])
     found, seen = [], set()
     for query in queries:
         body = searcher(query)
@@ -574,7 +594,8 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
 
 
 def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
-               cache_path=CACHE_PATH, *, searcher=None, fetcher=None) -> dict:
+               cache_path=CACHE_PATH, *, searcher=None, fetcher=None,
+               section=None, search_round=None) -> dict:
     """Run against explicit paths; callers can supply isolated synthetic paths."""
     fixture_path, research_path, cache_path = map(Path, (fixture_path, research_path, cache_path))
     if not fixture_path.is_file():
@@ -605,8 +626,13 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         return {"status": "fixture_mismatch", "exit_code": 2}
 
     try:
-        urls = discover_scorecard_urls(str(target.get("venue") or ""), str(target.get("date") or ""), searcher,
-                                       [target.get("team_1"), target.get("team_2")])
+        urls = discover_scorecard_urls(
+            str(target.get("venue") or ""), str(target.get("date") or ""), searcher,
+            [target.get("team_1"), target.get("team_2")],
+            section=section or os.getenv("GOOGLE_IT_SECTION", "all"),
+            search_round=(search_round if search_round is not None
+                          else os.getenv("GOOGLE_IT_SEARCH_ROUND", "0")),
+        )
         cache = ScorecardCache(cache_path)
         collected = collect_from_discovered_urls(
             urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
