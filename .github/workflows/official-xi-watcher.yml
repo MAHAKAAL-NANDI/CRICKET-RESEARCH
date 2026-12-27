@@ -153,5 +153,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
-          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=true -f dry_run=false
+          gh workflow run build-report.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true -f live_refresh=true -f handoff_package=true -f dry_run=false
           echo "Dispatched validated final-XI report build for slot $MATCH_SLOT."
