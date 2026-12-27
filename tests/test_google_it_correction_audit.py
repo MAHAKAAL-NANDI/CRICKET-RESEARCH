@@ -40,6 +40,15 @@ class GoogleITCorrectionAuditTests(unittest.TestCase):
         result = validate_correction_audit(data, ["A", "B"], "2026-12-30")
         self.assertEqual(result["match_ids_cross_checked"], 1)
 
+    def test_exact_ground_panel_allows_other_teams(self):
+        data = {"venue_last_10_matches": [{
+            "match_id": "ground-match-1", "date": "2026-01-01",
+            "score": "170/5 vs 165/8", "team": "Sydney Sixers",
+            "format": "T20", "gender": "male",
+        }]}
+        result = validate_correction_audit(data, ["Brisbane Heat", "Adelaide Strikers"], "2026-12-30")
+        self.assertEqual(result["match_ids_cross_checked"], 1)
+
     def test_rejects_wrong_gender_or_format(self):
         data = {"venue_last_10_matches": [{
             "date": "2026-01-01", "score": "100 vs 90",
