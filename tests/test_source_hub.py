@@ -52,10 +52,10 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertEqual(_infer_provider("https://pavilion-cricket.com/tdcc/archive"), "pavilion_t20_max")
         self.assertNotIn("fancode", providers)
         self.assertNotIn("openrouter", providers)
-        google_adapter = next(item for item in SOURCE_ADAPTERS if item["provider"] == "google_discovered")
+        google_adapter = next(item for item in run_source_adapters.SOURCE_ADAPTERS if item["provider"] == "google_discovered")
         self.assertEqual(google_adapter["command"], "google_data_room_bridge.py")
         self.assertNotIn("fetch_google_discovered_venue.py", {
-            item["command"] for item in SOURCE_ADAPTERS
+            item["command"] for item in run_source_adapters.SOURCE_ADAPTERS
         })
 
     def test_google_discovery_runs_after_primary_source_adapters(self):
