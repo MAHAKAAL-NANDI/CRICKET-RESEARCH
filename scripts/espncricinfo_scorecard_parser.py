@@ -250,6 +250,20 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
                 "innings": extracted_innings,
             }
 
+        ground = match.get("ground") or {}
+        if not isinstance(ground, dict):
+            raise ValueError("structured ground identity is missing")
+        ground_id = ground.get("objectId") or ground.get("id")
+        ground_slug = str(ground.get("slug") or "").strip()
+        ground_name = str(ground.get("longName") or ground.get("name") or "").strip()
+        start_date = str(match.get("startDate") or "").strip()
+        if not ground_id or not ground_slug or not ground_name or not start_date:
+            raise ValueError("canonical ground ID/slug/name or match start date is missing")
+        scorecard.update({
+            "venue_id": str(ground_id), "venue_slug": ground_slug,
+            "venue_name": ground_name, "match_date": start_date[:10],
+        })
+
         visible = _page_text(html)
         title = str(match.get("title") or "").strip()
         visible_title = _visible_html_title(html)
@@ -290,8 +304,15 @@ def validate_espncricinfo_html(html: str, requested_url: str, fetched_at=None):
             "validation_reason": f'parser_error: {parsed["parser_error"]}',
         }
     result = validate_scorecard(parsed, requested_url, fetched_at)
-    # Keep both provenance fields canonical and identical for downstream gates.
     result["source"] = result["source_url"]
+    result["match_id"] = parsed.get("match_id", result.get("match_id", ""))
+    result["match_format"] = parsed.get("format", result.get("format", ""))
+    result["match_gender"] = parsed.get("gender", result.get("gender", ""))
+    result["match_result"] = parsed.get("result", result.get("result", ""))
+    for field in ("venue_id", "venue_slug", "venue_name", "match_date",
+                  "dls_applied", "innings"):
+        if field in parsed:
+            result[field] = parsed[field]
     return result
 
 
