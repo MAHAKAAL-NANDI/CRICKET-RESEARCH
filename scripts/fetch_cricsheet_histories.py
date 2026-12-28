@@ -318,7 +318,12 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     venue_key=ground_norm(venue)
     if not target_venue_key or (target_venue_key not in venue_key and venue_key not in target_venue_key):
         return None
-    if not is_ground_t20_match(info):
+    if TARGET_FORMAT in {"T20", "T20I", "IT20"}:
+        if not is_ground_t20_match(info):
+            return None
+    elif not is_target_format(info):
+        # Preserve the existing target-format/gender path for ODI and Test
+        # research; the men's-only ground-profile rule is specifically T20.
         return None
     teams = info.get("teams") or []
     if len(teams) != 2:
@@ -359,7 +364,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
         "result": result, "format": str(info.get("match_type") or "T20"),
         "competition": (info.get("event") or {}).get("name") or archive_name,
         "venue": venue, "source": BASE_URL + slug, "match_id": Path(filename).stem,
-        "gender": "male",
+        "gender": ("male" if TARGET_FORMAT in {"T20", "T20I", "IT20"} else TARGET_GENDER),
     }
 
 
