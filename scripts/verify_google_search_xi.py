@@ -169,7 +169,7 @@ def main():
     for official_url,item in grouped.items():
         text=" ".join(item["text"])
         normalized=norm(text)
-        if not re.search(r"playing\\s*(?:xi|11)|starting\\s*(?:xi|11)|confirmed\\s*(?:xi|11)",text,re.I):
+        if not re.search(r"playing\s*(?:xi|11)|starting\s*(?:xi|11)|confirmed\s*(?:xi|11)",text,re.I):
             continue
         if not all(norm(team) in normalized for team in team_names):
             continue
@@ -191,7 +191,8 @@ def main():
       "status":"confirmed","target_match_key":key,
       "source":GOOGLE+urllib.parse.urlencode({"q":query}),
       "source_type":"google_search_result_snippet",
-      "source_result_title":row["text"][:500],\n      "google_search_queries":matched_queries,
+      "source_result_title":row["text"][:500],
+      "google_search_queries":matched_queries,
       "source_result_url":official_url,
       "verification_method":"Google Search result snippet from an official board/competition result; exact fixture, explicit playing XI, exactly 11 published-squad names per team, and explicit announcement timestamp matched",
       "announced_at":announced,"teams":found,
