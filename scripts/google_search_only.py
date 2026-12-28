@@ -17,6 +17,20 @@ FIXTURE=Path(os.environ.get("CRICKET_FIXTURE_PATH",ROOT/"data/fixture.json"))
 RESEARCH=Path(os.environ.get("CRICKET_RESEARCH_PATH",ROOT/"data/research.json"))
 GOOGLE="https://www.google.com/search?"
 
+class PageText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]
+        self.skip=0
+    def handle_starttag(self,tag,attrs):
+        if tag in {"script","style","noscript"}: self.skip+=1
+    def handle_endtag(self,tag):
+        if tag in {"script","style","noscript"} and self.skip: self.skip-=1
+    def handle_data(self,data):
+        if not self.skip:
+            value=" ".join(data.split())
+            if value: self.parts.append(value)
+
 class Results(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -105,8 +119,10 @@ def google_search(query):
         if response.status!=200: raise RuntimeError("Google Search HTTP "+str(response.status))
         html=response.read().decode("utf-8","replace")
     low=html.casefold()
-    if any(x in low for x in ("unusual traffic","automated queries","recaptcha","g-recaptcha","captcha","before you continue","consent.google.com","our systems have detected")):
-        raise RuntimeError("Google Search returned an anti-bot or consent challenge page")
+    challenge_terms=("unusual traffic","automated queries","recaptcha","g-recaptcha","captcha","before you continue",
+      "consent.google.com","our systems have detected","not a robot","please verify","temporarily blocked","enable javascript")
+    if any(x in low for x in challenge_terms):
+        raise RuntimeError("Google Search returned an anti-bot, JavaScript or consent challenge page")
     parser=Results(); parser.feed(html)
     if not parser.items:
         fallback=FallbackResults(); fallback.feed(html)
@@ -114,9 +130,12 @@ def google_search(query):
     if not parser.items and not any(x in low for x in ("did not match any documents","no results found","there are no results")):
         title_match=re.search(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)
         page_title=re.sub(r"<[^>]+>"," ",title_match.group(1)).strip()[:120] if title_match else "unknown"
+        text_parser=PageText(); text_parser.feed(html)
+        page_text=" ".join(text_parser.parts)[:350]
         diagnostics={"html_bytes":len(html),"anchor_tags":html.casefold().count("<a "),
           "h3_tags":html.casefold().count("<h3"),"modern_result_markers":html.count("MjjYud"),
-          "classic_result_markers":html.count('class="g"'),"page_title":page_title}
+          "classic_result_markers":html.count('class="g"'),"page_title":page_title,
+          "visible_text_prefix":page_text}
         raise RuntimeError("Google Search HTML had no parseable result blocks: "+json.dumps(diagnostics))
     return parser.items
 
