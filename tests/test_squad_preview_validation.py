@@ -157,6 +157,29 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player.pop("history_checked_at", None)
         with self.assertRaises(SystemExit):
             self.validate(data)
+    def test_accepts_gender_tagged_t20i_history_for_womens_fixture(self):
+        data = self.sample()
+        data["target_match"]["format"] = "T20I"
+        data["target_match"]["gender"] = "female"
+        for team in data["teams"]:
+            for player in team["players"]:
+                for record in player["recent_matches"]:
+                    record["format"] = "T20I"
+                    record["gender"] = "female"
+        self.validate(data)
+
+    def test_rejects_generic_t20i_history_without_gender_tag_for_womens_fixture(self):
+        data = self.sample()
+        data["target_match"]["format"] = "T20I"
+        data["target_match"]["gender"] = "female"
+        for team in data["teams"]:
+            for player in team["players"]:
+                for record in player["recent_matches"]:
+                    record["format"] = "T20I"
+                    record.pop("gender", None)
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
     def test_accepts_full_histories_for_every_published_squad_member(self):
         self.validate(self.sample())
     def test_rejects_missing_history_audit_before_official_xi(self):

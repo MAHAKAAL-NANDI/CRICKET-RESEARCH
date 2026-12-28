@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import fetch_cricbuzz_player_histories as cricbuzz
 from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkParser, merge_t20_records
 from fetch_espn_player_histories import rows_from_html, to_record
 
@@ -128,6 +129,22 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         b = {"date": "2026-11-01", "opponent": "nz", "format": "T20I", "venue": "Hamilton"}
         self.assertEqual(record_key(a), record_key(b))
 
+
+    def test_profile_records_preserve_womens_target_gender(self):
+        html = """
+        <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
+        <tr><td>20(15)</td><td>IND</td><td>T20I</td><td>Potchefstroom</td><td>10 Dec 26</td><td>133.3</td><td>2</td><td>1</td></tr></table>
+        """
+        original = cricbuzz.fetch
+        try:
+            cricbuzz.fetch = lambda _url: html
+            records = cricbuzz.make_profile_records("123", "sample-player", "Sample Player",
+                "2026-12-28", [], "female")
+        finally:
+            cricbuzz.fetch = original
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["gender"], "female")
+        self.assertEqual(records[0]["format"], "T20I")
 
 if __name__ == "__main__":
     unittest.main()

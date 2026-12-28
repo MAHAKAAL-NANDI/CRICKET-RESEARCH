@@ -238,7 +238,7 @@ def parse_rows(html, kind, before_date):
     return list(unique.values())
 
 
-def make_profile_records(player_id, slug, player_name, before_date, match_rows):
+def make_profile_records(player_id, slug, player_name, before_date, match_rows, target_gender="male"):
     batting_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/batting"
     bowling_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/bowling"
     batting_html = fetch(batting_url)
@@ -261,7 +261,7 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows):
         row.setdefault("batting", {"status": "did_not_bat"})
         row.setdefault("bowling", {"status": "did_not_bowl"})
         row.update({
-            "gender": "male",
+            "gender": target_gender,
             "source": batting_url,
             "match_id": "cricbuzz-profile:" + str(player_id) + ":" + ":".join(key[:3]),
             "sources": [batting_url, bowling_url],
@@ -302,8 +302,12 @@ def main():
         print("Cricbuzz player-history supplement will cover all published squad members before the toss: " + xi_reason)
     match = data.get("target_match") or {}
     if str(match.get("format") or "").upper() not in T20_FORMATS:
-        print("Cricbuzz player-history supplement skipped: target is not men's T20/T20I.")
+        print("Cricbuzz player-history supplement skipped: target is not T20-family.")
         return 0
+    target_gender = str(match.get("gender") or "").casefold()
+    if target_gender not in {"male", "female"}:
+        labels = " ".join(str(match.get(k) or "") for k in ("team_1", "team_2", "competition")).casefold()
+        target_gender = "female" if "women" in labels or "female" in labels else "male"
     target_date = str(match.get("date") or "")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
         print("Cricbuzz player-history supplement skipped: target date is invalid.")
@@ -359,7 +363,7 @@ def main():
                 continue
             player_id, slug = profile
             try:
-                fresh = make_profile_records(player_id, slug, name, before_date, [])
+                fresh = make_profile_records(player_id, slug, name, before_date, [], target_gender)
             except Exception as exc:
                 print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
                 continue

@@ -137,7 +137,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     return matches[0]
 
 
-def collect_player_history(player, target_date, *, searcher=None, fetcher=None):
+def collect_player_history(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
     name = str(player.get("name") or "").strip()
     if not name:
         return 0
@@ -147,7 +147,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None):
     rows = rows_from_html(fetcher(matches_url))
     fresh = []
     for row in rows:
-        record = to_record(row, target_date, name, profile["player_id"])
+        record = to_record(row, target_date, name, profile["player_id"], target_gender)
         if record and record.get("format") in {"T20", "T20I"}:
             fresh.append(record)
 
@@ -160,7 +160,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None):
         merged.setdefault(match_id, record)
     ordered = sorted(merged.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
     if not ordered:
-        raise RuntimeError("Google-discovered profile yielded no eligible sourced men's T20/T20I scorecards.")
+        raise RuntimeError("Google-discovered profile yielded no eligible sourced T20/T20I scorecards.")
 
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
@@ -174,7 +174,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None):
     if GOOGLE_LABEL not in checked:
         checked.append(GOOGLE_LABEL)
     player["history_sources_checked"] = checked
-    player["history_coverage_note"] = f"{len(ordered)}/10 sourced men's T20-family scorecards after Google profile discovery."
+    player["history_coverage_note"] = f"{len(ordered)}/10 sourced T20-family scorecards after Google profile discovery."
     return len(fresh)
 
 
@@ -186,6 +186,10 @@ def main(searcher=None, fetcher=None):
         print("Google player-history discovery skipped: invalid target date.", file=sys.stderr)
         return 0
 
+    target_gender = str(target.get("gender") or "").casefold()
+    if target_gender not in {"male", "female"}:
+        labels = " ".join(str(target.get(k) or "") for k in ("team_1", "team_2", "competition")).casefold()
+        target_gender = "female" if "women" in labels or "female" in labels else "male"
     updated, failures = 0, {}
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
@@ -198,7 +202,7 @@ def main(searcher=None, fetcher=None):
                 continue
             name = str(player.get("name") or "Unknown")
             try:
-                count = collect_player_history(player, target_date, searcher=searcher, fetcher=fetcher)
+                count = collect_player_history(player, target_date, target_gender=target_gender, searcher=searcher, fetcher=fetcher)
                 updated += bool(count)
                 print(f"Google player history: {name} added {count} scorecards.")
             except Exception as exc:

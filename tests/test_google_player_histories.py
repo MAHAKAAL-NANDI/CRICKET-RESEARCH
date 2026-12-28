@@ -96,5 +96,20 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         self.assertEqual(player["history_verified_records"], 1)
 
 
+    def test_google_discovered_womens_history_is_tagged_female(self):
+        google_html = '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'
+        profile_html = '<title>Sample Player Profile - ESPNcricinfo</title>'
+        matches_html = """
+        <table><tr><th>Match</th><th>Bat</th><th>Bowl</th><th>Date</th><th>Ground</th><th>Format</th></tr>
+        <tr><td><a href="https://www.espncricinfo.com/series/example/scorecard/98766/full-scorecard">SA W vs IND W</a></td>
+        <td>34</td><td>1/20</td><td>10-Dec-2026</td><td>Ground</td><td>T20I</td></tr></table>
+        """
+        def fetcher(url):
+            return matches_html if url.endswith("/matches") else profile_html
+        player = {"name": "Sample Player", "recent_matches": []}
+        collect_player_history(player, "2026-12-28", target_gender="female",
+            searcher=lambda _url: google_html, fetcher=fetcher)
+        self.assertEqual(player["recent_matches"][0]["gender"], "female")
+
 if __name__ == "__main__":
     unittest.main()

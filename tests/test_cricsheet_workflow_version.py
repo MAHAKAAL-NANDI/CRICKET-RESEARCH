@@ -35,5 +35,31 @@ class CricsheetWorkflowVersionTests(unittest.TestCase):
         self.assertNotIn("steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'", workflow)
 
 
+    def test_mens_ground_sample_is_collected_for_womens_target_fixture(self):
+        from scripts import fetch_cricsheet_histories as collector
+        old_format, old_gender, old_archives = collector.TARGET_FORMAT, collector.TARGET_GENDER, collector.ARCHIVES
+        try:
+            collector.TARGET_FORMAT = "T20I"
+            collector.TARGET_GENDER = "female"
+            collector.ARCHIVES = [("Cricsheet men's T20 archive", "t20s_male_json.zip")]
+            payload = {
+                "info": {
+                    "dates": ["2026-12-01"], "venue": "NWC Oval",
+                    "gender": "male", "match_type": "T20",
+                    "teams": ["Team A", "Team B"],
+                    "outcome": {"winner": "Team A", "by": {"runs": 5}},
+                },
+                "innings": [
+                    {"team": "Team A", "overs": [{"over": 0, "deliveries": [{"runs": {"total": 10}, "batter": "A", "bowler": "B"}]}]},
+                    {"team": "Team B", "overs": [{"over": 0, "deliveries": [{"runs": {"total": 5}, "batter": "B", "bowler": "A"}]}]},
+                ],
+            }
+            row = collector.parse_ground_match(payload, "match.json", "Cricsheet men's T20 archive",
+                "2026-12-29", "NWC Oval")
+            self.assertIsNotNone(row)
+            self.assertEqual(row["gender"], "male")
+        finally:
+            collector.TARGET_FORMAT, collector.TARGET_GENDER, collector.ARCHIVES = old_format, old_gender, old_archives
+
 if __name__ == "__main__":
     unittest.main()
