@@ -583,9 +583,9 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {"status": "invalid_fixture", "exit_code": 2}
+    # Venue identity is required only for exact-ground imports. It must not
+    # suppress Google scorecard validation for independent H2H/team-form panels.
     identity, identity_error = _venue_identity(fixture)
-    if identity_error:
-        return {"status": identity_error, "exit_code": 2}
 
     target = fixture.get("target_match") or {}
     try:
@@ -609,14 +609,16 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
                                        [target.get("team_1"), target.get("team_2")])
         cache = ScorecardCache(cache_path)
         collected = collect_from_discovered_urls(
-            urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
+            urls, venue_id=(identity or {}).get("venue_id"),
+            venue_slug=(identity or {}).get("venue_slug"),
             target_date=str(target.get("date") or ""), cache=cache, fetcher=fetcher,
         )
     except Exception as exc:
         return {"status": "google_or_collection_failure", "error": str(exc), "exit_code": 2}
 
     raw_records = collected.get("scorecard_records") or []
-    accepted = _importable_records(raw_records, identity, str(target.get("date") or ""))
+    accepted = (_importable_records(raw_records, identity, str(target.get("date") or ""))
+                if identity else [])
     accepted_keys = {key for row in accepted if (key := _record_key(row))}
     accepted_missing_id = [row for row in accepted if _record_key(row) is None]
     imported_with_ids = [row for row in accepted if _record_key(row) is not None]
@@ -630,15 +632,15 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     # Preserve primary-source scorecards after independent validation. Only
     # Google-attributed rows require the Google provenance revalidation below.
     primary_existing = _verified_primary_venue_rows(existing_venue_rows, target)
-    canonical_existing = _revalidate_existing_canonical(
+    canonical_existing = (_revalidate_existing_canonical(
         existing_venue_rows, prior_raw, identity, str(target.get("date") or ""),
-    )
-    new_venue_rows = [
+    ) if identity else [])
+    new_venue_rows = ([
         row for row in (collected.get("records") or [])
         if isinstance(row, dict) and _record_key(row)
         and str(row.get("venue_id") or "") == identity["venue_id"]
         and str(row.get("venue_slug") or "") == identity["venue_slug"]
-    ]
+    ] if identity else [])
     merged_venue = _merge_venue_rows(primary_existing, canonical_existing, new_venue_rows)
     venue_rows = merged_venue[:10]
     qualifying_records = collected.get("qualifying_records") or collected.get("records") or []
@@ -652,6 +654,8 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         "status": "imported_partial_canonical" if missing_venue_rows else (
             "ok" if accepted else "no_validated_matches"
         ),
+        "venue_identity_status": "verified" if identity else identity_error,
+        "venue_collection_status": collected.get("status"),
         "imported_count": len(accepted),
         "accepted_missing_id_count": len(accepted_missing_id),
         "missing_venue_row_count": missing_venue_rows,
@@ -662,22 +666,29 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     }
     research["venue_last_10_matches"] = venue_rows
     panel_import = _merge_google_panels(research, raw_records, target)
-    same_ground_import = _merge_google_same_ground(
+    same_ground_import = (_merge_google_same_ground(
         research, collected.get("qualifying_records") or collected.get("records") or [],
         target, identity,
-    )
+    ) if identity else {
+        "verified": False,
+        "skipped_reason": identity_error,
+    })
     research["google_panel_scorecard_import"] = {
         **panel_import,
         "same_ground": same_ground_import,
         "candidate_url_count": len(urls),
         "checked_at": datetime.now(timezone.utc).isoformat(),
     }
-    if collected.get("ground_stats") is not None and len(venue_rows) == 10:
+    if identity and collected.get("ground_stats") is not None and len(venue_rows) == 10:
         research["ground_stats"] = collected["ground_stats"]
     _atomic_write_json(research_path, research)
     status = research["google_scorecard_import"]["status"]
-    return {"status": status, "exit_code": 0 if status == "ok" else 1,
-            **research["google_scorecard_import"]}
+    # A missing/invalid venue ID blocks only venue-specific evidence. Google
+    # H2H and both team-form panels have still been independently searched,
+    # fetched and validated, so this is a successful partial collection run.
+    result_status = "panels_only_venue_identity_missing" if identity_error else status
+    return {**research["google_scorecard_import"], "status": result_status,
+            "exit_code": 0 if identity_error or status == "ok" else 1}
 
 
 def main() -> int:

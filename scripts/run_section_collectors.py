@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 360
+GOOGLE_RESERVE_SECONDS = 600  # 420s player-history gap fill + 180s scorecard/panel gap fill
 
 PRIMARY_COLLECTORS = (
     ("player histories / Cricsheet", "fetch_cricsheet_histories.py", 240),
