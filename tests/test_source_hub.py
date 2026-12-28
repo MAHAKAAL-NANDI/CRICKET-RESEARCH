@@ -53,7 +53,7 @@ class CentralSourceHubTests(unittest.TestCase):
         self.assertNotIn("fancode", providers)
         self.assertNotIn("openrouter", providers)
         google_adapter = next(item for item in run_source_adapters.SOURCE_ADAPTERS if item["provider"] == "google_discovered")
-        self.assertEqual(google_adapter["command"], "google_data_room_bridge.py")
+        self.assertEqual(google_adapter["command"], "google_it_bridge.py")
         self.assertNotIn("fetch_google_discovered_venue.py", {
             item["command"] for item in run_source_adapters.SOURCE_ADAPTERS
         })
