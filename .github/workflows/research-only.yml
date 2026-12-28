@@ -133,27 +133,11 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Stage this match slot
         run: python scripts/match_slot.py stage
-      - name: Load exact active fixture and published squads
-        run: |
-          python scripts/load_fixture_json.py
-          if ! python scripts/fetch_match_squads.py; then
-            echo "::warning::Published squad collector failed; keeping the fixture squads."
-          fi
-      - name: Attempt official-XI discovery (step success does not mean XI verified)
-        # The dedicated scheduled watcher owns the five-minute cadence. This
-        # research workflow may make one exact-fixture check, never a retry loop.
-        id: xi_poll
-        continue-on-error: true
-        run: python scripts/poll_official_xi.py --timeout-seconds 0
-      - name: Run independent section collectors; Google fills remaining gaps last
-        # Each collector owns source access, fallback, validation and direct evidence writes.
+      - name: Run Google Search-only section research
+        # Google Search is the sole research route; external result pages are never opened.
         timeout-minutes: 45
         env:
           FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
-          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
-          OPENCRICKET_MAX_PLAYERS: "5"
-          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
-          BIGBALLSDATA_MAX_MATCHES: "120"
         run: python scripts/run_section_collectors.py
       - name: Calculate venue sample metrics; continue to independent readiness gates if incomplete
         continue-on-error: true
@@ -161,48 +145,6 @@ jobs:
       - name: Normalize T20 player history requirements
         continue-on-error: true
         run: python scripts/enforce_t20_histories.py --mark
-      - name: Recheck official XI from Cricket Australia scorecard before final validation
-        id: xi_finalize
-        continue-on-error: true
-        run: |
-          python scripts/verify_official_board_xi.py
-          python - <<'PY'
-          import json, subprocess
-          from scripts.xi_validation import validate_official_xi
-          with open("data/research.json", encoding="utf-8") as handle:
-              data = json.load(handle)
-          valid, reason = validate_official_xi(data)
-          import os
-          if valid:
-              subprocess.run(["python", "scripts/fetch_match_squads.py"], check=True)
-              print("Verified XI applied; squad extras removed before readiness validation.")
-              value = "true"
-          else:
-              print("XI still unconfirmed; preserving published squads for preview only: " + reason)
-              value = "false"
-          if os.environ.get("GITHUB_OUTPUT"):
-              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                  output.write("confirmed=" + value + "\n")
-          PY
-      - name: Refresh player histories if XI arrived during research collection
-        if: steps.xi_poll.outputs.confirmed != 'true' && steps.xi_finalize.outputs.confirmed == 'true'
-        timeout-minutes: 25
-        env:
-          FORCE_REFRESH: "true"
-          OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
-          BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
-          BIGBALLSDATA_MAX_MATCHES: "120"
-        run: |
-          python scripts/fetch_cricsheet_histories.py || echo "::warning::Cricsheet player-history refresh failed; strict readiness validation remains in force."
-          python scripts/fetch_cricbuzz_player_histories.py || echo "::warning::Cricbuzz player-history refresh failed."
-          python scripts/fetch_espn_player_histories.py || echo "::warning::ESPN player-history refresh failed."
-          python scripts/fetch_espncricinfo_statsguru_direct.py || echo "::warning::ESPN Statsguru player-history refresh failed."
-          python scripts/fetch_opencricket_profiles.py || echo "::warning::OpenCricket player-history refresh failed."
-          python scripts/fetch_cricket_australia_histories.py || echo "::warning::Cricket Australia player-history refresh failed."
-          python scripts/fetch_pcb_top_end_histories.py || echo "::warning::PCB Top End player-history refresh failed."
-          python scripts/fetch_pavilion_t20_max_histories.py || echo "::warning::Pavilion T20 Max player-history refresh failed."
-          python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
-          python scripts/enforce_t20_histories.py --mark
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |
