@@ -169,6 +169,10 @@ def main(searcher=None, fetcher=None):
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             records = player.get("recent_matches") or []
+            coverage = player.get("history_career_coverage") or {}
+            if (player.get("history_status") == "complete_career_under_10"
+                    and coverage.get("coverage_complete") is True):
+                continue
             if len({str(row.get("match_id") or "") for row in records if row.get("match_id")}) >= 10:
                 continue
             name = str(player.get("name") or "Unknown")
