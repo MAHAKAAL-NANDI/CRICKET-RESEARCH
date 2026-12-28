@@ -22,7 +22,13 @@ def shared_rows(record_type="match", sections=None, player=None):
             for person in team.get("players") or []:
                 if norm(person.get("name")) == norm(player):
                     profile = person.get("opencricket_profile") or {}
-                    return [profile] if isinstance(profile, dict) and profile else []
+                    if not isinstance(profile, dict) or not profile:
+                        return []
+                    return [{
+                        "opencricket_career": profile.get("career") or profile.get("opencricket_career") or {},
+                        "opencricket_matches": profile.get("matches") or profile.get("opencricket_matches") or [],
+                        "opencricket_source": profile.get("source_url") or profile.get("source") or "",
+                    }]
     if record_type == "player_appearance" and player:
         for team in DATA.get("teams") or []:
             for person in team.get("players") or []:
