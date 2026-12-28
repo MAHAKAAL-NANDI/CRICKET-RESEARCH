@@ -24,7 +24,7 @@ PRIMARY_COLLECTORS = (
     ("player histories / ESPN Statsguru", "fetch_espncricinfo_statsguru_direct.py", 480),
     ("player histories / OpenCricket", "fetch_opencricket_profiles.py", 360),
     ("match research / OpenCricket", "fetch_opencricket_research.py", 360),
-    ("player histories / Cricket Australia", "fetch_cricket_australia_histories.py", 300),
+    ("player histories / Cricket Australia", "fetch_cricket_australia_histories.py", 600),
     ("player histories / PCB Top End", "fetch_pcb_top_end_histories.py", 300),
     ("player histories / Pavilion T20 Max", "fetch_pavilion_t20_max_histories.py", 480),
     ("player histories / BigBallsData", "fetch_bigballsdata_histories.py", 480),
