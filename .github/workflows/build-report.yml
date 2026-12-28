@@ -264,9 +264,12 @@ jobs:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
+          FULL_PUBLISHED_SQUAD_HISTORY: "true"
         run: python scripts/run_section_collectors.py
       - name: Mark reduced verified T20 history targets for the full published squads
-        run: python scripts/enforce_t20_histories.py --mark
+        env:
+          FULL_PUBLISHED_SQUAD_HISTORY: "true"
+        run: python scripts/enforce_t20_histories.py --mark --full-published-squads
       - name: Apply verified XI only after full published-squad history collection
         if: steps.refresh.outputs.xi_verified == 'true'
         run: python scripts/fetch_match_squads.py --apply-verified-xi
