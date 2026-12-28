@@ -62,7 +62,7 @@ def is_t20_family_format(value):
     """Recognize T20-family labels with or without a men's/women's prefix."""
     import re
     normalized = " ".join(str(value or "").strip().upper().replace("’", "'").split())
-    normalized = re.sub(r"^(?:WOMEN'?S?|MEN'?S?)\\s+", "", normalized)
+    normalized = re.sub(r"^(?:WOMEN'?S?|MEN'?S?)\s+", "", normalized)
     return normalized in {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
 
 
