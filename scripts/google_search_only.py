@@ -105,6 +105,26 @@ def main():
     data["ground_stats"]={}
     data["team_last_5"]={}
     data["same_ground_last_5"]={"verified":False,"coverage_complete":False,"by_team":{}}
+    # Remove old-provider status markers and any official XI whose source
+    # is not a Google Search result URL.
+    for field in (
+        "cricsheet_history_checked_at","cricsheet_history_version","cricsheet_history_target_key",
+        "cricket_australia_player_history_checked_at","cricket_australia_player_history_version",
+        "cricket_australia_player_history_target_key","fenstats_venue_checked_at","fenstats_venue_version",
+        "bigballsdata_player_history_version","bigballsdata_player_history_target_key",
+        "opencricket_profiles_checked_at","opencricket_profile_quota",
+        "espncricinfo_direct_checked_at","espncricinfo_direct_version",
+        "tigzig_odi_checked_at","tigzig_odi_version",
+        "google_discovered_venue_status","google_discovered_venue_source_urls",
+    ):
+        data.pop(field,None)
+    prior_xi=data.get("official_playing_xi") or {}
+    prior_xi_source=str(prior_xi.get("source") or "")
+    if not prior_xi_source.startswith("https://www.google.com/search"):
+        data["official_playing_xi"]={"status":"pending",
+          "target_match_key":"|".join(str(target.get(k) or "") for k in ("team_1","team_2","date")),
+          "source":"","source_type":"","announced_at":None,"observed_at":None,
+          "teams":{str(target.get("team_1") or ""):[],str(target.get("team_2") or ""):[]}}
     old_squad=data.get("squad_source") or {}
     old_source=str(old_squad.get("source") or "")
     if not old_source.startswith("https://www.google.com/search"):
