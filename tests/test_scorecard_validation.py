@@ -121,6 +121,11 @@ class ScorecardPipelineTests(unittest.TestCase):
         self.assertTrue(any('"Player One" T20 batting bowling' in q for q in queries))
         self.assertTrue(any('"Side A" vs "Side B" T20 head to head' in q for q in queries))
 
+    def test_current_cricinfo_host_is_an_approved_scorecard_candidate(self):
+        self.assertTrue(is_scorecard_candidate(
+            "https://www.cricinfo.com/series/x/match/123/example-123/full-scorecard"
+        ))
+
     def test_candidate_filter_rejects_news_and_commentary(self):
         self.assertTrue(is_scorecard_candidate("https://www.espncricinfo.com/series/x/match/123/full-scorecard"))
         self.assertFalse(is_scorecard_candidate("https://www.espncricinfo.com/news/example"))
