@@ -77,6 +77,27 @@ class T20HistoryGenderTests(unittest.TestCase):
         self.assertEqual(len(player["recent_matches"]), 10)
         self.assertTrue(all(row["format"] == "IT20" for row in player["recent_matches"]))
 
+    def test_womens_prefixed_t20i_target_filters_non_t20_and_wrong_gender_rows(self):
+        player = {"name": "Player", "recent_matches": [
+            {"format": "ODI", "gender": "female", "match_id": "odi"},
+            {"format": "Test", "gender": "female", "match_id": "test"},
+            {"format": "T20I", "gender": "female", "match_id": "w-t20i"},
+            {"format": "T20I", "gender": "male", "match_id": "m-t20i"},
+        ]}
+        data = {"target_match": {"team_1": "South Africa Women", "team_2": "India Women",
+                                 "date": "2026-12-29", "format": "Women's T20I"},
+                "official_playing_xi": {"status": "unconfirmed"},
+                "teams": [{"name": "South Africa Women", "players": [player]},
+                          {"name": "India Women", "players": []}]}
+        normalize_histories(data)
+        self.assertEqual([row["match_id"] for row in player["recent_matches"]], ["w-t20i"])
+
+    def test_womens_t20i_prefix_is_recognized_as_t20_family(self):
+        from enforce_t20_histories import is_t20_family_format
+        self.assertTrue(is_t20_family_format("Women's T20I"))
+        self.assertTrue(is_t20_family_format("Men's T20"))
+        self.assertFalse(is_t20_family_format("Women's ODI"))
+
 
 if __name__ == "__main__":
     unittest.main()
