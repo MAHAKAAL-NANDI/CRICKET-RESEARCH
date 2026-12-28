@@ -25,6 +25,7 @@ on:
       - scripts/render_template_image.py
       - scripts/fixture_time.py
       - tests/test_renderer_paths.py
+      - tests/test_engie_stadium_alias.py
       - tests/test_fixture_time.py
       - scripts/run_section_collectors.py
       - scripts/research_record_utils.py
