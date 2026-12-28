@@ -7748,7 +7748,7 @@
     "Lachlan Bangs": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-28T02:16:00.189546+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-28T02:16:23.217704+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_checked_at": "2026-12-27T22:44:47.499207+00:00",
   "google_squad_source_candidates": [
@@ -7886,6 +7886,6 @@
   },
   "google_squad_verification_status": "complete",
   "google_squad_verified_at": "2026-12-27T22:47:42.557701+00:00",
-  "google_it_search_round": 540,
-  "google_it_search_round_updated_at": "2026-12-28T02:16:00.198728+00:00"
+  "google_it_search_round": 541,
+  "google_it_search_round_updated_at": "2026-12-28T02:16:23.226819+00:00"
 }
