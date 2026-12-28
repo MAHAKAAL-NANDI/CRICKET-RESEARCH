@@ -33,7 +33,9 @@ def missing_sections(research: dict) -> list[str]:
     missing = []
     if not research.get("target_match"):
         missing.append("fixture")
-    if len(teams) < 2 or any(len(team.get("players") or []) < 11 for team in teams[:2]):
+    squad = research.get("squad_source") or {}
+    if (squad.get("status") != "published_match_squads" or len(teams) < 2
+            or any(len(team.get("players") or []) < 11 for team in teams[:2])):
         missing.append("published_squads")
     xi = research.get("official_playing_xi") or {}
     if xi.get("status") != "verified":
