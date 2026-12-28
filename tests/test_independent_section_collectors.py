@@ -6,11 +6,17 @@ from scripts import run_section_collectors as runner
 
 
 class IndependentSectionCollectorTests(unittest.TestCase):
-    def test_google_gap_fill_is_last_after_primary_collectors(self):
+    def test_google_gap_fill_precedes_optional_statsguru_fallback(self):
         self.assertTrue(runner.PRIMARY_COLLECTORS)
         self.assertEqual(runner.GOOGLE_GAP_FILL[-1][1], "google_it_bridge.py")
         self.assertTrue(all(item not in runner.PRIMARY_COLLECTORS for item in runner.GOOGLE_GAP_FILL))
-        for _, script, _ in runner.PRIMARY_COLLECTORS + runner.GOOGLE_GAP_FILL:
+        statsguru = [item for item in runner.OPTIONAL_FALLBACK_COLLECTORS
+                     if item[1] == "fetch_espncricinfo_statsguru_direct.py"]
+        self.assertEqual(len(statsguru), 1)
+        self.assertNotIn(statsguru[0], runner.PRIMARY_COLLECTORS)
+        self.assertNotIn(statsguru[0], runner.GOOGLE_GAP_FILL)
+        for _, script, _ in (runner.PRIMARY_COLLECTORS + runner.GOOGLE_GAP_FILL
+                             + runner.OPTIONAL_FALLBACK_COLLECTORS):
             self.assertTrue((runner.ROOT / "scripts" / script).is_file(), script)
 
     def test_cricket_australia_history_collector_has_a_full_squad_runtime_budget(self):
@@ -38,20 +44,31 @@ class IndependentSectionCollectorTests(unittest.TestCase):
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.run")
     def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock):
+        total = (len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL)
+                 + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
         run.side_effect = [type("Result", (), {"returncode": 1})()] + [
-            type("Result", (), {"returncode": 0})()
-            for _ in range(len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL) - 1)
+            type("Result", (), {"returncode": 0})() for _ in range(total - 1)
         ]
         self.assertEqual(runner.run_collectors(), 0)
-        self.assertEqual(run.call_count, len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL))
+        self.assertEqual(run.call_count, total)
 
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.run")
-    def test_google_runs_after_all_primary_collectors(self, run, _clock):
+    def test_google_runs_after_primary_collectors_and_before_statsguru(self, run, _clock):
         run.return_value = type("Result", (), {"returncode": 0})()
         runner.run_collectors()
-        final_call = run.call_args_list[-1]
-        self.assertEqual(Path(final_call.args[0][-1]).name, "google_it_bridge.py")
+        called = [Path(call.args[0][-1]).name for call in run.call_args_list]
+        primary_count = len(runner.PRIMARY_COLLECTORS)
+        google_count = len(runner.GOOGLE_GAP_FILL)
+        optional_count = len(runner.OPTIONAL_FALLBACK_COLLECTORS)
+        self.assertEqual(called[:primary_count],
+                         [item[1] for item in runner.PRIMARY_COLLECTORS])
+        self.assertEqual(called[primary_count:primary_count + google_count],
+                         [item[1] for item in runner.GOOGLE_GAP_FILL])
+        self.assertEqual(called[-optional_count:],
+                         [item[1] for item in runner.OPTIONAL_FALLBACK_COLLECTORS])
+        self.assertLess(called.index("google_it_bridge.py"),
+                        called.index("fetch_espncricinfo_statsguru_direct.py"))
 
 
 if __name__ == "__main__":
