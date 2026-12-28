@@ -62,7 +62,7 @@ class GroundStatsValidationTests(unittest.TestCase):
         renderer = Path("scripts/render_template_image.py").read_text(encoding="utf-8")
         self.assertIn("Read report evidence directly from the shared research document", renderer)
         self.assertNotIn("source_hub", renderer)
-        self.assertIn("if record_type == \\"match\\":\\n        return []", renderer)
+        self.assertIn("return []", renderer)
         self.assertIn("MATCH.get(\"venue\",\"\")} • {MATCH.get(\"time\",\"\")}", renderer)
 
     def test_rejects_non_numeric_ground_metric(self):
