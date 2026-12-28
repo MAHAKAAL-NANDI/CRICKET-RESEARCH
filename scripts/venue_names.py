@@ -17,6 +17,10 @@ ALIASES = {
     "the gabba": "brisbane cricket ground",
     "gabba": "brisbane cricket ground",
     "brisbane cricket ground": "brisbane cricket ground",
+    # Ninja Stadium is the current sponsor name for Bellerive Oval, Hobart.
+    "ninja stadium": "bellerive oval",
+    "blundstone arena": "bellerive oval",
+    "bellerive oval hobart": "bellerive oval",
 }
 
 
