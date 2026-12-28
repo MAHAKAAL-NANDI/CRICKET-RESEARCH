@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 
@@ -24,6 +25,16 @@ GOOGLE_URL = "https://www.google.com/search?"
 GOOGLE_LABEL = "Google 50-round player-specific ESPNcricinfo scorecard discovery"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 MAX_ROUNDS = 50
+
+def google_search(url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; CricketResearch/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    with urllib.request.urlopen(request, timeout=12) as response:
+        if response.status != 200:
+            raise RuntimeError(f"Google search returned HTTP {response.status}")
+        return response.read().decode("utf-8", errors="replace")
 
 
 class ProfileLinkParser(HTMLParser):
@@ -134,7 +145,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None, 
     name = str(player.get("name") or "").strip()
     if not name:
         return {"rounds": 0, "verified_records": 0, "complete": False}
-    searcher = searcher or fetch
+    searcher = searcher or google_search
     fetcher = fetcher or fetch
     records = list(player.get("recent_matches") or [])
     checked_profiles = set()
