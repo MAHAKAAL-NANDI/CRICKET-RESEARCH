@@ -12,7 +12,7 @@ class GoogleOnlyWorkflowPolicyTests(unittest.TestCase):
 
     def test_setup_two_researches_every_published_squad_member_before_xi(self):
         google=(ROOT/"scripts"/"google_search_only.py").read_text(encoding="utf-8")
-        workflow=(ROOT/".github"/"workflows"/build-report.yml").read_text(encoding="utf-8")
+        workflow=(ROOT/".github"/"workflows"/"build-report.yml").read_text(encoding="utf-8")
         self.assertIn('for player in side.get("players",[]):',google)
         self.assertIn("Run Google Search-only research",workflow)
         self.assertIn("history_incomplete=any(not player_history_ready(p) for p in players)",workflow)
