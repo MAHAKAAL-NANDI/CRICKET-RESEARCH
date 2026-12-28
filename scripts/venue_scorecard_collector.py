@@ -162,7 +162,7 @@ def collect_from_discovered_urls(discovered_scorecard_urls, *, venue_id,
     for url in canonical_urls:
         parsed_url = urlsplit(url)
         host = (parsed_url.hostname or "").casefold()
-        if not is_scorecard_candidate(url) or not host.endswith("espncricinfo.com"):
+        if not is_scorecard_candidate(url) or not any(host == root or host.endswith("." + root) for root in ("espncricinfo.com", "cricinfo.com")):
             continue
         cached = cache.get(url)
         try:
