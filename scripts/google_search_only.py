@@ -105,12 +105,19 @@ def google_search(query):
         if response.status!=200: raise RuntimeError("Google Search HTTP "+str(response.status))
         html=response.read().decode("utf-8","replace")
     low=html.casefold()
-    if any(x in low for x in ("unusual traffic","recaptcha","before you continue to google","consent.google.com")):
-        raise RuntimeError("Google Search returned a challenge page")
+    if any(x in low for x in ("unusual traffic","automated queries","recaptcha","g-recaptcha","captcha","before you continue","consent.google.com","our systems have detected")):
+        raise RuntimeError("Google Search returned an anti-bot or consent challenge page")
     parser=Results(); parser.feed(html)
     if not parser.items:
         fallback=FallbackResults(); fallback.feed(html)
         parser.items=fallback.items
+    if not parser.items and not any(x in low for x in ("did not match any documents","no results found","there are no results")):
+        title_match=re.search(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)
+        page_title=re.sub(r"<[^>]+>"," ",title_match.group(1)).strip()[:120] if title_match else "unknown"
+        diagnostics={"html_bytes":len(html),"anchor_tags":html.casefold().count("<a "),
+          "h3_tags":html.casefold().count("<h3"),"modern_result_markers":html.count("MjjYud"),
+          "classic_result_markers":html.count('class="g"'),"page_title":page_title}
+        raise RuntimeError("Google Search HTML had no parseable result blocks: "+json.dumps(diagnostics))
     return parser.items
 
 def query_plan(data):
@@ -196,7 +203,7 @@ def main():
             player["history_career_coverage"]={}
             player["role"]="Unverified"
             player["role_verified"]=False
-    evidence=[]; failures={}; rate_limited=False
+    evidence=[]; failures={}; rate_limited=False; search_unavailable=False
     seen=set()
     max_rounds=max(1,min(int(os.environ.get("GOOGLE_SEARCH_MAX_ROUNDS","3")),20))
     rounds_completed=0
@@ -226,12 +233,16 @@ def main():
                         rate_limited=True
                         print("Google Search returned HTTP 429; stopping this research cycle to avoid further rate-limit requests.")
                         break
-                if rate_limited:
+                    if "anti-bot or consent challenge" in str(exc) or "no parseable result blocks" in str(exc):
+                        search_unavailable=True
+                        print("Google Search returned an unusable page; stopping this research cycle without trying another source.")
+                        break
+                if rate_limited or search_unavailable:
                     break
                 time.sleep(4.0)
-            if rate_limited:
+            if rate_limited or search_unavailable:
                 break
-        if rate_limited or new_this_round==0:
+        if rate_limited or search_unavailable or new_this_round==0:
             break
     # A published-squad name is accepted only when a Google result snippet
     # from an official team/competition domain independently contains both
@@ -306,6 +317,7 @@ def main():
       "rounds":rounds_completed,
       "max_rounds":max_rounds,
       "rate_limited":rate_limited,
+      "search_unavailable":search_unavailable,
       "queries_by_section":plan,
       "evidence":list(unique.values()),
       "failures":failures,
@@ -318,6 +330,7 @@ def main():
     print("Google Search-only research complete: "+str(len(plan))+" independent sections, "+str(len(unique))+" unique snippets across "+str(rounds_completed)+" rounds.")
     print("Structured report completeness: "+("complete" if not incomplete else "NOT COMPLETE: "+", ".join(incomplete)))
     if rate_limited: print("Google Search rate limit encountered; no fallback source was used.")
+    if search_unavailable: print("Google Search HTML could not be parsed; no fallback source was used.")
     if failures:
         for section,errors in sorted(failures.items()):
             print("Google Search errors ["+section+"]: "+" | ".join(errors[:2]))
