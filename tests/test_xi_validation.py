@@ -12,6 +12,7 @@ class OfficialXIValidationTests(unittest.TestCase):
                 "source":"https://www.windiescricket.com/match/1234",
                 "announced_at":"2026-12-19T10:00:00+00:00",
                 "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]},
+                "player_roles":{"Team A":{f"A{i}":"Unverified" for i in range(11)},"Team B":{f"B{i}":"Unverified" for i in range(11)}},
             },
         }
 
