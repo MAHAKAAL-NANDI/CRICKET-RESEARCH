@@ -64,18 +64,18 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.patches.start()
         self.addCleanup(self.patches.stop)
 
-    def run_loader(self, apply_verified_xi=False, valid=True):
+    def run_loader(self, apply_verified_xi=False, preserve_published_squads=False, valid=True):
         validator = types.SimpleNamespace(
             validate_official_xi=lambda data: (valid, "verified" if valid else "pending")
         )
         with patch.dict(sys.modules, {"xi_validation": validator}):
-            loader.main(apply_verified_xi=apply_verified_xi)
+            loader.main(apply_verified_xi=apply_verified_xi, preserve_published_squads=preserve_published_squads)
 
     def read_research(self):
         return json.loads(self.research_path.read_text(encoding="utf-8"))
 
     def test_verified_xi_does_not_trim_squads_before_history_collection(self):
-        self.run_loader()
+        self.run_loader(preserve_published_squads=True)
         data = self.read_research()
         self.assertEqual([len(team["players"]) for team in data["teams"]], [12, 12])
         self.assertEqual(data["squad_source"]["status"], "published_match_squads")
@@ -85,7 +85,7 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         )
 
     def test_explicit_post_collection_filter_keeps_history_for_confirmed_xi(self):
-        self.run_loader()
+        self.run_loader(preserve_published_squads=True)
         data = self.read_research()
         for team in data["teams"]:
             for player in team["players"]:
@@ -106,6 +106,12 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             self.squads[self.team_names[0]][-1],
             [player["name"] for player in filtered["teams"][0]["players"]],
         )
+
+    def test_legacy_default_still_trims_verified_xi_for_setup1_compatibility(self):
+        self.run_loader()
+        data = self.read_research()
+        self.assertEqual([len(team["players"]) for team in data["teams"]], [11, 11])
+        self.assertEqual(data["squad_source"]["status"], "official_playing_xi")
 
     def test_explicit_filter_refuses_unverified_xi(self):
         with self.assertRaises(SystemExit):
