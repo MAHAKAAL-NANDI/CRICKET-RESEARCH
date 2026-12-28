@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Run independent section collectors directly against their source providers.
+"""Run independent source collectors, then repeat section-specific Google research until complete.
 
-Every collector owns its provider access, fallback, parsing, validation and
-write into data/research.json. Provider failures are isolated. Google discovery
-runs after the independent collectors and before any optional Statsguru player
-history fallback, so Statsguru cannot delay or gate Google gap filling.
+Each Google collector fetches and parses source pages into verified evidence.
+The published-squad validator is the completion gate between Google passes;
+report generation runs only after this script returns.
 """
 import os
 import signal
@@ -15,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 360
+GOOGLE_RESERVE_SECONDS = 900
 HEARTBEAT_SECONDS = 60
 
 PRIMARY_COLLECTORS = (
@@ -35,9 +34,11 @@ PRIMARY_COLLECTORS = (
 )
 
 GOOGLE_GAP_FILL = (
-    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 420),
-    ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),
+    ("Google search / venue section and source-page extraction", "fetch_google_discovered_venue.py", 180),
+    ("Google search / each published-squad player history", "fetch_google_player_histories.py", 420),
+    ("Google search / H2H, each team form, venue and same-ground scorecards", "google_it_bridge.py", 240),
 )
+
 
 # Optional player-history supplementation only. It runs after Google and all
 # independent alternatives; its availability is never a readiness prerequisite.
@@ -117,6 +118,24 @@ def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_
             print(f"OK: {label} completed.", flush=True)
 
 
+def _google_sections_complete():
+    """Use the same full-squad section validator that gates preview generation."""
+    try:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "validate_squad_preview.py")],
+            cwd=ROOT, capture_output=True, text=True, timeout=90,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        print(f"Google completeness check could not finish: {exc}", flush=True)
+        return False
+    if result.returncode == 0:
+        return True
+    detail = (result.stdout + "\n" + result.stderr).strip().splitlines()
+    if detail:
+        print("Google section completeness check: " + detail[-1][:400], flush=True)
+    return False
+
+
 def run_collectors():
     deadline = time.monotonic() + TOTAL_BUDGET_SECONDS
     failures = []
@@ -134,10 +153,24 @@ def run_collectors():
         reserve_seconds=GOOGLE_RESERVE_SECONDS,
         label_prefix="INDEPENDENT COLLECTOR: ",
     )
-    _run_group(
-        GOOGLE_GAP_FILL, deadline=deadline, failures=failures,
-        label_prefix="GOOGLE GAP-FILL: ",
-    )
+    google_round = 0
+    while time.monotonic() < deadline:
+        google_round += 1
+        print()
+        print(f"=== GOOGLE SECTION RESEARCH ROUND {google_round} ===", flush=True)
+        _run_group(
+            GOOGLE_GAP_FILL, deadline=deadline, failures=failures,
+            label_prefix=f"GOOGLE ROUND {google_round}: ",
+        )
+        if _google_sections_complete():
+            print("All published-squad report sections passed verification; Google research is complete.", flush=True)
+            break
+        if time.monotonic() >= deadline:
+            break
+        print("One or more report sections remain incomplete; repeating independent Google searches.", flush=True)
+    else:
+        print("Google research time budget exhausted before all sections passed verification.", flush=True)
+
     _run_group(
         OPTIONAL_FALLBACK_COLLECTORS, deadline=deadline, failures=failures,
         label_prefix="OPTIONAL FALLBACK (AFTER GOOGLE): ",

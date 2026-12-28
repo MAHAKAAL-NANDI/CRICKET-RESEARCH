@@ -7,6 +7,7 @@ on:
       - main
       - fix/google-it-independent-collectors-report-gaps
       - fix/run-490-research-gaps
+      - fix/google-independent-section-search
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -143,8 +144,8 @@ jobs:
         id: xi_poll
         continue-on-error: true
         run: python scripts/poll_official_xi.py --timeout-seconds 0
-      - name: Run independent section collectors; Google fills remaining gaps last
-        # Each collector owns source access, fallback, validation and direct evidence writes.
+      - name: Research every section independently with repeated Google searches until complete
+        # Google source pages are fetched and parsed; the full-squad validator gates repeat passes.
         timeout-minutes: 45
         env:
           FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
