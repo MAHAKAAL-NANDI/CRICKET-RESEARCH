@@ -420,7 +420,7 @@ def main():
     # shared pool, regardless of which collector/provider originally supplied them.
     # The venue panel above remains the separate last-ten sample across all teams.
     target_venue_norm = canonical_ground(match.get("venue"))
-    # Team-form scorecards are also normalized into match records by source_hub;
+    # Team-form rows are adapted locally from their section-owned evidence.
     # query the canonical match pool once to avoid duplicate team-oriented copies.
     shared_match_pool = shared_rows(record_type="match")
     for team_name in team_names[:2]:
