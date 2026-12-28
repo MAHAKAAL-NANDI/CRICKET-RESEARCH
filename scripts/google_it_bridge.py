@@ -33,7 +33,7 @@ FIXTURE_PATH = Path(os.environ.get("CRICKET_FIXTURE_PATH", ROOT / "data/fixture.
 RESEARCH_PATH = Path(os.environ.get("CRICKET_RESEARCH_PATH", ROOT / "data/research.json"))
 CACHE_PATH = Path(os.environ.get("CRICKET_SCORECARD_CACHE_PATH", ROOT / "data/scorecard-cache.sqlite"))
 GOOGLE_HOSTS = {"google.com", "www.google.com"}
-ESPN_ROOT = "espncricinfo.com"
+SCORECARD_HOSTS = {"cricinfo.com", "espncricinfo.com"}
 QUALIFYING_FORMATS = {"T20", "T20I", "IT20"}
 EXCLUDED_RESULT = re.compile(r"\b(DLS|Duckworth|revised target|no result|abandoned|washed out|cancelled)\b", re.I)
 
@@ -75,7 +75,7 @@ def canonical_scorecard_url(href: str) -> str:
         return ""
     if parsed.username or parsed.password or parsed.port not in (None, 443):
         return ""
-    if not (host == ESPN_ROOT or host.endswith("." + ESPN_ROOT)):
+    if not any(host == root or host.endswith("." + root) for root in SCORECARD_HOSTS):
         return ""
     if not re.search(r"/full-scorecard/?$", parsed.path, re.I):
         return ""
@@ -84,7 +84,7 @@ def canonical_scorecard_url(href: str) -> str:
     except (TypeError, ValueError):
         return ""
     canonical_host = (urlsplit(canonical).hostname or "").casefold()
-    if not (canonical_host == ESPN_ROOT or canonical_host.endswith("." + ESPN_ROOT)):
+    if not any(canonical_host == root or canonical_host.endswith("." + root) for root in SCORECARD_HOSTS):
         return ""
     return canonical
 
@@ -113,27 +113,27 @@ def section_search_queries(venue: str, target_date: str, team_names=()) -> dict[
     teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
     sections = {
         "venue_last_10": [
-            f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-            f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
-            f'site:espncricinfo.com "{venue}" "T20" "innings" "result"',
+            f'(site:cricinfo.com/series/ OR site:espncricinfo.com/series/) "{venue}" "full scorecard" T20',
+            f'(site:cricinfo.com OR site:espncricinfo.com) "{venue}" "full-scorecard" T20 {year}',
+            f'(site:cricinfo.com OR site:espncricinfo.com) "{venue}" "T20" "innings" "result"',
         ],
         "ground_stats": [
             f'"{venue}" T20 ground average first innings highest score lowest score',
-            f'site:espncricinfo.com/records "{venue}" T20 ground records',
+            f'(site:cricinfo.com/records OR site:espncricinfo.com/records) "{venue}" T20 ground records',
         ],
     }
     for index, team in enumerate(teams[:2], start=1):
         sections[f"team_last_5_{index}"] = [
-            f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
-            f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}',
+            f'(site:cricinfo.com/series/ OR site:espncricinfo.com/series/) "{team}" "full scorecard" T20',
+            f'(site:cricinfo.com OR site:espncricinfo.com) "{team}" "full-scorecard" T20 {year}',
         ]
         sections[f"same_ground_last_5_{index}"] = [
-            f'site:espncricinfo.com/series/ "{team}" "{venue}" "full scorecard" T20',
+            f'(site:cricinfo.com/series/ OR site:espncricinfo.com/series/) "{team}" "{venue}" "full scorecard" T20',
             f'"{team}" "{venue}" T20 scorecard results',
         ]
     if len(teams) == 2:
         sections["h2h_last_5"] = [
-            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20',
+            f'(site:cricinfo.com/series/ OR site:espncricinfo.com/series/) "{teams[0]}" "{teams[1]}" "full scorecard" T20',
             f'"{teams[0]}" "{teams[1]}" T20 head to head scorecards',
         ]
     return sections
