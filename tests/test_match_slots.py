@@ -68,13 +68,9 @@ class MatchSlotTests(unittest.TestCase):
         self.assertEqual(self.published("data/research.json"), {})
 
     def test_opencricket_profile_quota_is_capped_across_workflows(self):
-        # build-report delegates to the central registry; research-only retains
-        # its explicit collector steps for its independent workflow path.
-        registry = (ROOT / "scripts/source_hub.py").read_text(encoding="utf-8")
-        adapter = registry.split('"command": "fetch_opencricket_profiles.py"', 1)[1].split("}", 1)[0]
-        match = re.search(r'"OPENCRICKET_MAX_PLAYERS":\s*"?(\d+)"?', adapter)
-        self.assertIsNotNone(match, "central OpenCricket adapter must configure the player cap")
-        self.assertLessEqual(int(match.group(1)), 5)
+        runner = (ROOT / "scripts/run_section_collectors.py").read_text(encoding="utf-8")
+        self.assertIn('env["OPENCRICKET_MAX_PLAYERS"] = "5"', runner)
+        self.assertIn("fetch_opencricket_profiles.py", runner)
         workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
         values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
         self.assertTrue(values, "research-only workflow must configure the OpenCricket player cap")
