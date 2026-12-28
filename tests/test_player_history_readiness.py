@@ -63,5 +63,20 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
                 self.assertNotIn("deferred_until_official_xi", source.casefold())
                 self.assertNotIn("return 0\n    target = data.get(\"target_match\")", source)
 
+
+    def test_oli_patterson_three_match_t20_career_has_independent_audit(self):
+        import json
+        data_path = REPO_ROOT / "data" / "research.json"
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        player = next(
+            p for team in data.get("teams", [])
+            for p in team.get("players", [])
+            if p.get("name") == "Oli Patterson"
+        )
+        valid, reason = validate_player_history_coverage(player)
+        self.assertTrue(valid, reason)
+        self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 3)
+        self.assertEqual(player["history_verified_records"], 3)
+
 if __name__ == "__main__":
     unittest.main()
