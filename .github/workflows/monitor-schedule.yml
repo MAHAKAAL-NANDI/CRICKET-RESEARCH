@@ -1,0 +1,20 @@
+name: Monitor both match slots
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  monitor:
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ["1", "2"]
+    uses: ./.github/workflows/cricbuzz-dismissal-monitor.yml
+    with:
+      slot: ${{ matrix.slot }}
+    secrets: inherit

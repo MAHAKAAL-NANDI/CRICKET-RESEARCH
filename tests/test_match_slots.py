@@ -1,0 +1,103 @@
+"""Two match slots must persist and delete independently."""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class MatchSlotTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.origin = self.tmp / "origin.git"
+        self.work = self.tmp / "work"
+        self.git(self.tmp, "init", "-q", "--bare", "-b", "main", str(self.origin))
+        self.git(self.tmp, "clone", "-q", str(self.origin), str(self.work))
+        self.git(self.work, "checkout", "-q", "-b", "main")
+        shutil.copytree(ROOT / "scripts", self.work / "scripts",
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        (self.work / "data" / "match2").mkdir(parents=True)
+        for folder, name in (("data", "one"), ("data/match2", "two")):
+            identity = {"team_1": f"Team {name}", "team_2": "Opponent", "date": "2026-12-20"}
+            (self.work / folder / "fixture.json").write_text(json.dumps({"target_match": identity}))
+            (self.work / folder / "research.json").write_text(json.dumps({"target_match": identity, "n": name}))
+        self.git(self.work, "add", "data", "scripts")
+        self.git(self.work, "commit", "-qm", "start")
+        self.git(self.work, "push", "-q", "origin", "main")
+
+    def git(self, cwd, *args):
+        return subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+            cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+    def run_script(self, slot, *args, **env):
+        subprocess.run([sys.executable, *args], cwd=self.work, check=True, capture_output=True,
+                       env={**os.environ, "MATCH_SLOT": slot, "GITHUB_OUTPUT": "", **env})
+
+    def published(self, path):
+        return json.loads(self.git(self.origin, "show", "main:" + path))
+
+    def files(self):
+        return self.git(self.origin, "ls-tree", "-r", "--name-only", "main", "data").split()
+
+    def test_slot_two_update_leaves_slot_one_alone(self):
+        self.run_script("2", "scripts/match_slot.py", "stage")
+        identity = {"team_1": "Team two", "team_2": "Opponent", "date": "2026-12-20"}
+        self.work.joinpath("data", "research.json").write_text(
+            json.dumps({"target_match": identity, "n": "two", "x": 1}))
+        self.run_script("2", "scripts/persist_research_data.py")
+        self.assertEqual(self.published("data/match2/research.json"),
+                         {"target_match": identity, "n": "two", "x": 1})
+        self.assertEqual(self.published("data/research.json")["n"], "one")
+        self.assertEqual(self.published("data/fixture.json")["target_match"]["team_1"], "Team one")
+
+    def test_cleanup_deletes_only_the_finished_match(self):
+        for slot, expected_files in (("2", ["data/fixture.json", "data/research.json"]),
+                                     ("1", ["data/research.json"])):
+            self.run_script(slot, "scripts/match_slot.py", "stage")
+            (self.work / "data" / "research.json").write_text("{}")
+            self.run_script("2" if slot== "2" else "1", "scripts/persist_research_data.py", MATCH_CLEANED="true")
+            self.assertEqual(self.files(), expected_files)
+        self.assertEqual(self.published("data/research.json"), {})
+
+    def test_opencricket_profile_quota_is_capped_across_workflows(self):
+        runner = (ROOT / "scripts/run_section_collectors.py").read_text(encoding="utf-8")
+        self.assertIn('env["OPENCRICKET_MAX_PLAYERS"] = "5"', runner)
+        self.assertIn("fetch_opencricket_profiles.py", runner)
+        workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
+        values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
+        self.assertTrue(values, "research-only workflow must configure the OpenCricket player cap")
+        self.assertTrue(all(value <= 5 for value in values), "research-only workflow exceeds the Starter API budget")
+        profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
+        self.assertIn('OPENCRICKET_MAX_PLAYERS", "5"', profiles)
+        monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
+        self.assertNotIn("fetch_opencricket_profiles.py", monitor)
+
+    def test_telegram_delivery_requires_verified_xi_and_previews_stay_internal(self):
+        text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        step = text.split("- name: Send exact-format report image to Telegram")[1]
+        condition = next(line for line in step.splitlines() if line.strip().startswith("if:"))
+        self.assertIn("steps.report_gate.outputs.ready == 'true'", condition)
+        self.assertIn("steps.delivery.outputs.send == 'true'", condition)
+        self.assertIn('echo "stage=final_xi" >> "$GITHUB_OUTPUT"', text)
+        self.assertIn('stage=squad_preview_internal_only', text)
+        self.assertNotIn('echo "stage=squad_preview" >> "$GITHUB_OUTPUT"', text)
+        self.assertIn('if not (xi_confirmed and final_ready):', text)
+        self.assertIn('expected_stage = "final_xi"', text)
+        self.assertNotIn('expected_stage = "squad_preview"', text)
+        self.assertNotIn('elif report_stage == "squad_preview":', text)
+        preview = (ROOT / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
+        self.assertIn("gh workflow run research-only.yml", preview)
+        self.assertNotIn("gh workflow run build-report.yml", preview)
+        self.assertNotIn("api.telegram.org", preview)
+        self.assertIn("No Telegram message is sent for an unconfirmed XI.", preview)
+
+if __name__ == "__main__":
+    unittest.main()
