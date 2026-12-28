@@ -22,6 +22,11 @@ class IndependentSectionCollectorTests(unittest.TestCase):
                              + runner.OPTIONAL_FALLBACK_COLLECTORS):
             self.assertTrue((runner.ROOT / "scripts" / script).is_file(), script)
 
+    def test_primary_collectors_reserve_the_full_google_gap_fill_budget(self):
+        google_budget = sum(cap for _, _, cap in runner.GOOGLE_GAP_FILL)
+        self.assertEqual(runner.GOOGLE_RESERVE_SECONDS, google_budget)
+        self.assertGreaterEqual(google_budget, 600)
+
     def test_cricket_australia_history_collector_has_a_full_squad_runtime_budget(self):
         entry = next(
             item for item in runner.PRIMARY_COLLECTORS
