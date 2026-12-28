@@ -7528,13 +7528,13 @@
   "espncricinfo_direct_failures": {
     "Callum Vidler": "HTTP Error 403: Forbidden",
     "Oli Patterson": "HTTP Error 403: Forbidden",
+    "Matthew Short": "HTTP Error 403: Forbidden",
     "Spencer Johnson": "HTTP Error 403: Forbidden",
     "Mitchell Perry": "HTTP Error 403: Forbidden",
-    "Matthew Short": "HTTP Error 403: Forbidden",
     "Lachlan Bangs": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-28T05:26:45.855432+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-28T05:27:08.881834+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_checked_at": "2026-12-27T22:44:47.499207+00:00",
   "google_squad_source_candidates": [
@@ -7672,6 +7672,6 @@
   },
   "google_squad_verification_status": "complete",
   "google_squad_verified_at": "2026-12-28T03:48:41.758209+00:00",
-  "google_it_search_round": 1032,
-  "google_it_search_round_updated_at": "2026-12-28T05:26:45.864656+00:00"
+  "google_it_search_round": 1033,
+  "google_it_search_round_updated_at": "2026-12-28T05:27:08.890526+00:00"
 }
