@@ -66,13 +66,13 @@ def is_t20_family_format(value):
     return normalized in {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
 
 
-def normalize_histories(data, mark=False, checked=None):
+def normalize_histories(data, mark=False, checked=None, full_published_squads=False):
     match = data.get("target_match") or {}
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     is_marked = bool(mark and checked and data.get("cricsheet_history_target_key") == key)
     gender = target_gender(match)
     is_t20 = is_t20_family_format(match.get("format"))
-    xi_names = confirmed_xi_names(data)
+    xi_names = None if full_published_squads else confirmed_xi_names(data)
     for team in data.get("teams", []):
         team_name = str(team.get("name") or "")
         allowed = (xi_names or {}).get(team_name)
@@ -148,7 +148,8 @@ def main():
     mark = "--mark" in sys.argv and checked and data.get("cricsheet_history_target_key") == "|".join(
         str((data.get("target_match") or {}).get(k) or "") for k in ("team_1", "team_2", "date")
     )
-    normalize_histories(data, mark=mark, checked=checked)
+    full_published_squads = "--full-published-squads" in sys.argv
+    normalize_histories(data, mark=mark, checked=checked, full_published_squads=full_published_squads)
     P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
