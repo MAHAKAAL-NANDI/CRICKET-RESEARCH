@@ -22,7 +22,7 @@ from scripts.fetch_espn_player_histories import DATA, fetch, norm, rows_from_htm
 
 GOOGLE_URL = "https://www.google.com/search?"
 GOOGLE_LABEL = "Google 50-round player-specific ESPNcricinfo scorecard discovery"
-PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\\d+)/?$", re.I)
+PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 MAX_ROUNDS = 50
 
 
@@ -211,7 +211,7 @@ def main(searcher=None, fetcher=None):
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
     target_date = str(target.get("date") or "")
-    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", target_date):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
         print("Google player-history search skipped: invalid target date.", file=sys.stderr)
         return 0
     if str(target.get("format") or "").upper() not in {"T20", "T20I", "IT20"}:
