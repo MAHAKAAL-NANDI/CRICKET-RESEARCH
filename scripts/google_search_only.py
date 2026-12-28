@@ -266,7 +266,7 @@ def main():
                         new_this_round+=1
                         evidence.append({"section":section,"round":round_no,"query":query,
                           "title":row["title"],"snippet":row["snippet"],
-                          "result_url":row["url"],"search_engine":"Google Search",
+                          "result_url":row["url"],"search_engine":"Google Search",\n      "search_interface":"Google Programmable Search API" if os.environ.get("GOOGLE_CSE_API_KEY") and os.environ.get("GOOGLE_CSE_CX") else "Google public Search HTML",
                           "google_search_url":GOOGLE+urllib.parse.urlencode({"q":query}),
                           "retrieved_at":datetime.now(timezone.utc).isoformat()})
                 except Exception as exc:
