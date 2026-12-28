@@ -89,6 +89,18 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
             self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
             self.assertTrue(all(p["name"] in fixture["squads"][team["name"]] for team in loaded["teams"] for p in team["players"]))
+    def test_legacy_external_squad_source_is_quarantined_as_unverified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); fixture=self.fixture()
+            fixture["squad_source"]="https://www.cricbuzz.com/cricket-match-squads/example"
+            fixture["squad_sources"]={"Team A":fixture["squad_source"],"Team B":fixture["squad_source"]}
+            self.prepare(root,fixture,self.research())
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["squad_source"]["status"],"unverified_source")
+            self.assertEqual(loaded["squad_source"]["source"],"")
+            self.assertEqual(loaded["target_match"]["sources"],[])
+            self.assertTrue(all(not player.get("recent_matches") for team in loaded["teams"] for player in team["players"]))
+
     def test_same_teams_and_date_at_different_venue_clears_old_research(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture()
