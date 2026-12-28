@@ -23,7 +23,7 @@ class Results(HTMLParser):
         self.items=[]; self.active=False; self.depth=0; self.current=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs); classes=set((a.get("class") or "").split())
-        if tag=="div" and not self.in_result and ({"MjjYud","g"} & classes):
+        if tag=="div" and not self.active and ({"MjjYud","g"} & classes):
             self.active=True; self.depth=1; self.current={"title":"","snippet":"","url":""}
         elif self.active:
             if tag=="div": self.depth+=1
