@@ -1,0 +1,58 @@
+{
+  "target_match": {
+    "team_1": "Perth Scorchers",
+    "team_2": "Sydney Thunder",
+    "date": "2026-12-30",
+    "time": "1:45 PM IST",
+    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
+    "format": "Men's T20",
+    "competition": "Big Bash League 2026/27 — 17th Match",
+    "cricbuzz_match_id": "167550",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-facts/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+    "bcci_match_url": "",
+    "sources": [
+      "https://www.cricbuzz.com/cricket-match-facts/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+      "https://www.cricbuzz.com/live-cricket-scores/167550",
+      "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+      "https://web.cricket-australia.pulselive.com/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-match-17"
+    ],
+    "venue_id": "",
+    "venue_slug": "perth-stadium-perth",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
+  },
+  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+  "squad_sources": {
+    "Perth Scorchers": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+    "Sydney Thunder": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
+  },
+  "squads": {
+    "Perth Scorchers": [
+      "Ashton Agar", "Mahli Beardman", "Cooper Connolly", "Brody Couch", "Zak Crawley",
+      "Joel Curtis", "Aaron Hardie", "Calvin Harrison", "Mitchell Marsh", "Will Malajczuk",
+      "Lance Morris", "Joel Paris", "Jhye Richardson", "Ashton Turner", "Aneurin Donald",
+      "Albert Esterhuysen", "Corey Wasley"
+    ],
+    "Sydney Thunder": [
+      "Cameron Bancroft", "Lockie Ferguson", "Matthew Gilkes", "Chris Green", "Sam Konstas",
+      "David Warner", "Trent Boult", "Daniel Sams", "Aidan O'Connor", "Harry Hoekstra",
+      "Hugo Burdon", "Ryan Hadley", "William Salzmann", "Tom Andrews", "Sam Billings",
+      "Wes Agar", "Nic Maddinson", "James Bazley", "Tanveer Sangha"
+    ]
+  },
+  "player_roles": {
+    "Perth Scorchers": {},
+    "Sydney Thunder": {}
+  },
+  "official_playing_xi": {
+    "status": "pending",
+    "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
+    "source": "",
+    "source_type": "",
+    "announced_at": null,
+    "observed_at": null,
+    "teams": {
+      "Perth Scorchers": [],
+      "Sydney Thunder": []
+    }
+  }
+}
