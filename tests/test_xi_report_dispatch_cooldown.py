@@ -12,7 +12,8 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
                 "status": "confirmed",
                 "target_match_key": "Team A|Team B|2026-12-19",
                 "source": "https://www.google.com/search?q=official+playing+XI",
-                "announced_at": "2026-12-19T03:00:00+00:00",\n                "verification_method": "Google Search official result matched exact fixture and explicit playing XI announcement",
+                "announced_at": "2026-12-19T03:00:00+00:00",
+                "verification_method": "Google Search official result matched exact fixture and explicit playing XI announcement",
                 "teams": {"Team A": [f"A{i}" for i in range(11)], "Team B": [f"B{i}" for i in range(11)]},
             },
         }
