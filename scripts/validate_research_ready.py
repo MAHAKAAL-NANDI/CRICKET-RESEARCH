@@ -183,9 +183,11 @@ def validate_player_history_coverage(player):
         if coverage.get("coverage_complete") is not True or career_total != len(records) or record_total != len(records):
             return False, f"{name} short-career coverage does not prove every T20 appearance is recorded."
         if not valid_audit(coverage.get("evidence")):
-            return False, f"{name} short-career coverage requires at least two distinct HTTPS source audits."
-        if not player.get("history_checked_at") or not player.get("history_sources_checked"):
-            return False, f"{name} short-career coverage is missing its source-check timestamp or source list."
+            return False, f"{name} short-career coverage requires at least two distinct Google Search query audits."
+        if (not player.get("history_checked_at")
+                or not any("google search" in str(source).casefold()
+                           for source in (player.get("history_sources_checked") or []))):
+            return False, f"{name} short-career coverage is missing its Google Search source-check timestamp or source list."
         return True, ""
 
     # A final XI report must never contain a player with an empty
