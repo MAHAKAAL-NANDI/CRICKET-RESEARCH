@@ -39,6 +39,10 @@ class GoogleOnlyOfficialXITests(unittest.TestCase):
         self.assertTrue(seen[0].startswith("https://www.google.com/search?"))
         self.assertNotIn("icc-cricket.com",seen[0])
 
+    def test_xi_timestamp_requires_explicit_announcement_wording(self):
+        self.assertTrue(google_xi.timestamp_from_text("Playing XI announced at 2026-12-28 18:30 IST"))
+        self.assertEqual(google_xi.timestamp_from_text("Page updated 2026-12-28 18:30 IST"),"")
+
     def test_legacy_verifier_contains_no_direct_external_fetch(self):
         source=(Path(__file__).resolve().parents[1]/"scripts"/"verify_official_board_xi.py").read_text(encoding="utf-8")
         self.assertNotIn("urlopen",source)
