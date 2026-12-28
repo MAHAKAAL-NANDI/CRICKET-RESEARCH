@@ -245,48 +245,21 @@ def main():
             player["history_career_coverage"]={}
             player["role"]="Unverified"
             player["role_verified"]=False
-    evidence=[]; failures={}; rate_limited=False; search_unavailable=False
-    seen=set()
-    max_rounds=max(1,min(int(os.environ.get("GOOGLE_SEARCH_MAX_ROUNDS","3")),20))
-    rounds_completed=0
-    # Repeat every section independently until Google returns no new snippets,
-    # with a hard safety cap for the hosted workflow.
-    for round_no in range(1,max_rounds+1):
-        rounds_completed=round_no
-        new_this_round=0
-        for section,queries in plan.items():
-            for query in queries:
-                try:
-                    rows=google_search(query)
-                    for row in rows:
-                        key=(section,query,row["title"],row["snippet"])
-                        if key in seen:
-                            continue
-                        seen.add(key)
-                        new_this_round+=1
-                        evidence.append({"section":section,"round":round_no,"query":query,
-                          "title":row["title"],"snippet":row["snippet"],
-                          "result_url":row["url"],"search_engine":"Google Search",
-      "search_interface":"Google Programmable Search API" if os.environ.get("GOOGLE_CSE_API_KEY") and os.environ.get("GOOGLE_CSE_CX") else "Google public Search HTML",
-                          "google_search_url":GOOGLE+urllib.parse.urlencode({"q":query}),
-                          "retrieved_at":datetime.now(timezone.utc).isoformat()})
-                except Exception as exc:
-                    failures.setdefault(section,[]).append(str(exc)[:240])
-                    if getattr(exc,"code",None)==429:
-                        rate_limited=True
-                        print("Google Search returned HTTP 429; stopping this research cycle to avoid further rate-limit requests.")
-                        break
-                    if "anti-bot or consent challenge" in str(exc) or "no parseable result blocks" in str(exc):
-                        search_unavailable=True
-                        print("Google Search returned an unusable page; stopping this research cycle without trying another source.")
-                        break
-                if rate_limited or search_unavailable:
-                    break
-                time.sleep(4.0)
-            if rate_limited or search_unavailable:
-                break
-        if rate_limited or search_unavailable or new_this_round==0:
-            break
+    # Sequentially query the approved 50-domain whitelist through Google Search.
+    # Search snippets remain discovery evidence only; validators still require
+    # structured records before any report or Telegram delivery can be ready.
+    from scripts.google_domain_research import run_sequential_domain_search
+    cache_path=ROOT/"data"/"google_search_cache.json"
+    domain_result=run_sequential_domain_search(
+        research=data, query_plan=plan, searcher=google_search,
+        research_path=RESEARCH, cache_path=cache_path,
+    )
+    evidence=list((data.get("google_search_only") or {}).get("evidence") or [])
+    failures={}
+    rate_limited=False
+    search_unavailable=False
+    rounds_completed=len(domain_result.get("domains_checked") or [])
+    seen={(row.get("section"),row.get("query"),row.get("title"),row.get("snippet")) for row in evidence}
     # A published-squad name is accepted only when a Google result snippet
     # from an official team/competition domain independently contains both
     # that exact player name and the exact fixture team.
@@ -353,12 +326,14 @@ def main():
     }
     incomplete=[key for key,value in required_data.items() if not value]
     unique={(row["section"],row["query"],row["title"],row["snippet"]):row for row in evidence}
+    prior_domain_run=data.get("google_search_only") or {}
     data["google_search_only"]={
-      "policy":"google_search_only_no_external_page_fetch_no_apis",
+      **prior_domain_run,
+      "policy":"google_search_only_sequential_50_domains_no_external_page_fetch_no_apis",
       "search_engine":"Google Search",
       "target_match_key":"|".join(str(target.get(k) or "") for k in ("team_1","team_2","date")),
       "rounds":rounds_completed,
-      "max_rounds":max_rounds,
+      "max_rounds":50,
       "rate_limited":rate_limited,
       "search_unavailable":search_unavailable,
       "queries_by_section":plan,
