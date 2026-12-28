@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Supplement incomplete men's T20/T20I player histories from Cricbuzz profile match tables."""
 import json
+import os
 import re
 import sys
 import urllib.request
