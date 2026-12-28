@@ -60,6 +60,8 @@ SECTION_ENGINES = {
         ("scripts/fetch_pcb_top_end_histories.py", 300),
         ("scripts/fetch_pavilion_t20_max_histories.py", 480),
         ("scripts/fetch_bigballsdata_histories.py", 300),
+        # Google independently searches each remaining squad member for up to 50 rounds.
+        ("scripts/fetch_google_player_histories.py", 18000),
     ],
 }
 
