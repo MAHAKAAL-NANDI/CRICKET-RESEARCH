@@ -65,8 +65,9 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     except ValueError:
         raise SystemExit(f"Squad preview blocked: {name} has no valid history_checked_at timestamp.")
     checked_sources = player.get("history_sources_checked")
-    if not isinstance(checked_sources, list) or not checked_sources or not all(str(s).strip() for s in checked_sources):
-        raise SystemExit(f"Squad preview blocked: {name} has no recorded history sources checked.")
+    if (not isinstance(checked_sources, list) or not checked_sources
+            or not all("google search" in str(s).casefold() for s in checked_sources)):
+        raise SystemExit(f"Squad preview blocked: {name} history must record Google Search as its only research source.")
 
     # Previews are held to the same player-history completeness standard as
     # final reports. A shorter career is accepted only when the shared
@@ -223,16 +224,7 @@ def main():
     status = str(squad.get("status") or "")
     source = str(squad.get("source") or "")
     match_squad = status == "published_match_squads"
-    roster_preview = (
-        status == "published_squad"
-        and squad.get("fixture_key") == key
-        and "roster" in str(squad.get("note") or "").casefold()
-        and "not" in str(squad.get("note") or "").casefold()
-        and len(match.get("ilt20_roster_urls") or []) == 2
-        and all(valid_https(u) and urlparse(u).netloc.casefold().endswith("ilt20.ae")
-                for u in (match.get("ilt20_roster_urls") or []))
-    )
-    if squad.get("fixture_key") != key or not valid_https(source) or not (match_squad or roster_preview):
+    if squad.get("fixture_key") != key or not valid_https(source) or not match_squad:
         raise SystemExit("Squad preview blocked: no fixture-bound published squad or verified official roster sources.")
 
     teams = data.get("teams") or []
