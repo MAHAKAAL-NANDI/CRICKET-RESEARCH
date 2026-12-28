@@ -7,7 +7,7 @@ snippets are discovery evidence, not verified scorecards; strict report gates
 must reject any section that cannot be proven from the available Google result.
 """
 from __future__ import annotations
-import json, os, re, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -248,6 +248,12 @@ def main():
     # Sequentially query the approved 50-domain whitelist through Google Search.
     # Search snippets remain discovery evidence only; validators still require
     # structured records before any report or Telegram delivery can be ready.
+    # GitHub Actions executes this file as a script, which puts scripts/ (not
+    # the repository root) on sys.path. Add ROOT so the package-style import
+    # also works in that execution mode and in repository test imports.
+    root_path = str(ROOT)
+    if root_path not in sys.path:
+        sys.path.insert(0, root_path)
     from scripts.google_domain_research import run_sequential_domain_search
     cache_path=ROOT/"data"/"google_search_cache.json"
     domain_result=run_sequential_domain_search(
