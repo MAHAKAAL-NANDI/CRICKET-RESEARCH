@@ -244,15 +244,11 @@ jobs:
         if: always()
         run: |
           echo "## Research-only run, match slot ${{ matrix.slot }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Official-XI check execution: ${{ steps.xi_poll.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- XI verified during initial check: ${{ steps.xi_poll.outputs.confirmed }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- XI verified at final provenance gate: ${{ steps.xi_gate.outputs.confirmed }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Final XI report validation: ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Published-squad preview validation: ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Telegram delivery: blocked unless final official-XI readiness and all report gates pass" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Official XI status: ${{ steps.xi_gate.outputs.confirmed == 'true' && 'verified' || 'pending until the official announcement' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Published-squad report readiness (independent of toss/XI): ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Final-XI report readiness (requires both verified XIs): ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Telegram delivery: blocked until final-XI verification and every report gate pass" >> "$GITHUB_STEP_SUMMARY"
           echo "- PR merge or publishing: not performed" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Final XI validation: ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Squad preview validation: ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
   deliver:
     needs: research
     if: needs.research.result == 'success'
