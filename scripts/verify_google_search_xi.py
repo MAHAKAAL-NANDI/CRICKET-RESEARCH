@@ -140,17 +140,36 @@ def main():
         print("Google XI check blocked: both published squads must contain at least 11 named players.")
         return 0
     query=f'"{team_names[0]}" "{team_names[1]}" "playing XI" "{match.get("date","")}" official'
+    queries=[query]
+    for team in team_names:
+        for player in names[team]:
+            queries.append(f'"{player}" "{team}" "{team_names[1] if team==team_names[0] else team_names[0]}" "playing XI" "{match.get("date","")}" official')
+    # Google Search is queried independently for the fixture and every published
+    # squad member. Only snippets that resolve to the same official result URL
+    # are combined; result pages are never opened.
+    grouped={}
+    query_urls=[]
     try:
-        rows=google_search(query)
+        for search_query in queries:
+            rows=google_search(search_query)
+            search_url=GOOGLE+urllib.parse.urlencode({"q":search_query})
+            query_urls.append(search_url)
+            for row in rows:
+                source=official_result(row)
+                if not source:
+                    continue
+                item=grouped.setdefault(source,{"text":[],"queries":[],"rows":[]})
+                item["text"].append(row.get("text",""))
+                item["queries"].append(search_url)
+                item["rows"].append(row)
     except Exception as exc:
         print("Google-only XI search unavailable; XI remains pending: "+str(exc))
         return 0
     accepted=[]
-    for row in rows:
-        source=official_result(row)
-        text=row.get("text","")
+    for official_url,item in grouped.items():
+        text=" ".join(item["text"])
         normalized=norm(text)
-        if not source or not re.search(r"playing\s*(?:xi|11)|starting\s*(?:xi|11)|confirmed\s*(?:xi|11)",text,re.I):
+        if not re.search(r"playing\\s*(?:xi|11)|starting\\s*(?:xi|11)|confirmed\\s*(?:xi|11)",text,re.I):
             continue
         if not all(norm(team) in normalized for team in team_names):
             continue
@@ -160,19 +179,19 @@ def main():
         announced=timestamp_from_text(text)
         if not announced:
             continue
-        accepted.append((row,source,found,announced))
+        accepted.append((item["rows"][0],official_url,found,announced,item["queries"]))
     if len(accepted)!=1:
         print("Google Search did not provide one unambiguous official result containing exact fixture, both 11-player lists and an explicit announcement timestamp. XI remains pending.")
         xi=data.setdefault("official_playing_xi",{})
         xi.update({"status":"pending","target_match_key":key,"verification_method":"Google Search only; insufficient exact-fixture snippet evidence"})
         DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         return 0
-    row,official_url,found,announced=accepted[0]
+    row,official_url,found,announced,matched_queries=accepted[0]
     data["official_playing_xi"]={
       "status":"confirmed","target_match_key":key,
       "source":GOOGLE+urllib.parse.urlencode({"q":query}),
       "source_type":"google_search_result_snippet",
-      "source_result_title":row["text"][:500],
+      "source_result_title":row["text"][:500],\n      "google_search_queries":matched_queries,
       "source_result_url":official_url,
       "verification_method":"Google Search result snippet from an official board/competition result; exact fixture, explicit playing XI, exactly 11 published-squad names per team, and explicit announcement timestamp matched",
       "announced_at":announced,"teams":found,
