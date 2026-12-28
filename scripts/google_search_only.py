@@ -92,9 +92,35 @@ def main():
         raise SystemExit("Fixture or research data missing; Google-only search not started.")
     fixture=json.loads(FIXTURE.read_text(encoding="utf-8"))
     data=json.loads(RESEARCH.read_text(encoding="utf-8"))
-    target=fixture.get("target_match") or {}
+    raw_target=fixture.get("target_match") or {}
+    target={key:raw_target.get(key) for key in ("team_1","team_2","date","time","venue","format","competition","gender") if raw_target.get(key) not in (None,"")}
     data["target_match"]=target
     plan=query_plan(data)
+    # Quarantine all legacy provider-derived report rows before Google-only
+    # intake. Their values and URLs are not allowed to survive as report data.
+    data["h2h_last_5"]=[]
+    data["venue_last_10_matches"]=[]
+    data["ground_stats"]={}
+    data["team_last_5"]={}
+    data["same_ground_last_5"]={"verified":False,"coverage_complete":False,"by_team":{}}
+    old_squad=data.get("squad_source") or {}
+    old_source=str(old_squad.get("source") or "")
+    if not old_source.startswith("https://www.google.com/search"):
+        data["squad_source"]={"status":"unverified_source","fixture_key":"|".join(str(target.get(k) or "") for k in ("team_1","team_2","date")),
+          "source":"","sources":{},"note":"Legacy non-Google squad provenance quarantined; Google Search-only squad verification is pending."}
+    for team in data.get("teams",[])[:2]:
+        for player in team.get("players",[]):
+            player["recent_matches"]=[]
+            player["batting"]={}
+            player["bowling"]={}
+            player["history_required_records"]=10
+            player["history_verified_records"]=0
+            player["history_status"]="pending_google_search_evidence"
+            player["history_sources_checked"]=["Google Search"]
+            player["history_checked_at"]=datetime.now(timezone.utc).isoformat()
+            player["history_career_coverage"]={}
+            player["role"]="Unverified"
+            player["role_verified"]=False
     evidence=[]; failures={}
     seen=set()
     max_rounds=max(1,min(int(os.environ.get("GOOGLE_SEARCH_MAX_ROUNDS","10")),20))
@@ -124,6 +150,51 @@ def main():
                 time.sleep(0.4)
         if new_this_round==0:
             break
+    # A published-squad name is accepted only when a Google result snippet
+    # from an official team/competition domain independently contains both
+    # that exact player name and the exact fixture team.
+    official_hosts={"cricket.com.au","bigbash.com.au","brisbaneheat.com.au","adelaidestrikers.com.au",
+      "icc-cricket.com","bcci.tv","ecb.co.uk","pcb.com.pk","cricket.co.za","nzc.nz",
+      "windiescricket.com","tigercricket.com.bd","srilankacricket.lk","cricketireland.ie",
+      "sa20.co.za","ilt20.ae","gulfgiants.com","dubaicapitals.com"}
+    verified_teams=[]
+    team_sources={}
+    all_squads_verified=True
+    for team in data.get("teams",[])[:2]:
+        team_name=str(team.get("name") or "")
+        candidates=[p for p in team.get("players",[]) if str(p.get("name") or "").strip()]
+        verified=[]
+        for player in candidates:
+            player_name=str(player.get("name") or "").strip()
+            matches=[]
+            for row in evidence:
+                if row.get("section")!="squad_candidate:"+player_name:
+                    continue
+                host=(urllib.parse.urlsplit(str(row.get("result_url") or "")).hostname or "").casefold().rstrip(".")
+                official=any(host==root or host.endswith("."+root) for root in official_hosts)
+                text_value=(str(row.get("title") or "")+" "+str(row.get("snippet") or "")).casefold()
+                if official and player_name.casefold() in text_value and team_name.casefold() in text_value:
+                    matches.append(row)
+            if matches:
+                verified.append({"name":player_name,"role":"Unverified","role_verified":False,
+                  "recent_matches":[],"batting":{},"bowling":{},"history_required_records":10,
+                  "history_verified_records":0,"history_status":"pending_google_search_evidence",
+                  "history_sources_checked":["Google Search"],"history_checked_at":datetime.now(timezone.utc).isoformat()})
+                team_sources[team_name]=matches[0].get("google_search_url","")
+        if len(verified)!=len(candidates) or len(verified)<11:
+            all_squads_verified=False
+        verified_teams.append({"name":team_name,"players":verified})
+    data["teams"]=verified_teams
+    fixture_key="|".join(str(target.get(k) or "") for k in ("team_1","team_2","date"))
+    if all_squads_verified and len(verified_teams)==2 and all(len(t["players"])>=11 for t in verified_teams):
+        data["squad_source"]={"status":"published_match_squads","fixture_key":fixture_key,
+          "source":next(iter(team_sources.values()),""),"sources":team_sources,
+          "checked_at":datetime.now(timezone.utc).isoformat(),
+          "note":"Every published squad member was independently matched in Google Search snippets from official team/competition results; no result pages were opened."}
+    else:
+        data["squad_source"]={"status":"unverified_source","fixture_key":fixture_key,"source":"",
+          "sources":team_sources,"checked_at":datetime.now(timezone.utc).isoformat(),
+          "note":"Google Search snippets did not independently verify every published squad member; no roster is treated as complete."}
     # Google snippets are discovery evidence, not structured scorecards. They
     # never become innings, player figures or venue metrics by inference.
     google_url_prefix="https://www.google.com/search"
@@ -134,6 +205,7 @@ def main():
     ground=data.get("ground_stats") or {}
     required_data={
       "fixture":bool(data.get("target_match")),
+      "published_squads":all_squads_verified,
       "h2h_last_5":len([r for r in data.get("h2h_last_5",[]) if google_sourced(r)])>=5,
       "venue_last_10":len([r for r in data.get("venue_last_10_matches",[]) if google_sourced(r)])>=10,
       "ground_stats":all(ground.get(k) is not None for k in
