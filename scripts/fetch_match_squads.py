@@ -15,7 +15,7 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
 
-def main(apply_verified_xi=False):
+def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     target = fixture.get("target_match") or {}
     expected = [str(target.get("team_1") or "").strip(), str(target.get("team_2") or "").strip()]
@@ -62,6 +62,8 @@ def main(apply_verified_xi=False):
     xi_teams = xi.get("teams") or {}
     if apply_verified_xi and not xi_confirmed:
         raise SystemExit("Fixture squad loader: --apply-verified-xi requires verified exact-fixture official XIs.")
+    if apply_verified_xi and preserve_published_squads:
+        raise SystemExit("Fixture squad loader: choose either --apply-verified-xi or --preserve-published-squads.")
     if xi.get("status") == "confirmed" and not xi_confirmed:
         data["official_playing_xi_candidate"] = {
             **xi, "status": "candidate_unverified",
@@ -85,12 +87,13 @@ def main(apply_verified_xi=False):
     for team in expected:
         # Setup 2 always collects every published-squad member first. The
         # final-XI list is applied only in the explicit post-collection pass.
+        filter_to_xi = apply_verified_xi or (xi_confirmed and not preserve_published_squads)
         selected = (
             [str(name).strip() for name in (xi_teams.get(team) or [])]
-            if apply_verified_xi else
+            if filter_to_xi else
             [str(name).strip() for name in squads[team] if str(name).strip()]
         )
-        if apply_verified_xi and (len(selected) != 11 or len({norm(name) for name in selected}) != 11):
+        if filter_to_xi and (len(selected) != 11 or len({norm(name) for name in selected}) != 11):
             raise SystemExit(f"Fixture squad loader: confirmed XI for {team} is malformed.")
         old_players = {
             norm(player.get("name")): player
@@ -108,7 +111,7 @@ def main(apply_verified_xi=False):
             old.setdefault("bowling", {})
             old.setdefault("recent_matches", [])
             old.setdefault("history_required_records", 10)
-            if apply_verified_xi and old.get("history_status") == "pending_official_xi":
+            if filter_to_xi and old.get("history_status") == "pending_official_xi":
                 # Preserve prefetch rows for the confirmed XI; squad extras are
                 # removed because selected now contains only the official 11.
                 # Strict history marking and source collectors revalidate coverage.
@@ -123,12 +126,14 @@ def main(apply_verified_xi=False):
     data["teams"] = output
     data["squad_source"] = {
         "source": source, "sources": team_sources,
-        "status": "official_playing_xi" if apply_verified_xi else "published_match_squads",
+        "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
         "fixture_key": key,
         "checked_at": checked,
-        "note": "Verified official XI applied after full-squad history collection; non-playing squad members removed."
-                if apply_verified_xi else
-                "Full published squads retained for independent player-history collection; official XI filtering is deferred."
+        "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
+                 if apply_verified_xi else "Verified official XI retained; squad extras removed."
+                 if filter_to_xi else
+                 "Full published squads retained for independent player-history collection; official XI filtering is deferred." if preserve_published_squads else
+                 "Published squads for this fixture; not the official playing XI.")
     }
     data["published_squads"] = {
         "source": source, "sources": team_sources, "status": "published_match_squads",
@@ -137,12 +142,17 @@ def main(apply_verified_xi=False):
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = [len(team["players"]) for team in output]
-    stage = "verified official XI after full-squad collection" if apply_verified_xi else "full published squads"
+    stage = ("verified official XI after full-squad collection" if apply_verified_xi else
+             "verified official XI" if filter_to_xi else "full published squads")
     print(f"Loaded {stage}: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
 
 
 if __name__ == "__main__":
     args = set(sys.argv[1:])
-    if args - {"--apply-verified-xi"}:
-        raise SystemExit("Usage: fetch_match_squads.py [--apply-verified-xi]")
-    main(apply_verified_xi="--apply-verified-xi" in args)
+    allowed = {"--apply-verified-xi", "--preserve-published-squads"}
+    if args - allowed or len(args) != len(set(args)) or len(args) > 1:
+        raise SystemExit("Usage: fetch_match_squads.py [--apply-verified-xi|--preserve-published-squads]")
+    main(
+        apply_verified_xi="--apply-verified-xi" in args,
+        preserve_published_squads="--preserve-published-squads" in args,
+    )
