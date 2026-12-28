@@ -1,20 +1,15 @@
-name: Monitor both match slots
+name: Match monitor (disabled under Google-only research policy)
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
+  workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 jobs:
-  monitor:
-    strategy:
-      fail-fast: false
-      matrix:
-        slot: ["1", "2"]
-    uses: ./.github/workflows/cricbuzz-dismissal-monitor.yml
-    with:
-      slot: ${{ matrix.slot }}
-    secrets: inherit
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain disabled schedule
+        run: |
+          echo "Scheduled provider polling is disabled. Google Search is the sole permitted research route."
