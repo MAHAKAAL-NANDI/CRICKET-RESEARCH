@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 
 from build_report import unique_recent_matches
-from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows, build_same_ground_by_team
+from fetch_cricsheet_histories import parse_h2h_match, parse_ground_match, is_t20_match, ground_norm, merge_h2h_rows, build_same_ground_by_team, official_xi_players, archives_for_target
 from fetch_fenstats_venue import apply_filtered_rows, innings_within_t20_limit
 from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_meta, stats_guru_name_match, get_rows
 
@@ -331,10 +331,20 @@ class CricsheetSameGroundTests(unittest.TestCase):
 
 
 class CricsheetRefreshRunTests(unittest.TestCase):
-    def test_player_history_selection_includes_published_squad_before_official_xi(self):
-        from fetch_cricsheet_histories import official_xi_players
+    def test_setup_two_collects_published_squad_before_official_xi(self):
         data={"teams":[{"name":"India","players":[{"name":"Player One","recent_matches":[]}]}]}
-        self.assertEqual([p["name"] for p in official_xi_players(data, False)], ["Player One"])
+        self.assertEqual([p["name"] for p in official_xi_players(data, False, slot="2")], ["Player One"])
+
+    def test_setup_one_defers_player_histories_until_official_xi_is_verified(self):
+        data={"teams":[{"name":"India","players":[{"name":"Player One","recent_matches":[]}]}]}
+        self.assertEqual(official_xi_players(data, False, slot="1"), [])
+
+    def test_mens_t20_archive_selection_includes_dedicated_bbl_dataset(self):
+        archives=archives_for_target("T20", "male")
+        slugs=[slug for _,slug in archives]
+        self.assertIn("bbl_json.zip", slugs)
+        self.assertIn("all_json.zip", slugs)
+        self.assertEqual(slugs[0], "bbl_json.zip")
     def run_collector(self, force):
         import fetch_cricsheet_histories as collector
         buffer=io.BytesIO()
