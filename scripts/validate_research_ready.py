@@ -148,7 +148,7 @@ def validate_player_history_coverage(player):
         urls=set()
         hosts=set()
         official_hosts={"cricket.com.au","icc-cricket.com"}
-        independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
+        independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
         for item in items:
             if not isinstance(item,dict):
                 return False
