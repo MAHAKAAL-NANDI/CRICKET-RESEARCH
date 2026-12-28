@@ -228,6 +228,8 @@ jobs:
         timeout-minutes: 16
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
         run: python scripts/run_section_collectors.py
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
