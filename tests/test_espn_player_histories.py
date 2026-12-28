@@ -66,5 +66,15 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
 
+    def test_womens_t20i_record_uses_verified_target_gender(self):
+        row = {
+            "match": "South Africa Women vs India Women",
+            "scorecard_url": "https://www.espncricinfo.com/series/example/scorecard/12345/full-scorecard",
+            "bat": "12", "bowl": "0/10", "date": "10-Dec-2026",
+            "ground": "Potchefstroom", "format": "T20I",
+        }
+        record = to_record(row, "2026-12-28", "Sample Player", "99", "female")
+        self.assertEqual(record["gender"], "female")
+
 if __name__ == "__main__":
     unittest.main()
