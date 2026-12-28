@@ -586,8 +586,17 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
     return same
 
 
-def official_xi_players(data, xi_verified):
-    """Return incomplete published-squad histories pre-toss, or only the verified XI post-toss."""
+def official_xi_players(data, xi_verified, slot=None):
+    """Select player-history targets according to the independently configured match slot.
+
+    Setup 1 defers player-history collection until its official XI is verified.
+    Setup 2 researches the full published squads before the toss, then narrows
+    to the verified XI. This prevents Setup 2's squad-preview workflow leaking
+    into Setup 1.
+    """
+    slot = str(slot if slot is not None else os.getenv("MATCH_SLOT", "2"))
+    if slot == "1" and not xi_verified:
+        return []
     match = data.get("target_match") or {}
     allowed_by_team = None
     if xi_verified:
@@ -631,10 +640,11 @@ def main():
         else:
             ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
     elif TARGET_FORMAT in {"T20", "T20I"} and TARGET_GENDER == "male":
-        # Supplemental competition/format archives supplied by Cricsheet.
-        # IPL and men's T20 internationals are scanned alongside all_json;
-        # every record is still filtered by format, gender and cutoff date.
+        # Scan the target domestic competition directly as well as other
+        # relevant men's T20 datasets. The BBL archive is essential for
+        # venue/player coverage in Australian Big Bash fixtures.
         ARCHIVES = [
+            ("Cricsheet Big Bash League archive", "bbl_json.zip"),
             ("Cricsheet IPL archive", "ipl_json.zip"),
             ("Cricsheet men's T20 archive", "t20s_male_json.zip"),
             ("All Cricsheet matches (target format filtered)", "all_json.zip"),
@@ -652,10 +662,13 @@ def main():
     except ImportError:
         from xi_validation import validate_official_xi
     xi_verified, xi_reason = validate_official_xi(data)
+    match_slot = str(os.getenv("MATCH_SLOT", "1"))
 
-    players_to_resolve = official_xi_players(data, xi_verified)
-    if not xi_verified:
-        print("Official XI pending; collecting histories for every published-squad member. Final reports remain gated on verified XIs. " + xi_reason)
+    players_to_resolve = official_xi_players(data, xi_verified, match_slot)
+    if not xi_verified and match_slot == "2":
+        print("Setup 2: official XI pending; collecting histories for every published-squad member. Final reports remain gated on verified XIs. " + xi_reason)
+    elif not xi_verified:
+        print("Setup 1: official XI pending; player-history collection is deferred until the XI is verified. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
         names_rows = fetch_register_rows(NAMES_REGISTER_URL)
@@ -677,15 +690,14 @@ def main():
     same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified)
-    # Before toss, every published-squad member must receive a history pass;
-    # after toss, official_xi_players() restricts collection to the verified XI.
-    # Shared H2H/venue incompleteness is checked separately below.
-    players = [p for team in data.get("teams", [])[:2] for p in team.get("players", []) if p.get("name")]
+    # Track only the player-history targets selected for this setup:
+    # Setup 1 selects verified-XI members only; Setup 2 selects published squads
+    # pre-toss and the verified XI after the official announcement.
     squad_history_unchecked = any(
         str(p.get("history_status") or "") in {"", "pending_official_xi"}
         or not p.get("history_checked_at")
         or "Deferred until official XI is confirmed" in (p.get("history_sources_checked") or [])
-        for p in players
+        for p in players_to_resolve
     )
     # A cooldown recorded without any readable archive or without an initial
     # published-squad history pass must not block a retry.
