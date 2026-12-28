@@ -27,6 +27,7 @@ if str(ROOT) not in __import__('sys').path:
 
 from scripts.scorecard_validation import ScorecardCache, canonicalize_url
 from scripts.venue_scorecard_collector import collect_from_discovered_urls
+from scripts.venue_names import canonical_ground
 
 FIXTURE_PATH = Path(os.environ.get("CRICKET_FIXTURE_PATH", ROOT / "data/fixture.json"))
 RESEARCH_PATH = Path(os.environ.get("CRICKET_RESEARCH_PATH", ROOT / "data/research.json"))
@@ -149,14 +150,30 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
 def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
     target = fixture.get("target_match") if isinstance(fixture, dict) else None
     target = target if isinstance(target, dict) else {}
-    venue_id = target.get("venue_id")
-    venue_slug = target.get("venue_slug")
-    if not str(venue_id or "").strip() or not str(venue_slug or "").strip():
+    venue_id = str(target.get("venue_id") or "").strip()
+    venue_slug = str(target.get("venue_slug") or "").strip()
+    venue_name = str(target.get("venue") or "").strip()
+    if not venue_id or not venue_slug:
         return None, "missing_venue_identity"
-    venue_id, venue_slug = str(venue_id).strip(), str(venue_slug).strip()
-    if not re.fullmatch(r"[1-9][0-9]*", venue_id) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug):
+    if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", venue_id)
+            or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug)):
         return None, "invalid_venue_identity"
-    return {"venue_id": venue_id, "venue_slug": venue_slug}, ""
+    numeric_id = bool(re.fullmatch(r"[1-9][0-9]*", venue_id))
+    if not numeric_id and not venue_name:
+        return None, "missing_venue_name_for_alias_identity"
+    return {"venue_id": venue_id, "venue_slug": venue_slug,
+            "venue_name": venue_name, "numeric_venue_id": numeric_id}, ""
+
+
+def _matches_fixture_venue(row: dict, identity: dict) -> bool:
+    """Use exact provider IDs where available, otherwise exact canonical ground names."""
+    numeric = identity.get("numeric_venue_id", bool(re.fullmatch(r"[1-9][0-9]*", str(identity.get("venue_id") or ""))))
+    if numeric:
+        return (str(row.get("venue_id") or "") == str(identity.get("venue_id") or "")
+                and str(row.get("venue_slug") or "") == str(identity.get("venue_slug") or ""))
+    expected = canonical_ground(identity.get("venue_name"))
+    actual = canonical_ground(row.get("venue_name") or row.get("venue"))
+    return bool(expected and actual and expected == actual)
 
 
 def _fixture_key(target: dict) -> str:
@@ -177,9 +194,7 @@ def _importable_records(records, identity: dict, target_date: str) -> list[dict]
     for row in records or []:
         if not isinstance(row, dict) or row.get("validation_status") != "verified":
             continue
-        if str(row.get("venue_id") or "") != identity["venue_id"]:
-            continue
-        if str(row.get("venue_slug") or "") != identity["venue_slug"]:
+        if not _matches_fixture_venue(row, identity):
             continue
         match_format = str(row.get("match_format") or row.get("format") or "").upper()
         gender = str(row.get("match_gender") or row.get("gender") or "").casefold()
@@ -529,8 +544,7 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
     )
     additions = {team: [] for team in target_teams}
     for raw in venue_records or []:
-        if (str(raw.get("venue_id") or "") != str(venue_identity.get("venue_id") or "")
-                or str(raw.get("venue_slug") or "") != str(venue_identity.get("venue_slug") or "")):
+        if not _matches_fixture_venue(raw, venue_identity):
             continue
         row = _scorecard_panel_row(raw)
         if not row:
@@ -611,6 +625,7 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         collected = collect_from_discovered_urls(
             urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
             target_date=str(target.get("date") or ""), cache=cache, fetcher=fetcher,
+            venue_name=identity.get("venue_name", ""),
         )
     except Exception as exc:
         return {"status": "google_or_collection_failure", "error": str(exc), "exit_code": 2}
@@ -636,8 +651,7 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     new_venue_rows = [
         row for row in (collected.get("records") or [])
         if isinstance(row, dict) and _record_key(row)
-        and str(row.get("venue_id") or "") == identity["venue_id"]
-        and str(row.get("venue_slug") or "") == identity["venue_slug"]
+        and _matches_fixture_venue(row, identity)
     ]
     merged_venue = _merge_venue_rows(primary_existing, canonical_existing, new_venue_rows)
     venue_rows = merged_venue[:10]

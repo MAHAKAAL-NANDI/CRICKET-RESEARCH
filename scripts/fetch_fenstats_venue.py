@@ -169,7 +169,7 @@ def build_same_ground_by_team(rows, team_names):
         result[team_name] = sorted(appearances, key=lambda item: str(item.get("date") or ""), reverse=True)[:5]
     return result
 
-def apply_filtered_rows(data, venue, fresh_records):
+def apply_filtered_rows(data, venue, fresh_records, *, coverage_source_url='', coverage_complete=False):
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
     gender=target_gender(data.get("target_match") or {})
     filtered=[item for item in merged if is_exact_ground_t20(item,venue,gender)
@@ -205,8 +205,36 @@ def apply_filtered_rows(data, venue, fresh_records):
     by_team=build_same_ground_by_team(sorted(candidate_unique.values(),key=lambda item:str(item.get("date") or ""),reverse=True), team_names)
     same["by_team"]=by_team
     same.pop("matches", None)
-    same["verified"]=len(team_names)==2 and all(len(by_team.get(name) or [])==5 for name in team_names)
-    same["source"]=f"Filtered exact-ground T20-family records ({gender}); five latest venue appearances per finalist"
+    fresh_by_team = build_same_ground_by_team(fresh_records or [], team_names)
+    team_counts = {name: len(fresh_by_team.get(name) or []) for name in team_names}
+    audit_ok = bool(
+        coverage_complete and str(coverage_source_url).startswith("https://")
+        and len(team_names) == 2
+        and all(team_counts.get(name, 0) >= 5 for name in team_names)
+    )
+    prior_audit_ok = bool(
+        same.get("coverage_complete") is True
+        and str(same.get("coverage_source_url") or "").startswith("https://")
+        and isinstance(same.get("coverage_by_team"), dict)
+        and all(isinstance(same["coverage_by_team"].get(name), int)
+                and not isinstance(same["coverage_by_team"].get(name), bool)
+                and 1 <= same["coverage_by_team"][name] <= 5
+                for name in team_names)
+    )
+    if audit_ok:
+        same["coverage_complete"] = True
+        same["coverage_source_url"] = coverage_source_url
+        same["coverage_by_team"] = {name: 5 for name in team_names}
+    elif not prior_audit_ok:
+        same["coverage_complete"] = False
+        same["coverage_source_url"] = ""
+        same["coverage_by_team"] = {}
+    retained_audit_ok = audit_ok or prior_audit_ok
+    same["verified"] = retained_audit_ok and all(
+        len(by_team.get(name) or []) == (same.get("coverage_by_team") or {}).get(name)
+        for name in team_names
+    )
+    same["source"] = "FenStats explicit Last 20 exact-ground index; latest five appearances reconciled per team"
     data["same_ground_last_5"]=same
     return ordered
 
@@ -309,7 +337,12 @@ def main():
     except Exception as exc:
         request_error=exc
 
-    ordered=apply_filtered_rows(data,venue,records)
+    explicit_last20 = bool(re.search(r"\blast\s*20\b", _plain(selected or ""), re.I)) if request_error is None else False
+    ordered=apply_filtered_rows(
+        data, venue, records,
+        coverage_source_url=url if explicit_last20 else "",
+        coverage_complete=explicit_last20,
+    )
     if request_error is not None:
         save(data,"unavailable")
         print("FenStats request failed; existing rows were filtered and same-ground subset updated: "+str(request_error),file=sys.stderr)

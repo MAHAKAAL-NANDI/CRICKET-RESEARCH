@@ -64,6 +64,25 @@ class GoogleITBridgeTests(unittest.TestCase):
     def test_malformed_venue_identity_is_rejected(self):
         self.assertEqual(bridge._venue_identity({"target_match": {"venue_id": "abc", "venue_slug": "Bad Slug"}})[1], "invalid_venue_identity")
 
+    def test_human_readable_fixture_venue_id_matches_canonical_scorecard_ground(self):
+        identity, error = bridge._venue_identity({"target_match": {
+            "venue_id": "The-Gabba", "venue_slug": "the-gabba-brisbane",
+            "venue": "The Gabba, Brisbane, Australia",
+        }})
+        self.assertEqual(error, "")
+        self.assertFalse(identity["numeric_venue_id"])
+        candidate = raw_record(
+            venue_id="987654", venue_slug="brisbane-cricket-ground-brisbane",
+            venue_name="Brisbane Cricket Ground",
+        )
+        accepted = bridge._importable_records([candidate], identity, "2026-12-27")
+        self.assertEqual([row["match_id"] for row in accepted], ["98765"])
+        wrong_ground = raw_record(
+            match_id="wrong-ground", venue_id="987654",
+            venue_slug="another-ground", venue_name="Allan Border Field",
+        )
+        self.assertEqual(bridge._importable_records([wrong_ground], identity, "2026-12-27"), [])
+
     def test_fixture_mismatch_stops_before_google_discovery(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
