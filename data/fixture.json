@@ -1,80 +1,85 @@
 {
   "target_match": {
-    "team_1": "Brisbane Heat",
-    "team_2": "Adelaide Strikers",
-    "date": "2026-12-28",
-    "time": "1:45 PM IST",
-    "venue": "The Gabba, Brisbane, Australia",
-    "format": "T20",
-    "competition": "KFC Big Bash League 2026/27 — Match 15",
-    "cricbuzz_match_id": "167537",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-    "cricket_australia_match_id": "CA:40733",
-    "cricket_australia_match_url": "https://web.cricket-australia.pulselive.com/matches/CA%3A40733/brisbane-heat-men-adelaide-strikers-men-match-15",
+    "team_1": "South Africa Women",
+    "team_2": "India Women",
+    "date": "2026-12-29",
+    "time": "9:30 PM IST",
+    "venue": "NWC Oval (Senwes Park), Potchefstroom, South Africa",
+    "format": "Women's T20I",
+    "competition": "India Women in South Africa 2026/27 — 2nd T20I",
+    "cricbuzz_match_id": "169781",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-facts/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026",
+    "bcci_match_url": "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/More/match-details",
     "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-      "https://web.cricket-australia.pulselive.com/news/4628315/brisbane-heat-adelaide-strikers-gabba-copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "https://www.brisbaneheat.com.au/matches",
-      "https://www.adelaidestrikers.com.au/matches"
+      "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/More/match-details",
+      "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced",
+      "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "https://www.icc-cricket.com/news/south-africa-lose-duo-to-injury-on-eve-of-india-t20i-series",
+      "https://www.cricbuzz.com/cricket-match-facts/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026"
     ],
-    "venue_id": "209",
-    "venue_slug": "aus-brisbane-cricket-ground-woolloongabba-brisbane-209",
-    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
+    "venue_id": "",
+    "venue_slug": "potchefstroom-nwc-oval",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026"
   },
-  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
+  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026",
   "squad_sources": {
-    "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-    "Adelaide Strikers": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
+    "South Africa Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+    "India Women": "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced"
   },
   "squads": {
-    "Brisbane Heat": [
-      "Hugh Weibgen",
-      "Jack Wildermuth",
-      "Tim Robinson",
-      "Nathan McSweeney",
-      "Bevon Jacobs",
-      "Marnus Labuschagne",
-      "Max Bryant",
-      "Tom Curran",
-      "Thomas Balkin",
-      "Spencer Johnson",
-      "Xavier Bartlett",
-      "Jimmy Peirson",
-      "Oli Patterson",
-      "Callum Vidler"
+    "South Africa Women": [
+      "Laura Wolvaardt",
+      "Anneke Bosch",
+      "Tazmin Brits",
+      "Nadine de Klerk",
+      "Annerie Dercksen",
+      "Sinalo Jafta",
+      "Marizanne Kapp",
+      "Ayabonga Khaka",
+      "Yasmeen Khan",
+      "Sune Luus",
+      "Nonkululeko Mlaba",
+      "Seshnie Naidu",
+      "Tumi Sekhukhune",
+      "Chloé Tryon",
+      "Faye Tunnicliffe",
+      "Caitlin Wyngaard"
     ],
-    "Adelaide Strikers": [
-      "Matthew Short",
-      "Ben Stokes",
-      "Mackenzie Harvey",
-      "Liam Scott",
-      "Mark Chapman",
-      "Jason Sangha",
-      "Jerrssis Wadia",
-      "Lachlan Bangs",
-      "Nathan McAndrew",
-      "Haris Rauf",
-      "Lloyd Pope",
-      "Harry Nielsen",
-      "Mitchell Perry",
-      "Connor Carroll"
+    "India Women": [
+      "Smriti Mandhana",
+      "Shafali Verma",
+      "Jemimah Rodrigues",
+      "Harmanpreet Kaur",
+      "Niki Prasad",
+      "Richa Ghosh",
+      "G. Kamalini",
+      "Anushka Sharma",
+      "Deepti Sharma",
+      "Sree Charani",
+      "Prema Rawat",
+      "Amanjot Kaur",
+      "Kranti Gaud",
+      "Nandni Sharma",
+      "Renuka Singh Thakur",
+      "Arundhati Reddy",
+      "Sayali Satghare"
     ]
   },
   "player_roles": {
-    "Brisbane Heat": {},
-    "Adelaide Strikers": {}
+    "South Africa Women": {},
+    "India Women": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
+    "target_match_key": "South Africa Women|India Women|2026-12-29",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "Brisbane Heat": [],
-      "Adelaide Strikers": []
+      "South Africa Women": [],
+      "India Women": []
     }
   },
-  "research_workflow_refresh": "2026-12-27T14:13:00.000Z"
+  "research_workflow_refresh": "2026-12-28T11:45:00.000Z"
 }
