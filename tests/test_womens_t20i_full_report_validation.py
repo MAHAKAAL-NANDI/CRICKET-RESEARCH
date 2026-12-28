@@ -1,0 +1,64 @@
+import importlib.util
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_validator(name, filename):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / filename)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+FULL = load_validator("validate_research_ready_under_test", "validate_research_ready.py")
+PREVIEW = load_validator("validate_squad_preview_under_test", "validate_squad_preview.py")
+
+
+class WomensT20IHistoryFormatTests(unittest.TestCase):
+    def setUp(self):
+        self.accepted = {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
+        self.womens_aliases = {"WT20", "WT20I", "W-T20", "W-T20I"}
+
+    def test_both_validators_accept_gender_tagged_generic_womens_t20i(self):
+        for validator in (FULL, PREVIEW):
+            with self.subTest(validator=validator.__name__):
+                self.assertIsNone(validator.player_history_format_error(
+                    "T20I", "female", "female", self.accepted, self.womens_aliases
+                ))
+
+    def test_both_validators_reject_untagged_generic_womens_t20i(self):
+        for validator in (FULL, PREVIEW):
+            with self.subTest(validator=validator.__name__):
+                error = validator.player_history_format_error(
+                    "T20I", "", "female", self.accepted, self.womens_aliases
+                )
+                self.assertIn("gender tag", error)
+
+    def test_both_validators_accept_explicit_womens_t20i_alias_without_tag(self):
+        for validator in (FULL, PREVIEW):
+            with self.subTest(validator=validator.__name__):
+                self.assertIsNone(validator.player_history_format_error(
+                    "WT20I", "", "female", self.accepted, self.womens_aliases
+                ))
+
+    def test_both_validators_reject_wrong_gender_tag(self):
+        for validator in (FULL, PREVIEW):
+            with self.subTest(validator=validator.__name__):
+                self.assertEqual("wrong gender", validator.player_history_format_error(
+                    "T20I", "male", "female", self.accepted, self.womens_aliases
+                ))
+
+    def test_both_validators_reject_odi_and_test_history(self):
+        for validator in (FULL, PREVIEW):
+            for match_format in ("ODI", "TEST"):
+                with self.subTest(validator=validator.__name__, match_format=match_format):
+                    self.assertEqual("unsupported format", validator.player_history_format_error(
+                        match_format, "female", "female", self.accepted, self.womens_aliases
+                    ))
+
+
+if __name__ == "__main__":
+    unittest.main()

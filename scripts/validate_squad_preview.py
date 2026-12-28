@@ -39,6 +39,17 @@ def require_records(records, count, label, fields):
             raise SystemExit(f"Squad preview blocked: {label} contains a record without HTTPS provenance.")
 
 
+def player_history_format_error(record_format, record_gender, target_gender, accepted_formats, target_format_aliases):
+    """Return a validation error for a history format/gender mismatch, or None."""
+    if record_format not in accepted_formats:
+        return "unsupported format"
+    if record_gender and record_gender != target_gender:
+        return "wrong gender"
+    if record_format not in target_format_aliases and record_gender != target_gender:
+        return f"missing verified {target_gender} gender tag for cross-format history"
+    return None
+
+
 def validate_player_history(player, target_date, target_format, target_gender, allow_pending_xi=False):
     name = str(player.get("name") or "Unknown player")
     try:
@@ -96,13 +107,10 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         source = record.get("source_url") or record.get("source")
         if not match_id or not record_date or record_date >= target_date or not valid_https(source):
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] lacks a unique match ID, pre-match date, or HTTPS source.")
-        if record_format not in accepted_formats:
-            raise SystemExit(f"Squad preview blocked: {name} history[{index}] has an unsupported format.")
         record_gender = str(record.get("gender") or "").casefold()
-        if record_gender and record_gender != target_gender:
-            raise SystemExit(f"Squad preview blocked: {name} history[{index}] has the wrong gender.")
-        if record_format not in target_aliases and record_gender != target_gender:
-            raise SystemExit(f"Squad preview blocked: {name} history[{index}] has no verified {target_gender} gender tag.")
+        format_error = player_history_format_error(record_format, record_gender, target_gender, accepted_formats, target_aliases)
+        if format_error:
+            raise SystemExit(f"Squad preview blocked: {name} history[{index}] has {format_error}.")
         if match_id in seen:
             raise SystemExit(f"Squad preview blocked: {name} has duplicate history match ID {match_id}.")
         seen.add(match_id)

@@ -128,6 +128,17 @@ def validate_ground_stats(venue_records, ground_stats):
     return True, ""
 
 
+def player_history_format_error(record_format, record_gender, target_gender, accepted_formats, target_format_aliases):
+    """Return a validation error for a history format/gender mismatch, or None."""
+    if record_format not in accepted_formats:
+        return "unsupported format"
+    if record_gender and record_gender != target_gender:
+        return "wrong gender"
+    if record_format not in target_format_aliases and record_gender != target_gender:
+        return f"missing verified {target_gender} gender tag for cross-format history"
+    return None
+
+
 def validate_player_history_coverage(player):
     """Require ten verified appearances or a source-audited complete shorter career."""
     name=str(player.get("name") or "Unknown player")
@@ -282,13 +293,10 @@ def main():
                 source=record.get("source_url") or record.get("source")
                 if not match_id or not record.get("date") or str(record.get("date")) >= target_date or not source or not str(source).startswith("https://"):
                     raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
-                if record_format not in accepted_formats:
-                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has unsupported format "+(record_format or "unlabelled")+".")
                 record_gender=str(record.get("gender") or "").casefold()
-                if record_gender and record_gender != target_gender:
-                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has the wrong gender.")
-                if record_format not in target_format_aliases and record_gender != target_gender:
-                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has no verified "+target_gender+" gender tag for cross-format history.")
+                format_error=player_history_format_error(record_format,record_gender,target_gender,accepted_formats,target_format_aliases)
+                if format_error:
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has "+format_error+".")
                 if match_id in seen_ids:
                     raise SystemExit(f"Report blocked: {player['name']} has duplicate match ID {match_id}.")
                 seen_ids.add(match_id)
