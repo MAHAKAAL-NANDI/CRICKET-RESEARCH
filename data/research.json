@@ -1537,7 +1537,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-28T23:09:49.852995+00:00"
+      "squad_checked_at": "2026-12-28T23:14:56.513653+00:00"
     },
     {
       "name": "Sydney Thunder",
@@ -3810,7 +3810,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-28T23:09:49.852995+00:00"
+      "squad_checked_at": "2026-12-28T23:14:56.513653+00:00"
     }
   ],
   "squad_source": {
@@ -3821,7 +3821,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "checked_at": "2026-12-28T23:09:49.852995+00:00",
+    "checked_at": "2026-12-28T23:14:56.513653+00:00",
     "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "h2h_last_5": [
@@ -4315,12 +4315,16 @@
     "sample_description": "10 most recent completed matches at target venue, any teams, before target match"
   },
   "official_playing_xi": {
-    "status": "unconfirmed",
+    "status": "pending",
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "source": null,
+    "source": "",
+    "source_type": "",
     "announced_at": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
+    "observed_at": null,
+    "teams": {
+      "Perth Scorchers": [],
+      "Sydney Thunder": []
+    }
   },
   "live_state": {
     "dismissed_players": [],
@@ -4330,7 +4334,7 @@
   },
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "refreshed_at": "2026-12-28T23:14:09.595579+00:00"
+    "refreshed_at": "2026-12-28T23:17:51.924765+00:00"
   },
   "selected_fixture": {
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
@@ -4349,7 +4353,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "checked_at": "2026-12-28T23:09:49.852995+00:00",
+    "checked_at": "2026-12-28T23:14:56.513653+00:00",
     "teams": {
       "Perth Scorchers": [
         "Ashton Agar",
@@ -4407,7 +4411,7 @@
     "checked_at": "2026-12-28T23:11:10.106879+00:00",
     "request_count": 6
   },
-  "opencricket_profile_status": "partial",
+  "opencricket_profile_status": "fixture_quota_capped",
   "opencricket_profiles_updated": 0,
   "opencricket_profiles_checked_at": "2026-12-28T23:11:10.106896+00:00",
   "opencricket_profile_errors": [
@@ -4416,15 +4420,15 @@
   "pcb_top_end_history_checked_at": "2026-12-28T11:01:51.147224+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-  "pavilion_t20_max_checked_at": "2026-12-28T23:14:00.745866+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-28T23:17:36.018781+00:00",
   "pavilion_t20_max_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "bigballsdata_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "bigballsdata_player_history_attempted_at": "2026-12-28T23:14:00.867115+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-28T23:17:36.103042+00:00",
   "google_discovered_venue_checked_at": "2026-12-27T12:31:38.008374+00:00",
   "google_discovered_venue_status": "empty_discovery",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-28T23:14:06.140496+00:00",
+  "official_league_sources_checked_at": "2026-12-28T23:17:42.788501+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "bigballsdata_player_history_series": "India Women in South Africa 2026/27 — 2nd T20I",
   "bigballsdata_player_history_matches_checked": 0,
@@ -4452,7 +4456,7 @@
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-28T23:14:07.651621+00:00"
+    "checked_at": "2026-12-28T23:17:48.777877+00:00"
   },
   "google_panel_scorecard_import": {
     "h2h_count": 5,
@@ -4466,29 +4470,38 @@
       "skipped_reason": "missing_venue_identity"
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-28T23:14:07.651885+00:00"
+    "checked_at": "2026-12-28T23:17:48.778020+00:00"
   },
-  "google_player_history_checked_at": "2026-12-28T23:14:06.814104+00:00",
+  "google_player_history_checked_at": "2026-12-28T23:17:47.276748+00:00",
   "google_player_history_updated_count": 0,
   "google_player_history_failures": {
+    "Joel Curtis": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Joel Curtis",
     "Calvin Harrison": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Calvin Harrison",
+    "Mitchell Marsh": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Mitchell Marsh",
+    "Will Malajczuk": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Will Malajczuk",
     "Aneurin Donald": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Aneurin Donald",
-    "Corey Wasley": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Corey Wasley"
+    "Albert Esterhuysen": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Albert Esterhuysen",
+    "Corey Wasley": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Corey Wasley",
+    "Aidan O'Connor": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Aidan O'Connor",
+    "Harry Hoekstra": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Harry Hoekstra",
+    "Hugo Burdon": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Hugo Burdon",
+    "Ryan Hadley": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Ryan Hadley",
+    "William Salzmann": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for William Salzmann"
   },
   "cricsheet_history_checked_at": "2026-12-28T23:10:39.162176+00:00",
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "cricsheet_archives_checked": 1,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-28T23:11:09.254017+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-28T23:13:44.014174+00:00",
+  "team_last_5_checked_at": "2026-12-28T23:15:21.246622+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-28T23:17:23.294614+00:00",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-28T23:13:44.014174+00:00",
+      "checked_at": "2026-12-28T23:17:23.294614+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -4514,7 +4527,7 @@
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-28T23:14:00.745866+00:00",
+      "checked_at": "2026-12-28T23:17:36.018781+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -4560,15 +4573,24 @@
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-28T23:14:03.506414+00:00",
+  "fenstats_venue_checked_at": "2026-12-28T23:17:40.400241+00:00",
   "fenstats_venue_status": "success",
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
+    "Joel Curtis": "HTTP Error 403: Forbidden",
+    "Mitchell Marsh": "HTTP Error 403: Forbidden",
+    "Will Malajczuk": "Google did not identify one unambiguous ESPN player profile for Will Malajczuk.",
+    "Calvin Harrison": "Google did not identify one unambiguous ESPN player profile for Calvin Harrison.",
     "Aneurin Donald": "Google did not identify one unambiguous ESPN player profile for Aneurin Donald.",
+    "Albert Esterhuysen": "Google did not identify one unambiguous ESPN player profile for Albert Esterhuysen.",
+    "Aidan O'Connor": "HTTP Error 403: Forbidden",
     "Corey Wasley": "Google did not identify one unambiguous ESPN player profile for Corey Wasley.",
-    "Calvin Harrison": "Google did not identify one unambiguous ESPN player profile for Calvin Harrison."
+    "Hugo Burdon": "HTTP Error 403: Forbidden",
+    "Ryan Hadley": "HTTP Error 403: Forbidden",
+    "Harry Hoekstra": "Google did not identify one unambiguous ESPN player profile for Harry Hoekstra.",
+    "William Salzmann": "Google did not identify one unambiguous ESPN player profile for William Salzmann."
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-28T23:14:09.254139+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-28T23:17:51.642842+00:00",
   "espncricinfo_direct_version": 14
 }
