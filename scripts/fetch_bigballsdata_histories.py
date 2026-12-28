@@ -138,6 +138,27 @@ def build_players_by_name(players):
     aliases.update(exact)
     return aliases
 
+def resolve_player_name(value, players_by_name):
+    """Resolve exact names or a unique surname/first-initial scorecard abbreviation."""
+    key = norm(value)
+    if key in players_by_name:
+        return players_by_name[key]
+    tokens = key.split()
+    if len(tokens) < 2 or not tokens[0]:
+        return None
+    surname, initial = tokens[-1], tokens[0][0]
+    candidates = {
+        id(player): player
+        for full_key, player in players_by_name.items()
+        if (len(full_key.split()) >= 2
+            and full_key.split()[-1] == surname
+            and full_key.split()[0][0] == initial)
+    }
+    # Multi-initial scorecard forms (e.g. N T Ellis) are accepted only when
+    # the surname + first initial identifies one unique published-squad player.
+    return next(iter(candidates.values())) if len(candidates) == 1 else None
+
+
 def parse_date(value):
     text = str(value or "").strip()
     if not text:
@@ -280,7 +301,7 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
                 continue
             name = str(row.get("player_name") or row.get("name") or "").strip()
             key = norm(name)
-            player = players_by_name.get(key)
+            player = resolve_player_name(name, players_by_name)
             stats = batting_stats(row)
             if not player or not stats:
                 continue
@@ -296,7 +317,7 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
                 continue
             name = str(row.get("player_name") or row.get("name") or "").strip()
             key = norm(name)
-            player = players_by_name.get(key)
+            player = resolve_player_name(name, players_by_name)
             stats = bowling_stats(row)
             if not player or not stats:
                 continue
