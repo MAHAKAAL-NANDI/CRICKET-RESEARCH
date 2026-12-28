@@ -74,11 +74,16 @@ def query_plan(data):
       "same_ground_last_5_1":[f'"{a}" "{venue}" T20 last five matches scorecards'],
       "same_ground_last_5_2":[f'"{b}" "{venue}" T20 last five matches scorecards'],
     }
-    for side in data.get("teams",[])[:2]:
+    sides=data.get("teams",[])[:2]
+    for index,side in enumerate(sides):
         team=str(side.get("name") or "")
+        opponent=str((sides[1-index] if len(sides)>1 else {}).get("name") or "")
+        q["published_squad:"+team]=[f'"{team}" "{opponent}" published squad {day} official cricket']
         for player in side.get("players",[]):
             name=str(player.get("name") or "").strip()
-            if name: q["player:"+name]=[f'"{name}" cricket T20 batting bowling career scorecard']
+            if name:
+                q["squad_candidate:"+name]=[f'"{name}" "{team}" "{opponent}" squad {day} official cricket']
+                q["player:"+name]=[f'"{name}" cricket T20 batting bowling career scorecard']
     q["official_xi"]=[f'"{a}" "{b}" playing XI official {day}',f'"{a}" "{b}" toss playing XI {day}']
     return q
 
