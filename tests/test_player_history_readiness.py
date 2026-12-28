@@ -77,6 +77,9 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         self.assertTrue(valid, reason)
         self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 3)
         self.assertEqual(player["history_verified_records"], 3)
+        evidence_hosts = {item["source_url"].split("/")[2] for item in player["history_career_coverage"]["evidence"]}
+        self.assertIn("www.cricket.com.au", evidence_hosts)
+        self.assertIn("cricketarchive.com", evidence_hosts)
 
 if __name__ == "__main__":
     unittest.main()
