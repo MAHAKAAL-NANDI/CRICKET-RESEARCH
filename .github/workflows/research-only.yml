@@ -129,7 +129,7 @@ jobs:
       - name: Load exact active fixture and published squads
         run: |
           python scripts/load_fixture_json.py
-          if ! python scripts/fetch_match_squads.py; then
+          if ! python scripts/fetch_match_squads.py --preserve-published-squads; then
             echo "::warning::Published squad collector failed; keeping the fixture squads."
           fi
       - name: Attempt official-XI discovery (step success does not mean XI verified)
