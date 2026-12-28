@@ -138,6 +138,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None, 
     fetcher = fetcher or fetch
     records = list(player.get("recent_matches") or [])
     checked_profiles = set()
+    verified_profiles = {}
     rounds_used = 0
     errors = []
     for round_number in range(1, min(int(max_rounds), MAX_ROUNDS) + 1):
@@ -156,15 +157,18 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None, 
 
         for candidate in candidates:
             profile_id = candidate["player_id"]
-            if profile_id in checked_profiles:
-                continue
-            checked_profiles.add(profile_id)
+            if profile_id not in checked_profiles:
+                checked_profiles.add(profile_id)
+                try:
+                    profile_html = fetcher(candidate["url"])
+                    if _identity_matches(profile_html, name):
+                        verified_profiles[profile_id] = candidate
+                except Exception as exc:
+                    errors.append(f"round {round_number}, profile {profile_id}: {str(exc)[:160]}")
+        # Advance the ESPN history page for every identity-verified profile on
+        # every round. This is what lets later rounds find older appearances.
+        for profile_id, candidate in verified_profiles.items():
             try:
-                profile_html = fetcher(candidate["url"])
-                if not _identity_matches(profile_html, name):
-                    continue
-                # ESPN's player match-history endpoint paginates. Each Google
-                # round advances one page so older scorecards can be discovered.
                 matches_url = candidate["url"].rstrip("/") + "/matches?" + urllib.parse.urlencode({"page": str(round_number)})
                 history_html = fetcher(matches_url)
                 fresh = []
@@ -175,7 +179,6 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None, 
                 records = _merge_records(records, fresh)
             except Exception as exc:
                 errors.append(f"round {round_number}, profile {profile_id}: {str(exc)[:160]}")
-                continue
         if len(records) >= 10:
             break
 
