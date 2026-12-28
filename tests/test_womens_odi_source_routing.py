@@ -37,7 +37,7 @@ def run_squad_loader(data, research_path):
     target = data["target_match"]
     fixture = {
         "target_match": target,
-        "squad_source": "https://www.cricbuzz.com/live-cricket-scorecard/179465",
+        "squad_source": "https://www.google.com/search?q=published+squad",
         "squads": TEST_SQUADS,
     }
     fixture_path = research_path.parent / "fixture.json"
@@ -149,8 +149,8 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
             "squad_source": {"fixture_key": key},
             "official_playing_xi": {
                 "status": "confirmed", "target_match_key": key,
-                "source": "https://www.windiescricket.com/official-match-centre",
-                "announced_at": "2026-12-20T17:00:00Z",
+                "source": "https://www.google.com/search?q=official+playing+XI",
+                "announced_at": "2026-12-20T17:00:00Z",\n                "verification_method": "Google Search evidence matched exact fixture and explicit playing XI announcement",
                 "teams": xi,
             },
         }
