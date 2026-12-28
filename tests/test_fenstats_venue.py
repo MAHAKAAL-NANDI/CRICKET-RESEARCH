@@ -77,7 +77,7 @@ class FenStatsVenueTests(unittest.TestCase):
         """
         selected = MODULE.select_matches_panel([preview, expanded])
         self.assertEqual(selected, expanded)
-        self.assertEqual(len(__import__("re").findall(r"<tr\\b", selected, __import__("re").I)), 7)
+        self.assertEqual(len(__import__("re").findall(r"<tr\b", selected, __import__("re").I)), 7)
 
     def test_expanded_venue_rows_fill_five_same_ground_appearances_for_each_team(self):
         rows = []
