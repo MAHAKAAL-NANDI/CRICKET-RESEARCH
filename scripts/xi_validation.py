@@ -84,9 +84,13 @@ def validate_official_xi(data, now=None):
     expected_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     if str(xi.get("status", "")).casefold() != "confirmed":
         return False, "XI status is not confirmed."
-    player_roles = xi.get("player_roles")
-    if not isinstance(player_roles, dict) or not player_roles:
-        return False, "Confirmed XI is missing its player_roles mapping."
+    # Role metadata is optional for XI identity verification; missing roles remain
+    # unverified in report grouping. But an explicitly supplied empty/invalid map
+    # is malformed and must fail closed (regression guard for player_roles: {}).
+    if "player_roles" in xi:
+        player_roles = xi.get("player_roles")
+        if not isinstance(player_roles, dict) or not player_roles:
+            return False, "Confirmed XI has an empty or invalid player_roles mapping."
     if xi.get("target_match_key") != expected_key or not all(match.get(k) for k in ("team_1", "team_2", "date")):
         return False, "XI target fixture key does not match."
     if not valid_source_url(xi.get("source")):
