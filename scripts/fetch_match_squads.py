@@ -52,7 +52,10 @@ def main(apply_verified_xi=False):
 
     xi = data.get("official_playing_xi") or {}
     try:
-        from xi_validation import validate_official_xi
+        try:
+            from xi_validation import validate_official_xi
+        except ModuleNotFoundError:
+            from scripts.xi_validation import validate_official_xi
         xi_confirmed = validate_official_xi(data)[0]
     except Exception:
         xi_confirmed = False
