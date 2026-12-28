@@ -109,7 +109,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         fixture["official_playing_xi"]={
             "status":"confirmed","target_match_key":"Team A|Team B|2099-12-20",
             "target_match_venue":"Ground","target_match_id":"12345",
-            "source":"https://www.bcci.tv/matches/example/scorecard",
+            "source":"https://www.google.com/search?q=official+scorecard",
             "source_type":"official_live_scorecard","announced_at":None,
             "observed_at":"2026-12-24T08:00:00+00:00",
             "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]}
