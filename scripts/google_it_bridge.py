@@ -111,24 +111,33 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
     searcher = searcher or _google_search_html
     year = str(target_date or "")[:4]
     teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
-    # Fill the report's most constrained gap first: exact-ground scorecards.
-    # Team/H2H queries follow only after venue discovery has had priority.
-    queries = [
-        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
-        f'site:espncricinfo.com "{venue}" "T20" "innings" "result"',
+    # Search each report panel independently. Google snippets only reveal
+    # candidate URLs; collect_from_discovered_urls fetches and parses the
+    # actual scorecard pages before any row can enter the research data.
+    section_queries = [
+        ("venue_last_10", f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20'),
+        ("venue_last_10", f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}'),
+        ("venue_last_10", f'site:espncricinfo.com "{venue}" "T20" "innings" "result"'),
     ]
-    for team in teams[:2]:
-        queries.extend([
-            f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
-            f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}',
-        ])
     if len(teams) == 2:
-        queries.append(
-            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20'
-        )
+        section_queries.append((
+            "h2h_last_5",
+            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20',
+        ))
+    for team in teams[:2]:
+        section_queries.extend([
+            ("team_last_5:" + team,
+             f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20'),
+            ("team_last_5:" + team,
+             f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}'),
+            ("same_ground_last_5:" + team,
+             f'site:espncricinfo.com/series/ "{venue}" "{team}" "full scorecard" T20'),
+            ("same_ground_last_5:" + team,
+             f'site:espncricinfo.com "{venue}" "{team}" T20 scorecard {year}'),
+        ])
     found, seen = [], set()
-    for query in queries:
+    for section, query in section_queries:
+        print(f"GOOGLE SECTION SEARCH [{section}]: {query}", file=__import__("sys").stderr)
         body = searcher(query)
         lowered = body.casefold()
         if any(term in lowered for term in (
