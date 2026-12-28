@@ -28,7 +28,7 @@ def clean(x):
     return "" if x is None else x
 
 
-def role_group(role, verified=True):
+def role_group(role, verified=False):
     if verified is False:
         return "Unverified"
     r = " ".join(re.sub(r"[^a-z]+", " ", str(role or "").casefold()).split())
@@ -285,7 +285,7 @@ def main():
             players = [
                 p for p in team.get("players", [])
                 if p.get("name")
-                and role_group(p.get("role"), p.get("role_verified", True)) == group
+                and role_group(p.get("role"), p.get("role_verified", False)) == group
                 and not is_dismissed(p, dismissed_names)
             ]
             grouped.append(players)
