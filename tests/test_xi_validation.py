@@ -12,6 +12,7 @@ class OfficialXIValidationTests(unittest.TestCase):
                 "source":"https://www.windiescricket.com/match/1234",
                 "announced_at":"2026-12-19T10:00:00+00:00",
                 "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]},
+                "player_roles":{"Team A":{f"A{i}":"Unverified" for i in range(11)},"Team B":{f"B{i}":"Unverified" for i in range(11)}},
             },
         }
 
@@ -111,6 +112,13 @@ class OfficialXIValidationTests(unittest.TestCase):
     def test_tom_rogers_and_full_cricbuzz_name_normalize_identically(self):
         from scripts.xi_validation import normalized_name
         self.assertEqual(normalized_name("Tom Rogers"), normalized_name("Thomas Stewart Rogers"))
+
+    def test_rejects_confirmed_xi_with_empty_player_roles(self):
+        data = self.valid_data()
+        data["official_playing_xi"]["player_roles"] = {}
+        valid, reason = validate_official_xi(data)
+        self.assertFalse(valid)
+        self.assertIn("player_roles", reason)
 
     def test_requires_exactly_eleven_unique_players_and_exact_fixture(self):
         data=self.valid_data()
