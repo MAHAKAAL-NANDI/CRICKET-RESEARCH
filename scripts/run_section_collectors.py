@@ -7,6 +7,7 @@ runs after the independent collectors and before any optional Statsguru player
 history fallback, so Statsguru cannot delay or gate Google gap filling.
 """
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -15,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
 GOOGLE_RESERVE_SECONDS = 360
+HEARTBEAT_SECONDS = 60
 
 PRIMARY_COLLECTORS = (
     ("player histories / Cricsheet", "fetch_cricsheet_histories.py", 240),
@@ -44,6 +46,22 @@ OPTIONAL_FALLBACK_COLLECTORS = (
 )
 
 
+def _terminate_process_tree(process):
+    """Stop a timed-out collector and any network/browser helpers it spawned."""
+    try:
+        os.killpg(process.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        return
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.wait()
+
+
 def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_prefix=""):
     for label, script, cap in group:
         remaining = deadline - time.monotonic()
@@ -59,20 +77,42 @@ def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_
                 run_env["FORCE_HISTORY_REFRESH"] = "1"
             elif script == "fetch_bigballsdata_histories.py":
                 run_env["FORCE_HISTORY_REFRESH"] = "true"
+
+        started = time.monotonic()
+        collector_deadline = min(deadline - reserve_seconds, started + cap)
         try:
-            result = subprocess.run(
+            process = subprocess.Popen(
                 [sys.executable, str(ROOT / "scripts" / script)],
-                cwd=ROOT, env=run_env,
-                timeout=min(cap, max(1, int(remaining - reserve_seconds))),
-                check=False,
+                cwd=ROOT, env=run_env, start_new_session=True,
             )
-        except subprocess.TimeoutExpired:
-            failures.append((label, script, "timeout"))
-            print(f"WARNING: {label} timed out; continuing.", flush=True)
+        except OSError as exc:
+            failures.append((label, script, f"could not start: {exc}"))
+            print(f"WARNING: {label} could not start; continuing.", flush=True)
             continue
-        if result.returncode:
-            failures.append((label, script, f"exit {result.returncode}"))
-            print(f"WARNING: {label} failed ({result.returncode}); continuing.", flush=True)
+
+        last_heartbeat = started
+        returncode = None
+        while returncode is None:
+            left = collector_deadline - time.monotonic()
+            if left <= 0:
+                _terminate_process_tree(process)
+                failures.append((label, script, "timeout; process group terminated"))
+                print(f"WARNING: {label} exceeded its {cap}s cap; terminated its process group and continuing.", flush=True)
+                break
+            try:
+                returncode = process.wait(timeout=min(HEARTBEAT_SECONDS, max(1, left)))
+            except subprocess.TimeoutExpired:
+                now = time.monotonic()
+                if now - last_heartbeat >= HEARTBEAT_SECONDS:
+                    elapsed = int(now - started)
+                    print(f"HEARTBEAT: {label} still running ({elapsed}s elapsed; {int(max(0, collector_deadline-now))}s budget remains).", flush=True)
+                    last_heartbeat = now
+
+        if returncode is None:
+            continue
+        if returncode:
+            failures.append((label, script, f"exit {returncode}"))
+            print(f"WARNING: {label} failed ({returncode}); continuing.", flush=True)
         else:
             print(f"OK: {label} completed.", flush=True)
 
