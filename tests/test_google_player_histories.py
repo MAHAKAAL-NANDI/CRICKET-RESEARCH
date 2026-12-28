@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 
 from scripts.fetch_google_player_histories import (
     GooglePlayerProfileParser, ProfileIdentityParser, resolve_google_profile,
@@ -7,6 +8,12 @@ from scripts.fetch_google_player_histories import (
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
+    def test_direct_script_bootstraps_repository_root_before_package_import(self):
+        source = (Path(__file__).resolve().parents[1] / "scripts" /
+                  "fetch_google_player_histories.py").read_text(encoding="utf-8")
+        self.assertLess(source.index("sys.path.insert(0, str(ROOT))"),
+                        source.index("from scripts.fetch_espn_player_histories import"))
+
     def test_extracts_espn_profile_id_from_google_redirect(self):
         parser = GooglePlayerProfileParser()
         parser.feed(
