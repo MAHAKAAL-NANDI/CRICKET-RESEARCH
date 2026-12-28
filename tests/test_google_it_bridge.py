@@ -47,19 +47,41 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertEqual(bridge.canonical_scorecard_url("https://espncricinfo.com.evil.test/x/full-scorecard"), "")
         self.assertEqual(bridge.canonical_scorecard_url("https://www.espncricinfo.com/news/example"), "")
 
-    def test_missing_venue_identity_stops_before_network_or_writes(self):
+    def test_missing_venue_identity_does_not_block_google_h2h_or_team_form_gap_fill(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             fixture = root / "fixture.json"
             research = root / "research.json"
-            fixture.write_text(json.dumps({"target_match": {"venue": "ENGIE Stadium"}}))
-            original = {"target_match": {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"}}
+            target = {**TARGET, "venue_id": "The-Gabba"}
+            fixture.write_text(json.dumps({"target_match": target}))
+            original = {
+                "target_match": target,
+                "h2h_last_5": [],
+                "team_last_5": {"Side A": [], "Side B": []},
+                "venue_last_10_matches": [],
+            }
             research.write_text(json.dumps(original))
-            with patch.object(bridge, "discover_scorecard_urls", side_effect=AssertionError("network called")):
+            record = raw_record()
+            collected = {
+                "scorecard_records": [record], "records": [],
+                "qualifying_records": [], "candidate_url_count": 1,
+                "retrieved_scorecard_count": 1, "ground_stats": None,
+                "status": "invalid_venue_identity",
+            }
+            with patch.object(bridge, "discover_scorecard_urls", return_value=[URL]), patch.object(
+                bridge, "collect_from_discovered_urls", return_value=collected
+            ):
                 result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
-            self.assertEqual(result["status"], "missing_venue_identity")
-            self.assertFalse((root / "cache.sqlite").exists())
-            self.assertEqual(json.loads(research.read_text()), original)
+            saved = json.loads(research.read_text())
+            self.assertEqual(result["status"], "panels_only_venue_identity_missing")
+            self.assertEqual(result["exit_code"], 0)
+            self.assertEqual(saved["google_scorecard_import"]["venue_identity_status"],
+                             "invalid_venue_identity")
+            self.assertEqual(saved["google_panel_scorecard_import"]["h2h_count"], 1)
+            self.assertEqual(saved["google_panel_scorecard_import"]["team_form_counts"],
+                             {"Side A": 1, "Side B": 1})
+            self.assertEqual(saved["venue_last_10_matches"], [])
+            self.assertFalse(saved["google_panel_scorecard_import"]["same_ground"]["verified"])
 
     def test_malformed_venue_identity_is_rejected(self):
         self.assertEqual(bridge._venue_identity({"target_match": {"venue_id": "abc", "venue_slug": "Bad Slug"}})[1], "invalid_venue_identity")
