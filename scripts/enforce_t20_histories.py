@@ -54,14 +54,14 @@ def clear_history(player):
     player["history_verified_records"] = 0
     player["history_status"] = "pending_official_xi"
     player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    player["history_sources_checked"] = ["Deferred until official XI is confirmed"]
+    player["history_sources_checked"] = []
     player.pop("history_coverage_note", None)
 
 
 def normalize_histories(data, mark=False, checked=None):
     match = data.get("target_match") or {}
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-    is_marked = bool(mark and checked and data.get("cricsheet_history_target_key") == key)
+    google_meta=data.get("google_search_only") or {}\n    is_marked = bool(mark and checked and google_meta.get("target_match_key") == key)
     gender = target_gender(match)
     is_t20 = str(match.get("format") or "").upper() in {"T20", "T20I", "IT20"}
     xi_names = confirmed_xi_names(data)
@@ -89,31 +89,21 @@ def normalize_histories(data, mark=False, checked=None):
             sourced = [
                 row for row in rows
                 if row.get("match_id")
-                and any(str(source).startswith("https://") for source in
-                        (list(row.get("sources") or []) + [row.get("source")]))
+                and any(str(source).startswith("https://www.google.com/search")
+                        for source in (list(row.get("sources") or []) + [row.get("source_url"), row.get("source")]))
                 and isinstance(row.get("batting"), dict) and row.get("batting")
                 and isinstance(row.get("bowling"), dict) and row.get("bowling")
             ]
             player["history_verified_records"] = min(10, len(sourced))
             if is_marked:
                 player["history_checked_at"] = checked
-                # Preserve independently completed provider checks performed
-                # after Cricsheet/CA (Cricbuzz, PCB, Pavilion, BigBallsData).
-                # Replacing this list here silently erased valid source audit
-                # metadata and made the final coverage status misleading.
                 sources = [
                     str(source).strip()
                     for source in (player.get("history_sources_checked") or [])
-                    if str(source).strip()
-                    and str(source).strip() != "Deferred until official XI is confirmed"
+                    if "google search" in str(source).casefold()
                 ]
-                for source in ("Cricsheet match archives",):
-                    if source not in sources:
-                        sources.append(source)
-                if data.get("cricket_australia_player_history_target_key") == key:
-                    source = "Cricket Australia official scorecards"
-                    if source not in sources:
-                        sources.append(source)
+                if "Google Search" not in sources:
+                    sources.append("Google Search")
                 player["history_sources_checked"] = sources
                 # Do not downgrade an independently audited short career or
                 # a verified zero-appearance debutant to a generic partial
@@ -136,9 +126,10 @@ def normalize_histories(data, mark=False, checked=None):
 
 def main():
     data = json.loads(P.read_text(encoding="utf-8"))
-    checked = data.get("cricsheet_history_checked_at")
-    mark = "--mark" in sys.argv and checked and data.get("cricsheet_history_target_key") == "|".join(
-        str((data.get("target_match") or {}).get(k) or "") for k in ("team_1", "team_2", "date")
+    google_meta=data.get("google_search_only") or {}
+    checked=google_meta.get("checked_at")
+    mark="--mark" in sys.argv and checked and google_meta.get("target_match_key") == "|".join(
+        str((data.get("target_match") or {}).get(k) or "") for k in ("team_1","team_2","date")
     )
     normalize_histories(data, mark=mark, checked=checked)
     P.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
