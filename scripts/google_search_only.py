@@ -228,7 +228,7 @@ def main():
                         break
                 if rate_limited:
                     break
-                time.sleep(2.5)
+                time.sleep(4.0)
             if rate_limited:
                 break
         if rate_limited or new_this_round==0:
