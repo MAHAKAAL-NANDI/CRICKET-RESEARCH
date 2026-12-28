@@ -150,26 +150,25 @@ def validate_player_history_coverage(player):
         if not isinstance(items,list) or len(items)<minimum:
             return False
         urls=set()
-        hosts=set()
-        official_hosts={"cricket.com.au","icc-cricket.com"}
-        independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
         for item in items:
             if not isinstance(item,dict):
                 return False
             url=str(item.get("source_url") or "").strip()
-            parsed=urlparse(url)
-            host=(parsed.hostname or "").casefold()
-            if parsed.scheme!="https" or not host or not str(item.get("source_name") or "").strip() or not str(item.get("finding") or "").strip():
+            if (not secure_source({"source":url})
+                    or "google search" not in str(item.get("source_name") or "").casefold()
+                    or not str(item.get("finding") or "").strip()):
                 return False
             urls.add(url)
-            hosts.add(host[4:] if host.startswith("www.") else host)
-        official=any(host in official_hosts for host in hosts)
-        independent=any(host in independent_hosts for host in hosts)
-        return len(urls)>=minimum and official and independent
+        return len(urls)>=minimum
 
     if len(records)==10:
         if status != "complete_last_10":
             return False, f"{name} has ten records but an inconsistent history status."
+        for index,record in enumerate(records):
+            if not isinstance(record,dict) or not secure_source(record):
+                return False, f"{name} history record {index+1} lacks Google Search-only provenance."
+        if not any("google search" in str(source).casefold() for source in (player.get("history_sources_checked") or [])):
+            return False, f"{name} history audit does not identify Google Search as its source."
         return True, ""
 
     if 1 <= len(records) < 10:
@@ -283,7 +282,7 @@ def main():
                 match_id=str(record.get("match_id") or "").strip()
                 record_format=str(record.get("format") or "").upper()
                 source=record.get("source_url") or record.get("source")
-                if not match_id or not record.get("date") or str(record.get("date")) >= target_date or not source or not str(source).startswith("https://"):
+                if not match_id or not record.get("date") or str(record.get("date")) >= target_date or not source or not secure_source({"source":source}):
                     raise SystemExit(f"Report blocked: {player['name']} match[{idx}] is missing match ID, date, or HTTPS provenance.")
                 if record_format not in accepted_formats:
                     raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" has unsupported format "+(record_format or "unlabelled")+".")
