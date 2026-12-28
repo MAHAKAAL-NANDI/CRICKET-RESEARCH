@@ -1,16 +1,103 @@
-name: Official XI Watcher (disabled under Google-only research policy)
+name: Official XI Watcher (Google Search only)
 
 on:
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      slot:
+        description: "Match slot: 1 or 2"
+        required: false
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "2"
 
 permissions:
-  contents: read
+  contents: write
+  actions: write
+
+concurrency:
+  group: nandi-official-xi-watcher-${{ inputs.slot || '1' }}
+  cancel-in-progress: true
 
 jobs:
-  policy:
+  watch:
     runs-on: ubuntu-latest
     steps:
-      - name: Explain Google-only verification gate
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stage selected match slot
+        env:
+          MATCH_SLOT: ${{ inputs.slot || '1' }}
+        run: python scripts/match_slot.py stage
+      - name: Calculate one-hour-before-kickoff window
+        id: window
         run: |
-          echo "Automated official-XI polling is disabled because the previous implementation queried non-Google providers."
-          echo "Only Google Search result evidence is permitted. No XI is marked verified unless a Google-only verifier can establish exact-fixture provenance."
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          match=json.loads(Path("data/research.json").read_text(encoding="utf-8")).get("target_match") or {}
+          date_text=str(match.get("date") or "").strip()
+          time_text=str(match.get("time") or "").strip().upper()
+          if time_text.endswith(" IST"):
+              time_text=time_text[:-4].strip()
+              explicit_tz=ZoneInfo("Asia/Kolkata")
+          elif time_text.endswith(" UTC"):
+              time_text=time_text[:-4].strip()
+              explicit_tz=ZoneInfo("UTC")
+          else:
+              explicit_tz=ZoneInfo("Asia/Kolkata")
+          kickoff=None
+          for fmt in ("%Y-%m-%d %I:%M %p", "%Y-%m-%d %H:%M"):
+              try:
+                  kickoff=datetime.strptime(date_text+" "+time_text,fmt).replace(tzinfo=explicit_tz).astimezone(ZoneInfo("Asia/Kolkata"))
+                  break
+              except ValueError:
+                  pass
+          if kickoff is None:
+              raise SystemExit("Fixture kickoff is missing or invalid; watcher fails closed.")
+          now=datetime.now(ZoneInfo("Asia/Kolkata"))
+          watch_start=kickoff-timedelta(hours=1)
+          pre_match=watch_start <= now < kickoff
+          active=watch_start <= now
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              out.write("pre_match="+str(pre_match).lower()+"\n")
+              out.write("active="+str(active).lower()+"\n")
+          print("Official XI watcher requires a minimum 5-minute interval; this workflow runs once per five-minute cycle.")
+          print("watch_start="+watch_start.isoformat()+" kickoff="+kickoff.isoformat())
+          PY
+      - name: Verify official XI using Google Search only
+        id: verify
+        if: steps.window.outputs.active == 'true'
+        env:
+          MATCH_SLOT: ${{ inputs.slot || '1' }}
+        run: python scripts/poll_official_xi.py --timeout-seconds 0
+      - name: Dispatch complete squad preview for this fixture
+        if: steps.window.outputs.pre_match == 'true' && steps.verify.outputs.confirmed != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MATCH_SLOT: ${{ inputs.slot || '1' }}
+        run: |
+          echo "Internal preview only; no Telegram message is permitted before verified official XIs."
+          gh workflow run research-only.yml --repo "$GH_REPO" --ref "${GITHUB_REF_NAME}" -f slot="$MATCH_SLOT" -f force_refresh=true
+      - name: Persist final-XI dispatch cooldown
+        id: persist
+        if: steps.verify.outputs.confirmed == 'true'
+        run: python scripts/prepare_xi_report_dispatch.py
+      - name: Dispatch final XI report build for this fixture
+        if: steps.verify.outputs.confirmed == 'true' && steps.persist.outputs.dispatch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MATCH_SLOT: ${{ inputs.slot || '1' }}
+        run: |
+          gh workflow run build-report.yml --repo "$GH_REPO" --ref "${GITHUB_REF_NAME}" -f slot="$MATCH_SLOT" -f live_refresh=true -f dry_run=false
