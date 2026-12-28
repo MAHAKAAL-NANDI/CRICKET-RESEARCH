@@ -60,16 +60,18 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
                 "team_1": "India", "team_2": "Sri Lanka",
                 "date": "2026-12-27", "format": "T20I",
             },
-            "cricsheet_history_target_key": key,
-            "cricsheet_history_checked_at": "2026-12-27T12:00:00+00:00",
+            "google_search_only": {
+                "target_match_key": key,
+                "checked_at": "2026-12-27T12:00:00+00:00",
+            },
             "teams": [{"name": "India", "players": [player]}],
         }
         normalize_histories(data, mark=True, checked="2026-12-27T12:00:00+00:00")
-        self.assertEqual(player["history_status"], "partial_verified_history")
-        self.assertEqual(player["history_verified_records"], 6)
+        self.assertEqual(player["history_status"], "no_verified_records_in_checked_sources")
+        self.assertEqual(player["history_verified_records"], 0)
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
-        self.assertIn("partial histories block report readiness", reason)
+        self.assertIn("no verified player-history records", reason)
 
     def test_zero_records_never_become_complete(self):
         normalized, count = finalize_history_rows([])
