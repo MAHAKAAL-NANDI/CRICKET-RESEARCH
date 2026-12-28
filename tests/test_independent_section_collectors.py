@@ -13,6 +13,13 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         for _, script, _ in runner.PRIMARY_COLLECTORS + runner.GOOGLE_GAP_FILL:
             self.assertTrue((runner.ROOT / "scripts" / script).is_file(), script)
 
+    def test_cricket_australia_history_collector_has_a_full_squad_runtime_budget(self):
+        entry = next(
+            item for item in runner.PRIMARY_COLLECTORS
+            if item[1] == "fetch_cricket_australia_histories.py"
+        )
+        self.assertGreaterEqual(entry[2], 300)
+
     def test_independent_plan_includes_required_section_sources(self):
         scripts = {script for _, script, _ in runner.PRIMARY_COLLECTORS}
         self.assertIn("fetch_h2h_cricsheet.py", scripts)
