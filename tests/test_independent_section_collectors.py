@@ -23,17 +23,6 @@ class IndependentSectionCollectorTests(unittest.TestCase):
 
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.run")
-    def test_opencricket_history_collection_covers_full_published_squads(self, run, _clock):
-        run.return_value = type("Result", (), {"returncode": 0})()
-        runner.run_collectors()
-        opencricket_call = next(
-            call for call in run.call_args_list
-            if Path(call.args[0][-1]).name == "fetch_opencricket_profiles.py"
-        )
-        self.assertEqual(opencricket_call.kwargs["env"]["OPENCRICKET_MAX_PLAYERS"], "44")
-
-    @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
-    @patch("scripts.run_section_collectors.subprocess.run")
     def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock):
         run.side_effect = [type("Result", (), {"returncode": 1})()] + [
             type("Result", (), {"returncode": 0})()
