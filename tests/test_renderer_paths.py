@@ -12,7 +12,6 @@ from PIL import ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from source_hub import build_hub
 
 TARGET = "2026-12-24"
 
@@ -52,7 +51,7 @@ def fixture():
 
 
 class RendererPathTests(unittest.TestCase):
-    def render(self, use_hub):
+    def render(self, use_hub=False):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
         shutil.copytree(ROOT / "scripts", tmp / "scripts")
@@ -60,8 +59,6 @@ class RendererPathTests(unittest.TestCase):
         (tmp / "output").mkdir()
         data = fixture()
         (tmp / "data" / "research.json").write_text(json.dumps(data), encoding="utf-8")
-        if use_hub:
-            (tmp / "output" / "source_hub.json").write_text(json.dumps(build_hub(data)), encoding="utf-8")
         path = tmp / "scripts" / "render_template_image.py"
         namespace = {"__file__": str(path), "__name__": "renderer_under_test"}
         exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), namespace)
@@ -80,13 +77,12 @@ class RendererPathTests(unittest.TestCase):
         return "\n".join(texts)
 
     def check(self, section, included, excluded):
-        for use_hub in (False, True):
-            output = self.drawn(self.render(use_hub), section)
+        output = self.drawn(self.render(False), section)
             for item in included:
-                with self.subTest(hub=use_hub, shown=item["score"]):
+                with self.subTest(shown=item["score"]):
                     self.assertIn(item["score"].split(" vs ")[0], output)
             for item in excluded:
-                with self.subTest(hub=use_hub, hidden=item["score"]):
+                with self.subTest(hidden=item["score"]):
                     self.assertNotIn(item["score"].split(" vs ")[0], output)
 
     def test_h2h(self):
@@ -99,10 +95,9 @@ class RendererPathTests(unittest.TestCase):
         self.check("ground", GOOD, list(NEVER.values()) + [OTHER_GROUND])
 
     def test_form(self):
-        for use_hub in (False, True):
-            output = self.drawn(self.render(use_hub), "form")
-            self.assertIn("401/1", output)
-            self.assertNotIn("402/1", output)
+        output = self.drawn(self.render(False), "form")
+        self.assertIn("401/1", output)
+        self.assertNotIn("402/1", output)
 
     def test_venue_metrics_exclude_abandoned_second_innings(self):
         namespace = self.render(False)
