@@ -135,6 +135,33 @@ def google_search(query):
                 for item in payload.get("items",[])
                 if str(item.get("link") or "").startswith("https://")]
 
+    url=GOOGLE+urllib.parse.urlencode({"q":query,"num":"20","gbv":"1"})
+    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"text/html","Accept-Language":"en-US,en;q=0.9"})
+    with urllib.request.urlopen(req,timeout=25) as response:
+        if response.status!=200:
+            raise RuntimeError("Google Search HTTP "+str(response.status))
+        html=response.read().decode("utf-8","replace")
+    low=html.casefold()
+    challenge_terms=("unusual traffic","automated queries","recaptcha","g-recaptcha","captcha","before you continue",
+      "consent.google.com","our systems have detected","not a robot","please verify","temporarily blocked","enable javascript")
+    if any(x in low for x in challenge_terms):
+        raise RuntimeError("Google Search returned an anti-bot, JavaScript or consent challenge page")
+    parser=Results(); parser.feed(html)
+    if not parser.items:
+        fallback=FallbackResults(); fallback.feed(html)
+        parser.items=fallback.items
+    if not parser.items and not any(x in low for x in ("did not match any documents","no results found","there are no results")):
+        title_match=re.search(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)
+        page_title=re.sub(r"<[^>]+>"," ",title_match.group(1)).strip()[:120] if title_match else "unknown"
+        text_parser=PageText(); text_parser.feed(html)
+        page_text=" ".join(text_parser.parts)[:350]
+        diagnostics={"html_bytes":len(html),"anchor_tags":html.casefold().count("<a "),
+          "h3_tags":html.casefold().count("<h3"),"modern_result_markers":html.count("MjjYud"),
+          "classic_result_markers":html.count('class="g"'),"page_title":page_title,
+          "visible_text_prefix":page_text}
+        raise RuntimeError("Google Search HTML had no parseable result blocks: "+json.dumps(diagnostics))
+    return parser.items
+
 def query_plan(data):
     m=data.get("target_match") or {}
     a=str(m.get("team_1") or "").strip(); b=str(m.get("team_2") or "").strip()
