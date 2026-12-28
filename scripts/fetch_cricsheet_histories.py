@@ -586,6 +586,28 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
     return same
 
 
+def archives_for_target(target_format, target_gender):
+    """Return focused Cricsheet archives plus the broad archive fallback."""
+    if target_format in {"ODI", "WODI"}:
+        if target_gender == "female":
+            return [
+                ("Cricsheet Women ODI archive", "odis_female_json.zip"),
+                ("All Cricsheet matches (target format filtered)", "all_json.zip"),
+            ]
+        return [
+            ("Cricsheet ODI archive", "odis_json.zip"),
+            ("All Cricsheet matches (target format filtered)", "all_json.zip"),
+        ]
+    if target_format in {"T20", "T20I"} and target_gender == "male":
+        return [
+            ("Cricsheet Big Bash League archive", "bbl_json.zip"),
+            ("Cricsheet IPL archive", "ipl_json.zip"),
+            ("Cricsheet men's T20 archive", "t20s_male_json.zip"),
+            ("All Cricsheet matches (target format filtered)", "all_json.zip"),
+        ]
+    return [("All Cricsheet matches (target format filtered)", "all_json.zip")]
+
+
 def official_xi_players(data, xi_verified, slot=None):
     """Select player-history targets according to the independently configured match slot.
 
@@ -632,23 +654,8 @@ def main():
     target = data.get("target_match") or {}
     TARGET_FORMAT = str(target.get("format") or "T20").upper()
     TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
-    # Try the dedicated ODI archive first when the fixture is an ODI; keep the
-    # all-match archive as fallback and filter every parsed record by format/gender.
-    if TARGET_FORMAT in {"ODI", "WODI"}:
-        if TARGET_GENDER == "female":
-            ARCHIVES = [("Cricsheet Women ODI archive", "odis_female_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
-        else:
-            ARCHIVES = [("Cricsheet ODI archive", "odis_json.zip"), ("All Cricsheet matches (target format filtered)", "all_json.zip")]
-    elif TARGET_FORMAT in {"T20", "T20I"} and TARGET_GENDER == "male":
-        # Scan the target domestic competition directly as well as other
-        # relevant men's T20 datasets. The BBL archive is essential for
-        # venue/player coverage in Australian Big Bash fixtures.
-        ARCHIVES = [
-            ("Cricsheet Big Bash League archive", "bbl_json.zip"),
-            ("Cricsheet IPL archive", "ipl_json.zip"),
-            ("Cricsheet men's T20 archive", "t20s_male_json.zip"),
-            ("All Cricsheet matches (target format filtered)", "all_json.zip"),
-        ]
+    # Select format/gender-specific archives, always retaining the broad fallback.
+    ARCHIVES = archives_for_target(TARGET_FORMAT, TARGET_GENDER)
     target_date = str(target.get("date") or "").strip()
     if not target_date:
         # Fixture cleanup intentionally removes target_match after a completed
