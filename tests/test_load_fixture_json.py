@@ -21,7 +21,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         subprocess.run(["python",str(root/"scripts"/"fetch_match_squads.py")],check=True,cwd=root,capture_output=True,text=True)
         return json.loads((root/"data"/"research.json").read_text(encoding="utf-8"))
     def research(self):
-        xi={"status":"confirmed","target_match_key":"Team A|Team B|2099-12-20","source":"https://www.google.com/search?q=official+playing+XI","announced_at":"2026-12-20T10:00:00+00:00",
+        xi={"status":"confirmed","target_match_key":"Team A|Team B|2099-12-20","source":"https://www.google.com/search?q=official+playing+XI","announced_at":"2026-12-20T10:00:00+00:00","verification_method":"Google Search evidence matched exact fixture and explicit playing XI announcement",
             "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]}}
         return {"target_match":{"team_1":"Team A","team_2":"Team B","date":"2099-12-20","time":"20:00 IST","venue":"Ground"},
             "teams":[{"name":team,"players":[{"name":name,"batting":{"runs":33},"bowling":{"wickets":1},"recent_matches":[{"match_id":"m1"}],"history_required_records":1} for name in xi["teams"][team]]} for team in ("Team A","Team B")],
