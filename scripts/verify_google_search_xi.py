@@ -93,23 +93,31 @@ def official_result(row):
     return ""
 
 def timestamp_from_text(text):
-    patterns=[
-      (r"\b(20\d{2}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}(?:\s*(?:IST|UTC|GMT|[+-]\d{2}:?\d{2}))?)\b",
-       ("%Y-%m-%d %H:%M","%Y-%m-%d %H:%M IST","%Y-%m-%d %H:%M UTC","%Y-%m-%dT%H:%M")),
-      (r"\b(\d{1,2} [A-Za-z]{3,9} 20\d{2} at \d{1,2}:\d{2} ?(?:AM|PM) ?(?:IST|UTC|GMT))\b",
-       ("%d %B %Y at %I:%M %p IST","%d %b %Y at %I:%M %p IST","%d %B %Y at %I:%M %p UTC","%d %b %Y at %I:%M %p UTC"))
-    ]
-    for pattern,formats in patterns:
-        match=re.search(pattern,text,re.I)
-        if not match: continue
-        raw=match.group(1)
-        for fmt in formats:
+    iso=re.search(r"\\b(20\\d{2}-\\d{2}-\\d{2}[ T]\\d{1,2}:\\d{2}(?::\\d{2})?\\s*(?:Z|IST|UTC|GMT|[+-]\\d{2}:?\\d{2}))\\b",text,re.I)
+    if iso:
+        raw=iso.group(1).strip().replace("Z","+00:00")
+        if raw.upper().endswith(" IST"):
+            raw=raw[:-4].strip()+"+05:30"
+        elif raw.upper().endswith((" UTC"," GMT")):
+            raw=raw[:-4].strip()+"+00:00"
+        if re.search(r"[+-]\\d{4}$",raw):
+            raw=raw[:-2]+":"+raw[-2:]
+        try:
+            value=datetime.fromisoformat(raw.replace(" ","T",1))
+            if value.tzinfo is not None and value.utcoffset() is not None:
+                return value.isoformat()
+        except ValueError:
+            pass
+    human=re.search(r"\\b(\\d{1,2}) ([A-Za-z]{3,9}) (20\\d{2}) at (\\d{1,2}:\\d{2}) ?(AM|PM) ?(IST|UTC|GMT)\\b",text,re.I)
+    if human:
+        day,month,year,clock,ampm,zone=human.groups()
+        for month_format in ("%B","%b"):
             try:
-                value=datetime.strptime(raw,fmt)
-                zone=timezone.utc if raw.upper().endswith(("UTC","GMT")) else timezone.utc
-                return value.replace(tzinfo=zone).isoformat()
+                value=datetime.strptime(f"{day} {month} {year} {clock} {ampm}",f"%d {month_format} %Y %I:%M %p")
+                offset=timezone(timedelta(hours=5,minutes=30)) if zone.upper()=="IST" else timezone.utc
+                return value.replace(tzinfo=offset).isoformat()
             except ValueError:
-                pass
+                continue
     return ""
 
 def norm(text):
