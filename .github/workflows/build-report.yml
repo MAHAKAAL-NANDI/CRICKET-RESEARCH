@@ -146,7 +146,7 @@ jobs:
         id: playing_xi
         run: python scripts/poll_cricbuzz_playing_xi.py
       - name: Enforce men's T20/T20I player-history format
-        run: python scripts/enforce_t20_histories.py
+        run: python scripts/enforce_t20_histories.py --full-published-squads
       - name: Check whether full research refresh is due
         id: refresh
         env:
