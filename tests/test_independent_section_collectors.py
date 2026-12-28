@@ -25,7 +25,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
             item for item in runner.PRIMARY_COLLECTORS
             if item[1] == "fetch_cricbuzz_player_histories.py"
         )
-        self.assertGreaterEqual(entry[2], 360)
+        self.assertGreaterEqual(entry[2], 420)
 
     def test_independent_plan_includes_required_section_sources(self):
         scripts = {script for _, script, _ in runner.PRIMARY_COLLECTORS}
