@@ -1,4 +1,7 @@
 import unittest
+import json
+import os
+import urllib.parse
 from unittest.mock import patch
 from scripts import run_section_collectors as runner
 from scripts import google_search_only as google
@@ -47,6 +50,40 @@ class GoogleOnlyResearchTests(unittest.TestCase):
         self.assertEqual(len(parser.items),1)
         self.assertEqual(parser.items[0]["url"],"https://www.icc-cricket.com/match/2")
         self.assertIn("scorecard",parser.items[0]["snippet"].casefold())
+
+    def test_google_programmable_search_api_returns_snippets_without_opening_result_pages(self):
+        payload={"items":[{"title":"Official scorecard","snippet":"Team A 170/5","link":"https://www.icc-cricket.com/match/1"}]}
+        class Response:
+            status=200
+            def __enter__(self): return self
+            def __exit__(self,*args): return False
+            def read(self): return json.dumps(payload).encode()
+        with patch.dict(os.environ,{"GOOGLE_CSE_API_KEY":"test-key","GOOGLE_CSE_CX":"test-cx"},clear=True):
+            with patch.object(google.urllib.request,"urlopen",return_value=Response()) as opened:
+                rows=google.google_search('"Team A" scorecard')
+        self.assertEqual(rows[0]["title"],"Official scorecard")
+        self.assertEqual(rows[0]["url"],"https://www.icc-cricket.com/match/1")
+        request=opened.call_args.args[0]
+        self.assertEqual(urllib.parse.urlsplit(request.full_url).hostname,"www.googleapis.com")
+        self.assertEqual(urllib.parse.urlsplit(request.full_url).path,"/customsearch/v1")
+        self.assertEqual(urllib.parse.parse_qs(urllib.parse.urlsplit(request.full_url).query)["q"],['"Team A" scorecard'])
+        self.assertEqual(opened.call_count,1)
+
+    def test_google_api_requires_both_google_credentials(self):
+        with patch.dict(os.environ,{"GOOGLE_CSE_API_KEY":"test-key"},clear=True):
+            with self.assertRaisesRegex(RuntimeError,"both GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX"):
+                google.google_search("cricket scorecard")
+
+    @patch("scripts.run_section_collectors.subprocess.run")
+    def test_runner_preserves_google_credentials_and_removes_other_api_keys(self, run):
+        run.return_value.returncode=0
+        with patch.dict(os.environ,{"GOOGLE_CSE_API_KEY":"google-key","GOOGLE_CSE_CX":"google-cx",
+                                    "CRICBUZZ_API_KEY":"forbidden"},clear=True):
+            self.assertEqual(runner.run_collectors(),0)
+        child_env=run.call_args.kwargs["env"]
+        self.assertEqual(child_env["GOOGLE_CSE_API_KEY"],"google-key")
+        self.assertEqual(child_env["GOOGLE_CSE_CX"],"google-cx")
+        self.assertNotIn("CRICBUZZ_API_KEY",child_env)
 
     @patch("scripts.run_section_collectors.subprocess.run")
     def test_runner_invokes_only_google_search_script(self, run):
