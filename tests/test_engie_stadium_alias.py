@@ -48,7 +48,7 @@ class PreviewGateTests(preview.SquadPreviewValidationTests):
 
 class ImageTests(RendererPathTests):
     def test_image_venue_panel_shows_archive_rows(self):
-        namespace = self.render(False)
+        namespace = self.render()
         data = namespace["DATA"]
         data["target_match"]["venue"] = TARGET
         data["venue_last_10_matches"] = [dict(r, venue=ARCHIVE) for r in GOOD]
