@@ -173,13 +173,15 @@ jobs:
           cricket_australia_version=data.get("cricket_australia_player_history_version")
           bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
           bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
-          # Before the toss, refresh histories for every published-squad member.
-          # Once official XIs are verified, collection narrows to the final 22.
+          # Setup 2 always researches every published-squad member first.
+          # Even with verified XIs, the player list is narrowed only after the
+          # independent history collectors have completed.
           from scripts.xi_validation import validate_official_xi
           xi_valid, xi_reason = validate_official_xi(data)
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
-          print(("Official XI verified; refreshing the final 22 player histories." if xi_valid
-                 else "Official XI pending; refreshing all published-squad player histories. Final delivery remains XI-gated. " + str(xi_reason)))
+          print(("Official XI verified; collecting all published-squad histories before filtering to 22."
+                 if xi_valid else
+                 "Official XI pending; collecting all published-squad player histories. Final delivery remains XI-gated. " + str(xi_reason)))
           def unique_history_count(player):
               records=player.get("recent_matches") or []
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
