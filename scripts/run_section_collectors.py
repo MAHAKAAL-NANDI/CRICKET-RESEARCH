@@ -48,6 +48,12 @@ def run_collectors():
             print("Primary collection window exhausted; reserving remaining time for Google gap-fill.", flush=True)
             break
         env = os.environ.copy()
+        if script == "fetch_opencricket_profiles.py":
+            env["OPENCRICKET_MAX_PLAYERS"] = "5"
+        elif script == "fetch_opencricket_research.py":
+            env["OPENCRICKET_MAX_DETAILS"] = "20"
+        elif script == "fetch_bigballsdata_histories.py":
+            env["BIGBALLSDATA_MAX_MATCHES"] = "120"
         if env.get("FORCE_REFRESH", "").casefold() == "true":
             if script == "fetch_cricsheet_histories.py":
                 env["FORCE_HISTORY_REFRESH"] = "1"
