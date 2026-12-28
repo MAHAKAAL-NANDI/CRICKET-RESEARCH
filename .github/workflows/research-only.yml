@@ -154,7 +154,7 @@ jobs:
         run: python scripts/calculate_venue_sample_stats.py
       - name: Normalize T20 player history requirements
         continue-on-error: true
-        run: python scripts/enforce_t20_histories.py --mark
+        run: python scripts/enforce_t20_histories.py --mark --full-published-squads
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
@@ -185,6 +185,7 @@ jobs:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
+          FULL_PUBLISHED_SQUAD_HISTORY: "true"
         run: |
           python scripts/fetch_cricsheet_histories.py || echo "::warning::Cricsheet player-history refresh failed; strict readiness validation remains in force."
           python scripts/fetch_cricbuzz_player_histories.py || echo "::warning::Cricbuzz player-history refresh failed."
