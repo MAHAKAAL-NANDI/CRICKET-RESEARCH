@@ -72,7 +72,7 @@ def main():
         xi_confirmed=False
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
         "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
-        "sources":list(dict.fromkeys([source]+list(team_sources.values())))}
+        "sources":[value for value in dict.fromkeys([source]+list(team_sources.values())) if valid_source_url(value)]}
     if same_fixture:
         prior_squad=data.get("squad_source") or {}
         data["squad_source"]={**prior_squad,"status":"published_match_squads" if source else "unverified_source","fixture_key":key,"source":source,
