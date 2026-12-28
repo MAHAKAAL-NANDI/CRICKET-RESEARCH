@@ -21,9 +21,37 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         for name, player_id in expected.items():
             self.assertEqual(PROFILE_IDS[name][0], player_id)
 
+    def test_run490_bbl_players_have_verified_cricinfo_profile_ids(self):
+        expected = {
+            "olipatterson": "1451793",
+            "callumvidler": "1357426",
+            "lachlanbangs": "1295054",
+            "mitchellperry": "1088619",
+        }
+        for name, player_id in expected.items():
+            self.assertEqual(PROFILE_IDS[name][0], player_id)
+
+    def test_it20_alias_is_normalized_to_t20i(self):
+        self.assertEqual(FORMAT_ALIASES["IT20"], "T20I")
+
     def test_other_t20_is_normalized_to_mens_t20(self):
         self.assertEqual(FORMAT_ALIASES["OTHERT20"], "T20")
         self.assertEqual(FORMAT_ALIASES["OTHER T20"], "T20")
+
+    def test_cricinfo_scorecard_domain_is_accepted_and_profile_url_is_current(self):
+        row = {
+            "match": "Heat vs Stars",
+            "scorecard_url": "https://www.cricinfo.com/series/example-1/heat-vs-stars-2nd-match-2/full-scorecard",
+            "bat": "--", "bowl": "4/35", "date": "20-Dec-2026",
+            "ground": "Melbourne", "format": "T20",
+        }
+        record = to_record(
+            row, "2026-12-28", "Callum Vidler", "1357426",
+            profile_url="https://www.cricinfo.com/cricketers/callum-vidler-1357426",
+        )
+        self.assertIsNotNone(record)
+        self.assertEqual(record["source"], row["scorecard_url"])
+        self.assertEqual(record["player_profile"], "https://www.cricinfo.com/cricketers/callum-vidler-1357426")
 
     def test_other_t20_scorecard_becomes_a_verified_t20_history_record(self):
         row = {

@@ -37,6 +37,32 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         profile = resolve_google_profile("Sample Player", searcher=searcher, fetcher=fetcher)
         self.assertEqual(profile["player_id"], "12345")
 
+    def test_extracts_current_cricinfo_profile_host_from_google_results(self):
+        parser = GooglePlayerProfileParser()
+        parser.feed(
+            '<a href="https://www.cricinfo.com/cricketers/callum-vidler-1357426">'
+            'Callum Vidler profile</a>'
+        )
+        self.assertEqual(len(parser.profiles), 1)
+        self.assertEqual(parser.profiles[0]["url"],
+                         "https://www.cricinfo.com/cricketers/callum-vidler-1357426")
+
+    def test_google_profile_discovery_searches_current_cricinfo_domain(self):
+        import urllib.parse
+        from scripts.fetch_google_player_histories import google_profile_candidates
+
+        captured = {}
+        html = '<a href="https://www.cricinfo.com/cricketers/callum-vidler-1357426">Callum Vidler</a>'
+
+        def searcher(url):
+            captured["url"] = url
+            return html
+
+        candidates = google_profile_candidates("Callum Vidler", searcher=searcher)
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)["q"][0]
+        self.assertIn("site:cricinfo.com/cricketers/", query)
+        self.assertEqual(candidates[0]["player_id"], "1357426")
+
     def test_rejects_ambiguous_google_profile_candidates(self):
         google_html = (
             '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'

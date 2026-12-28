@@ -24,7 +24,7 @@ from scripts.fetch_espn_player_histories import (
     DATA, FORMAT_ALIASES, fetch, norm, rows_from_html, to_record,
 )
 
-GOOGLE_LABEL = "Google-discovered ESPNcricinfo player profile and scorecards"
+GOOGLE_LABEL = "Google-discovered Cricinfo/ESPNcricinfo player profile and scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 
@@ -46,8 +46,13 @@ class GooglePlayerProfileParser(HTMLParser):
             parsed = urllib.parse.urlsplit(href)
         host = (parsed.hostname or "").casefold()
         match = PROFILE_RE.match(parsed.path)
-        if parsed.scheme == "https" and host in {"espncricinfo.com", "www.espncricinfo.com"} and match:
-            self.current = {"url": urllib.parse.urlunsplit(("https", "www.espncricinfo.com", parsed.path.rstrip("/"), "", "")),
+        if parsed.scheme == "https" and host in {
+                "cricinfo.com", "www.cricinfo.com",
+                "espncricinfo.com", "www.espncricinfo.com",
+        } and match:
+            # Cricinfo now serves the same player-history pages on cricinfo.com;
+            # normalize legacy ESPNcricinfo result links to the reachable host.
+            self.current = {"url": urllib.parse.urlunsplit(("https", "www.cricinfo.com", parsed.path.rstrip("/"), "", "")),
                             "slug": match.group(1), "player_id": match.group(2), "text": []}
 
     def handle_data(self, data):
@@ -86,7 +91,7 @@ class ProfileIdentityParser(HTMLParser):
 
 
 def google_profile_candidates(player_name, searcher=None):
-    query = 'site:espncricinfo.com/cricketers/ "' + str(player_name).strip() + '" matches'
+    query = '(site:cricinfo.com/cricketers/ OR site:espncricinfo.com/cricketers/) "' + str(player_name).strip() + '" matches'
     url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
     html = (searcher or fetch)(url)
     lowered = str(html or "").casefold()
@@ -131,7 +136,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None):
     rows = rows_from_html(fetcher(matches_url))
     fresh = []
     for row in rows:
-        record = to_record(row, target_date, name, profile["player_id"])
+        record = to_record(row, target_date, name, profile["player_id"], profile_url=profile["url"])
         if record and record.get("format") in {"T20", "T20I"}:
             fresh.append(record)
 
