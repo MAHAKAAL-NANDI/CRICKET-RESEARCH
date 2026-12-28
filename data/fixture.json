@@ -1,85 +1,79 @@
 {
   "target_match": {
-    "team_1": "South Africa Women",
-    "team_2": "India Women",
+    "team_1": "Hobart Hurricanes",
+    "team_2": "Melbourne Stars",
     "date": "2026-12-29",
-    "time": "9:30 PM IST",
-    "venue": "NWC Oval (Senwes Park), Potchefstroom, South Africa",
-    "format": "Women's T20I",
-    "competition": "India Women in South Africa 2026/27 — 2nd T20I",
-    "cricbuzz_match_id": "169781",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-facts/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026",
-    "bcci_match_url": "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/More/match-details",
+    "time": "1:45 PM IST",
+    "venue": "Ninja Stadium (Bellerive Oval), Hobart, Australia",
+    "format": "Men's T20",
+    "competition": "Big Bash League 2026/27 — 16th Match",
+    "cricbuzz_match_id": "167541",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-facts/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
+    "bcci_match_url": "",
     "sources": [
-      "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/More/match-details",
-      "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced",
-      "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "https://www.icc-cricket.com/news/south-africa-lose-duo-to-injury-on-eve-of-india-t20i-series",
-      "https://www.cricbuzz.com/cricket-match-facts/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026"
+      "https://www.cricbuzz.com/cricket-match-facts/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
+      "https://www.cricbuzz.com/live-cricket-scores/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
+      "https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "https://www.hobarthurricanes.com.au/news/4628543/skipper-returns-to-lead-hurricanes-against-stars"
     ],
     "venue_id": "",
-    "venue_slug": "potchefstroom-nwc-oval",
-    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026"
+    "venue_slug": "bellerive-oval-hobart",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27"
   },
-  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/169781/rsaw-vs-indw-2nd-t20i-india-women-tour-of-south-africa-2026",
+  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
   "squad_sources": {
-    "South Africa Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-    "India Women": "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced"
+    "Hobart Hurricanes": "https://www.hobarthurricanes.com.au/news/4628543/skipper-returns-to-lead-hurricanes-against-stars",
+    "Melbourne Stars": "https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
   },
   "squads": {
-    "South Africa Women": [
-      "Laura Wolvaardt",
-      "Anneke Bosch",
-      "Tazmin Brits",
-      "Nadine de Klerk",
-      "Annerie Dercksen",
-      "Sinalo Jafta",
-      "Marizanne Kapp",
-      "Ayabonga Khaka",
-      "Yasmeen Khan",
-      "Sune Luus",
-      "Nonkululeko Mlaba",
-      "Seshnie Naidu",
-      "Tumi Sekhukhune",
-      "Chloé Tryon",
-      "Faye Tunnicliffe",
-      "Caitlin Wyngaard"
+    "Hobart Hurricanes": [
+      "Nathan Ellis",
+      "Marcus Bean",
+      "Nikhil Chaudhary",
+      "Tim David",
+      "Cameron Gannon",
+      "Nick Hobson",
+      "Shai Hope",
+      "Rishad Hossain",
+      "Ben McDermott",
+      "Will Prestwidge",
+      "Billy Stanlake",
+      "Tim Ward",
+      "Beau Webster",
+      "Adam Zampa"
     ],
-    "India Women": [
-      "Smriti Mandhana",
-      "Shafali Verma",
-      "Jemimah Rodrigues",
-      "Harmanpreet Kaur",
-      "Niki Prasad",
-      "Richa Ghosh",
-      "G. Kamalini",
-      "Anushka Sharma",
-      "Deepti Sharma",
-      "Sree Charani",
-      "Prema Rawat",
-      "Amanjot Kaur",
-      "Kranti Gaud",
-      "Nandni Sharma",
-      "Renuka Singh Thakur",
-      "Arundhati Reddy",
-      "Sayali Satghare"
+    "Melbourne Stars": [
+      "Peter Siddle",
+      "Finn Allen",
+      "Austin Anlezark",
+      "Liam Blackford",
+      "Hilton Cartwright",
+      "Liam Hatcher",
+      "Blake Macdonald",
+      "Glenn Maxwell",
+      "Hamish McKenzie",
+      "Craig Overton",
+      "Jamie Overton",
+      "Tom Rogers",
+      "Matthew Spoors",
+      "Mac Wright"
     ]
   },
   "player_roles": {
-    "South Africa Women": {},
-    "India Women": {}
+    "Hobart Hurricanes": {},
+    "Melbourne Stars": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "South Africa Women|India Women|2026-12-29",
+    "target_match_key": "Hobart Hurricanes|Melbourne Stars|2026-12-29",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "South Africa Women": [],
-      "India Women": []
+      "Hobart Hurricanes": [],
+      "Melbourne Stars": []
     }
   },
-  "research_workflow_refresh": "2026-12-28T11:45:00.000Z"
+  "research_workflow_refresh": "2026-12-28T17:25:00.000Z"
 }
