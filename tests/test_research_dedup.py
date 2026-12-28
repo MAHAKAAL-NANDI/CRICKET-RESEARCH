@@ -306,7 +306,7 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
 
     def test_force_refresh_flags_are_translated_by_independent_runner(self):
         runner=(ROOT/"scripts/run_section_collectors.py").read_text(encoding="utf-8")
-        self.assertIn('os.environ.get("FORCE_REFRESH", "").casefold() == "true"', runner)
+        self.assertIn('env.get("FORCE_REFRESH", "").casefold() == "true"', runner)
         self.assertIn('env["FORCE_HISTORY_REFRESH"] = "1"', runner)
         self.assertIn('env["FORCE_HISTORY_REFRESH"] = "true"', runner)
 
