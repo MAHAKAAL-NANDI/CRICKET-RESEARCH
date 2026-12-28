@@ -19,7 +19,7 @@ PRIMARY_COLLECTORS = (
     ("player histories / Cricsheet", "fetch_cricsheet_histories.py", 240),
     ("team last-five / Cricsheet", "fetch_team_last_5_cricsheet.py", 180),
     ("head-to-head / Cricsheet", "fetch_h2h_cricsheet.py", 300),
-    ("player histories / Cricbuzz", "fetch_cricbuzz_player_histories.py", 360),
+    ("player histories / Cricbuzz", "fetch_cricbuzz_player_histories.py", 420),
     ("player histories / ESPN", "fetch_espn_player_histories.py", 240),
     ("player histories / ESPN Statsguru", "fetch_espncricinfo_statsguru_direct.py", 480),
     ("player histories / OpenCricket", "fetch_opencricket_profiles.py", 360),
