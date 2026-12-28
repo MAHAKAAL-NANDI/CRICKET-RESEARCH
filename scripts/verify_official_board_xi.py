@@ -16,7 +16,7 @@ def page_confirms_playing_xi(visible_text, team_names):
     """Pure text predicate retained for tests; never fetches or verifies a source."""
     import re
     text=str(visible_text or "")
-    has_heading=re.search(r"\\b(?:playing\\s*(?:xi|11)|starting\\s*(?:xi|11)|confirmed\\s*(?:xi|11))\\b",text,re.I) is not None
+    has_heading=re.search(r"\b(?:playing\s*(?:xi|11)|starting\s*(?:xi|11)|confirmed\s*(?:xi|11))\b",text,re.I) is not None
     normalized=re.sub(r"[^a-z0-9]+"," ",text.casefold())
     return has_heading and all(re.sub(r"[^a-z0-9]+"," ",str(team).casefold()).strip() in normalized for team in team_names)
 
