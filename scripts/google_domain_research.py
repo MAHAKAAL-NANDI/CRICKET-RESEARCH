@@ -143,9 +143,9 @@ def run_sequential_domain_search(*, research: dict, query_plan: dict, searcher,
                     "checked_at": datetime.now(timezone.utc).isoformat(),
                 }
                 research["google_missing_data_register"] = missing_register
-                research_path.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n",
+                research_path.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n",
                                          encoding="utf-8")
-                cache_path.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\\n",
+                cache_path.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n",
                                       encoding="utf-8")
         domains_checked.append({"domain": domain, "ordinal": ordinal,
                                 "status": "useful" if useful else "no_useful_results"})
@@ -155,9 +155,9 @@ def run_sequential_domain_search(*, research: dict, query_plan: dict, searcher,
     research["google_search_only"]["incomplete_sections"] = missing_sections(research)
     research["google_search_only"]["required_sections_complete"] = not missing_sections(research)
     research["google_missing_data_register"] = missing_register
-    research_path.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n",
+    research_path.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n",
                              encoding="utf-8")
-    cache_path.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\\n",
+    cache_path.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n",
                           encoding="utf-8")
     return {"domains_checked": domains_checked, "incomplete_sections": missing_sections(research),
             "required_sections_complete": not missing_sections(research)}
