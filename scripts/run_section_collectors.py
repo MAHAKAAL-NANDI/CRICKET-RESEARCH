@@ -34,7 +34,7 @@ PRIMARY_COLLECTORS = (
     ("official league fixture research", "fetch_official_league_sources.py", 180),
 )
 
-GOOGLE_GAP_FILL = ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180)
+GOOGLE_GAP_FILL = (\n    ("Google gap-fill / target-ground venue records", "fetch_google_discovered_venue.py", 180),\n    ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),\n)
 
 
 def run_collectors():
@@ -68,10 +68,12 @@ def run_collectors():
         else:
             print(f"OK: {label} completed.", flush=True)
 
-    label, script, cap = GOOGLE_GAP_FILL
-    remaining = deadline - time.monotonic()
-    if remaining > 0:
-        print(f"\n=== FINAL GOOGLE GAP-FILL: {label} ===", flush=True)
+    for label, script, cap in GOOGLE_GAP_FILL:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            failures.append((label, script, "collection deadline exhausted"))
+            continue
+        print(f"\\n=== FINAL GOOGLE GAP-FILL: {label} ===", flush=True)
         try:
             result = subprocess.run([sys.executable, str(ROOT / "scripts" / script)],
                                     cwd=ROOT, env=os.environ.copy(),
@@ -80,11 +82,9 @@ def run_collectors():
                 failures.append((label, script, f"exit {result.returncode}"))
         except subprocess.TimeoutExpired:
             failures.append((label, script, "timeout"))
-    else:
-        failures.append((label, script, "collection deadline exhausted"))
 
     print("\n=== INDEPENDENT SECTION COLLECTOR SUMMARY ===")
-    print(f"Collectors attempted: {len(plan) + 1}; failures/skips: {len(failures)}")
+    print(f"Collectors attempted: {len(plan) + len(GOOGLE_GAP_FILL)}; failures/skips: {len(failures)}")
     for label, script, reason in failures:
         print(f"- {label} ({script}): {reason}")
     # Collector errors are isolated. Strict section readiness validators govern
