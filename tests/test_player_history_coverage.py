@@ -109,7 +109,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         key="Team A|Team B|2026-12-26"
         player=self.player(3,"complete_career_under_10")
         player["recent_matches"]=[
-            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20",
+            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
              "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
              "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
             for n in (1,2,3)
@@ -132,7 +132,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         key="Team A|Team B|2026-12-26"
         player=self.player(3,"complete_career_under_10")
         player["recent_matches"]=[
-            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20",
+            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
              "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
              "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
             for n in (1,2,3)
@@ -151,7 +151,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         key="Team A|Team B|2026-12-26"
         player=self.player(10,"complete_last_10")
         player["recent_matches"]=[
-            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20",
+            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
              "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
              "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
             for n in range(1,11)
