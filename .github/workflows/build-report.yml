@@ -265,11 +265,11 @@ jobs:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
         run: python scripts/run_section_collectors.py
+      - name: Mark reduced verified T20 history targets for the full published squads
+        run: python scripts/enforce_t20_histories.py --mark
       - name: Apply verified XI only after full published-squad history collection
         if: steps.refresh.outputs.xi_verified == 'true'
         run: python scripts/fetch_match_squads.py --apply-verified-xi
-      - name: Mark reduced verified T20 history targets
-        run: python scripts/enforce_t20_histories.py --mark
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |
