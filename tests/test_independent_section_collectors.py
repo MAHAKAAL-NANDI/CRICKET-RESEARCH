@@ -24,9 +24,21 @@ class GoogleOnlyResearchTests(unittest.TestCase):
             self.assertTrue(plan[key])
 
     def test_google_result_urls_are_not_requested_by_the_collector(self):
-        # The collector makes requests only to the Google Search endpoint.
+        import inspect
+        source=inspect.getsource(google.google_search)
         self.assertEqual(google.GOOGLE,"https://www.google.com/search?")
-        self.assertIn("google_search_url",google.main.__code__.co_consts or () if False else "google_search_url")
+        self.assertIn("urllib.request.urlopen",source)
+        self.assertIn("GOOGLE+",source)
+        self.assertNotIn("result_url",source)
+
+    def test_google_html_parser_extracts_search_result_snippets(self):
+        html='<div class="MjjYud"><a href="https://www.icc-cricket.com/match/1"><h3>Team A vs Team B scorecard</h3></a><div>Team A vs Team B full scorecard</div></div>'
+        parser=google.Results()
+        parser.feed(html)
+        self.assertEqual(len(parser.items),1)
+        self.assertIn("scorecard",parser.items[0]["title"].casefold())
+        self.assertIn("scorecard",parser.items[0]["snippet"].casefold())
+        self.assertEqual(parser.items[0]["url"],"https://www.icc-cricket.com/match/1")
 
     @patch("scripts.run_section_collectors.subprocess.run")
     def test_runner_invokes_only_google_search_script(self, run):
