@@ -47,6 +47,16 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/junction-oval-melbourne",
         )
 
+    def test_gabba_uses_fenstats_brisbane_ground_slug(self):
+        self.assertEqual(
+            MODULE.venue_url("The Gabba, Brisbane, Australia"),
+            "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+        )
+        self.assertEqual(
+            MODULE.venue_url("Brisbane Cricket Ground, Woolloongabba, Brisbane"),
+            "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+        )
+
     def test_fenstats_rows_need_explicit_page_gender_evidence(self):
         row = {
             "format": "T20", "venue": "Sydney Cricket Ground",
