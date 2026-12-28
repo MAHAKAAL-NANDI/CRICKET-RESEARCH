@@ -20,7 +20,7 @@ from fetch_espncricinfo_statsguru_direct import PlayerSearchParser, find_id_in_m
 
 
 class ResearchDedupTests(unittest.TestCase):
-    def test_fenstats_venue_merges_wider_window_to_complete_ten_verified_rows(self):
+    def test_fenstats_venue_table_rows_are_not_promoted_to_verified_scorecards(self):
         rows=[]
         for day in range(1,12):
             rows.append({
@@ -34,11 +34,11 @@ class ResearchDedupTests(unittest.TestCase):
             })
         data={"target_match":{"team_1":"Target A","team_2":"Target B"},"venue_last_10_matches":rows[:9]}
         result=apply_filtered_rows(data,"Sydney Cricket Ground",rows[9:])
-        self.assertEqual(len(result),10)
+        self.assertEqual(result, [])
         self.assertNotIn("matches", data["same_ground_last_5"])
         self.assertFalse(data["same_ground_last_5"]["verified"])
         self.assertEqual(data["same_ground_last_5"]["by_team"], {"Target A": [], "Target B": []})
-        self.assertEqual(result[0]["date"],"2025-01-11")
+        self.assertEqual(data["same_ground_last_5"]["by_team"], {"Target A": [], "Target B": []})
 
     def test_fenstats_only_accepts_first_t20_table_rows_and_caps_innings_at_20_overs(self):
         self.assertTrue(innings_within_t20_limit("165/5 (20.0) vs 160/8 (19.4)"))

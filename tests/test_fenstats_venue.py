@@ -119,22 +119,21 @@ class FenStatsVenueTests(unittest.TestCase):
 
 
     def test_fenstats_rows_are_secondary_not_verified_scorecards(self):
+        from scripts.google_it_bridge import _verified_primary_venue_rows
         row = {
-            "format": "T20", "venue": "Sydney Cricket Ground",
+            "date": "2026-01-01", "format": "T20", "venue": "Sydney Cricket Ground",
             "teams": "Sydney Sixers vs Brisbane Heat",
             "score": "160/5 (20.0) vs 159/7 (20.0)",
+            "result": "Sydney Sixers won by 1 run",
             "gender": "male", "gender_evidence": "male",
             "source_url": "https://fenstats.in/venue/sydney-cricket-ground",
-            "match_id": "fenstats:2026-01-01:Sixers:Heat",
-            "validation_status": "verified", "scorecard_verified": True,
+            "raw_row_key": "fenstats:2026-01-01:Sixers:Heat",
+            "provenance": "unverified_no_source_id",
+            "validation_status": "unverified", "scorecard_verified": False,
         }
-        self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
-        row.pop("match_id")
-        row["raw_row_key"] = "fenstats:2026-01-01:Sixers:Heat"
-        row["validation_status"] = "unverified"
-        row["scorecard_verified"] = False
-        row["provenance"] = "unverified_no_source_id"
-        self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
+        self.assertEqual(_verified_primary_venue_rows(
+            [row], {"date": "2026-12-31", "venue": "Sydney Cricket Ground"}
+        ), [])
 
 
 if __name__ == "__main__":

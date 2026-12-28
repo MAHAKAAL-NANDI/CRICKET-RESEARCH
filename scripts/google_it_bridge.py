@@ -287,6 +287,12 @@ def _verified_primary_venue_rows(existing_rows, target):
             continue
         if canonical_source != source:
             continue
+        from scripts.scorecard_validation import is_scorecard_candidate
+        source_path = urlsplit(source).path.casefold()
+        if (not is_scorecard_candidate(source)
+                or "/downloads/" in source_path
+                or source_path.endswith((".zip", ".tar.gz", ".tgz"))):
+            continue
         if (not date_text or not target_date or date_text >= target_date
                 or not all(row.get(key) for key in ("teams", "score", "result", "venue", "format", "gender"))):
             continue
@@ -300,11 +306,11 @@ def _verified_primary_venue_rows(existing_rows, target):
             continue
         if not innings_within_t20_limit(row.get("score")):
             continue
-        sides = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
-        scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        sides = re.split(r"\s+vs\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
         if len(sides) != 2 or len(scores) != 2:
             continue
-        if not all(re.match(r"^\\s*\\d+", part) for part in scores):
+        if not all(re.match(r"^\s*\d+", part) for part in scores):
             continue
         retained.append(dict(row))
     return retained
@@ -327,12 +333,12 @@ def _merge_venue_rows(*groups):
         key = (host, match_id)
         sides = tuple(sorted(
             normalize_team_name(part) for part in
-            re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)
+            re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)
         ))
         totals = tuple(sorted(
-            re.findall(r"^\\s*(\\d+)", part)[0] for part in
-            re.split(r"\\s+vs\\s+", str(row.get("score") or ""), flags=re.I)
-            if re.match(r"^\\s*\\d+", part)
+            re.findall(r"^\s*(\d+)", part)[0] for part in
+            re.split(r"\s+vs\s+", str(row.get("score") or ""), flags=re.I)
+            if re.match(r"^\s*\d+", part)
         ))
         raw_date = str(row.get("date") or row.get("match_date") or "").strip()
         try:

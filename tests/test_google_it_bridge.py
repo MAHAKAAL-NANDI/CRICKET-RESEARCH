@@ -323,8 +323,9 @@ class GoogleITBridgeTests(unittest.TestCase):
                 result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
             saved = json.loads(research.read_text())
             self.assertEqual(result["status"], "no_validated_matches")
-            self.assertEqual(len(saved["venue_last_10_matches"]), 10)
-            self.assertTrue(all(not row.get("google_discovered") for row in saved["venue_last_10_matches"]))
+            # A Cricsheet bulk archive URL is not an individual scorecard URL,
+            # so these legacy rows must not be treated as verified primary evidence.
+            self.assertEqual(saved["venue_last_10_matches"], [])
 
     def test_atomic_replace_failure_preserves_original_and_cleans_temp(self):
         with tempfile.TemporaryDirectory() as directory:
