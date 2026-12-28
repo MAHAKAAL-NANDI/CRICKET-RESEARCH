@@ -46,8 +46,8 @@ class DismissalTests(unittest.TestCase):
             "official_playing_xi": {
                 "status": "confirmed",
                 "target_match_key": "Team A|Team B|2026-12-24",
-                "source": "https://www.cricket.com.au/matches/CA:12345",
-                "announced_at": "2026-12-24T12:00:00+00:00",
+                "source": "https://www.google.com/search?q=official+playing+XI",
+                "announced_at": "2026-12-24T12:00:00+00:00",\n                "verification_method": "Google Search evidence matched exact fixture and explicit playing XI announcement",
                 "teams": {"Team A": names_a, "Team B": names_b},
             },
             "teams": [
