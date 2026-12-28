@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-SOURCE_LABEL = "ESPNcricinfo player match-history and scorecard links"
+SOURCE_LABEL = "Cricinfo (formerly ESPNcricinfo) player match-history and scorecard links"
 PROFILE_IDS = {
     # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
     # exact player-name search and profile-page identity.
@@ -36,12 +36,14 @@ PROFILE_IDS = {
     "lachlanhearne": ("1170468", "lachlan-hearne"),
     "callumvidler": ("1357426", "callum-vidler"),
     "olipatterson": ("1451793", "oli-patterson"),
+    "lachlanbangs": ("1295054", "lachlan-bangs"),
+    "mitchellperry": ("1088619", "mitchell-perry"),
     "thomasbalkin": ("1356604", "thomas-balkin"),
 }
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
     "LIST A": "ODI", "ODI": "ODI", "YODI": "ODI",
-    "T20": "T20", "T20I": "T20I",
+    "T20": "T20", "T20I": "T20I", "IT20": "T20I",
     # ESPNcricinfo uses OTHERT20 for domestic/other men's T20 competitions
     # such as the Top End T20. These are still T20-family appearances.
     "OTHERT20": "T20", "OTHER T20": "T20",
@@ -162,7 +164,7 @@ def rows_from_html(html):
     return []
 
 
-def to_record(row, target_date, player_name, player_id):
+def to_record(row, target_date, player_name, player_id, profile_url=""):
     date = date_iso(row.get("date"))
     if not date or date >= target_date:
         return None
@@ -207,7 +209,7 @@ def to_record(row, target_date, player_name, player_id):
         "source": url,
         "source_name": SOURCE_LABEL,
         "match_id": "espn_scorecard:" + match.group(1),
-        "player_profile": f"https://www.espncricinfo.com/ci/content/player/{player_id}.html",
+        "player_profile": profile_url or f"https://www.cricinfo.com/cricketers/{player_id}",
         "batting": batting,
         "bowling": bowling,
         "sources": [url],
@@ -239,7 +241,7 @@ def main():
             if not name or not profile:
                 continue
             player_id, slug = profile
-            profile_url = f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}/matches"
+            profile_url = f"https://www.cricinfo.com/cricketers/{slug}-{player_id}/matches"
             try:
                 rows = rows_from_html(fetch(profile_url))
             except Exception as exc:
@@ -247,7 +249,7 @@ def main():
                 continue
             fresh = []
             for row in rows:
-                record = to_record(row, target_date, name, player_id)
+                record = to_record(row, target_date, name, player_id, profile_url=profile_url.rsplit("/matches", 1)[0])
                 if record:
                     fresh.append(record)
             merged = {}

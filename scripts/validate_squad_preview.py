@@ -9,7 +9,6 @@ try:
     from venue_names import canonical_ground
 except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
-from zoneinfo import ZoneInfo
 
 try:
     from validate_research_ready import validate_ground_stats, validate_player_history_coverage, fixture_gender
@@ -210,20 +209,9 @@ def main():
     expected = [str(match.get("team_1") or ""), str(match.get("team_2") or "")]
     target_date = str(match.get("date") or "")
     key = "|".join(expected + [target_date])
-    try:
-        # Parse the fixture's full local time, including AM/PM. Truncating
-        # "1:45 PM IST" to "1:45" silently shifts kickoff to 01:45.
-        time_text = str(match.get("time") or "").strip().upper()
-        time_text = time_text.replace(" IST", "").replace(" UTC", "").strip()
-        if time_text.endswith((" AM", " PM")):
-            kickoff = datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %I:%M %p")
-        else:
-            kickoff = datetime.strptime(target_date + " " + time_text, "%Y-%m-%d %H:%M")
-        kickoff = kickoff.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
-    except (ValueError, IndexError):
-        raise SystemExit("Squad preview blocked: fixture date/time cannot be verified.")
-    if datetime.now(ZoneInfo("Asia/Kolkata")) >= kickoff:
-        raise SystemExit("Squad preview blocked: pre-toss squad reports are allowed only before scheduled match start; use the verified-XI/live refresh path.")
+    # Published-squad research is an internal-only stage. It remains valid
+    # after scheduled kickoff while official XIs are pending; only the verified-
+    # XI final-report path can ever reach Telegram delivery.
     if not all(expected) or expected[0].casefold() == expected[1].casefold() or not target_date:
         raise SystemExit("Squad preview blocked: target fixture identity is incomplete.")
 

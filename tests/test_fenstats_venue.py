@@ -73,6 +73,49 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
         )
 
+    def test_explicit_last20_panel_records_exhaustive_same_ground_audit(self):
+        source = "https://fenstats.in/venue/ground-x"
+        rows = []
+        for i in range(1, 11):
+            team = "Team A" if i % 2 else "Team B"
+            rows.append({
+                "date": f"2025-01-{i:02d}", "teams": f"{team} vs Opponent {i}",
+                "score": "150/5 (20.0) vs 140/8 (20.0)",
+                "result": f"{team} won by 10 runs", "venue": "Ground X",
+                "format": "T20", "gender": "male", "gender_evidence": "male",
+                "source": source, "source_url": source, "match_id": f"m{i}",
+            })
+        data = {"target_match": {"team_1": "Team A", "team_2": "Team B"}}
+        MODULE.apply_filtered_rows(
+            data, "Ground X", rows,
+            coverage_source_url=source, coverage_complete=True,
+        )
+        same = data["same_ground_last_5"]
+        self.assertTrue(same["coverage_complete"])
+        self.assertTrue(same["verified"])
+        self.assertEqual(same["coverage_source_url"], source)
+        self.assertEqual(same["coverage_by_team"], {"Team A": 5, "Team B": 5})
+
+    def test_generic_recent_matches_panel_cannot_claim_exhaustive_same_ground_audit(self):
+        source = "https://fenstats.in/venue/ground-x"
+        rows = []
+        for i in range(1, 11):
+            team = "Team A" if i % 2 else "Team B"
+            rows.append({
+                "date": f"2025-01-{i:02d}", "teams": f"{team} vs Opponent {i}",
+                "score": "150/5 (20.0) vs 140/8 (20.0)",
+                "result": f"{team} won by 10 runs", "venue": "Ground X",
+                "format": "T20", "gender": "male", "gender_evidence": "male",
+                "source": source, "source_url": source, "match_id": f"m{i}",
+            })
+        data = {"target_match": {"team_1": "Team A", "team_2": "Team B"}}
+        MODULE.apply_filtered_rows(
+            data, "Ground X", rows, coverage_source_url=source,
+            coverage_complete=False,
+        )
+        self.assertFalse(data["same_ground_last_5"]["coverage_complete"])
+        self.assertFalse(data["same_ground_last_5"]["verified"])
+
     def test_fenstats_rows_need_explicit_page_gender_evidence(self):
         row = {
             "format": "T20", "venue": "Sydney Cricket Ground",

@@ -1,8 +1,20 @@
+import subprocess
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from scripts import run_section_collectors as runner
+
+
+class FakeProcess:
+    def __init__(self, returncode=0):
+        self.pid = 12345
+        self.returncode = returncode
+        self.wait_calls = []
+
+    def wait(self, timeout=None):
+        self.wait_calls.append(timeout)
+        return self.returncode
 
 
 class IndependentSectionCollectorTests(unittest.TestCase):
@@ -46,22 +58,24 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertNotIn("fetch_espncricinfo_statsguru_direct.py", scripts)
 
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
-    @patch("scripts.run_section_collectors.subprocess.run")
-    def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock):
+    @patch("scripts.run_section_collectors.subprocess.Popen")
+    def test_failure_of_one_collector_does_not_stop_later_collectors(self, popen, _clock):
         total = (len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL)
                  + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
-        run.side_effect = [type("Result", (), {"returncode": 1})()] + [
-            type("Result", (), {"returncode": 0})() for _ in range(total - 1)
+        popen.side_effect = [FakeProcess(returncode=1)] + [
+            FakeProcess(returncode=0) for _ in range(total - 1)
         ]
         self.assertEqual(runner.run_collectors(), 0)
-        self.assertEqual(run.call_count, total)
+        self.assertEqual(popen.call_count, total)
+        self.assertTrue(all(call.kwargs.get("start_new_session") is True
+                            for call in popen.call_args_list))
 
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
-    @patch("scripts.run_section_collectors.subprocess.run")
-    def test_google_runs_after_primary_collectors_and_before_statsguru(self, run, _clock):
-        run.return_value = type("Result", (), {"returncode": 0})()
+    @patch("scripts.run_section_collectors.subprocess.Popen")
+    def test_google_runs_after_primary_collectors_and_before_statsguru(self, popen, _clock):
+        popen.return_value = FakeProcess(returncode=0)
         runner.run_collectors()
-        called = [Path(call.args[0][-1]).name for call in run.call_args_list]
+        called = [Path(call.args[0][-1]).name for call in popen.call_args_list]
         primary_count = len(runner.PRIMARY_COLLECTORS)
         google_count = len(runner.GOOGLE_GAP_FILL)
         optional_count = len(runner.OPTIONAL_FALLBACK_COLLECTORS)
@@ -75,6 +89,21 @@ class IndependentSectionCollectorTests(unittest.TestCase):
                         called.index("fetch_espncricinfo_statsguru_direct.py"))
         self.assertLess(called.index("google_it_bridge.py"),
                         called.index("fetch_espncricinfo_statsguru_direct.py"))
+
+    @patch("scripts.run_section_collectors.os.killpg")
+    @patch("scripts.run_section_collectors.time.monotonic", side_effect=[0, 0, 2])
+    @patch("scripts.run_section_collectors.subprocess.Popen")
+    def test_timed_out_collector_process_group_is_terminated(self, popen, _clock, killpg):
+        process = FakeProcess()
+        popen.return_value = process
+        failures = []
+        runner._run_group(
+            [("slow collector", "slow.py", 1)],
+            deadline=1,
+            failures=failures,
+        )
+        killpg.assert_called_once()
+        self.assertEqual(failures[0][2], "timeout; process group terminated")
 
 
 if __name__ == "__main__":

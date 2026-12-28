@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - fix/google-it-independent-collectors-report-gaps
+      - fix/run-490-research-gaps
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -39,6 +40,8 @@ on:
       - scripts/fetch_cricket_australia_histories.py
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
+      - scripts/fetch_espn_player_histories.py
+      - tests/test_espn_player_histories.py
       - scripts/fetch_google_player_histories.py
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
@@ -100,6 +103,8 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
+    outputs:
+      final_xi_ready: ${{ steps.xi_gate.outputs.confirmed == 'true' && steps.final.outcome == 'success' }}
     timeout-minutes: 80
     strategy:
       fail-fast: false
@@ -256,7 +261,7 @@ jobs:
     needs: research
     # A draft-PR research run may validate and upload artifacts, but must never
     # deliver a Telegram alert. Production delivery is main-only.
-    if: needs.research.result == 'success' && github.ref == 'refs/heads/main'
+    if: needs.research.result == 'success' && needs.research.outputs.final_xi_ready == 'true' && github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:

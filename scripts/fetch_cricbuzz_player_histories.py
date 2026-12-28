@@ -21,6 +21,12 @@ SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
 HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
 KNOWN_PROFILE_LINKS = {
+    # Exact Cricbuzz profiles independently matched to the Brisbane Heat /
+    # Adelaide Strikers published squads in the Run #490 fixture.
+    "olipatterson": ("1431019", "oli-patterson"),
+    "callumvidler": ("53776", "callum-vidler"),
+    "lachlanbangs": ("23181", "lachlan-bangs"),
+    "mitchellperry": ("15760", "mitchell-perry"),
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
     # Exact Cricbuzz profile identities independently matched to the current

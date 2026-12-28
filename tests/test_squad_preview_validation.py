@@ -105,6 +105,33 @@ class SquadPreviewValidationTests(unittest.TestCase):
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
 
+    def test_published_squad_preview_remains_internal_after_scheduled_kickoff(self):
+        data = self.sample()
+        target = data["target_match"]
+        target["date"] = "2020-12-20"
+        target["time"] = "00:01 IST"
+        data["squad_source"]["fixture_key"] = "Team A|Team B|2020-12-20"
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["history_checked_at"] = "2020-12-19T10:00:00+00:00"
+                for index, record in enumerate(player["recent_matches"], 1):
+                    record["date"] = f"2020-11-{index:02d}"
+        for index, row in enumerate(data["h2h_last_5"], 1):
+            row["date"] = f"2020-11-{index:02d}"
+        for index, row in enumerate(data["venue_last_10_matches"], 1):
+            row["date"] = f"2020-10-{index:02d}"
+        for team in data["team_last_5"]:
+            for index, row in enumerate(data["team_last_5"][team], 1):
+                row["date"] = f"2020-11-{index:02d}"
+        for team in data["same_ground_last_5"]["by_team"]:
+            for index, row in enumerate(data["same_ground_last_5"]["by_team"][team], 1):
+                row["date"] = f"2020-09-{index:02d}"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "research.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(MODULE, "DATA", path):
+                MODULE.main()
+
     def test_rejects_non_t20_player_history_for_t20_fixture(self):
         data = self.sample()
         record = data["teams"][1]["players"][0]["recent_matches"][0]

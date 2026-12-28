@@ -64,6 +64,25 @@ class GoogleITBridgeTests(unittest.TestCase):
     def test_malformed_venue_identity_is_rejected(self):
         self.assertEqual(bridge._venue_identity({"target_match": {"venue_id": "abc", "venue_slug": "Bad Slug"}})[1], "invalid_venue_identity")
 
+    def test_human_readable_fixture_venue_id_matches_canonical_scorecard_ground(self):
+        identity, error = bridge._venue_identity({"target_match": {
+            "venue_id": "The-Gabba", "venue_slug": "the-gabba-brisbane",
+            "venue": "The Gabba, Brisbane, Australia",
+        }})
+        self.assertEqual(error, "")
+        self.assertFalse(identity["numeric_venue_id"])
+        candidate = raw_record(
+            venue_id="987654", venue_slug="brisbane-cricket-ground-brisbane",
+            venue_name="Brisbane Cricket Ground",
+        )
+        accepted = bridge._importable_records([candidate], identity, "2026-12-27")
+        self.assertEqual([row["match_id"] for row in accepted], ["98765"])
+        wrong_ground = raw_record(
+            match_id="wrong-ground", venue_id="987654",
+            venue_slug="another-ground", venue_name="Allan Border Field",
+        )
+        self.assertEqual(bridge._importable_records([wrong_ground], identity, "2026-12-27"), [])
+
     def test_fixture_mismatch_stops_before_google_discovery(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -172,6 +191,32 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertTrue(result["verified"])
         self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
         self.assertEqual(research["same_ground_last_5"]["by_team"]["Side A"][0]["opponent"], "Side B")
+
+    def test_same_ground_audit_accepts_canonical_ground_alias_in_source_path(self):
+        record = raw_record(
+            venue_id="987654", venue_slug="brisbane-cricket-ground-brisbane",
+            venue_name="Brisbane Cricket Ground",
+        )
+        record["innings"] = [
+            {"team": "Side A", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+            {"team": "Side B", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+        ]
+        identity, error = bridge._venue_identity({"target_match": {
+            "venue_id": "The-Gabba", "venue_slug": "the-gabba-brisbane",
+            "venue": "The Gabba, Brisbane, Australia",
+        }})
+        self.assertEqual(error, "")
+        research = {"same_ground_last_5": {
+            "coverage_complete": True,
+            "coverage_source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+            "coverage_by_team": {"Side A": 1, "Side B": 1},
+            "by_team": {"Side A": [], "Side B": []},
+        }}
+        result = bridge._merge_google_same_ground(
+            research, [record], {"team_1": "Side A", "team_2": "Side B"}, identity,
+        )
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
 
     def test_google_search_results_cannot_claim_exhaustive_same_ground_coverage(self):
         record = raw_record()

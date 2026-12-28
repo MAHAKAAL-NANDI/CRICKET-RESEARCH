@@ -10,6 +10,7 @@ import urllib.request
 from scripts.scorecard_validation import ScorecardCache, canonicalize_url, is_scorecard_candidate
 from scripts.fetch_google_discovered_venue import resolve_discovery_status
 from scripts.validate_research_ready import derive_ground_stats
+from scripts.venue_names import canonical_ground
 from scripts.espncricinfo_scorecard_parser import (
     cache_finalized_scorecard, validate_espncricinfo_html,
 )
@@ -54,9 +55,10 @@ def _to_venue_row(record):
 
 
 def collect_last_ten(records, *, venue_id, venue_slug, target_date,
-                     google_discovered_source_urls):
-    """Apply every exclusion before slicing; never backfill excluded records."""
-    if not venue_id or not venue_slug:
+                     google_discovered_source_urls, venue_name=""):
+    """Apply exclusions before slicing, matching exact provider IDs or canonical venue aliases."""
+    numeric_venue_id = bool(re.fullmatch(r"[1-9][0-9]*", str(venue_id or "")))
+    if not venue_id or not venue_slug or (not numeric_venue_id and not venue_name):
         return {"status": "invalid_venue_identity", "records": [], "ground_stats": None}
     try:
         cutoff = date.fromisoformat(str(target_date)[:10])
@@ -89,9 +91,12 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
             continue
         if str(record.get("match_gender") or "").casefold() != "male":
             continue
-        if str(record.get("venue_id") or "") != str(venue_id):
-            continue
-        if str(record.get("venue_slug") or "") != str(venue_slug):
+        if numeric_venue_id:
+            if str(record.get("venue_id") or "") != str(venue_id):
+                continue
+            if str(record.get("venue_slug") or "") != str(venue_slug):
+                continue
+        elif canonical_ground(record.get("venue_name")) != canonical_ground(venue_name):
             continue
         result = str(record.get("match_result") or "").strip()
         if not result or re.search(r"\b(no result|abandoned|cancelled)\b", result, re.I):
@@ -143,7 +148,7 @@ def _fetch_scorecard_html(url):
 
 def collect_from_discovered_urls(discovered_scorecard_urls, *, venue_id,
                                  venue_slug, target_date, cache: ScorecardCache,
-                                 fetcher=None):
+                                 fetcher=None, venue_name=""):
     """Retrieve Google-discovered ESPN scorecards, validate, cache, then gate sample.
 
     Search results are URL candidates only. The parser validates every fetched
@@ -175,6 +180,7 @@ def collect_from_discovered_urls(discovered_scorecard_urls, *, venue_id,
     result = collect_last_ten(
         records, venue_id=venue_id, venue_slug=venue_slug,
         target_date=target_date, google_discovered_source_urls=canonical_urls,
+        venue_name=venue_name,
     )
     result["candidate_url_count"] = len(canonical_urls)
     result["retrieved_scorecard_count"] = len(records)

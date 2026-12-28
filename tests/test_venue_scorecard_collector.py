@@ -73,6 +73,22 @@ class VenueScorecardCollectorTests(unittest.TestCase):
         self.assertEqual(result["qualifying_count"], 9)
         self.assertEqual(len(result["records"]), 9)
 
+    def test_human_readable_fixture_venue_alias_uses_structured_ground_name(self):
+        rows = [
+            record(i, i, venue_id="987654",
+                   venue_slug="brisbane-cricket-ground-brisbane",
+                   venue_name="Brisbane Cricket Ground")
+            for i in range(1, 13)
+        ]
+        result = collect_last_ten(
+            rows, venue_id="The-Gabba", venue_slug="the-gabba-brisbane",
+            venue_name="The Gabba, Brisbane, Australia",
+            target_date="2025-02-01",
+            google_discovered_source_urls=self.discovered(rows),
+        )
+        self.assertEqual(result["status"], "verified", result)
+        self.assertEqual(len(result["records"]), 10)
+
     def test_exact_ground_id_and_slug_reject_similarly_named_grounds(self):
         rows = self.records()[:11]
         rows[0]["venue_id"] = "different-id"
