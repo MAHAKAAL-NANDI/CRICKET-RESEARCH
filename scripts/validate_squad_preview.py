@@ -80,8 +80,9 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         accepted_formats = {"T20", "T20I", "IT20"}
         target_aliases = {"T20", "T20I", "IT20"}
     elif target_gender == "female":
-        accepted_formats = {"WT20", "WT20I", "W-T20", "W-T20I"}
-        target_aliases = accepted_formats
+        accepted_formats = {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
+        # Generic T20/T20I labels require an explicit matching gender tag.
+        target_aliases = {"WT20", "WT20I", "W-T20", "W-T20I"}
     else:
         accepted_formats = {target_format}
         target_aliases = {target_format}
