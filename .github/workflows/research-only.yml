@@ -45,6 +45,8 @@ on:
       - scripts/fetch_google_player_histories.py
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
+      - tests/test_cricsheet_xi_history_scope.py
+      - tests/test_cricsheet_workflow_version.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_cricbuzz_player_histories.py
       - tests/test_cricbuzz_player_histories.py
