@@ -259,7 +259,7 @@ jobs:
           PY
       - name: Run independent section collectors
         if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 16
+        timeout-minutes: 50
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}

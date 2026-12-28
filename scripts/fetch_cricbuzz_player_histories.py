@@ -33,6 +33,11 @@ KNOWN_PROFILE_LINKS = {
     "marcusbean": ("1449141", "marcus-bean"),
     "blakemacdonald": ("13548", "blake-macdonald"),
     "hamishmckenzie": ("32749", "hamish-mckenzie"),
+    # Exact Cricbuzz profile identities verified for the incomplete Brisbane/Adelaide squad histories.
+    "oliverpatterson": ("1431019", "oli-patterson"),
+    "callumvidler": ("53776", "callum-vidler"),
+    "lachlanbangs": ("23181", "lachlan-bangs"),
+    "mitchellperry": ("15760", "mitchell-perry"),
 }
 
 

@@ -27,6 +27,21 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertEqual(runner.GOOGLE_RESERVE_SECONDS, google_budget)
         self.assertGreaterEqual(google_budget, 600)
 
+    def test_workflow_step_timeouts_allow_the_full_collector_budget(self):
+        import re
+        workflows = [
+            runner.ROOT / ".github" / "workflows" / "build-report.yml",
+            runner.ROOT / ".github" / "workflows" / "research-only.yml",
+        ]
+        for workflow in workflows:
+            text = workflow.read_text(encoding="utf-8")
+            match = re.search(
+                r"Run independent section collectors[^\n]*\n(?:[^\n]*\n){0,3}\s+timeout-minutes:\s*(\d+)",
+                text,
+            )
+            self.assertIsNotNone(match, str(workflow))
+            self.assertGreaterEqual(int(match.group(1)) * 60, runner.TOTAL_BUDGET_SECONDS + 300)
+
     def test_cricket_australia_history_collector_has_a_full_squad_runtime_budget(self):
         entry = next(
             item for item in runner.PRIMARY_COLLECTORS
