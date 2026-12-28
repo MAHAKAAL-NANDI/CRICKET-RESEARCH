@@ -35,7 +35,7 @@ def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     for name in names:
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
-        if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
+        if len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} contains duplicate candidate squad names.")
         squad_names[name]=roster
     role_config=fixture.get("player_roles") or {}; role_maps={}
     for team in names:
