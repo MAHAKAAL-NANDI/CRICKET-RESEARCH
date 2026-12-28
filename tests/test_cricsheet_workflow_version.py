@@ -25,11 +25,10 @@ class CricsheetWorkflowVersionTests(unittest.TestCase):
             "Build workflow refresh gate must match the collector schema version.",
         )
 
-
-    def test_published_squad_history_refresh_is_not_blocked_on_official_xi(self):
+    def test_setup_two_published_squad_history_refresh_is_not_blocked_on_official_xi(self):
         collector = (ROOT / "scripts" / "fetch_cricsheet_histories.py").read_text(encoding="utf-8")
         workflow = (ROOT / ".github" / "workflows" / "build-report.yml").read_text(encoding="utf-8")
-        self.assertIn("Official XI pending; collecting histories for every published-squad member.", collector)
+        self.assertIn("Setup 2: official XI pending; collecting histories for every published-squad member.", collector)
         self.assertIn("squad_history_unchecked = any(", collector)
         self.assertIn("history_incomplete=any(not player_history_ready(p) for p in players)", workflow)
         self.assertNotIn("steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'", workflow)
