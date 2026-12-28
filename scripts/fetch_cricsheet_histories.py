@@ -296,6 +296,16 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     return output
 
 
+def is_ground_t20_match(info):
+    """Ground profile uses men's T20-family samples, independent of fixture gender."""
+    info = info or {}
+    gender = norm(info.get("gender") or "")
+    match_type = norm(info.get("match_type") or "")
+    return gender in {"male", "m"} and (
+        match_type in {"t20", "t20i", "it20"} or "t20" in match_type
+    )
+
+
 def parse_ground_match(payload, filename, archive_name, target_date, target_venue):
     """Build a sourced venue result from Cricsheet deliveries, never a guessed score."""
     info = payload.get("info") or {}
@@ -308,7 +318,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     venue_key=ground_norm(venue)
     if not target_venue_key or (target_venue_key not in venue_key and venue_key not in target_venue_key):
         return None
-    if not is_target_format(info):
+    if not is_ground_t20_match(info):
         return None
     teams = info.get("teams") or []
     if len(teams) != 2:
@@ -349,7 +359,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
         "result": result, "format": str(info.get("match_type") or "T20"),
         "competition": (info.get("event") or {}).get("name") or archive_name,
         "venue": venue, "source": BASE_URL + slug, "match_id": Path(filename).stem,
-        "gender": TARGET_GENDER,
+        "gender": "male",
     }
 
 
