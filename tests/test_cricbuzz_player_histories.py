@@ -52,6 +52,8 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         }
         self.assertTrue(expected.issubset(KNOWN_PROFILE_LINKS))
         self.assertEqual(KNOWN_PROFILE_LINKS["liamblackford"][0], "1462870")
+        self.assertEqual(KNOWN_PROFILE_LINKS["finnallen"][1], "finn-allen-c")
+        self.assertEqual(KNOWN_PROFILE_LINKS["jamieoverton"][1], "j-overton")
 
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
