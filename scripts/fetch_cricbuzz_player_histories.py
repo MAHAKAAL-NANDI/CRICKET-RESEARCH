@@ -298,7 +298,10 @@ def main():
     except ImportError:
         from xi_validation import validate_official_xi
     xi_verified, xi_reason = validate_official_xi(data)
-    if not xi_verified:
+    full_published_squads = os.getenv("FULL_PUBLISHED_SQUAD_HISTORY", "").casefold() == "true"
+    if full_published_squads:
+        print("Setup 2 full-squad mode: Cricbuzz will supplement every published-squad member even though official XIs are verified.")
+    elif not xi_verified:
         print("Cricbuzz player-history supplement will cover all published squad members before the toss: " + xi_reason)
     match = data.get("target_match") or {}
     if str(match.get("format") or "").upper() not in T20_FORMATS:
@@ -343,7 +346,7 @@ def main():
     missing_profiles = []
     for team in data.get("teams") or []:
         team_name = str(team.get("name") or "")
-        if xi_verified:
+        if xi_verified and not full_published_squads:
             canonical_xi = {profile_norm(n): str(n).strip() for n in xi_teams.get(team_name, [])}
         else:
             canonical_xi = {profile_norm(p.get("name")): str(p.get("name") or "").strip()
