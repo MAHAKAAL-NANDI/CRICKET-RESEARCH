@@ -291,6 +291,17 @@ def record_key(record):
     )
 
 
+def collection_player_names(team, xi_verified, xi_teams, full_published_squads=False):
+    """Return all published-squad names in Setup 2 mode, otherwise preserve XI scope."""
+    team_name = str(team.get("name") or "")
+    if xi_verified and not full_published_squads:
+        return {profile_norm(name): str(name).strip() for name in xi_teams.get(team_name, [])}
+    return {
+        profile_norm(player.get("name")): str(player.get("name") or "").strip()
+        for player in (team.get("players") or []) if player.get("name")
+    }
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     try:
@@ -346,11 +357,9 @@ def main():
     missing_profiles = []
     for team in data.get("teams") or []:
         team_name = str(team.get("name") or "")
-        if xi_verified and not full_published_squads:
-            canonical_xi = {profile_norm(n): str(n).strip() for n in xi_teams.get(team_name, [])}
-        else:
-            canonical_xi = {profile_norm(p.get("name")): str(p.get("name") or "").strip()
-                            for p in (team.get("players") or []) if p.get("name")}
+        canonical_xi = collection_player_names(
+            team, xi_verified, xi_teams, full_published_squads
+        )
         for player in team.get("players") or []:
             name = str(player.get("name") or "").strip()
             canonical_name = canonical_xi.get(profile_norm(name))
