@@ -71,7 +71,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertEqual(player["history_verified_records"], 0)
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
-        self.assertIn("no verified player-history records", reason)
+        self.assertIn("partial histories block report readiness", reason)
 
     def test_zero_records_never_become_complete(self):
         normalized, count = finalize_history_rows([])
