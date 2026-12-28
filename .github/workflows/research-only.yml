@@ -144,6 +144,8 @@ jobs:
         timeout-minutes: 45
         env:
           FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
         run: python scripts/run_section_collectors.py
       - name: Calculate venue sample metrics; continue to independent readiness gates if incomplete
         continue-on-error: true
