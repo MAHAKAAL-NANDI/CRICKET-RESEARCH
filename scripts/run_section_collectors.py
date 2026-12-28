@@ -19,6 +19,8 @@ def run_collectors():
     env=os.environ.copy()
     # Remove credentials for disallowed data providers from the child process.
     for key in list(env):
+        if key in {"GOOGLE_CSE_API_KEY","GOOGLE_CSE_CX"}:
+            continue
         if any(token in key.casefold() for token in ("api_key","api_token")):
             env.pop(key,None)
     print("RESEARCH POLICY: Google Search only. External result pages and all other providers are prohibited.",flush=True)
