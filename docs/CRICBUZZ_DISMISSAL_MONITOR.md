@@ -1,6 +1,6 @@
 # Archived: Cricbuzz dismissal monitor
 
-<badge>Disabled</badge>
+**DISABLED**
 
 This document is retained only as an implementation history. The Cricbuzz dismissal monitor is disabled and must not be enabled or used.
 
