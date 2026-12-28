@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - fix/google-it-independent-collectors-report-gaps
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -252,4 +253,5 @@ jobs:
     uses: ./.github/workflows/build-report.yml
     with:
       slot: ${{ matrix.slot }}
+      source_ref: ${{ github.ref_name }}
     secrets: inherit
