@@ -256,8 +256,9 @@ def _revalidate_existing_canonical(existing_rows, provenance_records, identity, 
 
 
 def _verified_primary_venue_rows(existing_rows, target):
-    """Keep independently sourced scorecards; Google discovery must never erase them."""
+    """Keep only independently verified individual scorecards as primary evidence."""
     from scripts.fetch_fenstats_venue import is_exact_ground_t20, innings_within_t20_limit
+    from scripts.scorecard_validation import canonicalize_url
 
     target_date = str(target.get("date") or "")
     target_venue = str(target.get("venue") or "")
@@ -266,15 +267,27 @@ def _verified_primary_venue_rows(existing_rows, target):
         if not isinstance(row, dict) or row.get("google_discovered") is True:
             continue
         date_text = str(row.get("date") or "")
-        source = str(row.get("source_url") or row.get("source") or "")
-        source_host = (urlsplit(source).hostname or "").casefold()
-        # ESPN full-scorecard rows discovered by Google must be revalidated
-        # against google_scorecard_records, not admitted as primary evidence.
-        if source_host == ESPN_ROOT or source_host.endswith("." + ESPN_ROOT):
+        source = str(row.get("source_url") or row.get("source") or "").strip()
+        source_host = (urlsplit(source).hostname or "").casefold().rstrip(".")
+        match_id = str(row.get("match_id") or "").strip()
+        # Exclude synthetic IDs and aggregate/venue-table rows regardless of
+        # whether an upstream collector accidentally labelled them verified.
+        if (source_host == ESPN_ROOT or source_host.endswith("." + ESPN_ROOT)
+                or source_host == "fenstats.in" or source_host.endswith(".fenstats.in")
+                or row.get("record_type") in {"aggregate_summary", "aggregate_venue_summary"}
+                or row.get("provenance") == "aggregate_summary_not_scorecard_reconciled"
+                or row.get("validation_status") != "verified"
+                or row.get("scorecard_verified") is not True
+                or not match_id
+                or match_id.casefold().startswith(("fenstats:", "cricbuzz-profile:", "aggregate:", "primecaptain:"))):
+            continue
+        try:
+            canonical_source = canonicalize_url(source)
+        except (TypeError, ValueError):
+            continue
+        if canonical_source != source:
             continue
         if (not date_text or not target_date or date_text >= target_date
-                or not source.startswith("https://")
-                or not row.get("match_id")
                 or not all(row.get(key) for key in ("teams", "score", "result", "venue", "format", "gender"))):
             continue
         if str(row.get("format") or "").upper() not in QUALIFYING_FORMATS:
@@ -287,32 +300,59 @@ def _verified_primary_venue_rows(existing_rows, target):
             continue
         if not innings_within_t20_limit(row.get("score")):
             continue
-        sides = re.split(r"\s+vs\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
-        scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
+        sides = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), maxsplit=1, flags=re.I)
+        scores = re.split(r"\\s+vs\\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
         if len(sides) != 2 or len(scores) != 2:
             continue
-        if not all(re.match(r"^\s*\d+", part) for part in scores):
+        if not all(re.match(r"^\\s*\\d+", part) for part in scores):
             continue
         retained.append(dict(row))
     return retained
 
-
 def _merge_venue_rows(*groups):
-    """Deduplicate verified scorecards across providers without requiring Google IDs."""
+    """Deduplicate by provider-scoped match ID and reject conflicting ID reuse."""
+    from scripts.fetch_fenstats_venue import normalize_team_name
+    from scripts.venue_names import canonical_ground
+
     merged = {}
     for row in (item for group in groups for item in (group or [])):
         if not isinstance(row, dict):
             continue
-        date_text = str(row.get("date") or row.get("match_date") or "")
-        sides = tuple(sorted(" ".join(part.casefold().split()) for part in
-                             re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)))
-        totals = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in
-                              re.split(r"\s+vs\s+", str(row.get("score") or ""), flags=re.I)
-                              if re.findall(r"^\s*(\d+)", part)))
-        if date_text and len(sides) == 2 and len(totals) == 2:
-            merged.setdefault((date_text, sides, totals), row)
-    return sorted(merged.values(), key=lambda row: str(row.get("date") or row.get("match_date") or ""), reverse=True)
-
+        match_id = str(row.get("match_id") or "").strip()
+        source_url = str(row.get("source_url") or row.get("source") or "").strip()
+        host = (urlsplit(source_url).hostname or "").casefold().rstrip(".")
+        if (not match_id or not host or match_id.casefold().startswith(
+                ("fenstats:", "cricbuzz-profile:", "aggregate:", "primecaptain:"))):
+            continue
+        key = (host, match_id)
+        sides = tuple(sorted(
+            normalize_team_name(part) for part in
+            re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)
+        ))
+        totals = tuple(sorted(
+            re.findall(r"^\\s*(\\d+)", part)[0] for part in
+            re.split(r"\\s+vs\\s+", str(row.get("score") or ""), flags=re.I)
+            if re.match(r"^\\s*\\d+", part)
+        ))
+        raw_date = str(row.get("date") or row.get("match_date") or "").strip()
+        try:
+            normalized_date = date.fromisoformat(raw_date[:10]).isoformat()
+        except ValueError:
+            normalized_date = raw_date
+        identity = (
+            normalized_date, sides, totals,
+            canonical_ground(row.get("venue") or row.get("venue_name")),
+            str(row.get("format") or row.get("match_format") or "").strip().upper(),
+            " ".join(str(row.get("result") or row.get("match_result") or "").casefold().split()),
+        )
+        if key in merged:
+            previous, previous_identity = merged[key]
+            if previous_identity != identity:
+                raise ValueError(f"Conflicting scorecard records for provider match ID {host}:{match_id}")
+            continue
+        merged[key] = (dict(row), identity)
+    rows = [value[0] for value in merged.values()]
+    return sorted(rows, key=lambda row: str(row.get("date") or row.get("match_date") or ""), reverse=True)
 
 def _atomic_write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)

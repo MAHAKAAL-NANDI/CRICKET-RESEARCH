@@ -113,8 +113,14 @@ def is_exact_ground_t20(item, venue, gender=None):
     if row_gender in ("mixed","unknown",""):
         row_gender=infer_gender(str(item.get("teams") or ""))
     source=str(item.get("source_url") or item.get("source") or "").casefold()
-    if "fenstats.in" in source and item.get("gender_evidence") != row_gender:
-        return False
+    if "fenstats.in" in source:
+        # FenStats venue tables are secondary evidence, not individual scorecards.
+        match_id=str(item.get("match_id") or "").casefold()
+        if (item.get("gender_evidence") != row_gender
+                or item.get("validation_status") != "verified"
+                or item.get("scorecard_verified") is not True
+                or match_id.startswith("fenstats:")):
+            return False
     return row_gender in {"male", "female"} and (gender is None or row_gender == gender)
 
 def innings_runs(item):
@@ -298,25 +304,29 @@ def main():
                 continue
             records.append({
                 "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
-                "venue":venue,"format":"T20","gender":page_gender,"gender_evidence":page_gender,
-                "competition":"T20 at "+venue,
-                "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams),
-                "validation_status":"verified","scorecard_verified":True,
-                "validation_method":"fenstats_exact_ground_mens_t20_scorecard_table"
+                "venue":venue,"format":"unverified","gender":page_gender,"gender_evidence":page_gender,
+                "source":url,"source_url":url,
+                "raw_row_key":"fenstats:"+date+":"+":".join(teams),
+                "provenance":"unverified_no_source_id",
+                "validation_status":"unverified","scorecard_verified":False,
+                "validation_method":"fenstats_secondary_venue_table_only"
             })
         if len(records)<10:
             raise RuntimeError("FenStats page yielded only "+str(len(records))+" completed pre-match T20 scorecards; ten are required.")
     except Exception as exc:
         request_error=exc
 
-    ordered=apply_filtered_rows(data,venue,records)
+    # Keep FenStats rows for secondary cross-checking only. They cannot enter
+    # the verified last-ten sample because they lack individual scorecard IDs.
+    data["fenstats_venue_secondary_rows"]=records
+    ordered=apply_filtered_rows(data,venue,[])
     if request_error is not None:
         save(data,"unavailable")
         print("FenStats request failed; existing rows were filtered and same-ground subset updated: "+str(request_error),file=sys.stderr)
         print("Filtered verified-format count="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
         sys.exit(1)
-    save(data,"success" if len(ordered)>=10 else "partial")
-    print("FenStats supplied "+str(len(records))+" completed scorecards; filtered target-gender exact-ground T20 sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
+    save(data,"secondary_only" if records else "partial")
+    print("FenStats retained "+str(len(records))+" unverified secondary venue rows; verified scorecard sample="+str(len(ordered))+"; same_ground_last_5 verified="+str(data["same_ground_last_5"]["verified"]))
 
 
 if __name__=="__main__":

@@ -364,6 +364,25 @@ class GoogleITBridgeTests(unittest.TestCase):
             self.assertEqual(second["scorecard_records"][0]["match_id"], "98765")
 
 
+    def test_primary_venue_merge_preserves_distinct_provider_match_ids(self):
+        first = {"match_id": "101", "source_url": "https://scores.example/match/101",
+                 "date": "2026-01-01", "teams": "Team A vs Team B",
+                 "score": "150/5 vs 140/8", "venue": "Ground",
+                 "format": "T20", "result": "Team A won by 10 runs"}
+        second = {**first, "match_id": "102"}
+        merged = bridge._merge_venue_rows([first, second])
+        self.assertEqual({row["match_id"] for row in merged}, {"101", "102"})
+
+    def test_primary_venue_merge_rejects_conflicting_same_provider_id(self):
+        first = {"match_id": "101", "source_url": "https://scores.example/match/101",
+                 "date": "2026-01-01", "teams": "Team A vs Team B",
+                 "score": "150/5 vs 140/8", "venue": "Ground",
+                 "format": "T20", "result": "Team A won by 10 runs"}
+        conflicting = {**first, "score": "151/5 vs 140/8"}
+        with self.assertRaisesRegex(ValueError, "Conflicting scorecard records"):
+            bridge._merge_venue_rows([first, conflicting])
+
+
 if __name__ == "__main__":
     unittest.main()
 

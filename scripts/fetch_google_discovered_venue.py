@@ -293,10 +293,12 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
             "score": score1 + " vs " + score2, "result": result,
             "format": match_format, "gender": "male", "competition": "Men's Twenty20 Internationals",
             "venue": venue, "source": results_url, "source_url": totals_url,
-            "match_id": ("cricinfo" if "cricinfo.com" in results_url else "primecaptain") + ":" + date + ":" + team1 + ":" + team2,
+            "raw_row_key": ("cricinfo" if "cricinfo.com" in results_url else "primecaptain") + ":" + date + ":" + team1 + ":" + team2,
             "record_type": "aggregate_venue_summary",
+            "provenance": "aggregate_summary_not_scorecard_reconciled",
             "source_tier": "venue_aggregate_only",
             "validation_status": "aggregate_summary_not_scorecard_reconciled",
+            "scorecard_verified": False,
             "fetched_at": datetime.now(timezone.utc).isoformat(),
         })
     return output
