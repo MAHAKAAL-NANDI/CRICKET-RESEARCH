@@ -8,6 +8,7 @@ from scripts import run_section_collectors as runner
 class IndependentSectionCollectorTests(unittest.TestCase):
     def test_google_gap_fill_precedes_optional_statsguru_fallback(self):
         self.assertTrue(runner.PRIMARY_COLLECTORS)
+        self.assertEqual(runner.GOOGLE_GAP_FILL[0][1], "fetch_google_player_histories.py")
         self.assertEqual(runner.GOOGLE_GAP_FILL[-1][1], "google_it_bridge.py")
         self.assertTrue(all(item not in runner.PRIMARY_COLLECTORS for item in runner.GOOGLE_GAP_FILL))
         statsguru = [item for item in runner.OPTIONAL_FALLBACK_COLLECTORS
@@ -40,6 +41,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertIn("fetch_fenstats_venue.py", scripts)
         self.assertIn("fetch_cricsheet_histories.py", scripts)
         self.assertIn("fetch_cricbuzz_player_histories.py", scripts)
+        self.assertNotIn("fetch_espncricinfo_statsguru_direct.py", scripts)
 
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.run")
@@ -67,6 +69,8 @@ class IndependentSectionCollectorTests(unittest.TestCase):
                          [item[1] for item in runner.GOOGLE_GAP_FILL])
         self.assertEqual(called[-optional_count:],
                          [item[1] for item in runner.OPTIONAL_FALLBACK_COLLECTORS])
+        self.assertLess(called.index("fetch_google_player_histories.py"),
+                        called.index("fetch_espncricinfo_statsguru_direct.py"))
         self.assertLess(called.index("google_it_bridge.py"),
                         called.index("fetch_espncricinfo_statsguru_direct.py"))
 
