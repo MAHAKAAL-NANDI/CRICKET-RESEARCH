@@ -51,7 +51,7 @@ def fixture():
 
 
 class RendererPathTests(unittest.TestCase):
-    def render(self, use_hub=False):
+    def render(self):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
         shutil.copytree(ROOT / "scripts", tmp / "scripts")
@@ -77,7 +77,7 @@ class RendererPathTests(unittest.TestCase):
         return "\n".join(texts)
 
     def check(self, section, included, excluded):
-        output = self.drawn(self.render(False), section)
+        output = self.drawn(self.render(), section)
         for item in included:
             with self.subTest(shown=item["score"]):
                 self.assertIn(item["score"].split(" vs ")[0], output)
@@ -95,12 +95,12 @@ class RendererPathTests(unittest.TestCase):
         self.check("ground", GOOD, list(NEVER.values()) + [OTHER_GROUND])
 
     def test_form(self):
-        output = self.drawn(self.render(False), "form")
+        output = self.drawn(self.render(), "form")
         self.assertIn("401/1", output)
         self.assertNotIn("402/1", output)
 
     def test_venue_metrics_exclude_abandoned_second_innings(self):
-        namespace = self.render(False)
+        namespace = self.render()
         data = namespace["DATA"]
         records = []
         for i in range(9):
@@ -135,7 +135,7 @@ class RendererPathTests(unittest.TestCase):
         self.assertIn("L. DEFENCE: 100", output)
 
     def test_pre_xi_squad_table_shows_full_bat_ball_history_columns(self):
-        namespace = self.render(False)
+        namespace = self.render()
         texts = []
         real = ImageDraw.ImageDraw.text
 
