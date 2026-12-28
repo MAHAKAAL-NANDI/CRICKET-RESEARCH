@@ -10,6 +10,8 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertTrue(runner.PRIMARY_COLLECTORS)
         self.assertEqual(runner.GOOGLE_GAP_FILL[0][1], "fetch_google_player_histories.py")
         self.assertEqual(runner.GOOGLE_GAP_FILL[-1][1], "google_it_bridge.py")
+        self.assertNotIn("fetch_google_discovered_venue.py",
+                         [item[1] for item in runner.GOOGLE_GAP_FILL])
         self.assertTrue(all(item not in runner.PRIMARY_COLLECTORS for item in runner.GOOGLE_GAP_FILL))
         statsguru = [item for item in runner.OPTIONAL_FALLBACK_COLLECTORS
                      if item[1] == "fetch_espncricinfo_statsguru_direct.py"]
