@@ -91,14 +91,24 @@ def main():
     data["target_match"]=target
     plan=query_plan(data)
     evidence=[]; failures={}
-    # Repeat independently per section for up to three rounds. Google is the
-    # only network destination; result pages are never fetched.
-    for round_no in range(1,4):
+    seen=set()
+    max_rounds=max(1,min(int(os.environ.get("GOOGLE_SEARCH_MAX_ROUNDS","10")),20))
+    rounds_completed=0
+    # Repeat every section independently until Google returns no new snippets,
+    # with a hard safety cap for the hosted workflow.
+    for round_no in range(1,max_rounds+1):
+        rounds_completed=round_no
+        new_this_round=0
         for section,queries in plan.items():
             for query in queries:
                 try:
                     rows=google_search(query)
                     for row in rows:
+                        key=(section,query,row["title"],row["snippet"])
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        new_this_round+=1
                         evidence.append({"section":section,"round":round_no,"query":query,
                           "title":row["title"],"snippet":row["snippet"],
                           "result_url":row["url"],"search_engine":"Google Search",
@@ -107,22 +117,44 @@ def main():
                 except Exception as exc:
                     failures.setdefault(section,[]).append(str(exc)[:240])
                 time.sleep(0.4)
-    unique={}
-    for row in evidence:
-        key=(row["section"],row["query"],row["title"],row["snippet"])
-        unique[key]=row
+        if new_this_round==0:
+            break
+    # Google snippets are discovery evidence, not structured scorecards. They
+    # never become innings, player figures or venue metrics by inference.
+    google_url_prefix="https://www.google.com/search"
+    def google_sourced(row):
+        source=str(row.get("source_url") or row.get("source") or "")
+        return source.startswith(google_url_prefix)
+    teams=data.get("teams",[])[:2]
+    ground=data.get("ground_stats") or {}
+    required_data={
+      "fixture":bool(data.get("target_match")),
+      "h2h_last_5":len([r for r in data.get("h2h_last_5",[]) if google_sourced(r)])>=5,
+      "venue_last_10":len([r for r in data.get("venue_last_10_matches",[]) if google_sourced(r)])>=10,
+      "ground_stats":all(ground.get(k) is not None for k in
+        ("average_first_innings","average_second_innings","highest_innings","lowest_completed_innings","highest_successful_chase","lowest_successful_defence")),
+      "team_last_5":all(len([r for r in ((data.get("team_last_5") or {}).get(t.get("name")) or []) if google_sourced(r)])>=5 for t in teams),
+      "same_ground_last_5":all(len([r for r in (((data.get("same_ground_last_5") or {}).get("by_team") or {}).get(t.get("name")) or []) if google_sourced(r)])>=5 for t in teams),
+      "player_histories":all(len([r for r in (p.get("recent_matches") or []) if google_sourced(r)])>=10 for t in teams for p in t.get("players",[])),
+    }
+    incomplete=[key for key,value in required_data.items() if not value]
+    unique={(row["section"],row["query"],row["title"],row["snippet"]):row for row in evidence}
     data["google_search_only"]={
       "policy":"google_search_only_no_external_page_fetch_no_apis",
       "search_engine":"Google Search",
-      "rounds":3,
+      "rounds":rounds_completed,
+      "max_rounds":max_rounds,
       "queries_by_section":plan,
       "evidence":list(unique.values()),
       "failures":failures,
+      "required_sections_complete":not incomplete,
+      "incomplete_sections":incomplete,
       "checked_at":datetime.now(timezone.utc).isoformat(),
-      "note":"Google snippets are discovery evidence only; no third-party page was opened. Sections remain unverified unless strict validators can prove every required field."
+      "note":"Google snippets are discovery evidence only. No third-party result URL was opened. A section is complete only when structured records independently exist with Google Search provenance; snippets alone never become scorecards or player statistics."
     }
     RESEARCH.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print("Google Search-only research complete: "+str(len(plan))+" independent sections, "+str(len(unique))+" unique Google result snippets.")
+    print("Google Search-only research complete: "+str(len(plan))+" independent sections, "+str(len(unique))+" unique snippets across "+str(rounds_completed)+" rounds.")
+    print("Structured report completeness: "+("complete" if not incomplete else "NOT COMPLETE: "+", ".join(incomplete)))
     print("No external result URL was opened; no third-party API or data provider was contacted.")
     return 0
 
