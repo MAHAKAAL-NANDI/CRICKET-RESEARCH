@@ -47,6 +47,8 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', build)
         self.assertIn("--mark --full-published-squads", research)
         self.assertIn("--mark --full-published-squads", build)
+        self.assertIn("--preserve-published-squads", research)
+        self.assertIn("--preserve-published-squads", build)
         self.assertNotIn("Apply verified XI and remove non-playing squad members", build)
 
     def test_watch_activation_is_one_hour_before_kickoff(self):
