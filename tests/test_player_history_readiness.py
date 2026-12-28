@@ -52,7 +52,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         runner=(root/"scripts"/"run_section_collectors.py").read_text(encoding="utf-8")
         collector=(root/"scripts"/"google_search_only.py").read_text(encoding="utf-8")
         self.assertIn("google_search_only.py",runner)
-        self.assertIn('q["player:"+name]',collector)
+        self.assertIn('q["player:"+team+":"+name]',collector)
         self.assertNotIn("fetch_cricbuzz_player_histories.py",runner)
         self.assertNotIn("fetch_opencricket_profiles.py",runner)
 
