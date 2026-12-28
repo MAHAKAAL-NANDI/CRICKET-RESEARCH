@@ -34,14 +34,10 @@ def shared_rows(record_type="match", sections=None, player=None):
             for team_name, rows in (DATA.get("team_last_5") or {}).items()
             for row in (rows or []) if isinstance(row, dict)
         ]
+    # Match panels use their own directly stored section arrays below. Do not
+    # cross-pool unrelated panels here, which can introduce duplicates.
     if record_type == "match":
-        rows = []
-        rows.extend(DATA.get("h2h_last_5") or [])
-        rows.extend(DATA.get("venue_last_10_matches") or [])
-        same = DATA.get("same_ground_last_5") or {}
-        rows.extend(same.get("matches") or [])
-        rows.extend(row for group in (same.get("by_team") or {}).values() for row in (group or []))
-        return [row for row in rows if isinstance(row, dict)]
+        return []
     return []
 
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]
