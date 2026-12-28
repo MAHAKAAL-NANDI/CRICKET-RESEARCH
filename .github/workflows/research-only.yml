@@ -137,6 +137,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Stage this match slot
         run: python scripts/match_slot.py stage
+      - name: Load manual fixture and quarantine unverified roster data
+        run: python scripts/load_fixture_json.py
       - name: Run Google Search-only section research
         # Google Search is the sole research route; external result pages are never opened.
         timeout-minutes: 45
