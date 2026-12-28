@@ -284,31 +284,33 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
         text=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         return next(block for block in text.split("\n      - name: ") if "scripts/"+script in block)
 
-    def test_verified_xi_is_applied_after_scorecard_poll(self):
-        workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
-        poll=workflow.index("name: Poll Cricbuzz live scorecard for confirmed playing XI")
-        apply_xi=workflow.index("name: Apply verified XI and remove non-playing squad members")
-        refresh=workflow.index("name: Check whether full research refresh is due")
-        self.assertLess(poll, apply_xi)
-        self.assertLess(apply_xi, refresh)
+    def test_official_xi_watcher_uses_google_search_before_final_report_dispatch(self):
+        workflow=(ROOT/".github/workflows/official-xi-watcher.yml").read_text(encoding="utf-8")
+        self.assertIn("python scripts/poll_official_xi.py --timeout-seconds 0", workflow)
+        self.assertIn("Verify official XI using Google Search only", workflow)
+        self.assertIn("steps.verify.outputs.confirmed == 'true'", workflow)
+        self.assertNotIn("Cricbuzz", workflow)
+        self.assertNotIn("Sportmonks", workflow)
 
-    def test_player_history_supplements_run_for_published_squad_before_verified_xi(self):
+    def test_google_search_research_runs_for_all_published_squad_members_before_xi(self):
         workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
-        self.assertIn("Run independent section collectors", workflow)
+        self.assertIn("Run Google Search-only research", workflow)
         self.assertIn("if: steps.refresh.outputs.refresh == 'true'", workflow)
         runner=(ROOT/"scripts/run_section_collectors.py").read_text(encoding="utf-8")
-        for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
-                       "fetch_espncricinfo_statsguru_direct.py","fetch_opencricket_profiles.py",
-                       "fetch_cricket_australia_histories.py","fetch_pcb_top_end_histories.py",
-                       "fetch_pavilion_t20_max_histories.py","fetch_bigballsdata_histories.py"):
-            self.assertIn(script, runner)
-        self.assertNotIn("fetch_tigzig_odi_histories.py", runner)
+        self.assertIn("google_search_only.py", runner)
+        google=(ROOT/"scripts/google_search_only.py").read_text(encoding="utf-8")
+        self.assertIn('for player in side.get("players",[]):', google)
+        for provider in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
+                         "fetch_opencricket_profiles.py","fetch_cricket_australia_histories.py",
+                         "fetch_bigballsdata_histories.py"):
+            self.assertNotIn(provider, runner)
 
-    def test_force_refresh_flags_are_translated_by_independent_runner(self):
+    def test_force_refresh_is_passed_to_google_search_runner_without_provider_flags(self):
         runner=(ROOT/"scripts/run_section_collectors.py").read_text(encoding="utf-8")
-        self.assertIn('env.get("FORCE_REFRESH", "").casefold() == "true"', runner)
-        self.assertIn('env["FORCE_HISTORY_REFRESH"] = "1"', runner)
-        self.assertIn('env["FORCE_HISTORY_REFRESH"] = "true"', runner)
+        self.assertIn("env=os.environ.copy()", runner)
+        self.assertIn("subprocess.run([sys.executable,str(GOOGLE_COLLECTOR)]", runner)
+        self.assertNotIn("FORCE_HISTORY_REFRESH", runner)
+        self.assertNotIn("OPENCRICKET", runner)
 
 
 class CricsheetSameGroundTests(unittest.TestCase):
