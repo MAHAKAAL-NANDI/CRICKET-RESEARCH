@@ -257,18 +257,16 @@ jobs:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
-      - name: Collect from the central provider adapter registry
+      - name: Run independent section collectors
         if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 16
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
-        run: python scripts/run_source_adapters.py
+        run: python scripts/run_section_collectors.py
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
-      - name: Build central shared cricket source hub
-        run: python scripts/source_hub.py
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |
@@ -770,11 +768,11 @@ jobs:
           exit 1
 
       - name: Persist refreshed research data
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        if: github.ref == 'refs/heads/main'
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
           PERSIST_BRANCH: ${{ github.ref_name }}
         run: python scripts/persist_research_data.py
       - name: Restore active match slot after persistence
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        if: github.ref == 'refs/heads/main'
         run: python3 scripts/match_slot.py stage

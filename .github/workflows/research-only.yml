@@ -5,7 +5,7 @@ on:
   push:
     branches:
       - main
-      - feat/central-source-hub
+      - fix/google-it-independent-collectors-report-gaps
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -18,7 +18,6 @@ on:
       - scripts/poll_official_xi.py
       - tests/test_cricket_australia_xi.py
       - tests/test_research_dedup.py
-      - tests/test_source_hub.py
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
@@ -26,9 +25,10 @@ on:
       - scripts/render_template_image.py
       - scripts/fixture_time.py
       - tests/test_renderer_paths.py
+      - tests/test_engie_stadium_alias.py
       - tests/test_fixture_time.py
-      - scripts/source_hub.py
-      - scripts/run_source_adapters.py
+      - scripts/run_section_collectors.py
+      - scripts/research_record_utils.py
       - scripts/google_it_bridge.py
       - scripts/scorecard_validation.py
       - scripts/venue_scorecard_collector.py
@@ -39,7 +39,12 @@ on:
       - scripts/fetch_cricket_australia_histories.py
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
+      - scripts/fetch_google_player_histories.py
+      - tests/test_google_player_histories.py
+      - tests/test_independent_section_collectors.py
       - tests/test_cricket_australia_player_id_variants.py
+      - scripts/fetch_cricbuzz_player_histories.py
+      - tests/test_cricbuzz_player_histories.py
       - scripts/fetch_opencricket_profiles.py
       - tests/test_player_name_aliases.py
       - scripts/player_name_aliases.py
@@ -127,15 +132,14 @@ jobs:
           if ! python scripts/fetch_match_squads.py; then
             echo "::warning::Published squad collector failed; keeping the fixture squads."
           fi
-      - name: Check official playing XI once during this research run
+      - name: Attempt official-XI discovery (step success does not mean XI verified)
         # The dedicated scheduled watcher owns the five-minute cadence. This
         # research workflow may make one exact-fixture check, never a retry loop.
         id: xi_poll
         continue-on-error: true
         run: python scripts/poll_official_xi.py --timeout-seconds 0
-      - name: Run independent collectors through the Central Sources Hub
-        # Primary and alternative sources run first; Google discovery is ordered last
-        # and only fills gaps left by the other providers.
+      - name: Run independent section collectors; Google fills remaining gaps last
+        # Each collector owns source access, fallback, validation and direct evidence writes.
         timeout-minutes: 45
         env:
           FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
@@ -143,13 +147,13 @@ jobs:
           OPENCRICKET_MAX_PLAYERS: "5"
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
-        run: python scripts/run_source_adapters.py
-      - name: Calculate and require venue sample metrics before report validation
+        run: python scripts/run_section_collectors.py
+      - name: Calculate venue sample metrics; continue to independent readiness gates if incomplete
+        continue-on-error: true
         run: python scripts/calculate_venue_sample_stats.py
-      - name: Normalize T20 player history requirements and source hub
-        run: |
-          python scripts/enforce_t20_histories.py --mark
-          python scripts/source_hub.py
+      - name: Normalize T20 player history requirements
+        continue-on-error: true
+        run: python scripts/enforce_t20_histories.py --mark
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
@@ -192,7 +196,6 @@ jobs:
           python scripts/fetch_pavilion_t20_max_histories.py || echo "::warning::Pavilion T20 Max player-history refresh failed."
           python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
           python scripts/enforce_t20_histories.py --mark
-          python scripts/source_hub.py
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |
@@ -230,7 +233,6 @@ jobs:
           path: |
             data/fixture.json
             data/research.json
-            output/source_hub.json
             output/venue_last10_stats.json
             output/cricket_match_analysis.png
             output/cricket_research_report.xlsx
@@ -245,13 +247,16 @@ jobs:
         if: always()
         run: |
           echo "## Research-only run, match slot ${{ matrix.slot }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Telegram delivery: chained workflow sends only after full official-XI readiness" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Official XI status: ${{ steps.xi_gate.outputs.confirmed == 'true' && 'verified' || 'pending until the official announcement' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Published-squad report readiness (independent of toss/XI): ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Final-XI report readiness (requires both verified XIs): ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Telegram delivery: blocked until final-XI verification and every report gate pass" >> "$GITHUB_STEP_SUMMARY"
           echo "- PR merge or publishing: not performed" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Final XI validation: ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Squad preview validation: ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
   deliver:
     needs: research
-    if: needs.research.result == 'success'
+    # A draft-PR research run may validate and upload artifacts, but must never
+    # deliver a Telegram alert. Production delivery is main-only.
+    if: needs.research.result == 'success' && github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:
@@ -259,4 +264,5 @@ jobs:
     uses: ./.github/workflows/build-report.yml
     with:
       slot: ${{ matrix.slot }}
+      source_ref: ${{ github.ref_name }}
     secrets: inherit

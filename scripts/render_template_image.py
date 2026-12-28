@@ -11,16 +11,39 @@ except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
 from fixture_time import parse_fixture_kickoff
-from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
+from research_record_utils import is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"data/research.json").read_text(encoding="utf-8"))
-HUB_PATH=ROOT/"output"/"source_hub.json"
-HUB=json.loads(HUB_PATH.read_text(encoding="utf-8")) if HUB_PATH.is_file() else None
 def shared_rows(record_type="match", sections=None, player=None):
-    # Alert rendering consumes only canonical records already checked by the
-    # strict readiness validator. Unvalidated source-hub rows must not replace
-    # the exact records whose completeness authorized Telegram delivery.
+    """Read report evidence directly from the shared research document."""
+    if record_type == "player_profile" and player:
+        for team in DATA.get("teams") or []:
+            for person in team.get("players") or []:
+                if norm(person.get("name")) == norm(player):
+                    profile = person.get("opencricket_profile") or {}
+                    if not isinstance(profile, dict) or not profile:
+                        return []
+                    return [{
+                        "opencricket_career": profile.get("career") or profile.get("opencricket_career") or {},
+                        "opencricket_matches": profile.get("matches") or profile.get("opencricket_matches") or [],
+                        "opencricket_source": profile.get("source_url") or profile.get("source") or "",
+                    }]
+    if record_type == "player_appearance" and player:
+        for team in DATA.get("teams") or []:
+            for person in team.get("players") or []:
+                if norm(person.get("name")) == norm(player):
+                    return list(person.get("recent_matches") or [])
+    if record_type == "team_form":
+        return [
+            dict(row, team=row.get("team") or team_name)
+            for team_name, rows in (DATA.get("team_last_5") or {}).items()
+            for row in (rows or []) if isinstance(row, dict)
+        ]
+    # Match panels use their own directly stored section arrays below. Do not
+    # cross-pool unrelated panels here, which can introduce duplicates.
+    if record_type == "match":
+        return []
     return []
 
 MATCH=DATA["target_match"]; TEAMS=DATA["teams"][:2]

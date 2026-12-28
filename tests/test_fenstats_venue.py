@@ -47,6 +47,32 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/junction-oval-melbourne",
         )
 
+    def test_ninja_stadium_resolves_to_bellerive_oval_fenstats_slug(self):
+        self.assertEqual(MODULE.canonical_ground("Ninja Stadium (Bellerive Oval), Hobart, Australia"), "bellerive oval")
+        self.assertEqual(
+            MODULE.venue_url("Ninja Stadium (Bellerive Oval), Hobart, Australia"),
+            "https://fenstats.in/venue/bellerive-oval-hobart",
+        )
+
+    def test_current_recent_matches_panel_is_used_when_last20_label_is_absent(self):
+        panel = """
+        <section data-sec="matches">
+          <h2>Recent Matches at Bellerive Oval, Hobart</h2>
+          <table><tr><td data-l="Date">17 Dec 2026</td></tr></table>
+        </section>
+        """
+        self.assertEqual(MODULE.select_matches_panel([panel]), panel)
+
+    def test_gabba_uses_fenstats_brisbane_ground_slug(self):
+        self.assertEqual(
+            MODULE.venue_url("The Gabba, Brisbane, Australia"),
+            "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+        )
+        self.assertEqual(
+            MODULE.venue_url("Brisbane Cricket Ground, Woolloongabba, Brisbane"),
+            "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+        )
+
     def test_fenstats_rows_need_explicit_page_gender_evidence(self):
         row = {
             "format": "T20", "venue": "Sydney Cricket Ground",

@@ -24,6 +24,17 @@ class BigBallsDataHistoryTests(unittest.TestCase):
             "venue": "Sydney Cricket Ground",
         }
 
+    def test_resolves_multi_initial_scorecard_name_when_squad_match_is_unique(self):
+        player = {"name": "Nathan Ellis"}
+        players = MODULE.build_players_by_name([player])
+        self.assertIs(MODULE.resolve_player_name("N.T. Ellis", players), player)
+
+    def test_rejects_ambiguous_multi_initial_scorecard_name(self):
+        first = {"name": "Nathan Ellis"}
+        second = {"name": "Nicholas Ellis"}
+        players = MODULE.build_players_by_name([first, second])
+        self.assertIsNone(MODULE.resolve_player_name("N.T. Ellis", players))
+
     def test_reads_documented_kickoff_utc_date(self):
         self.assertEqual(MODULE.match_date(self.match), "2026-01-10")
 

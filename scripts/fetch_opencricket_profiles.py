@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 BASE = "https://opencricketapi.com/v1"
 SOURCE = "OpenCricket API"
-MAX_PLAYERS = max(1, min(int(os.getenv("OPENCRICKET_MAX_PLAYERS", "5")), 22))
+MAX_PLAYERS = max(1, min(int(os.getenv("OPENCRICKET_MAX_PLAYERS", "5")), 5))
 
 
 def norm(value):

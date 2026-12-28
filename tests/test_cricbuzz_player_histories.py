@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkParser
+from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkParser, merge_t20_records
 from fetch_espn_player_histories import rows_from_html, to_record
 
 
@@ -43,6 +43,17 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(w["bowling"]["wickets"], 1)
         self.assertEqual(w["bowling"]["runs"], 45)
         self.assertEqual(w["bowling"]["overs"], "4")
+
+    def test_verified_current_bbl_squad_profile_registry_covers_history_gaps(self):
+        from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
+        expected = {
+            "timward", "finnallen", "austinanlezark", "liamblackford",
+            "jamieoverton", "marcusbean", "blakemacdonald", "hamishmckenzie",
+        }
+        self.assertTrue(expected.issubset(KNOWN_PROFILE_LINKS))
+        self.assertEqual(KNOWN_PROFILE_LINKS["liamblackford"][0], "1462870")
+        self.assertEqual(KNOWN_PROFILE_LINKS["finnallen"][1], "finn-allen-c")
+        self.assertEqual(KNOWN_PROFILE_LINKS["jamieoverton"][1], "j-overton")
 
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
@@ -87,6 +98,26 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["source"], row["scorecard_url"])
         row["date"] = "27-Dec-2026"
         self.assertIsNone(to_record(row, "2026-12-26", "Bryce Jackson", "1337529"))
+
+    def test_history_merge_selects_ten_t20_family_rows_before_cross_format_cap(self):
+        rows = []
+        for i in range(1, 13):
+            rows.append({"date": f"2026-{i:02d}-01", "opponent": f"OP{i}", "format": "T20",
+                         "venue": "Ground", "source": "https://example.com/card",
+                         "match_id": f"t20-{i}", "batting": {"runs": 1},
+                         "bowling": {"wickets": 0}})
+        rows.extend([
+            {"date": "2026-12-20", "opponent": "ODI", "format": "ODI", "venue": "Ground",
+             "source": "https://example.com/odi", "match_id": "odi-1",
+             "batting": {"runs": 2}, "bowling": {"wickets": 0}},
+            {"date": "2026-12-19", "opponent": "Test", "format": "TEST", "venue": "Ground",
+             "source": "https://example.com/test", "match_id": "test-1",
+             "batting": {"runs": 3}, "bowling": {"wickets": 0}},
+        ])
+        selected = merge_t20_records(rows, [])
+        self.assertEqual(len(selected), 10)
+        self.assertTrue(all(row["format"] in {"T20", "T20I", "IT20"} for row in selected))
+        self.assertEqual(selected[0]["date"], "2026-12-01")
 
     def test_record_key_is_stable(self):
         a = {"date": "2026-11-01", "opponent": "NZ", "format": "T20I", "venue": "Hamilton"}

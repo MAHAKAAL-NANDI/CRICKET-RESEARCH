@@ -20,7 +20,20 @@ UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
 HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
-KNOWN_PROFILE_LINKS = {"rileykingsell": ("1431003", "riley-kingsell"), "brycejackson": ("55587", "bryce-jackson")}
+KNOWN_PROFILE_LINKS = {
+    "rileykingsell": ("1431003", "riley-kingsell"),
+    "brycejackson": ("55587", "bryce-jackson"),
+    # Exact Cricbuzz profile identities independently matched to the current
+    # Hobart Hurricanes / Melbourne Stars published squads.
+    "timward": ("17937", "tim-ward"),
+    "finnallen": ("11172", "finn-allen-c"),
+    "austinanlezark": ("1449041", "austin-anlezark"),
+    "liamblackford": ("1462870", "liam-blackford-wk"),
+    "jamieoverton": ("8512", "j-overton"),
+    "marcusbean": ("1449141", "marcus-bean"),
+    "blakemacdonald": ("13548", "blake-macdonald"),
+    "hamishmckenzie": ("32749", "hamish-mckenzie"),
+}
 
 
 def norm(value):
@@ -252,6 +265,18 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows):
     return records
 
 
+def merge_t20_records(fresh, existing):
+    """Keep the latest ten verified T20-family appearances, not mixed-format rows."""
+    merged = {}
+    for record in list(fresh or []) + list(existing or []):
+        if str(record.get("format") or "").upper() not in T20_FORMATS:
+            continue
+        key = record_key(record)
+        if key not in merged or record in (existing or []):
+            merged[key] = record
+    return sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
+
+
 def record_key(record):
     return (
         str(record.get("date") or ""),
@@ -333,12 +358,7 @@ def main():
             except Exception as exc:
                 print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
                 continue
-            merged = {}
-            for record in fresh + existing:
-                key = record_key(record)
-                if key not in merged or record in existing:
-                    merged[key] = record
-            ordered = sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
+            ordered = merge_t20_records(fresh, existing)
             player["recent_matches"] = ordered
             checked = datetime.now(timezone.utc).isoformat()
             player["history_checked_at"] = checked
@@ -351,8 +371,8 @@ def main():
             )
             player["history_required_records"] = 10
             player["history_coverage_note"] = (
-                f"{len(ordered)} verified cross-format scorecards found; no records were padded."
-                if len(ordered) < 10 else "Latest ten verified cross-format scorecards."
+                f"{len(ordered)} verified T20-family scorecards found; no records were padded."
+                if len(ordered) < 10 else "Latest ten verified T20-family scorecards."
             )
             changed += 1
             print(f"{name}: {len(ordered)} Cricbuzz/combined T20 records.")

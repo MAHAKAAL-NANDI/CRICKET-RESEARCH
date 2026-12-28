@@ -10,7 +10,7 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.worksheet.page import PageMargins
-from source_hub import query_hub, is_completed_match_before_target, is_completed_team_form_before_target
+from research_record_utils import is_completed_match_before_target, is_completed_team_form_before_target
 try:
     from venue_names import canonical_ground
 except ModuleNotFoundError:
@@ -81,7 +81,7 @@ def unique_recent_matches(records):
 
 
 def merge_player_history_rows(shared_records, retained_records):
-    """Merge the hub index with verified player-row history before rendering."""
+    """Merge independently collected player rows before rendering."""
     return unique_recent_matches(list(shared_records or []) + list(retained_records or []))
 
 
@@ -125,20 +125,54 @@ def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    hub_path = ROOT / "output" / "source_hub.json"
-    hub = json.loads(hub_path.read_text(encoding="utf-8")) if hub_path.is_file() else None
-
+    # Each collector writes validated records directly into this shared research
+    # document. Each report panel reads its own section evidence directly.
     def shared_rows(section=None, record_type="match", player=None):
-        if not hub:
-            return []
-        filters = {"record_types": [record_type]}
-        # Section labels are provenance, not source ownership. Callers apply
-        # their own eligibility rules after retrieving the shared record pool.
-        if section:
-            filters["sections"] = [section]
-        if player:
-            filters["player"] = player
-        return [item.get("data", {}) for item in query_hub(hub, **filters)]
+        rows = []
+        if record_type == "player_appearance":
+            for team in data.get("teams") or []:
+                for person in team.get("players") or []:
+                    person_name = str(person.get("name") or "")
+                    if player and normalize_player_name(person_name) != normalize_player_name(player):
+                        continue
+                    for match_row in person.get("recent_matches") or []:
+                        if not isinstance(match_row, dict):
+                            continue
+                        enriched = dict(match_row)
+                        enriched.setdefault("player", person_name)
+                        enriched.setdefault("team", team.get("name"))
+                        rows.append(enriched)
+        elif record_type == "team_form":
+            for team_name, team_rows in (data.get("team_last_5") or {}).items():
+                for item in team_rows or []:
+                    if isinstance(item, dict):
+                        enriched = dict(item)
+                        enriched.setdefault("team", team_name)
+                        rows.append(enriched)
+        elif record_type == "match":
+            rows.extend(item for item in (data.get("h2h_last_5") or []) if isinstance(item, dict))
+            rows.extend(item for item in (data.get("venue_last_10_matches") or []) if isinstance(item, dict))
+            same = data.get("same_ground_last_5") or {}
+            rows.extend(item for item in (same.get("matches") or []) if isinstance(item, dict))
+            for team_rows in (same.get("by_team") or {}).values():
+                rows.extend(item for item in team_rows or [] if isinstance(item, dict))
+            for item in data.get("official_league_records") or []:
+                if isinstance(item, dict) and str(item.get("record_type") or "match") == "match":
+                    rows.append(item)
+            for team_name, team_rows in (data.get("team_last_5") or {}).items():
+                for item in team_rows or []:
+                    if not isinstance(item, dict):
+                        continue
+                    enriched = dict(item)
+                    opponent = str(enriched.get("opponent") or "").strip()
+                    own_score = str(enriched.get("score") or "").strip()
+                    opp_score = str(enriched.get("opponent_score") or "").strip()
+                    if opponent and own_score and opp_score:
+                        enriched.setdefault("teams", team_name + " vs " + opponent)
+                        enriched["score"] = own_score + " vs " + opp_score
+                    if enriched.get("teams") and enriched.get("score"):
+                        rows.append(enriched)
+        return rows
 
     match = data.get("target_match", {})
     teams = data.get("teams", [])[:2]
@@ -271,7 +305,7 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                # The hub is an index, not the sole owner of player history.
+                # Merge the section records with this player row’s retained history.
                 matches = merge_player_history_rows(
                     shared_rows(record_type="player_appearance", player=p.get("name")),
                     p.get("recent_matches"),
@@ -304,8 +338,8 @@ def main():
     header_row = row
     all_match_rows = [item for item in shared_rows() if is_completed_match_before_target(item, match.get('date'))]
     target_venue = canonical_ground(match.get("venue"))
-    # Merge source-hub scorecards with the independently collected venue panel.
-    # A partial hub result must never suppress the verified fallback sample.
+    # Combine independently collected scorecards with the venue section evidence.
+    # Incomplete records must never suppress the verified fallback sample.
     venue_candidates = all_match_rows + [
         item for item in (data.get("venue_last_10_matches") or [])
         if is_completed_match_before_target(item, match.get('date'))
@@ -385,7 +419,7 @@ def main():
     # shared pool, regardless of which collector/provider originally supplied them.
     # The venue panel above remains the separate last-ten sample across all teams.
     target_venue_norm = canonical_ground(match.get("venue"))
-    # Team-form scorecards are also normalized into match records by source_hub;
+    # Team-form rows are adapted locally from their section-owned evidence.
     # query the canonical match pool once to avoid duplicate team-oriented copies.
     shared_match_pool = shared_rows(record_type="match")
     for team_name in team_names[:2]:

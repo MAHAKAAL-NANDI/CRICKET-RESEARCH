@@ -20,7 +20,16 @@ VENUE_SLUGS={
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "sydney cricket ground":"sydney-cricket-ground",
+    # FenStats indexes the current sponsor name under Bellerive Oval.
+    "ninja stadium (bellerive oval)":"bellerive-oval-hobart",
+    "ninja stadium":"bellerive-oval-hobart",
+    "bellerive oval":"bellerive-oval-hobart",
+    "bellerive oval hobart":"bellerive-oval-hobart",
     "zayed cricket stadium":"zayed-cricket-stadium-abu-dhabi",
+    # FenStats indexes The Gabba under its full Brisbane Cricket Ground slug.
+    "the gabba":"brisbane-cricket-ground-woolloongabba-brisbane",
+    "gabba":"brisbane-cricket-ground-woolloongabba-brisbane",
+    "brisbane cricket ground":"brisbane-cricket-ground-woolloongabba-brisbane",
 }
 ALLOWED_FORMATS={"T20","T20I","IT20","WT20","W-T20","W-T20I","WT20I"}
 
@@ -222,6 +231,21 @@ def _team_names(match_html):
     return [_plain(chunk) for chunk in chunks if _plain(chunk)]
 
 
+def select_matches_panel(panels):
+    """Choose the recent-matches table across FenStats page-layout versions."""
+    # Older pages label the panel Last 20; the current layout labels it Recent Matches.
+    for panel in panels:
+        heading_match=re.search(r"<h[1-6][^>]*>(.*?)</h[1-6]>",panel,re.I|re.S)
+        heading=_plain(heading_match.group(1)) if heading_match else ""
+        if "last 20" in panel.casefold() or "last 20" in heading.casefold():
+            return panel
+    for panel in panels:
+        plain=_plain(panel).casefold()
+        if "recent matches" in plain and re.search(r"<tr\b",panel,re.I):
+            return panel
+    return None
+
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=data.get("target_match") or {}
@@ -247,29 +271,26 @@ def main():
         # section[data-sec=matches]. Read the Last 20 panel and select the
         # ten newest completed scorecards before the target fixture.
         panels=re.findall(r"""<section\b(?=[^>]*data-sec=["']matches["'])[^>]*>(.*?)</section>""",html,re.I|re.S)
-        selected=None
-        for panel in panels:
-            heading_match=re.search(r"<h3[^>]*>(.*?)</h3>",panel,re.I|re.S)
-            heading=_plain(heading_match.group(1)) if heading_match else ""
-            if "Last 20" in panel or "Last 20" in heading:
-                selected=panel
-                break
+        selected=select_matches_panel(panels)
         if selected is None:
-            raise RuntimeError("FenStats page did not expose its Last 20 T20 match panel.")
+            raise RuntimeError("FenStats page did not expose a recent-matches T20 scorecard panel.")
         rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
         for row in rows:
             date_text=_plain(_cell(row,"Date"))
             if not date_text: continue
             date=parse_date(date_text)
             if not date or (target_date and date>=target_date): continue
-            teams=_team_names(_cell(row,"Match"))
+            match_cell=_cell(row,"Match")
+            teams=_team_names(match_cell)
             if len(teams)!=2: continue
             first=_plain(_cell(row,"1st innings"))
             second=_plain(_cell(row,"2nd innings"))
             result=_plain(_cell(row,"Result"))
-            # Only complete innings can supply the required innings averages,
-            # highest chase and lowest defence; rain-cut/no-result fixtures are
-            # excluded and the search extends to the Last 20 panel.
+            # Do not mix rain/DLS/revised-target fixtures into the regulation
+            # T20 ground sample, even when a provider displays a winner label.
+            excluded_text=" ".join((match_cell,result))
+            if re.search(r"\b(DLS|Duckworth|revised target|rain[- ]cut|abandoned|no result)\b",excluded_text,re.I):
+                continue
             if not first or not second or second in {"–","-"} or not result or "result not recorded" in result.casefold():
                 continue
             score=first+" vs "+second
@@ -279,7 +300,9 @@ def main():
                 "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
                 "venue":venue,"format":"T20","gender":page_gender,"gender_evidence":page_gender,
                 "competition":"T20 at "+venue,
-                "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams)
+                "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams),
+                "validation_status":"verified","scorecard_verified":True,
+                "validation_method":"fenstats_exact_ground_mens_t20_scorecard_table"
             })
         if len(records)<10:
             raise RuntimeError("FenStats page yielded only "+str(len(records))+" completed pre-match T20 scorecards; ten are required.")
