@@ -48,6 +48,7 @@ class FenStatsVenueTests(unittest.TestCase):
         )
 
     def test_ninja_stadium_resolves_to_bellerive_oval_fenstats_slug(self):
+        self.assertEqual(MODULE.canonical_ground("Ninja Stadium (Bellerive Oval), Hobart, Australia"), "bellerive oval")
         self.assertEqual(
             MODULE.venue_url("Ninja Stadium (Bellerive Oval), Hobart, Australia"),
             "https://fenstats.in/venue/bellerive-oval-hobart",
