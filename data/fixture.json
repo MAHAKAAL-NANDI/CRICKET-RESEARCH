@@ -6,26 +6,10 @@
     "time": "1:45 PM IST",
     "venue": "The Gabba, Brisbane, Australia",
     "format": "T20",
-    "competition": "KFC Big Bash League 2026/27 — Match 15",
-    "cricbuzz_match_id": "167537",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-    "cricket_australia_match_id": "CA:40733",
-    "cricket_australia_match_url": "https://web.cricket-australia.pulselive.com/matches/CA%3A40733/brisbane-heat-men-adelaide-strikers-men-match-15",
-    "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-      "https://web.cricket-australia.pulselive.com/news/4628315/brisbane-heat-adelaide-strikers-gabba-copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "https://www.brisbaneheat.com.au/matches",
-      "https://www.adelaidestrikers.com.au/matches"
-    ],
-    "venue_id": "The-Gabba",
-    "venue_slug": "the-gabba-brisbane",
-    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
+    "competition": "KFC Big Bash League 2026/27 — Match 15"
   },
-  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-  "squad_sources": {
-    "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-    "Adelaide Strikers": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
-  },
+  "squad_source": "",
+  "squad_sources": {},
   "squads": {
     "Brisbane Heat": [
       "Hugh Weibgen",
@@ -76,5 +60,5 @@
       "Adelaide Strikers": []
     }
   },
-  "research_workflow_refresh": "2026-12-27T14:13:00.000Z"
+  "squad_status": "unverified_google_search_pending"
 }
