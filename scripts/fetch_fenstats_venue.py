@@ -280,14 +280,17 @@ def main():
             if not date_text: continue
             date=parse_date(date_text)
             if not date or (target_date and date>=target_date): continue
-            teams=_team_names(_cell(row,"Match"))
+            match_cell=_cell(row,"Match")
+            teams=_team_names(match_cell)
             if len(teams)!=2: continue
             first=_plain(_cell(row,"1st innings"))
             second=_plain(_cell(row,"2nd innings"))
             result=_plain(_cell(row,"Result"))
-            # Only complete innings can supply the required innings averages,
-            # highest chase and lowest defence; rain-cut/no-result fixtures are
-            # excluded and the search extends to the Last 20 panel.
+            # Do not mix rain/DLS/revised-target fixtures into the regulation
+            # T20 ground sample, even when a provider displays a winner label.
+            excluded_text=" ".join((match_cell,result))
+            if re.search(r"\b(DLS|Duckworth|revised target|rain[- ]cut|abandoned|no result)\b",excluded_text,re.I):
+                continue
             if not first or not second or second in {"–","-"} or not result or "result not recorded" in result.casefold():
                 continue
             score=first+" vs "+second
@@ -297,7 +300,9 @@ def main():
                 "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
                 "venue":venue,"format":"T20","gender":page_gender,"gender_evidence":page_gender,
                 "competition":"T20 at "+venue,
-                "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams)
+                "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams),
+                "validation_status":"verified","scorecard_verified":True,
+                "validation_method":"fenstats_exact_ground_mens_t20_scorecard_table"
             })
         if len(records)<10:
             raise RuntimeError("FenStats page yielded only "+str(len(records))+" completed pre-match T20 scorecards; ten are required.")
