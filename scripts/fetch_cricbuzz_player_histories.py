@@ -252,6 +252,18 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows):
     return records
 
 
+def merge_t20_records(fresh, existing):
+    """Keep the latest ten verified T20-family appearances, not mixed-format rows."""
+    merged = {}
+    for record in list(fresh or []) + list(existing or []):
+        if str(record.get("format") or "").upper() not in T20_FORMATS:
+            continue
+        key = record_key(record)
+        if key not in merged or record in (existing or []):
+            merged[key] = record
+    return sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
+
+
 def record_key(record):
     return (
         str(record.get("date") or ""),
@@ -333,12 +345,7 @@ def main():
             except Exception as exc:
                 print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
                 continue
-            merged = {}
-            for record in fresh + existing:
-                key = record_key(record)
-                if key not in merged or record in existing:
-                    merged[key] = record
-            ordered = sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
+            ordered = merge_t20_records(fresh, existing)
             player["recent_matches"] = ordered
             checked = datetime.now(timezone.utc).isoformat()
             player["history_checked_at"] = checked
@@ -351,8 +358,8 @@ def main():
             )
             player["history_required_records"] = 10
             player["history_coverage_note"] = (
-                f"{len(ordered)} verified cross-format scorecards found; no records were padded."
-                if len(ordered) < 10 else "Latest ten verified cross-format scorecards."
+                f"{len(ordered)} verified T20-family scorecards found; no records were padded."
+                if len(ordered) < 10 else "Latest ten verified T20-family scorecards."
             )
             changed += 1
             print(f"{name}: {len(ordered)} Cricbuzz/combined T20 records.")
