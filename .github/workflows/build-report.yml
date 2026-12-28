@@ -768,11 +768,11 @@ jobs:
           exit 1
 
       - name: Persist refreshed research data
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        if: github.ref == 'refs/heads/main'
         env:
           REFRESH_NEEDED: ${{ steps.refresh.outputs.refresh }}
           PERSIST_BRANCH: ${{ github.ref_name }}
         run: python scripts/persist_research_data.py
       - name: Restore active match slot after persistence
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/central-source-hub'
+        if: github.ref == 'refs/heads/main'
         run: python3 scripts/match_slot.py stage
