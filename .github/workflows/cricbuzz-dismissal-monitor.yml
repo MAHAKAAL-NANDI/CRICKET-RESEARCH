@@ -18,6 +18,6 @@ jobs:
     steps:
       - name: Explain disabled live-source polling
         run: |
-          echo "Cricbuzz, Sportmonks and all other live-data providers are disabled."
+          echo "All non-Google live cricket polling is disabled."
           echo "This workflow performs no external cricket data requests."
           echo "Google Search is the only permitted research route."
