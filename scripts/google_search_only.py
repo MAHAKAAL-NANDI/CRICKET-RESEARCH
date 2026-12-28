@@ -29,6 +29,8 @@ class Results(HTMLParser):
             if tag=="div": self.depth+=1
             if tag=="a" and not self.current["url"]:
                 href=a.get("href","")
+                if href.startswith("/url?"):
+                    href=urllib.parse.urljoin("https://www.google.com",href)
                 if href.startswith("https://www.google.com/url?"):
                     q=urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
                     href=(q.get("q") or q.get("url") or [""])[0]
