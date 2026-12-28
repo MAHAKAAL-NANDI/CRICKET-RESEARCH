@@ -9,6 +9,7 @@ Google result text. Otherwise the XI remains pending.
 from __future__ import annotations
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -153,6 +154,7 @@ def main():
         for search_query in queries:
             rows=google_search(search_query)
             search_url=GOOGLE+urllib.parse.urlencode({"q":search_query})
+            time.sleep(2.5)
             query_urls.append(search_url)
             for row in rows:
                 source=official_result(row)
