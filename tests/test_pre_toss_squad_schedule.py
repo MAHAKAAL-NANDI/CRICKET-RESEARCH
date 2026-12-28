@@ -38,6 +38,8 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         self.assertLess(research.index("python scripts/run_section_collectors.py"),
                         research.index("python scripts/fetch_match_squads.py --apply-verified-xi"))
         self.assertLess(build.index("python scripts/run_section_collectors.py"),
+                        build.index("python scripts/enforce_t20_histories.py --mark"))
+        self.assertLess(build.index("python scripts/enforce_t20_histories.py --mark"),
                         build.index("python scripts/fetch_match_squads.py --apply-verified-xi"))
         self.assertIn("if: steps.xi_finalize.outputs.confirmed == 'true'", research)
         self.assertIn("if: steps.refresh.outputs.xi_verified == 'true'", build)
