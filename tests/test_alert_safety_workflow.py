@@ -14,28 +14,24 @@ class AlertSafetyWorkflowTests(unittest.TestCase):
         self.assertIn('"first_sent_at": first_sent', workflow)
         self.assertIn('existing.get("first_sent_at") or existing.get("sent_at")', workflow)
 
-    def test_live_dismissal_monitor_requests_in_place_refresh(self):
+    def test_live_dismissal_monitor_is_disabled_without_non_google_requests(self):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
-        builder = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
-        self.assertIn("live_refresh: true", monitor)
-        self.assertIn('"dismissed_players": (data.get("live_state") or {}).get("dismissed_players")', builder)
+        self.assertIn("disabled", monitor.casefold())
+        self.assertNotIn("cricbuzz.com/api", monitor.casefold())
+        self.assertNotIn("sportmonks", monitor.casefold())
+        self.assertNotIn("live_refresh: true", monitor)
 
-    def test_failed_telegram_deletion_retains_fixture_and_skips_persistence(self):
+    def test_disabled_live_monitor_cannot_purge_fixtures_or_contact_telegram(self):
         workflow = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
-        purge = workflow.split("- name: Purge fixture file, generated reports, and retained report artifacts", 1)[1]
-        purge_condition = next(line.strip() for line in purge.splitlines() if line.strip().startswith("if:"))
-        self.assertIn("steps.telegram_delete.outcome == 'success'", purge_condition)
-        persist = workflow.split("- name: Commit confirmed dismissal state and completion cleanup", 1)[1]
-        persist_condition = next(line.strip() for line in persist.splitlines() if line.strip().startswith("if:"))
-        self.assertIn("steps.telegram_delete.outcome == 'success'", persist_condition)
-        self.assertIn("Fail safely when Telegram report deletion was not confirmed", workflow)
+        self.assertIn("disabled", workflow.casefold())
+        self.assertNotIn("api.telegram.org", workflow)
+        self.assertNotIn("Purge fixture file", workflow)
+        self.assertNotIn("Commit confirmed dismissal state", workflow)
 
-    def test_telegram_deletion_is_attempted_before_local_purge(self):
+    def test_disabled_live_monitor_has_no_telegram_deletion_or_local_purge_steps(self):
         workflow = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
-        self.assertLess(
-            workflow.index("- name: Delete the public Telegram match report after verified completion"),
-            workflow.index("- name: Purge fixture file, generated reports, and retained report artifacts"),
-        )
+        self.assertNotIn("Delete the public Telegram match report", workflow)
+        self.assertNotIn("Purge fixture file", workflow)
 
 
 if __name__ == "__main__":
