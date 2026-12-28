@@ -93,14 +93,14 @@ def official_result(row):
     return ""
 
 def timestamp_from_text(text):
-    iso=re.search(r"\\b(20\\d{2}-\\d{2}-\\d{2}[ T]\\d{1,2}:\\d{2}(?::\\d{2})?\\s*(?:Z|IST|UTC|GMT|[+-]\\d{2}:?\\d{2}))\\b",text,re.I)
+    iso=re.search(r"\b(20\d{2}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}(?::\d{2})?\s*(?:Z|IST|UTC|GMT|[+-]\d{2}:?\d{2}))\b",text,re.I)
     if iso:
         raw=iso.group(1).strip().replace("Z","+00:00")
         if raw.upper().endswith(" IST"):
             raw=raw[:-4].strip()+"+05:30"
         elif raw.upper().endswith((" UTC"," GMT")):
             raw=raw[:-4].strip()+"+00:00"
-        if re.search(r"[+-]\\d{4}$",raw):
+        if re.search(r"[+-]\d{4}$",raw):
             raw=raw[:-2]+":"+raw[-2:]
         try:
             value=datetime.fromisoformat(raw.replace(" ","T",1))
@@ -108,7 +108,7 @@ def timestamp_from_text(text):
                 return value.isoformat()
         except ValueError:
             pass
-    human=re.search(r"\\b(\\d{1,2}) ([A-Za-z]{3,9}) (20\\d{2}) at (\\d{1,2}:\\d{2}) ?(AM|PM) ?(IST|UTC|GMT)\\b",text,re.I)
+    human=re.search(r"\b(\d{1,2}) ([A-Za-z]{3,9}) (20\d{2}) at (\d{1,2}:\d{2}) ?(AM|PM) ?(IST|UTC|GMT)\b",text,re.I)
     if human:
         day,month,year,clock,ampm,zone=human.groups()
         for month_format in ("%B","%b"):
