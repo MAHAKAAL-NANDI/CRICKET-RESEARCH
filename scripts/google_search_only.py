@@ -136,8 +136,9 @@ def query_plan(data):
         for player in side.get("players",[]):
             name=str(player.get("name") or "").strip()
             if name:
-                q["squad_candidate:"+team+":"+name]=[f'"{name}" "{team}" "{opponent}" squad {day} official cricket']
-                q["player:"+name]=[f'"{name}" cricket T20 batting bowling career scorecard']
+                # One Google query per player serves both roster verification
+                # and player-history discovery, reducing rate-limit pressure.
+                q["player:"+team+":"+name]=[f'"{name}" "{team}" "{opponent}" T20 batting bowling scorecard squad {day} official cricket']
     q["official_xi"]=[f'"{a}" "{b}" playing XI official {day}',f'"{a}" "{b}" toss playing XI {day}']
     return q
 
@@ -197,7 +198,7 @@ def main():
             player["role_verified"]=False
     evidence=[]; failures={}
     seen=set()
-    max_rounds=max(1,min(int(os.environ.get("GOOGLE_SEARCH_MAX_ROUNDS","10")),20))
+    max_rounds=max(1,min(int(os.environ.get("GOOGLE_SEARCH_MAX_ROUNDS","3")),20))
     rounds_completed=0
     # Repeat every section independently until Google returns no new snippets,
     # with a hard safety cap for the hosted workflow.
@@ -221,7 +222,7 @@ def main():
                           "retrieved_at":datetime.now(timezone.utc).isoformat()})
                 except Exception as exc:
                     failures.setdefault(section,[]).append(str(exc)[:240])
-                time.sleep(0.4)
+                time.sleep(2.5)
         if new_this_round==0:
             break
     # A published-squad name is accepted only when a Google result snippet
@@ -242,7 +243,7 @@ def main():
             player_name=str(player.get("name") or "").strip()
             matches=[]
             for row in evidence:
-                if row.get("section")!="squad_candidate:"+team_name+":"+player_name:
+                if row.get("section")!="player:"+team_name+":"+player_name:
                     continue
                 host=(urllib.parse.urlsplit(str(row.get("result_url") or "")).hostname or "").casefold().rstrip(".")
                 official=any(host==root or host.endswith("."+root) for root in official_hosts)
