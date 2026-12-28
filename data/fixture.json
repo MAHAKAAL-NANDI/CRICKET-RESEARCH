@@ -26,8 +26,46 @@
     "Sydney Thunder": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
   },
   "squads": {
-    "Perth Scorchers": [],
-    "Sydney Thunder": []
+    "Perth Scorchers": [
+      "Ashton Agar",
+      "Mahli Beardman",
+      "Cooper Connolly",
+      "Brody Couch",
+      "Zak Crawley",
+      "Joel Curtis",
+      "Aaron Hardie",
+      "Calvin Harrison",
+      "Mitchell Marsh",
+      "Will Malajczuk",
+      "Lance Morris",
+      "Joel Paris",
+      "Jhye Richardson",
+      "Ashton Turner",
+      "Aneurin Donald",
+      "Albert Esterhuysen",
+      "Corey Wasley"
+    ],
+    "Sydney Thunder": [
+      "Cameron Bancroft",
+      "Lockie Ferguson",
+      "Matthew Gilkes",
+      "Chris Green",
+      "Sam Konstas",
+      "David Warner",
+      "Trent Boult",
+      "Daniel Sams",
+      "Aidan O'Connor",
+      "Harry Hoekstra",
+      "Hugo Burdon",
+      "Ryan Hadley",
+      "William Salzmann",
+      "Tom Andrews",
+      "Sam Billings",
+      "Wes Agar",
+      "Nic Maddinson",
+      "James Bazley",
+      "Tanveer Sangha"
+    ]
   },
   "player_roles": {
     "Perth Scorchers": {},
