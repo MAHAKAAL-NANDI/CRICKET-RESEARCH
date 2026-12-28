@@ -50,7 +50,7 @@ def run_collectors():
 
         env = os.environ.copy()
         if script == "fetch_opencricket_profiles.py":
-            env["OPENCRICKET_MAX_PLAYERS"] = "44"
+            env["OPENCRICKET_MAX_PLAYERS"] = "5"
         elif script == "fetch_opencricket_research.py":
             env["OPENCRICKET_MAX_DETAILS"] = "20"
         elif script == "fetch_bigballsdata_histories.py":
