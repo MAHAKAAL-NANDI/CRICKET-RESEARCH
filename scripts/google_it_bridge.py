@@ -101,50 +101,72 @@ def _google_search_html(query: str) -> str:
         return response.read().decode("utf-8", errors="replace")
 
 
-def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
-                           team_names=()) -> list[str]:
-    """Discover exact-venue scorecards first, then H2H and team-form candidates.
+def section_search_queries(venue: str, target_date: str, team_names=()) -> dict[str, list[str]]:
+    """Build independent Google searches for every report section.
 
-    Google output is only a URL hint. Every candidate is fetched and validated
-    before it can contribute statistics to any report panel.
+    Each panel gets its own query group: exact-ground history/metrics, each
+    finalist's recent form and same-ground record, and head-to-head history.
+    Google only discovers candidate URLs; scorecards still pass the strict
+    downstream identity, gender, format, venue and result validators.
     """
-    searcher = searcher or _google_search_html
     year = str(target_date or "")[:4]
     teams = [str(name or "").strip() for name in team_names if str(name or "").strip()]
-    # Fill the report's most constrained gap first: exact-ground scorecards.
-    # Team/H2H queries follow only after venue discovery has had priority.
-    queries = [
-        f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
-        f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
-        f'site:espncricinfo.com "{venue}" "T20" "innings" "result"',
-    ]
-    for team in teams[:2]:
-        queries.extend([
+    sections = {
+        "venue_last_10": [
+            f'site:espncricinfo.com/series/ "{venue}" "full scorecard" T20',
+            f'site:espncricinfo.com "{venue}" "full-scorecard" T20 {year}',
+            f'site:espncricinfo.com "{venue}" "T20" "innings" "result"',
+        ],
+        "ground_stats": [
+            f'"{venue}" T20 ground average first innings highest score lowest score',
+            f'site:espncricinfo.com/records "{venue}" T20 ground records',
+        ],
+    }
+    for index, team in enumerate(teams[:2], start=1):
+        sections[f"team_last_5_{index}"] = [
             f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
             f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}',
-        ])
+        ]
+        sections[f"same_ground_last_5_{index}"] = [
+            f'site:espncricinfo.com/series/ "{team}" "{venue}" "full scorecard" T20',
+            f'"{team}" "{venue}" T20 scorecard results',
+        ]
     if len(teams) == 2:
-        queries.append(
-            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20'
-        )
+        sections["h2h_last_5"] = [
+            f'site:espncricinfo.com/series/ "{teams[0]}" "{teams[1]}" "full scorecard" T20',
+            f'"{teams[0]}" "{teams[1]}" T20 head to head scorecards',
+        ]
+    return sections
+
+
+def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
+                           team_names=()) -> list[str]:
+    """Search each report section independently and merge candidate scorecard URLs.
+
+    Query variants are issued separately per section and per team so a weak
+    venue search cannot suppress H2H, form or same-ground discovery. The
+    returned URLs remain untrusted hints until fetched and validated.
+    """
+    searcher = searcher or _google_search_html
     found, seen = [], set()
-    for query in queries:
-        body = searcher(query)
-        lowered = body.casefold()
-        if any(term in lowered for term in (
-            "our systems have detected unusual traffic", "unusual traffic from your computer",
-            "before you continue to google", "recaptcha", "g-recaptcha", "captcha",
-        )):
-            raise DiscoveryError("Google returned a consent/CAPTCHA challenge")
-        parser = _AnchorParser()
-        parser.feed(body)
-        for href in parser.links:
-            url = canonical_scorecard_url(href)
-            if url and url not in seen:
-                seen.add(url)
-                found.append(url)
-                if len(found) >= 60:
-                    return found
+    for _section, queries in section_search_queries(venue, target_date, team_names).items():
+        for query in queries:
+            body = searcher(query)
+            lowered = body.casefold()
+            if any(term in lowered for term in (
+                "our systems have detected unusual traffic", "unusual traffic from your computer",
+                "before you continue to google", "recaptcha", "g-recaptcha", "captcha",
+            )):
+                raise DiscoveryError("Google returned a consent/CAPTCHA challenge")
+            parser = _AnchorParser()
+            parser.feed(body)
+            for href in parser.links:
+                url = canonical_scorecard_url(href)
+                if url and url not in seen:
+                    seen.add(url)
+                    found.append(url)
+                    if len(found) >= 60:
+                        return found
     return found
 
 def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
