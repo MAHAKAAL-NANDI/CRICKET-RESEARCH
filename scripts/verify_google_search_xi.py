@@ -48,6 +48,8 @@ class SearchResults(HTMLParser):
             self.depth+=1
         if tag=="a":
             href=attrs.get("href") or ""
+            if href.startswith("/url?"):
+                href=urllib.parse.urljoin("https://www.google.com",href)
             if href.startswith("https://www.google.com/url?"):
                 params=urllib.parse.parse_qs(urlsplit(href).query)
                 href=(params.get("q") or params.get("url") or [""])[0]
