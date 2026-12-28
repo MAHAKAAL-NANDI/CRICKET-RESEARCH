@@ -78,12 +78,12 @@ class RendererPathTests(unittest.TestCase):
 
     def check(self, section, included, excluded):
         output = self.drawn(self.render(False), section)
-            for item in included:
-                with self.subTest(shown=item["score"]):
-                    self.assertIn(item["score"].split(" vs ")[0], output)
-            for item in excluded:
-                with self.subTest(hidden=item["score"]):
-                    self.assertNotIn(item["score"].split(" vs ")[0], output)
+        for item in included:
+            with self.subTest(shown=item["score"]):
+                self.assertIn(item["score"].split(" vs ")[0], output)
+        for item in excluded:
+            with self.subTest(hidden=item["score"]):
+                self.assertNotIn(item["score"].split(" vs ")[0], output)
 
     def test_h2h(self):
         self.check("h2h", GOOD, list(NEVER.values()) + [OTHER_TEAMS])
