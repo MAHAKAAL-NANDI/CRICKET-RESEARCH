@@ -20,9 +20,13 @@ def main():
     date=str(target.get("date") or "").strip(); time=str(target.get("time") or "").strip(); venue=str(target.get("venue") or "").strip()
     squads=fixture.get("squads") or {}; source=str(fixture.get("squad_source") or "").strip(); squad_sources=fixture.get("squad_sources") or {}
     if not all(names) or names[0]==names[1] or not date or not time or not venue: raise SystemExit("Fixture loader: target_match is missing team/date/time/venue fields.")
-    if not source.startswith("https://"): raise SystemExit("Fixture loader: squad_source must be an HTTPS source URL.")
+    try:
+        from xi_validation import valid_source_url
+    except ImportError:
+        from scripts.xi_validation import valid_source_url
+    if not valid_source_url(source): raise SystemExit("Fixture loader: squad_source must be a Google Search result URL.")
     team_sources={team:str(squad_sources.get(team) or source).strip() for team in names}
-    if any(not value.startswith("https://") for value in team_sources.values()): raise SystemExit("Fixture loader: each team squad source must be HTTPS.")
+    if any(not valid_source_url(value) for value in team_sources.values()): raise SystemExit("Fixture loader: each team squad source must be a Google Search result URL.")
     key="|".join([names[0],names[1],date]); squad_names={}
     data=json.loads(DATA.read_text(encoding="utf-8"))
     for name in names:
@@ -40,35 +44,21 @@ def main():
     # Teams and date alone are not a unique fixture identity (double-headers,
     # neutral venues and rescheduled matches can share them). Preserve research
     # only when the venue and, when both are known, provider fixture ID also match.
-    same_fixture=(old_key==key and norm(old_match.get("venue"))==norm(venue))
-    old_match_id=str(old_match.get("cricbuzz_match_id") or "").strip()
-    new_match_id=str(target.get("cricbuzz_match_id") or "").strip()
-    if old_match_id and new_match_id and old_match_id != new_match_id:
-        same_fixture=False
+    same_fixture=(old_key==key and norm(old_match.get("venue"))==norm(venue)
+                  and norm(old_match.get("time"))==norm(time))
     fixture_xi=fixture.get("official_playing_xi") or {}
     # A team/date key is not sufficient to import a saved XI. Accept it only
     # when it is already bound to the unchanged research fixture, or when the
     # XI payload explicitly carries the selected venue and provider match ID.
     fixture_xi_venue=norm(fixture_xi.get("target_match_venue"))
-    fixture_xi_match_id=str(fixture_xi.get("target_match_id") or "").strip()
     fixture_identity_matches=(
         fixture_xi.get("target_match_key")==key
-        and (
-            same_fixture
-            or (
-                fixture_xi_venue==norm(venue)
-                and bool(new_match_id)
-                and fixture_xi_match_id==new_match_id
-            )
-        )
+        and (same_fixture or fixture_xi_venue==norm(venue))
     )
     if fixture_identity_matches:
         data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
             "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
-            "cricbuzz_match_id":new_match_id,"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
-            "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
-            "icc_match_url":str(target.get("icc_match_url") or ""),
-            "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
+            "sources":list(dict.fromkeys([source]+list(team_sources.values())))}
         data["official_playing_xi"]=fixture_xi
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
@@ -78,10 +68,7 @@ def main():
         xi_confirmed=False
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
         "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
-        "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
-        "bcci_match_id":str(target.get("bcci_match_id") or ""),"bcci_match_url":str(target.get("bcci_match_url") or ""),
-        "icc_match_url":str(target.get("icc_match_url") or ""),
-        "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
+        "sources":list(dict.fromkeys([source]+list(team_sources.values())))}
     if same_fixture:
         prior_squad=data.get("squad_source") or {}
         data["squad_source"]={**prior_squad,"status":"published_match_squads","fixture_key":key,"source":source,
@@ -110,7 +97,7 @@ def main():
         for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
             data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
         if not xi_confirmed:
-            data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
+            data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"verification_method":"Awaiting Google Search exact-fixture evidence"}
         data.pop("official_playing_xi_candidate",None); data["live_state"]={"dismissed_players":[],"last_updated":None,"source":"","match_id":""}
         data["research_refresh"]={"target_match_key":"","refreshed_at":""}
         for field in ("espncricinfo_direct_checked_at","espncricinfo_direct_version","tigzig_odi_checked_at","tigzig_odi_version","cricsheet_archives_checked",
