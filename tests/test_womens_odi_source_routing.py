@@ -150,7 +150,8 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
             "official_playing_xi": {
                 "status": "confirmed", "target_match_key": key,
                 "source": "https://www.google.com/search?q=official+playing+XI",
-                "announced_at": "2026-12-20T17:00:00Z",\n                "verification_method": "Google Search evidence matched exact fixture and explicit playing XI announcement",
+                "announced_at": "2026-12-20T17:00:00Z",
+                "verification_method": "Google Search evidence matched exact fixture and explicit playing XI announcement",
                 "teams": xi,
             },
         }
