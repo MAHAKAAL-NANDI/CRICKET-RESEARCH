@@ -67,18 +67,18 @@ class MatchSlotTests(unittest.TestCase):
             self.assertEqual(self.files(), expected_files)
         self.assertEqual(self.published("data/research.json"), {})
 
-    def test_opencricket_profile_quota_is_capped_across_workflows(self):
+    def test_research_runner_uses_google_search_only_without_provider_quota_or_fallback(self):
         runner = (ROOT / "scripts/run_section_collectors.py").read_text(encoding="utf-8")
-        self.assertIn('env["OPENCRICKET_MAX_PLAYERS"] = "5"', runner)
-        self.assertIn("fetch_opencricket_profiles.py", runner)
+        self.assertIn("google_search_only.py", runner)
+        for provider in ("OPENCRICKET", "BIGBALLSDATA", "SPORTMONKS", "CRICSHEET", "CRICBUZZ"):
+            self.assertNotIn(provider, runner.upper())
+        self.assertNotIn("fetch_opencricket_profiles.py", runner)
         workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
-        values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
-        self.assertTrue(values, "research-only workflow must configure the OpenCricket player cap")
-        self.assertTrue(all(value <= 5 for value in values), "research-only workflow exceeds the Starter API budget")
-        profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
-        self.assertIn('OPENCRICKET_MAX_PLAYERS", "5"', profiles)
+        self.assertIn("Run Google Search-only section research", workflow)
+        self.assertNotIn("OPENCRICKET_API_KEY", workflow)
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
-        self.assertNotIn("fetch_opencricket_profiles.py", monitor)
+        self.assertIn("disabled", monitor.casefold())
+        self.assertNotIn("cricbuzz.com/api", monitor.casefold())
 
     def test_telegram_delivery_requires_verified_xi_and_previews_stay_internal(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
