@@ -1,79 +1,48 @@
 {
   "target_match": {
-    "team_1": "Hobart Hurricanes",
-    "team_2": "Melbourne Stars",
-    "date": "2026-12-29",
+    "team_1": "Perth Scorchers",
+    "team_2": "Sydney Thunder",
+    "date": "2026-12-30",
     "time": "1:45 PM IST",
-    "venue": "Ninja Stadium (Bellerive Oval), Hobart, Australia",
+    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
     "format": "Men's T20",
-    "competition": "Big Bash League 2026/27 — 16th Match",
-    "cricbuzz_match_id": "167541",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-facts/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
+    "competition": "Big Bash League 2026/27 — 17th Match",
+    "cricbuzz_match_id": "167550",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/cricket-match-facts/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
     "bcci_match_url": "",
     "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
-      "https://www.cricbuzz.com/live-cricket-scores/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
-      "https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "https://www.hobarthurricanes.com.au/news/4628543/skipper-returns-to-lead-hurricanes-against-stars"
+      "https://www.cricbuzz.com/cricket-match-facts/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+      "https://www.cricbuzz.com/live-cricket-scores/167550",
+      "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+      "https://web.cricket-australia.pulselive.com/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-match-17"
     ],
     "venue_id": "",
-    "venue_slug": "bellerive-oval-hobart",
-    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27"
+    "venue_slug": "perth-stadium-perth",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
   },
-  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
+  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
   "squad_sources": {
-    "Hobart Hurricanes": "https://www.hobarthurricanes.com.au/news/4628543/skipper-returns-to-lead-hurricanes-against-stars",
-    "Melbourne Stars": "https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    "Perth Scorchers": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+    "Sydney Thunder": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
   },
   "squads": {
-    "Hobart Hurricanes": [
-      "Nathan Ellis",
-      "Marcus Bean",
-      "Nikhil Chaudhary",
-      "Tim David",
-      "Cameron Gannon",
-      "Nick Hobson",
-      "Shai Hope",
-      "Rishad Hossain",
-      "Ben McDermott",
-      "Will Prestwidge",
-      "Billy Stanlake",
-      "Tim Ward",
-      "Beau Webster",
-      "Adam Zampa"
-    ],
-    "Melbourne Stars": [
-      "Peter Siddle",
-      "Finn Allen",
-      "Austin Anlezark",
-      "Liam Blackford",
-      "Hilton Cartwright",
-      "Liam Hatcher",
-      "Blake Macdonald",
-      "Glenn Maxwell",
-      "Hamish McKenzie",
-      "Craig Overton",
-      "Jamie Overton",
-      "Tom Rogers",
-      "Matthew Spoors",
-      "Mac Wright"
-    ]
+    "Perth Scorchers": [],
+    "Sydney Thunder": []
   },
   "player_roles": {
-    "Hobart Hurricanes": {},
-    "Melbourne Stars": {}
+    "Perth Scorchers": {},
+    "Sydney Thunder": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "Hobart Hurricanes|Melbourne Stars|2026-12-29",
+    "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "Hobart Hurricanes": [],
-      "Melbourne Stars": []
+      "Perth Scorchers": [],
+      "Sydney Thunder": []
     }
-  },
-  "research_workflow_refresh": "2026-12-28T17:25:00.000Z"
+  }
 }
