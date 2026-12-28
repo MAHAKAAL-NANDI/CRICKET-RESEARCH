@@ -1987,8 +1987,7 @@
           ]
         }
       ],
-      "squad_source": "https://www.hobarthurricanes.com.au/news/4628543/skipper-returns-to-lead-hurricanes-against-stars",
-      "squad_checked_at": "2026-12-28T17:31:46.150088+00:00"
+      "squad_source": "https://www.hobarthurricanes.com.au/news/4628543/skipper-returns-to-lead-hurricanes-against-stars"
     },
     {
       "name": "Melbourne Stars",
@@ -3399,8 +3398,7 @@
           ]
         }
       ],
-      "squad_source": "https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_checked_at": "2026-12-28T17:31:46.150088+00:00"
+      "squad_source": "https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
     }
   ],
   "squad_source": {
@@ -3412,7 +3410,7 @@
     "status": "published_match_squads",
     "fixture_key": "Hobart Hurricanes|Melbourne Stars|2026-12-29",
     "checked_at": "2026-12-28T17:31:46.150088+00:00",
-    "note": "Published squads for this exact fixture; not the official playing XI."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
   },
   "h2h_last_5": [
     {
@@ -3885,12 +3883,16 @@
     "sample_description": "10 most recent completed matches at target venue, any teams, before target match"
   },
   "official_playing_xi": {
-    "status": "unconfirmed",
+    "status": "pending",
     "target_match_key": "Hobart Hurricanes|Melbourne Stars|2026-12-29",
-    "source": null,
+    "source": "",
+    "source_type": "",
     "announced_at": null,
-    "teams": {},
-    "retrieval_provider": "Awaiting independently verified official XI"
+    "observed_at": null,
+    "teams": {
+      "Hobart Hurricanes": [],
+      "Melbourne Stars": []
+    }
   },
   "live_state": {
     "dismissed_players": [],
