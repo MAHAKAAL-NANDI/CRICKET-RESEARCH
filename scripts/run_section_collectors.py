@@ -3,7 +3,8 @@
 
 Every collector owns its provider access, fallback, parsing, validation and
 write into data/research.json. Provider failures are isolated. Google discovery
-is deliberately last and fills only gaps remaining after configured sources.
+runs after the independent collectors and before any optional Statsguru player
+history fallback, so Statsguru cannot delay or gate Google gap filling.
 """
 import os
 import subprocess
@@ -21,7 +22,6 @@ PRIMARY_COLLECTORS = (
     ("head-to-head / Cricsheet", "fetch_h2h_cricsheet.py", 300),
     ("player histories / Cricbuzz", "fetch_cricbuzz_player_histories.py", 420),
     ("player histories / ESPN", "fetch_espn_player_histories.py", 240),
-    ("player histories / ESPN Statsguru", "fetch_espncricinfo_statsguru_direct.py", 480),
     ("player histories / OpenCricket", "fetch_opencricket_profiles.py", 360),
     ("match research / OpenCricket", "fetch_opencricket_research.py", 360),
     ("player histories / Cricket Australia", "fetch_cricket_australia_histories.py", 600),
@@ -37,41 +37,32 @@ GOOGLE_GAP_FILL = (
     ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),
 )
 
+# Optional player-history supplementation only. It runs after Google and all
+# independent alternatives; its availability is never a readiness prerequisite.
+OPTIONAL_FALLBACK_COLLECTORS = (
+    ("optional player-history fallback / ESPN Statsguru", "fetch_espncricinfo_statsguru_direct.py", 480),
+)
 
-def run_collectors():
-    deadline = time.monotonic() + TOTAL_BUDGET_SECONDS
-    failures = []
-    for label, script, cap in PRIMARY_COLLECTORS:
+
+def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_prefix=""):
+    for label, script, cap in group:
         remaining = deadline - time.monotonic()
-        if remaining <= GOOGLE_RESERVE_SECONDS:
-            failures.append((label, script, "skipped to preserve Google gap-fill window"))
-            print("Primary collection window exhausted; preserving time for Google gap-fill.", flush=True)
+        if remaining <= reserve_seconds:
+            failures.append((label, script, "skipped; remaining time reserved for later research stages"))
+            print("Collection window exhausted; preserving time for later research stages.", flush=True)
             break
-
-        env = os.environ.copy()
-        if script == "fetch_opencricket_profiles.py":
-            env["OPENCRICKET_MAX_PLAYERS"] = "5"
-        elif script == "fetch_opencricket_research.py":
-            env["OPENCRICKET_MAX_DETAILS"] = "20"
-        elif script == "fetch_bigballsdata_histories.py":
-            env["BIGBALLSDATA_MAX_MATCHES"] = "120"
-        if env.get("FORCE_REFRESH", "").casefold() == "true":
-            if script == "fetch_cricsheet_histories.py":
-                env["FORCE_HISTORY_REFRESH"] = "1"
-            elif script == "fetch_bigballsdata_histories.py":
-                env["FORCE_HISTORY_REFRESH"] = "true"
-
         print()
-        print(f"=== INDEPENDENT COLLECTOR: {label} ===", flush=True)
-        timeout = min(cap, max(1, int(remaining - GOOGLE_RESERVE_SECONDS)))
+        print(f"=== {label_prefix}{label} ===", flush=True)
         try:
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / script)],
-                cwd=ROOT, env=env, timeout=timeout, check=False,
+                cwd=ROOT, env=(env or os.environ.copy()),
+                timeout=min(cap, max(1, int(remaining - reserve_seconds))),
+                check=False,
             )
         except subprocess.TimeoutExpired:
             failures.append((label, script, "timeout"))
-            print(f"WARNING: {label} timed out; continuing other collectors.", flush=True)
+            print(f"WARNING: {label} timed out; continuing.", flush=True)
             continue
         if result.returncode:
             failures.append((label, script, f"exit {result.returncode}"))
@@ -79,28 +70,39 @@ def run_collectors():
         else:
             print(f"OK: {label} completed.", flush=True)
 
-    for label, script, cap in GOOGLE_GAP_FILL:
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            failures.append((label, script, "collection deadline exhausted"))
-            continue
-        print()
-        print(f"=== FINAL GOOGLE GAP-FILL: {label} ===", flush=True)
-        try:
-            result = subprocess.run(
-                [sys.executable, str(ROOT / "scripts" / script)],
-                cwd=ROOT, env=os.environ.copy(),
-                timeout=min(cap, max(1, int(remaining))), check=False,
-            )
-        except subprocess.TimeoutExpired:
-            failures.append((label, script, "timeout"))
-            continue
-        if result.returncode:
-            failures.append((label, script, f"exit {result.returncode}"))
+
+def run_collectors():
+    deadline = time.monotonic() + TOTAL_BUDGET_SECONDS
+    failures = []
+    env = os.environ.copy()
+    for _, script, _ in PRIMARY_COLLECTORS:
+        if script == "fetch_opencricket_profiles.py":
+            env["OPENCRICKET_MAX_PLAYERS"] = "5"
+        elif script == "fetch_opencricket_research.py":
+            env["OPENCRICKET_MAX_DETAILS"] = "20"
+        elif script == "fetch_bigballsdata_histories.py":
+            env["BIGBALLSDATA_MAX_MATCHES"] = "120"
+    if env.get("FORCE_REFRESH", "").casefold() == "true":
+        env["FORCE_HISTORY_REFRESH"] = "1"
+
+    _run_group(
+        PRIMARY_COLLECTORS, deadline=deadline, failures=failures, env=env,
+        reserve_seconds=GOOGLE_RESERVE_SECONDS,
+        label_prefix="INDEPENDENT COLLECTOR: ",
+    )
+    _run_group(
+        GOOGLE_GAP_FILL, deadline=deadline, failures=failures,
+        label_prefix="GOOGLE GAP-FILL: ",
+    )
+    _run_group(
+        OPTIONAL_FALLBACK_COLLECTORS, deadline=deadline, failures=failures,
+        label_prefix="OPTIONAL FALLBACK (AFTER GOOGLE): ",
+    )
 
     print()
     print("=== INDEPENDENT SECTION COLLECTOR SUMMARY ===")
-    print(f"Collectors planned: {len(PRIMARY_COLLECTORS) + len(GOOGLE_GAP_FILL)}; failures/skips: {len(failures)}")
+    planned = len(PRIMARY_COLLECTORS) + len(GOOGLE_GAP_FILL) + len(OPTIONAL_FALLBACK_COLLECTORS)
+    print(f"Collectors planned: {planned}; failures/skips: {len(failures)}")
     for label, script, reason in failures:
         print(f"- {label} ({script}): {reason}")
     # Failures are isolated; the strict section completeness gate controls report readiness.
