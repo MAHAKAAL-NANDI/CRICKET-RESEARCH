@@ -58,12 +58,20 @@ def clear_history(player):
     player.pop("history_coverage_note", None)
 
 
+def is_t20_family_format(value):
+    """Recognize T20-family labels with or without a men's/women's prefix."""
+    import re
+    normalized = " ".join(str(value or "").strip().upper().replace("’", "'").split())
+    normalized = re.sub(r"^(?:WOMEN'?S?|MEN'?S?)\\s+", "", normalized)
+    return normalized in {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
+
+
 def normalize_histories(data, mark=False, checked=None):
     match = data.get("target_match") or {}
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
     is_marked = bool(mark and checked and data.get("cricsheet_history_target_key") == key)
     gender = target_gender(match)
-    is_t20 = str(match.get("format") or "").upper() in {"T20", "T20I", "IT20"}
+    is_t20 = is_t20_family_format(match.get("format"))
     xi_names = confirmed_xi_names(data)
     for team in data.get("teams", []):
         team_name = str(team.get("name") or "")
@@ -80,8 +88,8 @@ def normalize_histories(data, mark=False, checked=None):
                 continue
             rows = [
                 row for row in player.get("recent_matches") or []
-                if str(row.get("format") or "").upper() in {"T20", "T20I", "IT20"}
-                and (gender == "female" or str(row.get("gender") or "").casefold() != "female")
+                if is_t20_family_format(row.get("format"))
+                and str(row.get("gender") or "").casefold() == gender
             ][:10]
             player["recent_matches"] = rows
             player["history_target_records"] = 10
