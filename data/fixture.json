@@ -1,80 +1,80 @@
 {
   "target_match": {
-    "team_1": "Brisbane Heat",
-    "team_2": "Adelaide Strikers",
-    "date": "2026-12-28",
+    "team_1": "Hobart Hurricanes",
+    "team_2": "Melbourne Stars",
+    "date": "2026-12-29",
     "time": "1:45 PM IST",
-    "venue": "The Gabba, Brisbane, Australia",
+    "venue": "Ninja Stadium (Bellerive Oval), Hobart, Australia",
     "format": "T20",
-    "competition": "KFC Big Bash League 2026/27 — Match 15",
-    "cricbuzz_match_id": "167537",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-    "cricket_australia_match_id": "CA:40733",
-    "cricket_australia_match_url": "https://web.cricket-australia.pulselive.com/matches/CA%3A40733/brisbane-heat-men-adelaide-strikers-men-match-15",
+    "competition": "KFC Big Bash League 2026/27 — Match 16",
+    "cricbuzz_match_id": "167541",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scores/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
+    "cricket_australia_match_id": "CA:40734",
+    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA%3A40734/hobart-hurricanes-men-melbourne-stars-men-match-16",
     "sources": [
-      "https://www.cricbuzz.com/cricket-match-facts/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-      "https://web.cricket-australia.pulselive.com/news/4628315/brisbane-heat-adelaide-strikers-gabba-copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "https://www.brisbaneheat.com.au/matches",
-      "https://www.adelaidestrikers.com.au/matches"
+      "https://www.cricbuzz.com/cricket-match-facts/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27",
+      "https://web.cricket-australia.pulselive.com/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "https://www.hobarthurricanes.com.au/matches",
+      "https://www.cricket.com.au/matches/CA%3A40734/hobart-hurricanes-men-melbourne-stars-men-match-16"
     ],
-    "venue_id": "209",
-    "venue_slug": "the-gabba-brisbane",
-    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
+    "venue_id": "39",
+    "venue_slug": "bellerive-oval",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167541/hbh-vs-mls-16th-match-big-bash-league-2026-27"
   },
-  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
+  "squad_source": "https://web.cricket-australia.pulselive.com/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
   "squad_sources": {
-    "Brisbane Heat": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-    "Adelaide Strikers": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
+    "Hobart Hurricanes": "https://web.cricket-australia.pulselive.com/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "Melbourne Stars": "https://web.cricket-australia.pulselive.com/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
   },
   "squads": {
-    "Brisbane Heat": [
-      "Hugh Weibgen",
-      "Jack Wildermuth",
-      "Tim Robinson",
-      "Nathan McSweeney",
-      "Bevon Jacobs",
-      "Marnus Labuschagne",
-      "Max Bryant",
-      "Tom Curran",
-      "Thomas Balkin",
-      "Spencer Johnson",
-      "Xavier Bartlett",
-      "Jimmy Peirson",
-      "Oli Patterson",
-      "Callum Vidler"
+    "Hobart Hurricanes": [
+      "Nathan Ellis",
+      "Marcus Bean",
+      "Nikhil Chaudhary",
+      "Tim David",
+      "Cameron Gannon",
+      "Nick Hobson",
+      "Shai Hope",
+      "Rishad Hossain",
+      "Ben McDermott",
+      "Will Prestwidge",
+      "Billy Stanlake",
+      "Tim Ward",
+      "Beau Webster",
+      "Adam Zampa"
     ],
-    "Adelaide Strikers": [
-      "Matthew Short",
-      "Ben Stokes",
-      "Mackenzie Harvey",
-      "Liam Scott",
-      "Mark Chapman",
-      "Jason Sangha",
-      "Jerrssis Wadia",
-      "Lachlan Bangs",
-      "Nathan McAndrew",
-      "Haris Rauf",
-      "Lloyd Pope",
-      "Harry Nielsen",
-      "Mitchell Perry",
-      "Connor Carroll"
+    "Melbourne Stars": [
+      "Peter Siddle",
+      "Finn Allen",
+      "Austin Anlezark",
+      "Liam Blackford",
+      "Hilton Cartwright",
+      "Liam Hatcher",
+      "Blake Macdonald",
+      "Glenn Maxwell",
+      "Hamish McKenzie",
+      "Craig Overton",
+      "Jamie Overton",
+      "Tom Rogers",
+      "Matthew Spoors",
+      "Mac Wright"
     ]
   },
   "player_roles": {
-    "Brisbane Heat": {},
-    "Adelaide Strikers": {}
+    "Hobart Hurricanes": {},
+    "Melbourne Stars": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
+    "target_match_key": "Hobart Hurricanes|Melbourne Stars|2026-12-29",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "Brisbane Heat": [],
-      "Adelaide Strikers": []
+      "Hobart Hurricanes": [],
+      "Melbourne Stars": []
     }
   },
-  "research_workflow_refresh": "2026-12-27T14:13:00.000Z"
+  "research_workflow_refresh": "2026-12-28T14:30:00.000Z"
 }
