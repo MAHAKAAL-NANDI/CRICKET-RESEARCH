@@ -196,7 +196,7 @@ def main():
             player["history_career_coverage"]={}
             player["role"]="Unverified"
             player["role_verified"]=False
-    evidence=[]; failures={}
+    evidence=[]; failures={}; rate_limited=False
     seen=set()
     max_rounds=max(1,min(int(os.environ.get("GOOGLE_SEARCH_MAX_ROUNDS","3")),20))
     rounds_completed=0
@@ -222,8 +222,16 @@ def main():
                           "retrieved_at":datetime.now(timezone.utc).isoformat()})
                 except Exception as exc:
                     failures.setdefault(section,[]).append(str(exc)[:240])
+                    if getattr(exc,"code",None)==429:
+                        rate_limited=True
+                        print("Google Search returned HTTP 429; stopping this research cycle to avoid further rate-limit requests.")
+                        break
+                if rate_limited:
+                    break
                 time.sleep(2.5)
-        if new_this_round==0:
+            if rate_limited:
+                break
+        if rate_limited or new_this_round==0:
             break
     # A published-squad name is accepted only when a Google result snippet
     # from an official team/competition domain independently contains both
@@ -296,7 +304,7 @@ def main():
       "search_engine":"Google Search",
       "target_match_key":"|".join(str(target.get(k) or "") for k in ("team_1","team_2","date")),
       "rounds":rounds_completed,
-      "max_rounds":max_rounds,
+      "max_rounds":max_rounds,\n      "rate_limited":rate_limited,
       "queries_by_section":plan,
       "evidence":list(unique.values()),
       "failures":failures,
@@ -307,7 +315,7 @@ def main():
     }
     RESEARCH.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print("Google Search-only research complete: "+str(len(plan))+" independent sections, "+str(len(unique))+" unique snippets across "+str(rounds_completed)+" rounds.")
-    print("Structured report completeness: "+("complete" if not incomplete else "NOT COMPLETE: "+", ".join(incomplete)))
+    print("Structured report completeness: "+("complete" if not incomplete else "NOT COMPLETE: "+", ".join(incomplete)))\n    if rate_limited: print("Google Search rate limit encountered; no fallback source was used.")
     if failures:
         for section,errors in sorted(failures.items()):
             print("Google Search errors ["+section+"]: "+" | ".join(errors[:2]))
