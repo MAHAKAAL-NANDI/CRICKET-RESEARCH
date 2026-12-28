@@ -47,6 +47,7 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', build)
         self.assertIn("--mark --full-published-squads", research)
         self.assertIn("--mark --full-published-squads", build)
+        self.assertIn("python scripts/enforce_t20_histories.py --full-published-squads", build)
         self.assertIn("--preserve-published-squads", research)
         self.assertIn("--preserve-published-squads", build)
         self.assertNotIn("Apply verified XI and remove non-playing squad members", build)
