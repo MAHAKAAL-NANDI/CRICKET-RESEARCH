@@ -60,7 +60,8 @@ class GroundStatsValidationTests(unittest.TestCase):
     def test_alert_renderer_uses_direct_section_records_without_hub(self):
         from pathlib import Path
         renderer = Path("scripts/render_template_image.py").read_text(encoding="utf-8")
-        self.assertIn("Read report evidence directly from the shared research document", renderer)\n        self.assertNotIn("source_hub", renderer)
+        self.assertIn("Read report evidence directly from the shared research document", renderer)
+        self.assertNotIn("source_hub", renderer)
         self.assertIn("if record_type == \\"match\\":\\n        return []", renderer)
         self.assertIn("MATCH.get(\"venue\",\"\")} • {MATCH.get(\"time\",\"\")}", renderer)
 
