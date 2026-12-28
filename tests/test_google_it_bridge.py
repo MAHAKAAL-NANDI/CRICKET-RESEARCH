@@ -110,6 +110,34 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertTrue(any('"Side A"' in query for query in queries))
         self.assertTrue(any('"Side B"' in query for query in queries))
 
+    def test_google_searches_each_report_section_and_each_team_independently(self):
+        queries = []
+        def searcher(query):
+            queries.append(query)
+            return ""
+        sections = bridge.section_search_queries(
+            "The Gabba, Brisbane, Australia", "2026-12-28",
+            ["Brisbane Heat", "Adelaide Strikers"],
+        )
+        self.assertEqual(
+            set(sections),
+            {
+                "venue_last_10", "ground_stats",
+                "team_last_5_1", "team_last_5_2",
+                "same_ground_last_5_1", "same_ground_last_5_2",
+                "h2h_last_5",
+            },
+        )
+        bridge.discover_scorecard_urls(
+            "The Gabba, Brisbane, Australia", "2026-12-28", searcher,
+            ["Brisbane Heat", "Adelaide Strikers"],
+        )
+        self.assertEqual(len(queries), sum(len(items) for items in sections.values()))
+        self.assertTrue(any('"Brisbane Heat" "The Gabba, Brisbane, Australia"' in q for q in queries))
+        self.assertTrue(any('"Adelaide Strikers" "The Gabba, Brisbane, Australia"' in q for q in queries))
+        self.assertTrue(any('"Brisbane Heat" "Adelaide Strikers"' in q for q in queries))
+        self.assertTrue(any("ground average first innings" in q for q in queries))
+
     def test_google_discovery_prioritizes_exact_ground_and_expands_candidate_cap(self):
         queries = []
         links = "".join(
