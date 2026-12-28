@@ -63,6 +63,7 @@ on:
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
       - scripts/load_fixture_json.py
+      - scripts/enforce_t20_histories.py
       - scripts/validate_research_ready.py
       - tests/test_player_history_readiness.py
       - tests/test_player_history_coverage.py
