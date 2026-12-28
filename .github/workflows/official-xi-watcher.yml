@@ -79,6 +79,8 @@ jobs:
         if: steps.window.outputs.active == 'true'
         env:
           MATCH_SLOT: ${{ inputs.slot || '1' }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
         run: python scripts/poll_official_xi.py --timeout-seconds 0
       - name: Dispatch complete squad preview for this fixture
         if: steps.window.outputs.pre_match == 'true' && steps.verify.outputs.confirmed != 'true'
