@@ -86,17 +86,33 @@ class ProfileIdentityParser(HTMLParser):
 
 
 def google_profile_candidates(player_name, searcher=None):
-    query = 'site:espncricinfo.com/cricketers/ "' + str(player_name).strip() + '" matches'
-    url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
-    html = (searcher or fetch)(url)
-    lowered = str(html or "").casefold()
-    if any(term in lowered for term in ("unusual traffic", "recaptcha", "captcha", "consent.google.com")):
-        raise RuntimeError("Google player-profile discovery returned a challenge page.")
-    parser = GooglePlayerProfileParser()
-    parser.feed(str(html or ""))
-    unique = {}
-    for item in parser.profiles:
-        unique[item["player_id"]] = item
+    name = str(player_name).strip()
+    # Repeat Google discovery with distinct query formulations. Keep searching
+    # after the first hit so ambiguous profiles are detected rather than silently
+    # accepting whichever result happened to rank first.
+    queries = (
+        f'site:espncricinfo.com/cricketers/ "{name}" matches',
+        f'site:espncricinfo.com/cricketers "{name}" T20 statistics',
+        f'"{name}" ESPNcricinfo cricketer profile T20',
+    )
+    unique, failures = {}, []
+    search = searcher or fetch
+    for query in queries:
+        url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
+        try:
+            page = search(url)
+        except Exception as exc:
+            failures.append(f"{query}: {exc}")
+            continue
+        lowered = str(page or "").casefold()
+        if any(term in lowered for term in ("unusual traffic", "recaptcha", "captcha", "consent.google.com")):
+            raise RuntimeError("Google player-profile discovery returned a challenge page.")
+        parser = GooglePlayerProfileParser()
+        parser.feed(str(page or ""))
+        for item in parser.profiles:
+            unique[item["player_id"]] = item
+    if not unique and failures:
+        raise RuntimeError("All Google player-profile query variants failed: " + " | ".join(failures))
     return list(unique.values())
 
 
