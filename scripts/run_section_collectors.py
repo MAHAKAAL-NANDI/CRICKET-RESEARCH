@@ -130,7 +130,7 @@ def _google_sections_complete():
         return False
     if result.returncode == 0:
         return True
-    detail = (result.stdout + "\\n" + result.stderr).strip().splitlines()
+    detail = (result.stdout + "\n" + result.stderr).strip().splitlines()
     if detail:
         print("Google section completeness check: " + detail[-1][:400], flush=True)
     return False
