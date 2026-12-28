@@ -221,6 +221,7 @@ def main():
     data["google_search_only"]={
       "policy":"google_search_only_no_external_page_fetch_no_apis",
       "search_engine":"Google Search",
+      "target_match_key":"|".join(str(target.get(k) or "") for k in ("team_1","team_2","date")),
       "rounds":rounds_completed,
       "max_rounds":max_rounds,
       "queries_by_section":plan,
