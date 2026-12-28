@@ -24,9 +24,13 @@ def main():
         from xi_validation import valid_source_url
     except ImportError:
         from scripts.xi_validation import valid_source_url
-    if not valid_source_url(source): raise SystemExit("Fixture loader: squad_source must be a Google Search result URL.")
+    source_is_google=valid_source_url(source)
     team_sources={team:str(squad_sources.get(team) or source).strip() for team in names}
-    if any(not valid_source_url(value) for value in team_sources.values()): raise SystemExit("Fixture loader: each team squad source must be a Google Search result URL.")
+    team_sources_are_google=bool(team_sources) and all(valid_source_url(value) for value in team_sources.values())
+    if not (source_is_google and team_sources_are_google):
+        # Fixture roster names remain search candidates, not verified squads.
+        source=""
+        team_sources={team:"" for team in names}
     key="|".join([names[0],names[1],date]); squad_names={}
     data=json.loads(DATA.read_text(encoding="utf-8"))
     for name in names:
@@ -58,7 +62,7 @@ def main():
     if fixture_identity_matches:
         data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
             "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
-            "sources":list(dict.fromkeys([source]+list(team_sources.values())))}
+            "sources":[value for value in dict.fromkeys([source]+list(team_sources.values())) if valid_source_url(value)]}
         data["official_playing_xi"]=fixture_xi
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
@@ -71,9 +75,10 @@ def main():
         "sources":list(dict.fromkeys([source]+list(team_sources.values())))}
     if same_fixture:
         prior_squad=data.get("squad_source") or {}
-        data["squad_source"]={**prior_squad,"status":"published_match_squads","fixture_key":key,"source":source,
+        data["squad_source"]={**prior_squad,"status":"published_match_squads" if source else "unverified_source","fixture_key":key,"source":source,
             "checked_at":prior_squad.get("checked_at") or datetime.now(timezone.utc).isoformat(),"sources":team_sources,
-            "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
+            "note":("Google Search evidence for this exact published squad; preview only, not the official playing XI."
+                    if source else "Fixture roster names are unverified candidates only; Google Search must verify every published squad member before report use.")}
         team_records=[]
         for name in names:
             prior_players={norm(p.get("name")):p for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name")}
@@ -83,6 +88,14 @@ def main():
             if not xi_confirmed:
                 existing={norm(p.get("name")) for p in merged}
                 merged.extend(player_record(str(p.get("name") or "").strip(),p,role_maps[name].get(norm(p.get("name")))) for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name") and norm(p.get("name")) not in existing)
+            if not source:
+                for player in merged:
+                    player["recent_matches"]=[]
+                    player["batting"]={}
+                    player["bowling"]={}
+                    player["history_sources_checked"]=[]
+                    player["history_verified_records"]=0
+                    player["history_status"]="pending_google_search_evidence"
             team_records.append({"name":name,"players":merged,"squad_source":team_sources[name]})
         data["teams"]=team_records
     else:
@@ -92,8 +105,8 @@ def main():
             if xi_confirmed and (len(roster)!=11 or len({norm(n) for n in roster})!=11):
                 raise SystemExit(f"Fixture loader: confirmed XI for {name} is not exactly 11 unique names.")
             data["teams"].append({"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in roster]})
-        data["squad_source"]={"status":"official_playing_xi" if xi_confirmed else "published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
-            "note":"Verified XI for this exact fixture; squad extras removed." if xi_confirmed else "Published match squads for this exact fixture; preview only, not the official playing XI."}
+        data["squad_source"]={"status":"official_playing_xi" if xi_confirmed else ("published_match_squads" if source else "unverified_source"),"fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
+            "note":"Verified XI for this exact fixture; squad extras removed." if xi_confirmed else ("Google Search evidence for this exact published squad; preview only, not the official playing XI." if source else "Fixture roster names are unverified candidates only; Google Search must verify every published squad member before report use.")}
         for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
             data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
         if not xi_confirmed:
