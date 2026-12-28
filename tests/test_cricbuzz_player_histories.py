@@ -55,6 +55,17 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(KNOWN_PROFILE_LINKS["finnallen"][1], "finn-allen-c")
         self.assertEqual(KNOWN_PROFILE_LINKS["jamieoverton"][1], "j-overton")
 
+    def test_run490_published_squad_profiles_have_exact_cricbuzz_ids(self):
+        from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
+        expected = {
+            "olipatterson": ("1431019", "oli-patterson"),
+            "callumvidler": ("53776", "callum-vidler"),
+            "lachlanbangs": ("23181", "lachlan-bangs"),
+            "mitchellperry": ("15760", "mitchell-perry"),
+        }
+        for name, profile in expected.items():
+            self.assertEqual(KNOWN_PROFILE_LINKS[name], profile)
+
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
         <a href="https://www.cricbuzz.com/profiles/10940/kamindu-mendis">Kamindu Mendis <span>Batting Allrounder</span></a>
