@@ -1,9 +1,13 @@
 """Regression checks for the locked Google-only and verified-role baseline."""
+import sys
 import unittest
 from pathlib import Path
-from scripts.build_report import role_group
 
 ROOT = Path(__file__).resolve().parents[1]
+# build_report imports sibling scripts as top-level modules; make that directory
+# available when unittest discovery imports this test from the tests directory.
+sys.path.insert(0, str(ROOT / "scripts"))
+from scripts.build_report import role_group
 
 
 class AuditRemediationPolicyTests(unittest.TestCase):
