@@ -36,7 +36,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         for workflow in workflows:
             text = workflow.read_text(encoding="utf-8")
             match = re.search(
-                r"Run independent section collectors[^\\n]*\\n(?:[^\\n]*\\n){0,3}\\s+timeout-minutes:\\s*(\\d+)",
+                r"Run independent section collectors[^\n]*\n(?:[^\n]*\n){0,3}\s+timeout-minutes:\s*(\d+)",
                 text,
             )
             self.assertIsNotNone(match, str(workflow))
