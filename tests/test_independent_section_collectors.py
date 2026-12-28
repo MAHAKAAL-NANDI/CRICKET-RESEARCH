@@ -20,10 +20,11 @@ class FakeProcess:
 class IndependentSectionCollectorTests(unittest.TestCase):
     def test_google_gap_fill_precedes_optional_statsguru_fallback(self):
         self.assertTrue(runner.PRIMARY_COLLECTORS)
-        self.assertEqual(runner.GOOGLE_GAP_FILL[0][1], "fetch_google_player_histories.py")
+        self.assertEqual(runner.GOOGLE_GAP_FILL[0][1], "fetch_google_discovered_venue.py")
+        self.assertIn("fetch_google_player_histories.py", [item[1] for item in runner.GOOGLE_GAP_FILL])
         self.assertEqual(runner.GOOGLE_GAP_FILL[-1][1], "google_it_bridge.py")
-        self.assertNotIn("fetch_google_discovered_venue.py",
-                         [item[1] for item in runner.GOOGLE_GAP_FILL])
+        self.assertIn("fetch_google_discovered_venue.py",
+                      [item[1] for item in runner.GOOGLE_GAP_FILL])
         self.assertTrue(all(item not in runner.PRIMARY_COLLECTORS for item in runner.GOOGLE_GAP_FILL))
         statsguru = [item for item in runner.OPTIONAL_FALLBACK_COLLECTORS
                      if item[1] == "fetch_espncricinfo_statsguru_direct.py"]
@@ -57,9 +58,10 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertIn("fetch_cricbuzz_player_histories.py", scripts)
         self.assertNotIn("fetch_espncricinfo_statsguru_direct.py", scripts)
 
+    @patch("scripts.run_section_collectors._google_sections_complete", return_value=True)
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.Popen")
-    def test_failure_of_one_collector_does_not_stop_later_collectors(self, popen, _clock):
+    def test_failure_of_one_collector_does_not_stop_later_collectors(self, popen, _clock, _complete):
         total = (len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL)
                  + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
         popen.side_effect = [FakeProcess(returncode=1)] + [
@@ -70,9 +72,10 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertTrue(all(call.kwargs.get("start_new_session") is True
                             for call in popen.call_args_list))
 
+    @patch("scripts.run_section_collectors._google_sections_complete", return_value=True)
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.Popen")
-    def test_google_runs_after_primary_collectors_and_before_statsguru(self, popen, _clock):
+    def test_google_runs_after_primary_collectors_and_before_statsguru(self, popen, _clock, _complete):
         popen.return_value = FakeProcess(returncode=0)
         runner.run_collectors()
         called = [Path(call.args[0][-1]).name for call in popen.call_args_list]
@@ -89,6 +92,22 @@ class IndependentSectionCollectorTests(unittest.TestCase):
                         called.index("fetch_espncricinfo_statsguru_direct.py"))
         self.assertLess(called.index("google_it_bridge.py"),
                         called.index("fetch_espncricinfo_statsguru_direct.py"))
+
+
+    @patch("scripts.run_section_collectors._google_sections_complete", side_effect=[False, True])
+    @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
+    @patch("scripts.run_section_collectors.subprocess.Popen")
+    def test_google_repeats_all_independent_searches_until_sections_validate(
+            self, popen, _clock, complete):
+        popen.return_value = FakeProcess(returncode=0)
+        self.assertEqual(runner.run_collectors(), 0)
+        called = [Path(call.args[0][-1]).name for call in popen.call_args_list]
+        primary = [item[1] for item in runner.PRIMARY_COLLECTORS]
+        google = [item[1] for item in runner.GOOGLE_GAP_FILL]
+        self.assertEqual(called[:len(primary)], primary)
+        self.assertEqual(called[len(primary):len(primary) + len(google)], google)
+        self.assertEqual(called[len(primary) + len(google):len(primary) + 2 * len(google)], google)
+        self.assertEqual(complete.call_count, 2)
 
     @patch("scripts.run_section_collectors.os.killpg")
     @patch("scripts.run_section_collectors.time.monotonic", side_effect=[0, 0, 2])
