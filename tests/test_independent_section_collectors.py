@@ -20,6 +20,13 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         )
         self.assertGreaterEqual(entry[2], 600)
 
+    def test_cricbuzz_history_collector_has_time_for_all_incomplete_squad_players(self):
+        entry = next(
+            item for item in runner.PRIMARY_COLLECTORS
+            if item[1] == "fetch_cricbuzz_player_histories.py"
+        )
+        self.assertGreaterEqual(entry[2], 360)
+
     def test_independent_plan_includes_required_section_sources(self):
         scripts = {script for _, script, _ in runner.PRIMARY_COLLECTORS}
         self.assertIn("fetch_h2h_cricsheet.py", scripts)
