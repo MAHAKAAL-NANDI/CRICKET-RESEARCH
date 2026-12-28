@@ -26,10 +26,10 @@ KNOWN_PROFILE_LINKS = {
     # Exact Cricbuzz profile identities independently matched to the current
     # Hobart Hurricanes / Melbourne Stars published squads.
     "timward": ("17937", "tim-ward"),
-    "finnallen": ("11172", "finn-allen"),
+    "finnallen": ("11172", "finn-allen-c"),
     "austinanlezark": ("1449041", "austin-anlezark"),
     "liamblackford": ("1462870", "liam-blackford-wk"),
-    "jamieoverton": ("8512", "jamie-overton"),
+    "jamieoverton": ("8512", "j-overton"),
     "marcusbean": ("1449141", "marcus-bean"),
     "blakemacdonald": ("13548", "blake-macdonald"),
     "hamishmckenzie": ("32749", "hamish-mckenzie"),
