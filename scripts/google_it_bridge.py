@@ -119,6 +119,8 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
     ]
     for team in teams[:2]:
         queries.extend([
+            f'site:espncricinfo.com/series/ "{team}" "{venue}" "full scorecard" T20',
+            f'site:espncricinfo.com "{team}" "{venue}" "full-scorecard" T20',
             f'site:espncricinfo.com/series/ "{team}" "full scorecard" T20',
             f'site:espncricinfo.com "{team}" "full-scorecard" T20 {year}',
         ])
