@@ -44,6 +44,15 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(w["bowling"]["runs"], 45)
         self.assertEqual(w["bowling"]["overs"], "4")
 
+    def test_verified_current_bbl_squad_profile_registry_covers_history_gaps(self):
+        from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
+        expected = {
+            "timward", "finnallen", "austinanlezark", "liamblackford",
+            "jamieoverton", "marcusbean", "blakemacdonald", "hamishmckenzie",
+        }
+        self.assertTrue(expected.issubset(KNOWN_PROFILE_LINKS))
+        self.assertEqual(KNOWN_PROFILE_LINKS["liamblackford"][0], "1462870")
+
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
         <a href="https://www.cricbuzz.com/profiles/10940/kamindu-mendis">Kamindu Mendis <span>Batting Allrounder</span></a>
