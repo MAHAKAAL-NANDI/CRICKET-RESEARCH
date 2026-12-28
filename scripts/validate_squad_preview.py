@@ -24,7 +24,7 @@ HISTORY_STATUSES = {
 
 def valid_https(url):
     parsed = urlparse(str(url or ""))
-    return parsed.scheme == "https" and bool(parsed.netloc)
+    return parsed.scheme == "https" and (parsed.hostname or "").casefold().rstrip(".") in {"google.com", "www.google.com"} and parsed.path == "/search"
 
 
 def require_records(records, count, label, fields):
