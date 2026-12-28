@@ -53,10 +53,16 @@ def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_
             break
         print()
         print(f"=== {label_prefix}{label} ===", flush=True)
+        run_env = (env or os.environ.copy()).copy()
+        if run_env.get("FORCE_REFRESH", "").casefold() == "true":
+            if script == "fetch_cricsheet_histories.py":
+                run_env["FORCE_HISTORY_REFRESH"] = "1"
+            elif script == "fetch_bigballsdata_histories.py":
+                run_env["FORCE_HISTORY_REFRESH"] = "true"
         try:
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / script)],
-                cwd=ROOT, env=(env or os.environ.copy()),
+                cwd=ROOT, env=run_env,
                 timeout=min(cap, max(1, int(remaining - reserve_seconds))),
                 check=False,
             )
@@ -82,8 +88,6 @@ def run_collectors():
             env["OPENCRICKET_MAX_DETAILS"] = "20"
         elif script == "fetch_bigballsdata_histories.py":
             env["BIGBALLSDATA_MAX_MATCHES"] = "120"
-            if env.get("FORCE_REFRESH", "").casefold() == "true":
-                env["FORCE_HISTORY_REFRESH"] = "true"
 
     _run_group(
         PRIMARY_COLLECTORS, deadline=deadline, failures=failures, env=env,
