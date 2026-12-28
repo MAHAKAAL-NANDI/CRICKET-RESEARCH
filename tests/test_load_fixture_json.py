@@ -89,6 +89,18 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
             self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
             self.assertTrue(all(p["name"] in fixture["squads"][team["name"]] for team in loaded["teams"] for p in team["players"]))
+    def test_fixture_can_be_checked_before_published_squads_exist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); fixture=self.fixture()
+            fixture["squads"]={}
+            fixture["squad_source"]=""
+            fixture["squad_sources"]={}
+            self.prepare(root,fixture,self.research())
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["target_match"]["team_1"],"Team A")
+            self.assertEqual(loaded["squad_source"]["status"],"unverified_source")
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[0,0])
+
     def test_legacy_external_squad_source_is_quarantined_as_unverified(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture()
