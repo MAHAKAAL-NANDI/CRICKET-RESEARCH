@@ -8,47 +8,8 @@ try:
 except ImportError:  # Support direct execution from the scripts directory.
     from player_name_aliases import canonical_player_name
 
-ALLOWED_HOSTS = (
-    "windiescricket.com",
-    "pcb.com.pk",
-    "icc-cricket.com",
-    "ilt20.ae",
-    "gulfgiants.com",
-    "dubaicapitals.com",
-    "tigercricket.com.bd",
-    "cricket.af",
-    "hkcricket.org",
-    "cricketnepal.org.np",
-    "cricketmalaysia.com",
-    "cricketnamibia.com",
-    "cricketscotland.com",
-    "emiratescricket.com",
-    "usacricket.org",
-    "ugandacricket.com",
-    "kncb.nl",
-    "bcb.bd",
-    "cricket.com.au",
-    "perthscorchers.com.au",
-    "hobarthurricanes.com.au",
-    "bcci.tv", "scores-bcci.epicon.in", "bccitv-widget.epicon.in",
-    "ecb.co.uk",
-    "cricket.co.za",
-    "srilankacricket.lk",
-    "bcb.com.bd",
-    "nzcricket.co.nz",
-    "cricketireland.ie",
-    "afghanistancricket.net",
-    "zimcricket.org",
-    "cricket.com.au",
-    "bigbash.com.au",
-    "perthscorchers.com.au",
-    "hobarthurricanes.com.au",
-    "bplt20.com.bd",
-    "sa20.co.za",
-    "gulfgiants.com",
-    "dubaicapitals.com",
-    "ilt20.ae",
-)
+# The only permitted provenance is a Google Search result page URL.
+ALLOWED_HOSTS = ("google.com", "www.google.com")
 
 def normalized_name(value):
     return canonical_player_name(value)
@@ -61,7 +22,8 @@ def valid_source_url(value):
             parsed.scheme == "https"
             and not parsed.username
             and not parsed.password
-            and any(host == allowed or host.endswith("." + allowed) for allowed in ALLOWED_HOSTS)
+            and host in ALLOWED_HOSTS
+            and parsed.path == "/search"
         )
     except ValueError:
         return False
@@ -87,7 +49,9 @@ def validate_official_xi(data, now=None):
     if xi.get("target_match_key") != expected_key or not all(match.get(k) for k in ("team_1", "team_2", "date")):
         return False, "XI target fixture key does not match."
     if not valid_source_url(xi.get("source")):
-        return False, "XI source must be an HTTPS URL on an approved cricket or official-team domain."
+        return False, "XI provenance must be a Google Search result URL; third-party source URLs are prohibited."
+    if "google search" not in str(xi.get("verification_method") or "").casefold():
+        return False, "XI verification must explicitly identify Google Search evidence."
     # An explicit announcement timestamp is preferred. Some official live
     # scorecards expose the confirmed toss/playing-XI panel but no announcement
     # timestamp. For those pages only, record when the verified official
