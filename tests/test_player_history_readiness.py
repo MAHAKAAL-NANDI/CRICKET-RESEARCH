@@ -67,7 +67,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         )
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
-        self.assertIn("short-career coverage requires at least two distinct Google Search", reason)
+        self.assertIn("no verified player-history records", reason)
 
 if __name__ == "__main__":
     unittest.main()
