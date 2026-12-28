@@ -33,7 +33,7 @@ TEST_SQUADS = {
     ],
 }
 
-def run_squad_loader(data, research_path):
+def run_squad_loader(data, research_path, apply_verified_xi=False):
     target = data["target_match"]
     fixture = {
         "target_match": target,
@@ -45,7 +45,7 @@ def run_squad_loader(data, research_path):
     old_data, old_fixture = squads.DATA, squads.FIXTURE
     squads.DATA, squads.FIXTURE = research_path, fixture_path
     try:
-        squads.main()
+        squads.main(apply_verified_xi=apply_verified_xi)
     finally:
         squads.DATA, squads.FIXTURE = old_data, old_fixture
 
@@ -157,7 +157,7 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            run_squad_loader(data, path)
+            run_squad_loader(data, path, apply_verified_xi=True)
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [11, 11])
         self.assertEqual(updated["squad_source"]["status"], "official_playing_xi")
