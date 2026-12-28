@@ -125,7 +125,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
 
     def test_new_fixture_clears_collector_cache_and_old_research(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); fixture=self.fixture(); fixture["target_match"]["date"]="2099-12-21"; fixture["squad_source"]="https://board.example/new-match"
+            root=Path(tmp); fixture=self.fixture(); fixture["target_match"]["date"]="2099-12-21"; fixture["squad_source"]="https://www.google.com/search?q=new+match"
             self.prepare(root,fixture,self.research()); loaded=self.run_loader(root)
             self.assertEqual(loaded["h2h_last_5"],[]); self.assertEqual(loaded["venue_last_10_matches"],[])
             self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
