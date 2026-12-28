@@ -33,6 +33,11 @@ def missing_sections(research: dict) -> list[str]:
     missing = []
     if not research.get("target_match"):
         missing.append("fixture")
+    if len(teams) < 2 or any(len(team.get("players") or []) < 11 for team in teams[:2]):
+        missing.append("published_squads")
+    xi = research.get("official_playing_xi") or {}
+    if xi.get("status") != "verified":
+        missing.append("official_xi")
     if len(research.get("h2h_last_5") or []) < 5:
         missing.append("h2h_last_5")
     if len(research.get("venue_last_10_matches") or []) < 10:
@@ -82,7 +87,12 @@ def run_sequential_domain_search(*, research: dict, query_plan: dict, searcher,
             # panels, while player-scoped and squad queries stay active if histories
             # or squad data remain missing.
             normalized = section.split(":", 1)[0]
-            if normalized not in gaps and section not in gaps:
+            relevant = (normalized in gaps or section in gaps
+                or (section.startswith("team_last_5_") and "team_last_5" in gaps)
+                or (section.startswith("same_ground_last_5_") and "same_ground_last_5" in gaps)
+                or (section.startswith("player:") and "player_histories" in gaps)
+                or (section.startswith("published_squad:") and "published_squads" in gaps))
+            if not relevant:
                 continue
             for base_query in query_plan[section]:
                 query = f"site:{domain} {base_query}"
