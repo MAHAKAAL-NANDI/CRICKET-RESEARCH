@@ -82,7 +82,7 @@ def query_plan(data):
         for player in side.get("players",[]):
             name=str(player.get("name") or "").strip()
             if name:
-                q["squad_candidate:"+name]=[f'"{name}" "{team}" "{opponent}" squad {day} official cricket']
+                q["squad_candidate:"+team+":"+name]=[f'"{name}" "{team}" "{opponent}" squad {day} official cricket']
                 q["player:"+name]=[f'"{name}" cricket T20 batting bowling career scorecard']
     q["official_xi"]=[f'"{a}" "{b}" playing XI official {day}',f'"{a}" "{b}" toss playing XI {day}']
     return q
@@ -168,7 +168,7 @@ def main():
             player_name=str(player.get("name") or "").strip()
             matches=[]
             for row in evidence:
-                if row.get("section")!="squad_candidate:"+player_name:
+                if row.get("section")!="squad_candidate:"+team_name+":"+player_name:
                     continue
                 host=(urllib.parse.urlsplit(str(row.get("result_url") or "")).hostname or "").casefold().rstrip(".")
                 official=any(host==root or host.endswith("."+root) for root in official_hosts)
