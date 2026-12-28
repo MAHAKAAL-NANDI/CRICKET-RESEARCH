@@ -16,12 +16,12 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         return json.loads((root/"data"/"research.json").read_text(encoding="utf-8"))
     def fixture(self):
         return {"target_match":{"team_1":"Team A","team_2":"Team B","date":"2099-12-20","time":"20:00 IST","venue":"Ground","format":"T20","cricbuzz_match_id":"12345"},
-            "squads":{"Team A":[f"A{i}" for i in range(14)],"Team B":[f"B{i}" for i in range(14)]},"squad_source":"https://board.example/match-preview"}
+            "squads":{"Team A":[f"A{i}" for i in range(14)],"Team B":[f"B{i}" for i in range(14)]},"squad_source":"https://www.google.com/search?q=published+squad"}
     def run_squad_loader(self,root):
         subprocess.run(["python",str(root/"scripts"/"fetch_match_squads.py")],check=True,cwd=root,capture_output=True,text=True)
         return json.loads((root/"data"/"research.json").read_text(encoding="utf-8"))
     def research(self):
-        xi={"status":"confirmed","target_match_key":"Team A|Team B|2099-12-20","source":"https://www.windiescricket.com/match/123","announced_at":"2026-12-20T10:00:00+00:00",
+        xi={"status":"confirmed","target_match_key":"Team A|Team B|2099-12-20","source":"https://www.google.com/search?q=official+playing+XI","announced_at":"2026-12-20T10:00:00+00:00",
             "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]}}
         return {"target_match":{"team_1":"Team A","team_2":"Team B","date":"2099-12-20","time":"20:00 IST","venue":"Ground"},
             "teams":[{"name":team,"players":[{"name":name,"batting":{"runs":33},"bowling":{"wickets":1},"recent_matches":[{"match_id":"m1"}],"history_required_records":1} for name in xi["teams"][team]]} for team in ("Team A","Team B")],
@@ -60,7 +60,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertFalse(players["Team A"]["A3"]["role_verified"])
             self.assertTrue(players["Team A"]["A0"]["role_verified"])
 
-    def test_icc_match_centre_url_survives_fixture_loading(self):
+    def test_external_match_centre_url_is_not_retained_as_research_provenance(self):
         fixture = self.fixture()
         icc_url = "https://www.icc-cricket.com/matches/270285/india-vs-sri-lanka"
         fixture["target_match"]["icc_match_url"] = icc_url
@@ -69,15 +69,15 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             root = Path(tmp)
             self.prepare(root, fixture, {})
             loaded = self.run_loader(root)
-            self.assertEqual(loaded["target_match"]["icc_match_url"], icc_url)
-            self.assertIn(icc_url, loaded["target_match"]["sources"])
+            self.assertNotIn("icc_match_url", loaded["target_match"])
+            self.assertTrue(all(url.startswith("https://www.google.com/search") for url in loaded["target_match"]["sources"]))
 
     def test_fixture_bound_xi_without_announcement_timestamp_is_rejected(self):
         fixture=self.fixture()
         fixture["official_playing_xi"]={
             "status":"confirmed","target_match_key":"Team A|Team B|2099-12-20",
             "target_match_venue":"Ground","target_match_id":"12345",
-            "source":"https://www.bcci.tv/matches/example/scorecard",
+            "source":"https://www.google.com/search?q=official+scorecard",
             "source_type":"official_live_scorecard","announced_at":None,
             "observed_at":"2026-12-24T08:00:00+00:00",
             "teams":{"Team A":[f"A{i}" for i in range(11)],"Team B":[f"B{i}" for i in range(11)]},
