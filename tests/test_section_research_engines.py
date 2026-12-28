@@ -331,6 +331,10 @@ class SectionEnginePlanTests(unittest.TestCase):
         self.assertGreaterEqual(len(SECTION_ENGINES["venue_last_10"]), 3)
         self.assertIn("scripts/fetch_opencricket_research.py",
                       [item[0] for item in SECTION_ENGINES["h2h_last_5"]])
+        google = [item for item in SECTION_ENGINES["player_histories"]
+                  if item[0] == "scripts/fetch_google_player_histories.py"]
+        self.assertEqual(len(google), 1)
+        self.assertGreaterEqual(google[0][1], 50 * 12)
 
     def test_shared_adapters_are_serially_reusable_across_engines(self):
         from scripts.run_section_research import SECTION_ENGINES

@@ -8,6 +8,7 @@ on:
       - feat/central-source-hub
       - implement-section-engines
       - google-only-search-hardening
+      - fix/google-player-history-50-rounds
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -28,6 +29,8 @@ on:
       - scripts/source_hub.py
       - scripts/fetch_cricbuzz_player_histories.py
       - scripts/fetch_espn_player_histories.py
+      - scripts/fetch_google_player_histories.py
+      - tests/test_google_player_history_50_rounds.py
       - tests/test_espn_player_histories.py
       - scripts/fetch_pcb_top_end_histories.py
       - scripts/fetch_pavilion_t20_max_histories.py
@@ -95,7 +98,8 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # The 50-round per-player Google fallback needs a longer research window.
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 1
