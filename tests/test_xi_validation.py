@@ -112,6 +112,13 @@ class OfficialXIValidationTests(unittest.TestCase):
         from scripts.xi_validation import normalized_name
         self.assertEqual(normalized_name("Tom Rogers"), normalized_name("Thomas Stewart Rogers"))
 
+    def test_rejects_confirmed_xi_with_empty_player_roles(self):
+        data = self.valid_data()
+        data["official_playing_xi"]["player_roles"] = {}
+        valid, reason = validate_official_xi(data)
+        self.assertFalse(valid)
+        self.assertIn("player_roles", reason)
+
     def test_requires_exactly_eleven_unique_players_and_exact_fixture(self):
         data=self.valid_data()
         self.assertTrue(validate_official_xi(data)[0])
