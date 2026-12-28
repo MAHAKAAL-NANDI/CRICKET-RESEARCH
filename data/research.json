@@ -3430,7 +3430,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-27T22:47:42.565437+00:00"
+      "squad_checked_at": "2026-12-28T03:48:41.766680+00:00"
     },
     {
       "name": "Adelaide Strikers",
@@ -6781,7 +6781,7 @@
         }
       ],
       "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
-      "squad_checked_at": "2026-12-27T22:47:42.565437+00:00"
+      "squad_checked_at": "2026-12-28T03:48:41.766680+00:00"
     }
   ],
   "squad_source": {
@@ -6792,7 +6792,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-    "checked_at": "2026-12-27T22:47:42.565437+00:00",
+    "checked_at": "2026-12-28T03:48:41.766680+00:00",
     "note": "Full published squads retained for men's T20-family research independently of official XI status."
   },
   "h2h_last_5": [
@@ -7289,7 +7289,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-    "checked_at": "2026-12-27T22:47:42.565437+00:00",
+    "checked_at": "2026-12-28T03:48:41.766680+00:00",
     "teams": {
       "Brisbane Heat": [
         "Nathan McSweeney",
@@ -7527,12 +7527,14 @@
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
     "Callum Vidler": "HTTP Error 403: Forbidden",
-    "Mitchell Perry": "HTTP Error 403: Forbidden",
-    "Lachlan Bangs": "HTTP Error 403: Forbidden",
-    "Oli Patterson": "HTTP Error 403: Forbidden"
+    "Matthew Short": "Google did not identify one unambiguous ESPN player profile for Matthew Short.",
+    "Spencer Johnson": "Google did not identify one unambiguous ESPN player profile for Spencer Johnson.",
+    "Oli Patterson": "Google did not identify one unambiguous ESPN player profile for Oli Patterson.",
+    "Lachlan Bangs": "Google did not identify one unambiguous ESPN player profile for Lachlan Bangs.",
+    "Mitchell Perry": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-28T03:47:51.324434+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-28T03:48:43.805377+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_checked_at": "2026-12-27T22:44:47.499207+00:00",
   "google_squad_source_candidates": [
@@ -7565,7 +7567,7 @@
       }
     }
   ],
-  "google_squad_discovery_checked_at": "2026-12-27T22:47:42.054636+00:00",
+  "google_squad_discovery_checked_at": "2026-12-28T03:48:41.749043+00:00",
   "google_verified_squad_sources": {
     "Brisbane Heat": {
       "team": "Brisbane Heat",
@@ -7669,7 +7671,7 @@
     ]
   },
   "google_squad_verification_status": "complete",
-  "google_squad_verified_at": "2026-12-27T22:47:42.557701+00:00",
-  "google_it_search_round": 777,
-  "google_it_search_round_updated_at": "2026-12-28T03:47:51.333913+00:00"
+  "google_squad_verified_at": "2026-12-28T03:48:41.758209+00:00",
+  "google_it_search_round": 778,
+  "google_it_search_round_updated_at": "2026-12-28T03:48:43.813470+00:00"
 }
