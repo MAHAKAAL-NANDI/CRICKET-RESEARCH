@@ -33,6 +33,7 @@ PRIMARY_COLLECTORS = (
 )
 
 GOOGLE_GAP_FILL = (
+    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 420),
     ("Google gap-fill / target-ground venue records", "fetch_google_discovered_venue.py", 180),
     ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),
 )
