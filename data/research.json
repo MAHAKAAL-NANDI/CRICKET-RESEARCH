@@ -7527,14 +7527,14 @@
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
     "Callum Vidler": "HTTP Error 403: Forbidden",
-    "Spencer Johnson": "Google did not identify one unambiguous ESPN player profile for Spencer Johnson.",
-    "Oli Patterson": "Google did not identify one unambiguous ESPN player profile for Oli Patterson.",
-    "Matthew Short": "Google did not identify one unambiguous ESPN player profile for Matthew Short.",
-    "Lachlan Bangs": "Google did not identify one unambiguous ESPN player profile for Lachlan Bangs.",
-    "Mitchell Perry": "HTTP Error 403: Forbidden"
+    "Spencer Johnson": "HTTP Error 403: Forbidden",
+    "Matthew Short": "HTTP Error 403: Forbidden",
+    "Oli Patterson": "HTTP Error 403: Forbidden",
+    "Mitchell Perry": "HTTP Error 403: Forbidden",
+    "Lachlan Bangs": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-28T03:55:58.878673+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-28T03:56:22.079180+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_checked_at": "2026-12-27T22:44:47.499207+00:00",
   "google_squad_source_candidates": [
@@ -7672,6 +7672,6 @@
   },
   "google_squad_verification_status": "complete",
   "google_squad_verified_at": "2026-12-28T03:48:41.758209+00:00",
-  "google_it_search_round": 797,
-  "google_it_search_round_updated_at": "2026-12-28T03:55:58.888583+00:00"
+  "google_it_search_round": 798,
+  "google_it_search_round_updated_at": "2026-12-28T03:56:22.088382+00:00"
 }
