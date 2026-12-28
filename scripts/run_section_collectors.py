@@ -82,8 +82,8 @@ def run_collectors():
             env["OPENCRICKET_MAX_DETAILS"] = "20"
         elif script == "fetch_bigballsdata_histories.py":
             env["BIGBALLSDATA_MAX_MATCHES"] = "120"
-    if env.get("FORCE_REFRESH", "").casefold() == "true":
-        env["FORCE_HISTORY_REFRESH"] = "1"
+            if env.get("FORCE_REFRESH", "").casefold() == "true":
+                env["FORCE_HISTORY_REFRESH"] = "true"
 
     _run_group(
         PRIMARY_COLLECTORS, deadline=deadline, failures=failures, env=env,
