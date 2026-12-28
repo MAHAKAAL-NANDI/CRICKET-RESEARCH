@@ -287,10 +287,13 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
     def test_verified_xi_is_applied_after_scorecard_poll(self):
         workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         poll=workflow.index("name: Poll Cricbuzz live scorecard for confirmed playing XI")
-        apply_xi=workflow.index("name: Apply verified XI and remove non-playing squad members")
         refresh=workflow.index("name: Check whether full research refresh is due")
-        self.assertLess(poll, apply_xi)
-        self.assertLess(apply_xi, refresh)
+        collect=workflow.index("name: Run independent section collectors")
+        mark=workflow.index("name: Mark reduced verified T20 history targets for the full published squads")
+        apply_xi=workflow.index("name: Apply verified XI only after full published-squad history collection")
+        self.assertLess(poll, refresh)
+        self.assertLess(collect, mark)
+        self.assertLess(mark, apply_xi)
 
     def test_player_history_supplements_run_for_published_squad_before_verified_xi(self):
         workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
