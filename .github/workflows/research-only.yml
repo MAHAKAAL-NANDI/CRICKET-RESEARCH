@@ -39,6 +39,8 @@ on:
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
       - tests/test_cricket_australia_player_id_variants.py
+      - scripts/fetch_cricbuzz_player_histories.py
+      - tests/test_cricbuzz_player_histories.py
       - scripts/fetch_opencricket_profiles.py
       - tests/test_player_name_aliases.py
       - scripts/player_name_aliases.py
