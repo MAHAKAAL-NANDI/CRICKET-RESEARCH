@@ -33,7 +33,7 @@ TEST_SQUADS = {
     ],
 }
 
-def run_squad_loader(data, research_path):
+def run_squad_loader(data, research_path, apply_verified_xi=False):
     target = data["target_match"]
     fixture = {
         "target_match": target,
@@ -45,7 +45,7 @@ def run_squad_loader(data, research_path):
     old_data, old_fixture = squads.DATA, squads.FIXTURE
     squads.DATA, squads.FIXTURE = research_path, fixture_path
     try:
-        squads.main()
+        squads.main(apply_verified_xi=apply_verified_xi)
     finally:
         squads.DATA, squads.FIXTURE = old_data, old_fixture
 

@@ -601,11 +601,11 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
     return same
 
 
-def official_xi_players(data, xi_verified):
-    """Return incomplete published-squad histories pre-toss, or only the verified XI post-toss."""
+def official_xi_players(data, xi_verified, full_published_squads=False):
+    """Return incomplete published-squad histories, unless final-XI collection is explicitly selected."""
     match = data.get("target_match") or {}
     allowed_by_team = None
-    if xi_verified:
+    if xi_verified and not full_published_squads:
         match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
         xi = data.get("official_playing_xi") or {}
         if str(xi.get("status") or "").casefold() != "confirmed" or xi.get("target_match_key") != match_key:
@@ -667,9 +667,12 @@ def main():
     except ImportError:
         from xi_validation import validate_official_xi
     xi_verified, xi_reason = validate_official_xi(data)
+    full_published_squads = os.getenv("FULL_PUBLISHED_SQUAD_HISTORY", "").casefold() == "true"
 
-    players_to_resolve = official_xi_players(data, xi_verified)
-    if not xi_verified:
+    players_to_resolve = official_xi_players(data, xi_verified, full_published_squads)
+    if full_published_squads:
+        print("Setup 2 full-squad mode: collecting histories for every published-squad member even though official XIs are verified.")
+    elif not xi_verified:
         print("Official XI pending; collecting histories for every published-squad member. Final reports remain gated on verified XIs. " + xi_reason)
     try:
         people_rows = fetch_register_rows(PEOPLE_REGISTER_URL)
@@ -682,7 +685,7 @@ def main():
         player_by_key = {norm(p.get("name")): p for p in players_to_resolve}
 
     if not wanted:
-        if xi_verified:
+        if xi_verified and not full_published_squads:
             print("Official XI player histories already complete; Cricsheet will still refresh exact-ground venue history.")
         else:
             print("All published-squad player histories already meet the collector target; shared H2H and venue panels will still refresh.")
@@ -691,9 +694,10 @@ def main():
     last_check = data.get("cricsheet_history_checked_at")
     same_version = (data.get("cricsheet_history_version") == 16 and
                     data.get("cricsheet_history_target_key") == target_key and
-                    data.get("cricsheet_history_xi_verified") is xi_verified)
-    # Before toss, every published-squad member must receive a history pass;
-    # after toss, official_xi_players() restricts collection to the verified XI.
+                    data.get("cricsheet_history_xi_verified") is xi_verified and
+                    data.get("cricsheet_history_full_squad") is full_published_squads)
+    # Setup 2 explicitly keeps collection scoped to all published-squad members
+    # even after XI verification. Other workflows retain the legacy XI scope.
     # Shared H2H/venue incompleteness is checked separately below.
     players = [p for team in data.get("teams", [])[:2] for p in team.get("players", []) if p.get("name")]
     squad_history_unchecked = any(
@@ -820,6 +824,7 @@ def main():
               "Readiness checks still apply.")
     data["cricsheet_archives_checked"] = archive_successes
     data["cricsheet_history_xi_verified"] = xi_verified
+    data["cricsheet_history_full_squad"] = full_published_squads
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     incomplete = []

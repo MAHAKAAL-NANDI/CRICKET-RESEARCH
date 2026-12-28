@@ -105,6 +105,50 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(validate_player_history_coverage(player)[0])
 
 
+    def test_setup2_full_squad_normalization_preserves_non_xi_histories_after_toss(self):
+        key = "Team A|Team B|2026-12-26"
+        xi = {team: [f"{team} Player {i}" for i in range(11)] for team in ("Team A", "Team B")}
+        teams = []
+        for team in ("Team A", "Team B"):
+            players = []
+            for i in range(12):
+                player = self.player(1)
+                player["name"] = f"{team} Player {i}"
+                player["recent_matches"] = [{
+                    "date": "2026-12-01", "opponent": "Opponent", "format": "T20",
+                    "gender": "male", "match_id": f"{team}-{i}", "source": "https://example.com/card",
+                    "batting": {"runs": 10}, "bowling": {"wickets": 0},
+                }]
+                players.append(player)
+            teams.append({"name": team, "players": players})
+        data = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-26", "format": "T20"},
+            "official_playing_xi": {"status": "confirmed", "target_match_key": key, "teams": xi},
+            "cricsheet_history_target_key": key,
+            "teams": teams,
+        }
+        normalize_histories(data, full_published_squads=True)
+        for team in data["teams"]:
+            extra = team["players"][11]
+            self.assertEqual(len(extra["recent_matches"]), 1)
+            self.assertNotEqual(extra["history_status"], "pending_official_xi")
+
+    def test_legacy_normalizer_still_clears_non_xi_players_after_toss(self):
+        key = "Team A|Team B|2026-12-26"
+        xi = {team: [f"{team} Player {i}" for i in range(11)] for team in ("Team A", "Team B")}
+        teams = [{"name": team, "players": [
+            {"name": f"{team} Player {i}", "recent_matches": [{"match_id": f"{team}-{i}"}],
+             "history_status": "complete_last_10"} for i in range(12)
+        ]} for team in ("Team A", "Team B")]
+        data = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-26", "format": "T20"},
+            "official_playing_xi": {"status": "confirmed", "target_match_key": key, "teams": xi},
+            "teams": teams,
+        }
+        normalize_histories(data)
+        self.assertEqual(data["teams"][0]["players"][11]["recent_matches"], [])
+        self.assertEqual(data["teams"][0]["players"][11]["history_status"], "pending_official_xi")
+
     def test_history_normalizer_preserves_only_valid_audited_short_career(self):
         key="Team A|Team B|2026-12-26"
         player=self.player(3,"complete_career_under_10")

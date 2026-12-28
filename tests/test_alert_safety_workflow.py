@@ -14,6 +14,13 @@ class AlertSafetyWorkflowTests(unittest.TestCase):
         self.assertIn('"first_sent_at": first_sent', workflow)
         self.assertIn('existing.get("first_sent_at") or existing.get("sent_at")', workflow)
 
+    def test_report_stage_summary_receives_preview_readiness(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        stage = workflow.split("- name: Publish explicit report stage", 1)[1].split(
+            "- name: Resolve validated report delivery gate", 1
+        )[0]
+        self.assertIn("PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}", stage)
+
     def test_live_dismissal_monitor_requests_in_place_refresh(self):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         builder = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")

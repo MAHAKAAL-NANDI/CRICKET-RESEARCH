@@ -32,6 +32,26 @@ class PreTossSquadScheduleTests(unittest.TestCase):
         self.assertIn('live_refresh=true', final_dispatch)
         self.assertIn('dry_run=false', final_dispatch)
 
+    def test_setup2_collects_full_squads_before_applying_verified_xi(self):
+        research = (ROOT / ".github" / "workflows" / "research-only.yml").read_text(encoding="utf-8")
+        build = (ROOT / ".github" / "workflows" / "build-report.yml").read_text(encoding="utf-8")
+        self.assertLess(research.index("python scripts/run_section_collectors.py"),
+                        research.index("python scripts/fetch_match_squads.py --apply-verified-xi"))
+        self.assertLess(build.index("python scripts/run_section_collectors.py"),
+                        build.index("python scripts/enforce_t20_histories.py --mark"))
+        self.assertLess(build.index("python scripts/enforce_t20_histories.py --mark"),
+                        build.index("python scripts/fetch_match_squads.py --apply-verified-xi"))
+        self.assertIn("if: steps.xi_finalize.outputs.confirmed == 'true'", research)
+        self.assertIn("if: steps.refresh.outputs.xi_verified == 'true'", build)
+        self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', research)
+        self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', build)
+        self.assertIn("--mark --full-published-squads", research)
+        self.assertIn("--mark --full-published-squads", build)
+        self.assertIn("python scripts/enforce_t20_histories.py --full-published-squads", build)
+        self.assertIn("--preserve-published-squads", research)
+        self.assertIn("--preserve-published-squads", build)
+        self.assertNotIn("Apply verified XI and remove non-playing squad members", build)
+
     def test_watch_activation_is_one_hour_before_kickoff(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertIn("watch_start=kickoff-timedelta(hours=1)", workflow)
