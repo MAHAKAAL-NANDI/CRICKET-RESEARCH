@@ -82,7 +82,9 @@ class FenStatsVenueTests(unittest.TestCase):
         }
         self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
         row["gender_evidence"] = "male"
-        self.assertTrue(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
+        # Explicit gender evidence does not turn an aggregate venue row into
+        # an individually verified scorecard.
+        self.assertFalse(MODULE.is_exact_ground_t20(row, "Sydney Cricket Ground", "male"))
 
     def test_venue_sample_excludes_opposite_gender_records(self):
         row = {
