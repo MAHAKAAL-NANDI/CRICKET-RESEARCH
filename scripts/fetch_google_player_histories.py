@@ -15,8 +15,13 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
+# Direct script execution places scripts/ on sys.path; add the repository root.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from scripts.fetch_espn_player_histories import (
-    DATA, FORMAT_ALIASES, SOURCE_LABEL, fetch, norm, rows_from_html, to_record,
+    DATA, FORMAT_ALIASES, fetch, norm, rows_from_html, to_record,
 )
 
 GOOGLE_LABEL = "Google-discovered ESPNcricinfo player profile and scorecards"
