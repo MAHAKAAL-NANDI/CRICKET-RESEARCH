@@ -6,17 +6,6 @@ on:
       slot:
         required: true
         type: string
-  workflow_dispatch:
-    inputs:
-      slot:
-        description: "Match slot: 1 or 2"
-        required: false
-        type: string
-        default: "1"
-      match_id:
-        description: "Optional Cricbuzz match ID override"
-        required: false
-        type: string
 
 permissions:
   contents: write
