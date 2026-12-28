@@ -18,11 +18,7 @@
       "https://web.cricket-australia.pulselive.com/news/4628315/brisbane-heat-adelaide-strikers-gabba-copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "https://www.brisbaneheat.com.au/matches",
       "https://www.adelaidestrikers.com.au/matches"
-    ],
-    "venue_id": "209",
-    "venue_slug": "aus-brisbane-cricket-ground-woolloongabba-brisbane-209",
-    "venue_identity_source": "https://www.espncricinfo.com/records/ground/team-match-results/aus-brisbane-cricket-ground-woolloongabba-brisbane-209/test-matches-1",
-    "venue_identity_status": "verified"
+    ]
   },
   "teams": [
     {
@@ -298,7 +294,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "HD Weibgen",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -607,7 +603,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "JD Wildermuth",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -865,7 +861,7 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "cricsheet_canonical_name": "RT Robinson",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1134,7 +1130,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "NA McSweeney",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1391,7 +1387,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1672,7 +1668,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "M Labuschagne",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -1949,7 +1945,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "M Bryant",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2235,7 +2231,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "TK Curran",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -2506,7 +2502,7 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Thomas Balkin",
-          "history_checked_at": "2026-12-27T15:08:45.319428+00:00",
+          "history_checked_at": "2026-12-28T11:01:56.112382+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2675,18 +2671,118 @@
                 "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/bowling"
               ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "BAN",
+              "competition": "Australia tour of Bangladesh, 2026",
+              "venue": "Chattogram",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 6,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 1.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+              "match_id": "cricbuzz-profile:13143:2026-06-21:BAN:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-06-19",
+              "opponent": "BAN",
+              "competition": "Australia tour of Bangladesh, 2026",
+              "venue": "Chattogram",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 39,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 19.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+              "match_id": "cricbuzz-profile:13143:2026-06-19:BAN:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-06-17",
+              "opponent": "BAN",
+              "competition": "Australia tour of Bangladesh, 2026",
+              "venue": "Chattogram",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 10,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 5.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+              "match_id": "cricbuzz-profile:13143:2026-06-17:BAN:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-05-21",
+              "opponent": "GT",
+              "competition": "Indian Premier League 2026",
+              "venue": "Ahmedabad",
+              "format": "T20",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 47,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 11.7
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+              "match_id": "cricbuzz-profile:13143:2026-05-21:GT:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13143/spencer-johnson/all-matches/bowling"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 6,
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_verified_records": 10,
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ],
           "history_status": "complete_last_10",
-          "history_coverage_note": "Latest ten verified cross-format scorecards."
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Xavier Bartlett",
@@ -2955,7 +3051,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "XC Bartlett",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3207,7 +3303,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "JJ Peirson",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -3310,13 +3406,13 @@
           "history_target_records": 10,
           "history_verified_records": 3,
           "cricsheet_canonical_name": "Oliver Patterson",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ],
           "history_status": "partial_verified_history",
-          "history_coverage_note": "3 verified cross-format scorecards found; no records were padded."
+          "history_coverage_note": "3 verified T20-family scorecards found; no records were padded."
         },
         {
           "name": "Callum Vidler",
@@ -3410,16 +3506,17 @@
           "history_target_records": 10,
           "history_verified_records": 3,
           "cricsheet_canonical_name": "CA Vidler",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ],
           "history_status": "partial_verified_history",
-          "history_coverage_note": "3 verified cross-format scorecards found; no records were padded."
+          "history_coverage_note": "3 verified T20-family scorecards found; no records were padded."
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
+      "squad_checked_at": "2026-12-28T10:59:29.957463+00:00"
     },
     {
       "name": "Adelaide Strikers",
@@ -3566,18 +3663,146 @@
                 "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/bowling"
               ]
+            },
+            {
+              "date": "2026-01-29",
+              "opponent": "PAK",
+              "competition": "Australia tour of Pakistan, 2026",
+              "venue": "Lahore",
+              "format": "T20I",
+              "batting": {
+                "runs": 5,
+                "balls": 4,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 125.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 23,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 11.5
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+              "match_id": "cricbuzz-profile:9456:2026-01-29:PAK:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-11-06",
+              "opponent": "IND",
+              "competition": "India tour of Australia, 2025",
+              "venue": "Queensland",
+              "format": "T20I",
+              "batting": {
+                "runs": 25,
+                "balls": 19,
+                "fours": 2,
+                "sixes": 2,
+                "strike_rate": 131.5
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+              "match_id": "cricbuzz-profile:9456:2025-11-06:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-11-02",
+              "opponent": "IND",
+              "competition": "India tour of Australia, 2025",
+              "venue": "Hobart",
+              "format": "T20I",
+              "batting": {
+                "runs": 26,
+                "balls": 15,
+                "fours": 2,
+                "sixes": 1,
+                "strike_rate": 173.3
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 13,
+                "overs": "1",
+                "maidens": 0,
+                "economy": 13.0
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+              "match_id": "cricbuzz-profile:9456:2025-11-02:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-10-31",
+              "opponent": "IND",
+              "competition": "India tour of Australia, 2025",
+              "venue": "Melbourne",
+              "format": "T20I",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+              "match_id": "cricbuzz-profile:9456:2025-10-31:IND:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-10-04",
+              "opponent": "NZ",
+              "competition": "Australia tour of New Zealand, 2025",
+              "venue": "Mount Maunganui",
+              "format": "T20I",
+              "batting": {
+                "runs": 7,
+                "balls": 12,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 58.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "male",
+              "source": "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+              "match_id": "cricbuzz-profile:9456:2025-10-04:NZ:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/bowling"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 5,
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_verified_records": 10,
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ],
           "history_status": "complete_last_10",
-          "history_coverage_note": "Latest ten verified cross-format scorecards."
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Ben Stokes",
@@ -3861,7 +4086,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "BA Stokes",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4118,7 +4343,7 @@
           "history_required_records": 10,
           "history_target_records": 10,
           "history_verified_records": 10,
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4407,7 +4632,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "L Scott",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4663,7 +4888,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "MS Chapman",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -4917,7 +5142,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "JJS Sangha",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5214,7 +5439,7 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "cricsheet_canonical_name": "J Wadia",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5284,13 +5509,13 @@
           "history_target_records": 10,
           "history_verified_records": 2,
           "cricsheet_canonical_name": "L Bangs",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ],
           "history_status": "partial_verified_history",
-          "history_coverage_note": "2 verified cross-format scorecards found; no records were padded."
+          "history_coverage_note": "2 verified T20-family scorecards found; no records were padded."
         },
         {
           "name": "Nathan McAndrew",
@@ -5559,7 +5784,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "N McAndrew",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -5820,7 +6045,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Haris Rauf",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6100,7 +6325,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "L Pope",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6338,7 +6563,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "HJ Nielsen",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6475,13 +6700,13 @@
           "history_target_records": 10,
           "history_verified_records": 5,
           "cricsheet_canonical_name": "M Perry",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
           ],
           "history_status": "partial_verified_history",
-          "history_coverage_note": "5 verified cross-format scorecards found; no records were padded."
+          "history_coverage_note": "5 verified T20-family scorecards found; no records were padded."
         },
         {
           "name": "Connor Carroll",
@@ -6746,7 +6971,7 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "cricsheet_canonical_name": "CM Carroll",
-          "history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+          "history_checked_at": "2026-12-28T11:01:48.815318+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards"
@@ -6755,7 +6980,8 @@
           "history_coverage_note": "Latest ten verified cross-format scorecards."
         }
       ],
-      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27"
+      "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167537/brh-vs-ads-15th-match-big-bash-league-2026-27",
+      "squad_checked_at": "2026-12-28T10:59:29.957463+00:00"
     }
   ],
   "squad_source": {
@@ -6766,8 +6992,8 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-    "checked_at": "2026-12-27T15:06:27.181264+00:00",
-    "note": "Published match squads for this exact fixture; preview only, not the official playing XI."
+    "checked_at": "2026-12-28T10:59:29.957463+00:00",
+    "note": "Published squads for this exact fixture; not the official playing XI."
   },
   "h2h_last_5": [
     {
@@ -6826,7 +7052,178 @@
       "match_id": "1386136"
     }
   ],
-  "venue_last_10_matches": [],
+  "venue_last_10_matches": [
+    {
+      "date": "2026-12-15",
+      "teams": "Sixers vs Heat",
+      "score": "225/4 (20.0) vs 169 (18.4)",
+      "result": "Sixers won by 56 runs",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2026-12-15:Sixers:Heat",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2026-11-27",
+      "teams": "Australia vs England",
+      "score": "108 (16.5) vs 93/3 (8.5)",
+      "result": "England won by 7 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2026-11-27:Australia:England",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2026-01-18",
+      "teams": "Heat vs Sixers",
+      "score": "171/9 (20.0) vs 177/5 (18.4)",
+      "result": "Sixers won by 5 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2026-01-18:Heat:Sixers",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2026-01-10",
+      "teams": "Thunder vs Heat",
+      "score": "180/6 (20.0) vs 183/3 (16.2)",
+      "result": "Heat won by 7 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2026-01-10:Thunder:Heat",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2026-01-02",
+      "teams": "Stars vs Heat",
+      "score": "195/6 (20.0) vs 199/6 (19.4)",
+      "result": "Heat won by 4 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2026-01-02:Stars:Heat",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2025-12-27",
+      "teams": "Heat vs Strikers",
+      "score": "179/9 (20.0) vs 172 (19.5)",
+      "result": "Heat won by 7 runs",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2025-12-27:Heat:Strikers",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2025-12-19",
+      "teams": "Scorchers vs Heat",
+      "score": "257/6 (20.0) vs 258/2 (19.5)",
+      "result": "Heat won by 8 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2025-12-19:Scorchers:Heat",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2025-01-16",
+      "teams": "Heat vs Hurricanes",
+      "score": "201/6 (20.0) vs 207/5 (20.0)",
+      "result": "Hurricanes won by 5 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2025-01-16:Heat:Hurricanes",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2025-01-06",
+      "teams": "Thunder vs Heat",
+      "score": "173/8 (20.0) vs 174/5 (18.5)",
+      "result": "Heat won by 5 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2025-01-06:Thunder:Heat",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    },
+    {
+      "date": "2025-01-01",
+      "teams": "Heat vs Stars",
+      "score": "149/7 (20.0) vs 153/5 (18.1)",
+      "result": "Stars won by 5 wickets",
+      "venue": "The Gabba, Brisbane, Australia",
+      "format": "T20",
+      "gender": "male",
+      "gender_evidence": "male",
+      "competition": "T20 at The Gabba, Brisbane, Australia",
+      "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+      "match_id": "fenstats:2025-01-01:Heat:Stars",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table"
+    }
+  ],
   "team_last_5": {
     "Brisbane Heat": [
       {
@@ -6946,12 +7343,156 @@
   "same_ground_last_5": {
     "verified": false,
     "by_team": {
-      "Brisbane Heat": [],
-      "Adelaide Strikers": []
+      "Brisbane Heat": [
+        {
+          "date": "2026-12-15",
+          "teams": "Sixers vs Heat",
+          "score": "225/4 (20.0) vs 169 (18.4)",
+          "result": "Sixers won by 56 runs",
+          "venue": "The Gabba, Brisbane, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at The Gabba, Brisbane, Australia",
+          "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "match_id": "fenstats:2026-12-15:Sixers:Heat",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
+          "team": "Brisbane Heat",
+          "opponent": "Sixers"
+        },
+        {
+          "date": "2026-01-18",
+          "teams": "Heat vs Sixers",
+          "score": "171/9 (20.0) vs 177/5 (18.4)",
+          "result": "Sixers won by 5 wickets",
+          "venue": "The Gabba, Brisbane, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at The Gabba, Brisbane, Australia",
+          "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "match_id": "fenstats:2026-01-18:Heat:Sixers",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
+          "team": "Brisbane Heat",
+          "opponent": "Sixers"
+        },
+        {
+          "date": "2026-01-10",
+          "teams": "Thunder vs Heat",
+          "score": "180/6 (20.0) vs 183/3 (16.2)",
+          "result": "Heat won by 7 wickets",
+          "venue": "The Gabba, Brisbane, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at The Gabba, Brisbane, Australia",
+          "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "match_id": "fenstats:2026-01-10:Thunder:Heat",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
+          "team": "Brisbane Heat",
+          "opponent": "Thunder"
+        },
+        {
+          "date": "2026-01-02",
+          "teams": "Stars vs Heat",
+          "score": "195/6 (20.0) vs 199/6 (19.4)",
+          "result": "Heat won by 4 wickets",
+          "venue": "The Gabba, Brisbane, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at The Gabba, Brisbane, Australia",
+          "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "match_id": "fenstats:2026-01-02:Stars:Heat",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
+          "team": "Brisbane Heat",
+          "opponent": "Stars"
+        },
+        {
+          "date": "2025-12-27",
+          "teams": "Heat vs Strikers",
+          "score": "179/9 (20.0) vs 172 (19.5)",
+          "result": "Heat won by 7 runs",
+          "venue": "The Gabba, Brisbane, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at The Gabba, Brisbane, Australia",
+          "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "match_id": "fenstats:2025-12-27:Heat:Strikers",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
+          "team": "Brisbane Heat",
+          "opponent": "Strikers"
+        }
+      ],
+      "Adelaide Strikers": [
+        {
+          "date": "2025-12-27",
+          "teams": "Heat vs Strikers",
+          "score": "179/9 (20.0) vs 172 (19.5)",
+          "result": "Heat won by 7 runs",
+          "venue": "The Gabba, Brisbane, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at The Gabba, Brisbane, Australia",
+          "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "match_id": "fenstats:2025-12-27:Heat:Strikers",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
+          "team": "Adelaide Strikers",
+          "opponent": "Heat"
+        },
+        {
+          "date": "2024-12-22",
+          "teams": "Strikers vs Heat",
+          "score": "174/6 (20.0) vs 175/7 (20.0)",
+          "result": "Heat won by 3 wickets",
+          "venue": "The Gabba, Brisbane, Australia",
+          "format": "T20",
+          "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at The Gabba, Brisbane, Australia",
+          "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+          "match_id": "fenstats:2024-12-22:Strikers:Heat",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
+          "team": "Adelaide Strikers",
+          "opponent": "Heat"
+        }
+      ]
     },
     "source": "Filtered exact-ground T20-family records (male); five latest venue appearances per finalist"
   },
-  "ground_stats": {},
+  "ground_stats": {
+    "sample_size": 10,
+    "average_first_innings": 183.8,
+    "average_second_innings": 178.5,
+    "highest_innings": 258,
+    "lowest_completed_innings": 93,
+    "highest_successful_chase": 258,
+    "lowest_successful_defence": 179,
+    "sample_description": "10 most recent completed matches at target venue, any teams, before target match"
+  },
   "official_playing_xi": {
     "status": "pending",
     "target_match_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
@@ -6972,7 +7513,7 @@
   },
   "research_refresh": {
     "target_match_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-    "refreshed_at": "2026-12-27T15:08:52.315513+00:00"
+    "refreshed_at": "2026-12-28T11:02:50.850325+00:00"
   },
   "selected_fixture": {
     "fixture_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
@@ -6991,7 +7532,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-    "checked_at": "2026-12-27T15:06:27.181264+00:00",
+    "checked_at": "2026-12-28T10:59:29.957463+00:00",
     "teams": {
       "Brisbane Heat": [
         "Hugh Weibgen",
@@ -7047,18 +7588,18 @@
   "opencricket_profile_errors": [
     "Hugh Weibgen: HTTP 429"
   ],
-  "pcb_top_end_history_checked_at": "2026-12-27T15:08:41.465231+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-28T11:01:51.147224+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-  "pavilion_t20_max_checked_at": "2026-12-27T15:08:49.989079+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-28T11:02:01.359349+00:00",
   "pavilion_t20_max_target_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
   "bigballsdata_player_history_target_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
-  "bigballsdata_player_history_attempted_at": "2026-12-27T15:07:47.448655+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-28T11:02:01.443876+00:00",
   "google_discovered_venue_checked_at": "2026-12-27T12:31:38.008374+00:00",
   "google_discovered_venue_status": "empty_discovery",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-27T15:08:38.783350+00:00",
+  "official_league_sources_checked_at": "2026-12-28T11:02:47.205697+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "bigballsdata_player_history_series": "Big Bash League",
   "bigballsdata_player_history_matches_checked": 56,
@@ -7078,44 +7619,46 @@
   "google_discovered_scorecard_urls": [],
   "google_scorecard_import": {
     "status": "no_validated_matches",
+    "venue_identity_status": "verified",
+    "venue_collection_status": "empty_discovery",
     "imported_count": 0,
     "accepted_missing_id_count": 0,
     "missing_venue_row_count": 0,
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-27T14:06:54.085022+00:00"
+    "checked_at": "2026-12-28T11:02:48.978200+00:00"
   },
   "google_panel_scorecard_import": {
     "h2h_count": 5,
     "team_form_counts": {
-      "India": 5,
-      "Sri Lanka": 5
+      "Brisbane Heat": 5,
+      "Adelaide Strikers": 5
     },
     "candidate_scorecards": 0,
     "same_ground": {
-      "verified": true,
+      "verified": false,
       "coverage_by_team": {
-        "India": 5,
-        "Sri Lanka": 3
+        "Brisbane Heat": 5,
+        "Adelaide Strikers": 2
       }
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-27T14:06:54.085359+00:00"
+    "checked_at": "2026-12-28T11:02:48.978424+00:00"
   },
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
   "cricsheet_archives_checked": 0,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "team_last_5_checked_at": "2026-12-27T14:26:12.186461+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-27T15:07:47.339158+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-28T11:01:48.815318+00:00",
   "cricket_australia_player_history_version": 2,
   "cricket_australia_player_history_target_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-27T15:07:47.339158+00:00",
+      "checked_at": "2026-12-28T11:01:48.815318+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -7165,11 +7708,11 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-27T15:08:41.465231+00:00"
+      "checked_at": "2026-12-28T11:01:51.147224+00:00"
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-27T15:08:49.989079+00:00",
+      "checked_at": "2026-12-28T11:02:01.359349+00:00",
       "players_matched": 1,
       "player_match_counts": {
         "Thomas Balkin": 5
@@ -7208,17 +7751,24 @@
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-27T15:08:35.891943+00:00",
-  "fenstats_venue_status": "unavailable",
+  "fenstats_venue_checked_at": "2026-12-28T11:02:44.749147+00:00",
+  "fenstats_venue_status": "success",
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
     "Callum Vidler": "HTTP Error 403: Forbidden",
     "Mitchell Perry": "HTTP Error 403: Forbidden",
-    "Lachlan Bangs": "Google did not identify one unambiguous ESPN player profile for Lachlan Bangs.",
-    "Oli Patterson": "Google did not identify one unambiguous ESPN player profile for Oli Patterson."
+    "Oli Patterson": "Google did not identify one unambiguous ESPN player profile for Oli Patterson.",
+    "Lachlan Bangs": "Google did not identify one unambiguous ESPN player profile for Lachlan Bangs."
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-27T15:08:51.892909+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-28T11:02:50.550863+00:00",
   "espncricinfo_direct_version": 14,
-  "bigballsdata_player_history_checked_at": "2026-12-27T15:08:34.728618+00:00"
+  "google_player_history_checked_at": "2026-12-28T11:02:48.259413+00:00",
+  "google_player_history_updated_count": 0,
+  "google_player_history_failures": {
+    "Oli Patterson": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Oli Patterson",
+    "Callum Vidler": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Callum Vidler",
+    "Lachlan Bangs": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Lachlan Bangs",
+    "Mitchell Perry": "Google did not resolve one uniquely identity-verified ESPNcricinfo profile for Mitchell Perry"
+  }
 }
