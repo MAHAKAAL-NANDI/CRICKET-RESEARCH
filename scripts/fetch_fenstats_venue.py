@@ -243,12 +243,12 @@ def select_matches_panel(panels):
     """
     candidates = []
     for panel in panels:
-        if not re.search(r"<tr\\b", panel, re.I):
+        if not re.search(r"<tr\b", panel, re.I):
             continue
         plain = _plain(panel).casefold()
         if "recent matches" not in plain and "last 20" not in plain and "show all" not in plain:
             continue
-        row_count = len(re.findall(r"<tr\\b", panel, re.I))
+        row_count = len(re.findall(r"<tr\b", panel, re.I))
         candidates.append((row_count, panel))
     return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
