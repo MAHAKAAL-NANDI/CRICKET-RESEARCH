@@ -37,6 +37,23 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         profile = resolve_google_profile("Sample Player", searcher=searcher, fetcher=fetcher)
         self.assertEqual(profile["player_id"], "12345")
 
+    def test_google_profile_discovery_repeats_distinct_queries_and_deduplicates(self):
+        calls = []
+        google_html = (
+            '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">'
+            'Sample Player</a>'
+        )
+        def searcher(url):
+            calls.append(url)
+            return google_html
+        from urllib.parse import parse_qs, urlsplit
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        candidates = google_profile_candidates("Sample Player", searcher=searcher)
+        queries = [parse_qs(urlsplit(url).query)["q"][0] for url in calls]
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(set(queries)), 3)
+        self.assertEqual([item["player_id"] for item in candidates], ["12345"])
+
     def test_rejects_ambiguous_google_profile_candidates(self):
         google_html = (
             '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'
