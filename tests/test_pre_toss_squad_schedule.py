@@ -43,6 +43,10 @@ class PreTossSquadScheduleTests(unittest.TestCase):
                         build.index("python scripts/fetch_match_squads.py --apply-verified-xi"))
         self.assertIn("if: steps.xi_finalize.outputs.confirmed == 'true'", research)
         self.assertIn("if: steps.refresh.outputs.xi_verified == 'true'", build)
+        self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', research)
+        self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', build)
+        self.assertIn("--mark --full-published-squads", research)
+        self.assertIn("--mark --full-published-squads", build)
         self.assertNotIn("Apply verified XI and remove non-playing squad members", build)
 
     def test_watch_activation_is_one_hour_before_kickoff(self):
