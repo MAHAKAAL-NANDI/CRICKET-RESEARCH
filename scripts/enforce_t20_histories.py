@@ -61,7 +61,8 @@ def clear_history(player):
 def normalize_histories(data, mark=False, checked=None):
     match = data.get("target_match") or {}
     key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
-    google_meta=data.get("google_search_only") or {}\n    is_marked = bool(mark and checked and google_meta.get("target_match_key") == key)
+    google_meta=data.get("google_search_only") or {}
+    is_marked = bool(mark and checked and google_meta.get("target_match_key") == key)
     gender = target_gender(match)
     is_t20 = str(match.get("format") or "").upper() in {"T20", "T20I", "IT20"}
     xi_names = confirmed_xi_names(data)
