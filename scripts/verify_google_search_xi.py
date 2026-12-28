@@ -71,21 +71,14 @@ class SearchResults(HTMLParser):
                 self.depth=0
 
 def google_search(query):
-    url=GOOGLE+urllib.parse.urlencode({"q":query,"num":"20"})
-    request=urllib.request.Request(url,headers={
-      "User-Agent":"Mozilla/5.0 (compatible; GOOGLE-IT/1.0)",
-      "Accept":"text/html"
-    })
-    with urllib.request.urlopen(request,timeout=25) as response:
-        if response.status!=200:
-            raise RuntimeError("Google Search returned HTTP "+str(response.status))
-        html=response.read().decode("utf-8","replace")
-    lowered=html.casefold()
-    if any(x in lowered for x in ("unusual traffic","recaptcha","before you continue to google","consent.google.com")):
-        raise RuntimeError("Google Search returned a challenge/consent page")
-    parser=SearchResults()
-    parser.feed(html)
-    return parser.results
+    try:
+        from scripts.google_search_only import google_search as search_google
+    except ImportError:
+        from google_search_only import google_search as search_google
+    rows=search_google(query)
+    return [{"text":" ".join(x for x in (row.get("title",""),row.get("snippet","")) if x),
+             "links":[row.get("url","")]} for row in rows if row.get("url")]
+
 
 def official_result(row):
     for url in row.get("links",[]):
