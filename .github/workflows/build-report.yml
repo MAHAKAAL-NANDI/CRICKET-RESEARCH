@@ -145,8 +145,6 @@ jobs:
       - name: Poll Cricbuzz live scorecard for confirmed playing XI
         id: playing_xi
         run: python scripts/poll_cricbuzz_playing_xi.py
-      - name: Apply verified XI and remove non-playing squad members
-        run: python scripts/fetch_match_squads.py
       - name: Enforce men's T20/T20I player-history format
         run: python scripts/enforce_t20_histories.py
       - name: Check whether full research refresh is due
@@ -265,6 +263,9 @@ jobs:
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
         run: python scripts/run_section_collectors.py
+      - name: Apply verified XI only after full published-squad history collection
+        if: steps.refresh.outputs.xi_verified == 'true'
+        run: python scripts/fetch_match_squads.py --apply-verified-xi
       - name: Mark reduced verified T20 history targets
         run: python scripts/enforce_t20_histories.py --mark
       - name: Check exact-fixture official XI provenance
@@ -320,6 +321,7 @@ jobs:
         if: always()
         env:
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
+          PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
         run: |
           if [ "$FINAL_READY" = "true" ]; then
             echo "STAGE=final_xi" | tee -a "$GITHUB_STEP_SUMMARY"
