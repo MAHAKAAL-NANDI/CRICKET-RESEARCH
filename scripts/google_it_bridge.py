@@ -535,11 +535,20 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
     coverage_url = str(same.get("coverage_source_url") or "")
     target_teams = [str(target.get("team_1") or "").strip(),
                     str(target.get("team_2") or "").strip()]
+    coverage_path = urlsplit(coverage_url).path.casefold()
+    if venue_identity.get("numeric_venue_id", bool(re.fullmatch(
+            r"[1-9][0-9]*", str(venue_identity.get("venue_id") or "")))):
+        venue_path_match = str(venue_identity.get("venue_slug") or "").casefold() in coverage_path
+    else:
+        canonical_slug = re.sub(
+            r"[^a-z0-9]+", "-",
+            canonical_ground(venue_identity.get("venue_name")),
+        ).strip("-")
+        venue_path_match = bool(canonical_slug and canonical_slug in coverage_path)
     audit_ok = (
         same.get("coverage_complete") is True
         and coverage_url.startswith("https://")
-        and str(venue_identity.get("venue_slug") or "").casefold()
-            in urlsplit(coverage_url).path.casefold()
+        and venue_path_match
         and len(target_teams) == 2 and all(target_teams)
     )
     additions = {team: [] for team in target_teams}
