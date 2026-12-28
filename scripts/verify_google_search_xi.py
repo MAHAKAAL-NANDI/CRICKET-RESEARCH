@@ -95,6 +95,9 @@ def official_result(row):
     return ""
 
 def timestamp_from_text(text):
+    # Do not mistake a page-update or match-start time for an XI announcement.
+    if not re.search(r"\b(?:announced|declared)\b",text,re.I):
+        return ""
     iso=re.search(r"\b(20\d{2}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}(?::\d{2})?\s*(?:Z|IST|UTC|GMT|[+-]\d{2}:?\d{2}))\b",text,re.I)
     if iso:
         raw=iso.group(1).strip().replace("Z","+00:00")
