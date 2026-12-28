@@ -232,19 +232,25 @@ def _team_names(match_html):
 
 
 def select_matches_panel(panels):
-    """Choose the recent-matches table across FenStats page-layout versions."""
-    # Older pages label the panel Last 20; the current layout labels it Recent Matches.
-    for panel in panels:
-        heading_match=re.search(r"<h[1-6][^>]*>(.*?)</h[1-6]>",panel,re.I|re.S)
-        heading=_plain(heading_match.group(1)) if heading_match else ""
-        if "last 20" in panel.casefold() or "last 20" in heading.casefold():
-            return panel
-    for panel in panels:
-        plain=_plain(panel).casefold()
-        if "recent matches" in plain and re.search(r"<tr\b",panel,re.I):
-            return panel
-    return None
+    """Choose the most complete match-history panel, not just its Last 20 preview.
 
+    FenStats can render a short recent-match preview and a separate expanded
+    "Show all N matches" table inside the same venue page. Selecting the first
+    Last 20 panel silently truncates team-specific ground history (for example,
+    older Adelaide Strikers appearances at The Gabba). Prefer the panel with
+    the greatest number of scorecard rows; the downstream format, gender,
+    date, result and exact-ground filters remain authoritative.
+    """
+    candidates = []
+    for panel in panels:
+        if not re.search(r"<tr\b", panel, re.I):
+            continue
+        plain = _plain(panel).casefold()
+        if "recent matches" not in plain and "last 20" not in plain and "show all" not in plain:
+            continue
+        row_count = len(re.findall(r"<tr\b", panel, re.I))
+        candidates.append((row_count, panel))
+    return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))

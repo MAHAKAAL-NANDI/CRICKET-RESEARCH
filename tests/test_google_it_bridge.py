@@ -112,6 +112,8 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertTrue(any('"Side A" "Side B"' in query for query in queries))
         self.assertTrue(any('"Side A"' in query for query in queries))
         self.assertTrue(any('"Side B"' in query for query in queries))
+        self.assertTrue(any('"Side A" "ENGIE Stadium, Sydney, Australia"' in query for query in queries))
+        self.assertTrue(any('"Side B" "ENGIE Stadium, Sydney, Australia"' in query for query in queries))
 
     def test_google_discovery_prioritizes_exact_ground_and_expands_candidate_cap(self):
         queries = []

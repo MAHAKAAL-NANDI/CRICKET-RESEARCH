@@ -54,6 +54,60 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/bellerive-oval-hobart",
         )
 
+    def test_expanded_all_matches_panel_wins_over_last20_preview(self):
+        preview = """
+        <section data-sec="matches">
+          <h2>Last 20 Recent Matches</h2>
+          <table><tr><th>Date</th></tr><tr><td>15 Dec 2026</td></tr></table>
+        </section>
+        """
+        expanded = """
+        <section data-sec="matches">
+          <h2>Recent Matches at The Gabba</h2>
+          <button>Show all 97 matches</button>
+          <table><tr><th>Date</th></tr>
+            <tr><td>15 Dec 2026</td></tr>
+            <tr><td>22 Dec 2024</td></tr>
+            <tr><td>23 Dec 2022</td></tr>
+            <tr><td>29 Jan 2021</td></tr>
+            <tr><td>23 Dec 2020</td></tr>
+            <tr><td>19 Dec 2018</td></tr>
+          </table>
+        </section>
+        """
+        selected = MODULE.select_matches_panel([preview, expanded])
+        self.assertEqual(selected, expanded)
+        self.assertEqual(len(__import__("re").findall(r"<tr\b", selected, __import__("re").I)), 7)
+
+    def test_expanded_venue_rows_fill_five_same_ground_appearances_for_each_team(self):
+        rows = []
+        for index, (date, teams) in enumerate([
+            ("2025-12-27", "Heat vs Strikers"),
+            ("2024-12-22", "Strikers vs Heat"),
+            ("2022-12-23", "Heat vs Strikers"),
+            ("2021-01-29", "Strikers vs Heat"),
+            ("2020-12-23", "Strikers vs Heat"),
+            ("2018-12-19", "Heat vs Strikers"),
+        ]):
+            rows.append({
+                "date": date, "teams": teams, "score": "179/9 (20.0) vs 172/9 (19.5)",
+                "result": "Heat won by 7 runs", "venue": "The Gabba, Brisbane, Australia",
+                "format": "T20", "gender": "male", "gender_evidence": "male",
+                "competition": "Big Bash League",
+                "source": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+                "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+                "match_id": "fenstats:" + date + ":" + str(index),
+                "validation_status": "verified", "scorecard_verified": True,
+            })
+        data = {
+            "target_match": {"team_1": "Brisbane Heat", "team_2": "Adelaide Strikers"},
+            "venue_last_10_matches": [],
+            "same_ground_last_5": {"by_team": {}},
+        }
+        MODULE.apply_filtered_rows(data, "The Gabba, Brisbane, Australia", rows)
+        self.assertEqual(len(data["same_ground_last_5"]["by_team"]["Adelaide Strikers"]), 5)
+        self.assertTrue(data["same_ground_last_5"]["verified"])
+
     def test_current_recent_matches_panel_is_used_when_last20_label_is_absent(self):
         panel = """
         <section data-sec="matches">
