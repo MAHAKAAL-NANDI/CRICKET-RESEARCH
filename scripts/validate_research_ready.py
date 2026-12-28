@@ -19,7 +19,11 @@ def norm_team(value):
 
 def secure_source(record):
     source=record.get("source_url") or record.get("source")
-    return isinstance(source,str) and source.startswith("https://")
+    if not isinstance(source,str):
+        return False
+    parsed=urlparse(source)
+    host=(parsed.hostname or "").casefold().rstrip(".")
+    return parsed.scheme=="https" and host in {"google.com","www.google.com"} and parsed.path=="/search"
 
 
 def fixture_gender(match):
