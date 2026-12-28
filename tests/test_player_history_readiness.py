@@ -56,7 +56,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         self.assertNotIn("fetch_cricbuzz_player_histories.py",runner)
         self.assertNotIn("fetch_opencricket_profiles.py",runner)
 
-    def test_oli_patterson_three_match_t20_career_has_independent_audit(self):
+    def test_oli_patterson_legacy_history_is_not_google_verified(self):
         import json
         data_path = REPO_ROOT / "data" / "research.json"
         data = json.loads(data_path.read_text(encoding="utf-8"))
@@ -67,7 +67,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         )
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
-        self.assertIn("Google Search-only provenance", reason)
+        self.assertIn("short-career coverage requires at least two distinct", reason)
 
 if __name__ == "__main__":
     unittest.main()
