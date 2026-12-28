@@ -21,6 +21,10 @@ VENUE_SLUGS={
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "sydney cricket ground":"sydney-cricket-ground",
     "zayed cricket stadium":"zayed-cricket-stadium-abu-dhabi",
+    # FenStats indexes The Gabba under its full Brisbane Cricket Ground slug.
+    "the gabba":"brisbane-cricket-ground-woolloongabba-brisbane",
+    "gabba":"brisbane-cricket-ground-woolloongabba-brisbane",
+    "brisbane cricket ground":"brisbane-cricket-ground-woolloongabba-brisbane",
 }
 ALLOWED_FORMATS={"T20","T20I","IT20","WT20","W-T20","W-T20I","WT20I"}
 
