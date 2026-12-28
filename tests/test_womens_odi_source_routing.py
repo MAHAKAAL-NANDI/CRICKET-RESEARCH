@@ -157,7 +157,7 @@ class WomensOdiSourceRoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            run_squad_loader(data, path, apply_verified_xi=True)
+            run_squad_loader(data, path)
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual([len(team["players"]) for team in updated["teams"]], [11, 11])
         self.assertEqual(updated["squad_source"]["status"], "official_playing_xi")
