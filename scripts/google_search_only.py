@@ -49,8 +49,57 @@ class Results(HTMLParser):
                     self.items.append(self.current)
                 self.active=False; self.current=None; self.depth=0
 
+class FallbackResults(HTMLParser):
+    """Extract Google's classic/basic result anchors when modern containers change."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.items=[]
+        self.current=None
+        self.last=None
+        self.in_h3=0
+    def _finish(self):
+        if self.current and self.current["title"]:
+            self.current["title"]=self.current["title"].strip()
+            self.current["snippet"]=self.current["snippet"].strip()[:700]
+            self.items.append(self.current)
+            self.last=self.items[-1]
+        self.current=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="a":
+            self._finish()
+            href=a.get("href","")
+            if href.startswith("/url?"):
+                href=urllib.parse.urljoin("https://www.google.com",href)
+            if href.startswith("https://www.google.com/url?"):
+                q=urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
+                href=(q.get("q") or q.get("url") or [""])[0]
+            host=(urllib.parse.urlsplit(href).hostname or "").casefold()
+            if href.startswith("https://") and host not in {"google.com","www.google.com"}:
+                self.current={"title":"","snippet":"","url":href}
+            else:
+                self.last=None
+        elif tag=="h3" and self.current:
+            self.in_h3+=1
+    def handle_data(self,data):
+        value=" ".join(data.split())
+        if not value:
+            return
+        if self.current:
+            if self.in_h3:
+                self.current["title"]=(self.current["title"]+" "+value).strip()
+            else:
+                self.current["snippet"]=(self.current["snippet"]+" "+value).strip()
+        elif self.last and len(self.last["snippet"])<700:
+            self.last["snippet"]=(self.last["snippet"]+" "+value).strip()
+    def handle_endtag(self,tag):
+        if tag=="h3" and self.in_h3:
+            self.in_h3-=1
+        elif tag=="a":
+            self._finish()
+
 def google_search(query):
-    url=GOOGLE+urllib.parse.urlencode({"q":query,"num":"20"})
+    url=GOOGLE+urllib.parse.urlencode({"q":query,"num":"20","gbv":"1"})
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; GOOGLE-IT/1.0)","Accept":"text/html"})
     with urllib.request.urlopen(req,timeout=25) as response:
         if response.status!=200: raise RuntimeError("Google Search HTTP "+str(response.status))
@@ -59,6 +108,9 @@ def google_search(query):
     if any(x in low for x in ("unusual traffic","recaptcha","before you continue to google","consent.google.com")):
         raise RuntimeError("Google Search returned a challenge page")
     parser=Results(); parser.feed(html)
+    if not parser.items:
+        fallback=FallbackResults(); fallback.feed(html)
+        parser.items=fallback.items
     return parser.items
 
 def query_plan(data):
