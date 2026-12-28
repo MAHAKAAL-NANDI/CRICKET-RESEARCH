@@ -299,6 +299,7 @@ class ForceRefreshWorkflowTests(unittest.TestCase):
         workflow=(ROOT/".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn("Run independent section collectors", workflow)
         self.assertIn("if: steps.refresh.outputs.refresh == 'true'", workflow)
+        self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', workflow)
         runner=(ROOT/"scripts/run_section_collectors.py").read_text(encoding="utf-8")
         for script in ("fetch_cricbuzz_player_histories.py","fetch_espn_player_histories.py",
                        "fetch_espncricinfo_statsguru_direct.py","fetch_opencricket_profiles.py",
@@ -334,10 +335,23 @@ class CricsheetSameGroundTests(unittest.TestCase):
 
 
 class CricsheetRefreshRunTests(unittest.TestCase):
-    def test_player_history_selection_includes_published_squad_before_official_xi(self):
+    def test_player_history_selection_keeps_full_squad_when_xi_is_verified_in_setup2(self):
         from fetch_cricsheet_histories import official_xi_players
-        data={"teams":[{"name":"India","players":[{"name":"Player One","recent_matches":[]}]}]}
-        self.assertEqual([p["name"] for p in official_xi_players(data, False)], ["Player One"])
+        players=[{"name":f"Player {i}","recent_matches":[]} for i in range(12)]
+        data={
+            "target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2099-12-20"},
+            "official_playing_xi":{"status":"confirmed","target_match_key":"India|Sri Lanka|2099-12-20",
+                                   "teams":{"India":[f"Player {i}" for i in range(11)],
+                                            "Sri Lanka":[f"Opponent {i}" for i in range(11)]}},
+            "teams":[{"name":"India","players":players}],
+        }
+        full=official_xi_players(data, True, full_published_squads=True)
+        final=official_xi_players(data, True, full_published_squads=False)
+        self.assertEqual(len(full),12)
+        self.assertEqual(len(final),11)
+        self.assertEqual([p["name"] for p in official_xi_players(
+            {"teams":[{"name":"India","players":[{"name":"Player One","recent_matches":[]}]}]}, False
+        )], ["Player One"])
     def run_collector(self, force):
         import fetch_cricsheet_histories as collector
         buffer=io.BytesIO()
