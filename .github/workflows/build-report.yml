@@ -139,12 +139,8 @@ jobs:
               checked=datetime.min.replace(tzinfo=timezone.utc)
           fresh=(prior.get("target_match_key")==key and datetime.now(timezone.utc)-checked<timedelta(hours=6))
           force=os.getenv("FORCE_REFRESH","").casefold()=="true"
-          fenstats_checked=data.get("fenstats_venue_checked_at")
-          fenstats_version=data.get("fenstats_venue_version")
-          cricsheet_version=data.get("cricsheet_history_version")
-          cricket_australia_version=data.get("cricket_australia_player_history_version")
-          bigballsdata_target_key="|".join(str(match.get(k) or "") for k in ("team_1","team_2","date"))
-          bigballsdata_current=(not match.get("date")) or (data.get("bigballsdata_player_history_version")==1 and data.get("bigballsdata_player_history_target_key")==bigballsdata_target_key)
+          # Research freshness is tracked only by the Google Search evidence
+          # collector. Legacy provider version markers are intentionally ignored.
           # Before the toss, refresh histories for every published-squad member.
           # Once official XIs are verified, collection narrows to the final 22.
           from scripts.xi_validation import validate_official_xi
@@ -221,7 +217,7 @@ jobs:
               for team in data.get("teams",[])[:2]
           )
           research_incomplete=history_incomplete or venue_incomplete or same_ground_incomplete or h2h_incomplete or team_form_incomplete
-          refresh=force or research_incomplete or (not fresh) or (not fenstats_checked) or (fenstats_version != 5) or (cricsheet_version != 16) or (cricket_australia_version != 2) or (not bigballsdata_current)
+          refresh=force or research_incomplete or (not fresh)
           with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
               out.write("xi_verified="+("true" if xi_valid else "false")+"\n")
               out.write("refresh="+("true" if refresh else "false")+"\n")
