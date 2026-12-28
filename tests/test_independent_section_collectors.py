@@ -26,7 +26,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
     def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock):
         run.side_effect = [type("Result", (), {"returncode": 1})()] + [
             type("Result", (), {"returncode": 0})()
-            for _ in range(len(runner.PRIMARY_COLLECTORS))
+            for _ in range(len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL) - 1)
         ]
         self.assertEqual(runner.run_collectors(), 0)
         self.assertEqual(run.call_count, len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL))
