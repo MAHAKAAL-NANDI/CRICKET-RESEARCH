@@ -292,6 +292,29 @@ def record_key(record):
     )
 
 
+def history_status_for_records(player, ordered):
+    """Preserve a source-audited short career when a supplement adds no missing appearances."""
+    if len(ordered) >= 10:
+        return "complete_last_10"
+    coverage = player.get("history_career_coverage") or {}
+    try:
+        audited_total = int(coverage.get("career_t20_appearances"))
+        audited_records = int(coverage.get("verified_match_records"))
+    except (TypeError, ValueError):
+        audited_total = audited_records = -1
+    evidence = coverage.get("evidence")
+    if (
+        player.get("history_status") == "complete_career_under_10"
+        and coverage.get("coverage_complete") is True
+        and audited_total == len(ordered)
+        and audited_records == len(ordered)
+        and isinstance(evidence, list)
+        and len(evidence) >= 2
+    ):
+        return "complete_career_under_10"
+    return "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     try:
@@ -372,9 +395,7 @@ def main():
             if SOURCE_LABEL not in sources:
                 sources.append(SOURCE_LABEL)
             player["history_sources_checked"] = sources
-            player["history_status"] = "complete_last_10" if len(ordered) >= 10 else (
-                "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
-            )
+            player["history_status"] = history_status_for_records(player, ordered)
             player["history_required_records"] = 10
             player["history_coverage_note"] = (
                 f"{len(ordered)} verified T20-family scorecards found; no records were padded."
