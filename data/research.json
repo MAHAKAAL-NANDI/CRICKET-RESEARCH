@@ -469,7 +469,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 0,
-                "economy": 16
+                "economy": 16.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -499,7 +499,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 6
+                "economy": 6.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -819,7 +819,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0
+                "strike_rate": 0.0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -843,7 +843,7 @@
                 "balls": 20,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 125
+                "strike_rate": 125.0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -926,7 +926,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 2,
-                "economy": 5
+                "economy": 5.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -1250,7 +1250,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100
+                "strike_rate": 100.0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1274,7 +1274,7 @@
                 "balls": 7,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100
+                "strike_rate": 100.0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1322,7 +1322,7 @@
                 "balls": 46,
                 "fours": 5,
                 "sixes": 1,
-                "strike_rate": 126
+                "strike_rate": 126.0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1452,7 +1452,7 @@
                 "maidens": 0,
                 "runs": 22,
                 "wickets": 0,
-                "economy": 11
+                "economy": 11.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -1656,7 +1656,7 @@
                 "maidens": 0,
                 "runs": 15,
                 "wickets": 0,
-                "economy": 15
+                "economy": 15.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2007,7 +2007,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 2,
-                "economy": 6
+                "economy": 6.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2061,7 +2061,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 1,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2169,7 +2169,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 6
+                "economy": 6.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2196,7 +2196,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 1,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2311,7 +2311,7 @@
                 "maidens": 0,
                 "runs": 40,
                 "wickets": 2,
-                "economy": 10
+                "economy": 10.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2491,7 +2491,7 @@
                 "maidens": 0,
                 "runs": 8,
                 "wickets": 0,
-                "economy": 8
+                "economy": 8.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2631,7 +2631,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0
+                "strike_rate": 0.0
               },
               "bowling": {
                 "wickets": 2,
@@ -2712,7 +2712,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 3,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2758,7 +2758,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 2,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2785,7 +2785,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 6
+                "economy": 6.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2835,7 +2835,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 1,
-                "economy": 4
+                "economy": 4.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3516,7 +3516,7 @@
                 "runs": 1,
                 "overs": "0.1",
                 "maidens": 0,
-                "economy": 10
+                "economy": 10.0
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
@@ -3537,7 +3537,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50
+                "strike_rate": 50.0
               },
               "bowling": {
                 "wickets": 1,
@@ -3572,7 +3572,7 @@
                 "runs": 16,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 16
+                "economy": 16.0
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/9456/matthew-short/all-matches/batting",
@@ -3681,7 +3681,7 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 0,
-                "economy": 11
+                "economy": 11.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -3737,7 +3737,7 @@
                 "maidens": 0,
                 "runs": 3,
                 "wickets": 0,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3791,7 +3791,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 18
+                "economy": 18.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip"
@@ -3841,7 +3841,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 1,
-                "economy": 8
+                "economy": 8.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -3864,7 +3864,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip"
@@ -4276,7 +4276,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 1,
-                "economy": 8
+                "economy": 8.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4303,7 +4303,7 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 1,
-                "economy": 11
+                "economy": 11.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4357,7 +4357,7 @@
                 "maidens": 0,
                 "runs": 39,
                 "wickets": 0,
-                "economy": 13
+                "economy": 13.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5020,7 +5020,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -5288,7 +5288,7 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 1,
-                "economy": 11
+                "economy": 11.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5652,7 +5652,7 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 5,
-                "economy": 8
+                "economy": 8.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -5677,7 +5677,7 @@
                 "maidens": 0,
                 "runs": 52,
                 "wickets": 0,
-                "economy": 13
+                "economy": 13.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5750,7 +5750,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 6
+                "economy": 6.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -5991,7 +5991,7 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 0,
-                "economy": 7
+                "economy": 7.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -6016,7 +6016,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 2,
-                "economy": 9
+                "economy": 9.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -6046,7 +6046,7 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 1,
-                "economy": 11
+                "economy": 11.0
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
@@ -6684,7 +6684,7 @@
                 "balls": 5,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100
+                "strike_rate": 100.0
               },
               "bowling": {
                 "wickets": 1,
