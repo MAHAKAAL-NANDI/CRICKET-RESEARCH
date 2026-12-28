@@ -1,5 +1,15 @@
 # GOOGLE IT — Cricket Match Preparation
 
+## Research source policy — Google Search only
+
+- Google Search is the sole permitted research source for every active setup and every report section.
+- The active collector searches Google independently for fixture, squads, H2H, team form, venue history, ground metrics, same-ground history, player histories and official XIs.
+- Search-result URLs are retained only as evidence metadata. The workflow does not open those URLs or scrape third-party pages.
+- No cricket APIs, Cricbuzz, Cricsheet, ESPNcricinfo, FenStats, OpenCricket, BigBallsData, Sportmonks, FanCode, or other providers are used by the active research path. Provider-based live-dismissal polling is disabled.
+- For reliable GitHub Actions automation, configure the repository Actions secrets `GOOGLE_CSE_API_KEY` and `GOOGLE_CSE_CX` from a Google Programmable Search Engine configured for the web. This uses Google Search only.
+- If those secrets are absent, the collector attempts Google's public Search HTML interface. If Google rate-limits or returns an unparseable challenge page, research stops and the report remains not ready. No other source is used as a fallback.
+- Search snippets are not treated as structured scorecards. A section remains incomplete unless the required values and provenance can be verified; no values are inferred or fabricated.
+
 ## Mandatory Telegram alert format — non-negotiable
 
 **Every match alert must preserve the approved 1254×1254 square, two-column visual template. The header must contain only the two team names, venue, and match start date/time. Do not add a report title or extra header captions.**
@@ -61,16 +71,9 @@ This project builds **one consolidated Excel workbook with one comparison worksh
 Only verified player and match data should be entered in `data/research.json`. Recent matches must be completed before the target match and newest first. Venue records must be from the exact same ground. Missing values remain blank; never estimate or fabricate figures. Players are grouped by their supplied role.
 
 
-## Free live dismissal monitor (experimental)
-- A separate GitHub Actions workflow polls Cricbuzz's public, unofficial match-centre endpoints every 5 minutes.
-- It requires the numeric match ID in the repository Actions variable `CRICBUZZ_MATCH_ID`, or a match ID supplied when manually running the workflow.
-- Only explicit dismissal descriptions in a live scorecard are considered; wicket-count changes alone never remove a player.
-- Exact player-name matching is enforced. Unknown names fail safely.
-- The monitor updates `live_state.dismissed_players`, rebuilds the Excel report, and commits confirmed changes.
-- Setup and limitations: see [Cricbuzz dismissal monitor](docs/CRICBUZZ_DISMISSAL_MONITOR.md).
+## Live dismissal monitoring — disabled
 
-**Important:** Cricbuzz does not provide a supported public developer API. This free integration uses undocumented public website endpoints, which may change or block automated access. The monitor is experimental and is not considered operational until a live match test succeeds. The current template has blank XI names, so populate the verified playing XI before expecting dismissal updates.
-
+The former provider-based live dismissal monitor is disabled under the Google Search-only policy. No Cricbuzz, Sportmonks, FanCode, or other live-score provider is polled. The local dismissal filter remains available for explicitly supplied normalized data, but it does not fetch or verify that data from an external source.
 
 ## Build
 ```bash
