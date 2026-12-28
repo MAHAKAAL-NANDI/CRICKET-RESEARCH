@@ -41,6 +41,14 @@ class GoogleOnlyResearchTests(unittest.TestCase):
         self.assertEqual(parser.items[0]["url"],"https://www.icc-cricket.com/match/1")
 
     @patch("scripts.run_section_collectors.subprocess.run")
+    def test_google_basic_html_fallback_extracts_redirected_result_links(self):
+        html='<a href="/url?q=https%3A%2F%2Fwww.icc-cricket.com%2Fmatch%2F2"><h3>Official Team A scorecard</h3></a><div>Team A innings and full scorecard</div>'
+        parser=google.FallbackResults()
+        parser.feed(html)
+        self.assertEqual(len(parser.items),1)
+        self.assertEqual(parser.items[0]["url"],"https://www.icc-cricket.com/match/2")
+        self.assertIn("scorecard",parser.items[0]["snippet"].casefold())
+
     def test_runner_invokes_only_google_search_script(self, run):
         run.return_value.returncode=0
         self.assertEqual(runner.run_collectors(),0)
