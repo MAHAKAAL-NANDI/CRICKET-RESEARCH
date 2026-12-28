@@ -85,6 +85,28 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         ok, reason=validate_player_history_coverage(player)
         self.assertTrue(ok, reason)
 
+    def test_accepts_current_cricinfo_domain_as_independent_short_career_audit(self):
+        player=self.player(3,"complete_career_under_10")
+        player["recent_matches"]=[
+            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20",
+             "match_id":f"m{n}","source":f"https://cricsheet.org/matches/{n}",
+             "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
+            for n in (15,17,21)
+        ]
+        player["history_career_coverage"]={
+            "career_t20_appearances":3,"verified_match_records":3,"coverage_complete":True,
+            "evidence":[
+                {"source_url":"https://www.cricket.com.au/players/CA%3A11469/callum-vidler",
+                 "source_name":"Cricket Australia official player statistics",
+                 "finding":"Three Big Bash League T20 appearances listed."},
+                {"source_url":"https://www.cricinfo.com/cricketers/callum-vidler-1357426",
+                 "source_name":"Cricinfo independent career statistics",
+                 "finding":"Three T20 scorecards and three T20 appearances listed."},
+            ],
+        }
+        ok, reason=validate_player_history_coverage(player)
+        self.assertTrue(ok, reason)
+
     def test_rejects_short_career_when_record_count_does_not_equal_career_total(self):
         player=self.player(5,"complete_career_under_10")
         player["history_career_coverage"]={
