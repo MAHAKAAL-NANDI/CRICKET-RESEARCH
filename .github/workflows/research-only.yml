@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - feat/central-source-hub
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
