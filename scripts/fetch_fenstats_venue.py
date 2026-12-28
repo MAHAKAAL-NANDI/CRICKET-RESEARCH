@@ -20,6 +20,11 @@ VENUE_SLUGS={
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "sydney cricket ground":"sydney-cricket-ground",
+    # FenStats indexes the current sponsor name under Bellerive Oval.
+    "ninja stadium (bellerive oval)":"bellerive-oval-hobart",
+    "ninja stadium":"bellerive-oval-hobart",
+    "bellerive oval":"bellerive-oval-hobart",
+    "bellerive oval hobart":"bellerive-oval-hobart",
     "zayed cricket stadium":"zayed-cricket-stadium-abu-dhabi",
     # FenStats indexes The Gabba under its full Brisbane Cricket Ground slug.
     "the gabba":"brisbane-cricket-ground-woolloongabba-brisbane",
@@ -226,6 +231,21 @@ def _team_names(match_html):
     return [_plain(chunk) for chunk in chunks if _plain(chunk)]
 
 
+def select_matches_panel(panels):
+    """Choose the recent-matches table across FenStats page-layout versions."""
+    # Older pages label the panel Last 20; the current layout labels it Recent Matches.
+    for panel in panels:
+        heading_match=re.search(r"<h[1-6][^>]*>(.*?)</h[1-6]>",panel,re.I|re.S)
+        heading=_plain(heading_match.group(1)) if heading_match else ""
+        if "last 20" in panel.casefold() or "last 20" in heading.casefold():
+            return panel
+    for panel in panels:
+        plain=_plain(panel).casefold()
+        if "recent matches" in plain and re.search(r"<tr\b",panel,re.I):
+            return panel
+    return None
+
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=data.get("target_match") or {}
@@ -251,15 +271,9 @@ def main():
         # section[data-sec=matches]. Read the Last 20 panel and select the
         # ten newest completed scorecards before the target fixture.
         panels=re.findall(r"""<section\b(?=[^>]*data-sec=["']matches["'])[^>]*>(.*?)</section>""",html,re.I|re.S)
-        selected=None
-        for panel in panels:
-            heading_match=re.search(r"<h3[^>]*>(.*?)</h3>",panel,re.I|re.S)
-            heading=_plain(heading_match.group(1)) if heading_match else ""
-            if "Last 20" in panel or "Last 20" in heading:
-                selected=panel
-                break
+        selected=select_matches_panel(panels)
         if selected is None:
-            raise RuntimeError("FenStats page did not expose its Last 20 T20 match panel.")
+            raise RuntimeError("FenStats page did not expose a recent-matches T20 scorecard panel.")
         rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
         for row in rows:
             date_text=_plain(_cell(row,"Date"))
