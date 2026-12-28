@@ -128,15 +128,42 @@ def _identity_matches(html, player_name):
     return bool(norm(player_name) and norm(player_name) in visible)
 
 
-def _merge_records(existing, incoming):
+def _eligible_record(row, target_date):
+    if not isinstance(row, dict):
+        return False
+    try:
+        day = datetime.strptime(str(row.get("date") or "")[:10], "%Y-%m-%d").date()
+        cutoff = datetime.strptime(str(target_date)[:10], "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return False
+    if day >= cutoff or str(row.get("format") or "").upper() not in {"T20", "T20I", "IT20"}:
+        return False
+    if str(row.get("gender") or "").casefold() not in {"male", "men", "m"}:
+        return False
+    if not str(row.get("match_id") or "").strip() or not str(row.get("opponent") or "").strip():
+        return False
+    urls = []
+    for value in (row.get("source"), row.get("source_url")):
+        if isinstance(value, str) and value.startswith("https://"):
+            urls.append(value)
+    for value in row.get("sources") or []:
+        if isinstance(value, dict):
+            value = value.get("url") or value.get("source_url")
+        if isinstance(value, str) and value.startswith("https://"):
+            urls.append(value)
+    return bool(urls) and isinstance(row.get("batting"), dict) and bool(row["batting"]) and isinstance(row.get("bowling"), dict) and bool(row["bowling"])
+
+
+def _merge_records(existing, incoming, target_date):
     merged = {}
     for row in list(existing or []) + list(incoming or []):
-        if not isinstance(row, dict):
+        if not _eligible_record(row, target_date):
             continue
-        match_id = str(row.get("match_id") or "").strip()
-        source = str(row.get("source") or "").strip()
-        if match_id and source.startswith("https://"):
-            merged.setdefault(match_id, row)
+        # Match date + opponent + format across providers so provider-specific
+        # scorecard IDs cannot make one appearance count twice.
+        key = (str(row.get("date") or "")[:10], norm(row.get("opponent")),
+               str(row.get("format") or "").upper())
+        merged.setdefault(key, row)
     return sorted(merged.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:10]
 
 
@@ -147,7 +174,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None, 
         return {"rounds": 0, "verified_records": 0, "complete": False}
     searcher = searcher or google_search
     fetcher = fetcher or fetch
-    records = list(player.get("recent_matches") or [])
+    records = _merge_records(player.get("recent_matches") or [], [], target_date)
     checked_profiles = set()
     verified_profiles = {}
     rounds_used = 0
@@ -187,7 +214,7 @@ def collect_player_history(player, target_date, *, searcher=None, fetcher=None, 
                     record = to_record(row, target_date, name, profile_id)
                     if record and record.get("format") in {"T20", "T20I", "IT20"}:
                         fresh.append(record)
-                records = _merge_records(records, fresh)
+                records = _merge_records(records, fresh, target_date)
             except Exception as exc:
                 errors.append(f"round {round_number}, profile {profile_id}: {str(exc)[:160]}")
         if len(records) >= 10:
@@ -235,8 +262,8 @@ def main(searcher=None, fetcher=None):
             name = str(player.get("name") or "").strip()
             if not name:
                 continue
-            existing = player.get("recent_matches") or []
-            if len({str(row.get("match_id") or "") for row in existing if row.get("match_id")}) >= 10:
+            existing = _merge_records(player.get("recent_matches") or [], [], target_date)
+            if len(existing) >= 10:
                 continue
             try:
                 result = collect_player_history(player, target_date, searcher=searcher, fetcher=fetcher)
