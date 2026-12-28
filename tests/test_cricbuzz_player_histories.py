@@ -55,6 +55,35 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(KNOWN_PROFILE_LINKS["finnallen"][1], "finn-allen-c")
         self.assertEqual(KNOWN_PROFILE_LINKS["jamieoverton"][1], "j-overton")
 
+    def test_cricbuzz_supplement_preserves_independently_audited_short_career(self):
+        from fetch_cricbuzz_player_histories import history_status_for_records
+        player = {
+            "history_status": "complete_career_under_10",
+            "history_career_coverage": {
+                "career_t20_appearances": 3,
+                "verified_match_records": 3,
+                "coverage_complete": True,
+                "evidence": [
+                    {"source_url": "https://www.cricket.com.au/player", "source_name": "CA", "finding": "3 appearances"},
+                    {"source_url": "https://cricketarchive.com/player", "source_name": "CricketArchive", "finding": "3 appearances"},
+                ],
+            },
+        }
+        ordered = [{"match_id": f"m{i}"} for i in range(3)]
+        self.assertEqual(history_status_for_records(player, ordered), "complete_career_under_10")
+
+    def test_cricbuzz_supplement_does_not_preserve_short_career_when_count_changes(self):
+        from fetch_cricbuzz_player_histories import history_status_for_records
+        player = {
+            "history_status": "complete_career_under_10",
+            "history_career_coverage": {
+                "career_t20_appearances": 3, "verified_match_records": 3,
+                "coverage_complete": True, "evidence": [{}, {}],
+            },
+        }
+        ordered = [{"match_id": f"m{i}"} for i in range(4)]
+        self.assertEqual(history_status_for_records(player, ordered), "partial_verified_history")
+
     def test_run490_published_squad_profiles_have_exact_cricbuzz_ids(self):
         from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
         expected = {
