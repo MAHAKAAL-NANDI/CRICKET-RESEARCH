@@ -81,7 +81,7 @@ def unique_recent_matches(records):
 
 
 def merge_player_history_rows(shared_records, retained_records):
-    """Merge the hub index with verified player-row history before rendering."""
+    """Merge independently collected player rows before rendering."""
     return unique_recent_matches(list(shared_records or []) + list(retained_records or []))
 
 
@@ -126,8 +126,7 @@ def style_range(ws, min_row, max_row, min_col, max_col, header_rows=()):
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     # Each collector writes validated records directly into this shared research
-    # document. Report panels consume their own section evidence; no central
-    # source-routing/index hub is required or used.
+    # document. Each report panel reads its own section evidence directly.
     def shared_rows(section=None, record_type="match", player=None):
         rows = []
         if record_type == "player_appearance":
@@ -306,7 +305,7 @@ def main():
                 if idx >= len(plist):
                     continue
                 p = plist[idx]
-                # The hub is an index, not the sole owner of player history.
+                # Merge the section records with this player row’s retained history.
                 matches = merge_player_history_rows(
                     shared_rows(record_type="player_appearance", player=p.get("name")),
                     p.get("recent_matches"),
@@ -339,8 +338,8 @@ def main():
     header_row = row
     all_match_rows = [item for item in shared_rows() if is_completed_match_before_target(item, match.get('date'))]
     target_venue = canonical_ground(match.get("venue"))
-    # Merge source-hub scorecards with the independently collected venue panel.
-    # A partial hub result must never suppress the verified fallback sample.
+    # Combine independently collected scorecards with the venue section evidence.
+    # Incomplete records must never suppress the verified fallback sample.
     venue_candidates = all_match_rows + [
         item for item in (data.get("venue_last_10_matches") or [])
         if is_completed_match_before_target(item, match.get('date'))
