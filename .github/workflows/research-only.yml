@@ -29,6 +29,9 @@ on:
       - tests/test_engie_stadium_alias.py
       - tests/test_fixture_time.py
       - scripts/run_section_collectors.py
+      - scripts/google_search_only.py
+      - scripts/verify_google_search_xi.py
+      - scripts/xi_validation.py
       - scripts/research_record_utils.py
       - scripts/google_it_bridge.py
       - scripts/scorecard_validation.py
