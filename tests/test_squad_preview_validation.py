@@ -226,9 +226,9 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
-    def test_rejects_non_https_roster_sources(self):
+    def test_rejects_non_google_squad_source(self):
         data = self.sample()
-        data["target_match"]["ilt20_roster_urls"][0] = "http://www.ilt20.ae/team/team-a/"
+        data["squad_source"]["source"] = "https://www.ilt20.ae/team/team-a/"
         with self.assertRaises(SystemExit):
             self.validate(data)
 
@@ -312,7 +312,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         data = self.sample()
         same = data["same_ground_last_5"]
         same["coverage_complete"] = True
-        same["coverage_source_url"] = "https://www.espncricinfo.com/records/ground/team-match-results/example"
+        same["coverage_source_url"] = "https://www.google.com/search?q=ground+coverage"
         same["coverage_by_team"] = {"Team A": 5, "Team B": 3}
         same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
         self.validate(data)
