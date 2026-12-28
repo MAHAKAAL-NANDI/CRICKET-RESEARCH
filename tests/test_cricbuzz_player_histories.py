@@ -124,6 +124,15 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertTrue(all(row["format"] in {"T20", "T20I", "IT20"} for row in selected))
         self.assertEqual(selected[0]["date"], "2026-12-01")
 
+    def test_verified_xi_does_not_narrow_setup2_cricbuzz_collection(self):
+        team = {"name": "Team A", "players": [{"name": f"Player {i}"} for i in range(12)]}
+        xi = {"Team A": [f"Player {i}" for i in range(11)]}
+        full = cricbuzz.collection_player_names(team, True, xi, full_published_squads=True)
+        final = cricbuzz.collection_player_names(team, True, xi, full_published_squads=False)
+        self.assertEqual(len(full), 12)
+        self.assertEqual(len(final), 11)
+        self.assertNotIn(cricbuzz.profile_norm("Player 11"), final)
+
     def test_record_key_is_stable(self):
         a = {"date": "2026-11-01", "opponent": "NZ", "format": "T20I", "venue": "Hamilton"}
         b = {"date": "2026-11-01", "opponent": "nz", "format": "T20I", "venue": "Hamilton"}
