@@ -73,6 +73,36 @@ class GooglePlayerHistoryRoundsTests(unittest.TestCase):
         self.assertEqual(len(searches), 50)
         self.assertEqual(player["history_status"], "no_verified_records_in_checked_sources")
 
+    def test_non_t20_existing_rows_do_not_count_toward_ten(self):
+        existing = [
+            {
+                "date": f"2026-12-{index:02d}",
+                "opponent": f"Opponent {index}",
+                "format": "ODI",
+                "gender": "male",
+                "match_id": f"odi-{index}",
+                "source": f"https://www.espncricinfo.com/series/example/scorecard/{20000 + index}/full-scorecard",
+                "batting": {"runs": 20},
+                "bowling": {"wickets": 1, "runs": 20},
+            }
+            for index in range(1, 11)
+        ]
+        searches = []
+
+        def searcher(url):
+            searches.append(url)
+            return "<html>No verified profile result</html>"
+
+        player = {"name": "Example Player", "recent_matches": existing}
+        result = collect_player_history(
+            player, "2026-12-29", searcher=searcher, fetcher=lambda _url: IDENTITY
+        )
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["verified_unique_records"], 0)
+        self.assertEqual(player["history_verified_records"], 0)
+        self.assertEqual(player["recent_matches"], [])
+        self.assertEqual(len(searches), 50)
+
     def test_google_rounds_use_distinct_query_pages(self):
         urls = []
 
