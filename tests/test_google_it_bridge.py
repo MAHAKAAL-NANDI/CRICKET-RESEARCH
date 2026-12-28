@@ -42,6 +42,10 @@ class GoogleITBridgeTests(unittest.TestCase):
             "https://www.espncricinfo.com/series/x/match/98765/x/full-scorecard",
         )
 
+    def test_current_cricinfo_domain_is_accepted_for_google_scorecards(self):
+        url = "https://www.cricinfo.com/series/bbl-2026-27-1512345/brisbane-heat-vs-adelaide-strikers-15th-match-2026-12-28/full-scorecard"
+        self.assertEqual(bridge.canonical_scorecard_url(url), url)
+
     def test_canonical_url_rejects_http_lookalikes_and_non_scorecards(self):
         self.assertEqual(bridge.canonical_scorecard_url("http://www.espncricinfo.com/x/full-scorecard"), "")
         self.assertEqual(bridge.canonical_scorecard_url("https://espncricinfo.com.evil.test/x/full-scorecard"), "")
