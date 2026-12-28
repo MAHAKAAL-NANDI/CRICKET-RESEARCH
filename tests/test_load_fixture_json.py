@@ -93,7 +93,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture()
             fixture["target_match"]["venue"]="Different Ground"
-            fixture["squad_source"]="https://board.example/different-ground"
+            fixture["squad_source"]="https://www.google.com/search?q=different+ground"
             self.prepare(root,fixture,self.research())
             loaded=self.run_loader(root)
             self.assertEqual(loaded["target_match"]["venue"],"Different Ground")
