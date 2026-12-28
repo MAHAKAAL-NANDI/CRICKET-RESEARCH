@@ -19,7 +19,7 @@ class GoogleOnlyResearchTests(unittest.TestCase):
         plan=google.query_plan(data)
         for key in ("fixture","h2h_last_5","venue_last_10","ground_stats",
                     "team_last_5_1","team_last_5_2","same_ground_last_5_1",
-                    "same_ground_last_5_2","official_xi","player:Player A","player:Player B"):
+                    "same_ground_last_5_2","official_xi","player:Team A:Player A","player:Team B:Player B"):
             self.assertIn(key,plan)
             self.assertTrue(plan[key])
 
