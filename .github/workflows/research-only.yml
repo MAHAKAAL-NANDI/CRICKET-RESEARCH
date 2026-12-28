@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - fix/google-it-independent-collectors-report-gaps
+      - fix/run-490-research-gaps
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
