@@ -162,7 +162,7 @@ def rows_from_html(html):
     return []
 
 
-def to_record(row, target_date, player_name, player_id):
+def to_record(row, target_date, player_name, player_id, target_gender="male"):
     date = date_iso(row.get("date"))
     if not date or date >= target_date:
         return None
@@ -203,7 +203,7 @@ def to_record(row, target_date, player_name, player_id):
         "competition": "ESPNcricinfo player match history",
         "venue": str(row.get("ground") or "").strip(),
         "format": fmt,
-        "gender": "male",
+        "gender": target_gender,
         "source": url,
         "source_name": SOURCE_LABEL,
         "match_id": "espn_scorecard:" + match.group(1),
@@ -222,8 +222,13 @@ def record_key(record):
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
-    if str(target.get("format") or "").upper() not in {"T20", "T20I"}:
-        print("ESPNcricinfo history supplement skipped: target is not men's T20/T20I.")
+    if str(target.get("format") or "").upper() not in {"T20", "T20I", "IT20"}:
+        print("ESPNcricinfo history supplement skipped: target is not T20-family.")
+        return 0
+    target_gender = str(target.get("gender") or "").casefold()
+    if target_gender not in {"male", "female"}:
+        labels = " ".join(str(target.get(k) or "") for k in ("team_1", "team_2", "competition")).casefold()
+        target_gender = "female" if "women" in labels or "female" in labels else "male"
         return 0
     target_date = str(target.get("date") or "")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
@@ -247,7 +252,7 @@ def main():
                 continue
             fresh = []
             for row in rows:
-                record = to_record(row, target_date, name, player_id)
+                record = to_record(row, target_date, name, player_id, target_gender)
                 if record:
                     fresh.append(record)
             merged = {}
