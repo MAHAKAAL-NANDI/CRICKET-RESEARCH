@@ -22,7 +22,7 @@ GOOGLE="https://www.google.com/search?"
 OFFICIAL_HOSTS={
  "icc-cricket.com","bcci.tv","ecb.co.uk","pcb.com.pk","cricket.co.za","nzc.nz",
  "adelaidestrikers.com.au","brisbaneheat.com.au","sydneythunder.com.au","melbournerenegades.com.au",
- "sydney-sixers.com.au","hobarthurricanes.com.au","perthscorchers.com.au","melbournestars.com.au",
+ "sydneysixers.com.au","hobarthurricanes.com.au","perthscorchers.com.au","melbournestars.com.au",
  "windiescricket.com","tigercricket.com.bd","srilankacricket.lk","cricket.com.au",
  "bigbash.com.au","bplt20.com.bd","sa20.co.za","ilt20.ae","gulfgiants.com",
  "dubaicapitals.com","perthscorchers.com.au","hobarthurricanes.com.au",
