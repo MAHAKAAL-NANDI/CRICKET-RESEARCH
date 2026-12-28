@@ -308,7 +308,6 @@ def main():
     if target_gender not in {"male", "female"}:
         labels = " ".join(str(match.get(k) or "") for k in ("team_1", "team_2", "competition")).casefold()
         target_gender = "female" if "women" in labels or "female" in labels else "male"
-        return 0
     target_date = str(match.get("date") or "")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
         print("Cricbuzz player-history supplement skipped: target date is invalid.")
