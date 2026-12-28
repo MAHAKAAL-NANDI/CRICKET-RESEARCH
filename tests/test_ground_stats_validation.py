@@ -57,11 +57,11 @@ class GroundStatsValidationTests(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("does not match", reason)
 
-    def test_alert_renderer_uses_canonical_validated_records(self):
+    def test_alert_renderer_uses_direct_section_records_without_hub(self):
         from pathlib import Path
         renderer = Path("scripts/render_template_image.py").read_text(encoding="utf-8")
-        self.assertIn("Alert rendering consumes only canonical records", renderer)
-        self.assertIn("return []", renderer)
+        self.assertIn("Read report evidence directly from the shared research document", renderer)\n        self.assertNotIn("source_hub", renderer)
+        self.assertIn("if record_type == \\"match\\":\\n        return []", renderer)
         self.assertIn("MATCH.get(\"venue\",\"\")} • {MATCH.get(\"time\",\"\")}", renderer)
 
     def test_rejects_non_numeric_ground_metric(self):
