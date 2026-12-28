@@ -92,6 +92,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
     def test_fixture_can_be_checked_before_published_squads_exist(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); fixture=self.fixture()
+            fixture["target_match"]["date"]="2099-12-21"
             fixture["squads"]={}
             fixture["squad_source"]=""
             fixture["squad_sources"]={}
