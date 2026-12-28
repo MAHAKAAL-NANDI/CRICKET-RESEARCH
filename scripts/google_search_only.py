@@ -23,7 +23,7 @@ class Results(HTMLParser):
         self.items=[]; self.active=False; self.depth=0; self.current=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs); classes=set((a.get("class") or "").split())
-        if tag=="div" and "MjjYud" in classes:
+        if tag=="div" and ({"MjjYud","g"} & classes):
             self.active=True; self.depth=1; self.current={"title":"","snippet":"","url":""}
         elif self.active:
             if tag=="div": self.depth+=1
@@ -155,6 +155,9 @@ def main():
     RESEARCH.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print("Google Search-only research complete: "+str(len(plan))+" independent sections, "+str(len(unique))+" unique snippets across "+str(rounds_completed)+" rounds.")
     print("Structured report completeness: "+("complete" if not incomplete else "NOT COMPLETE: "+", ".join(incomplete)))
+    if failures:
+        for section,errors in sorted(failures.items()):
+            print("Google Search errors ["+section+"]: "+" | ".join(errors[:2]))
     print("No external result URL was opened; no third-party API or data provider was contacted.")
     return 0
 
