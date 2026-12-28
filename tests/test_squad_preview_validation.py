@@ -16,7 +16,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
     def sample(self):
         names = ["Team A", "Team B"]
         key = "Team A|Team B|2099-12-20"
-        source = "https://scores.example/match"
+        source = "https://www.google.com/search?q=verified+scorecard"
 
         def form_rows(team, prefix):
             return [
@@ -34,7 +34,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 "history_verified_records": 10,
                 "history_status": "complete_last_10",
                 "history_checked_at": "2026-12-24T10:00:00+00:00",
-                "history_sources_checked": ["Cricsheet match archives"],
+                "history_sources_checked": ["Google Search result snippets"],
                 "recent_matches": [{
                     "match_id": f"match-{index}-{record_index}",
                     "date": f"2026-11-{record_index:02d}",
@@ -49,13 +49,13 @@ class SquadPreviewValidationTests(unittest.TestCase):
         return {
             "target_match": {
                 "team_1": names[0], "team_2": names[1], "date": "2099-12-20", "time": "20:00 IST", "venue": "Ground, City",
-                "format": "T20", "ilt20_roster_urls": ["https://www.ilt20.ae/team/team-a/", "https://www.ilt20.ae/team/team-b/"]
+                "format": "T20"
             },
             "official_playing_xi": {"status": "pending"},
             "squad_source": {
-                "source": "https://www.ilt20.ae/",
-                "status": "published_squad", "fixture_key": key,
-                "note": "Official season roster pages only; not a match-specific squad announcement or playing XI."
+                "source": "https://www.google.com/search?q=published+squad",
+                "status": "published_match_squads", "fixture_key": key,
+                "note": "Google Search result evidence for published match squads; not the official playing XI."
             },
             "teams": [{"name": n, "players": [
                 player(f"{n} Player {i}", f"{n}-{i}") for i in range(23)
@@ -82,7 +82,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
             "same_ground_last_5": {
                 "verified": True,
                 "coverage_complete": True,
-                "coverage_source_url": "https://www.espncricinfo.com/records/ground/team-match-results/example",
+                "coverage_source_url": "https://www.google.com/search?q=ground+coverage",
                 "coverage_by_team": {"Team A": 5, "Team B": 5},
                 "by_team": {
                     team: [
