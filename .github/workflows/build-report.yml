@@ -257,7 +257,7 @@ jobs:
               out.write("refresh="+("true" if refresh else "false")+"\n")
           print("Research incomplete; forcing source refresh." if research_incomplete else ("Free-source refresh required." if refresh else "Research refresh is recent and readiness data is complete; skipping repeated archive calls."))
           PY
-      - name: Collect from the central provider adapter registry
+      - name: Run independent section collectors
         if: steps.refresh.outputs.refresh == 'true'
         timeout-minutes: 16
         env:
