@@ -7748,7 +7748,7 @@
     "Oli Patterson": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-28T02:14:04.273731+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-28T02:14:27.587460+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_checked_at": "2026-12-27T22:44:47.499207+00:00",
   "google_squad_source_candidates": [
@@ -7886,6 +7886,6 @@
   },
   "google_squad_verification_status": "complete",
   "google_squad_verified_at": "2026-12-27T22:47:42.557701+00:00",
-  "google_it_search_round": 535,
-  "google_it_search_round_updated_at": "2026-12-28T02:14:04.300361+00:00"
+  "google_it_search_round": 536,
+  "google_it_search_round_updated_at": "2026-12-28T02:14:27.596163+00:00"
 }
