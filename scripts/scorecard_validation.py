@@ -19,6 +19,7 @@ TRACKING_KEYS = {"gclid", "fbclid", "dclid", "msclkid", "yclid"}
 TRACKING_PREFIXES = ("utm_",)
 APPROVED_SCORECARD_HOSTS = {
     "espncricinfo.com", "www.espncricinfo.com",
+    "cricinfo.com", "www.cricinfo.com",
     "cricbuzz.com", "www.cricbuzz.com",
     "cricsheet.org", "www.cricsheet.org",
 }
