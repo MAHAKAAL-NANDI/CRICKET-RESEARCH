@@ -98,6 +98,9 @@ def main():
                     player["history_status"]="pending_google_search_evidence"
             team_records.append({"name":name,"players":merged,"squad_source":team_sources[name]})
         data["teams"]=team_records
+        if not xi_confirmed:
+            data["official_playing_xi"]={"status":"pending","target_match_key":key,"source":"","source_type":"",
+                "announced_at":None,"observed_at":None,"teams":{}}
     else:
         data["teams"]=[]
         for name in names:
