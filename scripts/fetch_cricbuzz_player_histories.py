@@ -20,7 +20,20 @@ UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
 HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
-KNOWN_PROFILE_LINKS = {"rileykingsell": ("1431003", "riley-kingsell"), "brycejackson": ("55587", "bryce-jackson")}
+KNOWN_PROFILE_LINKS = {
+    "rileykingsell": ("1431003", "riley-kingsell"),
+    "brycejackson": ("55587", "bryce-jackson"),
+    # Exact Cricbuzz profile identities independently matched to the current
+    # Hobart Hurricanes / Melbourne Stars published squads.
+    "timward": ("17937", "tim-ward"),
+    "finnallen": ("11172", "finn-allen"),
+    "austinanlezark": ("1449041", "austin-anlezark"),
+    "liamblackford": ("1462870", "liam-blackford-wk"),
+    "jamieoverton": ("8512", "jamie-overton"),
+    "marcusbean": ("1449141", "marcus-bean"),
+    "blakemacdonald": ("13548", "blake-macdonald"),
+    "hamishmckenzie": ("32749", "hamish-mckenzie"),
+}
 
 
 def norm(value):
