@@ -49,10 +49,10 @@ jobs:
         run: python setup2-monitor-room/providers.py
       - name: Persist MONITOR ROOM-owned state only
         run: |
-          if [ -n "$(git status --porcelain setup2-monitor-room/state)" ]; then
+          if [ -n "$(git status --porcelain setup2-monitor-room)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add setup2-monitor-room/state
+            git add -A setup2-monitor-room
             git commit -m "chore(monitor-room): persist Setup 2 watchdog state"
             git push
           fi
