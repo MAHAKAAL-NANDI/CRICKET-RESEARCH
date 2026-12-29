@@ -269,34 +269,34 @@ def fixture_snapshot_records(snapshot, player, target_date):
         match_id = str(record.get("match_id") or "")
         prefix, separator, raw_id = match_id.partition(":")
         if prefix != "cricclubs_ntd" or not separator or not raw_id:
-            return []
+            continue
         scorecard = (snapshot.get("scorecards") or {}).get(raw_id)
         if not scorecard or not verify_snapshot_excerpt(scorecard):
-            return []
+            continue
         parsed = urlparse(str(scorecard.get("source_url") or ""))
         excerpt = str(scorecard.get("content_excerpt") or "")
-        if parsed.scheme != "https" or parsed.hostname != "cricclubs.com" or not parsed.path.startswith("/NTD/"):
-            return []
+        if parsed.scheme != "https" or (parsed.hostname or "").removeprefix("www.") != "cricclubs.com" or not parsed.path.startswith("/NTD/"):
+            continue
         if "Top End T20 Series" not in excerpt or not re.search(r"won by|tied", excerpt, re.I):
-            return []
+            continue
         if re.search(r"no result|abandoned|cancelled|\bdls\b|duckworth|revised target|rain rule", excerpt, re.I):
-            return []
+            continue
         if scorecard.get("content_sha256") != record.get("source_digest"):
-            return []
+            continue
         cross_reference = "player-record table cross-reference" in str(scorecard.get("verification_method") or "")
         if cross_reference:
             # Match 1152's indexed official scorecard summary omits player rows;
             # the player-specific official batting table links this exact match ID.
             if f"matchId={raw_id}" not in batting_page.get("content_excerpt", ""):
-                return []
+                continue
         elif name not in excerpt or name not in (scorecard.get("players_present") or []):
-            return []
+            continue
         if (record.get("format") != "T20" or record.get("gender") != "male"
                 or not record.get("date") or record.get("date") >= target_date
                 or not record.get("opponent") or not isinstance(record.get("batting"), dict)
                 or not isinstance(record.get("bowling"), dict)
                 or record.get("source") != scorecard.get("source_url")):
-            return []
+            continue
         verified.append(record)
     return verified
 
