@@ -264,6 +264,7 @@ def fetch_profile_history_page(player_id, slug, kind, before_date, fetcher=None)
     """
     request = fetcher or fetch
     failures = []
+    empty_response = None
     for host in ("https://m.cricbuzz.com", "https://www.cricbuzz.com"):
         url = f"{host}/profiles/{player_id}/{slug}/all-matches/{kind}"
         try:
@@ -271,9 +272,15 @@ def fetch_profile_history_page(player_id, slug, kind, before_date, fetcher=None)
             rows = parse_rows(html, kind, before_date)
             if rows:
                 return url, html, rows
+            # A valid empty bowling table is normal for a player with no
+            # recorded T20 bowling; preserve it so batting rows can still form
+            # a verified appearance with an explicit did_not_bowl status.
+            empty_response = (url, html, [])
             failures.append(host + ": no parseable " + kind + " rows")
         except Exception as exc:
             failures.append(host + ": " + str(exc))
+    if empty_response is not None:
+        return empty_response
     raise RuntimeError("Cricbuzz " + kind + " history unavailable on mobile and www hosts: " + " | ".join(failures))
 
 
