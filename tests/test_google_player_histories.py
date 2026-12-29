@@ -214,6 +214,11 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
                 "123287", "123210", "123144", "123127", "123089",
                 "50524", "50361", "37081", "37007", "36987",
             ]),
+            # The actual published squad spells his name "Matt Gilkes".
+            "Matt Gilkes": ("14495", [
+                "123287", "123210", "123144", "123127", "123089",
+                "50524", "50361", "37081", "37007", "36987",
+            ]),
         }
         for name, (player_id, match_ids) in expected.items():
             with self.subTest(player=name):
@@ -222,7 +227,7 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
                 self.assertTrue(all(row["player_id"] == player_id for row in candidates))
 
     def test_bosisto_and_gilkes_fallback_candidates_are_fixture_scoped(self):
-        for name in ("William Bosisto", "Matthew Gilkes"):
+        for name in ("William Bosisto", "Matthew Gilkes", "Matt Gilkes"):
             with self.subTest(player=name):
                 self.assertEqual(
                     merge_known_scorecard_candidates(name, [], "2027-01-01"), []
