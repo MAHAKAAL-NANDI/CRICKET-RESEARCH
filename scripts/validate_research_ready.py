@@ -145,10 +145,10 @@ def validate_player_role(player):
         and bool(source_name)
         and bool(verified_at)
     )
-    if player.get("role_verified") is True and not verified:
-        return False, f"{player.get('name') or 'Player'} is marked role_verified without valid category/source/timestamp evidence."
+    if player.get("role_verified") is not True:
+        return False, f"{player.get('name') or 'Player'} role_verified is not explicitly True."
     if not verified:
-        return False, f"{player.get('name') or 'Player'} has no independently sourced, verified role category."
+        return False, f"{player.get('name') or 'Player'} is marked role_verified without valid category/source/timestamp evidence."
     return True, ""
 
 
