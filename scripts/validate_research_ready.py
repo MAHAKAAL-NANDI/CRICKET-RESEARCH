@@ -216,7 +216,7 @@ def validate_player_history_coverage(player):
         return True, ""
 
     if 1 <= len(records) < 10:
-        if status not in {"complete_career_under_10", "verified_short_career"}:
+        if status != "verified_short_career":
             return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
         coverage=player.get("history_career_coverage") or {}
         try:
