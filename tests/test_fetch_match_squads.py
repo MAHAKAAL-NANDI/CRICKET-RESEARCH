@@ -110,6 +110,36 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(len(squads[self.team_names[1]]), 12)
         self.assertEqual(evidence["provider"], "Cricbuzz")
 
+    def test_cricket_australia_article_parser_extracts_exact_match_squads(self):
+        perth = [f"Scorchers Player {i}" for i in range(14)]
+        thunder = [f"Thunder Player {i}" for i in range(14)]
+        html = (
+            "<html><head><title>Perth Scorchers v Sydney Thunder: match preview</title></head><body>"
+            "CRICKET_MATCH_40735 Match #17 KFC BBL|16 Wednesday 30 Decemeber 2026 Optus Stadium Perth "
+            "<blockquote><p><strong>Perth Scorchers: </strong>" + ", ".join(perth) + "</p></blockquote>"
+            "<blockquote><p><strong>Sydney Thunder: </strong>" + ", ".join(thunder) + "</p></blockquote>"
+            "</body></html>"
+        )
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
+        response.__enter__.return_value = response
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader.fetch_live_published_squads(
+                "https://www.cricket.com.au/news/4628918/test-preview",
+                {
+                    "cricket_australia_match_id": "40735",
+                    "competition": "Big Bash League 2026/27 — 17th Match",
+                    "date": "2026-12-30",
+                    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
+                },
+                self.team_names,
+            )
+        self.assertEqual(squads[self.team_names[0]], perth)
+        self.assertEqual(squads[self.team_names[1]], thunder)
+        self.assertEqual(evidence["provider"], "Cricket Australia")
+        self.assertEqual(evidence["match_id"], "40735")
+
     def test_verified_xi_does_not_trim_squads_before_history_collection(self):
         self.run_loader(preserve_published_squads=True)
         data = self.read_research()
