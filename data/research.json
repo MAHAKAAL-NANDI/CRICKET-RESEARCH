@@ -298,7 +298,12 @@
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "opencricket_history_recovery": {
+            "status": "RETRY_REQUIRED",
+            "last_error": "Ashton Turner: HTTP 429",
+            "checked_at": "2026-12-29T23:10:32.842875+00:00"
+          }
         },
         {
           "name": "Ashton Agar",
@@ -1489,20 +1494,236 @@
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23785"
               ],
               "source_name": "Cricket Australia official scorecard"
+            },
+            {
+              "player": "Joel Curtis",
+              "match_id": "cricclubs_ntd:1149",
+              "date": "2025-08-24",
+              "team": "Perth Scorchers",
+              "opponent": "Pakistan Shaheens",
+              "batting_position": 3,
+              "batting": {
+                "status": "played",
+                "runs": 18,
+                "balls": 12,
+                "not_out": false,
+                "fours": 4,
+                "sixes": 0,
+                "strike_rate": 150
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "did_not_bowl",
+                "overs": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": 0,
+                "wides": 0
+              },
+              "source_digest": "c881c4b179c62f914abd5b089e8aa9fe32509433b4bf7786300113f9cb2b4a87"
+            },
+            {
+              "player": "Joel Curtis",
+              "match_id": "cricclubs_ntd:1152",
+              "date": "2025-08-24",
+              "team": "Perth Scorchers",
+              "opponent": "Adelaide Strikers",
+              "batting_position": 3,
+              "batting": {
+                "status": "played",
+                "runs": 7,
+                "balls": 5,
+                "not_out": false,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 140
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://www.cricclubs.com/NTD/viewScorecard.do?matchId=1152&clubId=1001105",
+              "sources": [
+                "https://www.cricclubs.com/NTD/viewScorecard.do?matchId=1152&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "did_not_bowl",
+                "overs": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": 0,
+                "wides": 0
+              },
+              "source_digest": "cb18c8d99eccfafbda6e5f661c7134c8d7f30dcd2b2f3f87ab8c9708f903a35b"
+            },
+            {
+              "player": "Joel Curtis",
+              "match_id": "cricclubs_ntd:1139",
+              "date": "2025-08-22",
+              "team": "Perth Scorchers",
+              "opponent": "NT Strike",
+              "batting_position": 0,
+              "batting": {
+                "status": "did_not_bat",
+                "runs": 0,
+                "balls": 0,
+                "not_out": false,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1139&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1139&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "did_not_bowl",
+                "overs": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": 0,
+                "wides": 0
+              },
+              "source_digest": "2b15cd758abbeec202adaf474f58dc3e2a6239571f1937308c5930bf65784f97"
+            },
+            {
+              "player": "Joel Curtis",
+              "match_id": "cricclubs_ntd:1122",
+              "date": "2025-08-20",
+              "team": "Perth Scorchers",
+              "opponent": "Melbourne Stars",
+              "batting_position": 3,
+              "batting": {
+                "status": "played",
+                "runs": 63,
+                "balls": 37,
+                "not_out": false,
+                "fours": 10,
+                "sixes": 0,
+                "strike_rate": 170.27
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1122&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1122&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "did_not_bowl",
+                "overs": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": 0,
+                "wides": 0
+              },
+              "source_digest": "8acaa5d565d14c9ca362435780e9bce58f42ebef53e65976ac41eba103c65fcb"
+            },
+            {
+              "player": "Joel Curtis",
+              "match_id": "cricclubs_ntd:1112",
+              "date": "2025-08-19",
+              "team": "Perth Scorchers",
+              "opponent": "Adelaide Strikers",
+              "batting_position": 3,
+              "batting": {
+                "status": "played",
+                "runs": 8,
+                "balls": 7,
+                "not_out": false,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 114.29
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "did_not_bowl",
+                "overs": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": 0,
+                "wides": 0
+              },
+              "source_digest": "e5713eec0e4efb60c7d893236d85a32e263ddc6f419f3e7141d9ab1c804ae4fb"
+            },
+            {
+              "player": "Joel Curtis",
+              "match_id": "cricclubs_ntd:1104",
+              "date": "2025-08-17",
+              "team": "Perth Scorchers",
+              "opponent": "Bangladesh",
+              "batting_position": 5,
+              "batting": {
+                "status": "played",
+                "runs": 44,
+                "balls": 34,
+                "not_out": true,
+                "fours": 4,
+                "sixes": 0,
+                "strike_rate": 129.41
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "did_not_bowl",
+                "overs": 0,
+                "runs": 0,
+                "wickets": 0,
+                "economy": 0,
+                "wides": 0
+              },
+              "source_digest": "ab57e60649fdd82887cfdbec238ae93d662aee3a68c83f4a31bcccd0c53dbd6d"
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 4,
+          "history_verified_records": 10,
           "cricsheet_canonical_name": "JL Curtis",
-          "history_status": "partial_verified_history",
+          "history_status": "complete_last_10",
           "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
           ],
-          "history_coverage_note": "3 verified T20-family scorecards found; no records were padded."
+          "history_coverage_note": "10 verified T20 scorecards retained; fixture-scoped source excerpts are SHA-256 checked."
         },
         {
           "name": "Aneurin Donald",
@@ -1773,19 +1994,206 @@
           "role_verified": false,
           "batting": {},
           "bowling": {},
-          "recent_matches": [],
+          "recent_matches": [
+            {
+              "player": "Albert Esterhuysen",
+              "match_id": "cricclubs_ntd:1149",
+              "date": "2025-08-24",
+              "team": "Perth Scorchers",
+              "opponent": "Pakistan Shaheens",
+              "batting_position": 9,
+              "batting": {
+                "status": "played",
+                "runs": 7,
+                "balls": 12,
+                "not_out": true,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 58.33
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "played",
+                "overs": "4",
+                "runs": 36,
+                "wickets": 0,
+                "economy": 9,
+                "wides": 3
+              },
+              "source_digest": "c881c4b179c62f914abd5b089e8aa9fe32509433b4bf7786300113f9cb2b4a87"
+            },
+            {
+              "player": "Albert Esterhuysen",
+              "match_id": "cricclubs_ntd:1112",
+              "date": "2025-08-19",
+              "team": "Perth Scorchers",
+              "opponent": "Adelaide Strikers",
+              "batting_position": 9,
+              "batting": {
+                "status": "played",
+                "runs": 11,
+                "balls": 7,
+                "not_out": true,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 157.14
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "played",
+                "overs": "3.4",
+                "runs": 32,
+                "wickets": 0,
+                "economy": 8.73,
+                "wides": 2
+              },
+              "source_digest": "e5713eec0e4efb60c7d893236d85a32e263ddc6f419f3e7141d9ab1c804ae4fb"
+            },
+            {
+              "player": "Albert Esterhuysen",
+              "match_id": "cricclubs_ntd:1104",
+              "date": "2025-08-17",
+              "team": "Perth Scorchers",
+              "opponent": "Bangladesh",
+              "batting_position": 0,
+              "batting": {
+                "status": "did_not_bat",
+                "runs": 0,
+                "balls": 0,
+                "not_out": false,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "played",
+                "overs": "4",
+                "runs": 21,
+                "wickets": 2,
+                "economy": 5.25,
+                "wides": 2
+              },
+              "source_digest": "ab57e60649fdd82887cfdbec238ae93d662aee3a68c83f4a31bcccd0c53dbd6d"
+            },
+            {
+              "player": "Albert Esterhuysen",
+              "match_id": "cricclubs_ntd:1089",
+              "date": "2025-08-15",
+              "team": "Perth Scorchers",
+              "opponent": "Kingsmen",
+              "batting_position": 0,
+              "batting": {
+                "status": "did_not_bat",
+                "runs": 0,
+                "balls": 0,
+                "not_out": false,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0
+              },
+              "format": "T20",
+              "gender": "male",
+              "competition": "2025 Top End T20 Series",
+              "venue": "Darwin",
+              "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105",
+              "sources": [
+                "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+                "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+              ],
+              "bowling": {
+                "status": "played",
+                "overs": "4",
+                "runs": 27,
+                "wickets": 1,
+                "economy": 6.75,
+                "wides": 2
+              },
+              "source_digest": "b9e8d6269164977b91916e562152ae40ac05a44a492755ef2d43ecc7f0e3554d"
+            }
+          ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 0,
+          "history_verified_records": 4,
           "cricsheet_canonical_name": "A Esterhuysen",
-          "history_status": "no_verified_records_in_checked_sources",
+          "history_status": "complete_career_under_10",
           "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
+            "Independent T20 career profile and official scorecard audit",
             "Cricsheet match archives"
           ],
-          "history_coverage_note": "0 verified T20-family scorecards found; no records were padded."
+          "history_coverage_note": "Complete men's T20-family career audited: 4 appearances; official scorecards reconcile with an independent player-profile source.",
+          "history_career_coverage": {
+            "career_t20_appearances": 4,
+            "verified_match_records": 4,
+            "coverage_complete": true,
+            "evidence": [
+              {
+                "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+                "source_urls": [
+                  "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+                  "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+                  "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+                  "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105"
+                ],
+                "content_sha256": "2ea4e3e7b7c5db538307805692583a85be4cc531241f399b7d2f25d380f7d202",
+                "retrieved_at": "2026-12-29T17:19:37.938Z",
+                "player_name": "Albert Esterhuysen",
+                "career_t20_appearances": 4,
+                "match_ids": [
+                  "cricclubs_ntd:1149",
+                  "cricclubs_ntd:1112",
+                  "cricclubs_ntd:1104",
+                  "cricclubs_ntd:1089"
+                ],
+                "finding": "All official scorecards for this player's retained T20-family career were fetched or validated from fresh, fixture-scoped source snapshots."
+              },
+              {
+                "source_url": "https://advancecricket.com/player/albert-esterhuysen/64278686",
+                "content_sha256": "de23139ada51e2686baedf0710f115e9e049a6ed40c4e1bc64c00f3a09a73af4",
+                "retrieved_at": "2026-12-29T17:19:37.938Z",
+                "player_name": "Albert Esterhuysen",
+                "career_t20_appearances": 4,
+                "match_ids": [
+                  "cricclubs_ntd:1149",
+                  "cricclubs_ntd:1112",
+                  "cricclubs_ntd:1104",
+                  "cricclubs_ntd:1089"
+                ],
+                "finding": "Independent player profile reports the same complete T20-family appearance total: {\"T20L\": 4}"
+              }
+            ]
+          }
         },
         {
           "name": "Aaron Hardie",
@@ -2103,19 +2511,335 @@
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40719"
               ]
+            },
+            {
+              "date": "2026-11-04",
+              "opponent": "West Indies A",
+              "competition": "England Lions tour of West Indies, 2026",
+              "venue": "Conaree Sports Club, Basseterre, St Kitts",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/176485",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/176485",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/176485",
+                "https://www.cricbuzz.com/live-cricket-scorecard/176485"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:176485",
+              "source_match_id": "176485",
+              "batting": {
+                "runs": 1,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 100,
+                "dismissal": "not out"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 26,
+                "wickets": 3,
+                "economy": 6.5
+              },
+              "result": "England Lions won by 96 runs",
+              "content_sha256": "70e52205312e13fab71eeea4485df2927f0fa4abba17ba1f1dd44166194da269",
+              "fetched_at": "2026-12-29T23:12:12.287947+00:00"
+            },
+            {
+              "date": "2026-11-03",
+              "opponent": "West Indies A",
+              "competition": "England Lions tour of West Indies, 2026",
+              "venue": "Conaree Sports Club, Basseterre, St Kitts",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/176481",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/176481",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/176481",
+                "https://www.cricbuzz.com/live-cricket-scorecard/176481"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:176481",
+              "source_match_id": "176481",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "b Karima Gore"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 27,
+                "wickets": 2,
+                "economy": 6.8
+              },
+              "result": "England Lions won by 17 runs",
+              "content_sha256": "3961835248c6b2c76caaf7358fc74752c0e7c1818935f3e54e5f24070dabba33",
+              "fetched_at": "2026-12-29T23:12:12.038203+00:00"
+            },
+            {
+              "date": "2026-11-01",
+              "opponent": "West Indies A",
+              "competition": "England Lions tour of West Indies, 2026",
+              "venue": "Conaree Sports Club, Basseterre, St Kitts",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/176470",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/176470",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/176470",
+                "https://www.cricbuzz.com/live-cricket-scorecard/176470"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:176470",
+              "source_match_id": "176470",
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": ""
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 16,
+                "wickets": 2,
+                "economy": 4
+              },
+              "result": "England Lions won by 8 wkts",
+              "content_sha256": "77607632120404ff03fbe4f9bb9883df98a06cb70c62e850de3ee222f6a3a817",
+              "fetched_at": "2026-12-29T23:12:11.780500+00:00"
+            },
+            {
+              "date": "2026-07-18",
+              "opponent": "Somerset",
+              "competition": "T20 Blast 2026",
+              "venue": "Edgbaston, Birmingham",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159199",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/159199",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/159199",
+                "https://www.cricbuzz.com/live-cricket-scorecard/159199"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:159199",
+              "source_match_id": "159199",
+              "batting": {
+                "runs": 8,
+                "balls": 9,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 88.89,
+                "dismissal": "c Riley Meredith b Daniel Sams"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 20,
+                "wickets": 1,
+                "economy": 5
+              },
+              "result": "Northamptonshire won by 17 runs",
+              "content_sha256": "6841df8e91f49876a4b2b59ae2dfef05e68d71e8042942aeebd7a0bed358b7ae",
+              "fetched_at": "2026-12-29T23:12:13.754104+00:00"
+            },
+            {
+              "date": "2026-07-18",
+              "opponent": "Hampshire",
+              "competition": "T20 Blast 2026",
+              "venue": "Edgbaston, Birmingham",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159243",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/159243",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/159243",
+                "https://www.cricbuzz.com/live-cricket-scorecard/159243"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:159243",
+              "source_match_id": "159243",
+              "batting": {
+                "runs": 1,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 50,
+                "dismissal": "lbw b Sonny Baker"
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 32,
+                "wickets": 1,
+                "economy": 8
+              },
+              "result": "Northamptonshire won by 14 runs",
+              "content_sha256": "7d560540a3cb08ee98f53990a895d5bd83963021c3414ccfd0d8c144f7b9b687",
+              "fetched_at": "2026-12-29T23:12:14.020238+00:00"
+            },
+            {
+              "date": "2026-07-15",
+              "opponent": "Gloucestershire",
+              "competition": "T20 Blast 2026",
+              "venue": "County Ground, Northampton",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159133",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/159133",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/159133",
+                "https://www.cricbuzz.com/live-cricket-scorecard/159133"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:159133",
+              "source_match_id": "159133",
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": ""
+              },
+              "bowling": {
+                "overs": "4",
+                "maidens": 0,
+                "runs": 23,
+                "wickets": 2,
+                "economy": 5.8
+              },
+              "result": "Northamptonshire won by 8 wkts",
+              "content_sha256": "ab6d717c138bf9a8186aee6115a1811bfb353a9f7fdc02f560ccc5653dce24d4",
+              "fetched_at": "2026-12-29T23:12:13.496816+00:00"
+            },
+            {
+              "date": "2026-07-12",
+              "opponent": "Warwickshire",
+              "competition": "T20 Blast 2026",
+              "venue": "County Ground, Northampton",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159038",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/159038",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/159038",
+                "https://www.cricbuzz.com/live-cricket-scorecard/159038"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:159038",
+              "source_match_id": "159038",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": "lbw b Webster"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 19,
+                "wickets": 0,
+                "economy": 6.3
+              },
+              "result": "Warwickshire won by 5 wkts",
+              "content_sha256": "eafebf60f068db640519926dc9b026678f148053f2cb323e4ad506a945ba63e6",
+              "fetched_at": "2026-12-29T23:12:13.220646+00:00"
+            },
+            {
+              "date": "2026-07-05",
+              "opponent": "Somerset",
+              "competition": "T20 Blast 2026",
+              "venue": "County Ground, Northampton",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159357",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/159357",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/159357",
+                "https://www.cricbuzz.com/live-cricket-scorecard/159357"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:159357",
+              "source_match_id": "159357",
+              "batting": {
+                "runs": 18,
+                "balls": 17,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 105.88,
+                "dismissal": "c Craig Overton b Joshua Thomas"
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 31,
+                "wickets": 2,
+                "economy": 10.3
+              },
+              "result": "Somerset won by 105 runs",
+              "content_sha256": "c574322ec8722cf1ba8e6bbf8ebace2badee9c2680845768bfaa923445622f72",
+              "fetched_at": "2026-12-29T23:12:12.917870+00:00"
+            },
+            {
+              "date": "2026-07-01",
+              "opponent": "Gloucestershire",
+              "competition": "T20 Blast 2026",
+              "venue": "County Ground, Bristol",
+              "format": "T20",
+              "gender": "male",
+              "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159210",
+              "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/159210",
+              "sources": [
+                "https://www.cricbuzz.com/api/mcenter/scorecard/159210",
+                "https://www.cricbuzz.com/live-cricket-scorecard/159210"
+              ],
+              "source_name": "Cricbuzz scorecard",
+              "match_id": "cricbuzz_scorecard:159210",
+              "source_match_id": "159210",
+              "batting": {
+                "runs": 0,
+                "balls": 0,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0,
+                "dismissal": ""
+              },
+              "bowling": {
+                "overs": "3",
+                "maidens": 0,
+                "runs": 29,
+                "wickets": 1,
+                "economy": 9.7
+              },
+              "result": "Northamptonshire won by 8 wkts",
+              "content_sha256": "dd4088e50861233b3b5ccebf53c8af5402c785a1acdceb34677f0b515df7f5d5",
+              "fetched_at": "2026-12-29T23:12:12.595922+00:00"
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 1,
-          "history_status": "partial_verified_history",
+          "history_verified_records": 10,
+          "history_status": "complete_last_10",
           "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
+            "Google-discovered Cricbuzz and ESPN player scorecards",
             "Cricsheet match archives"
           ],
-          "history_coverage_note": "0 verified T20-family scorecards found; no records were padded."
+          "history_coverage_note": "10/10 verified T20-family scorecards after Google Cricbuzz scorecard discovery."
         },
         {
           "name": "Will Malajczuk",
@@ -2210,14 +2934,53 @@
           "history_target_records": 10,
           "history_verified_records": 3,
           "cricsheet_canonical_name": "W Malajczuk",
-          "history_status": "partial_verified_history",
+          "history_status": "complete_career_under_10",
           "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
+            "Independent T20 career profile and official scorecard audit",
             "Cricsheet match archives"
           ],
-          "history_coverage_note": "2 verified T20-family scorecards found; no records were padded."
+          "history_coverage_note": "Complete men's T20-family career audited: 3 appearances; official scorecards reconcile with an independent player-profile source.",
+          "history_career_coverage": {
+            "career_t20_appearances": 3,
+            "verified_match_records": 3,
+            "coverage_complete": true,
+            "evidence": [
+              {
+                "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+                "source_urls": [
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40725",
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40719"
+                ],
+                "content_sha256": "d1aa2877f2731f32da1b347b0ef260f95a69f15eaf88df51bc2c9da0351493dc",
+                "retrieved_at": "2026-12-29T23:12:24.140832+00:00",
+                "player_name": "Will Malajczuk",
+                "career_t20_appearances": 3,
+                "match_ids": [
+                  "ca_fixture_40731",
+                  "1545504",
+                  "1545498"
+                ],
+                "finding": "All official scorecards for this player's retained T20-family career were fetched or validated from fresh, fixture-scoped source snapshots."
+              },
+              {
+                "source_url": "https://www.cricinfo.com/cricketers/will-malajczuk-1503855",
+                "content_sha256": "30249ec9439b4dbd7a6c7a0bed36409a4e88987bff9f9579cdc7443ca6135f4e",
+                "retrieved_at": "2026-12-29T17:19:37.938Z",
+                "player_name": "Will Malajczuk",
+                "career_t20_appearances": 3,
+                "match_ids": [
+                  "ca_fixture_40731",
+                  "1545504",
+                  "1545498"
+                ],
+                "finding": "Independent player profile reports the same complete T20-family appearance total: {\"BBL\": 3}"
+              }
+            ]
+          }
         },
         {
           "name": "Mitch Marsh",
@@ -3052,18 +3815,21 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_snapshot_loaded_at": "2026-12-29T22:59:59.953870+00:00",
+      "squad_snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
       "squad_refresh_verified": true,
+      "squad_snapshot_verified": false,
       "live_evidence": {
         "provider": "Cricket Australia",
         "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
         "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
         "match_id": "40735",
-        "fetched_at": "2026-12-29T22:59:59.952224+00:00",
+        "fetched_at": "2026-12-29T23:06:21.496954+00:00",
         "team_counts": {
           "Perth Scorchers": 14,
           "Sydney Thunder": 14
-        }
+        },
+        "live_refresh_verified": true,
+        "snapshot_verified": false
       }
     },
     {
@@ -5071,14 +5837,56 @@
           "history_target_records": 10,
           "history_verified_records": 4,
           "cricsheet_canonical_name": "HR Burdon",
-          "history_status": "partial_verified_history",
+          "history_status": "complete_career_under_10",
           "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
+            "Independent T20 career profile and official scorecard audit",
             "Cricsheet match archives"
           ],
-          "history_coverage_note": "2 verified T20-family scorecards found; no records were padded."
+          "history_coverage_note": "Complete men's T20-family career audited: 4 appearances; official scorecards reconcile with an independent player-profile source.",
+          "history_career_coverage": {
+            "career_t20_appearances": 4,
+            "verified_match_records": 4,
+            "coverage_complete": true,
+            "evidence": [
+              {
+                "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40732",
+                "source_urls": [
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40732",
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40724",
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
+                ],
+                "content_sha256": "14461c72ed4e22a9871ed1a58e9614556a82815dcf7b2d9b8afed0e037b42452",
+                "retrieved_at": "2026-12-29T23:12:26.878602+00:00",
+                "player_name": "Hugo Burdon",
+                "career_t20_appearances": 4,
+                "match_ids": [
+                  "ca_fixture_40732",
+                  "ca_fixture_40729",
+                  "1545503",
+                  "1545500"
+                ],
+                "finding": "All official scorecards for this player's retained T20-family career were fetched or validated from fresh, fixture-scoped source snapshots."
+              },
+              {
+                "source_url": "https://www.cricinfo.com/cricketers/hugo-burdon-1292752",
+                "content_sha256": "eacc59f0d948b25f39663d8e27b1a01c91d56a767a913a3579cb68b481bfa70a",
+                "retrieved_at": "2026-12-29T17:19:37.938Z",
+                "player_name": "Hugo Burdon",
+                "career_t20_appearances": 4,
+                "match_ids": [
+                  "ca_fixture_40732",
+                  "ca_fixture_40729",
+                  "1545503",
+                  "1545500"
+                ],
+                "finding": "Independent player profile reports the same complete T20-family appearance total: {\"BBL\": 4}"
+              }
+            ]
+          }
         },
         {
           "name": "Lockie Ferguson",
@@ -5976,14 +6784,53 @@
           "history_target_records": 10,
           "history_verified_records": 3,
           "cricsheet_canonical_name": "AP O'Connor",
-          "history_status": "partial_verified_history",
+          "history_status": "complete_career_under_10",
           "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
+            "Independent T20 career profile and official scorecard audit",
             "Cricsheet match archives"
           ],
-          "history_coverage_note": "1 verified T20-family scorecards found; no records were padded."
+          "history_coverage_note": "Complete men's T20-family career audited: 3 appearances; official scorecards reconcile with an independent player-profile source.",
+          "history_career_coverage": {
+            "career_t20_appearances": 3,
+            "verified_match_records": 3,
+            "coverage_complete": true,
+            "evidence": [
+              {
+                "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40732",
+                "source_urls": [
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40732",
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+                  "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23799"
+                ],
+                "content_sha256": "fe64bc2250c0cc425ecac5162daf46ae0a13babbb020b84f0b901e73d702c51b",
+                "retrieved_at": "2026-12-29T23:12:27.709064+00:00",
+                "player_name": "Aidan O'Connor",
+                "career_t20_appearances": 3,
+                "match_ids": [
+                  "ca_fixture_40732",
+                  "ca_fixture_40729",
+                  "1493274"
+                ],
+                "finding": "All official scorecards for this player's retained T20-family career were fetched or validated from fresh, fixture-scoped source snapshots."
+              },
+              {
+                "source_url": "https://www.cricinfo.com/cricketers/aidan-o-connor-1415033",
+                "content_sha256": "2d225c70d4ac3999a5d50d443ed2dbc14f98c142ee4ff013b8c8e7f6d4f82dd8",
+                "retrieved_at": "2026-12-29T17:19:37.938Z",
+                "player_name": "Aidan O'Connor",
+                "career_t20_appearances": 3,
+                "match_ids": [
+                  "ca_fixture_40732",
+                  "ca_fixture_40729",
+                  "1493274"
+                ],
+                "finding": "Independent player profile reports the same complete T20-family appearance total: {\"BBL\": 3}"
+              }
+            ]
+          }
         },
         {
           "name": "Daniel Sams",
@@ -6558,18 +7405,21 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_snapshot_loaded_at": "2026-12-29T22:59:59.953870+00:00",
+      "squad_snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
       "squad_refresh_verified": true,
+      "squad_snapshot_verified": false,
       "live_evidence": {
         "provider": "Cricket Australia",
         "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
         "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
         "match_id": "40735",
-        "fetched_at": "2026-12-29T22:59:59.952224+00:00",
+        "fetched_at": "2026-12-29T23:06:21.496954+00:00",
         "team_counts": {
           "Perth Scorchers": 14,
           "Sydney Thunder": 14
-        }
+        },
+        "live_refresh_verified": true,
+        "snapshot_verified": false
       }
     }
   ],
@@ -6581,18 +7431,22 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "snapshot_loaded_at": "2026-12-29T22:59:59.953870+00:00",
+    "snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
     "refresh_verified": true,
+    "snapshot_verified": false,
+    "live_refresh_error": "",
     "live_evidence": {
       "provider": "Cricket Australia",
       "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
       "match_id": "40735",
-      "fetched_at": "2026-12-29T22:59:59.952224+00:00",
+      "fetched_at": "2026-12-29T23:06:21.496954+00:00",
       "team_counts": {
         "Perth Scorchers": 14,
         "Sydney Thunder": 14
-      }
+      },
+      "live_refresh_verified": true,
+      "snapshot_verified": false
     },
     "note": "Full published squads retained for independent player-history collection; official XI filtering is deferred."
   },
@@ -6921,59 +7775,79 @@
         },
         {
           "date": "2026-12-20",
-          "teams": "Hobart Hurricanes vs Perth Scorchers",
-          "score": "130/10 (18.4) vs 131/4 (14.0)",
-          "result": "Perth Scorchers won by 6 wickets",
+          "teams": "Hurricanes vs Scorchers",
+          "score": "130 (18.4) vs 131/4 (14.0)",
+          "result": "Scorchers won by 6 wickets",
+          "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
           "format": "T20",
-          "competition": "Big Bash League",
-          "venue": "Perth Stadium",
-          "source": "https://cricsheet.org/downloads/all_json.zip",
-          "match_id": "1545504",
           "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at Perth Stadium (Optus Stadium), Perth, Australia",
+          "source": "https://fenstats.in/venue/perth-stadium",
+          "source_url": "https://fenstats.in/venue/perth-stadium",
+          "match_id": "fenstats:2026-12-20:Hurricanes:Scorchers",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
           "team": "Perth Scorchers",
-          "opponent": "Hobart Hurricanes"
+          "opponent": "Hurricanes"
         },
         {
           "date": "2026-01-25",
-          "teams": "Sydney Sixers vs Perth Scorchers",
-          "score": "132/10 (20.0) vs 133/4 (17.3)",
-          "result": "Perth Scorchers won by 6 wickets",
+          "teams": "Sixers vs Scorchers",
+          "score": "132 (20.0) vs 133/4 (17.3)",
+          "result": "Scorchers won by 6 wickets",
+          "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
           "format": "T20",
-          "competition": "Big Bash League",
-          "venue": "Perth Stadium",
-          "source": "https://cricsheet.org/downloads/all_json.zip",
-          "match_id": "1493281",
           "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at Perth Stadium (Optus Stadium), Perth, Australia",
+          "source": "https://fenstats.in/venue/perth-stadium",
+          "source_url": "https://fenstats.in/venue/perth-stadium",
+          "match_id": "fenstats:2026-01-25:Sixers:Scorchers",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
           "team": "Perth Scorchers",
-          "opponent": "Sydney Sixers"
+          "opponent": "Sixers"
         },
         {
           "date": "2026-01-20",
-          "teams": "Perth Scorchers vs Sydney Sixers",
-          "score": "147/9 (20.0) vs 99/10 (15.0)",
-          "result": "Perth Scorchers won by 48 runs",
+          "teams": "Scorchers vs Sixers",
+          "score": "147/9 (20.0) vs 99 (15.0)",
+          "result": "Scorchers won by 48 runs",
+          "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
           "format": "T20",
-          "competition": "Big Bash League",
-          "venue": "Perth Stadium",
-          "source": "https://cricsheet.org/downloads/all_json.zip",
-          "match_id": "1493278",
           "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at Perth Stadium (Optus Stadium), Perth, Australia",
+          "source": "https://fenstats.in/venue/perth-stadium",
+          "source_url": "https://fenstats.in/venue/perth-stadium",
+          "match_id": "fenstats:2026-01-20:Scorchers:Sixers",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
           "team": "Perth Scorchers",
-          "opponent": "Sydney Sixers"
+          "opponent": "Sixers"
         },
         {
           "date": "2026-01-17",
-          "teams": "Melbourne Stars vs Perth Scorchers",
-          "score": "130/10 (18.2) vs 134/4 (16.5)",
-          "result": "Perth Scorchers won by 6 wickets",
+          "teams": "Stars vs Scorchers",
+          "score": "130 (18.2) vs 134/4 (16.5)",
+          "result": "Scorchers won by 6 wickets",
+          "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
           "format": "T20",
-          "competition": "Big Bash League",
-          "venue": "Perth Stadium",
-          "source": "https://cricsheet.org/downloads/all_json.zip",
-          "match_id": "1493276",
           "gender": "male",
+          "gender_evidence": "male",
+          "competition": "T20 at Perth Stadium (Optus Stadium), Perth, Australia",
+          "source": "https://fenstats.in/venue/perth-stadium",
+          "source_url": "https://fenstats.in/venue/perth-stadium",
+          "match_id": "fenstats:2026-01-17:Stars:Scorchers",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "fenstats_exact_ground_mens_t20_scorecard_table",
           "team": "Perth Scorchers",
-          "opponent": "Melbourne Stars"
+          "opponent": "Stars"
         }
       ],
       "Sydney Thunder": [
@@ -7074,7 +7948,21 @@
         }
       ]
     },
-    "source": "Filtered exact-ground T20-family records (male); five latest venue appearances per finalist"
+    "source": "Filtered exact-ground T20-family records (male); five latest venue appearances per finalist",
+    "coverage_complete": true,
+    "coverage_source_url": "https://fenstats.in/venue/perth-stadium",
+    "coverage_by_team": {
+      "Perth Scorchers": 5,
+      "Sydney Thunder": 5
+    },
+    "coverage_index": {
+      "provider": "FenStats",
+      "declared_total": 58,
+      "observed_total": 58,
+      "format": "T20",
+      "gender": "male",
+      "complete": true
+    }
   },
   "ground_stats": {
     "sample_size": 10,
@@ -7106,7 +7994,7 @@
   },
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "refreshed_at": "2026-12-29T23:05:22.317219+00:00"
+    "refreshed_at": "2026-12-29T23:12:30.029132+00:00"
   },
   "selected_fixture": {
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
@@ -7125,18 +8013,22 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "snapshot_loaded_at": "2026-12-29T22:59:59.953870+00:00",
+    "snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
     "refresh_verified": true,
+    "snapshot_verified": false,
+    "live_refresh_error": "",
     "live_evidence": {
       "provider": "Cricket Australia",
       "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
       "match_id": "40735",
-      "fetched_at": "2026-12-29T22:59:59.952224+00:00",
+      "fetched_at": "2026-12-29T23:06:21.496954+00:00",
       "team_counts": {
         "Perth Scorchers": 14,
         "Sydney Thunder": 14
-      }
+      },
+      "live_refresh_verified": true,
+      "snapshot_verified": false
     },
     "teams": {
       "Perth Scorchers": [
@@ -7175,66 +8067,49 @@
   },
   "cricsheet_history_xi_verified": false,
   "opencricket_profile_batch": {
+    "version": 2,
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "player_names": [
-      "Ashton Agar",
-      "Cameron Bancroft",
-      "Mahli Beardman",
-      "Lockie Ferguson",
-      "Cooper Connolly",
-      "Ashton Turner",
-      "David Warner",
-      "Zak Crawley",
-      "Wes Agar",
-      "Joel Curtis",
-      "Tom Andrews",
-      "Aneurin Donald",
-      "Sam Billings",
-      "Albert Esterhuysen",
-      "William Bosisto",
-      "Aaron Hardie",
-      "Trent Boult",
-      "Calvin Harrison",
-      "Hugo Burdon",
-      "Will Malajczuk",
-      "Matt Gilkes",
-      "Mitch Marsh",
-      "Chris Green",
-      "Lance Morris",
-      "Aidan O'Connor",
-      "Jhye Richardson",
-      "Daniel Sams",
-      "Tanveer Sangha"
-    ],
-    "requested_players": 28,
-    "checked_at": "2026-12-29T23:01:23.021780+00:00",
-    "request_count": 7
+    "player_names": [],
+    "requested_players": 0,
+    "checked_at": "2026-12-29T23:10:32.843041+00:00",
+    "request_count": 10
   },
   "opencricket_profile_status": "partial",
   "opencricket_profiles_updated": 0,
-  "opencricket_profiles_checked_at": "2026-12-29T23:01:23.021795+00:00",
+  "opencricket_profiles_checked_at": "2026-12-29T23:10:32.843045+00:00",
   "opencricket_profile_errors": [
     "Ashton Turner: HTTP 429"
   ],
-  "pcb_top_end_history_checked_at": "2026-12-29T23:04:46.752406+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-29T23:11:51.674149+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "pavilion_t20_max_checked_at": "2026-12-29T23:05:03.589649+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-29T23:12:00.402372+00:00",
   "pavilion_t20_max_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "bigballsdata_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "bigballsdata_player_history_attempted_at": "2026-12-29T23:05:03.707142+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-29T23:12:00.515312+00:00",
   "google_discovered_venue_checked_at": "2026-12-27T12:31:38.008374+00:00",
   "google_discovered_venue_status": "empty_discovery",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-29T23:05:08.898089+00:00",
+  "official_league_sources_checked_at": "2026-12-29T23:12:07.357772+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
-  "bigballsdata_player_history_series": "India Women in South Africa 2026/27 — 2nd T20I",
+  "bigballsdata_player_history_series": [
+    "Big Bash League",
+    "Vitality Blast",
+    "T20 Max",
+    "Top End T20",
+    "IPL",
+    "Pakistan Super League",
+    "SA20",
+    "Caribbean Premier League",
+    "ILT20",
+    "Major League Cricket"
+  ],
   "bigballsdata_player_history_matches_checked": 0,
   "bigballsdata_player_history_scorecards_fetched": 48,
   "bigballsdata_player_history_unavailable_scorecards": 8,
   "bigballsdata_player_history_invalid_scorecards": 0,
-  "bigballsdata_player_history_version": 1,
+  "bigballsdata_player_history_version": 3,
   "google_discovered_venue_discovery_attempts": [],
   "google_discovered_venue_funnel": {
     "raw_result_count": 0,
@@ -7255,7 +8130,7 @@
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-29T23:05:19.405870+00:00"
+    "checked_at": "2026-12-29T23:12:21.304138+00:00"
   },
   "google_panel_scorecard_import": {
     "h2h_count": 5,
@@ -7269,48 +8144,55 @@
       "skipped_reason": "missing_venue_identity"
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-29T23:05:19.406104+00:00"
+    "checked_at": "2026-12-29T23:12:21.304355+00:00"
   },
-  "google_player_history_checked_at": "2026-12-29T23:05:17.709668+00:00",
-  "google_player_history_updated_count": 0,
+  "google_player_history_checked_at": "2026-12-29T23:12:20.230334+00:00",
+  "google_player_history_updated_count": 1,
   "google_player_history_failures": {
-    "Joel Curtis": "Cricbuzz: Google Cricbuzz match-history discovery produced no usable candidates: Google returned no parseable Cricbuzz performance links across all query variants. | ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Albert Esterhuysen": "Cricbuzz: Google Cricbuzz match-history discovery produced no usable candidates: Google returned no parseable Cricbuzz performance links across all query variants. | ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Calvin Harrison": "Cricbuzz: Google Cricbuzz match-history discovery produced no usable candidates: Google returned no parseable Cricbuzz performance links across all query variants. | ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Will Malajczuk": "Cricbuzz: Google Cricbuzz match-history discovery produced no usable candidates: Google returned no parseable Cricbuzz performance links across all query variants. | ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Hugo Burdon": "Cricbuzz: Google Cricbuzz match-history discovery produced no usable candidates: Google returned no parseable Cricbuzz performance links across all query variants. | ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Aidan O'Connor": "Cricbuzz: Google Cricbuzz match-history discovery produced no usable candidates: Google returned no parseable Cricbuzz performance links across all query variants. | ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
+    "Albert Esterhuysen": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Albert Esterhuysen",
+    "Will Malajczuk": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Will Malajczuk",
+    "Hugo Burdon": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Hugo Burdon",
+    "Aidan O'Connor": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Aidan O'Connor"
   },
   "cricsheet_history_checked_at": "2026-12-29T23:00:43.337849+00:00",
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "cricsheet_archives_checked": 3,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-29T23:01:14.821152+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-29T23:04:42.992770+00:00",
-  "cricket_australia_player_history_version": 2,
+  "team_last_5_checked_at": "2026-12-29T23:07:02.492830+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-29T23:11:48.227018+00:00",
+  "cricket_australia_player_history_version": 3,
   "cricket_australia_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-29T23:04:42.992770+00:00",
+      "checked_at": "2026-12-29T23:11:48.227018+00:00",
       "competition_ids": [
         "2407",
         "2673",
         "3185",
         "4691",
+        "4702",
         "4708"
       ],
       "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
       "competition_names": {
+        "4702": "England v New Zealand T20Is 2027 - Men",
         "2407": "KFC Big Bash League 2023-24 (BBL|13)",
         "2673": "KFC Big Bash League 2024-25 (BBL|14)",
         "3185": "Big Bash League 2025-26 (BBL|15)",
         "4691": "KFC Big Bash League 2026-27 (BBL|16)",
         "4708": "Study NT Top End T20 Series 2026"
       },
-      "competition_metadata": [],
+      "competition_metadata": [
+        {
+          "id": 4702,
+          "name": "England v New Zealand T20Is 2027 - Men",
+          "startDateTime": "2027-09-07T17:30:00Z",
+          "endDateTime": "2027-09-11T18:00:00Z"
+        }
+      ],
       "tours_source": null,
       "scorecard_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixtureId}",
       "fixtures_available": 178,
@@ -7320,7 +8202,7 @@
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-29T23:05:03.589649+00:00",
+      "checked_at": "2026-12-29T23:12:00.402372+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -7382,23 +8264,28 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-29T23:04:46.752406+00:00"
+      "checked_at": "2026-12-29T23:11:51.674149+00:00"
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-29T23:05:06.051699+00:00",
+  "fenstats_venue_checked_at": "2026-12-29T23:12:04.835854+00:00",
   "fenstats_venue_status": "success",
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
-    "Joel Curtis": "HTTP Error 403: Forbidden",
-    "Calvin Harrison": "Google did not identify one unambiguous ESPN player profile for Calvin Harrison.",
-    "Will Malajczuk": "Google did not identify one unambiguous ESPN player profile for Will Malajczuk.",
-    "Albert Esterhuysen": "Google did not identify one unambiguous ESPN player profile for Albert Esterhuysen.",
     "Hugo Burdon": "HTTP Error 403: Forbidden",
-    "Aidan O'Connor": "HTTP Error 403: Forbidden"
+    "Aidan O'Connor": "HTTP Error 403: Forbidden",
+    "Will Malajczuk": "Google did not identify one unambiguous ESPN player profile for Will Malajczuk.",
+    "Albert Esterhuysen": "Google did not identify one unambiguous ESPN player profile for Albert Esterhuysen."
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-29T23:05:21.956772+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-29T23:12:29.672482+00:00",
   "espncricinfo_direct_version": 14,
-  "cricsheet_history_full_squad": true
+  "cricsheet_history_full_squad": true,
+  "northern_territory_cricket_history_checked_at": "2026-12-29T23:06:28.969172+00:00",
+  "northern_territory_cricket_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
+  "northern_territory_cricket_history_failures": {},
+  "bigballsdata_player_history_checked_at": "2026-12-29T23:12:02.715503+00:00",
+  "advancecricket_short_career_checked_at": "2026-12-29T23:12:27.709379+00:00",
+  "advancecricket_short_career_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
+  "advancecricket_short_career_failures": {}
 }
