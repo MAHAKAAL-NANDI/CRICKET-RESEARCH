@@ -58,12 +58,43 @@ def clear_history(player):
     player.pop("history_coverage_note", None)
 
 
-def is_t20_family_format(value):
-    """Recognize T20-family labels with or without a men's/women's prefix."""
+def canonical_t20_format(value):
+    """Normalize explicit T20-family labels, including league-qualified variants."""
     import re
     normalized = " ".join(str(value or "").strip().upper().replace("’", "'").split())
-    normalized = re.sub(r"^(?:WOMEN'?S?|MEN'?S?)\s+", "", normalized)
-    return normalized in {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
+    normalized = re.sub(r"^(?:WOMEN'?S?|MEN'?S?|FEMALE|MALE)\s+", "", normalized)
+    compact = re.sub(r"[^A-Z0-9]", "", normalized)
+    if compact.startswith("T20I"):
+        return "T20I"
+    if compact.startswith("IT20"):
+        return "IT20"
+    if compact.startswith("T20"):
+        return "T20"
+    if compact.startswith("WT20I"):
+        return "WT20I"
+    if compact.startswith("WT20"):
+        return "WT20"
+    if compact.startswith("W-T20I"):
+        return "W-T20I"
+    if compact.startswith("W-T20"):
+        return "W-T20"
+    return ""
+
+
+def canonical_gender(value):
+    """Normalize explicit gender labels; blank/unknown values remain unverified."""
+    import re
+    normalized = re.sub(r"[^a-z]", "", str(value or "").casefold())
+    if normalized in {"male", "men", "mens", "man", "m"}:
+        return "male"
+    if normalized in {"female", "women", "womens", "woman", "w", "f"}:
+        return "female"
+    return ""
+
+
+def is_t20_family_format(value):
+    """Recognize explicit T20-family labels and common league-qualified variants."""
+    return bool(canonical_t20_format(value))
 
 
 def normalize_histories(data, mark=False, checked=None, full_published_squads=False):
@@ -86,11 +117,18 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
                 continue
             if not is_t20:
                 continue
-            rows = [
-                row for row in player.get("recent_matches") or []
-                if is_t20_family_format(row.get("format"))
-                and str(row.get("gender") or "").casefold() == gender
-            ][:10]
+            rows = []
+            for source_row in player.get("recent_matches") or []:
+                record_format = canonical_t20_format(source_row.get("format"))
+                record_gender = canonical_gender(source_row.get("gender"))
+                if not record_format or record_gender != gender:
+                    continue
+                row = dict(source_row)
+                row["format"] = record_format
+                row["gender"] = record_gender
+                rows.append(row)
+                if len(rows) == 10:
+                    break
             player["recent_matches"] = rows
             player["history_target_records"] = 10
             player["history_required_records"] = 10
