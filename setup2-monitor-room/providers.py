@@ -149,14 +149,60 @@ def poll_cricbuzz(state):
             "source_type":"approved_live_scorecard","observed_at":observed,"teams":team_rows}
 
 
+def poll_sportmonks(state):
+    """Optional licensed live feed; exact fixture and XI/player-ID matching required."""
+    token = os.getenv("SPORTMONKS_API_TOKEN", "").strip()
+    if not token or state.get("match_status") != "live":
+        return None
+    from scripts import poll_sportmonks_dismissals as sm
+    match = state["match"]
+    target = {
+        "team_1": match["team_1"], "team_2": match["team_2"],
+        "date": match["date"], "venue": match["venue"],
+    }
+    xi = state.get("official_xi") or {}
+    research = {
+        "target_match": target,
+        "teams": [{"name": team, "players": [{"name": name} for name in xi["teams"][team]]}
+                  for team in (match["team_1"], match["team_2"])],
+    }
+    livescores = sm.fetch_json("/livescores", token, {
+        "include": "balls,lineup,venue,localteam,visitorteam"
+    })
+    fixture_id = sm.resolve_fixture(livescores, target)
+    fixture = sm.fetch_json("/fixtures/" + fixture_id, token, {
+        "include": "balls,lineup,venue,localteam,visitorteam"
+    })
+    if not isinstance(fixture, dict) or str(fixture.get("id") or "") != fixture_id:
+        raise RuntimeError("Sportmonks fixture-by-ID response does not match the resolved fixture.")
+    if fixture.get("live") is not True or not sm.fixture_matches(fixture, target):
+        raise RuntimeError("Sportmonks returned a non-live or mismatched fixture.")
+    snapshot = sm.build_snapshot(fixture, research)
+    teams = {}
+    for item in snapshot.get("teams") or []:
+        team = str(item.get("name") or "")
+        if team not in (match["team_1"], match["team_2"]):
+            raise RuntimeError("Sportmonks scorecard contains an unexpected team.")
+        teams[team] = list(item.get("players") or [])
+    if set(teams) != {match["team_1"], match["team_2"]}:
+        raise RuntimeError("Sportmonks scorecard does not contain both exact fixture teams.")
+    return {
+        "kind": "scorecard", "match_key": state["match_key"],
+        "source_url": f"https://cricket.sportmonks.com/api/v2.0/fixtures/{fixture_id}",
+        "source_type": "approved_live_scorecard",
+        "observed_at": datetime.now(timezone.utc).isoformat(), "teams": teams,
+    }
+
+
 def poll_all(state):
     results, errors = poll_official_sources(state)
-    try:
-        live = poll_cricbuzz(state)
-        if live:
-            results.append(live)
-    except Exception as exc:
-        errors.append("Cricbuzz live reader: " + str(exc))
+    for provider_name, poller in (("Cricbuzz", poll_cricbuzz), ("Sportmonks", poll_sportmonks)):
+        try:
+            live = poller(state)
+            if live:
+                results.append(live)
+        except Exception as exc:
+            errors.append(provider_name + " live reader: " + str(exc))
     return results, errors
 
 
