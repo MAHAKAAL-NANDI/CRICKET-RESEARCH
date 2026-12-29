@@ -157,11 +157,12 @@ def trim_at_start(state, now):
     if now < start:
         return False
     xi = state["official_xi"]
-    if xi.get("status") != "verified":
+    if xi.get("status") != "verified" or state.get("match_status") != "pre_match":
         return False
     for team in (state["match"]["team_1"], state["match"]["team_2"]):
         state["active_players"][team] = list(xi["teams"][team])
     state["match_status"] = "live"
+    state["xi_trimmed_at"] = now.isoformat()
     return True
 
 
