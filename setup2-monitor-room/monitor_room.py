@@ -162,6 +162,7 @@ def ingest_report(path):
                 "teams": xi.get("teams"),
             }
             record_official_xi(state, event)
+        trim_at_start(state, parse_time(event["observed_at"]))
         state["report_sha256"] = report_digest
         write_json(state_path, state)
         write_live_output(state)
@@ -187,6 +188,7 @@ def ingest_report(path):
             "teams": xi.get("teams"),
         }
         record_official_xi(state, event)
+        trim_at_start(state, parse_time(event["observed_at"]))
     write_json(state_path, state)
     write_live_output(state)
     return state_path, state
@@ -293,17 +295,23 @@ def record_official_xi(state, event):
 
 
 def trim_at_start(state, now):
+    """Apply a verified XI immediately; mark the match live only at scheduled start."""
     start = parse_time(state["match"]["scheduled_start_utc"])
-    if now < start:
-        return False
     xi = state["official_xi"]
-    if xi.get("status") != "verified" or state.get("match_status") != "pre_match":
+    if xi.get("status") != "verified" or state.get("match_status") == "completed":
         return False
-    for team in (state["match"]["team_1"], state["match"]["team_2"]):
-        state["active_players"][team] = list(xi["teams"][team])
-    state["match_status"] = "live"
-    state["xi_trimmed_at"] = now.isoformat()
-    return True
+    changed = False
+    if not state.get("xi_trimmed") or state.get("match_status") == "pre_match":
+        for team in (state["match"]["team_1"], state["match"]["team_2"]):
+            state["active_players"][team] = list(xi["teams"][team])
+        state["xi_trimmed"] = True
+        state["xi_trimmed_at"] = now.isoformat()
+        changed = True
+    if now >= start and state.get("match_status") == "pre_match":
+        state["match_status"] = "live"
+        state["match_started_at"] = now.isoformat()
+        changed = True
+    return changed
 
 
 def approved_scorecard_url(value):
