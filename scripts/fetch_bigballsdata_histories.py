@@ -455,7 +455,7 @@ def main():
             and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
         for team in data.get("teams",[])[:2] for p in team.get("players",[]) if p.get("name")
     )
-    if cooldown_active(data, target_key, force=force) and not history_gaps:
+    if data.get("bigballsdata_player_history_version") == 3 and cooldown_active(data, target_key, force=force) and not history_gaps:
         print("BigBallsData scorecard histories are complete; six-hour cooldown applies.")
         return 0
     if history_gaps and cooldown_active(data, target_key, force=force):
@@ -509,7 +509,7 @@ def main():
         data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
         data["bigballsdata_player_history_series"] = series_names
         data["bigballsdata_player_history_matches_checked"] = 0
-        data["bigballsdata_player_history_version"] = 2
+        data["bigballsdata_player_history_version"] = 3
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         details = " | ".join(series_failures[:4])
         print("BigBallsData returned no completed men's T20 matches across configured series." + ((" " + details) if details else ""))
@@ -570,7 +570,7 @@ def main():
     data["bigballsdata_player_history_scorecards_fetched"] = fetched
     data["bigballsdata_player_history_unavailable_scorecards"] = unavailable
     data["bigballsdata_player_history_invalid_scorecards"] = invalid
-    data["bigballsdata_player_history_version"] = 1
+    data["bigballsdata_player_history_version"] = 3
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("BigBallsData T20 series checked=" + str(len(series_names)) +
           "; scorecards checked=" + str(len(eligible)) + "; fetched=" + str(fetched) +
