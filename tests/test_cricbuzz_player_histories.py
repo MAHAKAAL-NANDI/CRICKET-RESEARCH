@@ -59,6 +59,17 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(KNOWN_PROFILE_LINKS["callumvidler"], ("53776", "callum-vidler"))
         self.assertEqual(KNOWN_PROFILE_LINKS["lachlanbangs"], ("23181", "lachlan-bangs"))
         self.assertEqual(KNOWN_PROFILE_LINKS["mitchellperry"], ("15760", "mitchell-perry"))
+        expected_current_squad = {
+            "calvinharrison", "joelcurtis", "albertesterhuysen",
+            "willmalajczuk", "hugoburdon", "aidanoconnor",
+        }
+        self.assertTrue(expected_current_squad.issubset(KNOWN_PROFILE_LINKS))
+        self.assertEqual(KNOWN_PROFILE_LINKS["calvinharrison"], ("18415", "calvin-harrison"))
+        self.assertEqual(KNOWN_PROFILE_LINKS["joelcurtis"], ("52502", "joel-curtis"))
+        self.assertEqual(KNOWN_PROFILE_LINKS["albertesterhuysen"], ("1462973", "albert-esterhuysen"))
+        self.assertEqual(KNOWN_PROFILE_LINKS["willmalajczuk"], ("1462907", "will-malajczuk-c"))
+        self.assertEqual(KNOWN_PROFILE_LINKS["hugoburdon"], ("54210", "hugo-burdon"))
+        self.assertEqual(KNOWN_PROFILE_LINKS["aidanoconnor"], ("54836", "aidan-oconnor"))
 
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
