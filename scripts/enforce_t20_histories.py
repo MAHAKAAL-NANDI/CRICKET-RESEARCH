@@ -152,7 +152,7 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
                 # the source-check metadata; preserve the exception only when
                 # all its evidence and counts still reconcile.
                 prior_status = str(player.get("history_status") or "")
-                if prior_status in {"complete_career_under_10", "no_prior_appearances_confirmed"}:
+                if prior_status in {"verified_short_career", "no_prior_appearances_confirmed"}:
                     valid_short, _ = validate_player_history_coverage(player)
                 else:
                     valid_short = False
