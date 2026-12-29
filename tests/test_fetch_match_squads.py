@@ -1,4 +1,6 @@
 import json
+import hashlib
+from datetime import datetime, timezone
 import sys
 import tempfile
 import types
@@ -205,6 +207,65 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         backup.assert_called_once()
         self.assertEqual(squads, expected_squads)
         self.assertEqual(actual_evidence["provider"], "Cricbuzz")
+
+    def test_verified_exact_fixture_snapshot_is_used_only_in_preserve_mode(self):
+        fixture = json.loads(self.fixture_path.read_text(encoding="utf-8"))
+        source = "https://www.cricket.com.au/news/40735/test-preview"
+        fixture["squad_source"] = source
+        fixture["squad_sources"] = {team: source for team in self.team_names}
+        fixture["target_match"]["cricket_australia_match_id"] = "40735"
+        excerpt = (
+            "Who: Perth Scorchers v Sydney Thunder\\n"
+            "What: Match #17, KFC BBL|2099\\n"
+            "Where: Perth Stadium, Perth\\n"
+            "When: Wednesday 30 December 2099\\n"
+            + self.team_names[0] + ": " + ", ".join(self.squads[self.team_names[0]]) + "\\n"
+            + self.team_names[1] + ": " + ", ".join(self.squads[self.team_names[1]])
+        )
+        fixture["squad_snapshot"] = {
+            "status": "verified", "fixture_key": "Perth Scorchers|Sydney Thunder|2099-12-30",
+            "source_url": source, "source_title": "Perth Scorchers v Sydney Thunder: match preview",
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "provider_match_ids": {"cricket_australia": "40735", "cricbuzz": "209912"},
+            "teams": self.squads, "source_excerpt": excerpt,
+            "source_sha256": hashlib.sha256(excerpt.encode("utf-8")).hexdigest(),
+        }
+        self.fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
+        with patch.object(loader, "fetch_live_published_squads",
+                          side_effect=SystemExit("CA 401; Cricbuzz 403")) as live:
+            with self.assertRaisesRegex(SystemExit, "all live exact-fixture sources failed"):
+                loader.main(preserve_published_squads=False)
+            loader.main(preserve_published_squads=True)
+        self.assertEqual(live.call_count, 2)
+        data = self.read_research()
+        self.assertEqual([len(team["players"]) for team in data["teams"]], [12, 12])
+        self.assertTrue(data["squad_source"]["snapshot_verified"])
+        self.assertFalse(data["squad_source"]["refresh_verified"])
+        self.assertEqual(data["squad_source"]["live_evidence"]["provider"], "Cricket Australia official snapshot")
+
+    def test_snapshot_with_wrong_provider_match_id_is_rejected(self):
+        fixture = json.loads(self.fixture_path.read_text(encoding="utf-8"))
+        source = "https://www.cricket.com.au/news/40735/test-preview"
+        fixture["squad_source"] = source
+        fixture["squad_sources"] = {team: source for team in self.team_names}
+        fixture["target_match"]["cricket_australia_match_id"] = "40735"
+        excerpt = (
+            "Who: Perth Scorchers v Sydney Thunder\\nWhat: Match 17\\n"
+            "Where: Perth Stadium, Perth\\nWhen: Wednesday 30 December 2099\\n"
+            + self.team_names[0] + ": " + ", ".join(self.squads[self.team_names[0]]) + "\\n"
+            + self.team_names[1] + ": " + ", ".join(self.squads[self.team_names[1]])
+        )
+        fixture["squad_snapshot"] = {
+            "status": "verified", "fixture_key": "Perth Scorchers|Sydney Thunder|2099-12-30",
+            "source_url": source, "source_title": "Perth Scorchers v Sydney Thunder: match preview",
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "provider_match_ids": {"cricket_australia": "wrong-id", "cricbuzz": "209912"},
+            "teams": self.squads, "source_excerpt": excerpt,
+            "source_sha256": hashlib.sha256(excerpt.encode("utf-8")).hexdigest(),
+        }
+        with self.assertRaisesRegex(SystemExit, "provider match IDs"):
+            loader.load_verified_fixture_squad_snapshot(fixture, fixture["target_match"],
+                                                        self.team_names, SystemExit("blocked"))
 
     def test_squad_refresh_never_uses_cached_names_when_all_live_sources_fail(self):
         with patch.object(loader, "_fetch_cricket_australia_published_squads",
