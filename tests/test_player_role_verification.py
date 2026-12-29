@@ -12,13 +12,13 @@ class PlayerRoleVerificationTests(unittest.TestCase):
 
     def test_missing_role_source_blocks_even_if_category_is_allowlisted(self):
         player = {
-            "name": "Example Player", "role_category": "Batter",
+            "name": "Example Player", "role_verified": True, "role_category": "Batter",
             "role_source_name": "Official team profile",
             "role_verified_at": "2026-12-28T12:00:00Z",
         }
         ok, reason = validate_player_role(player)
         self.assertFalse(ok)
-        self.assertIn("no independently sourced", reason)
+        self.assertIn("marked role_verified without valid", reason)
 
     def test_unknown_role_category_is_rejected(self):
         player = {
