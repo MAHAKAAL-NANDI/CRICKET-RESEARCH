@@ -1,9 +1,12 @@
 import unittest
+import json
 from pathlib import Path
 
 from scripts.fetch_google_player_histories import (
     GooglePlayerProfileParser, ProfileIdentityParser, resolve_google_profile,
-    collect_player_history,
+    collect_player_history, GoogleCricbuzzPerformanceParser,
+    cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
+    collect_google_cricbuzz_scorecards,
 )
 
 
@@ -110,6 +113,119 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         collect_player_history(player, "2026-12-28", target_gender="female",
             searcher=lambda _url: google_html, fetcher=fetcher)
         self.assertEqual(player["recent_matches"][0]["gender"], "female")
+
+
+class GoogleCricbuzzScorecardTests(unittest.TestCase):
+    def scorecard(self, **overrides):
+        payload = {
+            "matchHeader": {
+                "matchId": 159243,
+                "matchFormat": "T20",
+                "complete": True,
+                "state": "Complete",
+                "matchStartTimestamp": 1784396700000,
+                "seriesName": "T20 Blast 2026",
+                "team1": {"name": "Northamptonshire"},
+                "team2": {"name": "Hampshire"},
+                "venue": {"name": "Edgbaston", "city": "Birmingham", "timezone": "+01:00"},
+            },
+            "status": "Northamptonshire won by 14 runs",
+            "scoreCard": [
+                {
+                    "batTeamDetails": {
+                        "batTeamName": "Northamptonshire",
+                        "batsmenData": {
+                            "bat_1": {
+                                "batId": 18415, "batName": "Calvin Harrison",
+                                "runs": 1, "balls": 2, "fours": 0, "sixes": 0,
+                                "strikeRate": 50.0, "outDesc": "lbw b Sonny Baker",
+                            }
+                        },
+                    },
+                    "bowlTeamDetails": {"bowlTeamName": "Hampshire", "bowlersData": {}},
+                },
+                {
+                    "batTeamDetails": {"batTeamName": "Hampshire", "batsmenData": {}},
+                    "bowlTeamDetails": {
+                        "bowlTeamName": "Northamptonshire",
+                        "bowlersData": {
+                            "bowl_1": {
+                                "bowlerId": 18415, "bowlName": "Calvin Harrison",
+                                "overs": 4, "maidens": 0, "runs": 32,
+                                "wickets": 1, "economy": 8.0,
+                            }
+                        },
+                    },
+                },
+            ],
+        }
+        payload["matchHeader"].update(overrides)
+        return payload
+
+    def test_google_parser_extracts_real_cricbuzz_match_and_player_ids(self):
+        html = '''
+        <a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin Harrison</a>
+        <a href="/url?q=https%3A%2F%2Fwww.cricbuzz.com%2Fplayer-match-performance%2Fmatch%2F159244%2Fplayer%2F18415%2Fbowling&sa=U">Calvin Harrison</a>
+        <a href="https://example.com/player-match-performance/match/999/player/18415/batting">wrong host</a>
+        '''
+        parser = GoogleCricbuzzPerformanceParser()
+        parser.feed(html)
+        self.assertEqual({(x["match_id"], x["player_id"]) for x in parser.matches},
+                         {("159243", "18415"), ("159244", "18415")})
+
+    def test_google_search_returns_deduplicated_match_candidates(self):
+        html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
+        found = google_cricbuzz_match_candidates(
+            "Calvin Harrison", "2026-12-30", "18415",
+            searcher=lambda _url: html,
+        )
+        self.assertEqual([x["match_id"] for x in found], ["159243"])
+
+    def test_scorecard_parser_extracts_exact_player_batting_bowling_and_opponent(self):
+        row = cricbuzz_scorecard_record(
+            self.scorecard(), "Calvin Harrison", "2026-12-30", "male",
+            "159243", player_id="18415",
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["date"], "2026-07-18")
+        self.assertEqual(row["opponent"], "Hampshire")
+        self.assertEqual(row["venue"], "Edgbaston, Birmingham")
+        self.assertEqual(row["format"], "T20")
+        self.assertEqual(row["gender"], "male")
+        self.assertEqual(row["match_id"], "cricbuzz_scorecard:159243")
+        self.assertEqual(row["batting"]["runs"], 1)
+        self.assertEqual(row["bowling"]["wickets"], 1)
+        self.assertEqual(row["bowling"]["runs"], 32)
+
+    def test_scorecard_parser_rejects_wrong_format_women_and_future_matches(self):
+        self.assertIsNone(cricbuzz_scorecard_record(
+            self.scorecard(matchFormat="ODI"), "Calvin Harrison", "2026-12-30",
+            "male", "159243", player_id="18415",
+        ))
+        self.assertIsNone(cricbuzz_scorecard_record(
+            self.scorecard(seriesName="Women's T20 Blast 2026"), "Calvin Harrison",
+            "2026-12-30", "male", "159243", player_id="18415",
+        ))
+        self.assertIsNone(cricbuzz_scorecard_record(
+            self.scorecard(matchStartTimestamp=1798668000000), "Calvin Harrison",
+            "2026-12-30", "male", "159243", player_id="18415",
+        ))
+
+    def test_google_cricbuzz_collector_persists_hashed_real_scorecard_id(self):
+        html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
+        payload = self.scorecard()
+        player = {"name": "Calvin Harrison", "recent_matches": []}
+        added = collect_google_cricbuzz_scorecards(
+            player, "2026-12-30", target_gender="male",
+            searcher=lambda _url: html,
+            fetcher=lambda _url: json.dumps(payload),
+        )
+        self.assertEqual(added, 1)
+        self.assertEqual(player["history_verified_records"], 1)
+        self.assertEqual(player["recent_matches"][0]["match_id"], "cricbuzz_scorecard:159243")
+        self.assertEqual(len(player["recent_matches"][0]["content_sha256"]), 64)
+        self.assertEqual(player["recent_matches"][0]["source_name"], "Cricbuzz scorecard")
+
 
 if __name__ == "__main__":
     unittest.main()
