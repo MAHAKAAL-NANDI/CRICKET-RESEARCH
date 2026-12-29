@@ -17,6 +17,22 @@ def norm_team(value):
     return " ".join(str(value or "").casefold().split())
 
 
+def normalize_fixture_format(value):
+    """Normalize explicit men's/women's fixture labels before format validation."""
+    raw = str(value or "").strip().upper().replace("’", "'")
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
+    compact = re.sub(r"[^A-Z0-9]", "", raw)
+    if compact.startswith("T20I"):
+        return "T20I"
+    if compact.startswith("IT20"):
+        return "IT20"
+    if compact.startswith("T20"):
+        return "T20"
+    return raw
+
+
+
+
 def secure_source(record):
     source=record.get("source_url") or record.get("source")
     return isinstance(source,str) and source.startswith("https://")
@@ -261,7 +277,7 @@ def main():
     target_sides={norm_team(target_match.get("team_1")),norm_team(target_match.get("team_2"))}
     if len(target_sides)!=2 or not target_date:
         raise SystemExit("Report blocked: target fixture identity/date is incomplete.")
-    target_format=str(target_match.get("format") or "T20").upper()
+    target_format=normalize_fixture_format(target_match.get("format") or "T20")
     target_gender=fixture_gender(target_match)
     if target_format in {"T20","T20I","IT20"} and target_gender=="male":
         accepted_formats={"T20","T20I","IT20"}
