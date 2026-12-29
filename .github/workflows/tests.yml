@@ -2,7 +2,7 @@ name: Cricket Research Tests
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "fix/**"]
     types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, "fix/**"]
