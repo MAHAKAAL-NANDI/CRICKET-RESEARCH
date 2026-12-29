@@ -182,6 +182,18 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         )
         self.assertEqual([x["match_id"] for x in found], ["159243"])
 
+    def test_google_search_keeps_generic_scorecard_candidate_with_known_player_id(self):
+        html = (
+            '<a href="https://www.cricbuzz.com/cricket-match-facts/159245/sample-t20-match">'
+            'Calvin Harrison scorecard</a>'
+        )
+        found = google_cricbuzz_match_candidates(
+            "Calvin Harrison", "2026-12-30", "18415",
+            searcher=lambda _url: html,
+        )
+        self.assertEqual([x["match_id"] for x in found], ["159245"])
+        self.assertIsNone(found[0]["player_id"])
+
     def test_scorecard_parser_extracts_exact_player_batting_bowling_and_opponent(self):
         row = cricbuzz_scorecard_record(
             self.scorecard(), "Calvin Harrison", "2026-12-30", "male",
