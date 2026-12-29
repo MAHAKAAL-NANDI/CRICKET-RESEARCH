@@ -21,7 +21,7 @@ class PreTossSquadScheduleTests(unittest.TestCase):
             "      - name: Dispatch final XI report build for this fixture", 1
         )[0]
         self.assertIn("gh workflow run research-only.yml", preview)
-        self.assertIn("no Telegram message is permitted before verified official XIs", preview)
+        self.assertIn("Telegram delivery is governed by GOOGLE IT report completeness, not XI status", preview)
         self.assertNotIn("gh workflow run build-report.yml", preview)
 
     def test_final_xi_delivery_requires_verified_xi(self):
