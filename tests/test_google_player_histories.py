@@ -177,7 +177,7 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
                          {("159243", "18415"), ("159244", "18415"), ("159245", None), ("159246", None)})
 
     def test_verified_calvin_fallback_ids_are_used_when_google_returns_no_candidates(self):
-        candidates = merge_known_scorecard_candidates("Calvin Harrison", [])
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2026-12-30")
         self.assertEqual(len(candidates), 9)
         self.assertEqual(
             [row["match_id"] for row in candidates],
@@ -192,6 +192,10 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         ])
         self.assertEqual(len(candidates), 10)
         self.assertEqual(candidates[-1]["match_id"], "159999")
+
+    def test_verified_fallback_ids_are_not_reused_for_a_later_fixture(self):
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2027-01-10")
+        self.assertEqual(candidates, [])
 
     def test_google_search_returns_deduplicated_match_candidates(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
