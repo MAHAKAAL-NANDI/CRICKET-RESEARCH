@@ -111,7 +111,14 @@ class SquadPreviewValidationTests(unittest.TestCase):
             for player in team.get("players") or []:
                 total += 1
                 records = player.get("recent_matches") or []
-                status = "COMPLETE" if len(records) == 10 and player.get("history_status") == "complete_last_10" else "INCOMPLETE"
+                if len(records) == 10 and player.get("history_status") == "complete_last_10":
+                    status = "COMPLETE"
+                elif len(records) < 10 and player.get("history_status") in {
+                    "complete_career_under_10", "no_prior_appearances_confirmed"
+                }:
+                    status = "AUDITED_SHORT_CAREER"
+                else:
+                    status = "INCOMPLETE"
                 player["history_recovery"] = {
                     "target_match_key": key, "status": status,
                     "verified_records": len(records), "required_records": 10,
