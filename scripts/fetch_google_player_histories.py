@@ -42,6 +42,26 @@ KNOWN_SCORECARD_MATCHES = {
             "159210", "159357", "159038", "159133", "159199", "159243",  # T20 Blast 2026
         ],
     },
+    "williambosisto": {
+        # Fixture-scoped candidates individually checked against Cricbuzz
+        # scorecard JSON: exact player ID, completed men's T20, non-DLS result.
+        "target_date": "2026-12-30",
+        "player_id": "8487",
+        "match_ids": [
+            "177743", "138128", "138006", "137921",
+            "109973", "109965", "109941", "109929", "109893", "109813",
+        ],
+    },
+    "mattgilkes": {
+        # Fixture-scoped candidates individually checked against Cricbuzz
+        # scorecard JSON: exact player ID, completed men's T20, non-DLS result.
+        "target_date": "2026-12-30",
+        "player_id": "14495",
+        "match_ids": [
+            "123287", "123210", "123144", "123127", "123089",
+            "50524", "50361", "37081", "37007", "36987",
+        ],
+    },
 }
 
 
