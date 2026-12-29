@@ -69,6 +69,17 @@ def build_handoff(research, fixture, stage):
         if stage == "squad_preview" and len(player_records[team]) != len(published[team]):
             raise ValueError("Full published-squad player histories are not present for " + team)
 
+    if stage == "final_xi":
+        xi_teams = (research.get("official_playing_xi") or {}).get("teams") or {}
+        for team in expected:
+            xi_names = [str(name).strip() for name in (xi_teams.get(team) or [])]
+            if len(xi_names) != 11 or len({name.casefold() for name in xi_names}) != 11:
+                raise ValueError("Final-XI handoff lacks exactly 11 verified names for " + team)
+            wanted = {name.casefold() for name in xi_names}
+            player_records[team] = [row for row in player_records[team] if row["name"].casefold() in wanted]
+            if len(player_records[team]) != 11:
+                raise ValueError("Final-XI player histories do not cover all 11 verified players for " + team)
+
     kickoff = parse_fixture_kickoff(match).astimezone(timezone.utc).isoformat()
     official_sources = []
     source_list = match.get("sources") or []
