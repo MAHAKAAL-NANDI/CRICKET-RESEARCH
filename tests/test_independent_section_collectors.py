@@ -19,7 +19,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertNotIn(statsguru[0], runner.PRIMARY_COLLECTORS)
         self.assertNotIn(statsguru[0], runner.GOOGLE_GAP_FILL)
         for _, script, _ in (runner.PRIMARY_COLLECTORS + runner.GOOGLE_GAP_FILL
-                             + runner.OPTIONAL_FALLBACK_COLLECTORS):
+                             + runner.SHORT_CAREER_AUDITS + runner.OPTIONAL_FALLBACK_COLLECTORS):
             self.assertTrue((runner.ROOT / "scripts" / script).is_file(), script)
 
     def test_primary_collectors_reserve_the_full_google_gap_fill_budget(self):
@@ -69,7 +69,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
     @patch("scripts.run_section_collectors.subprocess.run")
     def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock):
         total = (len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL)
-                 + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
+                 + len(runner.SHORT_CAREER_AUDITS) + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
         run.side_effect = [type("Result", (), {"returncode": 1})()] + [
             type("Result", (), {"returncode": 0})() for _ in range(total - 1)
         ]
@@ -84,11 +84,15 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         called = [Path(call.args[0][-1]).name for call in run.call_args_list]
         primary_count = len(runner.PRIMARY_COLLECTORS)
         google_count = len(runner.GOOGLE_GAP_FILL)
+        audit_count = len(runner.SHORT_CAREER_AUDITS)
         optional_count = len(runner.OPTIONAL_FALLBACK_COLLECTORS)
         self.assertEqual(called[:primary_count],
                          [item[1] for item in runner.PRIMARY_COLLECTORS])
         self.assertEqual(called[primary_count:primary_count + google_count],
                          [item[1] for item in runner.GOOGLE_GAP_FILL])
+        audit_start = primary_count + google_count
+        self.assertEqual(called[audit_start:audit_start + audit_count],
+                         [item[1] for item in runner.SHORT_CAREER_AUDITS])
         self.assertEqual(called[-optional_count:],
                          [item[1] for item in runner.OPTIONAL_FALLBACK_COLLECTORS])
         self.assertLess(called.index("fetch_google_player_histories.py"),
