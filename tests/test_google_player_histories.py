@@ -7,6 +7,7 @@ from scripts.fetch_google_player_histories import (
     collect_player_history, GoogleCricbuzzPerformanceParser,
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
+    merge_known_scorecard_candidates,
 )
 
 
@@ -39,6 +40,25 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
             return '<html><head><title>Sample Player Profile - ESPNcricinfo</title></head></html>'
         profile = resolve_google_profile("Sample Player", searcher=searcher, fetcher=fetcher)
         self.assertEqual(profile["player_id"], "12345")
+
+    def test_verified_registry_profile_is_used_when_google_returns_no_links(self):
+        # These squad players have independently reviewed profile IDs in the
+        # shared ESPN registry; Google link parsing must not be the only route.
+        for name, profile_slug in (
+            ("Albert Esterhuysen", "albert-esterhuysen-1499151"),
+            ("Will Malajczuk", "will-malajczuk-1503855"),
+            ("Hugo Burdon", "hugo-burdon-1292752"),
+            ("Aidan O'Connor", "aidan-o-connor-1415033"),
+        ):
+            def fetcher(url, expected=profile_slug, player=name):
+                self.assertIn(expected, url)
+                return f'<html><head><title>{player} Profile - ESPNcricinfo</title></head></html>'
+            profile = resolve_google_profile(
+                name, searcher=lambda _url: '<html><body>No profile links</body></html>',
+                fetcher=fetcher,
+            )
+            self.assertEqual(profile["player_id"], profile_slug.rsplit("-", 1)[-1])
+            self.assertTrue(profile.get("registry_fallback"))
 
     def test_google_profile_discovery_repeats_distinct_queries_and_deduplicates(self):
         calls = []
@@ -167,11 +187,34 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         <a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin Harrison</a>
         <a href="/url?q=https%3A%2F%2Fwww.cricbuzz.com%2Fplayer-match-performance%2Fmatch%2F159244%2Fplayer%2F18415%2Fbowling&sa=U">Calvin Harrison</a>
         <a href="https://example.com/player-match-performance/match/999/player/18415/batting">wrong host</a>
+        <a href="https://www.cricbuzz.com/cricket-match-facts/159245/sample-t20-match">scorecard family</a>
+        <a href="https://www.cricbuzz.com/live-cricket-scores/159246/sample-t20-match">live scores family</a>
         '''
         parser = GoogleCricbuzzPerformanceParser()
         parser.feed(html)
         self.assertEqual({(x["match_id"], x["player_id"]) for x in parser.matches},
-                         {("159243", "18415"), ("159244", "18415")})
+                         {("159243", "18415"), ("159244", "18415"), ("159245", None), ("159246", None)})
+
+    def test_verified_calvin_fallback_ids_are_used_when_google_returns_no_candidates(self):
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2026-12-30")
+        self.assertEqual(len(candidates), 9)
+        self.assertEqual(
+            [row["match_id"] for row in candidates],
+            ["176470", "176481", "176485", "159210", "159357", "159038", "159133", "159199", "159243"],
+        )
+        self.assertTrue(all(row["player_id"] == "18415" for row in candidates))
+
+    def test_google_candidates_are_appended_without_duplicate_match_ids(self):
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [
+            {"match_id": "159243", "player_id": "18415"},
+            {"match_id": "159999", "player_id": "18415"},
+        ], "2026-12-30")
+        self.assertEqual(len(candidates), 10)
+        self.assertEqual(candidates[-1]["match_id"], "159999")
+
+    def test_verified_fallback_ids_are_not_reused_for_a_later_fixture(self):
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2027-01-10")
+        self.assertEqual(candidates, [])
 
     def test_google_search_returns_deduplicated_match_candidates(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
@@ -180,6 +223,18 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
             searcher=lambda _url: html,
         )
         self.assertEqual([x["match_id"] for x in found], ["159243"])
+
+    def test_google_search_keeps_generic_scorecard_candidate_with_known_player_id(self):
+        html = (
+            '<a href="https://www.cricbuzz.com/cricket-match-facts/159245/sample-t20-match">'
+            'Calvin Harrison scorecard</a>'
+        )
+        found = google_cricbuzz_match_candidates(
+            "Calvin Harrison", "2026-12-30", "18415",
+            searcher=lambda _url: html,
+        )
+        self.assertEqual([x["match_id"] for x in found], ["159245"])
+        self.assertIsNone(found[0]["player_id"])
 
     def test_scorecard_parser_extracts_exact_player_batting_bowling_and_opponent(self):
         row = cricbuzz_scorecard_record(
@@ -209,6 +264,23 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         self.assertIsNone(cricbuzz_scorecard_record(
             self.scorecard(matchStartTimestamp=1798668000000), "Calvin Harrison",
             "2026-12-30", "male", "159243", player_id="18415",
+        ))
+
+    def test_scorecard_parser_rejects_dls_no_result_and_missing_result(self):
+        dls = self.scorecard()
+        dls["status"] = "Northamptonshire won by 14 runs (DLS method)"
+        self.assertIsNone(cricbuzz_scorecard_record(
+            dls, "Calvin Harrison", "2026-12-30", "male", "159243", player_id="18415",
+        ))
+        no_result = self.scorecard()
+        no_result["status"] = "No Result"
+        self.assertIsNone(cricbuzz_scorecard_record(
+            no_result, "Calvin Harrison", "2026-12-30", "male", "159243", player_id="18415",
+        ))
+        missing_result = self.scorecard()
+        missing_result.pop("status")
+        self.assertIsNone(cricbuzz_scorecard_record(
+            missing_result, "Calvin Harrison", "2026-12-30", "male", "159243", player_id="18415",
         ))
 
     def test_verified_history_count_excludes_wrong_format_gender_and_future_rows(self):

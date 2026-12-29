@@ -63,6 +63,37 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
                 self.assertEqual(len(team["players"]),11)
                 self.assertEqual(len({p["name"] for p in team["players"]}),11)
                 self.assertTrue(all(p["recent_matches"] and p["batting"] and p["bowling"] for p in team["players"]))
+    def test_same_fixture_does_not_retain_players_removed_from_current_published_squad(self):
+        fixture = self.fixture()
+        research = self.research()
+        research["official_playing_xi"] = {"status": "unconfirmed"}
+        research["squad_source"] = {
+            "status": "published_match_squads",
+            "fixture_key": "Team A|Team B|2099-12-20",
+            "source": fixture["squad_source"],
+        }
+        research["teams"] = [
+            {"name": "Team A", "players": [
+                {"name": "A0", "recent_matches": [{"match_id": "keep"}]},
+                {"name": "Removed Player", "recent_matches": [{"match_id": "stale"}]},
+            ]},
+            {"name": "Team B", "players": [
+                {"name": "B0", "recent_matches": [{"match_id": "keep"}]},
+                {"name": "Old Replacement", "recent_matches": [{"match_id": "stale"}]},
+            ]},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.prepare(root, fixture, research)
+            loaded = self.run_loader(root)
+            for team in loaded["teams"]:
+                names = [player["name"] for player in team["players"]]
+                self.assertEqual(len(names), 14)
+                self.assertNotIn("Removed Player", names)
+                self.assertNotIn("Old Replacement", names)
+                self.assertTrue(all(name in fixture["squads"][team["name"]] for name in names))
+                self.assertTrue(next(p for p in team["players"] if p["name"].endswith("0"))["recent_matches"])
+
     def test_role_mapping_survives_both_loaders_and_keeps_bryce_unverified(self):
         fixture=self.fixture()
         fixture["player_roles"]={

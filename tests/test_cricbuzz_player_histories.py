@@ -67,9 +67,35 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(KNOWN_PROFILE_LINKS["calvinharrison"], ("18415", "calvin-harrison"))
         self.assertEqual(KNOWN_PROFILE_LINKS["joelcurtis"], ("52502", "joel-curtis"))
         self.assertEqual(KNOWN_PROFILE_LINKS["albertesterhuysen"], ("1462973", "albert-esterhuysen"))
-        self.assertEqual(KNOWN_PROFILE_LINKS["willmalajczuk"], ("1462907", "will-malajczuk-c"))
+        self.assertEqual(KNOWN_PROFILE_LINKS["willmalajczuk"], ("1462907", "will-malajczuk"))
         self.assertEqual(KNOWN_PROFILE_LINKS["hugoburdon"], ("54210", "hugo-burdon"))
         self.assertEqual(KNOWN_PROFILE_LINKS["aidanoconnor"], ("54836", "aidan-oconnor"))
+
+    def test_profile_history_falls_back_to_www_when_mobile_is_blocked(self):
+        batting = """
+        <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
+        <tr><td>22(15)</td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>146.6</td><td>2</td><td>1</td></tr></table>
+        """
+        bowling = """
+        <table><tr><th>Wickets</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>Economy</th><th>Overs</th><th>Maidens</th></tr>
+        <tr><td>1-18</td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>4.5</td><td>4</td><td>0</td></tr></table>
+        """
+        calls = []
+        def fetcher(url):
+            calls.append(url)
+            if url.startswith("https://m.cricbuzz.com/"):
+                raise RuntimeError("HTTP 403")
+            return batting if url.endswith("/batting") else bowling
+        records = cricbuzz.make_profile_records(
+            "18415", "calvin-harrison", "Calvin Harrison", "2026-12-30", [],
+            target_gender="male", fetcher=fetcher,
+        )
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["format"], "T20")
+        self.assertEqual(records[0]["batting"]["runs"], 22)
+        self.assertEqual(records[0]["bowling"]["wickets"], 1)
+        self.assertTrue(all(url.startswith("https://www.cricbuzz.com/") for url in records[0]["sources"]))
+        self.assertEqual(len(calls), 4)
 
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
@@ -149,6 +175,17 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         b = {"date": "2026-11-01", "opponent": "nz", "format": "T20I", "venue": "Hamilton"}
         self.assertEqual(record_key(a), record_key(b))
 
+
+    def test_empty_all_matches_pages_are_not_treated_as_success(self):
+        original = cricbuzz.fetch
+        try:
+            cricbuzz.fetch = lambda _url: "<html>No batting data available</html>"
+            with self.assertRaisesRegex(RuntimeError, "no usable scorecard rows"):
+                cricbuzz.make_profile_records(
+                    "18415", "calvin-harrison", "Calvin Harrison", "2026-12-30", []
+                )
+        finally:
+            cricbuzz.fetch = original
 
     def test_profile_records_preserve_womens_target_gender(self):
         html = """

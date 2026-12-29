@@ -21,12 +21,46 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.fetch_espn_player_histories import (
-    DATA, FORMAT_ALIASES, fetch, norm, rows_from_html, to_record,
+    DATA, FORMAT_ALIASES, PROFILE_IDS, fetch, norm, rows_from_html, to_record,
 )
 
 GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
+
+# Verified current-squad fallback candidates. Google discovery still runs first;
+# each ID is only a candidate: live Cricbuzz scorecard JSON must independently
+# verify exact player ID, men's T20 format, completed result, date and scorecard rows.
+KNOWN_SCORECARD_MATCHES = {
+    "calvinharrison": {
+        # Exact target date prevents these reviewed IDs being reused as a stale
+        # career snapshot for a later fixture.
+        "target_date": "2026-12-30",
+        "player_id": "18415",
+        "match_ids": [
+            "176470", "176481", "176485",  # England Lions v West Indies A T20s
+            "159210", "159357", "159038", "159133", "159199", "159243",  # T20 Blast 2026
+        ],
+    },
+}
+
+
+def merge_known_scorecard_candidates(player_name, discovered, target_date=None):
+    """Place current-fixture fallback IDs first, then append unique Google discoveries."""
+    result = []
+    seen = set()
+    known = KNOWN_SCORECARD_MATCHES.get(norm(player_name), {})
+    match_ids = known.get("match_ids", []) if target_date == known.get("target_date") else []
+    for match_id in match_ids:
+        if match_id not in seen:
+            result.append({"match_id": match_id, "player_id": known["player_id"]})
+            seen.add(match_id)
+    for candidate in discovered or []:
+        match_id = str(candidate.get("match_id") or "").strip()
+        if match_id and match_id not in seen:
+            result.append({**candidate, "match_id": match_id})
+            seen.add(match_id)
+    return result
 
 
 class GooglePlayerProfileParser(HTMLParser):
@@ -97,7 +131,7 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
         re.I,
     )
     SCORECARD_RE = re.compile(
-        r"^/(?:live-cricket-scorecard|live-cricket-score|cricket-match-facts)/(\d+)(?:/[^/]*)*/?$",
+        r"^/(?:live-cricket-scorecard|live-cricket-score|live-cricket-scores|cricket-match-facts)/(\d+)(?:/[^/]*)*/?$",
         re.I,
     )
     GOOGLE_HOSTS = {"", "google.com", "www.google.com"}
@@ -160,6 +194,12 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20',
         f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "Big Bash League"',
         f'site:cricbuzz.com/live-cricket-score/ "{name}" T20',
+        # Google indexes Cricbuzz scorecards under multiple URL families. Search
+        # match-facts and live-score pages too; all candidate IDs are still
+        # accepted only after the scorecard API verifies exact player identity.
+        f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 scorecard',
+        f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 scorecard',
+        f'site:cricbuzz.com "{name}" "T20 scorecard" match',
     ]
     if player_id:
         queries.append(
@@ -193,7 +233,11 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         parser.feed(str(page or ""))
         print(f"Google Cricbuzz search for {name!r}: {len(parser.matches)} performance links from query {query!r}.")
         for item in parser.matches:
-            if player_id and item["player_id"] != str(player_id):
+            # Performance-page links carry a Cricbuzz player ID and can be
+            # prefiltered. Generic scorecard links have no player ID in the URL;
+            # keep them because the fetched scorecard payload verifies the exact
+            # player name/ID and team participation downstream.
+            if player_id and item["player_id"] is not None and item["player_id"] != str(player_id):
                 continue
             unique[item["match_id"]] = item
         # Ten candidates are enough to begin verification; expand only if fewer
@@ -238,6 +282,15 @@ def cricbuzz_scorecard_record(payload, player_name, target_date, target_gender, 
         return None
     if not (header.get("complete") is True or payload.get("matchComplete") is True
             or str(header.get("state") or "").casefold() == "complete"):
+        return None
+
+    result_text = " ".join(str(value or "") for value in (
+        header.get("status"), header.get("result"), payload.get("status"),
+        payload.get("matchResult"),
+    )).casefold()
+    if (not result_text
+            or re.search(r"\bno result\b|\babandoned\b|\bcancelled\b|\bdls\b|duckworth|revised target|rain rule", result_text)
+            or not re.search(r"\bwon by\b|\btied\b|\btie\b|\bdraw\b|\bsuper over\b", result_text)):
         return None
 
     team1 = str((header.get("team1") or {}).get("name") or "").strip()
@@ -455,8 +508,14 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         player_id = str(known[0]) if known else None
     except Exception:
         player_id = None
-    candidates = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
-    print(f"Google Cricbuzz scorecard discovery for {name}: {len(candidates)} unique match IDs.")
+    try:
+        discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
+    except Exception as exc:
+        discovered = []
+        print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
+    candidates = merge_known_scorecard_candidates(name, discovered, target_date)
+    print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
+          f"{len(candidates) - len(discovered)} verified fallback IDs.")
     fresh = []
     errors = []
     for candidate in candidates:
@@ -535,9 +594,26 @@ def google_profile_candidates(player_name, searcher=None):
 
 def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     fetcher = fetcher or fetch
-    candidates = google_profile_candidates(player_name, searcher=searcher)
-    matches = []
     wanted = norm(player_name)
+    try:
+        candidates = google_profile_candidates(player_name, searcher=searcher)
+    except RuntimeError as discovery_error:
+        # Google may return no parseable links even when an independently
+        # reviewed ESPNcricinfo profile ID exists in the shared verified registry.
+        # Treat registry entries as candidates only; fetch the page and verify
+        # its visible identity before accepting the profile.
+        registry_entry = PROFILE_IDS.get(wanted)
+        if not registry_entry:
+            raise
+        player_id, slug = registry_entry
+        candidates = [{
+            "url": f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}",
+            "slug": slug,
+            "player_id": str(player_id),
+            "label": str(player_name),
+            "registry_fallback": True,
+        }]
+    matches = []
     for candidate in candidates:
         try:
             html = fetcher(candidate["url"])
@@ -550,7 +626,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             matches.append(candidate)
     ids = {item["player_id"] for item in matches}
     if len(ids) != 1:
-        raise RuntimeError("Google did not resolve one uniquely identity-verified ESPNcricinfo profile for " + str(player_name))
+        raise RuntimeError("No uniquely identity-verified ESPNcricinfo profile for " + str(player_name))
     return matches[0]
 
 
@@ -647,7 +723,11 @@ def main(searcher=None, fetcher=None):
     data["google_player_history_failures"] = failures
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Google player-history discovery updated {updated} players; failures: {len(failures)}.")
-    return 0
+    # A collector that leaves any player below ten verified appearances (and
+    # without an independently audited shorter-career status) is not a
+    # successful collection. Propagate this as a failed stage so the workflow
+    # cannot print a misleading OK message for zero-evidence Google searches.
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
@@ -655,4 +735,4 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except (OSError, ValueError, KeyError, RuntimeError) as exc:
         print("Google player-history discovery failed safely: " + str(exc), file=sys.stderr)
-        raise SystemExit(0)
+        raise SystemExit(1)

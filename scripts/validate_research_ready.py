@@ -228,8 +228,8 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","icc-cricket.com"}
-        independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
+        independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","advancecricket.com"}
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
         if len(expected_ids)!=len(records) or "" in expected_ids:
             return False, f"{name} short-career records are missing unique real scorecard identifiers."
@@ -249,6 +249,35 @@ def validate_player_history_coverage(player):
                 return False, f"{name} short-career evidence is missing a valid retrieval timestamp."
             if parsed.scheme!="https" or not host or not re.fullmatch(r"[a-f0-9]{64}",digest):
                 return False, f"{name} short-career evidence is missing a secure URL or fetched-content SHA-256."
+            is_official = (
+                (host in official_hosts and host != "cricclubs.com")
+                or host.endswith(".cricket.com.au")
+                or (host == "cricclubs.com" and parsed.path.startswith("/NTD/"))
+            )
+            is_independent = host in independent_hosts
+            if not (is_official or is_independent):
+                return False, f"{name} short-career evidence uses an unapproved source host."
+            source_urls = item.get("source_urls")
+            if source_urls is not None:
+                if not is_official or not isinstance(source_urls, list) or len(source_urls) != len(expected_ids):
+                    return False, f"{name} official scorecard evidence does not list every official scorecard URL."
+                if len(set(map(str, source_urls))) != len(source_urls):
+                    return False, f"{name} official scorecard evidence contains duplicate URLs."
+                for source_value in source_urls:
+                    source_parsed = urlparse(str(source_value or ""))
+                    source_host = (source_parsed.hostname or "").casefold()
+                    if source_host.startswith("www."):
+                        source_host = source_host[4:]
+                    source_is_official = (
+                        source_parsed.scheme == "https"
+                        and (
+                            (source_host in official_hosts and source_host != "cricclubs.com")
+                            or source_host.endswith(".cricket.com.au")
+                            or (source_host == "cricclubs.com" and source_parsed.path.startswith("/NTD/"))
+                        )
+                    )
+                    if not source_is_official:
+                        return False, f"{name} official evidence contains a non-official scorecard URL."
             if str(item.get("player_name") or "").strip().casefold() != name.strip().casefold():
                 return False, f"{name} short-career evidence does not identify the exact player."
             try:
@@ -302,6 +331,15 @@ def validate_google_venue_discovery(data):
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
+    try:
+        # Direct workflow invocation: python scripts/validate_research_ready.py
+        from update_player_history_ledger import validate_player_history_ledger
+    except ModuleNotFoundError:
+        # Package invocation: python -m scripts.validate_research_ready
+        from scripts.update_player_history_ledger import validate_player_history_ledger
+    ledger_ok, ledger_reason = validate_player_history_ledger(data)
+    if not ledger_ok:
+        raise SystemExit("Report blocked: " + ledger_reason)
     # Google is optional: primary and alternative source collectors run first.
     # If Google contributed rows, their canonical provenance is still audited;
     # full venue completeness is enforced below from the actual ten records.

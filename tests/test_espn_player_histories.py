@@ -4,6 +4,7 @@ from scripts.fetch_espn_player_histories import (
     FORMAT_ALIASES,
     PROFILE_IDS,
     to_record,
+    rows_from_html,
 )
 
 
@@ -11,6 +12,10 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
     def test_current_bbl_squad_players_have_verified_profile_ids(self):
         expected = {
             "hugoburdon": "1292752",
+            "albertesterhuysen": "1499151",
+            "willmalajczuk": "1503855",
+            "calvinharrison": "859899",
+            "joelcurtis": "1334874",
             "reileymark": "1446917",
             "aidanoconnor": "1415033",
             "harrydixon": "1357423",
@@ -20,6 +25,20 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         }
         for name, player_id in expected.items():
             self.assertEqual(PROFILE_IDS[name][0], player_id)
+
+    def test_modern_cricinfo_matches_table_is_parsed_for_t20_scorecards(self):
+        html = """
+        <table><thead><tr><th>Match</th><th>Bat</th><th>Bowl</th><th>Date</th><th>Ground</th><th>Format</th></tr></thead>
+        <tbody><tr><td><a href="https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/melbourne-renegades-vs-perth-scorchers-1st-match-1545498/full-scorecard">Scorchers vs Renegades</a></td><td>31*</td><td>--</td><td>11-Dec-2026</td><td>Chennai</td><td><a title="T20">T20</a></td></tr></tbody></table>
+        """
+        rows = rows_from_html(html)
+        self.assertEqual(len(rows), 1)
+        record = to_record(rows[0], "2026-12-30", "Will Malajczuk", "1503855")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["match_id"], "espn_scorecard:1545498")
+        self.assertEqual(record["format"], "T20")
+        self.assertEqual(record["batting"]["runs"], 31)
+        self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
     def test_other_t20_is_normalized_to_mens_t20(self):
         self.assertEqual(FORMAT_ALIASES["OTHERT20"], "T20")
