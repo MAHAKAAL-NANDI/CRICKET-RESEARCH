@@ -1,28 +1,35 @@
 # MONITOR ROOM — Setup 2
 
-MONITOR ROOM is isolated from GOOGLE IT (Setup 1). It accepts a complete report through the explicit inbox contract, then owns only its own state, event snapshots, cache and generated monitoring output.
+MONITOR ROOM is isolated from GOOGLE IT (Setup 1). GOOGLE IT publishes a handoff only after its full-squad preview validator or final-XI validator passes. A blocked or partial report is never handed off.
 
-## Activation and handoff
+## Handoff contract
 
-Place one JSON report at `setup2-monitor-room/inbox/<match_key>.json`. The key is the normalized fixture identity `team_1|team_2|date`. The report must contain:
-- `schema_version: "1.0"`
-- `report_status: "complete"`
-- `match`: team_1, team_2, date, scheduled_start_utc (ISO-8601 UTC), venue
-- `sections`: all six report sections, each with `complete: true` and non-empty `verified_records`
-- `published_squads`: both teams, each with a non-empty player list
+The publisher is `scripts/publish_monitor_room_handoff.py`. It converts the validated research state and selected fixture's published squads into `setup2-monitor-room/inbox/<safe-match-key>.json`. The original GOOGLE IT research and fixture are not changed by MONITOR ROOM.
 
-The validator rejects missing sections, unverified/empty sections, malformed fixture identity, or incomplete squads. It never edits the inbox report.
+The handoff must include:
+- schema version 1.0 and report status complete
+- exact team/date/venue fixture identity and UTC scheduled kickoff
+- all seven complete sections: head-to-head, team form, venue last 10, same-ground last 5, ground metrics, and both player-history panels
+- both published squads with unique player names
+- official source URLs and optional Cricbuzz fixture ID for monitoring
 
-## Operating rules
+MONITOR ROOM rejects incomplete sections, malformed fixture identity, and missing/duplicate published-squad players. The report inbox copy is MONITOR ROOM-owned and is deleted at verified match-end cleanup; GOOGLE IT's source report and research history are preserved.
 
-- Watchdog becomes eligible at scheduled start minus exactly one hour.
-- The scheduler runs on a five-minute cadence. It records toss observations and verified official-XI observations supplied as fixture-bound event snapshots.
-- An XI is accepted only with an official source URL, observed timestamp, exact fixture identity, and exactly 11 unique players for each team.
-- Non-XI squad members are removed from MONITOR ROOM's active player lists only at scheduled match start, not when the XI is first announced.
-- Live dismissal snapshots must identify the exact fixture, both teams, source URL, observation time and explicit dismissal status for each player. Only explicit `out` rows matching registered XI names are removed.
-- Ambiguous, stale, mismatched or incomplete snapshots do not change player lists.
-- Match-end cleanup removes only this match's MONITOR ROOM state/events/cache/output and verifies their absence. It does not delete the inbox report or any GOOGLE IT files.
+## Watchdog and match monitoring
 
-## Current implementation boundary
+- No source polling before scheduled start minus exactly one hour.
+- Once active, GitHub Actions schedules a five-minute monitoring cycle.
+- Toss and XI are read only from explicitly configured official cricket sources on the approved host allowlist. Pages must match both fixture teams and date.
+- An official XI must contain exactly 11 unique names per team and map to the published squads. Announcement time is preserved when provided; otherwise an official live-scorecard observation timestamp and explicit XI evidence are retained.
+- Non-XI players are removed only at scheduled match start, not when the XI is first observed.
+- The Cricbuzz live scorecard is used only as a third-party live scorecard reader, never as official XI authority. Exact fixture teams and explicit dismissed batter rows are required.
+- Only explicit, exact-name `out` rows remove players. Stale snapshots, ambiguous names, mismatched fixtures and provider errors do not change player lists.
+- The monitor-owned `output/<match-key>/live_report.json` contains the current player lists. Dismissed names are removed from both active player lists and the corresponding player-history panel rows.
 
-This foundation implements the contract, state transitions, validation and safe cleanup. A live provider adapter and the GOOGLE IT handoff publisher must be connected and tested against a real match before this setup can be marked READY. Until then its status is **NOT READY**.
+## Match-end cleanup
+
+An explicit terminal status for the exact fixture triggers cleanup of that match's MONITOR ROOM inbox copy, state, event files, cache and generated output. Cleanup verifies that all match-specific paths are absent. It never deletes GOOGLE IT's source report, source evidence, research files, or another match's data.
+
+## Readiness
+
+**Status: NOT READY.** The adapters and handoff are connected in this branch, but the workflow has not yet been validated on a real fixture. Scheduled GitHub Actions execution may be delayed; a five-minute cron schedule is not a guarantee of exact wall-clock polling. No Telegram message is sent by MONITOR ROOM.
