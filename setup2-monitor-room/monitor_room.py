@@ -100,14 +100,32 @@ def ingest_report(path):
             source_path.rename(canonical_inbox)
         path = canonical_inbox
     state_path = STATE / (safe_key(key) + ".json")
+    squads = report["published_squads"]
+    report_digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
     if state_path.exists():
         state = read_json(state_path)
         if state.get("match_key") != key:
             raise ValueError("State key collision; refusing to overwrite.")
+        state["report_path"] = str(Path(path).as_posix())
+        state["published_squads"] = {team: list(squads[team]) for team in (match["team_1"], match["team_2"])}
+        if state.get("match_status") == "pre_match" and (state.get("official_xi") or {}).get("status") != "verified":
+            state["active_players"] = {team: list(squads[team]) for team in (match["team_1"], match["team_2"])}
+        if report.get("official_playing_xi"):
+            xi = dict(report["official_playing_xi"])
+            event = {
+                "match_key": key, "source_url": xi.get("source"),
+                "source_type": "official" if xi.get("announced_at") else "official_live_scorecard",
+                "observed_at": xi.get("observed_at") or xi.get("verified_at") or xi.get("announced_at"),
+                "announced_at": xi.get("announced_at"), "verification_method": xi.get("verification_method"),
+                "teams": xi.get("teams"),
+            }
+            record_official_xi(state, event)
+        state["report_sha256"] = report_digest
+        write_json(state_path, state)
+        write_live_output(state)
         return state_path, state
-    squads = report["published_squads"]
     state = {
-        "schema_version": "1.0", "match_key": key, "match": match,
+        "schema_version": "1.0", "match_key": key, "match": match, "report_sha256": report_digest,
         "report_path": str(Path(path).as_posix()),
         "activated": False, "watchdog_started": False,
         "toss": {"status": "pending", "outcome": None, "source": None, "observed_at": None},
