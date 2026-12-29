@@ -14,10 +14,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 600  # 420s player-history gap fill + 180s scorecard/panel gap fill
+GOOGLE_RESERVE_SECONDS = 780  # 420s player gap fill + 180s scorecards + 180s short-career audit
 
 PRIMARY_COLLECTORS = (
     ("player histories / Cricsheet", "fetch_cricsheet_histories.py", 240),
+    ("player histories / Northern Territory Top End", "fetch_northern_territory_top_end_histories.py", 300),
     ("team last-five / Cricsheet", "fetch_team_last_5_cricsheet.py", 180),
     ("head-to-head / Cricsheet", "fetch_h2h_cricsheet.py", 300),
     ("player histories / Cricbuzz", "fetch_cricbuzz_player_histories.py", 420),
@@ -26,7 +27,6 @@ PRIMARY_COLLECTORS = (
     ("match research / OpenCricket", "fetch_opencricket_research.py", 360),
     ("player histories / Cricket Australia", "fetch_cricket_australia_histories.py", 600),
     ("player histories / PCB Top End", "fetch_pcb_top_end_histories.py", 300),
-    ("player histories / Northern Territory Top End", "fetch_northern_territory_top_end_histories.py", 300),
     ("player histories / Pavilion T20 Max", "fetch_pavilion_t20_max_histories.py", 480),
     ("player histories / BigBallsData", "fetch_bigballsdata_histories.py", 480),
     ("venue section / Fenstats", "fetch_fenstats_venue.py", 180),
