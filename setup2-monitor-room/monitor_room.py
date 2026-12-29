@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Isolated MONITOR ROOM state machine. Standard-library only; no GOOGLE IT writes."""
+from __future__ import annotations
+import argparse
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+INBOX = ROOT / "inbox"
+STATE = ROOT / "state"
+EVENTS = ROOT / "events"
+CACHE = ROOT / "cache"
+OUTPUT = ROOT / "output"
+REQUIRED_SECTIONS = (
+    "head_to_head", "team_form", "venue_last_10",
+    "same_ground_last_5", "team_1_players", "team_2_players",
+)
+
+
+def parse_time(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("A timestamp is required.")
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("Timestamps must include a timezone.")
+    return parsed.astimezone(timezone.utc)
+
+
+def match_key(match):
+    parts = [str(match.get(k) or "").strip() for k in ("team_1", "team_2", "date")]
+    if any(not x for x in parts) or parts[0].casefold() == parts[1].casefold():
+        raise ValueError("Fixture identity requires two different teams and a date.")
+    return "|".join(parts)
+
+
+def safe_key(key):
+    return re.sub(r"[^A-Za-z0-9_.-]+", "_", key)
+
+
+def validate_report(report):
+    if not isinstance(report, dict) or report.get("schema_version") != "1.0":
+        raise ValueError("Unsupported or missing report schema_version.")
+    if report.get("report_status") != "complete":
+        raise ValueError("MONITOR ROOM rejects reports not marked complete.")
+    match = report.get("match")
+    if not isinstance(match, dict):
+        raise ValueError("Report match object is missing.")
+    key = match_key(match)
+    parse_time(match.get("scheduled_start_utc"))
+    if not str(match.get("venue") or "").strip():
+        raise ValueError("Fixture venue is required.")
+    sections = report.get("sections")
+    if not isinstance(sections, dict):
+        raise ValueError("Report sections are missing.")
+    missing = [name for name in REQUIRED_SECTIONS
+               if not isinstance(sections.get(name), dict)
+               or sections[name].get("complete") is not True
+               or not isinstance(sections[name].get("verified_records"), list)
+               or not sections[name]["verified_records"]]
+    if missing:
+        raise ValueError("Incomplete or unverified report sections: " + ", ".join(missing))
+    squads = report.get("published_squads")
+    if not isinstance(squads, dict):
+        raise ValueError("Published squads are missing.")
+    for team in (match["team_1"], match["team_2"]):
+        players = squads.get(team)
+        if not isinstance(players, list) or not players or any(not str(p).strip() for p in players):
+            raise ValueError(f"Published squad is missing or invalid for {team}.")
+        if len({str(p).strip().casefold() for p in players}) != len(players):
+            raise ValueError(f"Duplicate published-squad player for {team}.")
+    return key
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write_json(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def ingest_report(path):
+    report = read_json(path)
+    key = validate_report(report)
+    match = report["match"]
+    state_path = STATE / (safe_key(key) + ".json")
+    if state_path.exists():
+        state = read_json(state_path)
+        if state.get("match_key") != key:
+            raise ValueError("State key collision; refusing to overwrite.")
+        return state_path, state
+    squads = report["published_squads"]
+    state = {
+        "schema_version": "1.0", "match_key": key, "match": match,
+        "report_path": str(Path(path).as_posix()),
+        "activated": False, "watchdog_started": False,
+        "toss": {"status": "pending", "outcome": None, "source": None, "observed_at": None},
+        "official_xi": {"status": "pending", "source": None, "observed_at": None, "announced_at": None, "teams": {}},
+        "active_players": {team: list(squads[team]) for team in (match["team_1"], match["team_2"])},
+        "dismissed_players": {match["team_1"]: [], match["team_2"]: []},
+        "match_status": "pre_match", "last_checked_at": None,
+    }
+    write_json(state_path, state)
+    return state_path, state
+
+
+def verify_event_identity(event, state):
+    if event.get("match_key") != state["match_key"]:
+        raise ValueError("Event fixture identity does not match this report.")
+    source = str(event.get("source_url") or "")
+    if urlparse(source).scheme != "https" or not urlparse(source).netloc:
+        raise ValueError("Event requires an HTTPS source URL.")
+    observed = parse_time(event.get("observed_at"))
+    return observed
+
+
+def record_toss(state, event):
+    observed = verify_event_identity(event, state)
+    if not str(event.get("outcome") or "").strip():
+        raise ValueError("Toss outcome is empty.")
+    state["toss"] = {"status": "verified", "outcome": event["outcome"],
+                     "source": event["source_url"], "observed_at": observed.isoformat()}
+
+
+def record_official_xi(state, event):
+    observed = verify_event_identity(event, state)
+    if event.get("source_type") != "official":
+        raise ValueError("Playing XI must come from an official source.")
+    announced = parse_time(event.get("announced_at"))
+    teams = event.get("teams")
+    expected = (state["match"]["team_1"], state["match"]["team_2"])
+    if not isinstance(teams, dict):
+        raise ValueError("Official XI teams are missing.")
+    normalized = {}
+    for team in expected:
+        players = teams.get(team)
+        if not isinstance(players, list) or len(players) != 11:
+            raise ValueError(f"Official XI must contain exactly 11 players for {team}.")
+        names = [str(p).strip() for p in players]
+        if any(not p for p in names) or len({p.casefold() for p in names}) != 11:
+            raise ValueError(f"Official XI has blank or duplicate players for {team}.")
+        normalized[team] = names
+    if set(teams) != set(expected):
+        raise ValueError("Official XI contains unexpected or missing teams.")
+    state["official_xi"] = {"status": "verified", "source": event["source_url"],
+                            "observed_at": observed.isoformat(),
+                            "announced_at": announced.isoformat(), "teams": normalized}
+
+
+def trim_at_start(state, now):
+    start = parse_time(state["match"]["scheduled_start_utc"])
+    if now < start:
+        return False
+    xi = state["official_xi"]
+    if xi.get("status") != "verified":
+        return False
+    for team in (state["match"]["team_1"], state["match"]["team_2"]):
+        state["active_players"][team] = list(xi["teams"][team])
+    state["match_status"] = "live"
+    return True
+
+
+def apply_live_scorecard(state, event):
+    observed = verify_event_identity(event, state)
+    if state.get("match_status") != "live":
+        raise ValueError("Dismissal updates are accepted only after match start and XI trimming.")
+    if event.get("source_type") not in {"official", "approved_live_scorecard"}:
+        raise ValueError("Scorecard source is not approved.")
+    teams = event.get("teams")
+    expected = (state["match"]["team_1"], state["match"]["team_2"])
+    if not isinstance(teams, dict) or set(teams) != set(expected):
+        raise ValueError("Scorecard must contain exactly both fixture teams.")
+    changes = []
+    for team in expected:
+        rows = teams[team]
+        if not isinstance(rows, list) or not rows:
+            raise ValueError(f"Scorecard rows missing for {team}.")
+        registered = {p.casefold(): p for p in state["official_xi"]["teams"][team]}
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError("Malformed scorecard player row.")
+            status = str(row.get("status") or "").casefold()
+            if status != "out":
+                continue
+            name = str(row.get("name") or "").strip()
+            canonical = name.casefold()
+            if canonical not in registered:
+                raise ValueError(f"Dismissed player is not in verified XI: {name}")
+            actual = registered[canonical]
+            if actual not in state["dismissed_players"][team]:
+                state["dismissed_players"][team].append(actual)
+                changes.append(actual)
+    for team in expected:
+        dismissed = {p.casefold() for p in state["dismissed_players"][team]}
+        state["active_players"][team] = [p for p in state["active_players"][team]
+                                         if p.casefold() not in dismissed]
+    state["last_scorecard_observed_at"] = observed.isoformat()
+    state["last_scorecard_source"] = event["source_url"]
+    return changes
+
+
+def tick(state, now, toss_event=None, xi_event=None, scorecard_event=None):
+    start = parse_time(state["match"]["scheduled_start_utc"])
+    now = now.astimezone(timezone.utc)
+    if now < start - timedelta(hours=1):
+        state["last_checked_at"] = now.isoformat()
+        return "waiting_for_watchdog_window"
+    state["activated"] = True
+    state["watchdog_started"] = True
+    if toss_event:
+        record_toss(state, toss_event)
+    if xi_event:
+        record_official_xi(state, xi_event)
+    trimmed = trim_at_start(state, now)
+    if scorecard_event and state["match_status"] == "live":
+        apply_live_scorecard(state, scorecard_event)
+    state["last_checked_at"] = now.isoformat()
+    return "xi_trimmed_at_match_start" if trimmed else "watchdog_active"
+
+
+def cleanup_match(key):
+    """Delete only MONITOR ROOM-owned paths for this exact match key."""
+    token = safe_key(key)
+    targets = [STATE / (token + ".json"), EVENTS / token, CACHE / token, OUTPUT / token]
+    for target in targets:
+        if target.is_dir():
+            import shutil
+            shutil.rmtree(target)
+        elif target.exists():
+            target.unlink()
+    remaining = [str(p) for p in targets if p.exists()]
+    if remaining:
+        raise RuntimeError("MONITOR ROOM cleanup verification failed: " + ", ".join(remaining))
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="command", required=True)
+    ingest = sub.add_parser("ingest"); ingest.add_argument("report")
+    watch = sub.add_parser("tick"); watch.add_argument("match_key"); watch.add_argument("--now")
+    clean = sub.add_parser("cleanup"); clean.add_argument("match_key")
+    args = parser.parse_args()
+    if args.command == "ingest":
+        path, state = ingest_report(args.report)
+        print(json.dumps({"accepted": True, "match_key": state["match_key"], "state_path": str(path)}))
+    elif args.command == "tick":
+        path = STATE / (safe_key(args.match_key) + ".json")
+        state = read_json(path)
+        now = parse_time(args.now) if args.now else datetime.now(timezone.utc)
+        result = tick(state, now)
+        write_json(path, state)
+        print(json.dumps({"status": result, "match_key": state["match_key"]}))
+    else:
+        cleanup_match(args.match_key)
+        print(json.dumps({"cleaned": True, "match_key": args.match_key}))
+
+
+if __name__ == "__main__":
+    main()
