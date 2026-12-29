@@ -216,12 +216,10 @@ jobs:
       - name: Validate final XI readiness
         id: final
         if: steps.xi_gate.outputs.confirmed == 'true'
-        continue-on-error: true
         run: python scripts/validate_research_ready.py
       - name: Validate published-squad preview readiness
         id: preview
         if: steps.final.outcome != 'success'
-        continue-on-error: true
         run: python scripts/validate_squad_preview.py
       - name: Build and validate exact-format preview
         if: steps.final.outcome == 'success' || steps.preview.outcome == 'success'
