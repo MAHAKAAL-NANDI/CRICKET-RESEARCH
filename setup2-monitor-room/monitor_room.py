@@ -90,6 +90,12 @@ def ingest_report(path):
     report = read_json(path)
     key = validate_report(report)
     match = report["match"]
+    source_path = Path(path)
+    if source_path.parent.resolve() == INBOX.resolve():
+        canonical_inbox = INBOX / (safe_key(key) + ".json")
+        if source_path.resolve() != canonical_inbox.resolve():
+            source_path.rename(canonical_inbox)
+        path = canonical_inbox
     state_path = STATE / (safe_key(key) + ".json")
     if state_path.exists():
         state = read_json(state_path)
@@ -109,7 +115,22 @@ def ingest_report(path):
         "match_status": "pre_match", "last_checked_at": None,
     }
     write_json(state_path, state)
+    write_live_output(state)
     return state_path, state
+
+
+def write_live_output(state):
+    """Write a monitor-owned report view; never mutate the GOOGLE IT source."""
+    source = Path(state["report_path"])
+    report = read_json(source)
+    sections = report.setdefault("sections", {})
+    for team, section_name in ((state["match"]["team_1"], "team_1_players"),
+                               (state["match"]["team_2"], "team_2_players")):
+        section = sections.setdefault(section_name, {})
+        section["active_players"] = list(state["active_players"][team])
+        section["dismissed_players"] = list(state["dismissed_players"][team])
+    token = safe_key(state["match_key"])
+    write_json(OUTPUT / token / "live_report.json", report)
 
 
 def verify_event_identity(event, state):
@@ -286,6 +307,7 @@ def main():
         now = parse_time(args.now) if args.now else datetime.now(timezone.utc)
         result = tick(state, now)
         write_json(path, state)
+        write_live_output(state)
         print(json.dumps({"status": result, "match_key": state["match_key"]}))
     else:
         cleanup_match(args.match_key)
