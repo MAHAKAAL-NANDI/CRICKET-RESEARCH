@@ -301,8 +301,13 @@ def trim_at_start(state, now):
     if xi.get("status") != "verified" or state.get("match_status") == "completed":
         return False
     changed = False
-    if not state.get("xi_trimmed") or state.get("match_status") == "pre_match":
-        for team in (state["match"]["team_1"], state["match"]["team_2"]):
+    teams = (state["match"]["team_1"], state["match"]["team_2"])
+    needs_trim = not state.get("xi_trimmed") or any(
+        state["active_players"].get(team) != list(xi["teams"][team])
+        for team in teams
+    )
+    if needs_trim:
+        for team in teams:
             state["active_players"][team] = list(xi["teams"][team])
         state["xi_trimmed"] = True
         state["xi_trimmed_at"] = now.isoformat()
