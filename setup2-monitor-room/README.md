@@ -23,6 +23,7 @@ MONITOR ROOM rejects incomplete sections, malformed fixture identity, and missin
 - An official XI must contain exactly 11 unique names per team and map to the published squads. Announcement time is preserved when provided; otherwise an official live-scorecard observation timestamp and explicit XI evidence are retained.
 - Non-XI players are removed only at scheduled match start, not when the XI is first observed.
 - The Cricbuzz live scorecard is used only as a third-party live scorecard reader, never as official XI authority. Exact fixture teams and explicit dismissed batter rows are required.
+- If `SPORTMONKS_API_TOKEN` is configured, Sportmonks is also queried as an independent live reader; its fixture, venue, date, teams, XI lineup and player-ID mapping must all match exactly before wicket events are accepted.
 - Only explicit, exact-name `out` rows remove players. Stale snapshots, ambiguous names, mismatched fixtures and provider errors do not change player lists.
 - The monitor-owned `output/<match-key>/live_report.json` contains the current player lists. Dismissed names are removed from both active player lists and the corresponding player-history panel rows.
 
