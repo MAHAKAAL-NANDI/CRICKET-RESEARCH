@@ -46,6 +46,27 @@ class OpenCricketProfileTests(unittest.TestCase):
         self.assertEqual(payload["data"][0]["name"], "Test Player")
         self.assertEqual(captured["timeout"], 25)
 
+    def test_api_get_retries_transient_429_and_honors_retry_after(self):
+        calls = []
+        class RateLimitResponse:
+            headers = {"Retry-After": "12"}
+        def fake_get(path, key, params=None):
+            calls.append(path)
+            if len(calls) == 1:
+                raise MODULE.urllib.error.HTTPError(
+                    "https://opencricketapi.com/v1/search", 429, "Too Many Requests",
+                    RateLimitResponse.headers, None,
+                )
+            return {"data": []}, {}, "https://opencricketapi.com/v1/search"
+        with patch.object(MODULE.time, "sleep") as sleeper, patch.object(MODULE.time, "monotonic", side_effect=[0.0, 0.0, 12.0]):
+            data = {"target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+                    "teams": [{"name": "A", "players": [{"name": "Player A"}]}]}
+            updated, errors = MODULE.collect(data, "key", max_players=1, get=fake_get)
+        self.assertEqual(updated, 0)
+        self.assertTrue(errors)
+        self.assertEqual(calls, ["/search", "/search"])
+        self.assertTrue(any(call.args == (12.0,) for call in sleeper.call_args_list))
+
     def test_exact_player_match_uses_stable_id(self):
         rows = [
             {"type": "player", "name": "Test Player", "id": "player_cs_123"},
