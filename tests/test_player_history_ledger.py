@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.update_player_history_ledger import refresh_player_history_ledger
+from scripts.update_player_history_ledger import refresh_player_history_ledger, validate_player_history_ledger
 
 
 def make_records(count):
@@ -64,6 +64,40 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         refresh_player_history_ledger(data)
         self.assertFalse(data["player_history_ledger"]["complete"])
         self.assertEqual(data["player_history_ledger"]["published_squad_player_count"], 0)
+
+    def test_ledger_validator_rejects_missing_ledger_and_wrong_fixture(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "teams": [{"name": "A", "players": [{"name": "Player A"}]},
+                      {"name": "B", "players": [{"name": "Player B"}]}],
+        }
+        ok, reason = validate_player_history_ledger(data)
+        self.assertFalse(ok)
+        self.assertIn("different fixture or is missing", reason)
+
+    def test_ledger_validator_requires_every_player_to_be_complete(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "teams": [
+                {"name": "A", "players": [{"name": "Player A", "recent_matches": make_records(10),
+                    "history_status": "complete_last_10", "history_recovery": {
+                        "target_match_key": "A|B|2026-12-30", "status": "COMPLETE",
+                        "verified_records": 10, "required_records": 10}}]},
+                {"name": "B", "players": [{"name": "Player B", "recent_matches": make_records(4),
+                    "history_status": "partial_verified_history", "history_recovery": {
+                        "target_match_key": "A|B|2026-12-30", "status": "RETRY_REQUIRED",
+                        "verified_records": 4, "required_records": 10}}]},
+            ],
+            "player_history_ledger": {
+                "target_match_key": "A|B|2026-12-30", "published_squad_player_count": 2,
+                "status_counts": {"COMPLETE": 1, "AUDITED_SHORT_CAREER": 0,
+                    "INCOMPLETE": 0, "RETRY_REQUIRED": 1, "IDENTITY_UNVERIFIED": 0},
+                "complete": False,
+            },
+        }
+        ok, reason = validate_player_history_ledger(data)
+        self.assertFalse(ok)
+        self.assertIn("ledger is incomplete", reason)
 
     def test_partial_records_are_never_promoted_to_complete(self):
         data = {
