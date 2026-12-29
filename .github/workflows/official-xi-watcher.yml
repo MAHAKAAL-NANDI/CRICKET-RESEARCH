@@ -86,7 +86,7 @@ jobs:
               # remains active until both official XIs are verified and persisted.
               watch_start=kickoff-timedelta(hours=1)
               active=watch_start <= now
-              # Pre-match preview cadence remains quarter-hourly while watcher
+              # Pre-match research refresh cadence follows the five-minute watcher schedule while watcher
               # is active before kickoff and official XI is still unconfirmed.
               pre_match=watch_start <= now < kickoff
           except Exception as exc:
@@ -157,7 +157,7 @@ jobs:
           MATCH_SLOT: ${{ steps.slot.outputs.value }}
         run: |
           gh workflow run research-only.yml --ref main -f slot="$MATCH_SLOT" -f force_refresh=true
-          echo "Dispatched internal-only squad research for slot $MATCH_SLOT; no Telegram message is permitted before verified official XIs."
+          echo "Dispatched squad research refresh for slot $MATCH_SLOT; Telegram delivery is governed by GOOGLE IT report completeness, not XI status."
 
       - name: Dispatch final XI report build for this fixture
         if: steps.stage.outputs.active == 'true' && steps.verify.outputs.confirmed == 'true' && steps.persist.outputs.dispatch == 'true'

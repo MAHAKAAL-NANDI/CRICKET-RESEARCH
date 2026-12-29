@@ -99,5 +99,15 @@ It validates that ten score pairs are available and writes `output/venue_last10_
 
 - Match 1: `data/fixture.json`. Match 2: `data/match2/fixture.json` (same format).
 - Each match has its own research data, Telegram receipt, artifacts and completion cleanup.
-- Telegram sends/edits require repository variable `TELEGRAM_ALERTS_ENABLED=true` and a fully validated official-XI report; squad previews are never sent.
+- Telegram sends/edits require repository variable `TELEGRAM_ALERTS_ENABLED=true` and a fully validated GOOGLE IT report. A complete published-squad report may be sent before official XIs; incomplete reports remain blocked.
 - The two monitor slots run independently every five minutes after this workflow is merged to the default branch.
+
+## MONITOR ROOM — Setup 2 handoff
+
+- GOOGLE IT completes and verifies every required report section and the full published-squad player histories. Incomplete or unverified reports are never sent.
+- As soon as the complete published-squad report passes validation, Telegram sends the report immediately. This first alert does not wait for official playing XIs.
+- Exactly one hour before scheduled kickoff, the Official XI Watcher and MONITOR ROOM become active. The watcher checks official sources every five minutes and repeats until both teams' official XIs are verified.
+- Once verified, Setup 2 replaces each published squad with exactly the confirmed 11 players per team and updates the existing Telegram report in place.
+- During the match, the five-minute live monitor removes only explicitly confirmed dismissed players from the active player list and updates the report. It continues until verified match completion.
+- After completion, the workflow removes the Telegram report and purges the completed match's data, receipts, and generated artifacts from both match slots/setups before they are reused for new fixtures. Cleanup remains fail-closed if match completion or Telegram deletion cannot be verified.
+- Monitor Room reuses the existing `.github/workflows/official-xi-watcher.yml`, `.github/workflows/monitor-schedule.yml`, and `.github/workflows/cricbuzz-dismissal-monitor.yml`; it does not create a duplicate research pipeline or source hub.

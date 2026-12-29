@@ -1,5 +1,5 @@
 name: GOOGLE IT — Full Cricket Data Validation
-# Delivery policy: unconfirmed XI is internal preview only; Telegram delivery requires complete data and both verified official XIs.
+# Delivery policy: Telegram may send only after the complete published-squad GOOGLE IT report is verified; official XIs are monitored independently by Setup 2.
 
 on:
   push:
@@ -270,7 +270,7 @@ jobs:
           echo "- Official XI status: ${{ steps.xi_gate.outputs.confirmed == 'true' && 'verified' || 'pending until the official announcement' }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Published-squad report readiness (independent of toss/XI): ${{ steps.preview.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Final-XI report readiness (requires both verified XIs): ${{ steps.final.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Telegram delivery: blocked until final-XI verification and every report gate pass" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Telegram delivery: permitted after the complete published-squad report passes every report gate; official XI verification is handled independently by Setup 2" >> "$GITHUB_STEP_SUMMARY"
           echo "- PR merge or publishing: not performed" >> "$GITHUB_STEP_SUMMARY"
   deliver:
     needs: research
