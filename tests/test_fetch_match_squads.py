@@ -184,5 +184,42 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             self.run_loader(apply_verified_xi=True, valid=False)
 
 
+    def test_primary_squad_source_failure_uses_verified_live_cricbuzz_fallback(self):
+        fallback = "https://www.cricbuzz.com/cricket-match-squads/209912/test"
+        expected_squads = {team: list(names) for team, names in self.squads.items()}
+        evidence = {"provider": "Cricbuzz", "source_url": fallback}
+        with patch.object(loader, "_fetch_cricket_australia_published_squads",
+                          side_effect=SystemExit("HTTP 401")) as primary, \
+             patch.object(loader, "_fetch_cricbuzz_published_squads",
+                          return_value=(expected_squads, evidence)) as backup:
+            squads, actual_evidence = loader.fetch_live_published_squads(
+                "https://www.cricket.com.au/news/123/test",
+                {"cricket_australia_match_id": "40735",
+                 "cricbuzz_match_id": "209912",
+                 "cricbuzz_squad_url": fallback,
+                 "competition": "Big Bash League 2099 — 17th Match",
+                 "venue": "Perth Stadium, Perth, Australia"},
+                self.team_names,
+            )
+        primary.assert_called_once()
+        backup.assert_called_once()
+        self.assertEqual(squads, expected_squads)
+        self.assertEqual(actual_evidence["provider"], "Cricbuzz")
+
+    def test_squad_refresh_never_uses_cached_names_when_all_live_sources_fail(self):
+        with patch.object(loader, "_fetch_cricket_australia_published_squads",
+                          side_effect=SystemExit("HTTP 401")), \
+             patch.object(loader, "_fetch_cricbuzz_published_squads",
+                          side_effect=SystemExit("HTTP 403")):
+            with self.assertRaisesRegex(SystemExit, "all live exact-fixture sources failed"):
+                loader.fetch_live_published_squads(
+                    "https://www.cricket.com.au/news/123/test",
+                    {"cricket_australia_match_id": "40735",
+                     "cricbuzz_match_id": "209912",
+                     "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/209912/test"},
+                    self.team_names,
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
