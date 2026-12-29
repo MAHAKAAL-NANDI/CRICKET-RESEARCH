@@ -179,6 +179,9 @@ def record_toss(state, event):
         raise ValueError("Toss must be sourced from an approved official cricket source.")
     if not str(event.get("outcome") or "").strip():
         raise ValueError("Toss outcome is empty.")
+    current = state.get("toss") or {}
+    if current.get("status") == "verified" and current.get("outcome") == event["outcome"] and current.get("source") == event["source_url"]:
+        return
     state["toss"] = {"status": "verified", "outcome": event["outcome"],
                      "source": event["source_url"], "observed_at": observed.isoformat()}
 
@@ -210,6 +213,9 @@ def record_official_xi(state, event):
         normalized[team] = names
     if set(teams) != set(expected):
         raise ValueError("Official XI contains unexpected or missing teams.")
+    current_xi = state.get("official_xi") or {}
+    if current_xi.get("status") == "verified" and current_xi.get("source") == event["source_url"] and current_xi.get("teams") == normalized:
+        return
     state["official_xi"] = {"status": "verified", "source": event["source_url"],
                             "observed_at": observed.isoformat(),
                             "announced_at": announced.isoformat() if announced else None,
