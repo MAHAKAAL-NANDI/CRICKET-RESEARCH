@@ -75,9 +75,9 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # Setup 2's live Monitor Room starts only after the final-XI report
-          # was actually confirmed by Telegram for this exact fixture. The
-          # separate official-XI watcher remains responsible for pre-alert XI polling.
+          # Setup 2 starts at kickoff minus one hour after the verified GOOGLE IT
+          # report has a fixture-bound Telegram receipt. Official XI polling is
+          # independent and continues every five minutes until both teams are confirmed.
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -310,8 +310,8 @@ jobs:
     if: needs.poll-dismissals.outputs.cleaned != 'true' && (needs.poll-dismissals.outputs.snapshot_changed == 'true' || needs.poll-dismissals.outputs.xi_newly_confirmed == 'true' || github.event_name == 'push')
     uses: ./.github/workflows/build-report.yml
     with:
-      # The builder edits an existing preview only after final XI readiness passes.
-      # Do not force an edit of a still-incomplete preview.
+      # Once XI or dismissal data changes, rebuild the existing Telegram report in place.
+      # The report builder independently validates the applicable preview/final-XI stage.
       live_refresh: true
       slot: ${{ inputs.slot || '1' }}
     secrets: inherit
