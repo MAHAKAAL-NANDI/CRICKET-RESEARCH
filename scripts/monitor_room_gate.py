@@ -1,7 +1,7 @@
 """Fail-closed scheduled activation gate for the live Monitor Room (Setup 2)."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import re
 
 from scripts.poll_official_xi import parse_kickoff_ist
@@ -41,7 +41,7 @@ def validate_monitor_room_activation(data: dict, now=None) -> tuple[bool, str]:
     if current.tzinfo is None or current.utcoffset() is None:
         return False, "Current time must include a timezone."
     current = current.astimezone(kickoff.tzinfo)
-    watch_start = kickoff.replace() - __import__("datetime").timedelta(hours=1)
+    watch_start = kickoff - timedelta(hours=1)
     if current < watch_start:
         return False, "Monitor Room is waiting for the kickoff-minus-one-hour activation boundary."
 
