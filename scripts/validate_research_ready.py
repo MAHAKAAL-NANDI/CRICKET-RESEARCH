@@ -2,6 +2,7 @@
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
 import re
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 from pathlib import Path
 try:
@@ -138,12 +139,18 @@ def validate_player_role(player):
     source_name = str(player.get("role_source_name") or "").strip()
     verified_at = str(player.get("role_verified_at") or "").strip()
     parsed = urlparse(source_url)
+    timestamp_ok = False
+    try:
+        parsed_timestamp = datetime.fromisoformat(verified_at.replace("Z", "+00:00"))
+        timestamp_ok = parsed_timestamp.tzinfo is not None and parsed_timestamp <= datetime.now(timezone.utc)
+    except (TypeError, ValueError):
+        timestamp_ok = False
     verified = (
         category in ROLE_CATEGORY_ALLOWLIST
         and parsed.scheme == "https"
         and bool(parsed.hostname)
         and bool(source_name)
-        and bool(verified_at)
+        and timestamp_ok
     )
     if player.get("role_verified") is not True:
         return False, f"{player.get('name') or 'Player'} role_verified is not explicitly True."
