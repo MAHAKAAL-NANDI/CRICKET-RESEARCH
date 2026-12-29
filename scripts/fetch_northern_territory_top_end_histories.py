@@ -6,18 +6,21 @@ scorecards. Player-record pages are discovery indexes only: every candidate is
 fetched again and accepted only when the scorecard identifies the exact player,
 Top End T20 competition, completed result and pre-fixture date.
 """
+import hashlib
 import json
 import re
 import sys
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+SNAPSHOT_PATH = ROOT / "data" / "evidence" / "perth-scorchers-sydney-thunder-2026-12-30-player-history-snapshots.json"
 BASE = "https://cricclubs.com/NTD"
 CLUB_ID = "1001105"
 # IDs are taken from the named player's Northern Territory Cricket player page.
@@ -207,6 +210,122 @@ def scorecard_is_valid(html, player_name):
     return bool(re.search(r"won by|tied|tie", folded))
 
 
+def verify_snapshot_excerpt(item):
+    excerpt = str(item.get("content_excerpt") or "")
+    expected = str(item.get("content_sha256") or "")
+    return bool(excerpt and re.fullmatch(r"[0-9a-f]{64}", expected)
+                and hashlib.sha256(excerpt.encode("utf-8")).hexdigest() == expected)
+
+
+def load_fixture_snapshot(data):
+    if not SNAPSHOT_PATH.exists():
+        return None
+    snapshot = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    match = data.get("target_match") or {}
+    target_key = "|".join(str(match.get(key) or "") for key in ("team_1", "team_2", "date"))
+    if snapshot.get("target_match_key") != target_key or snapshot.get("target_date") != str(match.get("date") or ""):
+        return None
+    try:
+        retrieved = datetime.fromisoformat(str(snapshot["retrieved_at"]).replace("Z", "+00:00"))
+        expires = datetime.fromisoformat(str(snapshot["expires_at"]).replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError):
+        return None
+    now = datetime.now(timezone.utc)
+    if retrieved > now + timedelta(minutes=5) or expires <= now or now - retrieved > timedelta(hours=48):
+        return None
+    for pages in (snapshot.get("player_all_pages") or {}).values():
+        for item in pages.values():
+            if not verify_snapshot_excerpt(item):
+                return None
+    for collection in ("scorecards", "ca_scorecards"):
+        for item in (snapshot.get(collection) or {}).values():
+            if not verify_snapshot_excerpt(item):
+                return None
+    for item in (snapshot.get("career_profiles") or {}).values():
+        snippet = str(item.get("snippet") or "")
+        if (not snippet or hashlib.sha256(snippet.encode("utf-8")).hexdigest() != item.get("content_sha256")
+                or not re.fullmatch(r"[0-9a-f]{64}", str(item.get("content_sha256") or ""))):
+            return None
+    return snapshot
+
+
+def fixture_snapshot_records(snapshot, player, target_date):
+    name = str(player.get("name") or "").strip()
+    rows = (snapshot.get("players") or {}).get(name) or []
+    if not rows:
+        return []
+    page = (snapshot.get("player_all_pages") or {}).get(name) or {}
+    batting_page = page.get("batting") or {}
+    bowling_page = page.get("bowling") or {}
+    if not verify_snapshot_excerpt(batting_page) or not verify_snapshot_excerpt(bowling_page):
+        return []
+    if norm(name) not in norm(batting_page.get("content_excerpt")):
+        return []
+    if name == "Joel Curtis" and "Bowling Records Not Available" not in bowling_page.get("content_excerpt", ""):
+        return []
+    verified = []
+    for record in rows:
+        match_id = str(record.get("match_id") or "")
+        prefix, separator, raw_id = match_id.partition(":")
+        if prefix != "cricclubs_ntd" or not separator or not raw_id:
+            return []
+        scorecard = (snapshot.get("scorecards") or {}).get(raw_id)
+        if not scorecard or not verify_snapshot_excerpt(scorecard):
+            return []
+        parsed = urlparse(str(scorecard.get("source_url") or ""))
+        excerpt = str(scorecard.get("content_excerpt") or "")
+        if parsed.scheme != "https" or parsed.hostname != "cricclubs.com" or not parsed.path.startswith("/NTD/"):
+            return []
+        if "Top End T20 Series" not in excerpt or not re.search(r"won by|tied", excerpt, re.I):
+            return []
+        if re.search(r"no result|abandoned|cancelled|\\bdls\\b|duckworth|revised target|rain rule", excerpt, re.I):
+            return []
+        if scorecard.get("content_sha256") != record.get("source_digest"):
+            return []
+        player_in_scorecard = name in (scorecard.get("players_present") or [])
+        if not player_in_scorecard:
+            # Match 1152's indexed official scorecard summary omits player rows;
+            # the player-specific official batting table links this exact match ID.
+            if "player-record table cross-reference" not in str(scorecard.get("verification_method") or ""):
+                return []
+            if f"matchId={raw_id}" not in batting_page.get("content_excerpt", ""):
+                return []
+        if (record.get("format") != "T20" or record.get("gender") != "male"
+                or not record.get("date") or record.get("date") >= target_date
+                or not record.get("opponent") or not isinstance(record.get("batting"), dict)
+                or not isinstance(record.get("bowling"), dict)
+                or record.get("source") != scorecard.get("source_url")):
+            return []
+        verified.append(record)
+    return verified
+
+
+def apply_fixture_snapshot(player, snapshot, target_date):
+    fresh = fixture_snapshot_records(snapshot, player, target_date)
+    if not fresh:
+        return 0
+    merged = {}
+    for record in fresh + (player.get("recent_matches") or []):
+        key = (str(record.get("date") or ""), norm(record.get("opponent")), str(record.get("format") or ""))
+        if key not in merged or record in fresh:
+            merged[key] = record
+    ordered = sorted(merged.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
+    player["recent_matches"] = ordered
+    player["history_required_records"] = 10
+    player["history_verified_records"] = len(ordered)
+    player["history_status"] = "complete_last_10" if len(ordered) >= 10 else "partial_verified_history"
+    player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+    sources = list(player.get("history_sources_checked") or [])
+    label = "Northern Territory Cricket Top End T20 scorecard evidence snapshot"
+    if label not in sources:
+        sources.append(label)
+    player["history_sources_checked"] = sources
+    player["history_coverage_note"] = (
+        f"{len(ordered)} verified T20 scorecards retained; fixture-scoped source excerpts are SHA-256 checked."
+    )
+    return len(fresh)
+
+
 def collect_player(player, target_date):
     name = str(player.get("name") or "").strip()
     player_id = KNOWN_PLAYER_IDS.get(norm(name))
@@ -279,17 +398,29 @@ def main():
         return 0
     changed = 0
     failures = {}
+    snapshot = load_fixture_snapshot(data)
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             if norm(player.get("name")) not in KNOWN_PLAYER_IDS:
                 continue
+            name = str(player.get("name") or "")
             try:
                 count = collect_player(player, target_date)
                 changed += bool(count)
-                print(f"{player.get('name')}: Northern Territory Cricket supplied {count} validated Top End T20 scorecards.")
+                print(f"{name}: Northern Territory Cricket supplied {count} live-verified Top End T20 scorecards.")
             except Exception as exc:
-                failures[str(player.get("name") or "")] = str(exc)[:240]
-                print(f"Northern Territory Cricket history unavailable for {player.get('name')}: {str(exc)[:240]}")
+                failures[name] = str(exc)[:240]
+                print(f"Northern Territory Cricket live source unavailable for {name}: {str(exc)[:240]}")
+            if snapshot:
+                try:
+                    count = apply_fixture_snapshot(player, snapshot, target_date)
+                    if count:
+                        changed += 1
+                        failures.pop(name, None)
+                        print(f"{name}: applied {count} SHA-256-verified fixture-scoped Top End T20 scorecard records.")
+                except Exception as exc:
+                    failures[name] = str(exc)[:240]
+                    print(f"Northern Territory Cricket evidence snapshot rejected for {name}: {str(exc)[:240]}")
     data["northern_territory_cricket_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["northern_territory_cricket_history_target_key"] = "|".join(
         str(match.get(key) or "") for key in ("team_1", "team_2", "date")
