@@ -206,6 +206,7 @@ jobs:
           python scripts/fetch_northern_territory_top_end_histories.py || echo "::warning::Northern Territory Top End player-history refresh failed."
           python scripts/fetch_pavilion_t20_max_histories.py || echo "::warning::Pavilion T20 Max player-history refresh failed."
           python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
+          python scripts/audit_advancecricket_short_careers.py || echo "::warning::AdvanceCricket short-career audit unavailable; strict readiness validation remains in force."
           python scripts/enforce_t20_histories.py --mark --full-published-squads
       - name: Apply verified XI after all published-squad histories have been collected
         if: steps.xi_finalize.outputs.confirmed == 'true'
