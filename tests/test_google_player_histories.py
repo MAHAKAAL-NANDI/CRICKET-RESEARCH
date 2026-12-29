@@ -243,6 +243,23 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
             "2026-12-30", "male", "159243", player_id="18415",
         ))
 
+    def test_scorecard_parser_rejects_dls_no_result_and_missing_result(self):
+        dls = self.scorecard()
+        dls["status"] = "Northamptonshire won by 14 runs (DLS method)"
+        self.assertIsNone(cricbuzz_scorecard_record(
+            dls, "Calvin Harrison", "2026-12-30", "male", "159243", player_id="18415",
+        ))
+        no_result = self.scorecard()
+        no_result["status"] = "No Result"
+        self.assertIsNone(cricbuzz_scorecard_record(
+            no_result, "Calvin Harrison", "2026-12-30", "male", "159243", player_id="18415",
+        ))
+        missing_result = self.scorecard()
+        missing_result.pop("status")
+        self.assertIsNone(cricbuzz_scorecard_record(
+            missing_result, "Calvin Harrison", "2026-12-30", "male", "159243", player_id="18415",
+        ))
+
     def test_verified_history_count_excludes_wrong_format_gender_and_future_rows(self):
         rows = [
             {"date": "2026-07-18", "format": "Men's T20", "gender": "Men",
