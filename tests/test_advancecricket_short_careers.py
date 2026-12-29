@@ -97,7 +97,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         import hashlib
 
         name = "Will Malajczuk"
-        profile_snippet = "Will Malajczuk profile. In BBL, Will Malajczuk has played 2 matches."
+        profile_snippet = """Will Malajczuk profile.\n| Format | Mat | Inns | Runs |\n| T20s | 2 | 2 | 18 |\n| Tournament | Mat | Runs |\n| BBL | 2 | 18 |"""
         profile_url = "https://advancecricket.com/player/will-malajczuk/23592928"
         snapshot = {
             "retrieved_at": "2026-12-29T00:00:00+00:00",
