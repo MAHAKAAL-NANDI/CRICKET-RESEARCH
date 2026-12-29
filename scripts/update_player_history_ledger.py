@@ -114,7 +114,7 @@ def refresh_player_history_ledger(data, checked_at=None):
         "target_match_key": key,
         "published_squad_player_count": squad_total,
         "status_counts": counts,
-        "complete": counts["INCOMPLETE"] == 0 and counts["RETRY_REQUIRED"] == 0 and counts["IDENTITY_UNVERIFIED"] == 0,
+        "complete": squad_total > 0 and counts["INCOMPLETE"] == 0 and counts["RETRY_REQUIRED"] == 0 and counts["IDENTITY_UNVERIFIED"] == 0,
         "checked_at": checked_at,
     }
     return data
