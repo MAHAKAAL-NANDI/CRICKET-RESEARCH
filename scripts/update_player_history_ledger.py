@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Persist an auditable recovery state for every published-squad player history."""
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+DATA = Path("data/research.json")
+
+
+def fixture_key(data):
+    match = data.get("target_match") or {}
+    return "|".join(str(match.get(key) or "") for key in ("team_1", "team_2", "date"))
+
+
+def _record_is_verified(record):
+    if not isinstance(record, dict) or not str(record.get("match_id") or "").strip():
+        return False
+    sources = list(record.get("sources") or []) + [record.get("source")]
+    if not any(isinstance(source, str) and source.startswith("https://") for source in sources):
+        return False
+    if not str(record.get("date") or "").strip() or not str(record.get("opponent") or "").strip():
+        return False
+    return isinstance(record.get("batting"), dict) and bool(record.get("batting")) and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
+
+
+def _player_failures(data, player):
+    name = str(player.get("name") or "")
+    failures = {}
+    for field, provider in (
+        ("google_player_history_failures", "Google discovery"),
+        ("espncricinfo_direct_failures", "ESPNcricinfo"),
+    ):
+        value = data.get(field) or {}
+        if isinstance(value, dict) and value.get(name):
+            failures[provider] = str(value[name])
+    recovery = player.get("opencricket_history_recovery") or {}
+    if recovery.get("last_error"):
+        failures["OpenCricket"] = str(recovery["last_error"])
+    for field, provider in (
+        ("cricbuzz_player_history_failures", "Cricbuzz"),
+        ("cricket_australia_player_history_failures", "Cricket Australia"),
+    ):
+        value = data.get(field) or {}
+        if isinstance(value, dict) and value.get(name):
+            failures[provider] = str(value[name])
+    return failures
+
+
+def _classify(status, failures):
+    if status == "COMPLETE" or status == "AUDITED_SHORT_CAREER":
+        return status
+    messages = " ".join(failures.values()).casefold()
+    if any(term in messages for term in ("ambiguous", "exact-name", "identity", "profile link not found", "no unique")):
+        return "IDENTITY_UNVERIFIED"
+    if any(term in messages for term in ("http 403", "http 429", "http 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
+        return "RETRY_REQUIRED"
+    return "INCOMPLETE"
+
+
+def refresh_player_history_ledger(data, checked_at=None):
+    """Update status without ever promoting an unverified/partial history."""
+    try:
+        from scripts.validate_research_ready import validate_player_history_coverage
+    except ImportError:
+        from validate_research_ready import validate_player_history_coverage
+
+    checked_at = checked_at or datetime.now(timezone.utc).isoformat()
+    key = fixture_key(data)
+    squad_total = 0
+    counts = {name: 0 for name in ("COMPLETE", "AUDITED_SHORT_CAREER", "INCOMPLETE", "RETRY_REQUIRED", "IDENTITY_UNVERIFIED")}
+    for team in data.get("teams") or []:
+        for player in team.get("players") or []:
+            if not isinstance(player, dict) or not str(player.get("name") or "").strip():
+                continue
+            squad_total += 1
+            records = player.get("recent_matches") or []
+            verified = [row for row in records if _record_is_verified(row)]
+            coverage_ok, _ = validate_player_history_coverage(player)
+            prior = player.get("history_recovery") or {}
+            failures = _player_failures(data, player)
+            if coverage_ok and player.get("history_status") == "complete_last_10" and len(verified) == 10:
+                state = "COMPLETE"
+            elif coverage_ok and player.get("history_status") in {"complete_career_under_10", "no_prior_appearances_confirmed"}:
+                state = "AUDITED_SHORT_CAREER"
+            else:
+                state = _classify("", failures)
+            if state == "COMPLETE":
+                next_action = "none"
+            elif state == "AUDITED_SHORT_CAREER":
+                next_action = "retain_audited_career_evidence"
+            elif state == "RETRY_REQUIRED":
+                next_action = "retry_failed_provider_or_use_another_source"
+            elif state == "IDENTITY_UNVERIFIED":
+                next_action = "resolve_exact_player_identity_before_importing_records"
+            else:
+                next_action = "discover_and_verify_additional_scorecards"
+            sources = list(dict.fromkeys(
+                [str(value).strip() for value in (player.get("history_sources_checked") or []) if str(value).strip()]
+                + [str(row.get("source_name") or "").strip() for row in verified if str(row.get("source_name") or "").strip()]
+            ))
+            player["history_recovery"] = {
+                "target_match_key": key,
+                "status": state,
+                "verified_records": len(verified),
+                "required_records": 10,
+                "sources_checked": sources,
+                "provider_failures": failures,
+                "attempt_count": int(prior.get("attempt_count") or 0) + 1,
+                "last_checked_at": checked_at,
+                "next_action": next_action,
+            }
+            counts[state] += 1
+    data["player_history_ledger"] = {
+        "target_match_key": key,
+        "published_squad_player_count": squad_total,
+        "status_counts": counts,
+        "complete": counts["INCOMPLETE"] == 0 and counts["RETRY_REQUIRED"] == 0 and counts["IDENTITY_UNVERIFIED"] == 0,
+        "checked_at": checked_at,
+    }
+    return data
+
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    refresh_player_history_ledger(data)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    ledger = data["player_history_ledger"]
+    print("Player-history recovery ledger: " + json.dumps(ledger["status_counts"], sort_keys=True))
+    if not ledger["complete"]:
+        print("Player-history ledger remains incomplete; report readiness gates stay blocked.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
