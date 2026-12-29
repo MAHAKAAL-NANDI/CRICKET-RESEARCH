@@ -13,57 +13,52 @@
     "sources": [
       "https://www.cricbuzz.com/cricket-match-facts/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
       "https://www.cricbuzz.com/live-cricket-scores/167550",
-      "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
-      "https://web.cricket-australia.pulselive.com/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-match-17"
+      "https://web.cricket-australia.pulselive.com/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-match-17",
+      "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "https://www.cricket.com.au/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-kfc-bbl-16"
     ],
     "venue_id": "",
     "venue_slug": "perth-stadium-perth",
-    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+    "cricket_australia_match_id": "40735",
+    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-kfc-bbl-16"
   },
-  "squad_source": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
+  "squad_source": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
   "squad_sources": {
-    "Perth Scorchers": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27",
-    "Sydney Thunder": "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
+    "Perth Scorchers": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "Sydney Thunder": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
   },
   "squads": {
     "Perth Scorchers": [
+      "Ashton Turner",
       "Ashton Agar",
       "Mahli Beardman",
       "Cooper Connolly",
-      "Brody Couch",
       "Zak Crawley",
       "Joel Curtis",
-      "Aaron Hardie",
-      "Calvin Harrison",
-      "Mitchell Marsh",
-      "Will Malajczuk",
-      "Lance Morris",
-      "Joel Paris",
-      "Jhye Richardson",
-      "Ashton Turner",
       "Aneurin Donald",
       "Albert Esterhuysen",
-      "Corey Wasley"
+      "Aaron Hardie",
+      "Calvin Harrison",
+      "Will Malajczuk",
+      "Mitch Marsh",
+      "Lance Morris",
+      "Jhye Richardson"
     ],
     "Sydney Thunder": [
-      "Cameron Bancroft",
-      "Lockie Ferguson",
-      "Matthew Gilkes",
-      "Chris Green",
-      "Sam Konstas",
       "David Warner",
-      "Trent Boult",
-      "Daniel Sams",
-      "Aidan O'Connor",
-      "Harry Hoekstra",
-      "Hugo Burdon",
-      "Ryan Hadley",
-      "William Salzmann",
-      "Tom Andrews",
-      "Sam Billings",
       "Wes Agar",
-      "Nic Maddinson",
-      "James Bazley",
+      "Tom Andrews",
+      "Cameron Bancroft",
+      "Sam Billings",
+      "William Bosisto",
+      "Trent Boult",
+      "Hugo Burdon",
+      "Lockie Ferguson",
+      "Matt Gilkes",
+      "Chris Green",
+      "Aidan O'Connor",
+      "Daniel Sams",
       "Tanveer Sangha"
     ]
   },
@@ -82,5 +77,8 @@
       "Perth Scorchers": [],
       "Sydney Thunder": []
     }
-  }
+  },
+  "squad_fallback_sources": [
+    "https://www.cricbuzz.com/cricket-match-squads/167550/prs-vs-syt-17th-match-big-bash-league-2026-27"
+  ]
 }
