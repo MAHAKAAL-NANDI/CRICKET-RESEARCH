@@ -75,10 +75,10 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
                      "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105", 7, 1),
                     ("2025-08-19", "Adelaide Strikers", "cricclubs_ntd:1112",
                      "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105", 11, 0),
-                    ("2025-08-17", "Bangladesh A", "cricclubs_ntd:1089",
+                    ("2025-08-17", "Bangladesh", "cricclubs_ntd:1104",
+                     "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105", 0, 1),
+                    ("2025-08-15", "Kingsmen", "cricclubs_ntd:1089",
                      "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105", 0, 1),
-                    ("2025-08-15", "Chicago Kingsmen", "cricclubs_ntd:1071",
-                     "https://cricclubs.com/NTD/viewScorecard.do?matchId=1071&clubId=1001105", 4, 0),
                 ]
             ],
         }
