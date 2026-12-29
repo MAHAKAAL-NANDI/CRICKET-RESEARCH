@@ -303,9 +303,19 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
     digest = hashlib.sha256(excerpt.encode("utf-8")).hexdigest()
     if digest != str(snapshot.get("source_sha256") or "").casefold():
         raise SystemExit("Squad refresh: official snapshot content digest does not validate.") from live_error
-    excerpt_key = norm(" ".join((expected[0], expected[1], date, str(target.get("venue") or ""))))
-    if not all(token in norm(excerpt) for token in (norm(expected[0]), norm(expected[1]), date.replace("-", ""), norm(str(target.get("venue") or "").split(",")[0]))):
-        raise SystemExit("Squad refresh: official snapshot excerpt does not identify the exact fixture and venue.") from live_error
+    try:
+        target_date = datetime.strptime(date, "%Y-%m-%d")
+    except ValueError as exc:
+        raise SystemExit("Squad refresh: fixture date is invalid for snapshot verification.") from exc
+    excerpt_norm = norm(excerpt)
+    venue_tokens = [norm(token) for token in re.findall(r"[A-Za-z0-9]+", str(target.get("venue") or ""))
+                    if len(token) > 3]
+    if (norm(expected[0]) not in excerpt_norm or norm(expected[1]) not in excerpt_norm
+            or str(target_date.day) not in excerpt_norm
+            or norm(target_date.strftime("%B")) not in excerpt_norm
+            or str(target_date.year) not in excerpt_norm
+            or sum(token in excerpt_norm for token in venue_tokens) < min(2, len(venue_tokens))):
+        raise SystemExit("Squad refresh: official snapshot excerpt does not identify the exact fixture date, teams and venue.") from live_error
     for team, names in normalized.items():
         if any(norm(name) not in norm(excerpt) for name in names):
             raise SystemExit("Squad refresh: official snapshot excerpt is missing a configured player from " + team + ".") from live_error
