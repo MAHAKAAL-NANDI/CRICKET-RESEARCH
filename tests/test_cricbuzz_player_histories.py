@@ -10,6 +10,11 @@ from fetch_espn_player_histories import rows_from_html, to_record
 
 
 class CricbuzzPlayerHistoryTests(unittest.TestCase):
+    def test_verified_profiles_include_unresolved_fixture_players(self):
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["mattgilkes"], ("14495", "matthew-gilkes"))
+
+
     def test_batting_parser_keeps_pre_fixture_cross_format_records(self):
         html = """
         <table><thead><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr></thead>
