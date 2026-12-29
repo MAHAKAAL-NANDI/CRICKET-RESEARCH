@@ -120,6 +120,49 @@ def refresh_player_history_ledger(data, checked_at=None):
     return data
 
 
+def validate_player_history_ledger(data):
+    """Require a complete, fixture-bound recovery ledger for every current squad player."""
+    match = data.get("target_match") or {}
+    expected_key = "|".join(str(match.get(key) or "") for key in ("team_1", "team_2", "date"))
+    ledger = data.get("player_history_ledger") or {}
+    players = [
+        player
+        for team in (data.get("teams") or [])
+        for player in (team.get("players") or [])
+        if isinstance(player, dict) and str(player.get("name") or "").strip()
+    ]
+    if len(data.get("teams") or []) != 2 or not players:
+        return False, "player-history ledger cannot validate an empty or incomplete squad."
+    if ledger.get("target_match_key") != expected_key:
+        return False, "player-history ledger belongs to a different fixture or is missing."
+    if ledger.get("published_squad_player_count") != len(players):
+        return False, "player-history ledger player count does not match the current report squad."
+    counts = ledger.get("status_counts") or {}
+    if sum(int(value or 0) for value in counts.values()) != len(players):
+        return False, "player-history ledger status totals do not reconcile with the current report squad."
+    if ledger.get("complete") is not True:
+        return False, "player-history ledger is incomplete; at least one squad member needs recovery."
+    for player in players:
+        recovery = player.get("history_recovery") or {}
+        state = recovery.get("status")
+        records = player.get("recent_matches") or []
+        if recovery.get("target_match_key") != expected_key:
+            return False, str(player["name"]) + " has a missing or stale player-history recovery record."
+        if recovery.get("required_records") != 10 or recovery.get("verified_records") != len(records):
+            return False, str(player["name"]) + " recovery counts do not reconcile with retained history."
+        if state == "COMPLETE":
+            if len(records) != 10 or player.get("history_status") != "complete_last_10":
+                return False, str(player["name"]) + " is incorrectly marked complete in the recovery ledger."
+        elif state == "AUDITED_SHORT_CAREER":
+            if len(records) >= 10 or player.get("history_status") not in {
+                "complete_career_under_10", "no_prior_appearances_confirmed"
+            }:
+                return False, str(player["name"]) + " has an invalid audited-short-career ledger state."
+        else:
+            return False, str(player["name"]) + " is not complete in the player-history recovery ledger."
+    return True, ""
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     refresh_player_history_ledger(data)
