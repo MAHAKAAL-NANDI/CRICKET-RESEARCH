@@ -44,7 +44,7 @@ KNOWN_PROFILE_LINKS = {
     "calvinharrison": ("18415", "calvin-harrison"),
     "joelcurtis": ("52502", "joel-curtis"),
     "albertesterhuysen": ("1462973", "albert-esterhuysen"),
-    "willmalajczuk": ("1462907", "will-malajczuk-c"),
+    "willmalajczuk": ("1462907", "will-malajczuk"),
     "hugoburdon": ("54210", "hugo-burdon"),
     "aidanoconnor": ("54836", "aidan-oconnor"),
 }
@@ -255,13 +255,35 @@ def parse_rows(html, kind, before_date):
     return list(unique.values())
 
 
-def make_profile_records(player_id, slug, player_name, before_date, match_rows, target_gender="male"):
-    batting_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/batting"
-    bowling_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/bowling"
-    batting_html = fetch(batting_url)
-    bowling_html = fetch(bowling_url)
-    batting_rows = parse_rows(batting_html, "batting", before_date)
-    bowling_rows = parse_rows(bowling_html, "bowling", before_date)
+def fetch_profile_history_page(player_id, slug, kind, before_date, fetcher=None):
+    """Fetch a usable all-matches table, falling back from mobile to www Cricbuzz.
+
+    Cricbuzz intermittently blocks or serves an empty shell on one hostname.
+    A successful HTTP response is not sufficient: the page must contain parsed
+    rows for the requested activity before it is accepted.
+    """
+    request = fetcher or fetch
+    failures = []
+    for host in ("https://m.cricbuzz.com", "https://www.cricbuzz.com"):
+        url = f"{host}/profiles/{player_id}/{slug}/all-matches/{kind}"
+        try:
+            html = request(url)
+            rows = parse_rows(html, kind, before_date)
+            if rows:
+                return url, html, rows
+            failures.append(host + ": no parseable " + kind + " rows")
+        except Exception as exc:
+            failures.append(host + ": " + str(exc))
+    raise RuntimeError("Cricbuzz " + kind + " history unavailable on mobile and www hosts: " + " | ".join(failures))
+
+
+def make_profile_records(player_id, slug, player_name, before_date, match_rows, target_gender="male", fetcher=None):
+    batting_url, batting_html, batting_rows = fetch_profile_history_page(
+        player_id, slug, "batting", before_date, fetcher=fetcher
+    )
+    bowling_url, bowling_html, bowling_rows = fetch_profile_history_page(
+        player_id, slug, "bowling", before_date, fetcher=fetcher
+    )
     combined = {}
     for row in batting_rows:
         key = (row["date"], row["opponent"], row["format"], row["venue"])
