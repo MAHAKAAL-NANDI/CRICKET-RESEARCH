@@ -28,6 +28,22 @@ def valid_https(url):
     return parsed.scheme == "https" and bool(parsed.netloc)
 
 
+def normalize_fixture_format(value):
+    """Normalize explicit men's/women's fixture labels before format validation."""
+    raw = str(value or "").strip().upper().replace("’", "'")
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
+    compact = re.sub(r"[^A-Z0-9]", "", raw)
+    if compact.startswith("T20I"):
+        return "T20I"
+    if compact.startswith("IT20"):
+        return "IT20"
+    if compact.startswith("T20"):
+        return "T20"
+    return raw
+
+
+
+
 def require_records(records, count, label, fields):
     if not isinstance(records, list) or len(records) < count:
         raise SystemExit(f"Squad preview blocked: {label} has {len(records) if isinstance(records, list) else 0}/{count} records.")
@@ -51,6 +67,7 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
 
 
 def validate_player_history(player, target_date, target_format, target_gender, allow_pending_xi=False):
+    target_format = normalize_fixture_format(target_format)
     name = str(player.get("name") or "Unknown player")
     try:
         required = int(player.get("history_required_records", 10))
