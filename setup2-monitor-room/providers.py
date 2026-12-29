@@ -74,7 +74,10 @@ def poll_official_sources(state):
             visible = VisibleText(); visible.feed(page)
             text = " ".join(visible.parts)
             teams = (match["team_1"], match["team_2"])
-            if all(visible_name_match(text, team) for team in teams):
+            date = datetime.strptime(str(match["date"]), "%Y-%m-%d")
+            date_forms = (date.strftime("%-d %B %Y"), date.strftime("%d %B %Y").lstrip("0"))
+            date_ok = any(form.casefold() in text.casefold() for form in date_forms)
+            if date_ok and all(visible_name_match(text, team) for team in teams):
                 toss = re.search(
                     r"([A-Za-z0-9 .&'()-]+?)\s+won\s+the\s+toss\s+and\s+elected\s+to\s+(bat|field)",
                     text, re.I,
@@ -83,7 +86,8 @@ def poll_official_sources(state):
                     winner = norm(toss.group(1))
                     if any(winner == norm(team) for team in teams):
                         events.append({"kind":"toss","match_key":state["match_key"],
-                            "source_url":final_url,"observed_at":datetime.now(timezone.utc).isoformat(),
+                            "source_url":final_url,"source_type":"official",
+                            "observed_at":datetime.now(timezone.utc).isoformat(),
                             "outcome":toss.group(0).strip()})
             xi = extract_rendered_board_xi(page, teams)
             if xi:
