@@ -156,7 +156,7 @@ def ingest_report(path):
             xi = dict(report["official_playing_xi"])
             event = {
                 "match_key": key, "source_url": xi.get("source"),
-                "source_type": "official" if xi.get("announced_at") else "official_live_scorecard",
+                "source_type": "official" if xi.get("announced_at") else xi.get("source_type"),
                 "observed_at": xi.get("observed_at") or xi.get("verified_at") or xi.get("announced_at"),
                 "announced_at": xi.get("announced_at"), "verification_method": xi.get("verification_method"),
                 "teams": xi.get("teams"),
@@ -232,7 +232,7 @@ def official_source_url(value):
     host = (urlparse(str(value or "")).hostname or "").casefold().rstrip(".")
     allowed = ("icc-cricket.com","bcci.tv","scores-bcci.epicon.in","bccitv-widget.epicon.in",
         "ecb.co.uk","pcb.com.pk","cricket.co.za","nzc.nz","windiescricket.com",
-        "tigercricket.com.bd","srilankacricket.lk","cricket.af","cricketireland.ie",
+        "tigercricket.com.bd","bcb.bd","srilankacricket.lk","cricket.af","cricketireland.ie",
         "afghanistancricket.net","zimcricket.org","kncb.nl","hkcricket.org",
         "cricketnepal.org.np","cricketmalaysia.com","cricketnamibia.com",
         "cricketscotland.com","emiratescricket.com","usacricket.org","ugandacricket.com",
