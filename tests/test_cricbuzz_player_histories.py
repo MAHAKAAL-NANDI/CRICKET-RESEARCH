@@ -150,6 +150,17 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record_key(a), record_key(b))
 
 
+    def test_empty_all_matches_pages_are_not_treated_as_success(self):
+        original = cricbuzz.fetch
+        try:
+            cricbuzz.fetch = lambda _url: "<html>No batting data available</html>"
+            with self.assertRaisesRegex(RuntimeError, "no usable scorecard rows"):
+                cricbuzz.make_profile_records(
+                    "18415", "calvin-harrison", "Calvin Harrison", "2026-12-30", []
+                )
+        finally:
+            cricbuzz.fetch = original
+
     def test_profile_records_preserve_womens_target_gender(self):
         html = """
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
