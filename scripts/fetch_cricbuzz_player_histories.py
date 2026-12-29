@@ -273,6 +273,8 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows, 
             "competition": row["competition"], "venue": row["venue"], "format": row["format"],
         })
         combined[key]["bowling"] = row["bowling"]
+    if not batting_rows and not bowling_rows:
+        raise RuntimeError("Cricbuzz all-matches profile endpoints returned no usable scorecard rows.")
     records = []
     for key, row in combined.items():
         row.setdefault("batting", {"status": "did_not_bat"})
@@ -371,6 +373,7 @@ def main():
     xi = data.get("official_playing_xi") or {}
     xi_teams = xi.get("teams") or {}
     changed = 0
+    failures = 0
     missing_profiles = []
     for team in data.get("teams") or []:
         team_name = str(team.get("name") or "")
@@ -384,6 +387,13 @@ def main():
                 continue
             player["name"] = canonical_name
             existing = player.get("recent_matches") or []
+            coverage = player.get("history_career_coverage") or {}
+            if (player.get("history_status") == "complete_career_under_10"
+                    and coverage.get("coverage_complete") is True):
+                continue
+            if (player.get("history_status") == "no_prior_appearances_confirmed"
+                    and player.get("history_no_appearances_evidence")):
+                continue
             if len(existing) >= 10:
                 continue
             profile = profiles.get(profile_norm(name))
@@ -394,6 +404,7 @@ def main():
             try:
                 fresh = make_profile_records(player_id, slug, name, before_date, [], target_gender)
             except Exception as exc:
+                failures += 1
                 print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
                 continue
             ordered = merge_t20_records(fresh, existing)
@@ -408,6 +419,8 @@ def main():
                 "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
             )
             player["history_required_records"] = 10
+            if len(ordered) < 10:
+                failures += 1
             player["history_coverage_note"] = (
                 f"{len(ordered)} verified T20-family scorecards found; no records were padded."
                 if len(ordered) < 10 else "Latest ten verified T20-family scorecards."
@@ -415,11 +428,12 @@ def main():
             changed += 1
             print(f"{name}: {len(ordered)} Cricbuzz/combined T20 records.")
     if missing_profiles:
+        failures += len(set(missing_profiles))
         print("Cricbuzz profile link not found for: " + ", ".join(sorted(set(missing_profiles))))
     if changed:
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Cricbuzz player-history supplement updated {changed} player records.")
-    return 0
+    print(f"Cricbuzz player-history supplement updated {changed} player records; unresolved players: {failures}.")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
