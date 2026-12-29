@@ -44,6 +44,13 @@ OPTIONAL_FALLBACK_COLLECTORS = (
     ("optional player-history fallback / ESPN Statsguru", "fetch_espncricinfo_statsguru_direct.py", 480),
 )
 
+# This is an evidence audit, not a new history source. It runs after all primary
+# collectors and before Google gap filling; any later-discovered record causes
+# the short-career reconciliation gate to fail safely.
+SHORT_CAREER_AUDITS = (
+    ("short-career audit / AdvanceCricket", "audit_advancecricket_short_careers.py", 180),
+)
+
 
 def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_prefix=""):
     for label, script, cap in group:
@@ -100,13 +107,17 @@ def run_collectors():
         label_prefix="GOOGLE GAP-FILL: ",
     )
     _run_group(
+        SHORT_CAREER_AUDITS, deadline=deadline, failures=failures,
+        label_prefix="POST-COLLECTION AUDIT: ",
+    )
+    _run_group(
         OPTIONAL_FALLBACK_COLLECTORS, deadline=deadline, failures=failures,
         label_prefix="OPTIONAL FALLBACK (AFTER GOOGLE): ",
     )
 
     print()
     print("=== INDEPENDENT SECTION COLLECTOR SUMMARY ===")
-    planned = len(PRIMARY_COLLECTORS) + len(GOOGLE_GAP_FILL) + len(OPTIONAL_FALLBACK_COLLECTORS)
+    planned = len(PRIMARY_COLLECTORS) + len(GOOGLE_GAP_FILL) + len(OPTIONAL_FALLBACK_COLLECTORS) + len(SHORT_CAREER_AUDITS)
     print(f"Collectors planned: {planned}; failures/skips: {len(failures)}")
     for label, script, reason in failures:
         print(f"- {label} ({script}): {reason}")
