@@ -39,6 +39,14 @@ KNOWN_PROFILE_LINKS = {
     "callumvidler": ("53776", "callum-vidler"),
     "lachlanbangs": ("23181", "lachlan-bangs"),
     "mitchellperry": ("15760", "mitchell-perry"),
+    # Exact player-profile identities verified from Cricbuzz search results for
+    # the current Perth Scorchers / Sydney Thunder published squads.
+    "calvinharrison": ("18415", "calvin-harrison"),
+    "joelcurtis": ("52502", "joel-curtis"),
+    "albertesterhuysen": ("1462973", "albert-esterhuysen"),
+    "willmalajczuk": ("1462907", "will-malajczuk-c"),
+    "hugoburdon": ("54210", "hugo-burdon"),
+    "aidanoconnor": ("54836", "aidan-oconnor"),
 }
 
 
