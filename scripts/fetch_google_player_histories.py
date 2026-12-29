@@ -127,13 +127,16 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
     except (TypeError, ValueError):
         target_year = datetime.now(timezone.utc).year
     queries = [
+        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "Big Bash League"',
+        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Blast"',
+        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Max"',
         f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20',
     ]
     if player_id:
         queries.append(
-            f'site:cricbuzz.com/player-match-performance/match/ "{name}" "{player_id}"'
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" "{player_id}" T20'
         )
-    for year in range(target_year, max(target_year - 5, 2000) - 1, -1):
+    for year in range(target_year, max(target_year - 3, 2000) - 1, -1):
         queries.append(
             f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20 {year}'
         )
@@ -153,6 +156,7 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
             raise RuntimeError("Google Cricbuzz scorecard discovery returned a challenge page.")
         parser = GoogleCricbuzzPerformanceParser()
         parser.feed(str(page or ""))
+        print(f"Google Cricbuzz search for {name!r}: {len(parser.matches)} performance links from query {query!r}.")
         for item in parser.matches:
             if player_id and item["player_id"] != str(player_id):
                 continue
@@ -416,6 +420,7 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     except Exception:
         player_id = None
     candidates = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
+    print(f"Google Cricbuzz scorecard discovery for {name}: {len(candidates)} unique match IDs.")
     fresh = []
     errors = []
     for candidate in candidates:
@@ -438,7 +443,9 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     if not fresh:
         if errors:
             raise RuntimeError("Google Cricbuzz scorecard retrieval failed: " + " | ".join(errors[:3]))
+        print(f"Google Cricbuzz scorecard discovery for {name}: 0 verified T20 scorecards from {len(candidates)} candidates.")
         return 0
+    print(f"Google Cricbuzz scorecard discovery for {name}: accepted {len(fresh)} scorecards; rejected {len(candidates) - len(fresh)} candidates.")
 
     ordered = merge_history_records(player.get("recent_matches") or [], fresh)
     player["recent_matches"] = ordered
