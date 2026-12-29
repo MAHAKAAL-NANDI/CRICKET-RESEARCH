@@ -46,6 +46,14 @@ def norm(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
 
 
+def is_t20_fixture_format(value):
+    """Accept T20 fixture labels with explicit men's/women's prefixes."""
+    normalized = str(value or "").strip().upper().replace("’", "'")
+    normalized = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", normalized)
+    compact = re.sub(r"[^A-Z0-9]", "", normalized)
+    return compact.startswith(("T20", "IT20"))
+
+
 def profile_norm(value):
     key = canonical_player_name(value)
     return {"tharindurathnayake": "tharinduratnayake"}.get(key, key)
@@ -316,7 +324,7 @@ def main():
     elif not xi_verified:
         print("Cricbuzz player-history supplement will cover all published squad members before the toss: " + xi_reason)
     match = data.get("target_match") or {}
-    if str(match.get("format") or "").upper() not in T20_FORMATS:
+    if not is_t20_fixture_format(match.get("format")):
         print("Cricbuzz player-history supplement skipped: target is not T20-family.")
         return 0
     target_gender = str(match.get("gender") or "").casefold()
