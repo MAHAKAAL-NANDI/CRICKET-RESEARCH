@@ -1,5 +1,5 @@
 name: GOOGLE IT — Full Cricket Data Validation
-# Delivery policy: unconfirmed XI is internal preview only; Telegram delivery requires complete data and both verified official XIs.
+# Delivery policy: Telegram may send only after the complete published-squad GOOGLE IT report is verified; official XIs are monitored independently by Setup 2.
 
 on:
   push:
