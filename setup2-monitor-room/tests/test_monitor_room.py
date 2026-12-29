@@ -23,7 +23,7 @@ def report():
 
 
 def event(state, teams, source_type="official"):
-    return {"match_key": state["match_key"], "source_url": "https://board.example/match",
+    return {"match_key": state["match_key"], "source_url": "https://www.icc-cricket.com/matches/123/scorecard",
             "source_type": source_type, "observed_at": "2026-12-30T09:10:00Z",
             "announced_at": "2026-12-30T09:05:00Z", "teams": teams}
 
@@ -62,6 +62,12 @@ class MonitorRoomTests(unittest.TestCase):
         self.assertTrue(mr.trim_at_start(self.state, datetime(2026,12,30,10,0,tzinfo=timezone.utc)))
         self.assertEqual(len(self.state["active_players"]["Alpha"]), 11)
 
+    def test_toss_requires_approved_official_source(self):
+        toss = {"match_key": self.key, "source_url": "https://example.com/toss",
+                "source_type": "official", "observed_at": "2026-12-30T09:10:00Z",
+                "outcome": "Alpha won the toss and elected to bat"}
+        with self.assertRaises(ValueError): mr.record_toss(self.state, toss)
+
     def test_unofficial_xi_rejected(self):
         xi = event(self.state, {"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]}, "unofficial")
         with self.assertRaises(ValueError): mr.record_official_xi(self.state, xi)
@@ -78,7 +84,7 @@ class MonitorRoomTests(unittest.TestCase):
         score["teams"]["Alpha"][0]["name"] = "Unknown"
         with self.assertRaises(ValueError): mr.apply_live_scorecard(self.state, score)
 
-    def test_cleanup_is_match_scoped_and_preserves_inbox(self):
+    def test_cleanup_is_match_scoped_and_removes_monitor_room_inbox_copy(self):
         token = mr.safe_key(self.key)
         for folder in (mr.STATE, mr.EVENTS, mr.CACHE, mr.OUTPUT):
             folder.mkdir(parents=True, exist_ok=True)
@@ -88,7 +94,7 @@ class MonitorRoomTests(unittest.TestCase):
         original = mr.INBOX / (token + ".json")
         original.write_text("source report")
         mr.cleanup_match(self.key)
-        self.assertTrue(original.exists())
+        self.assertFalse(original.exists())
         self.assertFalse((mr.STATE / (token + ".json")).exists())
 
 
