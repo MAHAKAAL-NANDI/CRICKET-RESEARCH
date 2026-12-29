@@ -392,12 +392,20 @@ def players(team,x,y,h,headcolor):
                         (record.get("sources") or ([record.get("source")] if record.get("source") else [])))
                 and (bool(record.get("batting")) or bool(record.get("bowling")))
             )
-            history_label=f"{coverage}/10 SOURCED{career_label}"
+            if str(p.get("history_status") or "") == "no_prior_appearances_confirmed":
+                history_label="NO PRIOR T20 APPEARANCES • VERIFIED BY 2 SOURCES"
+            else:
+                history_label=f"{coverage}/10 SOURCED{career_label}"
             cell(x+4,yy+rh,namew,rh,history_label,bg,10,False,"#53677d","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
                 cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,13,True)
                 for j in range(10):
-                    value=(kind(records[j]) or "—") if j<min(10,len(records)) else ("N/R" if j>=len(records) else "—")
+                    if j<min(10,len(records)):
+                        value=kind(records[j]) or "—"
+                    elif str(p.get("history_status") or "") == "no_prior_appearances_confirmed":
+                        value="NO T20"
+                    else:
+                        value="N/R" if j>=len(records) else "—"
                     cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,16,True)
             yy+=rh*2
     return yy+10
