@@ -118,8 +118,8 @@ def ingest_report(path):
         xi = dict(report["official_playing_xi"])
         event = {
             "match_key": key, "source_url": xi.get("source"),
-            "source_type": xi.get("source_type") or ("official" if xi.get("announced_at") else "official_live_scorecard"),
-            "observed_at": xi.get("observed_at") or xi.get("verified_at"),
+            "source_type": "official" if xi.get("announced_at") else "official_live_scorecard",
+            "observed_at": xi.get("observed_at") or xi.get("verified_at") or xi.get("announced_at"),
             "announced_at": xi.get("announced_at"), "verification_method": xi.get("verification_method"),
             "teams": xi.get("teams"),
         }
