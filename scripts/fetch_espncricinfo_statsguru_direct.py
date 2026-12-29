@@ -279,7 +279,7 @@ def load_player(player, before_date=None):
         key="|".join((row["date"]," ".join(str(row["opponent"] or "").casefold().split())))
         rec=merged.setdefault(key,{"date":row["date"],"opponent":row["opponent"],"venue":row.get("venue") or "",
             "format":"T20","competition":"T20 all competitions","source":row.get("source") or (batting_url if batting else bowling_url),
-            "sources":[],"match_id":"espn:"+key,"batting":{},"bowling":{}})
+            "sources":[],"batting":{},"bowling":{}})
         if row.get("venue") and not rec.get("venue"): rec["venue"]=row["venue"]
         for source in row.get("sources") or [row.get("source")]:
             if source and source not in rec["sources"]: rec["sources"].append(source)
@@ -301,7 +301,8 @@ def finalize_history_rows(records, before_date=None):
         record.setdefault("sources",[])
         if record.get("source") and record["source"] not in record["sources"]:
             record["sources"].append(record["source"])
-    verified=[r for r in ordered if r.get("match_id")
+    verified=[r for r in ordered if re.fullmatch(r"espn_scorecard:\\d+",str(r.get("match_id") or ""))
+              and "full-scorecard" in str(r.get("source") or "").casefold()
               and isinstance(r.get("batting"),dict) and r["batting"]
               and isinstance(r.get("bowling"),dict) and r["bowling"]
               and any(str(u).startswith("https://") for u in
