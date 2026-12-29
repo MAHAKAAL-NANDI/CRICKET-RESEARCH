@@ -121,6 +121,20 @@ class MonitorRoomTests(unittest.TestCase):
         self.assertTrue(report_path.exists())
         self.assertTrue(state_path.exists())
 
+    def test_reingest_squad_preview_without_xi_keeps_pending_state(self):
+        token = mr.safe_key(self.key)
+        mr.INBOX.mkdir(parents=True, exist_ok=True)
+        report_path = mr.INBOX / (token + ".json")
+        report_path.write_text(__import__("json").dumps(self.data), encoding="utf-8")
+        _, first = mr.ingest_report(report_path)
+        self.assertEqual(first["official_xi"]["status"], "pending")
+        updated_report = report()
+        updated_report["revision"] = "second"
+        report_path.write_text(__import__("json").dumps(updated_report), encoding="utf-8")
+        _, updated = mr.ingest_report(report_path)
+        self.assertEqual(updated["official_xi"]["status"], "pending")
+        self.assertEqual(len(updated["active_players"]["Alpha"]), 15)
+
     def test_same_fixture_final_handoff_updates_existing_preview_state(self):
         token = mr.safe_key(self.key)
         mr.INBOX.mkdir(parents=True, exist_ok=True)
