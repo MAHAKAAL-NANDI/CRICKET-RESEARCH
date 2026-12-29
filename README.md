@@ -104,9 +104,10 @@ It validates that ten score pairs are available and writes `output/venue_last10_
 
 ## MONITOR ROOM — Setup 2 handoff
 
-- GOOGLE IT first completes and verifies the full published-squad research and creates the internal pre-match report preview.
-- The separate Official XI Watcher starts at exactly one hour before scheduled kickoff and checks every five minutes until both official XIs are verified. It then triggers the final-XI report build.
-- The live MONITOR ROOM is activated only when the active fixture has both verified official XIs, the registered player lists contain exactly those 11 players per team, and a fixture-matched `final_xi` Telegram receipt is persisted with a confirmed message ID and report hashes.
-- Until that gate passes, live polling and match cleanup remain blocked. An internal squad preview or a receipt for another fixture cannot activate the monitor.
-- Once activated, the existing five-minute monitor schedule checks live scorecard providers, updates only confirmed dismissals, rebuilds the report when the player list changes, and performs fixture cleanup only after verified match completion.
+- GOOGLE IT completes and verifies every required report section and the full published-squad player histories. Incomplete or unverified reports are never sent.
+- As soon as the complete published-squad report passes validation, Telegram sends the report immediately. This first alert does not wait for official playing XIs.
+- Exactly one hour before scheduled kickoff, the Official XI Watcher and MONITOR ROOM become active. The watcher checks official sources every five minutes and repeats until both teams' official XIs are verified.
+- Once verified, Setup 2 replaces each published squad with exactly the confirmed 11 players per team and updates the existing Telegram report in place.
+- During the match, the five-minute live monitor removes only explicitly confirmed dismissed players from the active player list and updates the report. It continues until verified match completion.
+- After completion, the workflow removes the Telegram report and purges the completed match's data, receipts, and generated artifacts from both match slots/setups before they are reused for new fixtures. Cleanup remains fail-closed if match completion or Telegram deletion cannot be verified.
 - Monitor Room reuses the existing `.github/workflows/official-xi-watcher.yml`, `.github/workflows/monitor-schedule.yml`, and `.github/workflows/cricbuzz-dismissal-monitor.yml`; it does not create a duplicate research pipeline or source hub.
