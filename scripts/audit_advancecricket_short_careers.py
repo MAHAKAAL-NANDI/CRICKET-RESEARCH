@@ -158,9 +158,9 @@ def career_profile_snapshot(snapshot, player_name):
     if count < 1 or sum(int(value or 0) for value in counts.values()) != count:
         return None
     if "T20L" in counts:
-        parsed = re.search(r"In T20L[^.]*has played\\s+(\\d+)\\s+matches", snippet, re.I)
+        parsed = re.search(r"In T20L[^.]*has played\s+(\d+)\s+matches", snippet, re.I)
     else:
-        parsed = re.search(r"\\|\\s*T20s\\s*\\|\\s*(\\d+)\\s*\\|", snippet, re.I)
+        parsed = re.search(r"\|\s*T20s\s*\|\s*(\d+)\s*\|", snippet, re.I)
     if not parsed or int(parsed.group(1)) != count:
         return None
     url = str(item.get("source_url") or "")
@@ -194,7 +194,7 @@ def snapshot_scorecard(snapshot, player_name, record):
             return None
     elif norm(player_name) not in norm(excerpt) or player_name not in (item.get("players_present") or []):
         return None
-    if re.search(r"no result|abandoned|cancelled|\\bdls\\b|duckworth|revised target|rain rule", excerpt, re.I):
+    if re.search(r"no result|abandoned|cancelled|\bdls\b|duckworth|revised target|rain rule", excerpt, re.I):
         return None
     parsed = urlsplit(str(item.get("source_url") or ""))
     host = (parsed.hostname or "").casefold().removeprefix("www.")
@@ -331,7 +331,7 @@ def main():
             if norm(player.get("name")) not in PROFILE_URLS:
                 continue
             try:
-                changed, message = audit_player(player, target_date)
+                changed, message = audit_player(player, target_date, snapshot=snapshot)
                 audited += int(changed)
                 print(f"{player.get('name')}: {message}")
             except Exception as exc:
