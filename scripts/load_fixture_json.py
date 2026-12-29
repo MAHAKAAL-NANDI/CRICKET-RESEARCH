@@ -93,9 +93,9 @@ def main():
             roster=[str(n).strip() for n in (prior_xi.get("teams") or {}).get(name,[])] if xi_confirmed else squad_names[name]
             if xi_confirmed and (len(roster)!=11 or len({norm(n) for n in roster})!=11): raise SystemExit(f"Fixture loader: confirmed XI for {name} is not exactly 11 unique names.")
             merged=[player_record(n,prior_players.get(norm(n)),role_maps[name].get(norm(n))) for n in roster]
-            if not xi_confirmed:
-                existing={norm(p.get("name")) for p in merged}
-                merged.extend(player_record(str(p.get("name") or "").strip(),p,role_maps[name].get(norm(p.get("name")))) for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name") and norm(p.get("name")) not in existing)
+            # Keep exactly the currently configured published squad. Never append
+            # players from an older snapshot: that silently reintroduces omitted,
+            # injured or replaced players into the current fixture.
             team_records.append({"name":name,"players":merged,"squad_source":team_sources[name]})
         data["teams"]=team_records
     else:
