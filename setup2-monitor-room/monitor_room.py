@@ -155,6 +155,13 @@ def write_live_output(state):
     source = Path(state["report_path"])
     report = read_json(source)
     sections = report.setdefault("sections", {})
+    report["monitor_room"] = {
+        "toss": state.get("toss"),
+        "official_xi": state.get("official_xi"),
+        "match_status": state.get("match_status"),
+        "dismissed_players": state.get("dismissed_players"),
+        "last_checked_at": state.get("last_checked_at"),
+    }
     for team, section_name in ((state["match"]["team_1"], "team_1_players"),
                                (state["match"]["team_2"], "team_2_players")):
         section = sections.setdefault(section_name, {})
