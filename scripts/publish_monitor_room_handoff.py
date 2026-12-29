@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "setup2-monitor-room"))
 from scripts.fixture_time import parse_fixture_kickoff
 from scripts.validate_research_ready import validate_ground_stats
-from monitor_room import safe_key, validate_report, write_json
+from monitor_room import safe_key, match_key, validate_report, write_json
 
 
 def build_handoff(research, fixture, stage):
@@ -78,7 +78,7 @@ def build_handoff(research, fixture, stage):
         "team_1": expected[0], "team_2": expected[1], "date": match.get("date"),
         "scheduled_start_utc": kickoff, "venue": match.get("venue"),
         "cricbuzz_match_id": match.get("cricbuzz_match_id"),
-        "icc_match_url": match.get("icc_match_url"),
+        "icc_match_url": match.get("icc_match_url"), "bcci_match_url": match.get("bcci_match_url"),
         "official_sources": list(dict.fromkeys(official_sources)),
     }
     sections = {
@@ -101,7 +101,7 @@ def build_handoff(research, fixture, stage):
             "source": xi.get("source"),
             "source_type": xi.get("source_type") or ("official" if xi.get("announced_at") else "official_live_scorecard"),
             "announced_at": xi.get("announced_at"),
-            "observed_at": xi.get("observed_at") or xi.get("verified_at"),
+            "observed_at": xi.get("observed_at") or xi.get("verified_at") or __import__("datetime").datetime.now(timezone.utc).isoformat(),
             "verification_method": xi.get("verification_method"),
             "teams": xi.get("teams") or {},
         }
@@ -116,7 +116,7 @@ def main():
     research = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
     fixture = json.loads((ROOT / "data/fixture.json").read_text(encoding="utf-8"))
     handoff = build_handoff(research, fixture, args.stage)
-    key = "|".join(str(handoff["match"].get(k) or "") for k in ("team_1","team_2","date"))
+    key = match_key(handoff["match"])
     destination = ROOT / "setup2-monitor-room/inbox" / (safe_key(key) + ".json")
     write_json(destination, handoff)
     print(json.dumps({"status":"complete","stage":args.stage,"match_key":key,"handoff_path":str(destination)}))
