@@ -24,6 +24,29 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         self.assertEqual(parser.profiles[0]["player_id"], "12345")
         self.assertEqual(parser.profiles[0]["slug"], "sample-player")
 
+    def test_google_challenge_page_is_explicit_challenge_status(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        with self.assertRaisesRegex(RuntimeError, "search_challenge"):
+            google_profile_candidates("Sample Player", searcher=lambda _url: "<html>unusual traffic recaptcha</html>")
+
+    def test_google_consent_page_is_explicit_consent_challenge_status(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        with self.assertRaisesRegex(RuntimeError, "search_challenge_consent"):
+            google_profile_candidates("Sample Player", searcher=lambda _url: "<html>Before you continue to Google consent required</html>")
+
+    def test_google_empty_body_is_not_mistaken_for_zero_search_results(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        with self.assertRaisesRegex(RuntimeError, "search_empty_body"):
+            google_profile_candidates("Sample Player", searcher=lambda _url: "")
+
+    def test_google_http_429_is_explicitly_blocked(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        from urllib.error import HTTPError
+        def searcher(_url):
+            raise HTTPError("https://www.google.com/search", 429, "Too Many Requests", {}, None)
+        with self.assertRaisesRegex(RuntimeError, "search_blocked_429"):
+            google_profile_candidates("Sample Player", searcher=searcher)
+
     def test_profile_identity_is_checked_against_fetched_page(self):
         google_html = (
             '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">'
