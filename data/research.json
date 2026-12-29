@@ -8762,10 +8762,9 @@
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
     "report_stage": "squad_preview",
     "first_sent_at": "2026-12-29T23:41:35.081561+00:00",
-    "send_started_at": "2026-12-29T23:41:35.081561+00:00",
-    "sent_at": null,
-    "status": "send_pending",
-    "telegram_message_id": null,
+    "sent_at": "2026-12-29T23:41:40.576441+00:00",
+    "status": "telegram_confirmed",
+    "telegram_message_id": 87,
     "payload_sha256": "0a550d51a15881d730f61d7997f04b17b8bead50d4007bd4ab912dfa8dfc0f51",
     "report_data_sha256": "c874fd48ad26d8257df8f85287da4b1f1168cd198fa12a46a5851227968cfa1d",
     "workflow_run_id": "52636615103"
