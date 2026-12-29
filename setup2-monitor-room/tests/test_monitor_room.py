@@ -32,7 +32,7 @@ class MonitorRoomTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
-        mr.STATE, mr.EVENTS, mr.CACHE, mr.OUTPUT = [root / n for n in ("state", "events", "cache", "output")]
+        mr.STATE, mr.EVENTS, mr.CACHE, mr.OUTPUT, mr.INBOX = [root / n for n in ("state", "events", "cache", "output", "inbox")]
         self.data = report()
         self.key = mr.validate_report(self.data)
         self.state = {"match_key": self.key, "match": self.data["match"],
@@ -72,6 +72,8 @@ class MonitorRoomTests(unittest.TestCase):
         mr.trim_at_start(self.state, datetime(2026,12,30,10,0,tzinfo=timezone.utc))
         score = event(self.state, {"Alpha": [{"name":"A0","status":"out"}], "Beta":[{"name":"B0","status":"not_out"}]}, "approved_live_scorecard")
         self.assertEqual(mr.apply_live_scorecard(self.state, score), ["A0"])
+        self.assertNotIn("A0", self.state["active_players"]["Alpha"])
+        mr.trim_at_start(self.state, datetime(2026,12,30,10,5,tzinfo=timezone.utc))
         self.assertNotIn("A0", self.state["active_players"]["Alpha"])
         score["teams"]["Alpha"][0]["name"] = "Unknown"
         with self.assertRaises(ValueError): mr.apply_live_scorecard(self.state, score)
