@@ -88,6 +88,13 @@ class MonitorRoomGateTests(unittest.TestCase):
         self.assertFalse(ready)
         self.assertIn("exactly 11", reason)
 
+    def test_blocks_timezone_naive_or_future_receipt_timestamp(self):
+        data = self.valid_data()
+        data["image_delivery"]["sent_at"] = "2026-12-30T00:00:00"
+        ready, reason = validate_monitor_room_activation(data)
+        self.assertFalse(ready)
+        self.assertIn("timezone", reason.lower())
+
     def test_workflow_checks_activation_gate_before_live_polling_and_cleanup(self):
         workflow = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         gate = workflow.index("validate_monitor_room_activation")
