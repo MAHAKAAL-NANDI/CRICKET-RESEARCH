@@ -76,7 +76,7 @@ def poll_official_sources(state):
             teams = (match["team_1"], match["team_2"])
             if all(visible_name_match(text, team) for team in teams):
                 toss = re.search(
-                    r"([A-Za-z0-9 .&'()-]+?)\\s+won\\s+the\\s+toss\\s+and\\s+elected\\s+to\\s+(bat|field)",
+                    r"([A-Za-z0-9 .&'()-]+?)\s+won\s+the\s+toss\s+and\s+elected\s+to\s+(bat|field)",
                     text, re.I,
                 )
                 if toss:
@@ -115,13 +115,13 @@ def poll_cricbuzz(state):
     """Cricbuzz is a third-party live scorecard fallback, never an XI authority."""
     match = state["match"]
     match_id = str(match.get("cricbuzz_match_id") or "").strip()
-    if not re.fullmatch(r"\\d{4,}", match_id):
+    if not re.fullmatch(r"\d{4,}", match_id):
         return None
     from scripts.poll_cricbuzz_dismissals import (
         fetch_json as cb_fetch_json, extract_status, fixture_matches_payload,
         is_terminal_status, is_live_status, scorecard_teams, normalize_team,
     )
-    live, _ = cb_fetch_json(f"{CRICBUZZ}/comm/{match_id}"), None
+    live = cb_fetch_json(f"{CRICBUZZ}/comm/{match_id}")
     status = extract_status(live)
     if not fixture_matches_payload(match, live):
         raise RuntimeError("Cricbuzz live fixture teams do not exactly match this report.")
@@ -132,7 +132,7 @@ def poll_cricbuzz(state):
                 "observed_at":observed,"provider_status":status}
     if not is_live_status(status) or state.get("match_status") != "live":
         return None
-    scorecard, _ = cb_fetch_json(f"{CRICBUZZ}/scorecard/{match_id}"), None
+    scorecard = cb_fetch_json(f"{CRICBUZZ}/scorecard/{match_id}")
     extracted = scorecard_teams(scorecard)
     xi = state["official_xi"]["teams"]
     by_team = {normalize_team(t["name"]): t.get("players", []) for t in extracted}
