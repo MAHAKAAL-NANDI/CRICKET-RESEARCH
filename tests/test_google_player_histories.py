@@ -7,6 +7,7 @@ from scripts.fetch_google_player_histories import (
     collect_player_history, GoogleCricbuzzPerformanceParser,
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
+    merge_known_scorecard_candidates,
 )
 
 
@@ -174,6 +175,23 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         parser.feed(html)
         self.assertEqual({(x["match_id"], x["player_id"]) for x in parser.matches},
                          {("159243", "18415"), ("159244", "18415"), ("159245", None), ("159246", None)})
+
+    def test_verified_calvin_fallback_ids_are_used_when_google_returns_no_candidates(self):
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [])
+        self.assertEqual(len(candidates), 9)
+        self.assertEqual(
+            [row["match_id"] for row in candidates],
+            ["176470", "176481", "176485", "159210", "159357", "159038", "159133", "159199", "159243"],
+        )
+        self.assertTrue(all(row["player_id"] == "18415" for row in candidates))
+
+    def test_google_candidates_are_appended_without_duplicate_match_ids(self):
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [
+            {"match_id": "159243", "player_id": "18415"},
+            {"match_id": "159999", "player_id": "18415"},
+        ])
+        self.assertEqual(len(candidates), 10)
+        self.assertEqual(candidates[-1]["match_id"], "159999")
 
     def test_google_search_returns_deduplicated_match_candidates(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
