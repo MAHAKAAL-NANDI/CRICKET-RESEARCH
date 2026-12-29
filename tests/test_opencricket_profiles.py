@@ -67,6 +67,27 @@ class OpenCricketProfileTests(unittest.TestCase):
         self.assertEqual(calls, ["/search", "/search"])
         self.assertTrue(any(call.args == (12.0,) for call in sleeper.call_args_list))
 
+    def test_opencricket_429_does_not_mark_unprocessed_player_as_completed(self):
+        calls = []
+        def always_rate_limited(path, key, params=None):
+            calls.append(path)
+            raise MODULE.urllib.error.HTTPError(
+                "https://opencricketapi.com/v1/search", 429, "Too Many Requests",
+                {"Retry-After": "6.1"}, None,
+            )
+        data = {"target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+                "teams": [{"name": "A", "players": [{"name": "Player A"}]}]}
+        with patch.object(MODULE.time, "sleep"), patch.object(MODULE.time, "monotonic", return_value=10.0):
+            _, errors = MODULE.collect(data, "key", max_players=1, get=always_rate_limited)
+            self.assertEqual(len(calls), 3)
+            self.assertTrue(errors)
+            self.assertEqual(data["opencricket_profile_batch"]["player_names"], [])
+            self.assertEqual(data["teams"][0]["players"][0]["opencricket_history_recovery"]["status"], "RETRY_REQUIRED")
+            # A later workflow run must select the same player again, not treat
+            # a preselected-but-never-processed name as already attempted.
+            _, _ = MODULE.collect(data, "key", max_players=1, get=always_rate_limited)
+        self.assertEqual(len(calls), 6)
+
     def test_exact_player_match_uses_stable_id(self):
         rows = [
             {"type": "player", "name": "Test Player", "id": "player_cs_123"},
