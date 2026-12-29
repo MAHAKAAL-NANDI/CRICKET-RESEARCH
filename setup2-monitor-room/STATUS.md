@@ -2,21 +2,24 @@
 
 **Status: NOT READY**
 
-Implemented in this foundation:
-- Strict complete-report handoff contract and rejection of incomplete sections.
-- Isolated per-match state under Setup 2.
-- One-hour-before watchdog eligibility and five-minute workflow cadence.
-- Official XI source, timestamp, exact fixture and exactly-11 validation.
-- Squad trimming only at scheduled start.
-- Exact-name explicit-dismissal processing.
-- Match-scoped cleanup that preserves the handoff report and GOOGLE IT data.
+Implemented on the isolated Setup 2 branch:
+- Complete GOOGLE IT report handoff publisher, gated by the existing full-squad preview or final-XI validators.
+- Strict seven-section handoff validation and published-squad identity checks.
+- Per-match isolated state, report copy and live report output.
+- One-hour-before watchdog activation; no polling before that boundary.
+- Five-minute GitHub Actions schedule.
+- Official-source toss and playing-XI reader with fixture date/team checks and exact 11-player roster mapping.
+- XI trimming only at scheduled match start.
+- Cricbuzz live scorecard reader and optional Sportmonks reader; both require exact fixture matching and explicit dismissal rows/player mapping.
+- Stale scorecard rejection and exact-name dismissal removal from the monitor-owned player-list sections.
+- Match-scoped cleanup of inbox copy, state, event/cache paths and generated output, with source GOOGLE IT report preserved.
+- CI tests for validation, timing, XI filtering, dismissal behavior, source gates and cleanup.
 
 Still required before READY:
-- GOOGLE IT must publish its completed report into the inbox using the agreed schema.
-- A real official toss / XI provider adapter with fixture-bound provenance.
-- A real live scorecard adapter with explicit dismissal evidence and stale/duplicate snapshot handling.
-- End-to-end test on a real match, including terminal status and cleanup verification.
-- Verify workflow persistence, permissions and concurrency in GitHub Actions.
-- Review and approve the branch diff before merge.
+- Latest CI must pass on the current branch head.
+- Validate the handoff publisher against a real, validator-approved GOOGLE IT report.
+- Confirm official source URLs and the Cricbuzz match ID are present in the selected fixture; verify whether the Sportmonks secret is configured without exposing its value.
+- Complete a real-match test covering toss, both official XIs, match-start trimming, successive dismissals, terminal status and cleanup.
+- Confirm GitHub Actions schedule, write permissions, and state persistence on the default branch after the PR is reviewed and merged.
 
-No live polling source is claimed connected by this foundation. No report is sent to Telegram by MONITOR ROOM.
+No real-match run has been completed. No provider is claimed to be currently connected or returning live data. No Telegram messages are sent by MONITOR ROOM.
