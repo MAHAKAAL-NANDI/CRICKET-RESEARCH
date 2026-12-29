@@ -88,7 +88,11 @@ def validate_report(report):
         if len({str(p).strip().casefold() for p in players}) != len(players):
             raise ValueError(f"Duplicate published-squad player for {team}.")
     stage = report["report_stage"]
+    if len(sections["ground_stats"]["verified_records"]) != 1:
+        raise ValueError("Ground metrics section must contain exactly one verified metric record.")
     expected_players = {}
+    if stage == "squad_preview" and report.get("official_playing_xi"):
+        raise ValueError("A verified-XI report must use the final_xi stage.")
     if stage == "final_xi":
         xi = report.get("official_playing_xi") or {}
         if not official_source_url(xi.get("source")):
