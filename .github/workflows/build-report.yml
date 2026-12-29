@@ -359,6 +359,14 @@ jobs:
             echo "stage=blocked" >> "$GITHUB_OUTPUT"
             echo "::warning::No complete verified-XI report stage; Telegram delivery remains blocked."
           fi
+      - name: Publish validated complete report to MONITOR ROOM inbox
+        id: monitor_room_handoff
+        if: steps.readiness.outputs.ready == 'true' || steps.squad_preview.outputs.ready == 'true'
+        env:
+          HANDOFF_STAGE: ${{ steps.readiness.outputs.ready == 'true' && 'final_xi' || 'squad_preview' }}
+        run: |
+          python scripts/publish_monitor_room_handoff.py --stage "$HANDOFF_STAGE"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Check if this match report has already been delivered
         id: delivery
         if: steps.report_gate.outputs.ready == 'true'
@@ -783,3 +791,17 @@ jobs:
       - name: Restore active match slot after persistence
         if: github.ref == 'refs/heads/main'
         run: python3 scripts/match_slot.py stage
+      - name: Persist MONITOR ROOM report handoff
+        if: github.ref == 'refs/heads/main' && steps.monitor_room_handoff.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add setup2-monitor-room/inbox
+          if git diff --cached --quiet; then
+            echo "MONITOR ROOM handoff is unchanged."
+            exit 0
+          fi
+          git commit -m "chore(monitor-room): publish validated GOOGLE IT report handoff [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
