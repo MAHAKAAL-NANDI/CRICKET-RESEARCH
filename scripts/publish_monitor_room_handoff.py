@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "setup2-monitor-room"))
 from scripts.fixture_time import parse_fixture_kickoff
 from scripts.validate_research_ready import validate_ground_stats
+from scripts.xi_validation import validate_official_xi
 from monitor_room import safe_key, match_key, validate_report, write_json
 
 
@@ -70,6 +71,9 @@ def build_handoff(research, fixture, stage):
             raise ValueError("Full published-squad player histories are not present for " + team)
 
     if stage == "final_xi":
+        xi_ok, xi_reason = validate_official_xi(research)
+        if not xi_ok:
+            raise ValueError("Official XI is not independently valid for handoff: " + xi_reason)
         xi_teams = (research.get("official_playing_xi") or {}).get("teams") or {}
         for team in expected:
             xi_names = [str(name).strip() for name in (xi_teams.get(team) or [])]
@@ -88,6 +92,10 @@ def build_handoff(research, fixture, stage):
     fixture_source_list = fixture.get("squad_sources") or {}
     if isinstance(fixture_source_list, dict):
         source_list.extend(fixture_source_list.values())
+    for source_obj in (research.get("squad_source"), fixture.get("squad_source")):
+        if isinstance(source_obj, dict) and source_obj.get("source"):
+            source_list.append(source_obj["source"])
+    source_list.extend(match.get("ilt20_roster_urls") or [])
     for candidate in [match.get("icc_match_url"), match.get("bcci_match_url"), *source_list]:
         if candidate and str(candidate).startswith("https://"):
             official_sources.append(str(candidate))
