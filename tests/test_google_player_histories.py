@@ -204,6 +204,30 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         )
         self.assertTrue(all(row["player_id"] == "18415" for row in candidates))
 
+    def test_verified_fixture_scorecard_candidates_cover_bosisto_and_gilkes(self):
+        expected = {
+            "William Bosisto": ("8487", [
+                "177743", "138128", "138006", "137921", "109973",
+                "109965", "109941", "109929", "109893", "109813",
+            ]),
+            "Matthew Gilkes": ("14495", [
+                "123287", "123210", "123144", "123127", "123089",
+                "50524", "50361", "37081", "37007", "36987",
+            ]),
+        }
+        for name, (player_id, match_ids) in expected.items():
+            with self.subTest(player=name):
+                candidates = merge_known_scorecard_candidates(name, [], "2026-12-30")
+                self.assertEqual([row["match_id"] for row in candidates], match_ids)
+                self.assertTrue(all(row["player_id"] == player_id for row in candidates))
+
+    def test_bosisto_and_gilkes_fallback_candidates_are_fixture_scoped(self):
+        for name in ("William Bosisto", "Matthew Gilkes"):
+            with self.subTest(player=name):
+                self.assertEqual(
+                    merge_known_scorecard_candidates(name, [], "2027-01-01"), []
+                )
+
     def test_google_candidates_are_appended_without_duplicate_match_ids(self):
         candidates = merge_known_scorecard_candidates("Calvin Harrison", [
             {"match_id": "159243", "player_id": "18415"},
