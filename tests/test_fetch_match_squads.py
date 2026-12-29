@@ -30,10 +30,13 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
                 "team_1": self.team_names[0],
                 "team_2": self.team_names[1],
                 "date": "2099-12-30",
+                "cricbuzz_match_id": "209912",
+                "competition": "Big Bash League 2099 — 17th Match",
+                "venue": "Perth Stadium, Perth, Australia",
             },
-            "squad_source": "https://scores.example/squads",
+            "squad_source": "https://www.cricbuzz.com/cricket-match-squads/209912/test",
             "squad_sources": {
-                team: "https://scores.example/squads"
+                team: "https://www.cricbuzz.com/cricket-match-squads/209912/test"
                 for team in self.team_names
             },
             "squads": self.squads,
@@ -76,6 +79,38 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
 
     def read_research(self):
         return json.loads(self.research_path.read_text(encoding="utf-8"))
+
+
+    def test_live_parser_extracts_both_rosters_from_match_page(self):
+        columns = []
+        for team_index in range(2):
+            cards = "".join(
+                f'<a href="/profiles/{team_index * 100 + i + 1}/player-{i}"><div><span>{self.team_names[team_index]} Player {i}</span><div class="text-cbTxtSec text-xs">Batter</div></div></a>'
+                for i in range(12)
+            )
+            columns.append(f'<div class="w-1/2">{cards}</div>')
+        html = (
+            "<html><head><title>Perth Scorchers vs Sydney Thunder, 17th Match, "
+            "Big Bash League 2099 - Squads</title></head><body>"
+            "Perth Stadium, Perth " + "".join(columns) + "</body></html>"
+        )
+        response = types.SimpleNamespace(
+            status=200,
+            read=lambda: html.encode("utf-8"),
+            __enter__=lambda self: self,
+            __exit__=lambda self, *args: None,
+        )
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader.fetch_live_published_squads(
+                "https://www.cricbuzz.com/cricket-match-squads/209912/test",
+                {"cricbuzz_match_id": "209912",
+                 "competition": "Big Bash League 2099 — 17th Match",
+                 "venue": "Perth Stadium, Perth, Australia"},
+                self.team_names,
+            )
+        self.assertEqual(len(squads[self.team_names[0]]), 12)
+        self.assertEqual(len(squads[self.team_names[1]]), 12)
+        self.assertEqual(evidence["provider"], "Cricbuzz")
 
     def test_verified_xi_does_not_trim_squads_before_history_collection(self):
         self.run_loader(preserve_published_squads=True)
