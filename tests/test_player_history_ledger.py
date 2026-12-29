@@ -39,6 +39,59 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertEqual(player["history_recovery"]["next_action"], "retry_failed_provider_or_use_another_source")
         self.assertFalse(data["player_history_ledger"]["complete"])
 
+    def test_complete_short_career_audit_overrides_provisional_partial_status(self):
+        records = make_records(3)
+        match_ids = [row["match_id"] for row in records]
+        official_urls = [f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={i}" for i in range(1, 4)]
+        for row, url in zip(records, official_urls):
+            row["source"] = url
+            row["sources"] = [url]
+        evidence = [
+            {
+                "source_url": official_urls[0],
+                "source_urls": official_urls,
+                "content_sha256": "a" * 64,
+                "retrieved_at": "2026-12-29T20:00:00Z",
+                "player_name": "Player A",
+                "career_t20_appearances": 3,
+                "match_ids": match_ids,
+                "finding": "All official scorecards for this player's retained T20-family career were audited.",
+            },
+            {
+                "source_url": "https://www.espncricinfo.com/cricketers/player-a-123",
+                "content_sha256": "b" * 64,
+                "retrieved_at": "2026-12-29T20:01:00Z",
+                "player_name": "Player A",
+                "career_t20_appearances": 3,
+                "match_ids": match_ids,
+                "finding": "Independent profile reconciles the complete T20 career total.",
+            },
+        ]
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "google_player_history_failures": {"Player A": "No uniquely identity-verified ESPNcricinfo profile"},
+            "teams": [{"name": "A", "players": [{
+                "name": "Player A",
+                "recent_matches": records,
+                "history_status": "partial_verified_history",
+                "history_required_records": 10,
+                "history_checked_at": "2026-12-29T20:00:00Z",
+                "history_sources_checked": ["Cricket Australia official scorecards", "ESPNcricinfo career profile"],
+                "history_career_coverage": {
+                    "career_t20_appearances": 3,
+                    "verified_match_records": 3,
+                    "coverage_complete": True,
+                    "evidence": evidence,
+                },
+            }]}],
+        }
+        refresh_player_history_ledger(data, "2026-12-29T21:00:00Z")
+        player = data["teams"][0]["players"][0]
+        self.assertEqual(player["history_status"], "complete_career_under_10")
+        self.assertEqual(player["history_recovery"]["status"], "AUDITED_SHORT_CAREER")
+        self.assertEqual(player["history_recovery"]["verified_records"], 3)
+        self.assertTrue(data["player_history_ledger"]["complete"])
+
     def test_ambiguous_identity_is_not_misclassified_as_a_transient_provider_failure(self):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
