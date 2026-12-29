@@ -22,7 +22,7 @@ PRIMARY_COLLECTORS = (
     ("head-to-head / Cricsheet", "fetch_h2h_cricsheet.py", 300),
     ("player histories / Cricbuzz", "fetch_cricbuzz_player_histories.py", 420),
     ("player histories / ESPN", "fetch_espn_player_histories.py", 240),
-    ("player histories / OpenCricket", "fetch_opencricket_profiles.py", 360),
+    ("player histories / OpenCricket", "fetch_opencricket_profiles.py", 420),
     ("match research / OpenCricket", "fetch_opencricket_research.py", 360),
     ("player histories / Cricket Australia", "fetch_cricket_australia_histories.py", 600),
     ("player histories / PCB Top End", "fetch_pcb_top_end_histories.py", 300),
@@ -83,7 +83,7 @@ def run_collectors():
     env = os.environ.copy()
     for _, script, _ in PRIMARY_COLLECTORS:
         if script == "fetch_opencricket_profiles.py":
-            env["OPENCRICKET_MAX_PLAYERS"] = "5"
+            env["OPENCRICKET_MAX_PLAYERS"] = "40"
         elif script == "fetch_opencricket_research.py":
             env["OPENCRICKET_MAX_DETAILS"] = "20"
         elif script == "fetch_bigballsdata_histories.py":
