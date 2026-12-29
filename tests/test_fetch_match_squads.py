@@ -4,7 +4,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from scripts import fetch_match_squads as loader
 
@@ -94,12 +94,9 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             "Big Bash League 2099 - Squads</title></head><body>"
             "Perth Stadium, Perth " + "".join(columns) + "</body></html>"
         )
-        response = types.SimpleNamespace(
-            status=200,
-            read=lambda: html.encode("utf-8"),
-            __enter__=lambda self: self,
-            __exit__=lambda self, *args: None,
-        )
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
         with patch.object(loader.urllib.request, "urlopen", return_value=response):
             squads, evidence = loader.fetch_live_published_squads(
                 "https://www.cricbuzz.com/cricket-match-squads/209912/test",
