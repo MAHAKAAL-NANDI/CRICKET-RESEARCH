@@ -97,7 +97,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["history_no_appearances_evidence"]=[{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board profile","finding":"No T20 appearances listed"},{"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}]
         ok, reason=validate_player_history_coverage(player)
         self.assertFalse(ok)
-        self.assertIn("no verified player-history records", reason)
+        self.assertIn("missing a valid retrieval timestamp", reason)
 
     def test_rejects_no_prior_appearances_without_source_evidence(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_prior_appearances_confirmed"))
