@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
+  "target_date": "2026-12-30",
+  "retrieved_at": "2026-12-29T17:11:33.083Z",
+  "expires_at": "2026-12-31T17:12:11.275Z",
+  "retrieval_method": "Firecrawl source retrieval; SHA-256 verified extracted excerpts",
+  "player_all_pages": {
+    "Joel Curtis": {
+      "batting": {
+        "source_url": "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+        "content_excerpt": "| [No. ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Match Date ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Team ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Against ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Winner ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Batting Position ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Runs ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Balls![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [SR ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [4's ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [6's ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [Points ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) | [![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105#) |\n| 1 | 08/24/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Pakistan Shaheens](https://cricclubs.com/NTD/viewTeam.do?teamId=268&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 3 | **18** | 12 | 150.00 | 4 | 0 | 28 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105) |\n| 2 | 08/24/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=263&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 3 | **7** | 5 | 140.00 | 0 | 0 | 7 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1152&clubId=1001105) |\n| 3 | 08/22/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [NT Strike](https://cricclubs.com/NTD/viewTeam.do?teamId=267&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 0 | **DNB** | DNB | 0.00 | 0 | 0 | 0 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1139&clubId=1001105) |\n| 4 | 08/20/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Melbourne Stars](https://cricclubs.com/NTD/viewTeam.do?teamId=266&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 3 | **63** | 37 | 170.27 | 10 | 0 | 94 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1122&clubId=1001105) |\n| 5 | 08/19/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=263&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=263&clubId=1001105) | 3 | **8** | 7 | 114.29 | 2 | 0 | 10 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105) |\n| 6 | 08/17/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Bangladesh](https://cricclubs.com/NTD/viewTeam.do?teamId=264&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 5 | **44\\*** | 34 | 129.41 | 4 | 0 | 57 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105) |\n| 7 | 08/16/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Pakistan Shaheens](https://cricclubs.com/NTD/viewTeam.do?teamId=268&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 3 | **31** | 30 | 103.33 | 3 | 0 | 39 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1096&clubId=1001105) |\n| 8 | 08/17/2024 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | [Bangladesh](https://cricclubs.com/NTD/viewTeam.do?teamId=237&clubId=1001105) | [Bangladesh](https://cricclubs.com/NTD/viewTeam.do?teamId=237&clubId=1001105) | 5 | **5** | 7 | 71.43 | 0 | 0 | 5 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1071&clubId=1001105) |\n| 9 | 08/15/2024 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=241&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | 0 | **DNB** | DNB | 0.00 | 0 | 0 | 0 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1059&clubId=1001105) |\n| 10 | 08/14/2024 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | [Melbourne Renegades](https://cricclubs.com/NTD/viewTeam.do?teamId=235&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | 3 | **9** | 6 | 150.00 | 1 | 0 | 10 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1049&clubId=1001105) |\n| 11 | 08/12/2024 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | [ACT Comets](https://cricclubs.com/NTD/viewTeam.do?teamId=238&clubId=1001105) | [ACT Comets](https://cricclubs.com/NTD/viewTeam.do?teamId=238&clubId=1001105) | 5 | **25** | 19 | 131.58 | 3 | 0 | 33 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1037&clubId=1001105) |\n| 12 | 08/10/2024 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | [Pakistan Shaheens](https://cricclubs.com/NTD/viewTeam.do?teamId=234&clubId=1001105) | [Pakistan Shaheens](https://cricclubs.com/NTD/viewTeam.do?teamId=234&clubId=1001105) | 4 | **17** | 21 | 80.95 | 1 | 0 | 17 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1026&clubId=1001105) |\n| 13 | 08/09/2024 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=239&clubId=1001105) | [NT Strike](https://cricclubs.com/NTD/viewTeam.do?teamId=233&clubId=1001105) | [NT Strike](https://cricclubs.com/NTD/viewTeam.do?teamId=233&clubId=1001105) | 5 | **18** | 20 | 90.00 | 0 | 1 | 19 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1021&clubId=1001105) | |",
+        "content_sha256": "a26346f91546af0b6699e6d23d075a2446e5ffce4e450637cc8f73b08595d725"
+      },
+      "bowling": {
+        "source_url": "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105",
+        "content_excerpt": "| [Facebook](https://cricclubs.com/#facebook) [Twitter](https://cricclubs.com/#twitter) [WhatsApp](https://cricclubs.com/#whatsapp) [LinkedIn](https://cricclubs.com/#linkedin)<br>- [![](https://static.cricclubs.com/utilsv2/img/icons/facebook1.png)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105#)<br>- [![](https://static.cricclubs.com/utilsv2/img/icons/twitterx1.png)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105#)<br>- [![](https://static.cricclubs.com/utilsv2/img/icons/gmail.png)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105#)<br>- ![](https://static.cricclubs.com/utilsv2/img/icons/whatsapp.png)<br> Bowling Records Not Available. |",
+        "content_sha256": "2a06a312c407af5e8f699d454d42defea06e3293fa106dd53da21a1b16e45e55"
+      }
+    },
+    "Albert Esterhuysen": {
+      "batting": {
+        "source_url": "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+        "content_excerpt": "| [No. ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Match Date ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Team ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Against ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Winner ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Batting Position ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Runs ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Balls![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [SR ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [4's ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [6's ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [Points ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) | [![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105#) |\n| 1 | 08/24/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Pakistan Shaheens](https://cricclubs.com/NTD/viewTeam.do?teamId=268&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 9 | **7\\*** | 12 | 58.33 | 0 | 0 | 3 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105) |\n| 2 | 08/19/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=263&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=263&clubId=1001105) | 9 | **11\\*** | 7 | 157.14 | 1 | 0 | 18 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105) |\n| 3 | 08/17/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Bangladesh](https://cricclubs.com/NTD/viewTeam.do?teamId=264&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 0 | **DNB** | DNB | 0.00 | 0 | 0 | 0 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105) |\n| 4 | 08/15/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Kingsmen](https://cricclubs.com/NTD/viewTeam.do?teamId=272&clubId=1001105) | [Kingsmen](https://cricclubs.com/NTD/viewTeam.do?teamId=272&clubId=1001105) | 0 | **DNB** | DNB | 0.00 | 0 | 0 | 0 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105) | |",
+        "content_sha256": "f5776131710d5ce085243ac8cbeef70cf0fe9ddab1395e4c3ed58efa6ecaf63e"
+      },
+      "bowling": {
+        "source_url": "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105",
+        "content_excerpt": "| [No. ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Match Date ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Team ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Against ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Winner ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Overs ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Runs ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Wkts ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Econ ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [SR ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Wides ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [Points ![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) | [![↓](https://static.cricclubs.com/utilsv2/images/arrow-none.gif)](https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105#) |\n| 1 | 08/15/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Kingsmen](https://cricclubs.com/NTD/viewTeam.do?teamId=272&clubId=1001105) | [Kingsmen](https://cricclubs.com/NTD/viewTeam.do?teamId=272&clubId=1001105) | 4 | 27 | **1** | 6.75 | 24.0 | 2 | 22 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105) |\n| 2 | 08/17/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Bangladesh](https://cricclubs.com/NTD/viewTeam.do?teamId=264&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 4 | 21 | **2** | 5.25 | 12.0 | 2 | 48 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105) |\n| 3 | 08/19/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=263&clubId=1001105) | [Adelaide Strikers](https://cricclubs.com/NTD/viewTeam.do?teamId=263&clubId=1001105) | 3.4 | 32 | **0** | 8.73 | 0.0 | 2 | -1 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105) |\n| 4 | 08/24/2025 | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | [Pakistan Shaheens](https://cricclubs.com/NTD/viewTeam.do?teamId=268&clubId=1001105) | [Perth Scorchers](https://cricclubs.com/NTD/viewTeam.do?teamId=269&clubId=1001105) | 4 | 36 | **0** | 9.00 | 0.0 | 3 | -1 | [Scorecard](https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105) | |",
+        "content_sha256": "855bca09a50e4b5d3359f407b90fc3eaeb3741d7a9453c81eed95311d1e413f1"
+      }
+    }
+  },
+  "scorecards": {
+    "1089": {
+      "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105",
+      "content_excerpt": "### **2025 Top End T20 Series**\n### League 08/15/2025\n### Kingsmen won by 2 Wickets\n| Did not bat:<br>   <br> [**Luke Holt**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490273&clubId=1001105), [**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105), [**Corey Rocchiccioli**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131209&clubId=1001105) |\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f9e552c1-47f8-483f-8c0b-70d8fd3ad642.jpeg) | [**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 4 | 0 | 7 | 27 | **1**![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 6.75 | (2<br> w) |",
+      "content_sha256": "95513c97617b25fadcd8f97e1a8b00f1082cf890f982ad168b61e83f80d27cc3",
+      "players_present": [
+        "Albert Esterhuysen"
+      ],
+      "verification_method": "official scorecard page"
+    },
+    "1096": {
+      "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1096&clubId=1001105",
+      "content_excerpt": "### **2025 Top End T20 Series**\n### League 08/16/2025\n### Perth Scorchers won by 2 Wickets\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f042a6df-763b-4a4d-9632-e69527c5a4aa.jpeg)[**Joel Curtis**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490271&clubId=1001105) ![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png)<br>lbw b [F Akram](https://cricclubs.com/NTD/viewPlayer.do?playerId=6129342&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | lbw b [F Akram](https://cricclubs.com/NTD/viewPlayer.do?playerId=6129342&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | **31** | 30 | 3![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 0 | 103.33 |",
+      "content_sha256": "315891bc62e392a51601b0151011e247f7bb8d6a6241ab2d34910a156d90c1dd",
+      "players_present": [
+        "Joel Curtis"
+      ],
+      "verification_method": "official scorecard page"
+    },
+    "1104": {
+      "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+      "content_excerpt": "### **2025 Top End T20 Series**\n### League 08/17/2025\n### Perth Scorchers won by 5 Wickets\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f9e552c1-47f8-483f-8c0b-70d8fd3ad642.jpeg) | [**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 4 | 0 | 8 | 21 | **2**![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 5.25 | (2<br> w) |\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f042a6df-763b-4a4d-9632-e69527c5a4aa.jpeg)[**Joel Curtis**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490271&clubId=1001105) ![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png)<br>not out | not out | **44** | 34 | 4![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 0 | 129.41 |\n| Did not bat:<br>   <br> [**Bryce Jackson**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490274&clubId=1001105), [**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105), [**Brody Couch**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131208&clubId=1001105), [**Corey Rocchiccioli**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131209&clubId=1001105) |",
+      "content_sha256": "38bd6c1316569488a69f334edb8eaae9bdf937661200fa0175f0053b7ddabf14",
+      "players_present": [
+        "Joel Curtis",
+        "Albert Esterhuysen"
+      ],
+      "verification_method": "official scorecard page"
+    },
+    "1112": {
+      "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+      "content_excerpt": "### **2025 Top End T20 Series**\n### League 08/19/2025\n### Adelaide Strikers won by 6 Wickets\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f042a6df-763b-4a4d-9632-e69527c5a4aa.jpeg)[**Joel Curtis**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490271&clubId=1001105) ![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png)<br>c [R King](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490208&clubId=1001105) b [H Jacobs](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131147&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | c [R King](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490208&clubId=1001105) b [H Jacobs](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131147&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | **8** | 7 | 2![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 0 | 114.29 |\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f9e552c1-47f8-483f-8c0b-70d8fd3ad642.jpeg)[**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105) ![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png)<br>not out | not out | **11** | 7 | 1![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 0 | 157.14 |\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f9e552c1-47f8-483f-8c0b-70d8fd3ad642.jpeg) | [**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 3.4 | 0 | 5 | 32 | **0** | 8.73 | (2<br> w) |",
+      "content_sha256": "e5713eec0e4efb60c7d893236d85a32e263ddc6f419f3e7141d9ab1c804ae4fb",
+      "players_present": [
+        "Joel Curtis",
+        "Albert Esterhuysen"
+      ],
+      "verification_method": "official scorecard page"
+    },
+    "1122": {
+      "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1122&clubId=1001105",
+      "content_excerpt": "### **2025 Top End T20 Series**\n### League 08/20/2025\n### Perth Scorchers won by 7 Wickets\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f042a6df-763b-4a4d-9632-e69527c5a4aa.jpeg)[**Joel Curtis**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490271&clubId=1001105) ![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png)<br>c [C Howe](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131199&clubId=1001105) b [C Mcclure](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131197&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | c [C Howe](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131199&clubId=1001105) b [C Mcclure](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131197&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | **63** | 37 | 10![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 0 | 170.27 |",
+      "content_sha256": "8acaa5d565d14c9ca362435780e9bce58f42ebef53e65976ac41eba103c65fcb",
+      "players_present": [
+        "Joel Curtis"
+      ],
+      "verification_method": "official scorecard page"
+    },
+    "1139": {
+      "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1139&clubId=1001105",
+      "content_excerpt": "### **2025 Top End T20 Series**\n### League 08/22/2025\n### Perth Scorchers won by 7 Wickets\n| Did not bat:<br>   <br> [**Joel Curtis**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490271&clubId=1001105), [**Luke Holt**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490273&clubId=1001105), [**Bryce Jackson**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490274&clubId=1001105), [**Brody Couch**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131208&clubId=1001105), [**Corey Rocchiccioli**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131209&clubId=1001105), [**Jayden Goodwin**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131210&clubId=1001105) |",
+      "content_sha256": "022aa4f9e98724004cbe5db61780b32e6e4ac4535e1d8c20b82d2fc0c7989d15",
+      "players_present": [
+        "Joel Curtis"
+      ],
+      "verification_method": "official scorecard page"
+    },
+    "1149": {
+      "source_url": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+      "content_excerpt": "### **2025 Top End T20 Series**\n### Semi Final 08/24/2025\n### Perth Scorchers won by 48 Runs\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f042a6df-763b-4a4d-9632-e69527c5a4aa.jpeg)[**Joel Curtis**](https://cricclubs.com/NTD/viewPlayer.do?playerId=4490271&clubId=1001105) ![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png)<br>c [M Sadaqat](https://cricclubs.com/NTD/viewPlayer.do?playerId=6129339&clubId=1001105) b [S Masood](https://cricclubs.com/NTD/viewPlayer.do?playerId=6129346&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | c [M Sadaqat](https://cricclubs.com/NTD/viewPlayer.do?playerId=6129339&clubId=1001105) b [S Masood](https://cricclubs.com/NTD/viewPlayer.do?playerId=6129346&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | **18** | 12 | 4![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 0 | 150.00 |\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f9e552c1-47f8-483f-8c0b-70d8fd3ad642.jpeg)[**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105) ![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png)<br>not out | not out | **7** | 12 | 0 | 0 | 58.33 |\n| ![](https://media.cricclubs.com/documentsRep/profilePics/f9e552c1-47f8-483f-8c0b-70d8fd3ad642.jpeg) | [**Albert Esterhuysen**](https://cricclubs.com/NTD/viewPlayer.do?playerId=6131206&clubId=1001105)![Watch Ball Video](https://static.cricclubs.com/utilsv2/images/youtube.png)![Watch Player Highlight Video](https://static.cricclubs.com/utilsv2/images/youtube.png) | 4 | 0 | 11 | 36 | **0** | 9.00 | (3<br> w1<br> nb) |",
+      "content_sha256": "c881c4b179c62f914abd5b089e8aa9fe32509433b4bf7786300113f9cb2b4a87",
+      "players_present": [
+        "Joel Curtis",
+        "Albert Esterhuysen"
+      ],
+      "verification_method": "official scorecard page"
+    },
+    "1152": {
+      "source_url": "https://www.cricclubs.com/NTD/viewScorecard.do?matchId=1152&clubId=1001105",
+      "content_excerpt": "Final: Perth Scorchers vs Adelaide Strikers - Northern Territory Cricket\nhttps://www.cricclubs.com/NTD/viewScorecard.do?matchId=1152&clubId=1001105\nPerth Scorchers won by 15 Runs;Perth Scorchers 205/2(20 overs) Adelaide Strikers 190/6(20 overs) ... 2025 Top End T20 Series. Final 08/24/2025. Perth Scorchers 205 ...",
+      "content_sha256": "cb18c8d99eccfafbda6e5f661c7134c8d7f30dcd2b2f3f87ab8c9708f903a35b",
+      "players_present": [
+        "Joel Curtis"
+      ],
+      "verification_method": "official player-record table cross-reference plus indexed official scorecard summary"
+    }
+  },
+  "players": {
+    "Joel Curtis": [
+      {
+        "player": "Joel Curtis",
+        "match_id": "cricclubs_ntd:1149",
+        "date": "2025-08-24",
+        "team": "Perth Scorchers",
+        "opponent": "Pakistan Shaheens",
+        "batting_position": 3,
+        "batting": {
+          "status": "played",
+          "runs": 18,
+          "balls": 12,
+          "not_out": false,
+          "fours": 4,
+          "sixes": 0,
+          "strike_rate": 150
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "did_not_bowl",
+          "overs": 0,
+          "runs": 0,
+          "wickets": 0,
+          "economy": 0,
+          "wides": 0
+        },
+        "source_digest": "c881c4b179c62f914abd5b089e8aa9fe32509433b4bf7786300113f9cb2b4a87"
+      },
+      {
+        "player": "Joel Curtis",
+        "match_id": "cricclubs_ntd:1152",
+        "date": "2025-08-24",
+        "team": "Perth Scorchers",
+        "opponent": "Adelaide Strikers",
+        "batting_position": 3,
+        "batting": {
+          "status": "played",
+          "runs": 7,
+          "balls": 5,
+          "not_out": false,
+          "fours": 0,
+          "sixes": 0,
+          "strike_rate": 140
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://www.cricclubs.com/NTD/viewScorecard.do?matchId=1152&clubId=1001105",
+        "sources": [
+          "https://www.cricclubs.com/NTD/viewScorecard.do?matchId=1152&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "did_not_bowl",
+          "overs": 0,
+          "runs": 0,
+          "wickets": 0,
+          "economy": 0,
+          "wides": 0
+        },
+        "source_digest": "cb18c8d99eccfafbda6e5f661c7134c8d7f30dcd2b2f3f87ab8c9708f903a35b"
+      },
+      {
+        "player": "Joel Curtis",
+        "match_id": "cricclubs_ntd:1139",
+        "date": "2025-08-22",
+        "team": "Perth Scorchers",
+        "opponent": "NT Strike",
+        "batting_position": 0,
+        "batting": {
+          "status": "did_not_bat",
+          "runs": 0,
+          "balls": 0,
+          "not_out": false,
+          "fours": 0,
+          "sixes": 0,
+          "strike_rate": 0
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1139&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1139&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "did_not_bowl",
+          "overs": 0,
+          "runs": 0,
+          "wickets": 0,
+          "economy": 0,
+          "wides": 0
+        },
+        "source_digest": "022aa4f9e98724004cbe5db61780b32e6e4ac4535e1d8c20b82d2fc0c7989d15"
+      },
+      {
+        "player": "Joel Curtis",
+        "match_id": "cricclubs_ntd:1122",
+        "date": "2025-08-20",
+        "team": "Perth Scorchers",
+        "opponent": "Melbourne Stars",
+        "batting_position": 3,
+        "batting": {
+          "status": "played",
+          "runs": 63,
+          "balls": 37,
+          "not_out": false,
+          "fours": 10,
+          "sixes": 0,
+          "strike_rate": 170.27
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1122&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1122&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "did_not_bowl",
+          "overs": 0,
+          "runs": 0,
+          "wickets": 0,
+          "economy": 0,
+          "wides": 0
+        },
+        "source_digest": "8acaa5d565d14c9ca362435780e9bce58f42ebef53e65976ac41eba103c65fcb"
+      },
+      {
+        "player": "Joel Curtis",
+        "match_id": "cricclubs_ntd:1112",
+        "date": "2025-08-19",
+        "team": "Perth Scorchers",
+        "opponent": "Adelaide Strikers",
+        "batting_position": 3,
+        "batting": {
+          "status": "played",
+          "runs": 8,
+          "balls": 7,
+          "not_out": false,
+          "fours": 2,
+          "sixes": 0,
+          "strike_rate": 114.29
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "did_not_bowl",
+          "overs": 0,
+          "runs": 0,
+          "wickets": 0,
+          "economy": 0,
+          "wides": 0
+        },
+        "source_digest": "e5713eec0e4efb60c7d893236d85a32e263ddc6f419f3e7141d9ab1c804ae4fb"
+      },
+      {
+        "player": "Joel Curtis",
+        "match_id": "cricclubs_ntd:1104",
+        "date": "2025-08-17",
+        "team": "Perth Scorchers",
+        "opponent": "Bangladesh",
+        "batting_position": 5,
+        "batting": {
+          "status": "played",
+          "runs": 44,
+          "balls": 34,
+          "not_out": true,
+          "fours": 4,
+          "sixes": 0,
+          "strike_rate": 129.41
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "did_not_bowl",
+          "overs": 0,
+          "runs": 0,
+          "wickets": 0,
+          "economy": 0,
+          "wides": 0
+        },
+        "source_digest": "38bd6c1316569488a69f334edb8eaae9bdf937661200fa0175f0053b7ddabf14"
+      },
+      {
+        "player": "Joel Curtis",
+        "match_id": "cricclubs_ntd:1096",
+        "date": "2025-08-16",
+        "team": "Perth Scorchers",
+        "opponent": "Pakistan Shaheens",
+        "batting_position": 3,
+        "batting": {
+          "status": "played",
+          "runs": 31,
+          "balls": 30,
+          "not_out": false,
+          "fours": 3,
+          "sixes": 0,
+          "strike_rate": 103.33
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1096&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1096&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=4490271&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=4490271&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "did_not_bowl",
+          "overs": 0,
+          "runs": 0,
+          "wickets": 0,
+          "economy": 0,
+          "wides": 0
+        },
+        "source_digest": "315891bc62e392a51601b0151011e247f7bb8d6a6241ab2d34910a156d90c1dd"
+      }
+    ],
+    "Albert Esterhuysen": [
+      {
+        "player": "Albert Esterhuysen",
+        "match_id": "cricclubs_ntd:1149",
+        "date": "2025-08-24",
+        "team": "Perth Scorchers",
+        "opponent": "Pakistan Shaheens",
+        "batting_position": 9,
+        "batting": {
+          "status": "played",
+          "runs": 7,
+          "balls": 12,
+          "not_out": true,
+          "fours": 0,
+          "sixes": 0,
+          "strike_rate": 58.33
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "played",
+          "overs": "4",
+          "runs": 36,
+          "wickets": 0,
+          "economy": 9,
+          "wides": 3
+        },
+        "source_digest": "c881c4b179c62f914abd5b089e8aa9fe32509433b4bf7786300113f9cb2b4a87"
+      },
+      {
+        "player": "Albert Esterhuysen",
+        "match_id": "cricclubs_ntd:1112",
+        "date": "2025-08-19",
+        "team": "Perth Scorchers",
+        "opponent": "Adelaide Strikers",
+        "batting_position": 9,
+        "batting": {
+          "status": "played",
+          "runs": 11,
+          "balls": 7,
+          "not_out": true,
+          "fours": 1,
+          "sixes": 0,
+          "strike_rate": 157.14
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "played",
+          "overs": "3.4",
+          "runs": 32,
+          "wickets": 0,
+          "economy": 8.73,
+          "wides": 2
+        },
+        "source_digest": "e5713eec0e4efb60c7d893236d85a32e263ddc6f419f3e7141d9ab1c804ae4fb"
+      },
+      {
+        "player": "Albert Esterhuysen",
+        "match_id": "cricclubs_ntd:1104",
+        "date": "2025-08-17",
+        "team": "Perth Scorchers",
+        "opponent": "Bangladesh",
+        "batting_position": 0,
+        "batting": {
+          "status": "did_not_bat",
+          "runs": 0,
+          "balls": 0,
+          "not_out": false,
+          "fours": 0,
+          "sixes": 0,
+          "strike_rate": 0
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1104&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "played",
+          "overs": "4",
+          "runs": 21,
+          "wickets": 2,
+          "economy": 5.25,
+          "wides": 2
+        },
+        "source_digest": "38bd6c1316569488a69f334edb8eaae9bdf937661200fa0175f0053b7ddabf14"
+      },
+      {
+        "player": "Albert Esterhuysen",
+        "match_id": "cricclubs_ntd:1089",
+        "date": "2025-08-15",
+        "team": "Perth Scorchers",
+        "opponent": "Kingsmen",
+        "batting_position": 0,
+        "batting": {
+          "status": "did_not_bat",
+          "runs": 0,
+          "balls": 0,
+          "not_out": false,
+          "fours": 0,
+          "sixes": 0,
+          "strike_rate": 0
+        },
+        "format": "T20",
+        "gender": "male",
+        "competition": "2025 Top End T20 Series",
+        "venue": "Darwin",
+        "source": "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105",
+        "sources": [
+          "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBattingRecords.do?playerId=6131206&clubId=1001105",
+          "https://cricclubs.com/NTD/playerAllBowlingRecords.do?playerId=6131206&clubId=1001105"
+        ],
+        "bowling": {
+          "status": "played",
+          "overs": "4",
+          "runs": 27,
+          "wickets": 1,
+          "economy": 6.75,
+          "wides": 2
+        },
+        "source_digest": "95513c97617b25fadcd8f97e1a8b00f1082cf890f982ad168b61e83f80d27cc3"
+      }
+    ]
+  },
+  "career_profiles": {
+    "Will Malajczuk": {
+      "source_url": "https://www.cricinfo.com/cricketers/will-malajczuk-1503855",
+      "source_host": "cricinfo.com",
+      "snippet": "# Will Malajczuk HOME\n## Will Malajczuk Career Stats\n| Format | Mat | Inns | NO | Runs | HS | Ave | BF | SR | 100s | 50s | 4s | 6s | Ct | St |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| T20s | 3 | 3 | 2 | 47 | 31* | 47.00 | 29 | 162.06 | 0 | 0 | 5 | 1 | 2 | 0 |\n\n| Format | Mat | Inns | Balls | Runs | Wkts | BBI | BBM | Ave | Econ | SR | 4w | 5w | 10w |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| T20s | 3 | 1 | 6 | 9 | 0 | - | - | - | 9.00 | - | 0 | 0 | 0 |\n\n## Will Malajczuk T20 Stats\n| Tournament | Teams | Mat | Inns | NO | Runs | HS | Ave | BF | SR | 100s | 50s | 4s | 6s | Ct | St |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| BBL | PS | 3 | 3 | 2 | 47 | 31* | 47.00 | 29 | 162.06 | 0 | 0 | 5 | 1 | 2 | 0 |\n\n| Tournament | Teams | Mat | Inns | Balls | Runs | Wkts | BBI | BBM | Ave | Econ | SR | 4w | 5w | 10w |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| BBL | PS | 3 | 1 | 6 | 9 | 0 | - | - | - | 9.00 | - | 0 | 0 | 0 |",
+      "content_sha256": "30249ec9439b4dbd7a6c7a0bed36409a4e88987bff9f9579cdc7443ca6135f4e",
+      "career_t20_appearances": 3,
+      "format_counts": {
+        "BBL": 3
+      },
+      "retrieval_method": "Firecrawl indexed profile snippet"
+    },
+    "Hugo Burdon": {
+      "source_url": "https://www.cricinfo.com/cricketers/hugo-burdon-1292752",
+      "source_host": "cricinfo.com",
+      "snippet": "# Hugo Burdon HOME\n## Hugo Burdon Career Stats\n| Format | Mat | Inns | NO | Runs | HS | Ave | BF | SR | 100s | 50s | 4s | 6s | Ct | St |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| T20s | 4 | 1 | 0 | 0 | 0 | 0.00 | 2 | 0.00 | 0 | 0 | 0 | 0 | 1 | 0 |\n\n| Format | Mat | Inns | Balls | Runs | Wkts | BBI | BBM | Ave | Econ | SR | 4w | 5w | 10w |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| T20s | 4 | - | - | - | - | - | - | - | - | - | - | - | - |\n\n## Hugo Burdon T20 Stats\n| Tournament | Teams | Mat | Inns | NO | Runs | HS | Ave | BF | SR | 100s | 50s | 4s | 6s | Ct | St |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| BBL | ST | 4 | 1 | 0 | 0 | 0 | 0.00 | 2 | 0.00 | 0 | 0 | 0 | 0 | 1 | 0 |\n\n| Tournament | Teams | Mat | Inns | Balls | Runs | Wkts | BBI | BBM | Ave | Econ | SR | 4w | 5w | 10w |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| BBL | ST | 4 | - | - | - | - | - | - | - | - | - | - | - | - |",
+      "content_sha256": "eacc59f0d948b25f39663d8e27b1a01c91d56a767a913a3579cb68b481bfa70a",
+      "career_t20_appearances": 4,
+      "format_counts": {
+        "BBL": 4
+      },
+      "retrieval_method": "Firecrawl indexed profile snippet"
+    },
+    "Aidan O’Connor": {
+      "source_url": "https://www.cricinfo.com/cricketers/aidan-o-connor-1415033",
+      "source_host": "cricinfo.com",
+      "snippet": "# Aidan O’Connor HOME\n## Aidan O’Connor Career Stats\n| Format | Mat | Inns | NO | Runs | HS | Ave | BF | SR | 100s | 50s | 4s | 6s | Ct | St |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| T20s | 3 | 2 | 1 | 5 | 4 | 5.00 | 8 | 62.50 | 0 | 0 | 0 | 0 | 1 | 0 |\n\n| Format | Mat | Inns | Balls | Runs | Wkts | BBI | BBM | Ave | Econ | SR | 4w | 5w | 10w |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| T20s | 3 | 2 | 24 | 35 | 2 | 1/17 | 1/17 | 17.50 | 8.75 | 12.0 | 0 | 0 | 0 |\n\n## Aidan O’Connor T20 Stats\n| Tournament | Teams | Mat | Inns | NO | Runs | HS | Ave | BF | SR | 100s | 50s | 4s | 6s | Ct | St |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| BBL | ST | 3 | 2 | 1 | 5 | 4 | 5.00 | 8 | 62.50 | 0 | 0 | 0 | 0 | 1 | 0 |\n\n| Tournament | Teams | Mat | Inns | Balls | Runs | Wkts | BBI | BBM | Ave | Econ | SR | 4w | 5w | 10w |\n|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|\n| BBL | ST | 3 | 2 | 24 | 35 | 2 | 1/17 | 1/17 | 17.50 | 8.75 | 12.0 | 0 | 0 | 0 |",
+      "content_sha256": "8d16fa5fcb36f99bd267ef374bed624e1bd3cf3e4bd48670c7dd9faad8e0f7e8",
+      "career_t20_appearances": 3,
+      "format_counts": {
+        "BBL": 3
+      },
+      "retrieval_method": "Firecrawl indexed profile snippet"
+    },
+    "Albert Esterhuysen": {
+      "source_url": "https://advancecricket.com/player/albert-esterhuysen/64278686",
+      "source_host": "advancecricket.com",
+      "snippet": "In T20L, Albert Esterhuysen has played 4 matches, scoring 18 runs and a strike rate of 94.70 (high score 11); he has taken 3 wickets at a bowling average of ...",
+      "content_sha256": "de23139ada51e2686baedf0710f115e9e049a6ed40c4e1bc64c00f3a09a73af4",
+      "career_t20_appearances": 4,
+      "format_counts": {
+        "T20L": 4
+      },
+      "retrieval_method": "Firecrawl indexed profile snippet"
+    }
+  }
+}
