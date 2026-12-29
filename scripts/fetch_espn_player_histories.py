@@ -53,6 +53,14 @@ def norm(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
 
 
+def is_t20_fixture_format(value):
+    """Accept T20 fixture labels with explicit men's/women's prefixes."""
+    normalized = str(value or "").strip().upper().replace("’", "'")
+    normalized = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", normalized)
+    compact = re.sub(r"[^A-Z0-9]", "", normalized)
+    return compact.startswith(("T20", "IT20"))
+
+
 class MatchTableParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -222,7 +230,7 @@ def record_key(record):
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
-    if str(target.get("format") or "").upper() not in {"T20", "T20I", "IT20"}:
+    if not is_t20_fixture_format(target.get("format")):
         print("ESPNcricinfo history supplement skipped: target is not T20-family.")
         return 0
     target_gender = str(target.get("gender") or "").casefold()
