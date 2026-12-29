@@ -13,14 +13,18 @@ spec.loader.exec_module(mr)
 def report():
     teams = {"Alpha": [f"A{i}" for i in range(15)], "Beta": [f"B{i}" for i in range(15)]}
     return {
-        "schema_version": "1.0", "report_status": "complete",
+        "schema_version": "1.0", "report_status": "complete", "report_stage": "squad_preview",
         "match": {"team_1": "Alpha", "team_2": "Beta", "date": "2025-12-30",
                   "scheduled_start_utc": "2025-12-30T10:00:00Z", "venue": "Ground"},
-        "sections": {name: {"complete": True, "verified_records":
-                         ([{"name": f"A{i}"} for i in range(15)] if name == "team_1_players" else
-                          [{"name": f"B{i}"} for i in range(15)] if name == "team_2_players" else
-                          [{"source": "https://example.com"}])}
-                     for name in mr.REQUIRED_SECTIONS},
+        "sections": {
+            "head_to_head": {"complete": True, "verified_records": [{"source":"https://example.com"} for _ in range(5)]},
+            "team_form": {"complete": True, "verified_records": [{"source":"https://example.com"} for _ in range(10)]},
+            "venue_last_10": {"complete": True, "verified_records": [{"source":"https://example.com"} for _ in range(10)]},
+            "same_ground_last_5": {"complete": True, "verified_records": [{"source":"https://example.com"} for _ in range(2)]},
+            "ground_stats": {"complete": True, "verified_records": [{"average_first_innings":150}]},
+            "team_1_players": {"complete": True, "verified_records": [{"name": f"A{i}"} for i in range(15)]},
+            "team_2_players": {"complete": True, "verified_records": [{"name": f"B{i}"} for i in range(15)]},
+        },
         "published_squads": teams,
     }
 
