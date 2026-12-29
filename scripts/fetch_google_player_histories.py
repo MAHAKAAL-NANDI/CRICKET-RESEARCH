@@ -317,6 +317,51 @@ def cricbuzz_scorecard_record(payload, player_name, target_date, target_gender, 
     }
 
 
+def canonical_t20_format(value):
+    raw = str(value or "").strip().upper().replace("’", "'")
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
+    compact = re.sub(r"[^A-Z0-9]", "", raw)
+    if compact.startswith("T20I"):
+        return "T20I"
+    if compact.startswith("IT20"):
+        return "IT20"
+    if compact.startswith("T20"):
+        return "T20"
+    return ""
+
+
+def canonical_gender(value):
+    normalized = re.sub(r"[^a-z]", "", str(value or "").casefold())
+    if normalized in {"male", "men", "mens", "man", "m"}:
+        return "male"
+    if normalized in {"female", "women", "womens", "woman", "w", "f"}:
+        return "female"
+    return ""
+
+
+def verified_t20_history_count(records, target_date, target_gender):
+    """Count unique, sourced, pre-fixture T20-family rows that pass the history gate."""
+    seen = set()
+    for row in records or []:
+        if not isinstance(row, dict):
+            continue
+        match_id = str(row.get("match_id") or "").strip()
+        date = str(row.get("date") or "").strip()
+        source = str(row.get("source_url") or row.get("source") or "").strip()
+        if (not match_id or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)
+                or date >= str(target_date) or not source.startswith("https://")):
+            continue
+        if canonical_t20_format(row.get("format")) not in {"T20", "T20I", "IT20"}:
+            continue
+        if canonical_gender(row.get("gender")) != target_gender:
+            continue
+        if not (isinstance(row.get("batting"), dict) and row.get("batting")
+                and isinstance(row.get("bowling"), dict) and row.get("bowling")):
+            continue
+        seen.add(match_id)
+    return len(seen)
+
+
 def merge_history_records(existing, incoming):
     """Merge by date + opponent + format, preserving source provenance and real IDs."""
     merged = {}
@@ -398,8 +443,9 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     ordered = merge_history_records(player.get("recent_matches") or [], fresh)
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
-    player["history_verified_records"] = len(ordered)
-    if len(ordered) == 10:
+    verified_count = verified_t20_history_count(ordered, target_date, target_gender)
+    player["history_verified_records"] = verified_count
+    if verified_count == 10:
         player["history_status"] = "complete_last_10"
     elif player.get("history_status") != "complete_career_under_10":
         player["history_status"] = "partial_verified_history"
@@ -408,7 +454,7 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     if GOOGLE_LABEL not in checked:
         checked.append(GOOGLE_LABEL)
     player["history_sources_checked"] = checked
-    player["history_coverage_note"] = f"{len(ordered)}/10 sourced T20-family scorecards after Google Cricbuzz scorecard discovery."
+    player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google Cricbuzz scorecard discovery."
     return len(fresh)
 
 
@@ -484,8 +530,9 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
 
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
-    player["history_verified_records"] = len(ordered)
-    if len(ordered) == 10:
+    verified_count = verified_t20_history_count(ordered, target_date, target_gender)
+    player["history_verified_records"] = verified_count
+    if verified_count == 10:
         player["history_status"] = "complete_last_10"
     elif player.get("history_status") != "complete_career_under_10":
         player["history_status"] = "partial_verified_history"
@@ -494,7 +541,7 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     if GOOGLE_LABEL not in checked:
         checked.append(GOOGLE_LABEL)
     player["history_sources_checked"] = checked
-    player["history_coverage_note"] = f"{len(ordered)}/10 sourced T20-family scorecards after Google profile discovery."
+    player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google profile discovery."
     return len(fresh)
 
 
@@ -518,7 +565,7 @@ def main(searcher=None, fetcher=None):
             if (player.get("history_status") == "complete_career_under_10"
                     and coverage.get("coverage_complete") is True):
                 continue
-            if len({str(row.get("match_id") or "") for row in records if row.get("match_id")}) >= 10:
+            if verified_t20_history_count(records, target_date, target_gender) >= 10:
                 continue
             name = str(player.get("name") or "Unknown")
             source_errors = []
@@ -531,7 +578,7 @@ def main(searcher=None, fetcher=None):
                 )
             except Exception as exc:
                 source_errors.append("Cricbuzz: " + str(exc))
-            current_count = len(player.get("recent_matches") or [])
+            current_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if current_count < 10:
                 try:
                     espn_count = collect_player_history(
@@ -541,7 +588,7 @@ def main(searcher=None, fetcher=None):
                 except Exception as exc:
                     source_errors.append("ESPNcricinfo: " + str(exc))
             count = cricbuzz_count + espn_count
-            final_count = len(player.get("recent_matches") or [])
+            final_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if count:
                 updated += 1
                 print(f"Google player history: {name} added {count} scorecards; retained {final_count}/10.")
