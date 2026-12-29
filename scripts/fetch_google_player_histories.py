@@ -86,11 +86,21 @@ class ProfileIdentityParser(HTMLParser):
 
 
 class GoogleCricbuzzPerformanceParser(HTMLParser):
-    """Extract real Cricbuzz match IDs from Google-indexed player performance pages."""
+    """Extract Cricbuzz match IDs from performance pages and scorecard URLs.
+
+    A discovered URL is only a candidate. The fetched scorecard payload is
+    independently checked for exact player identity, format, gender, completion,
+    date, and team participation before it can become evidence.
+    """
     PERFORMANCE_RE = re.compile(
         r"^/player-match-performance/match/(\d+)/player/(\d+)/(?:batting|bowling)/?$",
         re.I,
     )
+    SCORECARD_RE = re.compile(
+        r"^/(?:live-cricket-scorecard|live-cricket-score|cricket-match-facts)/(\d+)(?:/[^/]*)*/?$",
+        re.I,
+    )
+    GOOGLE_HOSTS = {"", "google.com", "www.google.com"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -101,20 +111,34 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
             return
         href = dict(attrs).get("href") or ""
         parsed = urllib.parse.urlsplit(href)
-        if parsed.path.startswith("/url"):
+        host = (parsed.hostname or "").casefold()
+        if parsed.path == "/url" and host in self.GOOGLE_HOSTS:
             params = urllib.parse.parse_qs(parsed.query)
             href = (params.get("q") or params.get("url") or [""])[0]
-            parsed = urllib.parse.urlsplit(href)
-        host = (parsed.hostname or "").casefold()
-        match = self.PERFORMANCE_RE.match(parsed.path)
-        if (parsed.scheme == "https"
-                and host in {"cricbuzz.com", "www.cricbuzz.com", "m.cricbuzz.com"}
-                and match):
-            self.matches.append({
-                "match_id": match.group(1),
-                "player_id": match.group(2),
+            parsed = urllib.parse.urlsplit(urllib.parse.unquote(href))
+            host = (parsed.hostname or "").casefold()
+        if parsed.scheme != "https" or host not in {
+            "cricbuzz.com", "www.cricbuzz.com", "m.cricbuzz.com"
+        }:
+            return
+        performance = self.PERFORMANCE_RE.match(parsed.path)
+        scorecard = self.SCORECARD_RE.match(parsed.path)
+        if performance:
+            item = {
+                "match_id": performance.group(1),
+                "player_id": performance.group(2),
                 "url": urllib.parse.urlunsplit(("https", "www.cricbuzz.com", parsed.path.rstrip("/"), "", "")),
-            })
+            }
+        elif scorecard:
+            item = {
+                "match_id": scorecard.group(1),
+                "player_id": None,
+                "url": urllib.parse.urlunsplit(("https", "www.cricbuzz.com", parsed.path.rstrip("/"), "", "")),
+            }
+        else:
+            return
+        if not any(existing["match_id"] == item["match_id"] for existing in self.matches):
+            self.matches.append(item)
 
 
 def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, searcher=None):
@@ -131,14 +155,25 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Blast"',
         f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Max"',
         f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20',
+        # Broader scorecard pages are useful when Google does not index the
+        # player-performance endpoint. The scorecard API still verifies identity.
+        f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20',
+        f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "Big Bash League"',
+        f'site:cricbuzz.com/live-cricket-score/ "{name}" T20',
     ]
     if player_id:
         queries.append(
             f'site:cricbuzz.com/player-match-performance/match/ "{name}" "{player_id}" T20'
         )
+        queries.append(
+            f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "{player_id}" T20'
+        )
     for year in range(target_year, max(target_year - 3, 2000) - 1, -1):
         queries.append(
             f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20 {year}'
+        )
+        queries.append(
+            f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20 {year}'
         )
 
     search = searcher or fetch
