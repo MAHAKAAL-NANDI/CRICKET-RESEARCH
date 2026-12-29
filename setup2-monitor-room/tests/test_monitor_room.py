@@ -14,8 +14,8 @@ def report():
     teams = {"Alpha": [f"A{i}" for i in range(15)], "Beta": [f"B{i}" for i in range(15)]}
     return {
         "schema_version": "1.0", "report_status": "complete",
-        "match": {"team_1": "Alpha", "team_2": "Beta", "date": "2026-12-30",
-                  "scheduled_start_utc": "2026-12-30T10:00:00Z", "venue": "Ground"},
+        "match": {"team_1": "Alpha", "team_2": "Beta", "date": "2025-12-30",
+                  "scheduled_start_utc": "2025-12-30T10:00:00Z", "venue": "Ground"},
         "sections": {name: {"complete": True, "verified_records":
                          ([{"name": f"A{i}"} for i in range(15)] if name == "team_1_players" else
                           [{"name": f"B{i}"} for i in range(15)] if name == "team_2_players" else
@@ -27,8 +27,8 @@ def report():
 
 def event(state, teams, source_type="official"):
     return {"match_key": state["match_key"], "source_url": "https://www.icc-cricket.com/matches/123/scorecard",
-            "source_type": source_type, "observed_at": "2026-12-30T09:10:00Z",
-            "announced_at": "2026-12-30T09:05:00Z", "teams": teams}
+            "source_type": source_type, "observed_at": "2025-12-30T09:10:00Z",
+            "announced_at": "2025-12-30T09:05:00Z", "teams": teams}
 
 
 class MonitorRoomTests(unittest.TestCase):
@@ -67,7 +67,7 @@ class MonitorRoomTests(unittest.TestCase):
 
     def test_toss_requires_approved_official_source(self):
         toss = {"match_key": self.key, "source_url": "https://example.com/toss",
-                "source_type": "official", "observed_at": "2026-12-30T09:10:00Z",
+                "source_type": "official", "observed_at": "2025-12-30T09:10:00Z",
                 "outcome": "Alpha won the toss and elected to bat"}
         with self.assertRaises(ValueError): mr.record_toss(self.state, toss)
 
