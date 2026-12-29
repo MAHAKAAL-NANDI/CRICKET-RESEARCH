@@ -41,6 +41,25 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         profile = resolve_google_profile("Sample Player", searcher=searcher, fetcher=fetcher)
         self.assertEqual(profile["player_id"], "12345")
 
+    def test_verified_registry_profile_is_used_when_google_returns_no_links(self):
+        # These squad players have independently reviewed profile IDs in the
+        # shared ESPN registry; Google link parsing must not be the only route.
+        for name, profile_slug in (
+            ("Albert Esterhuysen", "albert-esterhuysen-1499151"),
+            ("Will Malajczuk", "will-malajczuk-1503855"),
+            ("Hugo Burdon", "hugo-burdon-1292752"),
+            ("Aidan O'Connor", "aidan-o-connor-1415033"),
+        ):
+            def fetcher(url, expected=profile_slug, player=name):
+                self.assertIn(expected, url)
+                return f'<html><head><title>{player} Profile - ESPNcricinfo</title></head></html>'
+            profile = resolve_google_profile(
+                name, searcher=lambda _url: '<html><body>No profile links</body></html>',
+                fetcher=fetcher,
+            )
+            self.assertEqual(profile["player_id"], profile_slug.rsplit("-", 1)[-1])
+            self.assertTrue(profile.get("registry_fallback"))
+
     def test_google_profile_discovery_repeats_distinct_queries_and_deduplicates(self):
         calls = []
         google_html = (
