@@ -86,7 +86,7 @@ jobs:
               # remains active until both official XIs are verified and persisted.
               watch_start=kickoff-timedelta(hours=1)
               active=watch_start <= now
-              # Pre-match preview cadence remains quarter-hourly while watcher
+              # Pre-match research refresh cadence follows the five-minute watcher schedule while watcher
               # is active before kickoff and official XI is still unconfirmed.
               pre_match=watch_start <= now < kickoff
           except Exception as exc:
