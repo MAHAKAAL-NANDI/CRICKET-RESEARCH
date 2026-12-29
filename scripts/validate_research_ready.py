@@ -228,7 +228,7 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
         independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","advancecricket.com"}
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
         if len(expected_ids)!=len(records) or "" in expected_ids:
@@ -250,7 +250,7 @@ def validate_player_history_coverage(player):
             if parsed.scheme!="https" or not host or not re.fullmatch(r"[a-f0-9]{64}",digest):
                 return False, f"{name} short-career evidence is missing a secure URL or fetched-content SHA-256."
             is_official = (
-                host in official_hosts
+                (host in official_hosts and host != "cricclubs.com")
                 or host.endswith(".cricket.com.au")
                 or (host == "cricclubs.com" and parsed.path.startswith("/NTD/"))
             )
@@ -271,7 +271,7 @@ def validate_player_history_coverage(player):
                     source_is_official = (
                         source_parsed.scheme == "https"
                         and (
-                            source_host in official_hosts
+                            (source_host in official_hosts and source_host != "cricclubs.com")
                             or source_host.endswith(".cricket.com.au")
                             or (source_host == "cricclubs.com" and source_parsed.path.startswith("/NTD/"))
                         )
