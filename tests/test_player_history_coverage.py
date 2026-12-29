@@ -260,5 +260,46 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         }
         self.assertIsNone(to_record(row,"2026-12-26","Example Player","12345"))
 
+    def test_full_squad_normalizer_canonicalizes_explicit_mens_t20_labels_only(self):
+        from scripts.enforce_t20_histories import normalize_histories
+        data = {
+            "target_match": {
+                "team_1": "Team A", "team_2": "Team B",
+                "date": "2026-12-30", "format": "Men's T20",
+            },
+            "teams": [{
+                "name": "Team A",
+                "players": [{
+                    "name": "Player One",
+                    "recent_matches": [
+                        {
+                            "date": "2026-12-01", "opponent": "Team X",
+                            "format": "Men's T20 Domestic", "gender": "Men",
+                            "match_id": "t20-1", "source": "https://example.com/t20-1",
+                            "batting": {"runs": 10}, "bowling": {"status": "did_not_bowl"},
+                        },
+                        {
+                            "date": "2026-11-30", "opponent": "Team Y",
+                            "format": "ODI", "gender": "male",
+                            "match_id": "odi-1", "source": "https://example.com/odi-1",
+                            "batting": {"runs": 20}, "bowling": {"status": "did_not_bowl"},
+                        },
+                        {
+                            "date": "2026-11-29", "opponent": "Team Z",
+                            "format": "T20", "gender": "",
+                            "match_id": "unknown-gender", "source": "https://example.com/unknown",
+                            "batting": {"runs": 30}, "bowling": {"status": "did_not_bowl"},
+                        },
+                    ],
+                }],
+            }],
+        }
+        normalize_histories(data, full_published_squads=True)
+        rows = data["teams"][0]["players"][0]["recent_matches"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["format"], "T20")
+        self.assertEqual(rows[0]["gender"], "male")
+        self.assertEqual(rows[0]["match_id"], "t20-1")
+
 if __name__ == "__main__":
     unittest.main()
