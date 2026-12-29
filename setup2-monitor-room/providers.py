@@ -17,7 +17,7 @@ OFFICIAL_HOSTS = (
     "afghanistancricket.net", "zimcricket.org", "kncb.nl", "hkcricket.org",
     "cricketnepal.org.np", "cricketmalaysia.com", "cricketnamibia.com",
     "cricketscotland.com", "emiratescricket.com", "usacricket.org", "ugandacricket.com",
-    "cricket.com.au", "nzcricket.co.nz", "bcb.com.bd", "bigbash.com.au", "bplt20.com.bd", "sa20.co.za",
+    "cricket.com.au", "cricket-australia.pulselive.com", "nzcricket.co.nz", "bcb.com.bd", "bigbash.com.au", "bplt20.com.bd", "sa20.co.za",
     "perthscorchers.com.au", "hobarthurricanes.com.au", "gulfgiants.com",
     "dubaicapitals.com", "ilt20.ae",
 )
