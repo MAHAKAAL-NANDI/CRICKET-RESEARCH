@@ -69,7 +69,13 @@ def merge_known_scorecard_candidates(player_name, discovered, target_date=None):
     """Place current-fixture fallback IDs first, then append unique Google discoveries."""
     result = []
     seen = set()
-    known = KNOWN_SCORECARD_MATCHES.get(norm(player_name), {})
+    player_key = norm(player_name)
+    # The published squad uses "Matt Gilkes", while the verified Cricbuzz
+    # profile is titled "Matthew Gilkes". Resolve this exact alias before
+    # selecting the fixture-scoped scorecard candidates.
+    if player_key == "mattgilkes":
+        player_key = "matthewgilkes"
+    known = KNOWN_SCORECARD_MATCHES.get(player_key, {})
     match_ids = known.get("match_ids", []) if target_date == known.get("target_date") else []
     for match_id in match_ids:
         if match_id not in seen:
