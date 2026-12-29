@@ -17,7 +17,7 @@ OFFICIAL_HOSTS = (
     "afghanistancricket.net", "zimcricket.org", "kncb.nl", "hkcricket.org",
     "cricketnepal.org.np", "cricketmalaysia.com", "cricketnamibia.com",
     "cricketscotland.com", "emiratescricket.com", "usacricket.org", "ugandacricket.com",
-    "cricket.com.au", "bigbash.com.au", "bplt20.com.bd", "sa20.co.za",
+    "cricket.com.au", "nzcricket.co.nz", "bcb.com.bd", "bigbash.com.au", "bplt20.com.bd", "sa20.co.za",
     "perthscorchers.com.au", "hobarthurricanes.com.au", "gulfgiants.com",
     "dubaicapitals.com", "ilt20.ae",
 )
@@ -75,9 +75,14 @@ def poll_official_sources(state):
             text = " ".join(visible.parts)
             teams = (match["team_1"], match["team_2"])
             date = datetime.strptime(str(match["date"]), "%Y-%m-%d")
-            date_forms = (date.strftime("%-d %B %Y"), date.strftime("%d %B %Y").lstrip("0"))
-            date_ok = any(form.casefold() in text.casefold() for form in date_forms)
-            if date_ok and all(visible_name_match(text, team) for team in teams):
+            date_forms = (date.strftime("%-d %B %Y"), date.strftime("%d %B %Y").lstrip("0"),
+                          date.strftime("%B %-d, %Y"))
+            date_pattern = re.compile(
+                rf"\\b{date.day}(?:st|nd|rd|th)?\\s+{date.strftime('%B')}[,]?\\s+{date.year}\\b", re.I
+            )
+            date_ok = any(form.casefold() in text.casefold() for form in date_forms) or bool(date_pattern.search(text))
+            fixture_page_ok = date_ok and all(visible_name_match(text, team) for team in teams)
+            if fixture_page_ok:
                 toss = re.search(
                     r"([A-Za-z0-9 .&'()-]+?)\s+won\s+the\s+toss\s+and\s+elected\s+to\s+(bat|field)",
                     text, re.I,
@@ -89,7 +94,7 @@ def poll_official_sources(state):
                             "source_url":final_url,"source_type":"official",
                             "observed_at":datetime.now(timezone.utc).isoformat(),
                             "outcome":toss.group(0).strip()})
-            xi = extract_rendered_board_xi(page, teams)
+            xi = extract_rendered_board_xi(page, teams) if fixture_page_ok else None
             if xi:
                 squads = state.get("published_squads") or {}
                 resolved = {}
