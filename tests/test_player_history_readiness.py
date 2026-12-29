@@ -24,7 +24,9 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         player = {
             "name": "Example Player",
             "history_required_records": 10,
-            "recent_matches": [{"match_id": "m1"}],
+            "recent_matches": [{"match_id": "m1", "source_url": "https://archive.example/m1",
+                "source_name": "Verified archive", "match_date": "2026-12-01",
+                "fetched_at": "2026-12-24T08:00:00+00:00"}],
             "history_status": "partial_verified_history",
             "history_checked_at": "2026-12-24T08:00:00+00:00",
             "history_sources_checked": ["Cricsheet"],
