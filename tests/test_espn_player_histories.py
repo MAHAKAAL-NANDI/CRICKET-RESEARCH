@@ -11,7 +11,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
     def test_current_bbl_squad_players_have_verified_profile_ids(self):
         expected = {
             "hugoburdon": "1292752",
-            "albertesterhuysen": "1462973",
+            "albertesterhuysen": "1499151",
             "willmalajczuk": "1503855",
             "calvinharrison": "859899",
             "joelcurtis": "1334874",
