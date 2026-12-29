@@ -121,14 +121,14 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
             # Keep all history fields intact while the full published squads
             # are being researched. Filtering must never happen before this pass.
             players.append(old)
-        output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_checked_at": checked})
+        output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_snapshot_loaded_at": checked, "squad_refresh_verified": False})
 
     data["teams"] = output
     data["squad_source"] = {
         "source": source, "sources": team_sources,
         "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
         "fixture_key": key,
-        "checked_at": checked,
+        "snapshot_loaded_at": checked, "refresh_verified": False,
         "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
                  if apply_verified_xi else "Verified official XI retained; squad extras removed."
                  if filter_to_xi else
@@ -137,14 +137,15 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     }
     data["published_squads"] = {
         "source": source, "sources": team_sources, "status": "published_match_squads",
-        "fixture_key": key, "checked_at": checked,
+        "fixture_key": key, "snapshot_loaded_at": checked, "refresh_verified": False,
         "teams": {team: [str(n).strip() for n in squads[team] if str(n).strip()] for team in expected}
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = [len(team["players"]) for team in output]
     stage = ("verified official XI after full-squad collection" if apply_verified_xi else
              "verified official XI" if filter_to_xi else "full published squads")
-    print(f"Loaded {stage}: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+    print(f"Loaded fixture squad snapshot (NOT source-refreshed): {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+    print("WARNING: fixture squad names are not evidence of a live source refresh.")
 
 
 if __name__ == "__main__":
