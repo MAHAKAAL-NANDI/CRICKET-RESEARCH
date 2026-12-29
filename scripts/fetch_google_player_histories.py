@@ -202,7 +202,7 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     existing_status = str(player.get("history_status") or "")
     existing_rows = list(player.get("recent_matches") or [])
     existing_complete10 = existing_status == "verified_10_recent" or (existing_status == "complete_last_10" and len(existing_rows) >= 10)
-    existing_short = existing_status == "verified_short_career" or existing_status == "complete_career_under_10"
+    existing_short = existing_status == "verified_short_career"
     if existing_complete10 and len(ordered) < 10:
         # Monotonic protection: a weaker refresh cannot downgrade verified coverage.
         player["history_status"] = existing_status
