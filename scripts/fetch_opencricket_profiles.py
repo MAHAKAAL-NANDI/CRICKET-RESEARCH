@@ -232,6 +232,8 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
                 "status": "RETRY_REQUIRED", "last_error": message,
                 "checked_at": datetime.now(timezone.utc).isoformat(),
             }
+    data["opencricket_profile_batch"]["player_names"] = list(dict.fromkeys(batch_names))
+    data["opencricket_profile_batch"]["requested_players"] = len(set(norm(name) for name in batch_names))
     data["opencricket_profile_batch"]["request_count"] = int(batch.get("request_count") or 0) + request_count[0]
     data["opencricket_profile_batch"]["checked_at"] = datetime.now(timezone.utc).isoformat()
     data["opencricket_profile_status"] = "success" if updated else ("partial" if errors else "no_new_profiles")
