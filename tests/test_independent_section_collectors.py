@@ -22,10 +22,12 @@ class IndependentSectionCollectorTests(unittest.TestCase):
                              + runner.SHORT_CAREER_AUDITS + runner.OPTIONAL_FALLBACK_COLLECTORS):
             self.assertTrue((runner.ROOT / "scripts" / script).is_file(), script)
 
-    def test_primary_collectors_reserve_the_full_google_gap_fill_budget(self):
+    def test_primary_collectors_reserve_google_and_short_career_audit_budgets(self):
         google_budget = sum(cap for _, _, cap in runner.GOOGLE_GAP_FILL)
-        self.assertEqual(runner.GOOGLE_RESERVE_SECONDS, google_budget)
+        audit_budget = sum(cap for _, _, cap in runner.SHORT_CAREER_AUDITS)
+        self.assertEqual(runner.GOOGLE_RESERVE_SECONDS, google_budget + audit_budget)
         self.assertGreaterEqual(google_budget, 600)
+        self.assertGreaterEqual(audit_budget, 180)
 
     def test_workflow_step_timeouts_allow_the_full_collector_budget(self):
         import re
