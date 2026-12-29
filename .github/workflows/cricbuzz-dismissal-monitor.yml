@@ -75,6 +75,22 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # Setup 2's live Monitor Room starts only after the final-XI report
+          # was actually confirmed by Telegram for this exact fixture. The
+          # separate official-XI watcher remains responsible for pre-alert XI polling.
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from scripts.monitor_room_gate import validate_monitor_room_activation
+          data = json.loads(Path("data/research.json").read_text(encoding="utf-8"))
+          ready, reason = validate_monitor_room_activation(data)
+          if not ready:
+              print("MONITOR ROOM inactive: " + reason)
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("skip=true\\n")
+              raise SystemExit(0)
+          print("MONITOR ROOM activated for the fixture: " + reason)
+          PY
           MATCH_ID="${INPUT_MATCH_ID:-$CONFIGURED_MATCH_ID}"
           if [ -z "$MATCH_ID" ]; then
             MATCH_ID="$(python -c 'import json; print(json.load(open("data/research.json")).get("target_match", {}).get("cricbuzz_match_id", ""))')"
