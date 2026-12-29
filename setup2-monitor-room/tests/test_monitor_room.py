@@ -65,11 +65,24 @@ class MonitorRoomTests(unittest.TestCase):
         self.assertTrue(mr.trim_at_start(self.state, datetime(2025,12,30,10,0,tzinfo=timezone.utc)))
         self.assertEqual(len(self.state["active_players"]["Alpha"]), 11)
 
+    def test_fixture_identity_includes_venue(self):
+        other = report()
+        other["match"]["venue"] = "Different Ground"
+        self.assertNotEqual(mr.validate_report(self.data), mr.validate_report(other))
+
     def test_toss_requires_approved_official_source(self):
         toss = {"match_key": self.key, "source_url": "https://example.com/toss",
                 "source_type": "official", "observed_at": "2025-12-30T09:10:00Z",
                 "outcome": "Alpha won the toss and elected to bat"}
         with self.assertRaises(ValueError): mr.record_toss(self.state, toss)
+
+    def test_official_toss_is_recorded(self):
+        toss = {"match_key": self.key, "source_url": "https://www.icc-cricket.com/matches/123/scorecard",
+                "source_type": "official", "observed_at": "2025-12-30T09:10:00Z",
+                "outcome": "Alpha won the toss and elected to bat"}
+        mr.record_toss(self.state, toss)
+        self.assertEqual(self.state["toss"]["status"], "verified")
+        self.assertIn("elected to bat", self.state["toss"]["outcome"])
 
     def test_unofficial_xi_rejected(self):
         xi = event(self.state, {"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]}, "unofficial")
@@ -97,6 +110,8 @@ class MonitorRoomTests(unittest.TestCase):
         self.assertTrue(live_path.exists())
         rendered = __import__("json").loads(live_path.read_text(encoding="utf-8"))
         self.assertEqual(len(rendered["sections"]["team_1_players"]["verified_records"]), 15)
+        self.assertEqual(rendered["monitor_room"]["match_status"], "pre_match")
+        self.assertEqual(rendered["monitor_room"]["toss"]["status"], "pending")
         self.assertTrue(report_path.exists())
         self.assertTrue(state_path.exists())
 
