@@ -66,6 +66,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
     def test_same_fixture_does_not_retain_players_removed_from_current_published_squad(self):
         fixture = self.fixture()
         research = self.research()
+        research["official_playing_xi"] = {"status": "unconfirmed"}
         research["squad_source"] = {
             "status": "published_match_squads",
             "fixture_key": "Team A|Team B|2099-12-20",
