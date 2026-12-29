@@ -55,6 +55,10 @@ class NorthernTerritoryTopEndHistoryTests(unittest.TestCase):
             "<h1>Top End T20 Series</h1><p>Albert Esterhuysen</p><p>No Result</p>",
             "Albert Esterhuysen",
         ))
+        self.assertFalse(scorecard_is_valid(
+            "<h1>Top End T20 Series</h1><p>Albert Esterhuysen</p><p>Team A won by 4 runs (DLS method)</p>",
+            "Albert Esterhuysen",
+        ))
 
 
 if __name__ == "__main__":
