@@ -350,14 +350,14 @@ jobs:
           if [ "$FINAL_READY" = "true" ] && [ "$XI_CONFIRMED" = "true" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
             echo "stage=final_xi" >> "$GITHUB_OUTPUT"
-          elif [ "$PREVIEW_READY" = "true" ] && [ "$XI_CONFIRMED" != "true" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "stage=squad_preview_internal_only" >> "$GITHUB_OUTPUT"
-            echo "::notice::Published-squad preview is complete but remains internal-only until both official XIs are verified."
+          elif [ "$PREVIEW_READY" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "stage=squad_preview" >> "$GITHUB_OUTPUT"
+            echo "::notice::Complete published-squad report verified; Telegram alert is permitted now without waiting for official XIs."
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "stage=blocked" >> "$GITHUB_OUTPUT"
-            echo "::warning::No complete verified-XI report stage; Telegram delivery remains blocked."
+            echo "::warning::Report sections or published-squad histories are incomplete; Telegram delivery remains blocked."
           fi
       - name: Check if this match report has already been delivered
         id: delivery
@@ -405,12 +405,15 @@ jobs:
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           final_ready = os.environ.get("FINAL_READY") == "true"
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
-          if not (xi_confirmed and final_ready):
+          preview_ready = os.environ.get("PREVIEW_READY") == "true"
+          if xi_confirmed and final_ready:
+              expected_stage = "final_xi"
+          elif preview_ready:
+              expected_stage = "squad_preview"
+          else:
               raise SystemExit(
-                  "Refusing Telegram delivery: both exact-fixture official XIs and every final report section must be verified. "
-                  "Published-squad previews are internal-only."
+                  "Refusing Telegram delivery: the full published-squad report and all shared report sections are not verified."
               )
-          expected_stage = "final_xi"
           expected_status = "telegram_confirmed"
           def valid_receipt(receipt):
               mid = receipt.get("telegram_message_id")
@@ -612,9 +615,14 @@ jobs:
           report_stage = os.environ.get("REPORT_STAGE", "")
           final_ready = os.environ.get("FINAL_READY") == "true"
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
-          if report_stage != "final_xi" or not final_ready or not xi_confirmed:
+          preview_ready = os.environ.get("PREVIEW_READY") == "true"
+          stage_ready = (
+              (report_stage == "final_xi" and final_ready and xi_confirmed)
+              or (report_stage == "squad_preview" and preview_ready)
+          )
+          if not stage_ready:
               raise SystemExit(
-                  "Refusing Telegram send: only a complete report with both verified official XIs may be delivered."
+                  "Refusing Telegram send: the selected report stage is not fully verified."
               )
           if not report.is_file():
               raise SystemExit("Rendered report image is missing.")
