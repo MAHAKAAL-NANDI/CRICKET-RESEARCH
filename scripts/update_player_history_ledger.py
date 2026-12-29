@@ -77,6 +77,20 @@ def refresh_player_history_ledger(data, checked_at=None):
             squad_total += 1
             records = player.get("recent_matches") or []
             verified = [row for row in records if _record_is_verified(row)]
+            # A fully reconciled short T20 career can arrive from the independent
+            # career-audit collector with a provisional partial status. Let the
+            # strict coverage validator decide whether the evidence is sufficient;
+            # only promote the status when every official/independent check passes.
+            if (
+                1 <= len(records) < 10
+                and player.get("history_status") == "partial_verified_history"
+                and (player.get("history_career_coverage") or {}).get("coverage_complete") is True
+            ):
+                provisional_status = player.get("history_status")
+                player["history_status"] = "complete_career_under_10"
+                audited_ok, _ = validate_player_history_coverage(player)
+                if not audited_ok:
+                    player["history_status"] = provisional_status
             coverage_ok, _ = validate_player_history_coverage(player)
             prior = player.get("history_recovery") or {}
             failures = _player_failures(data, player)
