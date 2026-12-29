@@ -133,9 +133,13 @@ class FenStatsVenueTests(unittest.TestCase):
           </table>
         </section>
         """
-        self.assertEqual(MODULE.exhaustive_match_count(panel), 57)
+        self.assertIsNone(MODULE.exhaustive_match_index(panel))
+        matching = panel.replace("Show all 57 matches", "Show all 1 matches")
+        self.assertEqual(MODULE.exhaustive_match_index(matching), {
+            "declared_total": 1, "observed_total": 1,
+        })
         preview = panel.replace("Show all 57 matches", "Last 20 matches")
-        self.assertIsNone(MODULE.exhaustive_match_count(preview))
+        self.assertIsNone(MODULE.exhaustive_match_index(preview))
 
     def test_incomplete_index_cannot_claim_exhaustive_same_ground_coverage(self):
         rows = [
@@ -157,7 +161,17 @@ class FenStatsVenueTests(unittest.TestCase):
                 "coverage_by_team": {"Brisbane Heat": 5, "Adelaide Strikers": 5},
             },
         }
-        MODULE.apply_filtered_rows(data, "The Gabba, Brisbane, Australia", rows)
+        MODULE.apply_filtered_rows(
+            data, "The Gabba, Brisbane, Australia", rows,
+            {
+                "complete": True,
+                "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+                "declared_total": 7,
+                "observed_total": 6,
+                "format": "T20",
+                "gender": "male",
+            },
+        )
         same = data["same_ground_last_5"]
         self.assertNotIn("coverage_complete", same)
         self.assertNotIn("coverage_source_url", same)
