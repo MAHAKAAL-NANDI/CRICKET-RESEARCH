@@ -1,4 +1,7 @@
 import unittest
+import json
+from pathlib import Path
+
 
 from scripts.fetch_northern_territory_top_end_histories import (
     batting_stats,
@@ -6,10 +9,26 @@ from scripts.fetch_northern_territory_top_end_histories import (
     parse_date,
     parse_record_table,
     scorecard_is_valid,
+    fixture_snapshot_records,
 )
 
 
 class NorthernTerritoryTopEndHistoryTests(unittest.TestCase):
+
+    def test_fixture_snapshot_accepts_www_host_and_keeps_valid_records_granularly(self):
+        snapshot_path = Path(__file__).resolve().parents[1] / "data" / "evidence" / "perth-scorchers-sydney-thunder-2026-12-30-player-history-snapshots.json"
+        snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        player = {"name": "Joel Curtis"}
+        accepted = fixture_snapshot_records(snapshot, player, "2026-12-30")
+        self.assertIn("cricclubs_ntd:1152", {row["match_id"] for row in accepted})
+        self.assertGreater(len(accepted), 1)
+
+        # One corrupted row must be excluded without discarding its valid siblings.
+        altered = json.loads(json.dumps(snapshot))
+        altered["players"]["Joel Curtis"][0]["source_digest"] = "0" * 64
+        filtered = fixture_snapshot_records(altered, player, "2026-12-30")
+        self.assertEqual(len(filtered), len(accepted) - 1)
+
     def test_parses_player_batting_record_and_real_scorecard_id(self):
         html = """
         <table>
