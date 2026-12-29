@@ -29,6 +29,18 @@ class PlayerRoleVerificationTests(unittest.TestCase):
         }
         self.assertFalse(validate_player_role(player)[0])
 
+    def test_naive_or_future_role_verification_timestamp_is_rejected(self):
+        player = {
+            "name": "Example Player", "role_verified": True,
+            "role_category": "Batter",
+            "role_source_url": "https://team.example/player",
+            "role_source_name": "Official team profile",
+            "role_verified_at": "2099-12-28T12:00:00Z",
+        }
+        ok, reason = validate_player_role(player)
+        self.assertFalse(ok)
+        self.assertIn("valid category/source/timestamp", reason)
+
     def test_valid_role_metadata_does_not_pass_when_flag_is_false(self):
         player = {
             "name": "Example Player", "role_verified": False,
