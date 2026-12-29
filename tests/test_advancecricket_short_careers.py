@@ -60,6 +60,39 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertTrue(validate_player_history_coverage(player)[0])
         self.assertEqual(len(player["history_career_coverage"]["evidence"][0]["source_urls"]), 3)
 
+    def test_audit_accepts_ntd_official_scorecards_for_albert_short_career(self):
+        player = {
+            "name": "Albert Esterhuysen",
+            "recent_matches": [
+                {
+                    "date": date, "opponent": opponent, "format": "T20",
+                    "gender": "male", "match_id": match_id,
+                    "source": url, "sources": [url],
+                    "batting": {"runs": runs}, "bowling": {"wickets": wickets},
+                }
+                for date, opponent, match_id, url, runs, wickets in [
+                    ("2025-08-24", "Pakistan Shaheens", "cricclubs_ntd:1149",
+                     "https://cricclubs.com/NTD/viewScorecard.do?matchId=1149&clubId=1001105", 7, 1),
+                    ("2025-08-19", "Adelaide Strikers", "cricclubs_ntd:1112",
+                     "https://cricclubs.com/NTD/viewScorecard.do?matchId=1112&clubId=1001105", 11, 0),
+                    ("2025-08-17", "Bangladesh A", "cricclubs_ntd:1089",
+                     "https://cricclubs.com/NTD/viewScorecard.do?matchId=1089&clubId=1001105", 0, 1),
+                    ("2025-08-15", "Chicago Kingsmen", "cricclubs_ntd:1071",
+                     "https://cricclubs.com/NTD/viewScorecard.do?matchId=1071&clubId=1001105", 4, 0),
+                ]
+            ],
+        }
+        profile_url = "https://advancecricket.com/player/albert-esterhuysen/64278686"
+        def fake_fetch(url):
+            if url == profile_url:
+                return b"<p>Albert Esterhuysen</p><p>In T20L, Albert Esterhuysen has played 4 matches.</p>"
+            return b"<html>Albert Esterhuysen Top End T20 scorecard</html>"
+        with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=fake_fetch):
+            changed, message = audit_player(player, "2026-12-30")
+        self.assertTrue(changed, message)
+        self.assertEqual(player["history_status"], "complete_career_under_10")
+        self.assertTrue(validate_player_history_coverage(player)[0])
+
     def test_audit_does_not_mark_short_career_when_independent_total_disagrees(self):
         player = {
             "name": "Will Malajczuk",
