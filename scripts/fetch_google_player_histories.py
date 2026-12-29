@@ -281,8 +281,8 @@ def cricbuzz_scorecard_record(payload, player_name, target_date, target_gender, 
         payload.get("matchResult"),
     )).casefold()
     if (not result_text
-            or re.search(r"\\bno result\\b|\\babandoned\\b|\\bcancelled\\b|\\bdls\\b|duckworth|revised target|rain rule", result_text)
-            or not re.search(r"\\bwon by\\b|\\btied\\b|\\btie\\b|\\bdraw\\b|\\bsuper over\\b", result_text)):
+            or re.search(r"\bno result\\b|\\babandoned\\b|\\bcancelled\\b|\\bdls\\b|duckworth|revised target|rain rule", result_text)
+            or not re.search(r"\bwon by\\b|\\btied\\b|\\btie\\b|\\bdraw\\b|\\bsuper over\\b", result_text)):
         return None
 
     team1 = str((header.get("team1") or {}).get("name") or "").strip()
