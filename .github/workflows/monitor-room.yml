@@ -46,6 +46,8 @@ jobs:
             done
           fi
       - name: Poll official toss/XI sources and live scorecard
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: python setup2-monitor-room/providers.py
       - name: Persist MONITOR ROOM-owned state only
         run: |
