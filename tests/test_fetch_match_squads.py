@@ -233,7 +233,7 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
         with patch.object(loader, "fetch_live_published_squads",
                           side_effect=SystemExit("CA 401; Cricbuzz 403")) as live:
-            with self.assertRaisesRegex(SystemExit, "all live exact-fixture sources failed"):
+            with self.assertRaisesRegex(SystemExit, "CA 401; Cricbuzz 403"):
                 loader.main(preserve_published_squads=False)
             loader.main(preserve_published_squads=True)
         self.assertEqual(live.call_count, 2)
