@@ -147,8 +147,11 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
                 seen.add(k)
                 unique.append((name, player))
     selected = unique[:remaining]
-    selected_names = [name for name, _ in selected]
-    batch_names = list(dict.fromkeys(prior_names + selected_names))
+    # Do not mark a whole selected batch as attempted before the API calls run.
+    # A 429 can stop this collector midway; only successfully completed profiles
+    # consume the per-fixture profile allowance. Failed/unreached players remain
+    # eligible for a later run instead of being permanently skipped.
+    batch_names = list(dict.fromkeys(prior_names))
     data["opencricket_profile_batch"] = {
         "target_match_key": target_key, "player_names": batch_names,
         "requested_players": len(batch_names),
@@ -186,21 +189,49 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
             search_payload, _, _ = rate_limited_get("/search", {"q": name, "type": "player", "limit": 10})
             player_id = exact_player_id(search_rows(search_payload), name)
             if not player_id:
-                errors.append(name + ": no unique exact-name player match")
+                message = name + ": no unique exact-name player match"
+                errors.append(message)
+                player["opencricket_history_recovery"] = {
+                    "status": "IDENTITY_UNVERIFIED", "last_error": message,
+                    "checked_at": datetime.now(timezone.utc).isoformat(),
+                }
                 continue
             profile_payload, _, profile_url = rate_limited_get("/players/" + urllib.parse.quote(player_id, safe="_-"))
             record = profile_record(name, profile_payload, profile_url)
             if not record:
-                errors.append(name + ": profile response did not match requested player")
+                message = name + ": profile response did not match requested player"
+                errors.append(message)
+                player["opencricket_history_recovery"] = {
+                    "status": "IDENTITY_UNVERIFIED", "last_error": message,
+                    "checked_at": datetime.now(timezone.utc).isoformat(),
+                }
                 continue
             player["opencricket_profile"] = record
+            player["opencricket_history_recovery"] = {
+                "status": "SOURCE_PROFILE_FOUND", "last_error": "",
+                "checked_at": datetime.now(timezone.utc).isoformat(),
+            }
+            batch_names.append(name)
             updated += 1
         except urllib.error.HTTPError as exc:
-            errors.append(name + ": HTTP " + str(exc.code))
+            message = name + ": HTTP " + str(exc.code)
+            errors.append(message)
+            player["opencricket_history_recovery"] = {
+                "status": "RETRY_REQUIRED", "last_error": message,
+                "checked_at": datetime.now(timezone.utc).isoformat(),
+            }
             if exc.code == 429:
+                # Stop spending requests while the provider is throttling, but
+                # leave this and all unprocessed players out of player_names so
+                # the next research run can resume them safely.
                 break
         except Exception as exc:
-            errors.append(name + ": " + str(exc)[:180])
+            message = name + ": " + str(exc)[:180]
+            errors.append(message)
+            player["opencricket_history_recovery"] = {
+                "status": "RETRY_REQUIRED", "last_error": message,
+                "checked_at": datetime.now(timezone.utc).isoformat(),
+            }
     data["opencricket_profile_batch"]["request_count"] = int(batch.get("request_count") or 0) + request_count[0]
     data["opencricket_profile_batch"]["checked_at"] = datetime.now(timezone.utc).isoformat()
     data["opencricket_profile_status"] = "success" if updated else ("partial" if errors else "no_new_profiles")
