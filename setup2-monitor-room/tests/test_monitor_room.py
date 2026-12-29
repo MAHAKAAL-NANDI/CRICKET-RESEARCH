@@ -127,6 +127,9 @@ class MonitorRoomTests(unittest.TestCase):
         _, first = mr.ingest_report(report_path)
         old_digest = first["report_sha256"]
         final = report()
+        final["report_stage"] = "final_xi"
+        final["sections"]["team_1_players"]["verified_records"] = [{"name": f"A{i}"} for i in range(11)]
+        final["sections"]["team_2_players"]["verified_records"] = [{"name": f"B{i}"} for i in range(11)]
         final["official_playing_xi"] = {
             "source": "https://www.icc-cricket.com/matches/123/scorecard",
             "announced_at": "2025-12-30T09:05:00Z",
