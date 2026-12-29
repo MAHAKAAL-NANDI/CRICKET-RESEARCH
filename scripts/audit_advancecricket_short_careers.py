@@ -64,14 +64,15 @@ def profile_t20_total(html, player_name):
         raise ValueError("AdvanceCricket profile does not identify the exact player")
     formats = "|".join(sorted(T20_FORMATS, key=len, reverse=True))
     pattern = re.compile(
-        r"\bIn\s+(" + formats + r")\s*,\s*" + re.escape(player_name)
-        + r"\s+has\s+played\s+(\d+)\s+matches\b",
+        r"\bIn\s+(" + formats + r")\s*,\s*(.*?)\s+has\s+played\s+(\d+)\s+matches\b",
         re.I,
     )
     counts = {}
     for match in pattern.finditer(visible):
+        if norm(match.group(2)) != norm(player_name):
+            continue
         label = match.group(1).upper()
-        counts[label] = max(counts.get(label, 0), int(match.group(2)))
+        counts[label] = max(counts.get(label, 0), int(match.group(3)))
     if not counts:
         raise ValueError("AdvanceCricket profile has no parseable T20-family career totals")
     return sum(counts.values()), counts
