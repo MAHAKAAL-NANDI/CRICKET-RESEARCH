@@ -61,13 +61,15 @@ class MonitorRoomTests(unittest.TestCase):
         self.assertEqual(mr.tick(self.state, at), "watchdog_active")
         self.assertTrue(self.state["watchdog_started"])
 
-    def test_xi_is_not_trimmed_until_scheduled_start(self):
+    def test_xi_is_trimmed_when_verified_but_match_goes_live_only_at_start(self):
         xi = event(self.state, {"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]})
         mr.record_official_xi(self.state, xi)
-        self.assertEqual(len(self.state["active_players"]["Alpha"]), 15)
+        self.assertTrue(mr.trim_at_start(self.state, datetime(2025,12,30,9,10,tzinfo=timezone.utc)))
+        self.assertEqual(len(self.state["active_players"]["Alpha"]), 11)
+        self.assertEqual(self.state["match_status"], "pre_match")
         self.assertFalse(mr.trim_at_start(self.state, datetime(2025,12,30,9,59,tzinfo=timezone.utc)))
         self.assertTrue(mr.trim_at_start(self.state, datetime(2025,12,30,10,0,tzinfo=timezone.utc)))
-        self.assertEqual(len(self.state["active_players"]["Alpha"]), 11)
+        self.assertEqual(self.state["match_status"], "live")
 
     def test_fixture_identity_includes_venue(self):
         other = report()
@@ -140,9 +142,11 @@ class MonitorRoomTests(unittest.TestCase):
         _, updated = mr.ingest_report(report_path)
         self.assertNotEqual(updated["report_sha256"], old_digest)
         self.assertEqual(updated["official_xi"]["status"], "verified")
-        self.assertEqual(len(updated["active_players"]["Alpha"]), 15)
+        self.assertEqual(len(updated["active_players"]["Alpha"]), 11)
+        self.assertEqual(updated["match_status"], "pre_match")
         mr.trim_at_start(updated, datetime(2025,12,30,10,0,tzinfo=timezone.utc))
         self.assertEqual(len(updated["active_players"]["Alpha"]), 11)
+        self.assertEqual(updated["match_status"], "live")
 
     def test_cleanup_is_match_scoped_and_removes_monitor_room_inbox_copy(self):
         token = mr.safe_key(self.key)
