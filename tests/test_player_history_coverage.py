@@ -76,7 +76,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(validate_player_history_coverage(player)[0])
 
     def test_accepts_complete_short_career_only_with_two_source_audits(self):
-        player=self.player(5,"complete_career_under_10")
+        player=self.player(5,"verified_short_career")
         player["history_career_coverage"]={
             "career_t20_appearances":5,
             "verified_match_records":5,
@@ -155,7 +155,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
 
     def test_history_normalizer_preserves_only_valid_audited_short_career(self):
         key="Team A|Team B|2026-12-26"
-        player=self.player(3,"complete_career_under_10")
+        player=self.player(3,"verified_short_career")
         player["recent_matches"]=[
             {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
              "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
@@ -173,7 +173,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
               "cricsheet_history_target_key":key,
               "teams":[{"name":"Team A","players":[player]}]}
         normalize_histories(data,mark=True,checked="2026-12-25T12:00:00+00:00")
-        self.assertEqual(player["history_status"],"complete_career_under_10")
+        self.assertEqual(player["history_status"],"verified_short_career")
         self.assertTrue(validate_player_history_coverage(player)[0])
 
     def test_history_normalizer_downgrades_unsubstantiated_short_career(self):
