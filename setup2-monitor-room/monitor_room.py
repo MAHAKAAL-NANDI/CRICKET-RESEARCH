@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import hashlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -37,7 +38,8 @@ def match_key(match):
 
 
 def safe_key(key):
-    return re.sub(r"[^A-Za-z0-9_.-]+", "_", key)
+    prefix = re.sub(r"[^A-Za-z0-9_.-]+", "_", key)[:80].strip("._-") or "match"
+    return prefix + "-" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
 
 
 def validate_report(report):
@@ -101,6 +103,7 @@ def ingest_report(path):
         "activated": False, "watchdog_started": False,
         "toss": {"status": "pending", "outcome": None, "source": None, "observed_at": None},
         "official_xi": {"status": "pending", "source": None, "observed_at": None, "announced_at": None, "teams": {}},
+        "published_squads": {team: list(squads[team]) for team in (match["team_1"], match["team_2"])},
         "active_players": {team: list(squads[team]) for team in (match["team_1"], match["team_2"])},
         "dismissed_players": {match["team_1"]: [], match["team_2"]: []},
         "match_status": "pre_match", "last_checked_at": None,
@@ -116,11 +119,30 @@ def verify_event_identity(event, state):
     if urlparse(source).scheme != "https" or not urlparse(source).netloc:
         raise ValueError("Event requires an HTTPS source URL.")
     observed = parse_time(event.get("observed_at"))
+    if observed > datetime.now(timezone.utc) + timedelta(minutes=1):
+        raise ValueError("Event observation timestamp is in the future.")
     return observed
+
+
+def official_source_url(value):
+    from urllib.parse import urlparse
+    host = (urlparse(str(value or "")).hostname or "").casefold().rstrip(".")
+    allowed = ("icc-cricket.com","bcci.tv","scores-bcci.epicon.in","bccitv-widget.epicon.in",
+        "ecb.co.uk","pcb.com.pk","cricket.co.za","nzc.nz","windiescricket.com",
+        "tigercricket.com.bd","srilankacricket.lk","cricket.af","cricketireland.ie",
+        "afghanistancricket.net","zimcricket.org","kncb.nl","hkcricket.org",
+        "cricketnepal.org.np","cricketmalaysia.com","cricketnamibia.com",
+        "cricketscotland.com","emiratescricket.com","usacricket.org","ugandacricket.com",
+        "cricket.com.au","bigbash.com.au","bplt20.com.bd","sa20.co.za",
+        "perthscorchers.com.au","hobarthurricanes.com.au","gulfgiants.com",
+        "dubaicapitals.com","ilt20.ae")
+    return any(host == item or host.endswith("." + item) for item in allowed)
 
 
 def record_toss(state, event):
     observed = verify_event_identity(event, state)
+    if event.get("source_type") != "official" or not official_source_url(event.get("source_url")):
+        raise ValueError("Toss must be sourced from an approved official cricket source.")
     if not str(event.get("outcome") or "").strip():
         raise ValueError("Toss outcome is empty.")
     state["toss"] = {"status": "verified", "outcome": event["outcome"],
@@ -129,9 +151,14 @@ def record_toss(state, event):
 
 def record_official_xi(state, event):
     observed = verify_event_identity(event, state)
-    if event.get("source_type") != "official":
-        raise ValueError("Playing XI must come from an official source.")
-    announced = parse_time(event.get("announced_at"))
+    if event.get("source_type") not in {"official", "official_live_scorecard"} or not official_source_url(event.get("source_url")):
+        raise ValueError("Playing XI must come from an approved official cricket source.")
+    announced = parse_time(event["announced_at"]) if event.get("announced_at") else None
+    if not announced and not (event.get("source_type") == "official_live_scorecard"
+            and "exact fixture" in str(event.get("verification_method") or "").casefold()
+            and "scorecard" in str(event.get("verification_method") or "").casefold()
+            and "11" in str(event.get("verification_method") or "")):
+        raise ValueError("Official XI needs an announcement timestamp or verified official scorecard evidence.")
     teams = event.get("teams")
     expected = (state["match"]["team_1"], state["match"]["team_2"])
     if not isinstance(teams, dict):
@@ -149,7 +176,9 @@ def record_official_xi(state, event):
         raise ValueError("Official XI contains unexpected or missing teams.")
     state["official_xi"] = {"status": "verified", "source": event["source_url"],
                             "observed_at": observed.isoformat(),
-                            "announced_at": announced.isoformat(), "teams": normalized}
+                            "announced_at": announced.isoformat() if announced else None,
+                            "verification_method": event.get("verification_method"),
+                            "teams": normalized}
 
 
 def trim_at_start(state, now):
@@ -227,7 +256,8 @@ def tick(state, now, toss_event=None, xi_event=None, scorecard_event=None):
 def cleanup_match(key):
     """Delete only MONITOR ROOM-owned paths for this exact match key."""
     token = safe_key(key)
-    targets = [STATE / (token + ".json"), EVENTS / token, CACHE / token, OUTPUT / token]
+    targets = [STATE / (token + ".json"), EVENTS / token, CACHE / token, OUTPUT / token,
+               INBOX / (token + ".json")]
     for target in targets:
         if target.is_dir():
             import shutil
