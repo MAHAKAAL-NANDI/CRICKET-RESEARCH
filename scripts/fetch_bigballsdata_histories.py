@@ -105,8 +105,9 @@ def competition_series(competition):
     for tokens, label in aliases:
         if any(token in value for token in tokens):
             return label
-    # Strip season/match labels such as "|16", "Match 9" and dates.
-    return re.sub(r"\s*(\|\s*\d+|,?\s*match\s+\d+).*", "", str(competition or ""), flags=re.I).strip()
+    # Never pass an unknown competition label through as an API series query.
+    # Unknown labels must not be treated as a verified T20 league.
+    return ""
 
 
 
@@ -196,9 +197,10 @@ def is_finished(match):
 
 
 def belongs_to_series(match, series_name):
-    label = str(match.get("league") or match.get("series") or match.get("competition") or "")
+    label = str(match.get("league") or match.get("series") or match.get("competition") or "").strip()
+    # A series query is not sufficient provenance: reject unlabeled rows.
     if not label:
-        return True
+        return False
     target_women = "women" in series_name.casefold() or "wbbl" in series_name.casefold()
     match_women = "women" in label.casefold() or "wbbl" in label.casefold()
     if target_women != match_women:
