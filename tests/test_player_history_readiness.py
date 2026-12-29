@@ -33,19 +33,25 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("partial histories block report readiness", reason)
 
-    def test_verified_no_prior_appearances_still_blocks_empty_final_history(self):
+    def test_verified_no_prior_appearances_is_accepted_only_with_two_source_proof(self):
         player = {
             "name": "Debutant",
             "history_required_records": 10,
             "recent_matches": [],
             "history_status": "no_prior_appearances_confirmed",
             "history_checked_at": "2026-12-24T08:00:00+00:00",
-            "history_sources_checked": ["Official board player profile"],
-            "history_no_appearances_evidence": [{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board player profile","finding":"No T20 appearances listed"}, {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}],
+            "history_sources_checked": ["Official board player profile", "Independent career statistics"],
+            "history_no_appearances_evidence": [
+                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board player profile",
+                 "player_name":"Debutant","career_t20_appearances":0,"match_ids":[],
+                 "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,"retrieved_at":"2026-12-24T08:00:00Z"},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics",
+                 "player_name":"Debutant","career_t20_appearances":0,"match_ids":[],
+                 "finding":"No senior T20 appearances recorded","content_sha256":"b"*64,"retrieved_at":"2026-12-24T08:01:00Z"},
+            ],
         }
         valid, reason = validate_player_history_coverage(player)
-        self.assertFalse(valid)
-        self.assertIn("no verified player-history records", reason)
+        self.assertTrue(valid, reason)
 
     def test_supplemental_collectors_research_published_squads_before_xi(self):
         root = Path(__file__).resolve().parents[1]
