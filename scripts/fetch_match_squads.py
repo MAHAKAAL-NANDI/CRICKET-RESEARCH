@@ -96,13 +96,16 @@ def fetch_live_published_squads(url, target, expected):
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     identity = norm(expected[0] + " vs " + expected[1])
     page_identity = norm(title)
-    competition = norm(target.get("competition") or "")
     if identity not in page_identity or "squads" not in page_identity:
         raise SystemExit("Squad refresh: live page title does not match both fixture teams and squads page.")
     # Require a meaningful competition/round overlap; the match ID alone is not enough.
     competition_tokens = [token for token in re.findall(r"[a-z0-9]+", str(target.get("competition") or "").casefold()) if len(token) > 2]
     if competition_tokens and sum(token in page_identity for token in competition_tokens) < min(2, len(competition_tokens)):
         raise SystemExit("Squad refresh: live page competition does not match the configured fixture.")
+    venue_tokens = [token for token in re.findall(r"[a-z0-9]+", str(target.get("venue") or "").casefold()) if len(token) > 3]
+    page_text = norm(html)
+    if venue_tokens and sum(token in page_text for token in venue_tokens) < min(2, len(venue_tokens)):
+        raise SystemExit("Squad refresh: live page venue does not match the configured fixture.")
     parser = CricbuzzSquadParser()
     parser.feed(html)
     columns = [column for column in parser.columns if column]
@@ -139,6 +142,8 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     team_sources = {team: str(squad_sources.get(team) or source).strip() for team in expected}
     if any(not value.startswith("https://") for value in team_sources.values()):
         raise SystemExit("Fixture squad loader: each team squad source must be HTTPS.")
+    if any(value != source for value in team_sources.values()):
+        raise SystemExit("Fixture squad loader: per-team source URLs must agree with the single configured match-squads page.")
     # Never treat fixture.json's cached names as a live squad refresh. Fetch the
     # exact provider page now and use only its parsed roster as the player source.
     live_squads, live_evidence = fetch_live_published_squads(source, target, expected)
