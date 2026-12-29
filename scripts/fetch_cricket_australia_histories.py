@@ -46,7 +46,7 @@ def is_supported_mens_t20_competition(label):
     value=str(label or "").strip()
     if not value:
         return False
-    if re.search(r"women|woman|female|wbb(l)?|\\bthe hundred\\b|hundred competition",value,re.I):
+    if re.search(r"women|woman|female|wbb(l)?|hundred",value,re.I):
         return False
     return True
 
