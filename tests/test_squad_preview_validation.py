@@ -99,6 +99,33 @@ class SquadPreviewValidationTests(unittest.TestCase):
         }
 
     def validate(self, data):
+        # Build the fixture-bound recovery ledger that production writes before
+        # either report validator is allowed to run.
+        target = data.get("target_match") or {}
+        key = "|".join(str(target.get(field) or "") for field in ("team_1", "team_2", "date"))
+        counts = {"COMPLETE": 0, "AUDITED_SHORT_CAREER": 0, "INCOMPLETE": 0,
+                  "RETRY_REQUIRED": 0, "IDENTITY_UNVERIFIED": 0}
+        total = 0
+        for team in data.get("teams") or []:
+            for player in team.get("players") or []:
+                total += 1
+                records = player.get("recent_matches") or []
+                status = "COMPLETE" if len(records) == 10 and player.get("history_status") == "complete_last_10" else "INCOMPLETE"
+                player["history_recovery"] = {
+                    "target_match_key": key, "status": status,
+                    "verified_records": len(records), "required_records": 10,
+                    "sources_checked": list(player.get("history_sources_checked") or []),
+                    "provider_failures": {}, "attempt_count": 1,
+                    "last_checked_at": player.get("history_checked_at") or "2099-01-01T00:00:00+00:00",
+                    "next_action": "none" if status == "COMPLETE" else "discover_and_verify_additional_scorecards",
+                }
+                counts[status] += 1
+        data["player_history_ledger"] = {
+            "target_match_key": key, "published_squad_player_count": total,
+            "status_counts": counts,
+            "complete": total > 0 and counts["INCOMPLETE"] == 0,
+            "checked_at": "2099-01-01T00:00:00+00:00",
+        }
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "research.json"
             path.write_text(json.dumps(data), encoding="utf-8")
