@@ -47,6 +47,8 @@ on:
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
       - tests/test_cricket_australia_player_id_variants.py
+      - scripts/fetch_bigballsdata_histories.py
+      - tests/test_bigballsdata_histories.py
       - scripts/fetch_cricbuzz_player_histories.py
       - tests/test_cricbuzz_player_histories.py
       - scripts/fetch_opencricket_profiles.py
