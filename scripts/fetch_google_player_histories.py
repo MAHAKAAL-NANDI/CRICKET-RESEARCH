@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Use Google to discover player-scoped Cricbuzz and ESPNcricinfo scorecards.
+"""Use Google to discover Cricbuzz scorecards and ESPNcricinfo player histories.
 
-Google results are discovery hints only. A candidate profile is fetched and its
-visible identity checked before its match-history page is parsed. Match rows
-require genuine ESPN scorecard IDs; no search snippets or synthetic IDs become
-player-history evidence.
+Google results are discovery hints only. Cricbuzz match IDs are resolved to
+completed scorecard JSON and exact player rows; ESPN profile pages are fetched
+and their visible identities checked. Search snippets never become evidence.
 """
 import json
 import hashlib
