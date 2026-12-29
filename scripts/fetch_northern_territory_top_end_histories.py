@@ -259,7 +259,8 @@ def fixture_snapshot_records(snapshot, player, target_date):
     bowling_page = page.get("bowling") or {}
     if not verify_snapshot_excerpt(batting_page) or not verify_snapshot_excerpt(bowling_page):
         return []
-    if norm(name) not in norm(batting_page.get("content_excerpt")):
+    if (norm(name) not in norm(batting_page.get("content_excerpt"))
+            or f"playerId={KNOWN_PLAYER_IDS.get(norm(name))}" not in str(batting_page.get("source_url") or "")):
         return []
     if name == "Joel Curtis" and "Bowling Records Not Available" not in bowling_page.get("content_excerpt", ""):
         return []
@@ -278,18 +279,18 @@ def fixture_snapshot_records(snapshot, player, target_date):
             return []
         if "Top End T20 Series" not in excerpt or not re.search(r"won by|tied", excerpt, re.I):
             return []
-        if re.search(r"no result|abandoned|cancelled|\\bdls\\b|duckworth|revised target|rain rule", excerpt, re.I):
+        if re.search(r"no result|abandoned|cancelled|\bdls\b|duckworth|revised target|rain rule", excerpt, re.I):
             return []
         if scorecard.get("content_sha256") != record.get("source_digest"):
             return []
-        player_in_scorecard = name in (scorecard.get("players_present") or [])
-        if not player_in_scorecard:
+        cross_reference = "player-record table cross-reference" in str(scorecard.get("verification_method") or "")
+        if cross_reference:
             # Match 1152's indexed official scorecard summary omits player rows;
             # the player-specific official batting table links this exact match ID.
-            if "player-record table cross-reference" not in str(scorecard.get("verification_method") or ""):
-                return []
             if f"matchId={raw_id}" not in batting_page.get("content_excerpt", ""):
                 return []
+        elif name not in excerpt or name not in (scorecard.get("players_present") or []):
+            return []
         if (record.get("format") != "T20" or record.get("gender") != "male"
                 or not record.get("date") or record.get("date") >= target_date
                 or not record.get("opponent") or not isinstance(record.get("batting"), dict)
