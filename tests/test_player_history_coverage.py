@@ -47,6 +47,51 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("no verified player-history records", reason)
 
+    def test_accepts_zero_t20_appearances_with_two_independent_audits(self):
+        player=self.player(0,"no_prior_appearances_confirmed")
+        player["history_sources_checked"]=["Official player profile","Independent career stats"]
+        player["history_no_appearances_evidence"]=[
+            {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board",
+             "player_name":"Example Player","career_t20_appearances":0,"match_ids":[],
+             "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,
+             "retrieved_at":"2026-12-29T10:00:00Z"},
+            {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent archive",
+             "player_name":"Example Player","career_t20_appearances":0,"match_ids":[],
+             "finding":"No T20 scorecards found; no senior T20 appearances","content_sha256":"b"*64,
+             "retrieved_at":"2026-12-29T10:01:00Z"},
+        ]
+        ok, reason=validate_player_history_coverage(player)
+        self.assertTrue(ok, reason)
+
+    def test_rejects_zero_t20_appearances_with_two_same_type_sources(self):
+        player=self.player(0,"no_prior_appearances_confirmed")
+        player["history_sources_checked"]=["Independent archive A","Independent archive B"]
+        player["history_no_appearances_evidence"]=[
+            {"source_url":"https://www.espncricinfo.com/cricketers/example","player_name":"Example Player",
+             "career_t20_appearances":0,"match_ids":[],"finding":"No T20 appearances recorded",
+             "content_sha256":"a"*64,"retrieved_at":"2026-12-29T10:00:00Z"},
+            {"source_url":"https://www.cricbuzz.com/profiles/example","player_name":"Example Player",
+             "career_t20_appearances":0,"match_ids":[],"finding":"No T20 appearances recorded",
+             "content_sha256":"b"*64,"retrieved_at":"2026-12-29T10:01:00Z"},
+        ]
+        ok, reason=validate_player_history_coverage(player)
+        self.assertFalse(ok)
+        self.assertIn("distinct official and independent", reason)
+
+    def test_rejects_zero_t20_appearances_with_incomplete_audit(self):
+        player=self.player(0,"no_prior_appearances_confirmed")
+        player["history_no_appearances_evidence"]=[
+            {"source_url":"https://www.cricket.com.au/players/example","player_name":"Example Player",
+             "career_t20_appearances":0,"match_ids":[],"finding":"No senior T20 appearances recorded",
+             "content_sha256":"a"*64,"retrieved_at":"2026-12-29T10:00:00Z"},
+            {"source_url":"https://www.espncricinfo.com/cricketers/example","player_name":"Wrong Person",
+             "career_t20_appearances":0,"match_ids":[],"finding":"No senior T20 appearances recorded",
+             "content_sha256":"b"*64,"retrieved_at":"2026-12-29T10:01:00Z"},
+        ]
+        ok, reason=validate_player_history_coverage(player)
+        self.assertFalse(ok)
+        self.assertIn("does not identify the exact player", reason)
+
     def test_rejects_empty_history_even_with_no_appearances_source_evidence(self):
         player=self.player(0,"no_prior_appearances_confirmed")
         player["history_no_appearances_evidence"]=[{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board profile","finding":"No T20 appearances listed"},{"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}]
