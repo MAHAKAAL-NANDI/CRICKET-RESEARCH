@@ -468,7 +468,7 @@ jobs:
           )
           should_send = edit_existing or not verified_receipt
           # After kickoff, allow a first-time alert only for a complete, exact-fixture
-          # verified-XI report. Unconfirmed squad previews remain internal-only.
+          # verified-XI report. A complete squad preview is sent before the XI watcher window.
           final_xi_post_kickoff_send = (
               should_send and not edit_existing and expected_stage == "final_xi"
               and final_ready and xi_confirmed
@@ -713,12 +713,15 @@ jobs:
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
           report_stage = os.environ.get("REPORT_STAGE", "")
-          if report_stage != "final_xi":
-              raise SystemExit("Refusing to record a receipt for any non-final report stage.")
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
           final_ready = os.environ.get("FINAL_READY") == "true"
-          if not (final_ready and xi_confirmed):
-              raise SystemExit("Refusing final-XI receipt without both verified official XIs and final readiness.")
+          preview_ready = os.environ.get("PREVIEW_READY") == "true"
+          valid_stage = (
+              (report_stage == "final_xi" and final_ready and xi_confirmed)
+              or (report_stage == "squad_preview" and preview_ready)
+          )
+          if not valid_stage:
+              raise SystemExit("Refusing to record a Telegram receipt for an unverified report stage.")
           field = "image_delivery"
           status = "telegram_confirmed"
           message_id = int(os.environ.get("MESSAGE_ID", "0"))
