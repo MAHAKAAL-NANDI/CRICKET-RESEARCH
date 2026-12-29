@@ -51,8 +51,8 @@ class MonitorRoomTests(unittest.TestCase):
         with self.assertRaises(ValueError): mr.validate_report(bad)
 
     def test_watchdog_starts_exactly_one_hour_before(self):
-        before = datetime(2026,12,30,8,59,tzinfo=timezone.utc)
-        at = datetime(2026,12,30,9,0,tzinfo=timezone.utc)
+        before = datetime(2025,12,30,8,59,tzinfo=timezone.utc)
+        at = datetime(2025,12,30,9,0,tzinfo=timezone.utc)
         self.assertEqual(mr.tick(self.state, before), "waiting_for_watchdog_window")
         self.assertEqual(mr.tick(self.state, at), "watchdog_active")
         self.assertTrue(self.state["watchdog_started"])
@@ -61,8 +61,8 @@ class MonitorRoomTests(unittest.TestCase):
         xi = event(self.state, {"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]})
         mr.record_official_xi(self.state, xi)
         self.assertEqual(len(self.state["active_players"]["Alpha"]), 15)
-        self.assertFalse(mr.trim_at_start(self.state, datetime(2026,12,30,9,59,tzinfo=timezone.utc)))
-        self.assertTrue(mr.trim_at_start(self.state, datetime(2026,12,30,10,0,tzinfo=timezone.utc)))
+        self.assertFalse(mr.trim_at_start(self.state, datetime(2025,12,30,9,59,tzinfo=timezone.utc)))
+        self.assertTrue(mr.trim_at_start(self.state, datetime(2025,12,30,10,0,tzinfo=timezone.utc)))
         self.assertEqual(len(self.state["active_players"]["Alpha"]), 11)
 
     def test_toss_requires_approved_official_source(self):
@@ -78,11 +78,11 @@ class MonitorRoomTests(unittest.TestCase):
     def test_dismissal_requires_exact_xi_name_and_live_state(self):
         xi = event(self.state, {"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]})
         mr.record_official_xi(self.state, xi)
-        mr.trim_at_start(self.state, datetime(2026,12,30,10,0,tzinfo=timezone.utc))
+        mr.trim_at_start(self.state, datetime(2025,12,30,10,0,tzinfo=timezone.utc))
         score = event(self.state, {"Alpha": [{"name":"A0","status":"out"}], "Beta":[{"name":"B0","status":"not_out"}]}, "approved_live_scorecard")
         self.assertEqual(mr.apply_live_scorecard(self.state, score), ["A0"])
         self.assertNotIn("A0", self.state["active_players"]["Alpha"])
-        mr.trim_at_start(self.state, datetime(2026,12,30,10,5,tzinfo=timezone.utc))
+        mr.trim_at_start(self.state, datetime(2025,12,30,10,5,tzinfo=timezone.utc))
         self.assertNotIn("A0", self.state["active_players"]["Alpha"])
         score["teams"]["Alpha"][0]["name"] = "Unknown"
         with self.assertRaises(ValueError): mr.apply_live_scorecard(self.state, score)
