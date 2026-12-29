@@ -293,8 +293,8 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
         raise SystemExit("Squad refresh: snapshot must contain both exact fixture teams.") from live_error
     normalized = {}
     for team in expected:
-        names = [re.sub(r"\\s+", " ", str(name)).strip() for name in (teams.get(team) or [])]
-        configured_names = [re.sub(r"\\s+", " ", str(name)).strip() for name in (configured.get(team) or [])]
+        names = [re.sub(r"\s+", " ", str(name)).strip() for name in (teams.get(team) or [])]
+        configured_names = [re.sub(r"\s+", " ", str(name)).strip() for name in (configured.get(team) or [])]
         if (len(names) < 11 or len(names) > 30 or len({norm(name) for name in names}) != len(names)
                 or names != configured_names):
             raise SystemExit("Squad refresh: snapshot roster does not match the configured unique published squad for " + team + ".") from live_error
