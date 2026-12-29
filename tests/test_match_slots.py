@@ -82,24 +82,20 @@ class MatchSlotTests(unittest.TestCase):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         self.assertNotIn("fetch_opencricket_profiles.py", monitor)
 
-    def test_telegram_delivery_requires_verified_xi_and_previews_stay_internal(self):
+    def test_telegram_delivery_accepts_verified_google_it_report_before_xi(self):
         text = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         step = text.split("- name: Send exact-format report image to Telegram")[1]
         condition = next(line for line in step.splitlines() if line.strip().startswith("if:"))
         self.assertIn("steps.report_gate.outputs.ready == 'true'", condition)
         self.assertIn("steps.delivery.outputs.send == 'true'", condition)
         self.assertIn('echo "stage=final_xi" >> "$GITHUB_OUTPUT"', text)
-        self.assertIn('stage=squad_preview_internal_only', text)
-        self.assertNotIn('echo "stage=squad_preview" >> "$GITHUB_OUTPUT"', text)
-        self.assertIn('if not (xi_confirmed and final_ready):', text)
-        self.assertIn('expected_stage = "final_xi"', text)
-        self.assertNotIn('expected_stage = "squad_preview"', text)
-        self.assertNotIn('elif report_stage == "squad_preview":', text)
+        self.assertIn('echo "stage=squad_preview" >> "$GITHUB_OUTPUT"', text)
+        self.assertIn('report_stage == "squad_preview" and preview_ready', text)
+        self.assertIn('report_stage == "final_xi" and final_ready and xi_confirmed', text)
+        self.assertIn("Telegram alert is permitted now without waiting for official XIs", text)
         preview = (ROOT / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
         self.assertIn("gh workflow run research-only.yml", preview)
-        self.assertNotIn("gh workflow run build-report.yml", preview)
         self.assertNotIn("api.telegram.org", preview)
-        self.assertIn("No Telegram message is sent for an unconfirmed XI.", preview)
 
 if __name__ == "__main__":
     unittest.main()
