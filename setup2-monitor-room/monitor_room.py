@@ -167,7 +167,7 @@ def official_source_url(value):
         "afghanistancricket.net","zimcricket.org","kncb.nl","hkcricket.org",
         "cricketnepal.org.np","cricketmalaysia.com","cricketnamibia.com",
         "cricketscotland.com","emiratescricket.com","usacricket.org","ugandacricket.com",
-        "cricket.com.au","bigbash.com.au","bplt20.com.bd","sa20.co.za",
+        "cricket.com.au","nzcricket.co.nz","bcb.com.bd","bigbash.com.au","bplt20.com.bd","sa20.co.za",
         "perthscorchers.com.au","hobarthurricanes.com.au","gulfgiants.com",
         "dubaicapitals.com","ilt20.ae")
     return any(host == item or host.endswith("." + item) for item in allowed)
@@ -188,6 +188,8 @@ def record_official_xi(state, event):
     if event.get("source_type") not in {"official", "official_live_scorecard"} or not official_source_url(event.get("source_url")):
         raise ValueError("Playing XI must come from an approved official cricket source.")
     announced = parse_time(event["announced_at"]) if event.get("announced_at") else None
+    if announced and announced > observed:
+        raise ValueError("XI announcement timestamp cannot be later than its observation timestamp.")
     if not announced and not (event.get("source_type") == "official_live_scorecard"
             and "exact fixture" in str(event.get("verification_method") or "").casefold()
             and "scorecard" in str(event.get("verification_method") or "").casefold()
@@ -229,6 +231,13 @@ def trim_at_start(state, now):
     return True
 
 
+def approved_scorecard_url(value):
+    from urllib.parse import urlparse
+    host = (urlparse(str(value or "")).hostname or "").casefold().rstrip(".")
+    return official_source_url(value) or any(host == h or host.endswith("." + h)
+        for h in ("cricbuzz.com", "sportmonks.com"))
+
+
 def apply_live_scorecard(state, event):
     observed = verify_event_identity(event, state)
     if state.get("match_status") != "live":
@@ -236,7 +245,7 @@ def apply_live_scorecard(state, event):
     prior = state.get("last_scorecard_observed_at")
     if prior and observed <= parse_time(prior):
         raise ValueError("Stale or duplicate scorecard snapshot rejected.")
-    if event.get("source_type") not in {"official", "approved_live_scorecard"}:
+    if event.get("source_type") not in {"official", "approved_live_scorecard"} or not approved_scorecard_url(event.get("source_url")):
         raise ValueError("Scorecard source is not approved.")
     teams = event.get("teams")
     expected = (state["match"]["team_1"], state["match"]["team_2"])
