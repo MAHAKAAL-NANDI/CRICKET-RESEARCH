@@ -94,6 +94,18 @@ def poll_official_sources(state):
                             "source_url":final_url,"source_type":"official",
                             "observed_at":datetime.now(timezone.utc).isoformat(),
                             "outcome":toss.group(0).strip()})
+            if fixture_page_ok:
+                terminal = re.search(r"\\bmatch\\s+(?:is\\s+)?(?:completed|complete|ended|tied|abandoned|cancelled|canceled)\\b|\\bno\\s+result\\b|\\bdrawn\\b", text, re.I)
+                if not terminal:
+                    for team in teams:
+                        terminal = re.search(r"\\b" + re.escape(team) + r"\\s+won\\s+by\\s+\\d+", text, re.I)
+                        if terminal:
+                            break
+                if terminal:
+                    events.append({"kind":"terminal","match_key":state["match_key"],
+                        "source_url":final_url,"source_type":"official",
+                        "observed_at":datetime.now(timezone.utc).isoformat(),
+                        "provider_status":terminal.group(0).strip()})
             xi = extract_rendered_board_xi(page, teams) if fixture_page_ok else None
             if xi:
                 squads = state.get("published_squads") or {}
@@ -138,7 +150,7 @@ def poll_cricbuzz(state):
     observed = datetime.now(timezone.utc).isoformat()
     if is_terminal_status(status):
         return {"kind":"terminal","match_key":state["match_key"],"source_url":source,
-                "observed_at":observed,"provider_status":status}
+                "source_type":"approved_live_scorecard","observed_at":observed,"provider_status":status}
     if not is_live_status(status) or state.get("match_status") != "live":
         return None
     scorecard = cb_fetch_json(f"{CRICBUZZ}/scorecard/{match_id}")
@@ -227,8 +239,18 @@ def main():
             elif event["kind"] == "scorecard" and state.get("match_status") == "live":
                 mr.apply_live_scorecard(state, event)
             elif event["kind"] == "terminal":
+                observed = mr.verify_event_identity(event, state)
+                if event.get("source_type") == "official":
+                    if not mr.official_source_url(event.get("source_url")):
+                        raise ValueError("Terminal status is not from an approved official source.")
+                elif event.get("source_type") == "approved_live_scorecard":
+                    if not mr.approved_scorecard_url(event.get("source_url")):
+                        raise ValueError("Terminal status is not from an approved scorecard source.")
+                else:
+                    raise ValueError("Terminal status source type is not approved.")
                 state["match_status"] = "completed"
-                state["terminal_evidence"] = {k:event[k] for k in ("source_url","observed_at","provider_status")}
+                state["terminal_evidence"] = {"source_url":event["source_url"],
+                    "observed_at":observed.isoformat(),"provider_status":event["provider_status"]}
         errors.extend(e.get("error", "official source read failed") for e in events if e.get("kind") == "source_error")
         state["provider_errors"] = errors[-10:]
         if state.get("match_status") == "completed":
