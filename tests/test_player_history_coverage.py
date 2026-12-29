@@ -71,7 +71,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player=self.player(10,"partial_verified_history")
         self.assertFalse(validate_player_history_coverage(player)[0])
 
-    def test_accepts_complete_short_career_only_with_two_source_audits(self):
+    def test_rejects_short_career_with_free_text_source_audits(self):
         player=self.player(5,"complete_career_under_10")
         player["history_career_coverage"]={
             "career_t20_appearances":5,
@@ -83,7 +83,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             ],
         }
         ok, reason=validate_player_history_coverage(player)
-        self.assertTrue(ok, reason)
+        self.assertFalse(ok)
+        self.assertIn("missing unique real scorecard identifiers", reason)
 
     def test_rejects_short_career_when_record_count_does_not_equal_career_total(self):
         player=self.player(5,"complete_career_under_10")
@@ -161,8 +162,12 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["history_career_coverage"]={
             "career_t20_appearances":3,"verified_match_records":3,"coverage_complete":True,
             "evidence":[
-                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Three senior T20 appearances"},
-                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent stats","finding":"Three scorecards reconcile"},
+                {"source_url":"https://www.cricket.com.au/players/example","player_name":"Example Player",
+                 "retrieved_at":"2026-12-25T12:00:00+00:00","content_sha256":"a"*64,
+                 "career_t20_appearances":3,"match_ids":["m1","m2","m3"]},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","player_name":"Example Player",
+                 "retrieved_at":"2026-12-25T12:05:00+00:00","content_sha256":"b"*64,
+                 "career_t20_appearances":3,"match_ids":["m1","m2","m3"]},
             ],
         }
         data={"target_match":{"team_1":"Team A","team_2":"Team B","date":"2026-12-26","format":"T20"},
