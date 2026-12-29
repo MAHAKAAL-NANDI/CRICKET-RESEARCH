@@ -168,11 +168,12 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         <a href="/url?q=https%3A%2F%2Fwww.cricbuzz.com%2Fplayer-match-performance%2Fmatch%2F159244%2Fplayer%2F18415%2Fbowling&sa=U">Calvin Harrison</a>
         <a href="https://example.com/player-match-performance/match/999/player/18415/batting">wrong host</a>
         <a href="https://www.cricbuzz.com/cricket-match-facts/159245/sample-t20-match">scorecard family</a>
+        <a href="https://www.cricbuzz.com/live-cricket-scores/159246/sample-t20-match">live scores family</a>
         '''
         parser = GoogleCricbuzzPerformanceParser()
         parser.feed(html)
         self.assertEqual({(x["match_id"], x["player_id"]) for x in parser.matches},
-                         {("159243", "18415"), ("159244", "18415"), ("159245", None)})
+                         {("159243", "18415"), ("159244", "18415"), ("159245", None), ("159246", None)})
 
     def test_google_search_returns_deduplicated_match_candidates(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
