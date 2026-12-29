@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate a clearly labelled squad preview and every shared research panel."""
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -20,12 +21,29 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
+    "no_prior_appearances_confirmed",
 }
 
 
 def valid_https(url):
     parsed = urlparse(str(url or ""))
     return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def normalize_fixture_format(value):
+    """Normalize explicit men's/women's fixture labels before format validation."""
+    raw = str(value or "").strip().upper().replace("’", "'")
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
+    compact = re.sub(r"[^A-Z0-9]", "", raw)
+    if compact.startswith("T20I"):
+        return "T20I"
+    if compact.startswith("IT20"):
+        return "IT20"
+    if compact.startswith("T20"):
+        return "T20"
+    return raw
+
+
 
 
 def require_records(records, count, label, fields):
@@ -51,6 +69,7 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
 
 
 def validate_player_history(player, target_date, target_format, target_gender, allow_pending_xi=False):
+    target_format = normalize_fixture_format(target_format)
     name = str(player.get("name") or "Unknown player")
     try:
         required = int(player.get("history_required_records", 10))

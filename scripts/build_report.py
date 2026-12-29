@@ -316,7 +316,9 @@ def main():
                     for k in range(10):
                         value = match_value(matches[k], kind) if k < len(matches) else ""
                         if not matches:
-                            if str(p.get("history_status") or "") == "no_verified_records_in_checked_sources":
+                            if str(p.get("history_status") or "") == "no_prior_appearances_confirmed":
+                                value = "No prior T20 appearances (verified by two independent sources)"
+                            elif str(p.get("history_status") or "") == "no_verified_records_in_checked_sources":
                                 value = "No verified records retrieved; prior appearances are not ruled out"
                             else:
                                 value = "No verified appearance in retained history"

@@ -4,7 +4,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from scripts import fetch_match_squads as loader
 
@@ -30,10 +30,13 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
                 "team_1": self.team_names[0],
                 "team_2": self.team_names[1],
                 "date": "2099-12-30",
+                "cricbuzz_match_id": "209912",
+                "competition": "Big Bash League 2099 — 17th Match",
+                "venue": "Perth Stadium, Perth, Australia",
             },
-            "squad_source": "https://scores.example/squads",
+            "squad_source": "https://www.cricbuzz.com/cricket-match-squads/209912/test",
             "squad_sources": {
-                team: "https://scores.example/squads"
+                team: "https://www.cricbuzz.com/cricket-match-squads/209912/test"
                 for team in self.team_names
             },
             "squads": self.squads,
@@ -68,11 +71,74 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         validator = types.SimpleNamespace(
             validate_official_xi=lambda data: (valid, "verified" if valid else "pending")
         )
-        with patch.dict(sys.modules, {"xi_validation": validator}):
+        live = {team: list(names) for team, names in self.squads.items()}
+        evidence = {"provider": "Cricbuzz", "source_url": "https://www.cricbuzz.com/cricket-match-squads/209912/test", "page_title": "Test Squads", "fetched_at": "2099-12-30T08:00:00+00:00", "team_counts": {team: len(names) for team, names in live.items()}}
+        with patch.dict(sys.modules, {"xi_validation": validator}), patch.object(loader, "fetch_live_published_squads", return_value=(live, evidence)) as fetch:
             loader.main(apply_verified_xi=apply_verified_xi, preserve_published_squads=preserve_published_squads)
+            fetch.assert_called_once()
 
     def read_research(self):
         return json.loads(self.research_path.read_text(encoding="utf-8"))
+
+
+    def test_live_parser_extracts_both_rosters_from_match_page(self):
+        columns = []
+        for team_index in range(2):
+            cards = "".join(
+                f'<a href="/profiles/{team_index * 100 + i + 1}/player-{i}"><div><span>{self.team_names[team_index]} Player {i}</span><div class="text-cbTxtSec text-xs">Batter</div></div></a>'
+                for i in range(12)
+            )
+            columns.append(f'<div class="w-1/2">{cards}</div>')
+        html = (
+            "<html><head><title>Perth Scorchers vs Sydney Thunder, 17th Match, "
+            "Big Bash League 2099 - Squads</title></head><body>"
+            "Perth Stadium, Perth " + "".join(columns) + "</body></html>"
+        )
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
+        response.__enter__.return_value = response
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader.fetch_live_published_squads(
+                "https://www.cricbuzz.com/cricket-match-squads/209912/test",
+                {"cricbuzz_match_id": "209912",
+                 "competition": "Big Bash League 2099 — 17th Match",
+                 "venue": "Perth Stadium, Perth, Australia"},
+                self.team_names,
+            )
+        self.assertEqual(len(squads[self.team_names[0]]), 12)
+        self.assertEqual(len(squads[self.team_names[1]]), 12)
+        self.assertEqual(evidence["provider"], "Cricbuzz")
+
+    def test_cricket_australia_article_parser_extracts_exact_match_squads(self):
+        perth = [f"Scorchers Player {i}" for i in range(14)]
+        thunder = [f"Thunder Player {i}" for i in range(14)]
+        html = (
+            "<html><head><title>Perth Scorchers v Sydney Thunder: match preview</title></head><body>"
+            "CRICKET_MATCH_40735 Match #17 KFC BBL|16 Wednesday 30 Decemeber 2026 Optus Stadium Perth "
+            "<blockquote><p><strong>Perth Scorchers: </strong>" + ", ".join(perth) + "</p></blockquote>"
+            "<blockquote><p><strong>Sydney Thunder: </strong>" + ", ".join(thunder) + "</p></blockquote>"
+            "</body></html>"
+        )
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
+        response.__enter__.return_value = response
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader.fetch_live_published_squads(
+                "https://www.cricket.com.au/news/4628918/test-preview",
+                {
+                    "cricket_australia_match_id": "40735",
+                    "competition": "Big Bash League 2026/27 — 17th Match",
+                    "date": "2026-12-30",
+                    "venue": "Perth Stadium (Optus Stadium), Perth, Australia",
+                },
+                self.team_names,
+            )
+        self.assertEqual(squads[self.team_names[0]], perth)
+        self.assertEqual(squads[self.team_names[1]], thunder)
+        self.assertEqual(evidence["provider"], "Cricket Australia")
+        self.assertEqual(evidence["match_id"], "40735")
 
     def test_verified_xi_does_not_trim_squads_before_history_collection(self):
         self.run_loader(preserve_published_squads=True)

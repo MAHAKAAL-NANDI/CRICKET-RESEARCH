@@ -98,11 +98,39 @@ class OpenCricketProfileTests(unittest.TestCase):
         def forbidden_request(*args, **kwargs):
             calls.append((args, kwargs))
             raise AssertionError("The fixture profile allowance is already exhausted")
-        updated, errors = MODULE.collect(data, "secret-key", get=forbidden_request)
+        updated, errors = MODULE.collect(data, "secret-key", max_players=5, get=forbidden_request)
         self.assertEqual(updated, 0)
-        self.assertTrue(any("five-player" in error for error in errors))
+        self.assertTrue(any("configured OpenCricket profile allowance" in error for error in errors))
         self.assertEqual(calls, [])
         self.assertEqual(data["opencricket_profile_status"], "fixture_quota_capped")
+
+    def test_profile_collection_can_cover_every_player_in_both_published_squads(self):
+        perth = [f"Perth Player {i}" for i in range(1, 13)]
+        thunder = [f"Thunder Player {i}" for i in range(1, 13)]
+        data = {
+            "target_match": {"team_1": "Perth Scorchers", "team_2": "Sydney Thunder", "date": "2026-12-30"},
+            "teams": [
+                {"name": "Perth Scorchers", "players": [{"name": name} for name in perth]},
+                {"name": "Sydney Thunder", "players": [{"name": name} for name in thunder]},
+            ],
+        }
+        calls = []
+        def fake_get(path, key, params=None):
+            calls.append((path, params))
+            if path == "/search":
+                name = params["q"]
+                return {"data": [{"type": "player", "name": name, "id": "id-" + name.replace(" ", "-")}]}, {}, "https://opencricketapi.com/v1/search"
+            name = path.rsplit("/", 1)[-1].replace("id-", "").replace("-", " ")
+            return {"data": {"name": name, "career": {}, "recent_matches": []}, "meta": {}}, {}, "https://opencricketapi.com/v1" + path
+
+        with patch.object(MODULE.time, "sleep", return_value=None):
+            updated, errors = MODULE.collect(data, "secret-key", max_players=40, get=fake_get)
+
+        self.assertEqual(updated, 24)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(calls), 48)
+        self.assertTrue(all(player.get("opencricket_profile") for team in data["teams"] for player in team["players"]))
+        self.assertEqual(data["opencricket_profile_batch"]["requested_players"], 24)
 
     def test_profile_collection_includes_published_squad_before_official_xi(self):
         data = {

@@ -67,16 +67,18 @@ class MatchSlotTests(unittest.TestCase):
             self.assertEqual(self.files(), expected_files)
         self.assertEqual(self.published("data/research.json"), {})
 
-    def test_opencricket_profile_quota_is_capped_across_workflows(self):
+    def test_opencricket_profile_batch_covers_full_squad_with_bounded_limit(self):
         runner = (ROOT / "scripts/run_section_collectors.py").read_text(encoding="utf-8")
-        self.assertIn('env["OPENCRICKET_MAX_PLAYERS"] = "5"', runner)
+        self.assertIn('env["OPENCRICKET_MAX_PLAYERS"] = "40"', runner)
         self.assertIn("fetch_opencricket_profiles.py", runner)
         workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
         values = [int(value) for value in re.findall(r"OPENCRICKET_MAX_PLAYERS:\s*['\"]?(\d+)", workflow)]
         self.assertTrue(values, "research-only workflow must configure the OpenCricket player cap")
-        self.assertTrue(all(value <= 5 for value in values), "research-only workflow exceeds the Starter API budget")
+        self.assertTrue(all(value <= 40 for value in values), "research-only workflow exceeds the bounded full-squad batch")
+        self.assertIn(40, values, "research-only workflow must allow both published squads to be collected")
         profiles = (ROOT / "scripts/fetch_opencricket_profiles.py").read_text(encoding="utf-8")
-        self.assertIn('OPENCRICKET_MAX_PLAYERS", "5"', profiles)
+        self.assertIn('OPENCRICKET_MAX_PLAYERS", "40"', profiles)
+        self.assertIn(")), 40)", profiles, "collector must retain a hard upper bound")
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         self.assertNotIn("fetch_opencricket_profiles.py", monitor)
 

@@ -15,7 +15,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             "bowling": {},
         }]
         normalized, count = finalize_history_rows(rows)
-        self.assertEqual(count, 1)
+        self.assertEqual(count, 0)
         self.assertEqual(normalized[0]["bowling"], {"status": "did_not_bowl"})
         self.assertEqual(normalized[0]["gender"], "male")
         self.assertEqual(normalized[0]["format"], "T20")
@@ -25,8 +25,8 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         rows = [{
             "date": "2026-12-19",
             "opponent": "Opponent",
-            "match_id": "espn:2026-12-19|opponent",
-            "source": "https://stats.espncricinfo.com/ci/engine/player/123.html?class=6",
+            "match_id": "espn_scorecard:987654",
+            "source": "https://www.espncricinfo.com/series/example/scorecard/987654/full-scorecard",
             "batting": {},
             "bowling": {"wickets": 2},
         }]
@@ -86,7 +86,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             "bowling": {"status": "did_not_bowl"},
         } for day in ("2026-12-25", "2026-12-27", "2026-12-28")]
         normalized, count = finalize_history_rows(rows, before_date="2026-12-27")
-        self.assertEqual(count, 1)
+        self.assertEqual(count, 0)
         self.assertEqual([row["date"] for row in normalized], ["2026-12-25"])
 
     def test_history_is_capped_at_latest_ten_records(self):
@@ -100,7 +100,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         } for day in range(1, 13)]
         normalized, count = finalize_history_rows(rows)
         self.assertEqual(len(normalized), 10)
-        self.assertEqual(count, 10)
+        self.assertEqual(count, 0)
         self.assertEqual(normalized[0]["date"], "2026-12-12")
 
 

@@ -6,6 +6,7 @@ from scripts.fetch_cricket_australia_histories import (
     history_coverage_satisfied,
     is_supported_mens_t20_competition,
     merge,
+    parse,
 )
 
 
@@ -144,6 +145,30 @@ class AnnotateCoverageTests(unittest.TestCase):
         }
         annotate_coverage(self.make_data(player), "2026-12-25T00:00:00Z")
         self.assertEqual(player["history_status"], "complete_last_10")
+
+    def test_cricket_australia_t20_scorecards_include_explicit_male_gender(self):
+        fixture = {
+            "id": "12345",
+            "startDateTime": "2024-01-01T10:00:00Z",
+            "homeTeamId": 1,
+            "awayTeamId": 2,
+            "homeTeam": {"displayName": "Team A"},
+            "awayTeam": {"displayName": "Team B"},
+            "innings": [{
+                "battingTeamId": "1",
+                "bowlingTeamId": "2",
+                "batsmen": [{"batsmanId": 11, "runsScored": 10, "ballsFaced": 5}],
+                "bowlers": [],
+            }],
+        }
+        card = {
+            "fixture": fixture,
+            "players": [{"id": 11, "displayName": "Example Player", "teamId": 1}],
+        }
+        rows = parse(fixture, card, {"example player": "Example Player"}, "2024-02-01")
+        self.assertIn("example player", rows)
+        self.assertEqual(rows["example player"]["format"], "T20")
+        self.assertEqual(rows["example player"]["gender"], "male")
 
 
 if __name__ == "__main__":

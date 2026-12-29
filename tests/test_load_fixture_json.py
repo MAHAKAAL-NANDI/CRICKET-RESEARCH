@@ -1,5 +1,6 @@
-import json, shutil, subprocess, tempfile, unittest
+import importlib.util, json, shutil, subprocess, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch
 REPO_ROOT=Path(__file__).resolve().parents[1]
 LOADER=REPO_ROOT/"scripts"/"load_fixture_json.py"
 class FixtureLoaderPersistenceTests(unittest.TestCase):
@@ -18,7 +19,27 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
         return {"target_match":{"team_1":"Team A","team_2":"Team B","date":"2099-12-20","time":"20:00 IST","venue":"Ground","format":"T20","cricbuzz_match_id":"12345"},
             "squads":{"Team A":[f"A{i}" for i in range(14)],"Team B":[f"B{i}" for i in range(14)]},"squad_source":"https://board.example/match-preview"}
     def run_squad_loader(self,root):
-        subprocess.run(["python",str(root/"scripts"/"fetch_match_squads.py")],check=True,cwd=root,capture_output=True,text=True)
+        script = REPO_ROOT / "scripts" / "fetch_match_squads.py"
+        spec = importlib.util.spec_from_file_location("fetch_match_squads_test", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        old_data, old_fixture = module.DATA, module.FIXTURE
+        module.DATA = root / "data" / "research.json"
+        module.FIXTURE = root / "data" / "fixture.json"
+        fixture = json.loads(module.FIXTURE.read_text(encoding="utf-8"))
+        squads = fixture["squads"]
+        evidence = {
+            "provider": "Cricbuzz",
+            "source_url": fixture["squad_source"],
+            "page_title": "Fixture-matched test squad page",
+            "fetched_at": "2099-12-20T10:00:00+00:00",
+            "team_counts": {team: len(players) for team, players in squads.items()},
+        }
+        try:
+            with patch.object(module, "fetch_live_published_squads", return_value=(squads, evidence)):
+                module.main()
+        finally:
+            module.DATA, module.FIXTURE = old_data, old_fixture
         return json.loads((root/"data"/"research.json").read_text(encoding="utf-8"))
     def research(self):
         xi={"status":"confirmed","target_match_key":"Team A|Team B|2099-12-20","source":"https://www.windiescricket.com/match/123","announced_at":"2026-12-20T10:00:00+00:00",

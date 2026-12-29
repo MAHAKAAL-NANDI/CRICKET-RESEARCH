@@ -51,6 +51,47 @@ def ground_norm(value):
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
+
+
+def normalize_target_format(value):
+    """Normalize fixture labels such as Men's T20 to the canonical format token."""
+    raw = str(value or "").strip().upper().replace("’", "'")
+    is_womens = bool(re.match(r"^WOMEN'?S?\s+", raw)) or raw.startswith(("WODI", "WTEST"))
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
+    compact = re.sub(r"[^A-Z0-9]", "", raw)
+    if compact.startswith(("T20I", "IT20")):
+        return "T20I"
+    if compact.startswith("T20"):
+        return "T20"
+    if compact.startswith(("WODI", "ODI", "ONEDAY")):
+        return "WODI" if is_womens else "ODI"
+    if compact.startswith(("WTEST", "TEST")):
+        return "WTEST" if is_womens else "TEST"
+    return compact or "T20"
+
+
+def canonical_t20_format(value):
+    """Return a canonical T20-family format for explicit T20 labels only."""
+    raw = str(value or "").strip().upper().replace("’", "'")
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
+    compact = re.sub(r"[^A-Z0-9]", "", raw)
+    if compact.startswith("T20I"):
+        return "T20I"
+    if compact.startswith("IT20"):
+        return "IT20"
+    if compact.startswith("T20"):
+        return "T20"
+    return ""
+
+
+def canonical_gender(value):
+    """Normalize explicit gender labels without treating missing labels as evidence."""
+    raw = re.sub(r"[^a-z]", "", str(value or "").casefold())
+    if raw in {"male", "men", "mens", "man", "m"}:
+        return "male"
+    if raw in {"female", "women", "womens", "woman", "w", "f"}:
+        return "female"
+    return ""
 def is_target_gender(info):
     gender=norm((info or {}).get("gender") or "")
     return gender in {TARGET_GENDER, "f" if TARGET_GENDER=="female" else "m"}
@@ -286,7 +327,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "opponent": opponent,
             "competition": (info.get("event") or {}).get("name") or archive_name,
             "venue": info.get("venue") or "",
-            "format": ("T20I" if TARGET_GENDER=="female" and str(info.get("match_type") or "").upper()=="T20" else str(info.get("match_type") or "ODI")),
+            "format": ("T20I" if TARGET_GENDER == "female" and str(info.get("match_type") or "").upper() == "T20" else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")),
             "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
             "match_id": Path(filename).stem,
@@ -498,26 +539,52 @@ def fetch_archive(slug):
 
 
 def merge_records(existing, incoming):
-    by_date = {}
-    for record in existing:
-        by_date.setdefault(str(record.get("date") or ""), record)
-    for record in incoming:
-        key = str(record.get("date") or "")
-        if key in by_date:
-            current = by_date[key]
-            for field in ("opponent", "competition", "venue", "format", "gender", "source", "match_id"):
-                if not current.get(field) and record.get(field):
-                    current[field] = record[field]
-            for field in ("batting", "bowling"):
-                if not current.get(field) and record.get(field):
-                    current[field] = record[field]
+    """Merge provider rows by appearance identity, not date alone."""
+    merged = {}
+
+    def identity(record, fallback_index):
+        day = str(record.get("date") or "").strip()
+        opponent = norm(record.get("opponent"))
+        fmt = canonical_t20_format(record.get("format")) or str(record.get("format") or "").strip().upper()
+        if day and opponent:
+            return ("appearance", day, opponent, fmt)
+        match_id = str(record.get("match_id") or "").strip()
+        return ("id", match_id) if match_id else ("row", fallback_index)
+
+    for index, record in enumerate(list(existing) + list(incoming)):
+        row = dict(record or {})
+        key = identity(row, index)
+        current = merged.get(key)
+        if current is None:
+            current = row
+            current["sources"] = list(current.get("sources") or [])
+            merged[key] = current
         else:
-            by_date[key] = record
-    for item in by_date.values():
-        item.setdefault("sources",[])
-        if item.get("source") and item["source"] not in item["sources"]:
-            item["sources"].append(item["source"])
-    return sorted(by_date.values(), key=lambda item: item.get("date") or "", reverse=True)[:10]
+            for field in ("date", "opponent", "competition", "venue", "format", "gender", "source", "match_id"):
+                if not current.get(field) and row.get(field):
+                    current[field] = row[field]
+            for field in ("batting", "bowling"):
+                old_stats = dict(current.get(field) or {})
+                new_stats = dict(row.get(field) or {})
+                if old_stats.get("status") and new_stats and not new_stats.get("status"):
+                    old_stats = new_stats
+                else:
+                    for stat, value in new_stats.items():
+                        if value not in (None, "") and old_stats.get(stat) in (None, ""):
+                            old_stats[stat] = value
+                current[field] = old_stats
+            for source in list(row.get("sources") or []) + [row.get("source")]:
+                if source and source not in current["sources"]:
+                    current["sources"].append(source)
+        for source in list(row.get("sources") or []) + [row.get("source")]:
+            if source and source not in current["sources"]:
+                current["sources"].append(source)
+
+    return sorted(
+        merged.values(),
+        key=lambda item: str(item.get("date") or ""),
+        reverse=True,
+    )[:10]
 
 
 
@@ -636,7 +703,7 @@ def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
-    TARGET_FORMAT = str(target.get("format") or "T20").upper()
+    TARGET_FORMAT = normalize_target_format(target.get("format") or "T20")
     TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
     # Try the dedicated ODI archive first when the fixture is an ODI; keep the
     # all-match archive as fallback and filter every parsed record by format/gender.
@@ -778,7 +845,17 @@ def main():
     for key, player in player_by_key.items():
         combined = merge_records(player.get("recent_matches") or [], found.get(key) or [])
         player["recent_matches"] = combined
-        print(player.get("name", key) + ": " + str(len(combined)) + "/10 sourced records after Cricsheet.")
+        eligible = [
+            row for row in combined
+            if canonical_t20_format(row.get("format"))
+            and canonical_gender(row.get("gender")) == TARGET_GENDER
+            and row.get("match_id")
+            and any(str(source).startswith("https://") for source in
+                    (list(row.get("sources") or []) + [row.get("source")]))
+            and isinstance(row.get("batting"), dict) and row.get("batting")
+            and isinstance(row.get("bowling"), dict) and row.get("bowling")
+        ]
+        print(player.get("name", key) + ": " + str(len(eligible)) + "/10 eligible verified T20-family records after Cricsheet.")
 
     # Replace duplicate and stale H2H rows with one row per match.
     h2h_ordered=merge_h2h_rows(data.get("h2h_last_5") or [], h2h_found)

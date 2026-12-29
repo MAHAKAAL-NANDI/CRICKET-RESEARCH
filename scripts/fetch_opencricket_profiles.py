@@ -21,7 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 BASE = "https://opencricketapi.com/v1"
 SOURCE = "OpenCricket API"
-MAX_PLAYERS = max(1, min(int(os.getenv("OPENCRICKET_MAX_PLAYERS", "5")), 5))
+# One run can cover a complete two-team published squad. The upper bound
+# protects the Starter API's monthly allowance; the workflow sets 40 explicitly.
+MAX_PLAYERS = max(1, min(int(os.getenv("OPENCRICKET_MAX_PLAYERS", "40")), 40))
 
 
 def norm(value):
@@ -119,7 +121,7 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
         remaining = max(1, int(max_players))
     if remaining <= 0 and not force_refresh:
         data["opencricket_profile_status"] = "fixture_quota_capped"
-        return 0, ["Skipped: this fixture has already used its five-player OpenCricket profile allowance."]
+        return 0, ["Skipped: this fixture has already used its configured OpenCricket profile allowance."]
 
     updated = 0
     errors = []

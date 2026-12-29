@@ -39,11 +39,27 @@ KNOWN_PROFILE_LINKS = {
     "callumvidler": ("53776", "callum-vidler"),
     "lachlanbangs": ("23181", "lachlan-bangs"),
     "mitchellperry": ("15760", "mitchell-perry"),
+    # Exact player-profile identities verified from Cricbuzz search results for
+    # the current Perth Scorchers / Sydney Thunder published squads.
+    "calvinharrison": ("18415", "calvin-harrison"),
+    "joelcurtis": ("52502", "joel-curtis"),
+    "albertesterhuysen": ("1462973", "albert-esterhuysen"),
+    "willmalajczuk": ("1462907", "will-malajczuk-c"),
+    "hugoburdon": ("54210", "hugo-burdon"),
+    "aidanoconnor": ("54836", "aidan-oconnor"),
 }
 
 
 def norm(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
+def is_t20_fixture_format(value):
+    """Accept T20 fixture labels with explicit men's/women's prefixes."""
+    normalized = str(value or "").strip().upper().replace("’", "'")
+    normalized = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", normalized)
+    compact = re.sub(r"[^A-Z0-9]", "", normalized)
+    return compact.startswith(("T20", "IT20"))
 
 
 def profile_norm(value):
@@ -316,7 +332,7 @@ def main():
     elif not xi_verified:
         print("Cricbuzz player-history supplement will cover all published squad members before the toss: " + xi_reason)
     match = data.get("target_match") or {}
-    if str(match.get("format") or "").upper() not in T20_FORMATS:
+    if not is_t20_fixture_format(match.get("format")):
         print("Cricbuzz player-history supplement skipped: target is not T20-family.")
         return 0
     target_gender = str(match.get("gender") or "").casefold()
