@@ -52,7 +52,7 @@ KNOWN_SCORECARD_MATCHES = {
             "109973", "109965", "109941", "109929", "109893", "109813",
         ],
     },
-    "mattgilkes": {
+    "matthewgilkes": {
         # Fixture-scoped candidates individually checked against Cricbuzz
         # scorecard JSON: exact player ID, completed men's T20, non-DLS result.
         "target_date": "2026-12-30",
