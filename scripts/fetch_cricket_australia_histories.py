@@ -37,11 +37,18 @@ def get(path,params=None):
     return data,url
 
 def is_supported_mens_t20_competition(label):
-    """Recognize men's Big Bash, Top End T20 and Queensland T20 Max competitions."""
-    value=str(label or "")
-    if re.search(r"women|woman|female|hundred|wbb(l)?",value,re.I):
+    """Accept explicitly named men's T20 competitions, not just Australian leagues.
+
+    The official catalogue supplies the T20 format separately. This label
+    filter excludes known women's and non-T20 Hundred competitions while
+    allowing men's franchise, domestic and international T20 series.
+    """
+    value=str(label or "").strip()
+    if not value:
         return False
-    return bool(re.search(r"big bash|\bBBL\b|T20\s*Max|top\s*end\s*T20",value,re.I))
+    if re.search(r"women|woman|female|wbb(l)?|\\bthe hundred\\b|hundred competition",value,re.I):
+        return False
+    return True
 
 
 def competitions(payload):
@@ -269,7 +276,7 @@ def main():
     if str(target.get("format") or "").upper() in {"ODI","WODI"} and "women" in str(target.get("team_1") or "").casefold():
         checked=datetime.now(timezone.utc).isoformat()
         data["cricket_australia_player_history_checked_at"]=checked
-        data["cricket_australia_player_history_version"]=2
+        data["cricket_australia_player_history_version"]=3
         data["cricket_australia_player_history_target_key"]="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
         data["cricket_australia_player_history_status"]="skipped_unsupported_format"
         DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -287,7 +294,7 @@ def main():
             and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
         for team in data.get("teams",[])[:2] for p in team.get("players",[])
     )
-    if data.get("cricket_australia_player_history_version")==2 and last_key==target_key and last_check:
+    if data.get("cricket_australia_player_history_version")==3 and last_key==target_key and last_check:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
@@ -360,7 +367,7 @@ def main():
     for k,p in players.items():
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
     checked=datetime.now(timezone.utc).isoformat()
-    data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=2; data["cricket_australia_player_history_target_key"]=target_key
+    data["cricket_australia_player_history_checked_at"]=checked; data["cricket_australia_player_history_version"]=3; data["cricket_australia_player_history_target_key"]=target_key
     annotate_coverage(data,checked)
     data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"competition_catalogue_source":catalogue_url,"competition_names":competition_ids,"competition_metadata":discovered,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_available":len(fixtures),"fixtures_checked":fixtures_checked,"scorecards_failed":len(failures),"provider_version":2}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
