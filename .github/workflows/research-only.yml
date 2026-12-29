@@ -8,6 +8,7 @@ on:
       - fix/google-it-independent-collectors-report-gaps
       - fix/fail-closed-player-and-squad-evidence
       - fix/cricbuzz-scorecard-fallback
+      - fix/bosisto-gilkes-cricbuzz-profile-fallback
       - fix/google-player-scorecard-discovery
     paths:
       - .github/workflows/research-only.yml
