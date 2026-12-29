@@ -160,6 +160,12 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20',
         f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "Big Bash League"',
         f'site:cricbuzz.com/live-cricket-score/ "{name}" T20',
+        # Google indexes Cricbuzz scorecards under multiple URL families. Search
+        # match-facts and live-score pages too; all candidate IDs are still
+        # accepted only after the scorecard API verifies exact player identity.
+        f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 scorecard',
+        f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 scorecard',
+        f'site:cricbuzz.com "{name}" "T20 scorecard" match',
     ]
     if player_id:
         queries.append(
