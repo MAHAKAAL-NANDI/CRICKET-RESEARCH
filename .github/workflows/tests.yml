@@ -24,3 +24,5 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Run MONITOR ROOM Setup 2 tests
+        run: python -m unittest discover -s setup2-monitor-room/tests -v
