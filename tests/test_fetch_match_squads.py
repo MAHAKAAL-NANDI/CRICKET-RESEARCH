@@ -68,8 +68,11 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         validator = types.SimpleNamespace(
             validate_official_xi=lambda data: (valid, "verified" if valid else "pending")
         )
-        with patch.dict(sys.modules, {"xi_validation": validator}):
+        live = {team: list(names) for team, names in self.squads.items()}
+        evidence = {"provider": "Cricbuzz", "source_url": "https://www.cricbuzz.com/cricket-match-squads/209912/test", "page_title": "Test Squads", "fetched_at": "2099-12-30T08:00:00+00:00", "team_counts": {team: len(names) for team, names in live.items()}}
+        with patch.dict(sys.modules, {"xi_validation": validator}), patch.object(loader, "fetch_live_published_squads", return_value=(live, evidence)) as fetch:
             loader.main(apply_verified_xi=apply_verified_xi, preserve_published_squads=preserve_published_squads)
+            fetch.assert_called_once()
 
     def read_research(self):
         return json.loads(self.research_path.read_text(encoding="utf-8"))
