@@ -209,6 +209,7 @@ def poll_all(state):
 def main():
     for path in sorted(mr.STATE.glob("*.json")):
         state = mr.read_json(path)
+        before = json.dumps(state, sort_keys=True, ensure_ascii=False)
         now = datetime.now(timezone.utc)
         start = mr.parse_time(state["match"]["scheduled_start_utc"])
         if now < start - mr.timedelta(hours=1):
@@ -226,6 +227,7 @@ def main():
             elif event["kind"] == "terminal":
                 state["match_status"] = "completed"
                 state["terminal_evidence"] = {k:event[k] for k in ("source_url","observed_at","provider_status")}
+        errors.extend(e.get("error", "official source read failed") for e in events if e.get("kind") == "source_error")
         state["provider_errors"] = errors[-10:]
         if state.get("match_status") == "completed":
             mr.cleanup_match(state["match_key"])
@@ -233,7 +235,14 @@ def main():
         else:
             now = datetime.now(timezone.utc)
             mr.tick(state, now)
-            mr.write_json(path, state)
+            after_state = dict(state)
+            before_state = mr.read_json(path)
+            for transient in ("last_checked_at", "last_scorecard_observed_at", "last_scorecard_source"):
+                after_state.pop(transient, None)
+                before_state.pop(transient, None)
+            if json.dumps(after_state, sort_keys=True, ensure_ascii=False) != json.dumps(before_state, sort_keys=True, ensure_ascii=False):
+                mr.write_json(path, state)
+            mr.write_live_output(state)
             print(json.dumps({"match_key":state["match_key"],"events":[e["kind"] for e in events],
                               "errors":errors,"status":state["match_status"]},ensure_ascii=False))
 
