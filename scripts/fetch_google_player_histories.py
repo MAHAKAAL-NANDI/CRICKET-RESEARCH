@@ -479,14 +479,7 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
         if record and record.get("format") in {"T20", "T20I"}:
             fresh.append(record)
 
-    merged = {}
-    for record in list(player.get("recent_matches") or []) + fresh:
-        match_id = str(record.get("match_id") or "").strip()
-        source = str(record.get("source") or "").strip()
-        if not match_id or not source.startswith("https://"):
-            continue
-        merged.setdefault(match_id, record)
-    ordered = sorted(merged.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
+    ordered = merge_history_records(player.get("recent_matches") or [], fresh)
     if not ordered:
         raise RuntimeError("Google-discovered profile yielded no eligible sourced T20/T20I scorecards.")
 
@@ -529,13 +522,35 @@ def main(searcher=None, fetcher=None):
             if len({str(row.get("match_id") or "") for row in records if row.get("match_id")}) >= 10:
                 continue
             name = str(player.get("name") or "Unknown")
+            source_errors = []
+            cricbuzz_count = 0
+            espn_count = 0
             try:
-                count = collect_player_history(player, target_date, target_gender=target_gender, searcher=searcher, fetcher=fetcher)
-                updated += bool(count)
-                print(f"Google player history: {name} added {count} scorecards.")
+                cricbuzz_count = collect_google_cricbuzz_scorecards(
+                    player, target_date, target_gender=target_gender,
+                    searcher=searcher, fetcher=fetcher,
+                )
             except Exception as exc:
-                failures[name] = str(exc)
-                print(f"Google player history unavailable for {name}: {exc}", file=sys.stderr)
+                source_errors.append("Cricbuzz: " + str(exc))
+            current_count = len(player.get("recent_matches") or [])
+            if current_count < 10:
+                try:
+                    espn_count = collect_player_history(
+                        player, target_date, target_gender=target_gender,
+                        searcher=searcher, fetcher=fetcher,
+                    )
+                except Exception as exc:
+                    source_errors.append("ESPNcricinfo: " + str(exc))
+            count = cricbuzz_count + espn_count
+            final_count = len(player.get("recent_matches") or [])
+            if count:
+                updated += 1
+                print(f"Google player history: {name} added {count} scorecards; retained {final_count}/10.")
+            if source_errors:
+                failures[name] = " | ".join(source_errors)
+                print(f"Google player history source issue for {name}: {failures[name]}", file=sys.stderr)
+            elif final_count < 10 and player.get("history_status") != "complete_career_under_10":
+                failures[name] = f"Only {final_count}/10 verified T20-family records after Cricbuzz and ESPN Google searches."
 
     data["google_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["google_player_history_updated_count"] = updated
