@@ -287,11 +287,18 @@ def select_matches_panel(panels):
         candidates.append((row_count, panel))
     return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
-def exhaustive_match_count(panel):
-    """Return the declared total only when FenStats exposes its expanded all-matches index."""
+def exhaustive_match_index(panel):
+    """Return an audit only when the expanded FenStats table matches its declared total."""
     plain = _plain(panel)
     match = re.search(r"\bshow\s+all\s+(\d+)\s+matches\b", plain, re.I)
-    return int(match.group(1)) if match else None
+    if not match:
+        return None
+    declared_total = int(match.group(1))
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", panel, re.I | re.S)
+    observed_total = sum(1 for row in rows if _cell(row, "Date"))
+    if declared_total < 1 or observed_total != declared_total:
+        return None
+    return {"declared_total": declared_total, "observed_total": observed_total}
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
@@ -323,18 +330,16 @@ def main():
         if selected is None:
             raise RuntimeError("FenStats page did not expose a recent-matches T20 scorecard panel.")
         rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
-        declared_total=exhaustive_match_count(selected)
-        observed_total=sum(1 for row in rows if _cell(row,"Date"))
-        if declared_total is None or observed_total != declared_total:
+        index_audit=exhaustive_match_index(selected)
+        if index_audit is None:
             raise RuntimeError(
-                "FenStats expanded venue index is not exhaustive: "
-                f"declared={declared_total!r}, observed={observed_total} dated match rows."
+                "FenStats expanded venue index is not exhaustive: the declared "
+                "Show all N matches total is missing or does not match dated table rows."
             )
         coverage_audit={
             "complete":True,
             "source_url":url,
-            "declared_total":declared_total,
-            "observed_total":observed_total,
+            **index_audit,
             "format":"T20",
             "gender":page_gender,
         }
