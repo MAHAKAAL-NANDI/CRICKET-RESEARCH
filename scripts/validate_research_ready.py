@@ -228,7 +228,7 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com"}
         independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","advancecricket.com"}
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
         if len(expected_ids)!=len(records) or "" in expected_ids:
