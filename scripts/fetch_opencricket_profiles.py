@@ -107,7 +107,12 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
     target = data.get("target_match") or {}
     target_key = "|".join(str(target.get(k) or "") for k in ("team_1", "team_2", "date"))
     batch = data.get("opencricket_profile_batch") or {}
-    prior_names = list(batch.get("player_names") or []) if batch.get("target_match_key") == target_key else []
+    # Version 1 batches pre-marked the entire selected squad before requests
+    # completed. Ignore those stale names once so failed/unreached players can
+    # be retried under the corrected success-only ledger.
+    prior_names = (list(batch.get("player_names") or [])
+                   if batch.get("target_match_key") == target_key and batch.get("version") == 2
+                   else [])
     prior_names.extend(
         str(player.get("name") or "")
         for team in (data.get("teams") or [])
@@ -153,7 +158,7 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
     # eligible for a later run instead of being permanently skipped.
     batch_names = list(dict.fromkeys(prior_names))
     data["opencricket_profile_batch"] = {
-        "target_match_key": target_key, "player_names": batch_names,
+        "version": 2, "target_match_key": target_key, "player_names": batch_names,
         "requested_players": len(batch_names),
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "request_count": int(batch.get("request_count") or 0),
