@@ -216,7 +216,7 @@ def belongs_to_series(match, series_name):
         "caribbean premier league": ("caribbean premier league", "cpl"),
         "ilt20": ("ilt20", "international league t20"),
         "major league cricket": ("major league cricket", "mlc"),
-        "women's big bash league": ("women's big bash", "wbbl"),
+        "women s big bash league": ("womens big bash", "wbbl"),
     }
     tokens = aliases.get(wanted, (wanted,))
     return any(token in actual for token in tokens)
