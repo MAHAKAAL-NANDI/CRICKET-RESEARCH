@@ -22,6 +22,8 @@ PROFILE_IDS = {
     # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
     # exact player-name search and profile-page identity.
     "hugoburdon": ("1292752", "hugo-burdon"),
+    "albertesterhuysen": ("1462973", "albert-esterhuysen"),
+    "willmalajczuk": ("1503855", "will-malajczuk"),
     # Verified ESPNcricinfo profile ID; Google search is not required for this player.
     "calvinharrison": ("859899", "calvin-harrison"),
     "joelcurtis": ("1334874", "joel-curtis"),
@@ -246,6 +248,7 @@ def main():
         return 0
 
     changed = 0
+    failures = 0
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             name = str(player.get("name") or "").strip()
@@ -254,11 +257,24 @@ def main():
             if not name or not profile:
                 continue
             player_id, slug = profile
-            profile_url = f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}/matches"
-            try:
-                rows = rows_from_html(fetch(profile_url))
-            except Exception as exc:
-                print(f"ESPNcricinfo history unavailable for {name}: {str(exc)[:180]}")
+            profile_path = f"/cricketers/{slug}-{player_id}/matches"
+            rows = []
+            last_error = None
+            # ESPN's legacy hostname can return 403 from hosted CI runners.
+            # The canonical Cricinfo host serves the same profile/match-history
+            # page and is tried first, with ESPN's hostname as a fallback.
+            for host in ("www.cricinfo.com", "www.espncricinfo.com", "espncricinfo.com"):
+                profile_url = f"https://{host}{profile_path}"
+                try:
+                    rows = rows_from_html(fetch(profile_url))
+                    if rows:
+                        break
+                    last_error = RuntimeError("profile page returned no parseable match-history rows")
+                except Exception as exc:
+                    last_error = exc
+            if not rows:
+                failures += 1
+                print(f"ESPNcricinfo history unavailable for {name}: {str(last_error)[:180]}")
                 continue
             fresh = []
             for row in rows:
@@ -291,10 +307,12 @@ def main():
             )
             changed += 1
             print(f"{name}: ESPNcricinfo supplied {len(fresh)} rows; retained {len(ordered)}/10 verified records.")
-    print(f"ESPNcricinfo history supplement updated {changed} players.")
+            if len(ordered) < 10:
+                failures += 1
+    print(f"ESPNcricinfo history supplement updated {changed} players; unresolved players: {failures}.")
     if changed:
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return 0
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
@@ -302,4 +320,4 @@ if __name__ == "__main__":
         sys.exit(main())
     except (OSError, ValueError, KeyError, RuntimeError) as exc:
         print("ESPNcricinfo player-history supplement failed safely: " + str(exc), file=sys.stderr)
-        sys.exit(0)
+        sys.exit(1)
