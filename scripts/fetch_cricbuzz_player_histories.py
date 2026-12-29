@@ -47,6 +47,9 @@ KNOWN_PROFILE_LINKS = {
     "willmalajczuk": ("1462907", "will-malajczuk"),
     "hugoburdon": ("54210", "hugo-burdon"),
     "aidanoconnor": ("54836", "aidan-oconnor"),
+    # Exact Cricbuzz profile IDs verified against profile names for this fixture.
+    "william bosisto": ("8487", "bosisto"),
+    "mattgilkes": ("14495", "matthew-gilkes"),
 }
 
 
