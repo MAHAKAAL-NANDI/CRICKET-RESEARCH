@@ -64,7 +64,7 @@ def poll_official_sources(state):
         from scripts.player_name_aliases import canonical_player_name
     except Exception as exc:
         return events, [f"official parser unavailable: {exc}"]
-    for url in dict.fromkeys(str(x).strip() for x in urls if str(x).strip()):
+    for url in list(dict.fromkeys(str(x).strip() for x in urls if str(x).strip()))[:8]:
         if not official_source(url):
             continue
         try:
@@ -209,12 +209,9 @@ def poll_all(state):
 def main():
     for path in sorted(mr.STATE.glob("*.json")):
         state = mr.read_json(path)
-        before = json.dumps(state, sort_keys=True, ensure_ascii=False)
         now = datetime.now(timezone.utc)
         start = mr.parse_time(state["match"]["scheduled_start_utc"])
         if now < start - mr.timedelta(hours=1):
-            mr.tick(state, now)
-            mr.write_json(path, state)
             continue
         events, errors = poll_all(state)
         for event in events:
