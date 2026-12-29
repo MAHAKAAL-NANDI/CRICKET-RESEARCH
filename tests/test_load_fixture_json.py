@@ -45,7 +45,7 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
     def test_role_mapping_survives_both_loaders_and_keeps_bryce_unverified(self):
         fixture=self.fixture()
         fixture["player_roles"]={
-            "Team A":{"Batsman":[{"name":"A0","role_category":"Batter","role_source_url":"https://team.example/A0","role_source_name":"Official team profile","role_verified_at":"2099-12-19T08:00:00Z"}],"All rounder":["A1"],"Bowler":["A2"],"Unverified":["A3"]},
+            "Team A":{"Batsman":[{"name":"A0","role_category":"Batter","role_source_url":"https://team.example/A0","role_source_name":"Official team profile","role_verified_at":"2026-12-28T12:00:00Z"}],"All rounder":["A1"],"Bowler":["A2"],"Unverified":["A3"]},
             "Team B":{"Batsman":["B0"],"All rounder":["B1"],"Bowler":["B2"]}
         }
         with tempfile.TemporaryDirectory() as tmp:
