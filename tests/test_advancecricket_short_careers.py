@@ -93,6 +93,49 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertEqual(player["history_status"], "complete_career_under_10")
         self.assertTrue(validate_player_history_coverage(player)[0])
 
+    def test_audit_uses_fixture_snapshot_when_live_profile_and_scorecards_fail(self):
+        import hashlib
+
+        name = "Will Malajczuk"
+        profile_snippet = "Will Malajczuk profile. In BBL, Will Malajczuk has played 2 matches."
+        profile_url = "https://advancecricket.com/player/will-malajczuk/23592928"
+        snapshot = {
+            "retrieved_at": "2026-12-29T00:00:00+00:00",
+            "career_profiles": {
+                name: {
+                    "snippet": profile_snippet,
+                    "content_sha256": hashlib.sha256(profile_snippet.encode()).hexdigest(),
+                    "career_t20_appearances": 2,
+                    "format_counts": {"BBL": 2},
+                    "source_url": profile_url,
+                    "source_host": "advancecricket.com",
+                }
+            },
+            "ca_scorecards": {},
+        }
+        records = []
+        for fixture_id, date in (("40731", "2026-12-26"), ("40725", "2026-12-20")):
+            url = f"https://www.cricket.com.au/web/views/scorecard?fixtureId={fixture_id}"
+            excerpt = f"Official scorecard: {name} appeared in this BBL match."
+            snapshot["ca_scorecards"][fixture_id] = {
+                "content_excerpt": excerpt,
+                "content_sha256": hashlib.sha256(excerpt.encode()).hexdigest(),
+                "source_url": url,
+                "players_present": [name],
+            }
+            records.append({
+                "date": date, "opponent": "Opponent", "format": "T20", "gender": "male",
+                "match_id": f"ca_fixture_{fixture_id}", "source": url, "sources": [url],
+                "batting": {"runs": 10}, "bowling": {"status": "did_not_bowl"},
+            })
+        player = {"name": name, "recent_matches": records}
+        with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=RuntimeError("offline")):
+            changed, message = audit_player(player, "2026-12-30", snapshot=snapshot)
+        self.assertTrue(changed, message)
+        self.assertEqual(player["history_status"], "complete_career_under_10")
+        self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 2)
+        self.assertEqual(player["history_career_coverage"]["evidence"][0]["retrieved_at"], snapshot["retrieved_at"])
+
     def test_audit_does_not_mark_short_career_when_independent_total_disagrees(self):
         player = {
             "name": "Will Malajczuk",
