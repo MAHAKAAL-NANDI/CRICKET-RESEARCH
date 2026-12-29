@@ -454,7 +454,13 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
             # Keep all history fields intact while the full published squads
             # are being researched. Filtering must never happen before this pass.
             players.append(old)
-        output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_snapshot_loaded_at": checked, "squad_refresh_verified": True, "live_evidence": live_evidence})
+        output.append({
+            "name": team, "players": players, "squad_source": team_sources[team],
+            "squad_snapshot_loaded_at": checked,
+            "squad_refresh_verified": bool(live_evidence.get("live_refresh_verified")),
+            "squad_snapshot_verified": bool(live_evidence.get("snapshot_verified")),
+            "live_evidence": live_evidence,
+        })
 
     data["teams"] = output
     data["squad_source"] = {
@@ -485,8 +491,12 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     counts = [len(team["players"]) for team in output]
     stage = ("verified official XI after full-squad collection" if apply_verified_xi else
              "verified official XI" if filter_to_xi else "full published squads")
-    print(f"Fetched live published squads: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
-    print("Verified source page identity, fixture ID, competition and both roster columns.")
+    if live_evidence.get("live_refresh_verified"):
+        print(f"Fetched live published squads: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+        print("Verified live source page identity, fixture ID, competition and both roster columns.")
+    else:
+        print(f"Loaded verified official squad snapshot: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+        print("Live source refresh failed; exact-fixture snapshot integrity, source, age, provider IDs and all squad names passed validation.")
 
 
 if __name__ == "__main__":
