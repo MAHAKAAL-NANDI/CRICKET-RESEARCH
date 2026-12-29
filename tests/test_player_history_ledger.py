@@ -59,6 +59,12 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertEqual(data["teams"][0]["players"][0]["history_recovery"]["status"], "COMPLETE")
         self.assertTrue(data["player_history_ledger"]["complete"])
 
+    def test_empty_squad_is_never_marked_complete(self):
+        data = {"target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"}, "teams": []}
+        refresh_player_history_ledger(data)
+        self.assertFalse(data["player_history_ledger"]["complete"])
+        self.assertEqual(data["player_history_ledger"]["published_squad_player_count"], 0)
+
     def test_partial_records_are_never_promoted_to_complete(self):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
