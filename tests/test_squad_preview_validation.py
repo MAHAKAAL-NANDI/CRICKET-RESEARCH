@@ -38,6 +38,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 "recent_matches": [{
                     "match_id": f"match-{index}-{record_index}",
                     "date": f"2026-11-{record_index:02d}",
+                    "opponent": f"Opponent {record_index}",
                     "format": "T20",
                     "gender": "male",
                     "source": source,
