@@ -6,7 +6,7 @@ from scripts.fetch_google_player_histories import (
     GooglePlayerProfileParser, ProfileIdentityParser, resolve_google_profile,
     collect_player_history, GoogleCricbuzzPerformanceParser,
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
-    collect_google_cricbuzz_scorecards,
+    collect_google_cricbuzz_scorecards, verified_t20_history_count,
 )
 
 
@@ -210,6 +210,23 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
             self.scorecard(matchStartTimestamp=1798668000000), "Calvin Harrison",
             "2026-12-30", "male", "159243", player_id="18415",
         ))
+
+    def test_verified_history_count_excludes_wrong_format_gender_and_future_rows(self):
+        rows = [
+            {"date": "2026-07-18", "format": "Men's T20", "gender": "Men",
+             "match_id": "match-1", "source": "https://example.com/1",
+             "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
+            {"date": "2026-07-17", "format": "ODI", "gender": "male",
+             "match_id": "match-2", "source": "https://example.com/2",
+             "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
+            {"date": "2026-07-16", "format": "T20", "gender": "female",
+             "match_id": "match-3", "source": "https://example.com/3",
+             "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
+            {"date": "2026-12-30", "format": "T20", "gender": "male",
+             "match_id": "match-4", "source": "https://example.com/4",
+             "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
+        ]
+        self.assertEqual(verified_t20_history_count(rows, "2026-12-30", "male"), 1)
 
     def test_google_cricbuzz_collector_persists_hashed_real_scorecard_id(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
