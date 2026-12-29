@@ -44,8 +44,16 @@ def run_squad_loader(data, research_path, apply_verified_xi=False):
     fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
     old_data, old_fixture = squads.DATA, squads.FIXTURE
     squads.DATA, squads.FIXTURE = research_path, fixture_path
+    evidence = {
+        "provider": "Cricbuzz",
+        "source_url": "https://www.cricbuzz.com/cricket-match-squads/179465/test",
+        "page_title": "West Indies Women vs Pakistan Women, ODI - Squads",
+        "fetched_at": "2026-12-20T17:00:00+00:00",
+        "team_counts": {team: len(players) for team, players in TEST_SQUADS.items()},
+    }
     try:
-        squads.main(apply_verified_xi=apply_verified_xi)
+        with patch.object(squads, "fetch_live_published_squads", return_value=(TEST_SQUADS, evidence)):
+            squads.main(apply_verified_xi=apply_verified_xi)
     finally:
         squads.DATA, squads.FIXTURE = old_data, old_fixture
 
