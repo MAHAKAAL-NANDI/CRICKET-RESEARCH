@@ -1,0 +1,60 @@
+name: MONITOR ROOM — Setup 2
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      report_path:
+        description: "Optional complete GOOGLE IT report path in setup2-monitor-room/inbox/"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor-room-setup2
+  cancel-in-progress: false
+
+jobs:
+  monitor-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and ingest complete report handoffs
+        env:
+          REPORT_PATH: ${{ inputs.report_path }}
+        run: |
+          set -euo pipefail
+          if [ -n "${REPORT_PATH:-}" ]; then
+            python setup2-monitor-room/monitor_room.py ingest "$REPORT_PATH"
+          else
+            shopt -s nullglob
+            for report in setup2-monitor-room/inbox/*.json; do
+              python setup2-monitor-room/monitor_room.py ingest "$report"
+            done
+          fi
+      - name: Run five-minute watchdog tick for each accepted match
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for state in setup2-monitor-room/state/*.json; do
+            key="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["match_key"])' "$state")"
+            python setup2-monitor-room/monitor_room.py tick "$key"
+          done
+      - name: Persist MONITOR ROOM-owned state only
+        run: |
+          if [ -n "$(git status --porcelain setup2-monitor-room/state)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add setup2-monitor-room/state
+            git commit -m "chore(monitor-room): persist Setup 2 watchdog state"
+            git push
+          fi
