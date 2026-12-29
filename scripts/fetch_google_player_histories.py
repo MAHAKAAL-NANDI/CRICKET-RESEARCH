@@ -276,6 +276,15 @@ def cricbuzz_scorecard_record(payload, player_name, target_date, target_gender, 
             or str(header.get("state") or "").casefold() == "complete"):
         return None
 
+    result_text = " ".join(str(value or "") for value in (
+        header.get("status"), header.get("result"), payload.get("status"),
+        payload.get("matchResult"),
+    )).casefold()
+    if (not result_text
+            or re.search(r"\\bno result\\b|\\babandoned\\b|\\bcancelled\\b|\\bdls\\b|duckworth|revised target|rain rule", result_text)
+            or not re.search(r"\\bwon by\\b|\\btied\\b|\\btie\\b|\\bdraw\\b|\\bsuper over\\b", result_text)):
+        return None
+
     team1 = str((header.get("team1") or {}).get("name") or "").strip()
     team2 = str((header.get("team2") or {}).get("name") or "").strip()
     series = str(header.get("seriesName") or header.get("seriesDesc") or "").strip()
