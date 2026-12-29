@@ -287,7 +287,7 @@ def fixture_snapshot_records(snapshot, player, target_date):
         if cross_reference:
             # Match 1152's indexed official scorecard summary omits player rows;
             # the player-specific official batting table links this exact match ID.
-            if f"matchId={raw_id}" not in batting_page.get("content_excerpt", ""):
+            if (f"matchId={raw_id}" not in batting_page.get("content_excerpt", "")\n                    or norm(name) not in norm(batting_page.get("content_excerpt", ""))):
                 continue
         elif name not in excerpt or name not in (scorecard.get("players_present") or []):
             continue
