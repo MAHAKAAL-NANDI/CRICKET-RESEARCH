@@ -301,5 +301,15 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertEqual(rows[0]["gender"], "male")
         self.assertEqual(rows[0]["match_id"], "t20-1")
 
+    def test_all_independent_t20_collectors_accept_prefixed_fixture_format(self):
+        from scripts.fetch_cricbuzz_player_histories import is_t20_fixture_format as cricbuzz_t20
+        from scripts.fetch_espn_player_histories import is_t20_fixture_format as espn_t20
+        from scripts.fetch_pcb_top_end_histories import is_t20_fixture_format as pcb_t20
+        for checker in (cricbuzz_t20, espn_t20, pcb_t20):
+            self.assertTrue(checker("Men's T20"))
+            self.assertTrue(checker("Men's T20I"))
+            self.assertFalse(checker("Men's ODI"))
+            self.assertFalse(checker("Test"))
+
 if __name__ == "__main__":
     unittest.main()
