@@ -189,7 +189,7 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         candidates = merge_known_scorecard_candidates("Calvin Harrison", [
             {"match_id": "159243", "player_id": "18415"},
             {"match_id": "159999", "player_id": "18415"},
-        ])
+        ], "2026-12-30")
         self.assertEqual(len(candidates), 10)
         self.assertEqual(candidates[-1]["match_id"], "159999")
 
