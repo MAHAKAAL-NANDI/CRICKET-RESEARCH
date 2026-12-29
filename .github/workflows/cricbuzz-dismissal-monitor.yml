@@ -91,7 +91,10 @@ jobs:
               raise SystemExit(0)
           print("MONITOR ROOM activated for the fixture: " + reason)
           PY
-          if grep -q '^skip=true
+          if grep -Fxq 'skip=true' "$GITHUB_OUTPUT"; then
+            exit 0
+          fi
+          MATCH_ID="${INPUT_MATCH_ID:-$CONFIGURED_MATCH_ID}"
           if [ -z "$MATCH_ID" ]; then
             MATCH_ID="$(python -c 'import json; print(json.load(open("data/research.json")).get("target_match", {}).get("cricbuzz_match_id", ""))')"
           fi
