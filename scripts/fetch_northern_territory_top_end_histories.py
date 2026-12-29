@@ -259,8 +259,7 @@ def fixture_snapshot_records(snapshot, player, target_date):
     bowling_page = page.get("bowling") or {}
     if not verify_snapshot_excerpt(batting_page) or not verify_snapshot_excerpt(bowling_page):
         return []
-    if (norm(name) not in norm(batting_page.get("content_excerpt"))
-            or f"playerId={KNOWN_PLAYER_IDS.get(norm(name))}" not in str(batting_page.get("source_url") or "")):
+    if f"playerId={KNOWN_PLAYER_IDS.get(norm(name))}" not in str(batting_page.get("source_url") or ""):
         return []
     if name == "Joel Curtis" and "Bowling Records Not Available" not in bowling_page.get("content_excerpt", ""):
         return []
