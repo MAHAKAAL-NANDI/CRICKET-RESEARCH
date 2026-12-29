@@ -274,8 +274,12 @@ def main():
                     last_error = exc
             if not rows:
                 failures += 1
+                failure_map = data.setdefault("espncricinfo_direct_failures", {})
+                failure_map[name] = str(last_error or "profile page returned no parseable match-history rows")[:300]
                 print(f"ESPNcricinfo history unavailable for {name}: {str(last_error)[:180]}")
                 continue
+            failure_map = data.setdefault("espncricinfo_direct_failures", {})
+            failure_map.pop(name, None)
             fresh = []
             for row in rows:
                 record = to_record(row, target_date, name, player_id, target_gender)
