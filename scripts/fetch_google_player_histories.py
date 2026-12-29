@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.fetch_espn_player_histories import (
-    DATA, FORMAT_ALIASES, fetch, norm, rows_from_html, to_record,
+    DATA, FORMAT_ALIASES, PROFILE_IDS, fetch, norm, rows_from_html, to_record,
 )
 
 GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
@@ -594,9 +594,26 @@ def google_profile_candidates(player_name, searcher=None):
 
 def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     fetcher = fetcher or fetch
-    candidates = google_profile_candidates(player_name, searcher=searcher)
-    matches = []
     wanted = norm(player_name)
+    try:
+        candidates = google_profile_candidates(player_name, searcher=searcher)
+    except RuntimeError as discovery_error:
+        # Google may return no parseable links even when an independently
+        # reviewed ESPNcricinfo profile ID exists in the shared verified registry.
+        # Treat registry entries as candidates only; fetch the page and verify
+        # its visible identity before accepting the profile.
+        registry_entry = PROFILE_IDS.get(wanted)
+        if not registry_entry:
+            raise
+        player_id, slug = registry_entry
+        candidates = [{
+            "url": f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}",
+            "slug": slug,
+            "player_id": str(player_id),
+            "label": str(player_name),
+            "registry_fallback": True,
+        }]
+    matches = []
     for candidate in candidates:
         try:
             html = fetcher(candidate["url"])
@@ -609,7 +626,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             matches.append(candidate)
     ids = {item["player_id"] for item in matches}
     if len(ids) != 1:
-        raise RuntimeError("Google did not resolve one uniquely identity-verified ESPNcricinfo profile for " + str(player_name))
+        raise RuntimeError("No uniquely identity-verified ESPNcricinfo profile for " + str(player_name))
     return matches[0]
 
 
