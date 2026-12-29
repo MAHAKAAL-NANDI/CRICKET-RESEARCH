@@ -99,7 +99,7 @@ It validates that ten score pairs are available and writes `output/venue_last10_
 
 - Match 1: `data/fixture.json`. Match 2: `data/match2/fixture.json` (same format).
 - Each match has its own research data, Telegram receipt, artifacts and completion cleanup.
-- Telegram sends/edits require repository variable `TELEGRAM_ALERTS_ENABLED=true` and a fully validated official-XI report; squad previews are never sent.
+- Telegram sends/edits require repository variable `TELEGRAM_ALERTS_ENABLED=true` and a fully validated GOOGLE IT report. A complete published-squad report may be sent before official XIs; incomplete reports remain blocked.
 - The two monitor slots run independently every five minutes after this workflow is merged to the default branch.
 
 ## MONITOR ROOM — Setup 2 handoff
