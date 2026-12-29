@@ -1,5 +1,6 @@
 import importlib.util, json, shutil, subprocess, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch
 REPO_ROOT=Path(__file__).resolve().parents[1]
 LOADER=REPO_ROOT/"scripts"/"load_fixture_json.py"
 class FixtureLoaderPersistenceTests(unittest.TestCase):
