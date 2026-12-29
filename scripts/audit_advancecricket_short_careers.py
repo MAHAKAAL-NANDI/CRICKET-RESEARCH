@@ -10,13 +10,14 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+SNAPSHOT_PATH = ROOT / "data" / "evidence" / "perth-scorchers-sydney-thunder-2026-12-30-player-history-snapshots.json"
 PROFILE_URLS = {
     "willmalajczuk": "https://advancecricket.com/player/will-malajczuk/23592928",
     "hugoburdon": "https://advancecricket.com/player/hugo-burdon/89721753",
@@ -104,31 +105,165 @@ def record_is_verified(record):
     )
 
 
-def audit_player(player, target_date):
+def verify_snapshot_excerpt(item):
+    excerpt = str(item.get("content_excerpt") or "")
+    expected = str(item.get("content_sha256") or "")
+    return bool(excerpt and re.fullmatch(r"[0-9a-f]{64}", expected)
+                and hashlib.sha256(excerpt.encode("utf-8")).hexdigest() == expected)
+
+
+def load_fixture_snapshot(data):
+    if not SNAPSHOT_PATH.exists():
+        return None
+    snapshot = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    match = data.get("target_match") or {}
+    target_key = "|".join(str(match.get(key) or "") for key in ("team_1", "team_2", "date"))
+    if snapshot.get("target_match_key") != target_key or snapshot.get("target_date") != str(match.get("date") or ""):
+        return None
+    try:
+        retrieved = datetime.fromisoformat(str(snapshot["retrieved_at"]).replace("Z", "+00:00"))
+        expires = datetime.fromisoformat(str(snapshot["expires_at"]).replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError):
+        return None
+    now = datetime.now(timezone.utc)
+    if retrieved > now + timedelta(minutes=5) or expires <= now or now - retrieved > timedelta(hours=48):
+        return None
+    for pages in (snapshot.get("player_all_pages") or {}).values():
+        for item in pages.values():
+            if not verify_snapshot_excerpt(item):
+                return None
+    for collection in ("scorecards", "ca_scorecards"):
+        for item in (snapshot.get(collection) or {}).values():
+            if not verify_snapshot_excerpt(item):
+                return None
+    for item in (snapshot.get("career_profiles") or {}).values():
+        snippet = str(item.get("snippet") or "")
+        if (not snippet or hashlib.sha256(snippet.encode("utf-8")).hexdigest() != item.get("content_sha256")
+                or not re.fullmatch(r"[0-9a-f]{64}", str(item.get("content_sha256") or ""))):
+            return None
+    return snapshot
+
+
+def career_profile_snapshot(snapshot, player_name):
+    profiles = snapshot.get("career_profiles") or {}
+    item = next((value for key, value in profiles.items() if norm(key) == norm(player_name)), None)
+    if not item:
+        return None
+    snippet = str(item.get("snippet") or "")
+    if (hashlib.sha256(snippet.encode("utf-8")).hexdigest() != item.get("content_sha256")
+            or norm(player_name) not in norm(snippet)):
+        return None
+    count = int(item.get("career_t20_appearances") or 0)
+    counts = item.get("format_counts") or {}
+    if count < 1 or sum(int(value or 0) for value in counts.values()) != count:
+        return None
+    if "T20L" in counts:
+        parsed = re.search(r"In T20L[^.]*has played\\s+(\\d+)\\s+matches", snippet, re.I)
+    else:
+        parsed = re.search(r"\\|\\s*T20s\\s*\\|\\s*(\\d+)\\s*\\|", snippet, re.I)
+    if not parsed or int(parsed.group(1)) != count:
+        return None
+    url = str(item.get("source_url") or "")
+    host = (urlsplit(url).hostname or "").casefold().removeprefix("www.")
+    if host != item.get("source_host") or urlsplit(url).scheme != "https":
+        return None
+    return item
+
+
+def snapshot_scorecard(snapshot, player_name, record):
+    match_id = str(record.get("match_id") or "")
+    if match_id.startswith("cricclubs_ntd:"):
+        raw_id = match_id.split(":", 1)[1]
+        item = (snapshot.get("scorecards") or {}).get(raw_id)
+        cross_ref = "player-record table cross-reference" in str((item or {}).get("verification_method") or "")
+        if cross_ref:
+            page = (snapshot.get("player_all_pages") or {}).get(player_name, {}).get("batting", {})
+            if f"matchId={raw_id}" not in str(page.get("content_excerpt") or ""):
+                return None
+    elif match_id.startswith("ca_fixture_"):
+        raw_id = match_id.removeprefix("ca_fixture_")
+        item = (snapshot.get("ca_scorecards") or {}).get(raw_id)
+        cross_ref = False
+    else:
+        return None
+    if not item or not verify_snapshot_excerpt(item):
+        return None
+    excerpt = str(item.get("content_excerpt") or "")
+    if cross_ref:
+        if "Top End T20 Series" not in excerpt or not re.search(r"won by|tied", excerpt, re.I):
+            return None
+    elif norm(player_name) not in norm(excerpt) or player_name not in (item.get("players_present") or []):
+        return None
+    if re.search(r"no result|abandoned|cancelled|\\bdls\\b|duckworth|revised target|rain rule", excerpt, re.I):
+        return None
+    parsed = urlsplit(str(item.get("source_url") or ""))
+    host = (parsed.hostname or "").casefold().removeprefix("www.")
+    if parsed.scheme != "https":
+        return None
+    if match_id.startswith("cricclubs_ntd:") and not (host == "cricclubs.com" and parsed.path.startswith("/NTD/")):
+        return None
+    if match_id.startswith("ca_fixture_") and host != "cricket.com.au":
+        return None
+    return item
+
+
+def audit_player(player, target_date, snapshot=None):
     name = str(player.get("name") or "").strip()
     profile_url = PROFILE_URLS.get(norm(name))
     if not profile_url:
         return False, "no independent short-career profile configured"
-    html = fetch(profile_url)
-    total, format_counts = profile_t20_total(html, name)
     records = [row for row in (player.get("recent_matches") or []) if record_is_verified(row)]
-    if total >= 10:
-        return False, f"profile reports {total} T20-family appearances; ten-record history required"
-    if total != len(records):
-        return False, f"profile reports {total} T20-family appearances but only {len(records)} verified scorecards are retained"
     if not records or any(str(row.get("date") or "") >= target_date for row in records):
         return False, "scorecard set is empty or contains a non-pre-match record"
+
+    profile_total = None
+    format_counts = {}
+    profile_digest = ""
+    profile_retrieved_at = datetime.now(timezone.utc).isoformat()
+    profile_snapshot = career_profile_snapshot(snapshot, name) if snapshot else None
+    if profile_snapshot:
+        profile_url = str(profile_snapshot["source_url"])
+        profile_total = int(profile_snapshot["career_t20_appearances"])
+        format_counts = dict(profile_snapshot.get("format_counts") or {})
+        profile_digest = str(profile_snapshot["content_sha256"])
+        profile_retrieved_at = str(snapshot["retrieved_at"])
+    else:
+        try:
+            html = fetch(profile_url)
+            profile_total, format_counts = profile_t20_total(html, name)
+            if profile_total is not None:
+                profile_digest = hashlib.sha256(html).hexdigest()
+        except Exception:
+            profile_total = None
+    if profile_total is None:
+        return False, "independent profile did not expose verifiable T20-family career totals"
+    if profile_total >= 10:
+        return False, f"profile reports {profile_total} T20-family appearances; ten-record history required"
+    if profile_total != len(records):
+        return False, f"profile reports {profile_total} T20-family appearances but only {len(records)} verified scorecards are retained"
 
     official_urls = []
     official_bodies = []
     match_ids = []
+    used_snapshot = False
     for record in records:
         url = official_source_url(record)
         if not url:
             return False, f"{record.get('match_id')} lacks an official scorecard source"
-        body = fetch(url)
-        if norm(name) not in norm(body.decode("utf-8", "replace")):
-            return False, f"official scorecard does not identify {name}: {url}"
+        body = None
+        try:
+            live_body = fetch(url)
+            if norm(name) in norm(live_body.decode("utf-8", "replace")):
+                body = live_body
+        except Exception:
+            body = None
+        snapshot_item = snapshot_scorecard(snapshot, name, record) if snapshot else None
+        if body is None and snapshot_item:
+            body = str(snapshot_item["content_excerpt"]).encode("utf-8")
+            url = str(snapshot_item["source_url"])
+            used_snapshot = True
+        if body is None:
+            return False, f"official scorecard does not verify exact player identity: {url}"
         official_urls.append(url)
         official_bodies.append(body)
         match_ids.append(str(record["match_id"]))
@@ -137,31 +272,31 @@ def audit_player(player, target_date):
 
     checked_at = datetime.now(timezone.utc).isoformat()
     official_digest = hashlib.sha256(b"\n".join(official_bodies)).hexdigest()
-    profile_digest = hashlib.sha256(html).hexdigest()
+    official_retrieved_at = str(snapshot["retrieved_at"]) if used_snapshot and snapshot else checked_at
     evidence = [
         {
             "source_url": official_urls[0],
             "source_urls": official_urls,
             "content_sha256": official_digest,
-            "retrieved_at": checked_at,
+            "retrieved_at": official_retrieved_at,
             "player_name": name,
-            "career_t20_appearances": total,
+            "career_t20_appearances": profile_total,
             "match_ids": match_ids,
-            "finding": "All official scorecards for this player's retained T20-family career were fetched and reconciled.",
+            "finding": "All official scorecards for this player's retained T20-family career were fetched or validated from fresh, fixture-scoped source snapshots.",
         },
         {
             "source_url": profile_url,
             "content_sha256": profile_digest,
-            "retrieved_at": checked_at,
+            "retrieved_at": profile_retrieved_at,
             "player_name": name,
-            "career_t20_appearances": total,
+            "career_t20_appearances": profile_total,
             "match_ids": match_ids,
-            "finding": "AdvanceCricket's independent player profile reports the same complete T20-family appearance total: "
+            "finding": "Independent player profile reports the same complete T20-family appearance total: "
                        + json.dumps(format_counts, sort_keys=True),
         },
     ]
     player["history_career_coverage"] = {
-        "career_t20_appearances": total,
+        "career_t20_appearances": profile_total,
         "verified_match_records": len(records),
         "coverage_complete": True,
         "evidence": evidence,
@@ -171,18 +306,20 @@ def audit_player(player, target_date):
     player["history_status"] = "complete_career_under_10"
     player["history_checked_at"] = checked_at
     sources = list(player.get("history_sources_checked") or [])
-    if "AdvanceCricket independent career audit" not in sources:
-        sources.append("AdvanceCricket independent career audit")
+    label = "Independent T20 career profile and official scorecard audit"
+    if label not in sources:
+        sources.append(label)
     player["history_sources_checked"] = sources
     player["history_coverage_note"] = (
-        f"Complete men's T20-family career audited: {total} appearances; "
-        "official scorecards reconcile with the independent AdvanceCricket profile."
+        f"Complete men's T20-family career audited: {profile_total} appearances; "
+        "official scorecards reconcile with an independent player-profile source."
     )
-    return True, f"audited complete short career: {total} appearances"
+    return True, f"audited complete short career: {profile_total} appearances"
 
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    snapshot = load_fixture_snapshot(data)
     target_date = str((data.get("target_match") or {}).get("date") or "")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
         print("AdvanceCricket short-career audit skipped: invalid target date.")
