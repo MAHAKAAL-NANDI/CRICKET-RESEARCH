@@ -16,7 +16,10 @@ def report():
         "schema_version": "1.0", "report_status": "complete",
         "match": {"team_1": "Alpha", "team_2": "Beta", "date": "2026-12-30",
                   "scheduled_start_utc": "2026-12-30T10:00:00Z", "venue": "Ground"},
-        "sections": {name: {"complete": True, "verified_records": [{"source": "https://example.com"}]}
+        "sections": {name: {"complete": True, "verified_records":
+                         ([{"name": f"A{i}"} for i in range(15)] if name == "team_1_players" else
+                          [{"name": f"B{i}"} for i in range(15)] if name == "team_2_players" else
+                          [{"source": "https://example.com"}])}
                      for name in mr.REQUIRED_SECTIONS},
         "published_squads": teams,
     }
@@ -83,6 +86,19 @@ class MonitorRoomTests(unittest.TestCase):
         self.assertNotIn("A0", self.state["active_players"]["Alpha"])
         score["teams"]["Alpha"][0]["name"] = "Unknown"
         with self.assertRaises(ValueError): mr.apply_live_scorecard(self.state, score)
+
+    def test_ingest_creates_monitor_owned_live_report_without_mutating_source(self):
+        token = mr.safe_key(self.key)
+        mr.INBOX.mkdir(parents=True, exist_ok=True)
+        report_path = mr.INBOX / (token + ".json")
+        report_path.write_text(__import__("json").dumps(self.data), encoding="utf-8")
+        state_path, state = mr.ingest_report(report_path)
+        live_path = mr.OUTPUT / token / "live_report.json"
+        self.assertTrue(live_path.exists())
+        rendered = __import__("json").loads(live_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(rendered["sections"]["team_1_players"]["verified_records"]), 15)
+        self.assertTrue(report_path.exists())
+        self.assertTrue(state_path.exists())
 
     def test_cleanup_is_match_scoped_and_removes_monitor_room_inbox_copy(self):
         token = mr.safe_key(self.key)
