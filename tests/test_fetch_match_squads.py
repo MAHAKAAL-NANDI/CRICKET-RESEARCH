@@ -118,5 +118,30 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             self.run_loader(apply_verified_xi=True, valid=False)
 
 
+    def test_role_is_verified_only_with_allowlisted_category_and_source_metadata(self):
+        fixture = json.loads(self.fixture_path.read_text(encoding="utf-8"))
+        team = self.team_names[0]
+        player_name = self.squads[team][0]
+        fixture["player_roles"] = {
+            team: {
+                "Batter": [{
+                    "name": player_name,
+                    "role_category": "Batter",
+                    "role_source_url": "https://team.example/player",
+                    "role_source_name": "Official team profile",
+                    "role_verified_at": "2026-12-28T12:00:00Z",
+                }],
+                "Bowler": [self.squads[team][1]],
+            }
+        }
+        self.fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
+        self.run_loader(preserve_published_squads=True)
+        data = self.read_research()
+        players = {player["name"]: player for player in data["teams"][0]["players"]}
+        self.assertTrue(players[player_name]["role_verified"])
+        self.assertEqual(players[player_name]["role_category"], "Batter")
+        self.assertEqual(players[player_name]["role_source_name"], "Official team profile")
+        self.assertFalse(players[self.squads[team][1]]["role_verified"])
+
 if __name__ == "__main__":
     unittest.main()

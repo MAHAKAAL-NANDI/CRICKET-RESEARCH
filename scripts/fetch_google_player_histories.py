@@ -102,11 +102,32 @@ def google_profile_candidates(player_name, searcher=None):
         try:
             page = search(url)
         except Exception as exc:
+            code = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+            if code == 429 or "429" in str(exc):
+                raise RuntimeError("search_blocked_429: Google rate limited player-profile discovery.") from exc
+            if "consent" in str(exc).casefold():
+                raise RuntimeError("search_challenge_consent: Google redirected to a consent/challenge page.") from exc
             failures.append(f"{query}: {exc}")
             continue
-        lowered = str(page or "").casefold()
-        if any(term in lowered for term in ("unusual traffic", "recaptcha", "captcha", "consent.google.com")):
-            raise RuntimeError("Google player-profile discovery returned a challenge page.")
+        body = str(page or "")
+        lowered = body.casefold()
+        # Explicitly distinguish transport blocks from genuine empty search results.
+        status_code = getattr(page, "status_code", None)
+        if status_code == 429:
+            raise RuntimeError("search_blocked_429: Google rate limited this query.")
+        if not body.strip():
+            raise RuntimeError("search_empty_body: Google returned an empty HTML body.")
+        challenge_terms = (
+            "unusual traffic", "recaptcha", "captcha", "consent.google.com",
+            "before you continue to google", "our systems have detected",
+            "automated queries", "sorry/index", "enable javascript to continue",
+            "consent required", "traffic from your computer network",
+        )
+        if any(term in lowered for term in challenge_terms):
+            status = "search_challenge_consent" if "consent" in lowered or "before you continue" in lowered else "search_challenge"
+            raise RuntimeError(status + ": Google returned CAPTCHA, consent, or unusual-traffic markup.")
+        if "www.google.com/sorry" in lowered or "google.com/sorry" in lowered:
+            raise RuntimeError("search_challenge: Google unusual-traffic interstitial detected.")
         parser = GooglePlayerProfileParser()
         parser.feed(str(page or ""))
         for item in parser.profiles:
@@ -151,25 +172,52 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
         if record and record.get("format") in {"T20", "T20I"}:
             fresh.append(record)
 
+    fetched_at = datetime.now(timezone.utc).isoformat()
     merged = {}
     for record in list(player.get("recent_matches") or []) + fresh:
         match_id = str(record.get("match_id") or "").strip()
-        source = str(record.get("source") or "").strip()
-        if not match_id or not source.startswith("https://"):
+        source_url = str(record.get("source_url") or record.get("source") or "").strip()
+        source_name = str(record.get("source_name") or "").strip()
+        match_date = str(record.get("match_date") or record.get("date") or "").strip()
+        # Rows lacking the complete provenance tuple are not promotable evidence.
+        if not match_id or not source_url.startswith("https://") or not source_name or not match_date:
             continue
-        merged.setdefault(match_id, record)
-    ordered = sorted(merged.values(), key=lambda item: str(item.get("date") or ""), reverse=True)[:10]
+        normalized = dict(record)
+        normalized["source_url"] = source_url
+        normalized["source_name"] = source_name
+        normalized["match_date"] = match_date
+        normalized.setdefault("fetched_at", fetched_at)
+        prior = merged.get(match_id)
+        if prior is None:
+            merged[match_id] = normalized
+        else:
+            # Preserve the stronger existing row; fill only absent details.
+            for key, value in normalized.items():
+                if prior.get(key) in (None, "") and value not in (None, ""):
+                    prior[key] = value
+    ordered = sorted(merged.values(), key=lambda item: str(item.get("match_date") or item.get("date") or ""), reverse=True)[:10]
     if not ordered:
-        raise RuntimeError("Google-discovered profile yielded no eligible sourced T20/T20I scorecards.")
+        raise RuntimeError("search_zero_verified_records: Google profile yielded no eligible, fully sourced T20/T20I scorecards.")
 
+    existing_status = str(player.get("history_status") or "")
+    existing_rows = list(player.get("recent_matches") or [])
+    existing_complete10 = existing_status == "verified_10_recent" or (existing_status == "complete_last_10" and len(existing_rows) >= 10)
+    existing_short = existing_status == "verified_short_career"
+    if existing_complete10 and len(ordered) < 10:
+        # Monotonic protection: a weaker refresh cannot downgrade verified coverage.
+        player["history_status"] = existing_status
+        player["history_checked_at"] = fetched_at
+        return len(fresh)
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
     player["history_verified_records"] = len(ordered)
     if len(ordered) == 10:
-        player["history_status"] = "complete_last_10"
-    elif player.get("history_status") != "complete_career_under_10":
+        player["history_status"] = "verified_10_recent"
+    elif existing_short:
+        player["history_status"] = existing_status
+    else:
         player["history_status"] = "partial_verified_history"
-    player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+    player["history_checked_at"] = fetched_at
     checked = list(player.get("history_sources_checked") or [])
     if GOOGLE_LABEL not in checked:
         checked.append(GOOGLE_LABEL)

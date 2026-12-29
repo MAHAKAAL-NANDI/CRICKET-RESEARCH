@@ -86,8 +86,29 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
                 continue
             if not is_t20:
                 continue
+            # Canonicalize provenance fields only from evidence already present
+            # in the row or the collector's own retrieval timestamp.
+            checked_at = str(player.get("history_checked_at") or checked or "").strip()
+            canonical_rows = []
+            for original in player.get("recent_matches") or []:
+                if not isinstance(original, dict):
+                    continue
+                row = dict(original)
+                source_url = str(row.get("source_url") or row.get("source") or "").strip()
+                source_name = str(row.get("source_name") or "").strip()
+                match_date = str(row.get("match_date") or row.get("date") or "").strip()
+                fetched_at = str(row.get("fetched_at") or row.get("retrieved_at") or checked_at).strip()
+                if source_url.startswith("https://"):
+                    row["source_url"] = source_url
+                if source_name:
+                    row["source_name"] = source_name
+                if match_date:
+                    row["match_date"] = match_date
+                if fetched_at:
+                    row["fetched_at"] = fetched_at
+                canonical_rows.append(row)
             rows = [
-                row for row in player.get("recent_matches") or []
+                row for row in canonical_rows
                 if is_t20_family_format(row.get("format"))
                 and str(row.get("gender") or "").casefold() == gender
             ][:10]
@@ -97,8 +118,10 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
             sourced = [
                 row for row in rows
                 if row.get("match_id")
-                and any(str(source).startswith("https://") for source in
-                        (list(row.get("sources") or []) + [row.get("source")]))
+                and str(row.get("source_url") or "").startswith("https://")
+                and str(row.get("source_name") or "").strip()
+                and str(row.get("match_date") or "").strip()
+                and str(row.get("fetched_at") or "").strip()
                 and isinstance(row.get("batting"), dict) and row.get("batting")
                 and isinstance(row.get("bowling"), dict) and row.get("bowling")
             ]
@@ -129,7 +152,7 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
                 # the source-check metadata; preserve the exception only when
                 # all its evidence and counts still reconcile.
                 prior_status = str(player.get("history_status") or "")
-                if prior_status in {"complete_career_under_10", "no_prior_appearances_confirmed"}:
+                if prior_status in {"verified_short_career", "no_prior_appearances_confirmed"}:
                     valid_short, _ = validate_player_history_coverage(player)
                 else:
                     valid_short = False

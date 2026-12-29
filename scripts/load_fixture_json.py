@@ -7,10 +7,15 @@ ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=ROOT/"data"/"fixture.json"
 DATA=ROOT/"data"/"research.json"
 def norm(value): return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
+ROLE_CATEGORY_ALLOWLIST={"Batter","Bowler","All-rounder","Wicketkeeper"}
 def player_record(name,prior=None,role_info=None):
     row=dict(prior or {}); row["name"]=name
     role_info=role_info or {"role":"Unverified","verified":False}
     row["role"]=role_info["role"]; row["role_verified"]=role_info["verified"]
+    row["role_category"]=role_info.get("role_category")
+    row["role_source_url"]=role_info.get("role_source_url")
+    row["role_source_name"]=role_info.get("role_source_name")
+    row["role_verified_at"]=role_info.get("role_verified_at")
     row.setdefault("batting",{}); row.setdefault("bowling",{})
     row.setdefault("recent_matches",[]); row.setdefault("history_required_records",10)
     return row
@@ -30,11 +35,38 @@ def main():
         if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
         squad_names[name]=roster
     role_config=fixture.get("player_roles") or {}; role_maps={}
+    role_aliases={
+        "batsman":"Batter","batter":"Batter","batters":"Batter",
+        "bowler":"Bowler","bowlers":"Bowler",
+        "all rounder":"All-rounder","all-rounder":"All-rounder","allrounder":"All-rounder",
+        "wicketkeeper":"Wicketkeeper","wicket keeper":"Wicketkeeper","keeper":"Wicketkeeper",
+    }
     for team in names:
         role_maps[team]={}
-        for role,players in (role_config.get(team) or {}).items():
-            for player in players:
-                role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
+        for role,entries in (role_config.get(team) or {}).items():
+            category=role_aliases.get(" ".join(str(role).casefold().replace("_"," ").split()))
+            if isinstance(entries,dict):
+                entries=[{"name":player_name,**(metadata if isinstance(metadata,dict) else {})}
+                         for player_name,metadata in entries.items()]
+            for entry in entries if isinstance(entries,list) else []:
+                metadata=entry if isinstance(entry,dict) else {}
+                player_name=str(metadata.get("name") or entry or "").strip()
+                if not player_name: continue
+                role_category=str(metadata.get("role_category") or category or "").strip()
+                role_source_url=str(metadata.get("role_source_url") or "").strip()
+                role_source_name=str(metadata.get("role_source_name") or "").strip()
+                role_verified_at=str(metadata.get("role_verified_at") or "").strip()
+                verified=(role_category in ROLE_CATEGORY_ALLOWLIST
+                         and role_source_url.startswith("https://")
+                         and bool(role_source_name) and bool(role_verified_at))
+                role_maps[team][norm(player_name)]={
+                    "role":str(role) if role_category in ROLE_CATEGORY_ALLOWLIST else "Unverified",
+                    "role_category":role_category if role_category in ROLE_CATEGORY_ALLOWLIST else None,
+                    "role_source_url":role_source_url or None,
+                    "role_source_name":role_source_name or None,
+                    "role_verified_at":role_verified_at or None,
+                    "verified":bool(verified),
+                }
     old_match=data.get("target_match") or {}
     old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date"))
     # Teams and date alone are not a unique fixture identity (double-headers,

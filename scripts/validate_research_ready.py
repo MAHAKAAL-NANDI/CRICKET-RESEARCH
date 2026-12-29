@@ -2,6 +2,7 @@
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import json
 import re
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 from pathlib import Path
 try:
@@ -128,6 +129,36 @@ def validate_ground_stats(venue_records, ground_stats):
     return True, ""
 
 
+ROLE_CATEGORY_ALLOWLIST = {"Batter", "Bowler", "All-rounder", "Wicketkeeper"}
+
+
+def validate_player_role(player):
+    """Require an allowlisted role with independent, timestamped source provenance."""
+    category = str(player.get("role_category") or "").strip()
+    source_url = str(player.get("role_source_url") or "").strip()
+    source_name = str(player.get("role_source_name") or "").strip()
+    verified_at = str(player.get("role_verified_at") or "").strip()
+    parsed = urlparse(source_url)
+    timestamp_ok = False
+    try:
+        parsed_timestamp = datetime.fromisoformat(verified_at.replace("Z", "+00:00"))
+        timestamp_ok = parsed_timestamp.tzinfo is not None and parsed_timestamp <= datetime.now(timezone.utc)
+    except (TypeError, ValueError):
+        timestamp_ok = False
+    verified = (
+        category in ROLE_CATEGORY_ALLOWLIST
+        and parsed.scheme == "https"
+        and bool(parsed.hostname)
+        and bool(source_name)
+        and timestamp_ok
+    )
+    if player.get("role_verified") is not True:
+        return False, f"{player.get('name') or 'Player'} role_verified is not explicitly True."
+    if not verified:
+        return False, f"{player.get('name') or 'Player'} is marked role_verified without valid category/source/timestamp evidence."
+    return True, ""
+
+
 def player_history_format_error(record_format, record_gender, target_gender, accepted_formats, target_format_aliases):
     """Return a validation error for a history format/gender mismatch, or None."""
     if record_format not in accepted_formats:
@@ -174,13 +205,25 @@ def validate_player_history_coverage(player):
         independent=any(host in independent_hosts for host in hosts)
         return len(urls)>=minimum and official and independent
 
+    # Every promotable appearance must retain a complete provenance tuple.
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            return False, f"{name} history row {index} is not a record object."
+        source_url = str(record.get("source_url") or "").strip()
+        source_name = str(record.get("source_name") or "").strip()
+        match_date = str(record.get("match_date") or "").strip()
+        fetched_at = str(record.get("fetched_at") or "").strip()
+        parsed_source = urlparse(source_url)
+        if parsed_source.scheme != "https" or not parsed_source.hostname or not source_name or not match_date or not fetched_at:
+            return False, f"{name} history row {index} lacks source_url, source_name, match_date, or fetched_at provenance."
+
     if len(records)==10:
-        if status != "complete_last_10":
+        if status not in {"complete_last_10", "verified_10_recent"}:
             return False, f"{name} has ten records but an inconsistent history status."
         return True, ""
 
     if 1 <= len(records) < 10:
-        if status != "complete_career_under_10":
+        if status != "verified_short_career":
             return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
         coverage=player.get("history_career_coverage") or {}
         try:
@@ -190,8 +233,17 @@ def validate_player_history_coverage(player):
             return False, f"{name} has no valid short-career appearance count."
         if coverage.get("coverage_complete") is not True or career_total != len(records) or record_total != len(records):
             return False, f"{name} short-career coverage does not prove every T20 appearance is recorded."
-        if not valid_audit(coverage.get("evidence")):
+        evidence = coverage.get("evidence")
+        if not valid_audit(evidence):
             return False, f"{name} short-career coverage requires at least two distinct HTTPS source audits."
+        count_confirmed = any(
+            isinstance(item, dict)
+            and str(item.get("career_t20_appearances") or "") == str(len(records))
+            and str(item.get("finding") or "").strip()
+            for item in evidence
+        )
+        if not count_confirmed:
+            return False, f"{name} short-career audit does not independently confirm the exact collected T20 appearance total."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} short-career coverage is missing its source-check timestamp or source list."
         return True, ""
@@ -282,6 +334,9 @@ def main():
         if len(declared)!=11 or set(declared)!=set(names):
             raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
         for player in players:
+            role_ok, role_reason = validate_player_role(player)
+            if not role_ok:
+                raise SystemExit("Report blocked: " + role_reason)
             history_ok, history_reason=validate_player_history_coverage(player)
             if not history_ok:
                 raise SystemExit("Report blocked: "+history_reason)

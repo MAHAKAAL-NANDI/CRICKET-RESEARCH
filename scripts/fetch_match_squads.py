@@ -44,11 +44,40 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
 
     role_config = fixture.get("player_roles") or {}
     role_maps = {}
+    role_allowlist = {"Batter", "Bowler", "All-rounder", "Wicketkeeper"}
+    role_aliases = {
+        "batsman": "Batter", "batter": "Batter", "batters": "Batter",
+        "bowler": "Bowler", "bowlers": "Bowler",
+        "all rounder": "All-rounder", "all-rounder": "All-rounder", "allrounder": "All-rounder",
+        "wicketkeeper": "Wicketkeeper", "wicket keeper": "Wicketkeeper", "keeper": "Wicketkeeper",
+    }
     for team in expected:
         role_maps[team] = {}
-        for role, players_in_role in (role_config.get(team) or {}).items():
-            for player_name in players_in_role:
-                role_maps[team][norm(player_name)] = {"role": role, "verified": role != "Unverified"}
+        for role, entries in (role_config.get(team) or {}).items():
+            category = role_aliases.get(" ".join(str(role).casefold().replace("_", " ").split()))
+            if isinstance(entries, dict):
+                entries = [{"name": player_name, **(metadata if isinstance(metadata, dict) else {})}
+                           for player_name, metadata in entries.items()]
+            for entry in entries if isinstance(entries, list) else []:
+                metadata = entry if isinstance(entry, dict) else {}
+                player_name = str(metadata.get("name") or entry or "").strip()
+                if not player_name:
+                    continue
+                role_category = str(metadata.get("role_category") or category or "").strip()
+                role_source_url = str(metadata.get("role_source_url") or "").strip()
+                role_source_name = str(metadata.get("role_source_name") or "").strip()
+                role_verified_at = str(metadata.get("role_verified_at") or "").strip()
+                source_ok = (role_category in role_allowlist
+                             and role_source_url.startswith("https://")
+                             and bool(role_source_name) and bool(role_verified_at))
+                role_maps[team][norm(player_name)] = {
+                    "role": str(role) if role_category in role_allowlist else "Unverified",
+                    "role_category": role_category if role_category in role_allowlist else None,
+                    "role_source_url": role_source_url or None,
+                    "role_source_name": role_source_name or None,
+                    "role_verified_at": role_verified_at or None,
+                    "verified": bool(source_ok),
+                }
 
     xi = data.get("official_playing_xi") or {}
     try:
@@ -104,8 +133,15 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         for name in selected:
             old = dict(old_players.get(norm(name)) or {})
             old["name"] = name
-            role_info = role_maps[team].get(norm(name), {"role": "Unverified", "verified": False})
+            role_info = role_maps[team].get(norm(name), {
+                "role": "Unverified", "role_category": None, "role_source_url": None,
+                "role_source_name": None, "role_verified_at": None, "verified": False,
+            })
             old["role"] = role_info["role"]
+            old["role_category"] = role_info.get("role_category")
+            old["role_source_url"] = role_info.get("role_source_url")
+            old["role_source_name"] = role_info.get("role_source_name")
+            old["role_verified_at"] = role_info.get("role_verified_at")
             old["role_verified"] = role_info["verified"]
             old.setdefault("batting", {})
             old.setdefault("bowling", {})

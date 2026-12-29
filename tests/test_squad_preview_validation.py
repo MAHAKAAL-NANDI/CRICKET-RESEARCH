@@ -40,7 +40,8 @@ class SquadPreviewValidationTests(unittest.TestCase):
                     "date": f"2026-11-{record_index:02d}",
                     "format": "T20",
                     "gender": "male",
-                    "source": source,
+                    "source": source, "source_url": source, "source_name": "Verified scorecard archive",
+                    "match_date": f"2026-11-{record_index:02d}", "fetched_at": "2026-12-24T10:00:00+00:00",
                     "batting": {"runs": 12, "balls": 10},
                     "bowling": {"overs": "2", "wickets": 1},
                 } for record_index in range(1, 11)],
@@ -203,6 +204,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
     def test_rejects_history_without_https_source_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0]["recent_matches"][0]["source"] = "http://scores.example/match"
+        data["teams"][0]["players"][0]["recent_matches"][0]["source_url"] = "http://scores.example/match"
         with self.assertRaises(SystemExit):
             self.validate(data)
     def test_rejects_duplicate_history_ids_before_official_xi(self):

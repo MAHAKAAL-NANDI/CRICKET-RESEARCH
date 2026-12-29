@@ -34,7 +34,11 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             "history_status":status,
             "history_checked_at":"2026-12-22T09:00:00+00:00",
             "history_sources_checked":["https://example.com/scorecards"],
-            "recent_matches":[{} for _ in range(count)],
+            "recent_matches":[{
+                "match_id":f"match-{i}","source_url":"https://archive.example/scorecard/"+str(i),
+                "source_name":"Verified scorecard archive","match_date":f"2026-12-{i+1:02d}",
+                "fetched_at":"2026-12-22T09:00:00+00:00",
+            } for i in range(count)],
         }
 
     def test_rejects_partial_history_even_when_sources_were_checked(self):
@@ -72,14 +76,14 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(validate_player_history_coverage(player)[0])
 
     def test_accepts_complete_short_career_only_with_two_source_audits(self):
-        player=self.player(5,"complete_career_under_10")
+        player=self.player(5,"verified_short_career")
         player["history_career_coverage"]={
             "career_t20_appearances":5,
             "verified_match_records":5,
             "coverage_complete":True,
             "evidence":[
-                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board scorecards","finding":"Career register lists five T20 appearances"},
-                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent statistics archive","finding":"Five T20 scorecards found; totals reconcile"},
+                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board scorecards","finding":"Career register lists five T20 appearances","career_t20_appearances":5},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent statistics archive","finding":"Five T20 scorecards found; totals reconcile","career_t20_appearances":5},
             ],
         }
         ok, reason=validate_player_history_coverage(player)
@@ -151,25 +155,27 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
 
     def test_history_normalizer_preserves_only_valid_audited_short_career(self):
         key="Team A|Team B|2026-12-26"
-        player=self.player(3,"complete_career_under_10")
+        player=self.player(3,"verified_short_career")
         player["recent_matches"]=[
             {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
              "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
+             "source_url":"https://cricsheet.org/matches/m"+str(n),"source_name":"Cricsheet match archive",
+             "match_date":f"2026-12-{n:02d}","fetched_at":"2026-12-25T12:00:00+00:00",
              "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
             for n in (1,2,3)
         ]
         player["history_career_coverage"]={
             "career_t20_appearances":3,"verified_match_records":3,"coverage_complete":True,
             "evidence":[
-                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Three senior T20 appearances"},
-                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent stats","finding":"Three scorecards reconcile"},
+                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Three senior T20 appearances","career_t20_appearances":3},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent stats","finding":"Three scorecards reconcile","career_t20_appearances":3},
             ],
         }
         data={"target_match":{"team_1":"Team A","team_2":"Team B","date":"2026-12-26","format":"T20"},
               "cricsheet_history_target_key":key,
               "teams":[{"name":"Team A","players":[player]}]}
         normalize_histories(data,mark=True,checked="2026-12-25T12:00:00+00:00")
-        self.assertEqual(player["history_status"],"complete_career_under_10")
+        self.assertEqual(player["history_status"],"verified_short_career")
         self.assertTrue(validate_player_history_coverage(player)[0])
 
     def test_history_normalizer_downgrades_unsubstantiated_short_career(self):
@@ -178,6 +184,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["recent_matches"]=[
             {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
              "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
+             "source_url":"https://cricsheet.org/matches/m"+str(n),"source_name":"Cricsheet match archive",
+             "match_date":f"2026-12-{n:02d}","fetched_at":"2026-12-25T12:00:00+00:00",
              "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
             for n in (1,2,3)
         ]
@@ -197,6 +205,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["recent_matches"]=[
             {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
              "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
+             "source_url":"https://cricsheet.org/matches/m"+str(n),"source_name":"Cricsheet match archive",
+             "match_date":f"2026-12-{n:02d}","fetched_at":"2026-12-25T12:00:00+00:00",
              "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
             for n in range(1,11)
         ]
