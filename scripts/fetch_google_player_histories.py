@@ -102,6 +102,11 @@ def google_profile_candidates(player_name, searcher=None):
         try:
             page = search(url)
         except Exception as exc:
+            code = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+            if code == 429 or "429" in str(exc):
+                raise RuntimeError("search_blocked_429: Google rate limited player-profile discovery.") from exc
+            if "consent" in str(exc).casefold():
+                raise RuntimeError("search_challenge_consent: Google redirected to a consent/challenge page.") from exc
             failures.append(f"{query}: {exc}")
             continue
         body = str(page or "")
