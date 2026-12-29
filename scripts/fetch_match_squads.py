@@ -362,6 +362,9 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         live_evidence["live_refresh_verified"] = True
         live_evidence["snapshot_verified"] = False
     except SystemExit as live_error:
+        # The explicit snapshot fallback is restricted to the pre-research
+        # published-squad staging pass. Post-XI filtering never substitutes a
+        # cached squad snapshot for a live, exact-fixture refresh.
         if not preserve_published_squads:
             raise
         live_squads, live_evidence = load_verified_fixture_squad_snapshot(
