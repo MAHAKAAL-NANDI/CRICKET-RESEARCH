@@ -180,6 +180,24 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
+    def test_accepts_zero_appearance_player_only_with_two_source_audit(self):
+        data = self.sample()
+        player = data["teams"][0]["players"][0]
+        player["recent_matches"] = []
+        player["history_verified_records"] = 0
+        player["history_status"] = "no_prior_appearances_confirmed"
+        player["history_no_appearances_evidence"] = [
+            {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board",
+             "player_name":player["name"],"career_t20_appearances":0,"match_ids":[],
+             "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,
+             "retrieved_at":"2026-12-29T10:00:00Z"},
+            {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent archive",
+             "player_name":player["name"],"career_t20_appearances":0,"match_ids":[],
+             "finding":"No T20 scorecards found; no senior T20 appearances","content_sha256":"b"*64,
+             "retrieved_at":"2026-12-29T10:01:00Z"},
+        ]
+        self.validate(data)
+
     def test_accepts_full_histories_for_every_published_squad_member(self):
         self.validate(self.sample())
 
