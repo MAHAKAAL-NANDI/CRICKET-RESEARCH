@@ -43,6 +43,7 @@ on:
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
       - scripts/fetch_google_player_histories.py
+      - scripts/fetch_espn_player_histories.py
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
       - tests/test_cricket_australia_player_id_variants.py
