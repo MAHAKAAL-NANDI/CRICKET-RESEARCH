@@ -101,3 +101,12 @@ It validates that ten score pairs are available and writes `output/venue_last10_
 - Each match has its own research data, Telegram receipt, artifacts and completion cleanup.
 - Telegram sends/edits require repository variable `TELEGRAM_ALERTS_ENABLED=true` and a fully validated official-XI report; squad previews are never sent.
 - The two monitor slots run independently every five minutes after this workflow is merged to the default branch.
+
+## MONITOR ROOM — Setup 2 handoff
+
+- GOOGLE IT first completes and verifies the full published-squad research and creates the internal pre-match report preview.
+- The separate Official XI Watcher starts at exactly one hour before scheduled kickoff and checks every five minutes until both official XIs are verified. It then triggers the final-XI report build.
+- The live MONITOR ROOM is activated only when the active fixture has both verified official XIs, the registered player lists contain exactly those 11 players per team, and a fixture-matched `final_xi` Telegram receipt is persisted with a confirmed message ID and report hashes.
+- Until that gate passes, live polling and match cleanup remain blocked. An internal squad preview or a receipt for another fixture cannot activate the monitor.
+- Once activated, the existing five-minute monitor schedule checks live scorecard providers, updates only confirmed dismissals, rebuilds the report when the player list changes, and performs fixture cleanup only after verified match completion.
+- Monitor Room reuses the existing `.github/workflows/official-xi-watcher.yml`, `.github/workflows/monitor-schedule.yml`, and `.github/workflows/cricbuzz-dismissal-monitor.yml`; it does not create a duplicate research pipeline or source hub.
