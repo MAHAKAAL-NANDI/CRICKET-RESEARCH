@@ -71,7 +71,7 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
                              and role_source_url.startswith("https://")
                              and bool(role_source_name) and bool(role_verified_at))
                 role_maps[team][norm(player_name)] = {
-                    "role": role_category if role_category in role_allowlist else "Unverified",
+                    "role": str(role) if role_category in role_allowlist else "Unverified",
                     "role_category": role_category if role_category in role_allowlist else None,
                     "role_source_url": role_source_url or None,
                     "role_source_name": role_source_name or None,
