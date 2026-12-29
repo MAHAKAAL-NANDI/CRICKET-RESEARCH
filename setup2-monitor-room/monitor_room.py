@@ -162,7 +162,7 @@ def ingest_report(path):
                 "teams": xi.get("teams"),
             }
             record_official_xi(state, event)
-        trim_at_start(state, parse_time(event["observed_at"]))
+            trim_at_start(state, parse_time(event["observed_at"]))
         state["report_sha256"] = report_digest
         write_json(state_path, state)
         write_live_output(state)
