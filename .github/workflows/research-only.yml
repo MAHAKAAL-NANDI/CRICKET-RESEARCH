@@ -7,6 +7,9 @@ on:
       - main
       - fix/google-it-independent-collectors-report-gaps
       - fix/fail-closed-player-and-squad-evidence
+      - fix/cricbuzz-scorecard-fallback
+      - fix/bosisto-gilkes-cricbuzz-profile-fallback
+      - fix/google-player-scorecard-discovery
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -41,10 +44,17 @@ on:
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
       - scripts/fetch_google_player_histories.py
+      - scripts/fetch_northern_territory_top_end_histories.py
+      - scripts/audit_advancecricket_short_careers.py
+      - scripts/fetch_espn_player_histories.py
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
       - tests/test_cricket_australia_player_id_variants.py
+      - scripts/fetch_bigballsdata_histories.py
+      - tests/test_bigballsdata_histories.py
       - scripts/fetch_cricbuzz_player_histories.py
+      - scripts/update_player_history_ledger.py
+      - tests/test_player_history_ledger.py
       - tests/test_cricbuzz_player_histories.py
       - scripts/fetch_opencricket_profiles.py
       - tests/test_player_name_aliases.py
@@ -155,6 +165,8 @@ jobs:
       - name: Normalize T20 player history requirements
         continue-on-error: true
         run: python scripts/enforce_t20_histories.py --mark --full-published-squads
+      - name: Persist full published-squad player-history recovery ledger
+        run: python scripts/update_player_history_ledger.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
@@ -194,12 +206,16 @@ jobs:
           python scripts/fetch_opencricket_profiles.py || echo "::warning::OpenCricket player-history refresh failed."
           python scripts/fetch_cricket_australia_histories.py || echo "::warning::Cricket Australia player-history refresh failed."
           python scripts/fetch_pcb_top_end_histories.py || echo "::warning::PCB Top End player-history refresh failed."
+          python scripts/fetch_northern_territory_top_end_histories.py || echo "::warning::Northern Territory Top End player-history refresh failed."
           python scripts/fetch_pavilion_t20_max_histories.py || echo "::warning::Pavilion T20 Max player-history refresh failed."
           python scripts/fetch_bigballsdata_histories.py || echo "::warning::BigBallsData player-history refresh failed."
+          python scripts/audit_advancecricket_short_careers.py || echo "::warning::AdvanceCricket short-career audit unavailable; strict readiness validation remains in force."
           python scripts/enforce_t20_histories.py --mark --full-published-squads
       - name: Apply verified XI after all published-squad histories have been collected
         if: steps.xi_finalize.outputs.confirmed == 'true'
         run: python scripts/fetch_match_squads.py --apply-verified-xi
+      - name: Refresh player-history ledger for the final report squad
+        run: python scripts/update_player_history_ledger.py
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |

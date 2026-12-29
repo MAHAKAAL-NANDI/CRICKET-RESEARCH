@@ -28,6 +28,18 @@ class AnnotateCoverageTests(unittest.TestCase):
         self.assertTrue(is_supported_mens_t20_competition("Study NT Top End T20 Series"))
         self.assertFalse(is_supported_mens_t20_competition("Women's Top End T20 Series"))
 
+    def test_accepts_other_mens_t20_leagues_for_historical_career_search(self):
+        for label in ("Indian Premier League", "Pakistan Super League",
+                      "SA20", "Vitality Blast", "Caribbean Premier League"):
+            with self.subTest(label=label):
+                self.assertTrue(is_supported_mens_t20_competition(label))
+
+    def test_rejects_womens_and_hundred_competitions(self):
+        for label in ("Women's Big Bash League", "Women's Premier League",
+                      "The Hundred"):
+            with self.subTest(label=label):
+                self.assertFalse(is_supported_mens_t20_competition(label))
+
     def make_data(self, player):
         return {
             "cricsheet_history_version": 1,

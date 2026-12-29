@@ -169,7 +169,7 @@ def build_same_ground_by_team(rows, team_names):
         result[team_name] = sorted(appearances, key=lambda item: str(item.get("date") or ""), reverse=True)[:5]
     return result
 
-def apply_filtered_rows(data, venue, fresh_records):
+def apply_filtered_rows(data, venue, fresh_records, coverage_audit=None):
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
     gender=target_gender(data.get("target_match") or {})
     filtered=[item for item in merged if is_exact_ground_t20(item,venue,gender)
@@ -206,6 +206,41 @@ def apply_filtered_rows(data, venue, fresh_records):
     same["by_team"]=by_team
     same.pop("matches", None)
     same["verified"]=len(team_names)==2 and all(len(by_team.get(name) or [])==5 for name in team_names)
+    # Never carry an earlier run's audit forward: only this run's expanded,
+    # row-count-reconciled FenStats index may establish exhaustive coverage.
+    for key in ("coverage_complete", "coverage_source_url", "coverage_by_team", "coverage_index"):
+        same.pop(key, None)
+    audit_declared=(coverage_audit or {}).get("declared_total") if isinstance(coverage_audit,dict) else None
+    audit_observed=(coverage_audit or {}).get("observed_total") if isinstance(coverage_audit,dict) else None
+    audit_valid=(
+        isinstance(coverage_audit,dict)
+        and coverage_audit.get("complete") is True
+        and isinstance(audit_declared,int) and not isinstance(audit_declared,bool)
+        and audit_declared>0 and audit_declared==audit_observed
+        and coverage_audit.get("source_url")==venue_url(venue)
+        and coverage_audit.get("gender")==gender
+        and coverage_audit.get("format")=="T20"
+    )
+    if audit_valid:
+        audited_rows=build_same_ground_by_team(
+            sorted(fresh_records or [],key=lambda item:str(item.get("date") or ""),reverse=True),
+            team_names,
+        )
+        audited_counts={name:min(5,len(audited_rows.get(name) or [])) for name in team_names}
+        if len(team_names)==2 and all(audited_counts.get(name,0)>0 for name in team_names):
+            same["by_team"]={name:(audited_rows.get(name) or [])[:audited_counts[name]] for name in team_names}
+            same["coverage_complete"]=True
+            same["coverage_source_url"]=str(coverage_audit.get("source_url") or "")
+            same["coverage_by_team"]=audited_counts
+            same["coverage_index"]={
+                "provider":"FenStats",
+                "declared_total":coverage_audit.get("declared_total"),
+                "observed_total":coverage_audit.get("observed_total"),
+                "format":coverage_audit.get("format"),
+                "gender":coverage_audit.get("gender"),
+                "complete":True,
+            }
+            same["verified"]=True
     same["source"]=f"Filtered exact-ground T20-family records ({gender}); five latest venue appearances per finalist"
     data["same_ground_last_5"]=same
     return ordered
@@ -252,6 +287,19 @@ def select_matches_panel(panels):
         candidates.append((row_count, panel))
     return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
+def exhaustive_match_index(panel):
+    """Return an audit only when the expanded FenStats table matches its declared total."""
+    plain = _plain(panel)
+    match = re.search(r"\bshow\s+all\s+(\d+)\s+matches\b", plain, re.I)
+    if not match:
+        return None
+    declared_total = int(match.group(1))
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", panel, re.I | re.S)
+    observed_total = sum(1 for row in rows if _cell(row, "Date"))
+    if declared_total < 1 or observed_total != declared_total:
+        return None
+    return {"declared_total": declared_total, "observed_total": observed_total}
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     target=data.get("target_match") or {}
@@ -260,6 +308,7 @@ def main():
     url=venue_url(venue)
     request_error=None
     records=[]
+    coverage_audit=None
     try:
         req=urllib.request.Request(url,headers={
             "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
@@ -281,6 +330,19 @@ def main():
         if selected is None:
             raise RuntimeError("FenStats page did not expose a recent-matches T20 scorecard panel.")
         rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
+        index_audit=exhaustive_match_index(selected)
+        if index_audit is None:
+            raise RuntimeError(
+                "FenStats expanded venue index is not exhaustive: the declared "
+                "Show all N matches total is missing or does not match dated table rows."
+            )
+        coverage_audit={
+            "complete":True,
+            "source_url":url,
+            **index_audit,
+            "format":"T20",
+            "gender":page_gender,
+        }
         for row in rows:
             date_text=_plain(_cell(row,"Date"))
             if not date_text: continue
@@ -315,7 +377,7 @@ def main():
     except Exception as exc:
         request_error=exc
 
-    ordered=apply_filtered_rows(data,venue,records)
+    ordered=apply_filtered_rows(data,venue,records,coverage_audit)
     if request_error is not None:
         save(data,"unavailable")
         print("FenStats request failed; existing rows were filtered and same-ground subset updated: "+str(request_error),file=sys.stderr)

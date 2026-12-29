@@ -46,6 +46,48 @@ class OpenCricketProfileTests(unittest.TestCase):
         self.assertEqual(payload["data"][0]["name"], "Test Player")
         self.assertEqual(captured["timeout"], 25)
 
+    def test_api_get_retries_transient_429_and_honors_retry_after(self):
+        calls = []
+        class RateLimitResponse:
+            headers = {"Retry-After": "12"}
+        def fake_get(path, key, params=None):
+            calls.append(path)
+            if len(calls) == 1:
+                raise MODULE.urllib.error.HTTPError(
+                    "https://opencricketapi.com/v1/search", 429, "Too Many Requests",
+                    RateLimitResponse.headers, None,
+                )
+            return {"data": []}, {}, "https://opencricketapi.com/v1/search"
+        with patch.object(MODULE.time, "sleep") as sleeper, patch.object(MODULE.time, "monotonic", side_effect=[0.0, 0.0, 12.0]):
+            data = {"target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+                    "teams": [{"name": "A", "players": [{"name": "Player A"}]}]}
+            updated, errors = MODULE.collect(data, "key", max_players=1, get=fake_get)
+        self.assertEqual(updated, 0)
+        self.assertTrue(errors)
+        self.assertEqual(calls, ["/search", "/search"])
+        self.assertTrue(any(call.args == (12.0,) for call in sleeper.call_args_list))
+
+    def test_opencricket_429_does_not_mark_unprocessed_player_as_completed(self):
+        calls = []
+        def always_rate_limited(path, key, params=None):
+            calls.append(path)
+            raise MODULE.urllib.error.HTTPError(
+                "https://opencricketapi.com/v1/search", 429, "Too Many Requests",
+                {"Retry-After": "6.1"}, None,
+            )
+        data = {"target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+                "teams": [{"name": "A", "players": [{"name": "Player A"}]}]}
+        with patch.object(MODULE.time, "sleep"), patch.object(MODULE.time, "monotonic", return_value=10.0):
+            _, errors = MODULE.collect(data, "key", max_players=1, get=always_rate_limited)
+            self.assertEqual(len(calls), 3)
+            self.assertTrue(errors)
+            self.assertEqual(data["opencricket_profile_batch"]["player_names"], [])
+            self.assertEqual(data["teams"][0]["players"][0]["opencricket_history_recovery"]["status"], "RETRY_REQUIRED")
+            # A later workflow run must select the same player again, not treat
+            # a preselected-but-never-processed name as already attempted.
+            _, _ = MODULE.collect(data, "key", max_players=1, get=always_rate_limited)
+        self.assertEqual(len(calls), 6)
+
     def test_exact_player_match_uses_stable_id(self):
         rows = [
             {"type": "player", "name": "Test Player", "id": "player_cs_123"},
@@ -87,6 +129,7 @@ class OpenCricketProfileTests(unittest.TestCase):
                 "teams": {"India": india, "Sri Lanka": sri_lanka},
             },
             "opencricket_profile_batch": {
+                "version": 2,
                 "target_match_key": "India|Sri Lanka|2026-12-24",
                 "player_names": ["India Player 1", "Sri Lanka Player 1", "India Player 2",
                                  "Sri Lanka Player 2", "India Player 3"],
@@ -103,6 +146,29 @@ class OpenCricketProfileTests(unittest.TestCase):
         self.assertTrue(any("configured OpenCricket profile allowance" in error for error in errors))
         self.assertEqual(calls, [])
         self.assertEqual(data["opencricket_profile_status"], "fixture_quota_capped")
+
+    def test_legacy_batch_does_not_skip_players_marked_before_requests_completed(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "teams": [{"name": "A", "players": [{"name": "Player A"}]}],
+            "opencricket_profile_batch": {
+                "target_match_key": "A|B|2026-12-30",
+                "player_names": ["Player A", "Player B"],
+                "requested_players": 2,
+            },
+        }
+        calls = []
+        def retryable_429(path, key, params=None):
+            calls.append(path)
+            raise MODULE.urllib.error.HTTPError(
+                "https://opencricketapi.com/v1/search", 429, "Too Many Requests",
+                {"Retry-After": "6.1"}, None,
+            )
+        with patch.object(MODULE.time, "sleep"), patch.object(MODULE.time, "monotonic", return_value=10.0):
+            MODULE.collect(data, "secret-key", max_players=1, get=retryable_429)
+        self.assertEqual(calls, ["/search", "/search", "/search"])
+        self.assertEqual(data["opencricket_profile_batch"]["version"], 2)
+        self.assertEqual(data["opencricket_profile_batch"]["player_names"], [])
 
     def test_profile_collection_can_cover_every_player_in_both_published_squads(self):
         perth = [f"Perth Player {i}" for i in range(1, 13)]

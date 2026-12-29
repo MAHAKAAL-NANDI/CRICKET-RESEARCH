@@ -44,9 +44,12 @@ KNOWN_PROFILE_LINKS = {
     "calvinharrison": ("18415", "calvin-harrison"),
     "joelcurtis": ("52502", "joel-curtis"),
     "albertesterhuysen": ("1462973", "albert-esterhuysen"),
-    "willmalajczuk": ("1462907", "will-malajczuk-c"),
+    "willmalajczuk": ("1462907", "will-malajczuk"),
     "hugoburdon": ("54210", "hugo-burdon"),
     "aidanoconnor": ("54836", "aidan-oconnor"),
+    # Exact Cricbuzz profile IDs verified against profile names for this fixture.
+    "williambosisto": ("8487", "bosisto"),
+    "mattgilkes": ("14495", "matthew-gilkes"),
 }
 
 
@@ -255,13 +258,42 @@ def parse_rows(html, kind, before_date):
     return list(unique.values())
 
 
-def make_profile_records(player_id, slug, player_name, before_date, match_rows, target_gender="male"):
-    batting_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/batting"
-    bowling_url = f"https://m.cricbuzz.com/profiles/{player_id}/{slug}/all-matches/bowling"
-    batting_html = fetch(batting_url)
-    bowling_html = fetch(bowling_url)
-    batting_rows = parse_rows(batting_html, "batting", before_date)
-    bowling_rows = parse_rows(bowling_html, "bowling", before_date)
+def fetch_profile_history_page(player_id, slug, kind, before_date, fetcher=None):
+    """Fetch a usable all-matches table, falling back from mobile to www Cricbuzz.
+
+    Cricbuzz intermittently blocks or serves an empty shell on one hostname.
+    A successful HTTP response is not sufficient: the page must contain parsed
+    rows for the requested activity before it is accepted.
+    """
+    request = fetcher or fetch
+    failures = []
+    empty_response = None
+    for host in ("https://m.cricbuzz.com", "https://www.cricbuzz.com"):
+        url = f"{host}/profiles/{player_id}/{slug}/all-matches/{kind}"
+        try:
+            html = request(url)
+            rows = parse_rows(html, kind, before_date)
+            if rows:
+                return url, html, rows
+            # A valid empty bowling table is normal for a player with no
+            # recorded T20 bowling; preserve it so batting rows can still form
+            # a verified appearance with an explicit did_not_bowl status.
+            empty_response = (url, html, [])
+            failures.append(host + ": no parseable " + kind + " rows")
+        except Exception as exc:
+            failures.append(host + ": " + str(exc))
+    if empty_response is not None:
+        return empty_response
+    raise RuntimeError("Cricbuzz " + kind + " history unavailable on mobile and www hosts: " + " | ".join(failures))
+
+
+def make_profile_records(player_id, slug, player_name, before_date, match_rows, target_gender="male", fetcher=None):
+    batting_url, batting_html, batting_rows = fetch_profile_history_page(
+        player_id, slug, "batting", before_date, fetcher=fetcher
+    )
+    bowling_url, bowling_html, bowling_rows = fetch_profile_history_page(
+        player_id, slug, "bowling", before_date, fetcher=fetcher
+    )
     combined = {}
     for row in batting_rows:
         key = (row["date"], row["opponent"], row["format"], row["venue"])
@@ -273,6 +305,8 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows, 
             "competition": row["competition"], "venue": row["venue"], "format": row["format"],
         })
         combined[key]["bowling"] = row["bowling"]
+    if not batting_rows and not bowling_rows:
+        raise RuntimeError("Cricbuzz all-matches profile endpoints returned no usable scorecard rows.")
     records = []
     for key, row in combined.items():
         row.setdefault("batting", {"status": "did_not_bat"})
@@ -371,6 +405,7 @@ def main():
     xi = data.get("official_playing_xi") or {}
     xi_teams = xi.get("teams") or {}
     changed = 0
+    failures = 0
     missing_profiles = []
     for team in data.get("teams") or []:
         team_name = str(team.get("name") or "")
@@ -384,6 +419,13 @@ def main():
                 continue
             player["name"] = canonical_name
             existing = player.get("recent_matches") or []
+            coverage = player.get("history_career_coverage") or {}
+            if (player.get("history_status") == "complete_career_under_10"
+                    and coverage.get("coverage_complete") is True):
+                continue
+            if (player.get("history_status") == "no_prior_appearances_confirmed"
+                    and player.get("history_no_appearances_evidence")):
+                continue
             if len(existing) >= 10:
                 continue
             profile = profiles.get(profile_norm(name))
@@ -394,6 +436,7 @@ def main():
             try:
                 fresh = make_profile_records(player_id, slug, name, before_date, [], target_gender)
             except Exception as exc:
+                failures += 1
                 print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
                 continue
             ordered = merge_t20_records(fresh, existing)
@@ -408,6 +451,8 @@ def main():
                 "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
             )
             player["history_required_records"] = 10
+            if len(ordered) < 10:
+                failures += 1
             player["history_coverage_note"] = (
                 f"{len(ordered)} verified T20-family scorecards found; no records were padded."
                 if len(ordered) < 10 else "Latest ten verified T20-family scorecards."
@@ -415,11 +460,12 @@ def main():
             changed += 1
             print(f"{name}: {len(ordered)} Cricbuzz/combined T20 records.")
     if missing_profiles:
+        failures += len(set(missing_profiles))
         print("Cricbuzz profile link not found for: " + ", ".join(sorted(set(missing_profiles))))
     if changed:
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Cricbuzz player-history supplement updated {changed} player records.")
-    return 0
+    print(f"Cricbuzz player-history supplement updated {changed} player records; unresolved players: {failures}.")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

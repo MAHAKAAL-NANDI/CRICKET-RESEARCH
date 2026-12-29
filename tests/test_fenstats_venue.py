@@ -104,9 +104,78 @@ class FenStatsVenueTests(unittest.TestCase):
             "venue_last_10_matches": [],
             "same_ground_last_5": {"by_team": {}},
         }
-        MODULE.apply_filtered_rows(data, "The Gabba, Brisbane, Australia", rows)
+        MODULE.apply_filtered_rows(
+            data, "The Gabba, Brisbane, Australia", rows,
+            {
+                "complete": True,
+                "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+                "declared_total": 6,
+                "observed_total": 6,
+                "format": "T20",
+                "gender": "male",
+            },
+        )
         self.assertEqual(len(data["same_ground_last_5"]["by_team"]["Adelaide Strikers"]), 5)
+        self.assertEqual(data["same_ground_last_5"]["coverage_by_team"], {
+            "Brisbane Heat": 5, "Adelaide Strikers": 5,
+        })
+        self.assertTrue(data["same_ground_last_5"]["coverage_complete"])
+        self.assertEqual(data["same_ground_last_5"]["coverage_index"]["declared_total"], 6)
         self.assertTrue(data["same_ground_last_5"]["verified"])
+
+    def test_exhaustive_match_count_requires_expanded_all_matches_total(self):
+        panel = """
+        <section data-sec="matches">
+          <h2>Recent Matches at Perth Stadium</h2>
+          <button>Show all 57 matches</button>
+          <table><tr><th>Date</th></tr>
+            <tr><td data-l="Date">20 Dec 2026</td></tr>
+          </table>
+        </section>
+        """
+        self.assertIsNone(MODULE.exhaustive_match_index(panel))
+        matching = panel.replace("Show all 57 matches", "Show all 1 matches")
+        self.assertEqual(MODULE.exhaustive_match_index(matching), {
+            "declared_total": 1, "observed_total": 1,
+        })
+        preview = panel.replace("Show all 57 matches", "Last 20 matches")
+        self.assertIsNone(MODULE.exhaustive_match_index(preview))
+
+    def test_incomplete_index_cannot_claim_exhaustive_same_ground_coverage(self):
+        rows = [
+            {
+                "date": f"2025-12-{day:02d}", "teams": "Heat vs Strikers",
+                "score": "179/9 (20.0) vs 172/9 (19.5)", "result": "Heat won by 7 runs",
+                "venue": "The Gabba, Brisbane, Australia", "format": "T20", "gender": "male",
+                "gender_evidence": "male", "source": "https://fenstats.in/venue/gabba",
+                "source_url": "https://fenstats.in/venue/gabba",
+            }
+            for day in range(1, 7)
+        ]
+        data = {
+            "target_match": {"team_1": "Brisbane Heat", "team_2": "Adelaide Strikers"},
+            "venue_last_10_matches": [],
+            "same_ground_last_5": {
+                "coverage_complete": True,
+                "coverage_source_url": "https://fenstats.in/venue/gabba",
+                "coverage_by_team": {"Brisbane Heat": 5, "Adelaide Strikers": 5},
+            },
+        }
+        MODULE.apply_filtered_rows(
+            data, "The Gabba, Brisbane, Australia", rows,
+            {
+                "complete": True,
+                "source_url": "https://fenstats.in/venue/brisbane-cricket-ground-woolloongabba-brisbane",
+                "declared_total": 7,
+                "observed_total": 6,
+                "format": "T20",
+                "gender": "male",
+            },
+        )
+        same = data["same_ground_last_5"]
+        self.assertNotIn("coverage_complete", same)
+        self.assertNotIn("coverage_source_url", same)
+        self.assertNotIn("coverage_by_team", same)
 
     def test_current_recent_matches_panel_is_used_when_last20_label_is_absent(self):
         panel = """

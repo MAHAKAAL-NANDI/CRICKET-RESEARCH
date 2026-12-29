@@ -2,6 +2,7 @@
 """Load the exact fixture's published squads; never hard-code a previous match."""
 import json
 import re
+import hashlib
 import sys
 import urllib.request
 from html.parser import HTMLParser
@@ -231,12 +232,108 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
 
 
 def fetch_live_published_squads(url, target, expected):
-    """Use the configured exact-fixture provider; never fall back to cached fixture names."""
-    if url.startswith("https://www.cricket.com.au/news/"):
-        return _fetch_cricket_australia_published_squads(url, target, expected)
-    if url.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
-        return _fetch_cricbuzz_published_squads(url, target, expected)
-    raise SystemExit("Squad refresh: unsupported live squad source; configure Cricket Australia or Cricbuzz.")
+    """Try configured and explicitly listed live sources for this exact fixture.
+
+    Cached squad names are never used as a fallback. Each candidate URL is
+    independently checked against the fixture identity before its roster is
+    accepted.
+    """
+    candidates = [url]
+    for candidate in [target.get("cricbuzz_squad_url"), *(target.get("squad_fallback_sources") or [])]:
+        candidate = str(candidate or "").strip()
+        if candidate and candidate not in candidates:
+            candidates.append(candidate)
+    failures = []
+    for candidate in candidates:
+        try:
+            if candidate.startswith("https://www.cricket.com.au/news/"):
+                return _fetch_cricket_australia_published_squads(candidate, target, expected)
+            if candidate.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
+                return _fetch_cricbuzz_published_squads(candidate, target, expected)
+            failures.append(f"{candidate}: unsupported live squad source")
+        except SystemExit as exc:
+            failures.append(f"{candidate}: {exc}")
+    raise SystemExit("Squad refresh: all live exact-fixture sources failed: " + " | ".join(failures))
+
+def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
+    """Use only an explicit, fixture-bound, integrity-checked official squad snapshot."""
+    snapshot = fixture.get("squad_snapshot") or {}
+    date = str(target.get("date") or "").strip()
+    key = "|".join([str(expected[0]), str(expected[1]), date])
+    if snapshot.get("status") != "verified" or snapshot.get("fixture_key") != key:
+        raise SystemExit("Squad refresh: no verified official snapshot exists for this exact fixture.") from live_error
+    source_url = str(snapshot.get("source_url") or "").strip()
+    if source_url != str(fixture.get("squad_source") or "").strip():
+        raise SystemExit("Squad refresh: snapshot source does not match the configured official source.") from live_error
+    from urllib.parse import urlparse
+    parsed = urlparse(source_url)
+    host = (parsed.hostname or "").casefold()
+    if parsed.scheme != "https" or host not in {
+        "cricket.com.au", "www.cricket.com.au", "web.cricket-australia.pulselive.com",
+        "perthscorchers.com.au", "www.perthscorchers.com.au",
+        "sydneythunder.com.au", "www.sydneythunder.com.au",
+    }:
+        raise SystemExit("Squad refresh: snapshot must come from an approved official cricket publisher.") from live_error
+    try:
+        retrieved = datetime.fromisoformat(str(snapshot.get("retrieved_at") or "").replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise SystemExit("Squad refresh: official snapshot has no valid retrieval timestamp.") from exc
+    if retrieved.tzinfo is None:
+        raise SystemExit("Squad refresh: official snapshot retrieval timestamp must include a timezone.") from live_error
+    age_seconds = (datetime.now(timezone.utc) - retrieved.astimezone(timezone.utc)).total_seconds()
+    if age_seconds < -300 or age_seconds > 48 * 60 * 60:
+        raise SystemExit("Squad refresh: official squad snapshot is future-dated or older than 48 hours.") from live_error
+    provider_ids = snapshot.get("provider_match_ids") or {}
+    if (str(provider_ids.get("cricket_australia") or "") != str(target.get("cricket_australia_match_id") or "")
+            or str(provider_ids.get("cricbuzz") or "") != str(target.get("cricbuzz_match_id") or "")):
+        raise SystemExit("Squad refresh: snapshot provider match IDs do not match the active fixture.") from live_error
+    teams = snapshot.get("teams") or {}
+    configured = fixture.get("squads") or {}
+    if set(teams) != set(expected) or set(configured) != set(expected):
+        raise SystemExit("Squad refresh: snapshot must contain both exact fixture teams.") from live_error
+    normalized = {}
+    for team in expected:
+        names = [re.sub(r"\s+", " ", str(name)).strip() for name in (teams.get(team) or [])]
+        configured_names = [re.sub(r"\s+", " ", str(name)).strip() for name in (configured.get(team) or [])]
+        if (len(names) < 11 or len(names) > 30 or len({norm(name) for name in names}) != len(names)
+                or names != configured_names):
+            raise SystemExit("Squad refresh: snapshot roster does not match the configured unique published squad for " + team + ".") from live_error
+        normalized[team] = names
+    excerpt = str(snapshot.get("source_excerpt") or "").strip()
+    digest = hashlib.sha256(excerpt.encode("utf-8")).hexdigest()
+    if digest != str(snapshot.get("source_sha256") or "").casefold():
+        raise SystemExit("Squad refresh: official snapshot content digest does not validate.") from live_error
+    try:
+        target_date = datetime.strptime(date, "%Y-%m-%d")
+    except ValueError as exc:
+        raise SystemExit("Squad refresh: fixture date is invalid for snapshot verification.") from exc
+    excerpt_norm = norm(excerpt)
+    venue_tokens = [norm(token) for token in re.findall(r"[A-Za-z0-9]+", str(target.get("venue") or ""))
+                    if len(token) > 3]
+    if (norm(expected[0]) not in excerpt_norm or norm(expected[1]) not in excerpt_norm
+            or str(target_date.day) not in excerpt_norm
+            or norm(target_date.strftime("%B")) not in excerpt_norm
+            or str(target_date.year) not in excerpt_norm
+            or sum(token in excerpt_norm for token in venue_tokens) < min(2, len(venue_tokens))):
+        raise SystemExit("Squad refresh: official snapshot excerpt does not identify the exact fixture date, teams and venue.") from live_error
+    for team, names in normalized.items():
+        if any(norm(name) not in norm(excerpt) for name in names):
+            raise SystemExit("Squad refresh: official snapshot excerpt is missing a configured player from " + team + ".") from live_error
+    title = str(snapshot.get("source_title") or "").strip()
+    if not title or norm(expected[0]) not in norm(title) or norm(expected[1]) not in norm(title):
+        raise SystemExit("Squad refresh: official snapshot title does not identify both fixture teams.") from live_error
+    return normalized, {
+        "provider": "Cricket Australia official snapshot",
+        "source_url": source_url,
+        "page_title": title,
+        "snapshot_retrieved_at": retrieved.isoformat(),
+        "snapshot_sha256": digest,
+        "snapshot_verified": True,
+        "live_refresh_verified": False,
+        "live_fetch_error": str(live_error),
+        "team_counts": {team: len(names) for team, names in normalized.items()},
+    }
+
 
 def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
@@ -258,7 +355,21 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         raise SystemExit("Fixture squad loader: per-team source URLs must agree with the single configured match-squads page.")
     # Never treat fixture.json's cached names as a live squad refresh. Fetch the
     # exact provider page now and use only its parsed roster as the player source.
-    live_squads, live_evidence = fetch_live_published_squads(source, target, expected)
+    target_for_squad = dict(target)
+    target_for_squad["squad_fallback_sources"] = fixture.get("squad_fallback_sources") or []
+    try:
+        live_squads, live_evidence = fetch_live_published_squads(source, target_for_squad, expected)
+        live_evidence["live_refresh_verified"] = True
+        live_evidence["snapshot_verified"] = False
+    except SystemExit as live_error:
+        # The explicit snapshot fallback is restricted to the pre-research
+        # published-squad staging pass. Post-XI filtering never substitutes a
+        # cached squad snapshot for a live, exact-fixture refresh.
+        if not preserve_published_squads:
+            raise
+        live_squads, live_evidence = load_verified_fixture_squad_snapshot(
+            fixture, target, expected, live_error
+        )
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -346,14 +457,24 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
             # Keep all history fields intact while the full published squads
             # are being researched. Filtering must never happen before this pass.
             players.append(old)
-        output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_snapshot_loaded_at": checked, "squad_refresh_verified": True, "live_evidence": live_evidence})
+        output.append({
+            "name": team, "players": players, "squad_source": team_sources[team],
+            "squad_snapshot_loaded_at": checked,
+            "squad_refresh_verified": bool(live_evidence.get("live_refresh_verified")),
+            "squad_snapshot_verified": bool(live_evidence.get("snapshot_verified")),
+            "live_evidence": live_evidence,
+        })
 
     data["teams"] = output
     data["squad_source"] = {
         "source": source, "sources": team_sources,
         "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
         "fixture_key": key,
-        "snapshot_loaded_at": checked, "refresh_verified": True, "live_evidence": live_evidence,
+        "snapshot_loaded_at": checked,
+        "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
+        "snapshot_verified": bool(live_evidence.get("snapshot_verified")),
+        "live_refresh_error": live_evidence.get("live_fetch_error", ""),
+        "live_evidence": live_evidence,
         "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
                  if apply_verified_xi else "Verified official XI retained; squad extras removed."
                  if filter_to_xi else
@@ -362,15 +483,23 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     }
     data["published_squads"] = {
         "source": source, "sources": team_sources, "status": "published_match_squads",
-        "fixture_key": key, "snapshot_loaded_at": checked, "refresh_verified": True, "live_evidence": live_evidence,
+        "fixture_key": key, "snapshot_loaded_at": checked,
+        "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
+        "snapshot_verified": bool(live_evidence.get("snapshot_verified")),
+        "live_refresh_error": live_evidence.get("live_fetch_error", ""),
+        "live_evidence": live_evidence,
         "teams": {team: [str(n).strip() for n in squads[team] if str(n).strip()] for team in expected}
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = [len(team["players"]) for team in output]
     stage = ("verified official XI after full-squad collection" if apply_verified_xi else
              "verified official XI" if filter_to_xi else "full published squads")
-    print(f"Fetched live published squads: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
-    print("Verified source page identity, fixture ID, competition and both roster columns.")
+    if live_evidence.get("live_refresh_verified"):
+        print(f"Fetched live published squads: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+        print("Verified live source page identity, fixture ID, competition and both roster columns.")
+    else:
+        print(f"Loaded verified official squad snapshot: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+        print("Live source refresh failed; exact-fixture snapshot integrity, source, age, provider IDs and all squad names passed validation.")
 
 
 if __name__ == "__main__":
