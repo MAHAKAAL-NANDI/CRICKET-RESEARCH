@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Use Google to discover player-scoped ESPNcricinfo profile pages and scorecards.
+"""Use Google to discover player-scoped Cricbuzz and ESPNcricinfo scorecards.
 
 Google results are discovery hints only. A candidate profile is fetched and its
 visible identity checked before its match-history page is parsed. Match rows
