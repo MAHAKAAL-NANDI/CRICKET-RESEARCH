@@ -234,6 +234,10 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    from scripts.update_player_history_ledger import validate_player_history_ledger
+    ledger_ok, ledger_reason = validate_player_history_ledger(data)
+    if not ledger_ok:
+        raise SystemExit("Squad preview blocked: " + ledger_reason)
     match = data.get("target_match") or {}
     expected = [str(match.get("team_1") or ""), str(match.get("team_2") or "")]
     target_date = str(match.get("date") or "")
