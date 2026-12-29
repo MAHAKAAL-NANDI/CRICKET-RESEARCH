@@ -273,6 +273,8 @@ jobs:
       - name: Apply verified XI only after full published-squad history collection
         if: steps.refresh.outputs.xi_verified == 'true'
         run: python scripts/fetch_match_squads.py --apply-verified-xi
+      - name: Refresh fixture-bound player-history ledger after squad/history updates
+        run: python scripts/update_player_history_ledger.py
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |
