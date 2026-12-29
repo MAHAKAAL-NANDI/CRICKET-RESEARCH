@@ -17,7 +17,7 @@ CACHE = ROOT / "cache"
 OUTPUT = ROOT / "output"
 REQUIRED_SECTIONS = (
     "head_to_head", "team_form", "venue_last_10",
-    "same_ground_last_5", "team_1_players", "team_2_players",
+    "same_ground_last_5", "ground_stats", "team_1_players", "team_2_players",
 )
 
 
