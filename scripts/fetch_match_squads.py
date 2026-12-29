@@ -73,18 +73,17 @@ class CricbuzzSquadParser(HTMLParser):
             self.anchor_text.append(data)
 
 
-def fetch_live_published_squads(url, target, expected):
+def _fetch_cricbuzz_published_squads(url, target, expected):
     """Fetch and validate live Cricbuzz squad evidence for the exact fixture."""
     if not url.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
-        raise SystemExit("Squad refresh: only the configured exact-match Cricbuzz squads URL is supported.")
+        raise SystemExit("Squad refresh: unsupported Cricbuzz squads URL.")
     match_id = str(target.get("cricbuzz_match_id") or "").strip()
     if not match_id or not re.search(r"/cricket-match-squads/" + re.escape(match_id) + r"(?:/|$)", url):
         raise SystemExit("Squad refresh: source URL does not carry the configured Cricbuzz fixture ID.")
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
-                 "Accept": "text/html,application/xhtml+xml"},
-    )
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             if getattr(response, "status", 200) != 200:
@@ -94,11 +93,9 @@ def fetch_live_published_squads(url, target, expected):
         raise SystemExit(f"Squad refresh: live Cricbuzz fetch failed: {exc}") from exc
     title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
-    identity = norm(expected[0] + " vs " + expected[1])
     page_identity = norm(title)
-    if identity not in page_identity or "squads" not in page_identity:
+    if norm(expected[0] + " vs " + expected[1]) not in page_identity or "squads" not in page_identity:
         raise SystemExit("Squad refresh: live page title does not match both fixture teams and squads page.")
-    # Require a meaningful competition/round overlap; the match ID alone is not enough.
     competition_tokens = [token for token in re.findall(r"[a-z0-9]+", str(target.get("competition") or "").casefold()) if len(token) > 2]
     if competition_tokens and sum(token in page_identity for token in competition_tokens) < min(2, len(competition_tokens)):
         raise SystemExit("Squad refresh: live page competition does not match the configured fixture.")
@@ -118,13 +115,128 @@ def fetch_live_published_squads(url, target, expected):
             raise SystemExit(f"Squad refresh: {team} live roster is incomplete or contains duplicate names.")
         live[team] = cleaned
     return live, {
-        "provider": "Cricbuzz",
-        "source_url": url,
-        "page_title": title,
+        "provider": "Cricbuzz", "source_url": url, "page_title": title,
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "team_counts": {team: len(names) for team, names in live.items()},
     }
 
+
+class CricketAustraliaSquadParser(HTMLParser):
+    """Read the explicitly labelled team paragraphs in CA match-preview blockquotes."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blockquote_depth = 0
+        self.in_paragraph = False
+        self.paragraph = []
+        self.paragraphs = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "blockquote":
+            self.blockquote_depth += 1
+        elif tag == "p" and self.blockquote_depth:
+            self.in_paragraph = True
+            self.paragraph = []
+
+    def handle_data(self, data):
+        if self.in_paragraph:
+            self.paragraph.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.in_paragraph:
+            self.paragraphs.append(" ".join(" ".join(self.paragraph).split()))
+            self.in_paragraph = False
+            self.paragraph = []
+        elif tag == "blockquote" and self.blockquote_depth:
+            self.blockquote_depth -= 1
+
+
+def _fetch_cricket_australia_published_squads(url, target, expected):
+    """Fetch squads from an exact-match Cricket Australia preview article."""
+    if not url.startswith("https://www.cricket.com.au/news/"):
+        raise SystemExit("Squad refresh: Cricket Australia source must be an official news article URL.")
+    match_id = str(target.get("cricket_australia_match_id") or "").strip()
+    if not match_id:
+        raise SystemExit("Squad refresh: fixture is missing its Cricket Australia match ID.")
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if getattr(response, "status", 200) != 200:
+                raise SystemExit(f"Squad refresh: Cricket Australia returned HTTP {response.status}.")
+            html = response.read().decode("utf-8", errors="replace")
+    except Exception as exc:
+        raise SystemExit(f"Squad refresh: live Cricket Australia fetch failed: {exc}") from exc
+
+    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
+    title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
+    if norm(expected[0] + " v " + expected[1]) not in norm(title):
+        raise SystemExit("Squad refresh: Cricket Australia article title does not match both fixture teams.")
+    if f"CRICKET_MATCH_{match_id}" not in html:
+        raise SystemExit("Squad refresh: Cricket Australia article does not reference the configured match ID.")
+
+    plain = unescape(re.sub(r"<[^>]+>", " ", html))
+    plain = re.sub(r"\s+", " ", plain)
+    competition = str(target.get("competition") or "")
+    round_match = re.search(r"(\d+)(?:st|nd|rd|th)?\s+Match", competition, flags=re.I)
+    if round_match and not re.search(
+        rf"(?:Match\s*#?\s*{round_match.group(1)}\b|\b{round_match.group(1)}(?:st|nd|rd|th)\s+Match\b)",
+        plain, flags=re.I,
+    ):
+        raise SystemExit("Squad refresh: Cricket Australia article does not match the configured competition round.")
+    if not re.search(r"\b(?:Big Bash|BBL)\b", plain, flags=re.I):
+        raise SystemExit("Squad refresh: Cricket Australia article does not identify the Big Bash competition.")
+
+    date_text = str(target.get("date") or "")
+    try:
+        target_date = datetime.strptime(date_text, "%Y-%m-%d")
+    except ValueError as exc:
+        raise SystemExit("Squad refresh: fixture date is invalid.") from exc
+    date_pattern = rf"\b{target_date.day}\s+{target_date.strftime('%b')}\w*\s+{target_date.year}\b"
+    if not re.search(date_pattern, plain, flags=re.I):
+        raise SystemExit("Squad refresh: Cricket Australia article date does not match the configured fixture.")
+
+    venue = str(target.get("venue") or "")
+    venue_tokens = [token for token in re.findall(r"[a-z0-9]+", venue.casefold()) if len(token) > 3]
+    if venue_tokens and sum(token in norm(plain) for token in venue_tokens) < min(2, len(venue_tokens)):
+        raise SystemExit("Squad refresh: Cricket Australia article venue does not match the configured fixture.")
+
+    parser = CricketAustraliaSquadParser()
+    parser.feed(html)
+    live = {}
+    for paragraph in parser.paragraphs:
+        match = re.match(r"^\s*([^:]+):\s*(.+?)\s*$", paragraph)
+        if not match:
+            continue
+        label, names_text = match.groups()
+        team = next((name for name in expected if norm(name) == norm(label)), None)
+        if team:
+            names = [re.sub(r"\s+", " ", name).strip() for name in names_text.split(",")]
+            names = [name for name in names if name and norm(name) not in {"unchanged"}]
+            if team in live:
+                raise SystemExit(f"Squad refresh: duplicate squad paragraph for {team}.")
+            live[team] = names
+
+    if set(live) != set(expected):
+        raise SystemExit("Squad refresh: official Cricket Australia article did not contain both labelled team squads.")
+    for team, names in live.items():
+        if len(names) < 11 or len({norm(name) for name in names}) != len(names):
+            raise SystemExit(f"Squad refresh: {team} published squad is incomplete or contains duplicate names.")
+    return live, {
+        "provider": "Cricket Australia", "source_url": url, "page_title": title,
+        "match_id": match_id, "fetched_at": datetime.now(timezone.utc).isoformat(),
+        "team_counts": {team: len(names) for team, names in live.items()},
+    }
+
+
+def fetch_live_published_squads(url, target, expected):
+    """Use the configured exact-fixture provider; never fall back to cached fixture names."""
+    if url.startswith("https://www.cricket.com.au/news/"):
+        return _fetch_cricket_australia_published_squads(url, target, expected)
+    if url.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
+        return _fetch_cricbuzz_published_squads(url, target, expected)
+    raise SystemExit("Squad refresh: unsupported live squad source; configure Cricket Australia or Cricbuzz.")
 
 def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
