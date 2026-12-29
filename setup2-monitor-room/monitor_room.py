@@ -285,6 +285,10 @@ def record_official_xi(state, event):
     if set(teams) != set(expected):
         raise ValueError("Official XI contains unexpected or missing teams.")
     current_xi = state.get("official_xi") or {}
+    if (current_xi.get("status") == "verified"
+            and state.get("match_status") == "live"
+            and current_xi.get("teams") != normalized):
+        raise ValueError("Official XI cannot be changed after match start.")
     if current_xi.get("status") == "verified" and current_xi.get("source") == event["source_url"] and current_xi.get("teams") == normalized:
         return
     state["official_xi"] = {"status": "verified", "source": event["source_url"],
@@ -295,23 +299,39 @@ def record_official_xi(state, event):
 
 
 def trim_at_start(state, now):
-    """Apply a verified XI immediately; mark the match live only at scheduled start."""
+    """Apply a verified XI immediately without re-adding dismissed players later."""
     start = parse_time(state["match"]["scheduled_start_utc"])
     xi = state["official_xi"]
     if xi.get("status") != "verified" or state.get("match_status") == "completed":
         return False
     changed = False
     teams = (state["match"]["team_1"], state["match"]["team_2"])
-    needs_trim = not state.get("xi_trimmed") or any(
-        state["active_players"].get(team) != list(xi["teams"][team])
-        for team in teams
-    )
-    if needs_trim:
-        for team in teams:
-            state["active_players"][team] = list(xi["teams"][team])
-        state["xi_trimmed"] = True
+    xi_teams = {team: list(xi["teams"][team]) for team in teams}
+    applied = state.get("xi_applied_teams")
+
+    if not state.get("xi_trimmed"):
+        if state.get("match_status") == "live":
+            # Migrate older live state without restoring players already dismissed.
+            state["xi_trimmed"] = True
+            state["xi_applied_teams"] = xi_teams
+        else:
+            state["active_players"] = {team: list(xi_teams[team]) for team in teams}
+            state["xi_trimmed"] = True
+            state["xi_applied_teams"] = xi_teams
+            state["xi_trimmed_at"] = now.isoformat()
+        changed = True
+    elif not isinstance(applied, dict):
+        # Backfill the XI snapshot for old state while preserving the live list.
+        state["xi_applied_teams"] = xi_teams
+        changed = True
+    elif applied != xi_teams:
+        if state.get("match_status") == "live":
+            raise ValueError("Official XI cannot be changed after match start.")
+        state["active_players"] = {team: list(xi_teams[team]) for team in teams}
+        state["xi_applied_teams"] = xi_teams
         state["xi_trimmed_at"] = now.isoformat()
         changed = True
+
     if now >= start and state.get("match_status") == "pre_match":
         state["match_status"] = "live"
         state["match_started_at"] = now.isoformat()
