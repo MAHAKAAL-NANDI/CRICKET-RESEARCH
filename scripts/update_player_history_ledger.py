@@ -148,8 +148,9 @@ def validate_player_history_ledger(data):
         records = player.get("recent_matches") or []
         if recovery.get("target_match_key") != expected_key:
             return False, str(player["name"]) + " has a missing or stale player-history recovery record."
-        if recovery.get("required_records") != 10 or recovery.get("verified_records") != len(records):
-            return False, str(player["name"]) + " recovery counts do not reconcile with retained history."
+        actual_verified = sum(1 for record in records if _record_is_verified(record))
+        if recovery.get("required_records") != 10 or recovery.get("verified_records") != len(records) or actual_verified != len(records):
+            return False, str(player["name"]) + " recovery counts do not reconcile with fully sourced retained history."
         if state == "COMPLETE":
             if len(records) != 10 or player.get("history_status") != "complete_last_10":
                 return False, str(player["name"]) + " is incorrectly marked complete in the recovery ledger."
