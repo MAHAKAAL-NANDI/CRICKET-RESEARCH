@@ -25,8 +25,8 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         rows = [{
             "date": "2026-12-19",
             "opponent": "Opponent",
-            "match_id": "espn:2026-12-19|opponent",
-            "source": "https://stats.espncricinfo.com/ci/engine/player/123.html?class=6",
+            "match_id": "espn_scorecard:987654",
+            "source": "https://www.espncricinfo.com/series/example/scorecard/987654/full-scorecard",
             "batting": {},
             "bowling": {"wickets": 2},
         }]
