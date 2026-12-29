@@ -163,6 +163,12 @@ def poll_all(state):
 def main():
     for path in sorted(mr.STATE.glob("*.json")):
         state = mr.read_json(path)
+        now = datetime.now(timezone.utc)
+        start = mr.parse_time(state["match"]["scheduled_start_utc"])
+        if now < start - mr.timedelta(hours=1):
+            mr.tick(state, now)
+            mr.write_json(path, state)
+            continue
         events, errors = poll_all(state)
         for event in events:
             if event["kind"] == "toss":
