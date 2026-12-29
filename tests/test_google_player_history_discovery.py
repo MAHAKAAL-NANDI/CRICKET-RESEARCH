@@ -32,3 +32,34 @@ class GooglePlayerDiscoveryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
+    def test_empty_google_results_raise_for_cricbuzz_candidates(self):
+        from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
+
+        with self.assertRaisesRegex(RuntimeError, "no usable candidates"):
+            google_cricbuzz_match_candidates(
+                "Example Player", "2026-12-30", searcher=lambda _url: ""
+            )
+
+    def test_empty_google_results_raise_for_espn_profile_candidates(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+
+        with self.assertRaisesRegex(RuntimeError, "no usable candidates"):
+            google_profile_candidates("Example Player", searcher=lambda _url: "")
+
+    def test_google_redirect_link_is_parsed_for_cricbuzz_candidate(self):
+        from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
+
+        html = (
+            '<a href="/url?q=https%3A%2F%2Fwww.cricbuzz.com%2F'
+            'player-match-performance%2Fmatch%2F12345%2Fplayer%2F678%2Fbatting'
+            '&amp;sa=U">scorecard</a>'
+        )
+        candidates = google_cricbuzz_match_candidates(
+            "Example Player", "2026-12-30", player_id="678",
+            searcher=lambda _url: html,
+        )
+        self.assertEqual(candidates[0]["match_id"], "12345")
+        self.assertEqual(candidates[0]["player_id"], "678")
