@@ -29,6 +29,18 @@ class PlayerRoleVerificationTests(unittest.TestCase):
         }
         self.assertFalse(validate_player_role(player)[0])
 
+    def test_valid_role_metadata_does_not_pass_when_flag_is_false(self):
+        player = {
+            "name": "Example Player", "role_verified": False,
+            "role_category": "Batter",
+            "role_source_url": "https://team.example/player",
+            "role_source_name": "Official team profile",
+            "role_verified_at": "2026-12-28T12:00:00Z",
+        }
+        ok, reason = validate_player_role(player)
+        self.assertFalse(ok)
+        self.assertIn("not explicitly True", reason)
+
     def test_sourced_allowlisted_role_passes(self):
         player = {
             "name": "Example Player", "role": "Batter", "role_verified": True,
