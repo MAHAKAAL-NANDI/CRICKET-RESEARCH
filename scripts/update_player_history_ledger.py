@@ -50,10 +50,10 @@ def _classify(status, failures):
     if status == "COMPLETE" or status == "AUDITED_SHORT_CAREER":
         return status
     messages = " ".join(failures.values()).casefold()
+    if any(term in messages for term in ("http 403", "error 403", "http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
+        return "RETRY_REQUIRED"
     if any(term in messages for term in ("ambiguous", "exact-name", "identity", "profile link not found", "no unique")):
         return "IDENTITY_UNVERIFIED"
-    if any(term in messages for term in ("http 403", "http 429", "http 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
-        return "RETRY_REQUIRED"
     return "INCOMPLETE"
 
 
