@@ -302,6 +302,10 @@ def validate_google_venue_discovery(data):
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
+    from scripts.update_player_history_ledger import validate_player_history_ledger
+    ledger_ok, ledger_reason = validate_player_history_ledger(data)
+    if not ledger_ok:
+        raise SystemExit("Report blocked: " + ledger_reason)
     # Google is optional: primary and alternative source collectors run first.
     # If Google contributed rows, their canonical provenance is still audited;
     # full venue completeness is enforced below from the actual ten records.
