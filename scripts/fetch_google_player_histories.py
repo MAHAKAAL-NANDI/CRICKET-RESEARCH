@@ -199,7 +199,11 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         parser.feed(str(page or ""))
         print(f"Google Cricbuzz search for {name!r}: {len(parser.matches)} performance links from query {query!r}.")
         for item in parser.matches:
-            if player_id and item["player_id"] != str(player_id):
+            # Performance-page links carry a Cricbuzz player ID and can be
+            # prefiltered. Generic scorecard links have no player ID in the URL;
+            # keep them because the fetched scorecard payload verifies the exact
+            # player name/ID and team participation downstream.
+            if player_id and item["player_id"] is not None and item["player_id"] != str(player_id):
                 continue
             unique[item["match_id"]] = item
         # Ten candidates are enough to begin verification; expand only if fewer
