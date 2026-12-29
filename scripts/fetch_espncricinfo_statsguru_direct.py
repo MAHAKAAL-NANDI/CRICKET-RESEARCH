@@ -301,7 +301,7 @@ def finalize_history_rows(records, before_date=None):
         record.setdefault("sources",[])
         if record.get("source") and record["source"] not in record["sources"]:
             record["sources"].append(record["source"])
-    verified=[r for r in ordered if re.fullmatch(r"espn_scorecard:\\d+",str(r.get("match_id") or ""))
+    verified=[r for r in ordered if re.fullmatch(r"espn_scorecard:\d+",str(r.get("match_id") or ""))
               and "full-scorecard" in str(r.get("source") or "").casefold()
               and isinstance(r.get("batting"),dict) and r["batting"]
               and isinstance(r.get("bowling"),dict) and r["bowling"]
