@@ -302,7 +302,12 @@ def validate_google_venue_discovery(data):
 
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
-    from scripts.update_player_history_ledger import validate_player_history_ledger
+    try:
+        # Direct workflow invocation: python scripts/validate_research_ready.py
+        from update_player_history_ledger import validate_player_history_ledger
+    except ModuleNotFoundError:
+        # Package invocation: python -m scripts.validate_research_ready
+        from scripts.update_player_history_ledger import validate_player_history_ledger
     ledger_ok, ledger_reason = validate_player_history_ledger(data)
     if not ledger_ok:
         raise SystemExit("Report blocked: " + ledger_reason)
