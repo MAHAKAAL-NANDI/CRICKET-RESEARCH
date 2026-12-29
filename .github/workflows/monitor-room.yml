@@ -43,14 +43,8 @@ jobs:
               python setup2-monitor-room/monitor_room.py ingest "$report"
             done
           fi
-      - name: Run five-minute watchdog tick for each accepted match
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          for state in setup2-monitor-room/state/*.json; do
-            key="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["match_key"])' "$state")"
-            python setup2-monitor-room/monitor_room.py tick "$key"
-          done
+      - name: Poll official toss/XI sources and live scorecard
+        run: python setup2-monitor-room/providers.py
       - name: Persist MONITOR ROOM-owned state only
         run: |
           if [ -n "$(git status --porcelain setup2-monitor-room/state)" ]; then
