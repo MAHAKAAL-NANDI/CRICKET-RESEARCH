@@ -140,7 +140,9 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
 
 
 def validate_player_history_coverage(player):
-    """Require ten verified appearances or a source-audited complete shorter career."""
+    """Require ten verified appearances or structured, reconciled proof of a shorter career."""
+    import re
+    from datetime import datetime
     name=str(player.get("name") or "Unknown player")
     try:
         required=int(player.get("history_required_records",10))
@@ -152,33 +154,8 @@ def validate_player_history_coverage(player):
     if len(records)>10:
         return False, f"{name} has more than ten retained history records."
     status=str(player.get("history_status") or "")
-
-    def valid_audit(items, minimum=2):
-        if not isinstance(items,list) or len(items)<minimum:
-            return False
-        urls=set()
-        hosts=set()
-        official_hosts={"cricket.com.au","icc-cricket.com"}
-        independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
-        for item in items:
-            if not isinstance(item,dict):
-                return False
-            url=str(item.get("source_url") or "").strip()
-            parsed=urlparse(url)
-            host=(parsed.hostname or "").casefold()
-            if parsed.scheme!="https" or not host or not str(item.get("source_name") or "").strip() or not str(item.get("finding") or "").strip():
-                return False
-            urls.add(url)
-            hosts.add(host[4:] if host.startswith("www.") else host)
-        official=any(host in official_hosts for host in hosts)
-        independent=any(host in independent_hosts for host in hosts)
-        return len(urls)>=minimum and official and independent
-
     if len(records)==10:
-        if status != "complete_last_10":
-            return False, f"{name} has ten records but an inconsistent history status."
-        return True, ""
-
+        return (True, "") if status == "complete_last_10" else (False, f"{name} has ten records but an inconsistent history status.")
     if 1 <= len(records) < 10:
         if status != "complete_career_under_10":
             return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
@@ -190,16 +167,47 @@ def validate_player_history_coverage(player):
             return False, f"{name} has no valid short-career appearance count."
         if coverage.get("coverage_complete") is not True or career_total != len(records) or record_total != len(records):
             return False, f"{name} short-career coverage does not prove every T20 appearance is recorded."
-        if not valid_audit(coverage.get("evidence")):
-            return False, f"{name} short-career coverage requires at least two distinct HTTPS source audits."
+        evidence=coverage.get("evidence")
+        if not isinstance(evidence,list) or len(evidence)<2:
+            return False, f"{name} short-career coverage requires structured official and independent evidence."
+        official_hosts={"cricket.com.au","icc-cricket.com"}
+        independent_hosts={"espncricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com"}
+        expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
+        if len(expected_ids)!=len(records) or "" in expected_ids:
+            return False, f"{name} short-career records are missing unique real scorecard identifiers."
+        seen_hosts=set()
+        for item in evidence:
+            if not isinstance(item,dict):
+                return False, f"{name} short-career evidence has an invalid structure."
+            url=str(item.get("source_url") or "").strip()
+            parsed=urlparse(url)
+            host=(parsed.hostname or "").casefold()
+            if host.startswith("www."): host=host[4:]
+            digest=str(item.get("content_sha256") or "").casefold()
+            retrieved=str(item.get("retrieved_at") or "")
+            try:
+                datetime.fromisoformat(retrieved.replace("Z","+00:00"))
+            except ValueError:
+                return False, f"{name} short-career evidence is missing a valid retrieval timestamp."
+            if parsed.scheme!="https" or not host or not re.fullmatch(r"[a-f0-9]{64}",digest):
+                return False, f"{name} short-career evidence is missing a secure URL or fetched-content SHA-256."
+            if str(item.get("player_name") or "").strip().casefold() != name.strip().casefold():
+                return False, f"{name} short-career evidence does not identify the exact player."
+            try:
+                source_total=int(item.get("career_t20_appearances"))
+            except (TypeError,ValueError):
+                return False, f"{name} short-career evidence has no parsed career appearance total."
+            match_ids=item.get("match_ids")
+            if source_total != len(records) or not isinstance(match_ids,list) or set(map(str,match_ids)) != expected_ids or len(match_ids)!=len(expected_ids):
+                return False, f"{name} short-career source totals and scorecard IDs do not reconcile."
+            seen_hosts.add(host)
+        if not any(host in official_hosts for host in seen_hosts) or not any(host in independent_hosts for host in seen_hosts):
+            return False, f"{name} short-career coverage requires one official and one independent source."
+        if len(seen_hosts)<2:
+            return False, f"{name} short-career coverage requires distinct source hosts."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} short-career coverage is missing its source-check timestamp or source list."
         return True, ""
-
-    # A final XI report must never contain a player with an empty
-    # history panel. Even a verified debutant is withheld until usable
-    # scorecard history exists; pre-XI previews are names-only and bypass
-    # this final-report validator.
     return False, f"{name} has no verified player-history records; the player panel is incomplete."
 
 def validate_google_venue_discovery(data):
