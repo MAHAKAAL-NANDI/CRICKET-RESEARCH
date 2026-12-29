@@ -7,9 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "setup2-monitor-room"))
 from scripts.fixture_time import parse_fixture_kickoff
 from scripts.validate_research_ready import validate_ground_stats
-from setup2_monitor_room.monitor_room import REQUIRED_SECTIONS, safe_key, validate_report, write_json
+from monitor_room import safe_key, validate_report, write_json
 
 
 def build_handoff(research, fixture, stage):
