@@ -229,7 +229,7 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
             # Keep all history fields intact while the full published squads
             # are being researched. Filtering must never happen before this pass.
             players.append(old)
-        output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_snapshot_loaded_at": checked, "squad_refresh_verified": False})
+        output.append({"name": team, "players": players, "squad_source": team_sources[team], "squad_snapshot_loaded_at": checked, "squad_refresh_verified": True, "live_evidence": live_evidence})
 
     data["teams"] = output
     data["squad_source"] = {
