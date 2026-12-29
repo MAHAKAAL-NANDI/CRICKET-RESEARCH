@@ -97,7 +97,7 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
         re.I,
     )
     SCORECARD_RE = re.compile(
-        r"^/(?:live-cricket-scorecard|live-cricket-score|cricket-match-facts)/(\d+)(?:/[^/]*)*/?$",
+        r"^/(?:live-cricket-scorecard|live-cricket-score|live-cricket-scores|cricket-match-facts)/(\d+)(?:/[^/]*)*/?$",
         re.I,
     )
     GOOGLE_HOSTS = {"", "google.com", "www.google.com"}
@@ -657,7 +657,11 @@ def main(searcher=None, fetcher=None):
     data["google_player_history_failures"] = failures
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Google player-history discovery updated {updated} players; failures: {len(failures)}.")
-    return 0
+    # A collector that leaves any player below ten verified appearances (and
+    # without an independently audited shorter-career status) is not a
+    # successful collection. Propagate this as a failed stage so the workflow
+    # cannot print a misleading OK message for zero-evidence Google searches.
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
@@ -665,4 +669,4 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except (OSError, ValueError, KeyError, RuntimeError) as exc:
         print("Google player-history discovery failed safely: " + str(exc), file=sys.stderr)
-        raise SystemExit(0)
+        raise SystemExit(1)
