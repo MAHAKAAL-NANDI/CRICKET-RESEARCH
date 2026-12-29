@@ -159,14 +159,27 @@ def collect(data, key, max_players=MAX_PLAYERS, get=api_get):
     last_request = [0.0]
     request_count = [0]
     def rate_limited_get(path, params=None):
-        elapsed = time.monotonic() - last_request[0] if last_request[0] else 6.1
-        if last_request[0] and elapsed < 6.1:
-            time.sleep(6.1 - elapsed)
-        try:
-            return get(path, key, params)
-        finally:
-            last_request[0] = time.monotonic()
-            request_count[0] += 1
+        # Respect the Starter tier's 10-request/minute limit and recover from
+        # transient provider throttling instead of abandoning the remaining
+        # published-squad players after the first HTTP 429.
+        for attempt in range(3):
+            elapsed = time.monotonic() - last_request[0] if last_request[0] else 6.1
+            if last_request[0] and elapsed < 6.1:
+                time.sleep(6.1 - elapsed)
+            try:
+                return get(path, key, params)
+            except urllib.error.HTTPError as exc:
+                if exc.code != 429 or attempt == 2:
+                    raise
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    delay = max(6.1, float(retry_after))
+                except (TypeError, ValueError):
+                    delay = 60.0 * (2 ** attempt)
+                time.sleep(min(delay, 300.0))
+            finally:
+                last_request[0] = time.monotonic()
+                request_count[0] += 1
 
     for name, player in selected:
         try:
