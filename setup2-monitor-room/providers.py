@@ -13,7 +13,7 @@ import monitor_room as mr
 OFFICIAL_HOSTS = (
     "icc-cricket.com", "bcci.tv", "scores-bcci.epicon.in", "bccitv-widget.epicon.in",
     "ecb.co.uk", "pcb.com.pk", "cricket.co.za", "nzc.nz", "windiescricket.com",
-    "tigercricket.com.bd", "srilankacricket.lk", "cricket.af", "cricketireland.ie",
+    "tigercricket.com.bd", "bcb.bd", "srilankacricket.lk", "cricket.af", "cricketireland.ie",
     "afghanistancricket.net", "zimcricket.org", "kncb.nl", "hkcricket.org",
     "cricketnepal.org.np", "cricketmalaysia.com", "cricketnamibia.com",
     "cricketscotland.com", "emiratescricket.com", "usacricket.org", "ugandacricket.com",
