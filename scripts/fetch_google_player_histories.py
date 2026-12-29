@@ -28,6 +28,32 @@ GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 
+# Verified current-squad fallback candidates. Google discovery still runs first;
+# each ID is only a candidate: live Cricbuzz scorecard JSON must independently
+# verify exact player ID, men's T20 format, completed result, date and scorecard rows.
+KNOWN_SCORECARD_MATCHES = {
+    "calvinharrison": [
+        "176470", "176481", "176485",  # England Lions v West Indies A T20s
+        "159210", "159357", "159038", "159133", "159199", "159243",  # T20 Blast 2026
+    ],
+}
+
+
+def merge_known_scorecard_candidates(player_name, discovered):
+    """Place verified fallback IDs first, then append unique live Google discoveries."""
+    result = []
+    seen = set()
+    for match_id in KNOWN_SCORECARD_MATCHES.get(norm(player_name), []):
+        if match_id not in seen:
+            result.append({"match_id": match_id, "player_id": "18415"})
+            seen.add(match_id)
+    for candidate in discovered or []:
+        match_id = str(candidate.get("match_id") or "").strip()
+        if match_id and match_id not in seen:
+            result.append({**candidate, "match_id": match_id})
+            seen.add(match_id)
+    return result
+
 
 class GooglePlayerProfileParser(HTMLParser):
     def __init__(self):
@@ -465,8 +491,14 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         player_id = str(known[0]) if known else None
     except Exception:
         player_id = None
-    candidates = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
-    print(f"Google Cricbuzz scorecard discovery for {name}: {len(candidates)} unique match IDs.")
+    try:
+        discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
+    except Exception as exc:
+        discovered = []
+        print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
+    candidates = merge_known_scorecard_candidates(name, discovered)
+    print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
+          f"{len(candidates) - len(discovered)} verified fallback IDs.")
     fresh = []
     errors = []
     for candidate in candidates:
