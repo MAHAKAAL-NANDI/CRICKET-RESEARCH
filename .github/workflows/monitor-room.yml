@@ -30,6 +30,10 @@ jobs:
           python-version: "3.12"
       - name: Compile isolated MONITOR ROOM modules
         run: python -m py_compile setup2-monitor-room/*.py scripts/publish_monitor_room_handoff.py
+      - name: Verify handoff and provider imports
+        run: |
+          python scripts/publish_monitor_room_handoff.py --help
+          python -c "import sys; sys.path.insert(0, 'setup2-monitor-room'); import providers"
       - name: Run MONITOR ROOM unit tests
         run: python -m unittest discover -s setup2-monitor-room/tests -v
       - name: Validate and ingest complete report handoffs
