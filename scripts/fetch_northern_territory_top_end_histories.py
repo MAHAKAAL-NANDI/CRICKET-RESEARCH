@@ -201,7 +201,8 @@ def scorecard_is_valid(html, player_name):
         return False
     if "top end t20" not in folded:
         return False
-    if any(term in folded for term in ("no result", "abandoned", "match abandoned", "cancelled")):
+    if (any(term in folded for term in ("no result", "abandoned", "match abandoned", "cancelled"))
+            or re.search(r"\\bdls\\b|duckworth|revised target|rain rule", folded)):
         return False
     return bool(re.search(r"won by|tied|tie", folded))
 
