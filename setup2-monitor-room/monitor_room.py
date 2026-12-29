@@ -127,6 +127,9 @@ def write_live_output(state):
     for team, section_name in ((state["match"]["team_1"], "team_1_players"),
                                (state["match"]["team_2"], "team_2_players")):
         section = sections.setdefault(section_name, {})
+        active = {name.casefold() for name in state["active_players"][team]}
+        section["verified_records"] = [row for row in (section.get("verified_records") or [])
+                                       if str(row.get("name") or "").casefold() in active]
         section["active_players"] = list(state["active_players"][team])
         section["dismissed_players"] = list(state["dismissed_players"][team])
     token = safe_key(state["match_key"])
@@ -220,6 +223,9 @@ def apply_live_scorecard(state, event):
     observed = verify_event_identity(event, state)
     if state.get("match_status") != "live":
         raise ValueError("Dismissal updates are accepted only after match start and XI trimming.")
+    prior = state.get("last_scorecard_observed_at")
+    if prior and observed <= parse_time(prior):
+        raise ValueError("Stale or duplicate scorecard snapshot rejected.")
     if event.get("source_type") not in {"official", "approved_live_scorecard"}:
         raise ValueError("Scorecard source is not approved.")
     teams = event.get("teams")
