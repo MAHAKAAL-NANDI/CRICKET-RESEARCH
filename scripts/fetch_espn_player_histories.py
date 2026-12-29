@@ -288,6 +288,8 @@ def main():
                     merged[key] = record
             ordered = sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
             if len(ordered) == len(existing) and {record_key(x) for x in ordered} == {record_key(x) for x in existing}:
+                if len(ordered) < 10:
+                    failures += 1
                 continue
             player["recent_matches"] = ordered
             player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
