@@ -21,6 +21,7 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
+    "no_prior_appearances_confirmed",
 }
 
 
