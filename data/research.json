@@ -302,7 +302,7 @@
           "opencricket_history_recovery": {
             "status": "RETRY_REQUIRED",
             "last_error": "Ashton Turner: HTTP 429",
-            "checked_at": "2026-12-29T23:10:32.842875+00:00"
+            "checked_at": "2026-12-29T23:17:17.664734+00:00"
           }
         },
         {
@@ -2836,7 +2836,6 @@
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
-            "Google-discovered Cricbuzz and ESPN player scorecards",
             "Cricsheet match archives"
           ],
           "history_coverage_note": "10/10 verified T20-family scorecards after Google Cricbuzz scorecard discovery."
@@ -2956,7 +2955,7 @@
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40719"
                 ],
                 "content_sha256": "d1aa2877f2731f32da1b347b0ef260f95a69f15eaf88df51bc2c9da0351493dc",
-                "retrieved_at": "2026-12-29T23:12:24.140832+00:00",
+                "retrieved_at": "2026-12-29T23:19:16.134849+00:00",
                 "player_name": "Will Malajczuk",
                 "career_t20_appearances": 3,
                 "match_ids": [
@@ -3815,7 +3814,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
+      "squad_snapshot_loaded_at": "2026-12-29T23:13:27.517162+00:00",
       "squad_refresh_verified": true,
       "squad_snapshot_verified": false,
       "live_evidence": {
@@ -3823,7 +3822,7 @@
         "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
         "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
         "match_id": "40735",
-        "fetched_at": "2026-12-29T23:06:21.496954+00:00",
+        "fetched_at": "2026-12-29T23:13:27.515389+00:00",
         "team_counts": {
           "Perth Scorchers": 14,
           "Sydney Thunder": 14
@@ -5860,7 +5859,7 @@
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
                 ],
                 "content_sha256": "14461c72ed4e22a9871ed1a58e9614556a82815dcf7b2d9b8afed0e037b42452",
-                "retrieved_at": "2026-12-29T23:12:26.878602+00:00",
+                "retrieved_at": "2026-12-29T23:19:19.995426+00:00",
                 "player_name": "Hugo Burdon",
                 "career_t20_appearances": 4,
                 "match_ids": [
@@ -6805,8 +6804,8 @@
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23799"
                 ],
-                "content_sha256": "fe64bc2250c0cc425ecac5162daf46ae0a13babbb020b84f0b901e73d702c51b",
-                "retrieved_at": "2026-12-29T23:12:27.709064+00:00",
+                "content_sha256": "a2ffbced0eefc990ca3f5e2328728ff33894b0f2e015aaa354c5c55c7fbeda47",
+                "retrieved_at": "2026-12-29T23:19:21.257973+00:00",
                 "player_name": "Aidan O'Connor",
                 "career_t20_appearances": 3,
                 "match_ids": [
@@ -7405,7 +7404,7 @@
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
+      "squad_snapshot_loaded_at": "2026-12-29T23:13:27.517162+00:00",
       "squad_refresh_verified": true,
       "squad_snapshot_verified": false,
       "live_evidence": {
@@ -7413,7 +7412,7 @@
         "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
         "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
         "match_id": "40735",
-        "fetched_at": "2026-12-29T23:06:21.496954+00:00",
+        "fetched_at": "2026-12-29T23:13:27.515389+00:00",
         "team_counts": {
           "Perth Scorchers": 14,
           "Sydney Thunder": 14
@@ -7431,7 +7430,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
+    "snapshot_loaded_at": "2026-12-29T23:13:27.517162+00:00",
     "refresh_verified": true,
     "snapshot_verified": false,
     "live_refresh_error": "",
@@ -7440,7 +7439,7 @@
       "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
       "match_id": "40735",
-      "fetched_at": "2026-12-29T23:06:21.496954+00:00",
+      "fetched_at": "2026-12-29T23:13:27.515389+00:00",
       "team_counts": {
         "Perth Scorchers": 14,
         "Sydney Thunder": 14
@@ -7994,7 +7993,7 @@
   },
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "refreshed_at": "2026-12-29T23:12:30.029132+00:00"
+    "refreshed_at": "2026-12-29T23:19:23.006806+00:00"
   },
   "selected_fixture": {
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
@@ -8013,7 +8012,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "snapshot_loaded_at": "2026-12-29T23:06:21.499633+00:00",
+    "snapshot_loaded_at": "2026-12-29T23:13:27.517162+00:00",
     "refresh_verified": true,
     "snapshot_verified": false,
     "live_refresh_error": "",
@@ -8022,7 +8021,7 @@
       "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
       "match_id": "40735",
-      "fetched_at": "2026-12-29T23:06:21.496954+00:00",
+      "fetched_at": "2026-12-29T23:13:27.515389+00:00",
       "team_counts": {
         "Perth Scorchers": 14,
         "Sydney Thunder": 14
@@ -8071,27 +8070,27 @@
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
     "player_names": [],
     "requested_players": 0,
-    "checked_at": "2026-12-29T23:10:32.843041+00:00",
-    "request_count": 10
+    "checked_at": "2026-12-29T23:17:17.664906+00:00",
+    "request_count": 13
   },
   "opencricket_profile_status": "partial",
   "opencricket_profiles_updated": 0,
-  "opencricket_profiles_checked_at": "2026-12-29T23:10:32.843045+00:00",
+  "opencricket_profiles_checked_at": "2026-12-29T23:17:17.664909+00:00",
   "opencricket_profile_errors": [
     "Ashton Turner: HTTP 429"
   ],
-  "pcb_top_end_history_checked_at": "2026-12-29T23:11:51.674149+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-29T23:18:48.788326+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "pavilion_t20_max_checked_at": "2026-12-29T23:12:00.402372+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-29T23:18:59.321642+00:00",
   "pavilion_t20_max_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "bigballsdata_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "bigballsdata_player_history_attempted_at": "2026-12-29T23:12:00.515312+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-29T23:18:59.409285+00:00",
   "google_discovered_venue_checked_at": "2026-12-27T12:31:38.008374+00:00",
   "google_discovered_venue_status": "empty_discovery",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-29T23:12:07.357772+00:00",
+  "official_league_sources_checked_at": "2026-12-29T23:19:06.335705+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "bigballsdata_player_history_series": [
     "Big Bash League",
@@ -8130,7 +8129,7 @@
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-29T23:12:21.304138+00:00"
+    "checked_at": "2026-12-29T23:19:11.879296+00:00"
   },
   "google_panel_scorecard_import": {
     "h2h_count": 5,
@@ -8144,30 +8143,27 @@
       "skipped_reason": "missing_venue_identity"
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-29T23:12:21.304355+00:00"
+    "checked_at": "2026-12-29T23:19:11.879442+00:00"
   },
-  "google_player_history_checked_at": "2026-12-29T23:12:20.230334+00:00",
-  "google_player_history_updated_count": 1,
+  "google_player_history_checked_at": "2026-12-29T23:19:09.425844+00:00",
+  "google_player_history_updated_count": 0,
   "google_player_history_failures": {
-    "Albert Esterhuysen": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Albert Esterhuysen",
-    "Will Malajczuk": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Will Malajczuk",
-    "Hugo Burdon": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Hugo Burdon",
-    "Aidan O'Connor": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Aidan O'Connor"
+    "Albert Esterhuysen": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Albert Esterhuysen"
   },
   "cricsheet_history_checked_at": "2026-12-29T23:00:43.337849+00:00",
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "cricsheet_archives_checked": 3,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-29T23:07:02.492830+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-29T23:11:48.227018+00:00",
+  "team_last_5_checked_at": "2026-12-29T23:13:54.884541+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-29T23:18:45.167876+00:00",
   "cricket_australia_player_history_version": 3,
   "cricket_australia_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-29T23:11:48.227018+00:00",
+      "checked_at": "2026-12-29T23:18:45.167876+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -8202,7 +8198,7 @@
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-29T23:12:00.402372+00:00",
+      "checked_at": "2026-12-29T23:18:59.321642+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -8264,11 +8260,11 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-29T23:11:51.674149+00:00"
+      "checked_at": "2026-12-29T23:18:48.788326+00:00"
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-29T23:12:04.835854+00:00",
+  "fenstats_venue_checked_at": "2026-12-29T23:19:03.050218+00:00",
   "fenstats_venue_status": "success",
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
@@ -8278,14 +8274,14 @@
     "Albert Esterhuysen": "Google did not identify one unambiguous ESPN player profile for Albert Esterhuysen."
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-29T23:12:29.672482+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-29T23:19:22.717574+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_full_squad": true,
-  "northern_territory_cricket_history_checked_at": "2026-12-29T23:06:28.969172+00:00",
+  "northern_territory_cricket_history_checked_at": "2026-12-29T23:13:34.096343+00:00",
   "northern_territory_cricket_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "northern_territory_cricket_history_failures": {},
-  "bigballsdata_player_history_checked_at": "2026-12-29T23:12:02.715503+00:00",
-  "advancecricket_short_career_checked_at": "2026-12-29T23:12:27.709379+00:00",
+  "advancecricket_short_career_checked_at": "2026-12-29T23:19:21.258200+00:00",
   "advancecricket_short_career_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "advancecricket_short_career_failures": {}
+  "advancecricket_short_career_failures": {},
+  "bigballsdata_player_history_checked_at": "2026-12-29T23:19:00.839307+00:00"
 }
