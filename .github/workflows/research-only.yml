@@ -50,6 +50,8 @@ on:
       - scripts/fetch_bigballsdata_histories.py
       - tests/test_bigballsdata_histories.py
       - scripts/fetch_cricbuzz_player_histories.py
+      - scripts/update_player_history_ledger.py
+      - tests/test_player_history_ledger.py
       - tests/test_cricbuzz_player_histories.py
       - scripts/fetch_opencricket_profiles.py
       - tests/test_player_name_aliases.py
@@ -160,6 +162,8 @@ jobs:
       - name: Normalize T20 player history requirements
         continue-on-error: true
         run: python scripts/enforce_t20_histories.py --mark --full-published-squads
+      - name: Persist full published-squad player-history recovery ledger
+        run: python scripts/update_player_history_ledger.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
         continue-on-error: true
@@ -205,6 +209,8 @@ jobs:
       - name: Apply verified XI after all published-squad histories have been collected
         if: steps.xi_finalize.outputs.confirmed == 'true'
         run: python scripts/fetch_match_squads.py --apply-verified-xi
+      - name: Refresh player-history ledger for the final report squad
+        run: python scripts/update_player_history_ledger.py
       - name: Check exact-fixture official XI provenance
         id: xi_gate
         run: |
