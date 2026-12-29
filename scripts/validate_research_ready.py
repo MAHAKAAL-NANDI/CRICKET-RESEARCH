@@ -172,6 +172,48 @@ def validate_player_history_coverage(player):
     status=str(player.get("history_status") or "")
     if len(records)==10:
         return (True, "") if status == "complete_last_10" else (False, f"{name} has ten records but an inconsistent history status.")
+    if len(records) == 0:
+        if status != "no_prior_appearances_confirmed":
+            return False, f"{name} has no verified player-history records; the player panel is incomplete."
+        evidence=player.get("history_no_appearances_evidence")
+        if not isinstance(evidence,list) or len(evidence)!=2:
+            return False, f"{name} zero-appearance status requires exactly two independent source audits."
+        official_hosts={"cricket.com.au","icc-cricket.com"}
+        independent_hosts={"espncricinfo.com","cricbuzz.com","cricsheet.org","cricketarchive.com"}
+        seen_hosts=set()
+        for item in evidence:
+            if not isinstance(item,dict):
+                return False, f"{name} zero-appearance evidence has an invalid structure."
+            url=str(item.get("source_url") or "").strip()
+            parsed=urlparse(url)
+            host=(parsed.hostname or "").casefold()
+            if host.startswith("www."): host=host[4:]
+            digest=str(item.get("content_sha256") or "").casefold()
+            retrieved=str(item.get("retrieved_at") or "")
+            try:
+                datetime.fromisoformat(retrieved.replace("Z","+00:00"))
+            except ValueError:
+                return False, f"{name} zero-appearance evidence is missing a valid retrieval timestamp."
+            if parsed.scheme!="https" or not host or not re.fullmatch(r"[a-f0-9]{64}",digest):
+                return False, f"{name} zero-appearance evidence is missing secure URL or fetched-content SHA-256."
+            if str(item.get("player_name") or "").strip().casefold()!=name.strip().casefold():
+                return False, f"{name} zero-appearance evidence does not identify the exact player."
+            try:
+                source_total=int(item.get("career_t20_appearances"))
+            except (TypeError,ValueError):
+                return False, f"{name} zero-appearance evidence has no parsed T20 career total."
+            match_ids=item.get("match_ids")
+            finding=str(item.get("finding") or "").casefold()
+            if source_total!=0 or not isinstance(match_ids,list) or match_ids:
+                return False, f"{name} zero-appearance source must explicitly reconcile to zero T20 scorecards."
+            if not any(term in finding for term in ("no senior t20", "zero senior t20", "no t20 appearances", "no t20 scorecards")):
+                return False, f"{name} zero-appearance evidence lacks an explicit no-T20-appearances finding."
+            seen_hosts.add(host)
+        if len(seen_hosts)!=2 or not any(host in official_hosts for host in seen_hosts) or not any(host in independent_hosts for host in seen_hosts):
+            return False, f"{name} zero-appearance status requires distinct official and independent source hosts."
+        if not player.get("history_checked_at") or not player.get("history_sources_checked"):
+            return False, f"{name} zero-appearance coverage is missing its source-check timestamp or source list."
+        return True, ""
     if 1 <= len(records) < 10:
         if status != "complete_career_under_10":
             return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
