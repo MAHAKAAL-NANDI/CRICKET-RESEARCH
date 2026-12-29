@@ -34,7 +34,11 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             "history_status":status,
             "history_checked_at":"2026-12-22T09:00:00+00:00",
             "history_sources_checked":["https://example.com/scorecards"],
-            "recent_matches":[{} for _ in range(count)],
+            "recent_matches":[{
+                "match_id":f"match-{i}","source_url":"https://archive.example/scorecard/"+str(i),
+                "source_name":"Verified scorecard archive","match_date":f"2026-12-{i+1:02d}",
+                "fetched_at":"2026-12-22T09:00:00+00:00",
+            } for i in range(count)],
         }
 
     def test_rejects_partial_history_even_when_sources_were_checked(self):
@@ -78,8 +82,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             "verified_match_records":5,
             "coverage_complete":True,
             "evidence":[
-                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board scorecards","finding":"Career register lists five T20 appearances"},
-                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent statistics archive","finding":"Five T20 scorecards found; totals reconcile"},
+                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board scorecards","finding":"Career register lists five T20 appearances","career_t20_appearances":5},
+                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent statistics archive","finding":"Five T20 scorecards found; totals reconcile","career_t20_appearances":5},
             ],
         }
         ok, reason=validate_player_history_coverage(player)
