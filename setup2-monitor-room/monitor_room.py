@@ -67,6 +67,17 @@ def validate_report(report):
                or not sections[name]["verified_records"]]
     if missing:
         raise ValueError("Incomplete or unverified report sections: " + ", ".join(missing))
+    minimum_counts = {
+        "head_to_head": 5, "team_form": 10, "venue_last_10": 10,
+        "same_ground_last_5": 2, "ground_stats": 1,
+    }
+    short = [f"{name}={len(sections[name]['verified_records'])}/{count}"
+             for name, count in minimum_counts.items()
+             if len(sections[name]["verified_records"]) < count]
+    if short:
+        raise ValueError("Report sections do not meet required sample sizes: " + ", ".join(short))
+    if report.get("report_stage") not in {"squad_preview", "final_xi"}:
+        raise ValueError("Report stage must be a validated squad_preview or final_xi.")
     squads = report.get("published_squads")
     if not isinstance(squads, dict):
         raise ValueError("Published squads are missing.")
@@ -76,6 +87,33 @@ def validate_report(report):
             raise ValueError(f"Published squad is missing or invalid for {team}.")
         if len({str(p).strip().casefold() for p in players}) != len(players):
             raise ValueError(f"Duplicate published-squad player for {team}.")
+    stage = report["report_stage"]
+    expected_players = {}
+    if stage == "final_xi":
+        xi = report.get("official_playing_xi") or {}
+        if not official_source_url(xi.get("source")):
+            raise ValueError("Final-XI handoff requires an approved official XI source.")
+        observed = parse_time(xi.get("observed_at") or xi.get("verified_at"))
+        announced = parse_time(xi["announced_at"]) if xi.get("announced_at") else None
+        if announced and announced > observed:
+            raise ValueError("Final-XI announcement timestamp is later than its observation.")
+        teams = xi.get("teams") or {}
+        for team in (match["team_1"], match["team_2"]):
+            names = [str(n).strip() for n in teams.get(team, [])]
+            if len(names) != 11 or any(not n for n in names) or len({n.casefold() for n in names}) != 11:
+                raise ValueError(f"Final-XI handoff requires exactly 11 unique players for {team}.")
+            if not {n.casefold() for n in names}.issubset({n.casefold() for n in squads[team]}):
+                raise ValueError(f"Final XI includes a player outside the published squad for {team}.")
+            expected_players[team] = {n.casefold() for n in names}
+    else:
+        expected_players = {team: {str(n).strip().casefold() for n in squads[team]}
+                            for team in (match["team_1"], match["team_2"])}
+    for team, section_name in ((match["team_1"], "team_1_players"),
+                               (match["team_2"], "team_2_players")):
+        records = sections[section_name]["verified_records"]
+        names = [str(row.get("name") or "").strip().casefold() for row in records if isinstance(row, dict)]
+        if len(names) != len(records) or len(names) != len(set(names)) or set(names) != expected_players[team]:
+            raise ValueError(f"{section_name} player records do not exactly match the required player list.")
     return key
 
 
