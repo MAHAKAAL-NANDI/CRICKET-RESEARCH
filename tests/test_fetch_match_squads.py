@@ -129,7 +129,7 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
                     "role_category": "Batter",
                     "role_source_url": "https://team.example/player",
                     "role_source_name": "Official team profile",
-                    "role_verified_at": "2099-12-29T08:00:00Z",
+                    "role_verified_at": "2026-12-28T12:00:00Z",
                 }],
                 "Bowler": [self.squads[team][1]],
             }
