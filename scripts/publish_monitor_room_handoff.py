@@ -95,6 +95,16 @@ def build_handoff(research, fixture, stage):
         "report_stage": stage, "match": match_out,
         "sections": sections, "published_squads": published,
     }
+    if stage == "final_xi":
+        xi = research.get("official_playing_xi") or {}
+        handoff["official_playing_xi"] = {
+            "source": xi.get("source"),
+            "source_type": xi.get("source_type") or ("official" if xi.get("announced_at") else "official_live_scorecard"),
+            "announced_at": xi.get("announced_at"),
+            "observed_at": xi.get("observed_at") or xi.get("verified_at"),
+            "verification_method": xi.get("verification_method"),
+            "teams": xi.get("teams") or {},
+        }
     validate_report(handoff)
     return handoff
 
