@@ -92,7 +92,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("does not identify the exact player", reason)
 
-    def test_rejects_empty_history_even_with_no_appearances_source_evidence(self):
+    def test_rejects_empty_history_with_unstructured_no_appearances_claims(self):
         player=self.player(0,"no_prior_appearances_confirmed")
         player["history_no_appearances_evidence"]=[{"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board profile","finding":"No T20 appearances listed"},{"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics","finding":"No senior T20 appearances recorded"}]
         ok, reason=validate_player_history_coverage(player)
@@ -102,7 +102,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_rejects_no_prior_appearances_without_source_evidence(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_prior_appearances_confirmed"))
         self.assertFalse(ok)
-        self.assertIn("no verified player-history records", reason)
+        self.assertIn("requires exactly two independent source audits", reason)
 
     def test_rejects_partial_history_without_source_check(self):
         player=self.player(5)
