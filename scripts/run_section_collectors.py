@@ -44,9 +44,9 @@ OPTIONAL_FALLBACK_COLLECTORS = (
     ("optional player-history fallback / ESPN Statsguru", "fetch_espncricinfo_statsguru_direct.py", 480),
 )
 
-# This is an evidence audit, not a new history source. It runs after all primary
-# collectors and before Google gap filling; any later-discovered record causes
-# the short-career reconciliation gate to fail safely.
+# This is an evidence audit, not a new history source. It runs after Google
+# gap filling; any later optional Statsguru record causes the short-career
+# reconciliation gate to fail safely.
 SHORT_CAREER_AUDITS = (
     ("short-career audit / AdvanceCricket", "audit_advancecricket_short_careers.py", 180),
 )
