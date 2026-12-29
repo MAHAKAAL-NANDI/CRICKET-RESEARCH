@@ -123,7 +123,7 @@ def refresh_player_history_ledger(data, checked_at=None):
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     refresh_player_history_ledger(data)
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     ledger = data["player_history_ledger"]
     print("Player-history recovery ledger: " + json.dumps(ledger["status_counts"], sort_keys=True))
     if not ledger["complete"]:
