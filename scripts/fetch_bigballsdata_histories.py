@@ -498,7 +498,9 @@ def main():
             date = match_date(match)
             match_id = str(match.get("id") or match.get("match_id") or "").strip()
             if date and date < target_date and match_id:
-                matches_by_id.setdefault(match_id, match)
+                candidate = dict(match)
+                candidate["_history_series"] = candidate_series
+                matches_by_id.setdefault(match_id, candidate)
 
     eligible = sorted(matches_by_id.values(), key=lambda row: match_date(row), reverse=True)
     if not eligible:
@@ -517,9 +519,10 @@ def main():
         if index:
             time.sleep(0.66)  # stay below the documented 100 requests/minute ceiling
         match_id = str(match.get("id") or match.get("match_id"))
+        candidate_series = str(match.get("_history_series") or series_name)
         path = "/v1/cricket/matches/" + urllib.parse.quote(match_id, safe="") + "/scorecard"
         scorecard = request_json(path, api_key)
-        records, status = build_match_records(match, scorecard, players_by_name, target_date, series_name)
+        records, status = build_match_records(match, scorecard, players_by_name, target_date, candidate_series)
         if status == "unavailable":
             unavailable += 1
         elif status == "invalid":
