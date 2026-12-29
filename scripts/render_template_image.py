@@ -96,9 +96,10 @@ W,H=REPORT_WIDTH,REPORT_HEIGHT
 # All existing layout coordinates scale proportionally to the larger canonical canvas.
 SCALE=2
 LAYOUT=W/1152
-im=Image.new("RGB",(W*SCALE,H*SCALE),"#4b5664"); d=ImageDraw.Draw(im)
+im=Image.new("RGB",(W*SCALE,H*SCALE),"#080D18"); d=ImageDraw.Draw(im)
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-NAVY="#17232f"; TEAL="#00b45a"; GREEN="#00b45a"; RED="#e84b4b"; WHITE="#263442"; TEXTWHITE="#ffffff"; INK="#f0f3f6"; EDGE="#536171"; PALE="#1e2b37"; LIGHT="#344250"
+# Premium midnight-and-gold palette; keep win/loss signals clear and all report data unchanged.
+NAVY="#101827"; TEAL="#B8944E"; GREEN="#2F9E73"; RED="#C65B62"; WHITE="#111827"; TEXTWHITE="#F6F1E7"; INK="#E8EDF5"; EDGE="#39445A"; PALE="#172235"; LIGHT="#263349"
 def font(n,b=False):
     try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
@@ -152,8 +153,8 @@ def hist(player):
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip — only the requested fixture identifiers; no report title/caption.
 panel(20,10,1112,82)
-d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#ffc857")
-d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#00b45a")
+d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#D6B56D")
+d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#B8944E")
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,NAVY)
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
@@ -276,7 +277,7 @@ def venue():
         cell(xx,yy,statw,16,f"{label}: {value}",LIGHT if row==0 else PALE,7,True,INK,"center")
     note=str((DATA.get("ground_stats") or {}).get("note") or "")
     if note:
-        fit(x+w/2,y+181,note,w-18,6,False,"#53677d")
+        fit(x+w/2,y+181,note,w-18,6,False,"#AAB6C8")
     if len(parsed)!=10:
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
@@ -396,7 +397,7 @@ def players(team,x,y,h,headcolor):
                 history_label="NO PRIOR T20 APPEARANCES • VERIFIED BY 2 SOURCES"
             else:
                 history_label=f"{coverage}/10 SOURCED{career_label}"
-            cell(x+4,yy+rh,namew,rh,history_label,bg,10,False,"#53677d","left")
+            cell(x+4,yy+rh,namew,rh,history_label,bg,10,False,"#AAB6C8","left")
             for sub,label,kind in ((0,"BAT",bats),(1,"BALL",bowls)):
                 cy=yy+sub*rh;cell(x+4+namew,cy,typew,rh,label,LIGHT,13,True)
                 for j in range(10):
