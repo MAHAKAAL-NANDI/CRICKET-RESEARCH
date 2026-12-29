@@ -2,7 +2,7 @@
 """Create the explicit GOOGLE IT -> MONITOR ROOM complete-report handoff."""
 from __future__ import annotations
 import argparse, json, sys
-from datetime import timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +71,13 @@ def build_handoff(research, fixture, stage):
 
     kickoff = parse_fixture_kickoff(match).astimezone(timezone.utc).isoformat()
     official_sources = []
-    for candidate in [match.get("icc_match_url"), match.get("bcci_match_url"), *(match.get("sources") or [])]:
+    source_list = match.get("sources") or []
+    if isinstance(source_list, str):
+        source_list = [source_list]
+    fixture_source_list = fixture.get("squad_sources") or {}
+    if isinstance(fixture_source_list, dict):
+        source_list.extend(fixture_source_list.values())
+    for candidate in [match.get("icc_match_url"), match.get("bcci_match_url"), *source_list]:
         if candidate and str(candidate).startswith("https://"):
             official_sources.append(str(candidate))
     match_out = {
@@ -101,7 +107,7 @@ def build_handoff(research, fixture, stage):
             "source": xi.get("source"),
             "source_type": xi.get("source_type") or ("official" if xi.get("announced_at") else "official_live_scorecard"),
             "announced_at": xi.get("announced_at"),
-            "observed_at": xi.get("observed_at") or xi.get("verified_at") or __import__("datetime").datetime.now(timezone.utc).isoformat(),
+            "observed_at": xi.get("observed_at") or xi.get("verified_at") or datetime.now(timezone.utc).isoformat(),
             "verification_method": xi.get("verification_method"),
             "teams": xi.get("teams") or {},
         }
