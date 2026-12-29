@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate a clearly labelled squad preview and every shared research panel."""
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
