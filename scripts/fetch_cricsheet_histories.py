@@ -56,8 +56,8 @@ TARGET_GENDER="male"
 def normalize_target_format(value):
     """Normalize fixture labels such as Men's T20 to the canonical format token."""
     raw = str(value or "").strip().upper().replace("’", "'")
-    is_womens = bool(re.match(r"^WOMEN'?S?\\s+", raw)) or raw.startswith(("WODI", "WTEST"))
-    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\\s+", "", raw)
+    is_womens = bool(re.match(r"^WOMEN'?S?\s+", raw)) or raw.startswith(("WODI", "WTEST"))
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
     compact = re.sub(r"[^A-Z0-9]", "", raw)
     if compact.startswith(("T20I", "IT20")):
         return "T20I"
@@ -73,7 +73,7 @@ def normalize_target_format(value):
 def canonical_t20_format(value):
     """Return a canonical T20-family format for explicit T20 labels only."""
     raw = str(value or "").strip().upper().replace("’", "'")
-    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\\s+", "", raw)
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\s+", "", raw)
     compact = re.sub(r"[^A-Z0-9]", "", raw)
     if compact.startswith("T20I"):
         return "T20I"
