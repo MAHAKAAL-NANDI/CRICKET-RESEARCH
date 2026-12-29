@@ -2,6 +2,7 @@
 """Load the exact fixture's published squads; never hard-code a previous match."""
 import json
 import re
+import hashlib
 import sys
 import urllib.request
 from html.parser import HTMLParser
@@ -254,6 +255,76 @@ def fetch_live_published_squads(url, target, expected):
             failures.append(f"{candidate}: {exc}")
     raise SystemExit("Squad refresh: all live exact-fixture sources failed: " + " | ".join(failures))
 
+def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
+    """Use only an explicit, fixture-bound, integrity-checked official squad snapshot."""
+    snapshot = fixture.get("squad_snapshot") or {}
+    date = str(target.get("date") or "").strip()
+    key = "|".join([str(expected[0]), str(expected[1]), date])
+    if snapshot.get("status") != "verified" or snapshot.get("fixture_key") != key:
+        raise SystemExit("Squad refresh: no verified official snapshot exists for this exact fixture.") from live_error
+    source_url = str(snapshot.get("source_url") or "").strip()
+    if source_url != str(fixture.get("squad_source") or "").strip():
+        raise SystemExit("Squad refresh: snapshot source does not match the configured official source.") from live_error
+    from urllib.parse import urlparse
+    parsed = urlparse(source_url)
+    host = (parsed.hostname or "").casefold()
+    if parsed.scheme != "https" or host not in {
+        "cricket.com.au", "www.cricket.com.au", "web.cricket-australia.pulselive.com",
+        "perthscorchers.com.au", "www.perthscorchers.com.au",
+        "sydneythunder.com.au", "www.sydneythunder.com.au",
+    }:
+        raise SystemExit("Squad refresh: snapshot must come from an approved official cricket publisher.") from live_error
+    try:
+        retrieved = datetime.fromisoformat(str(snapshot.get("retrieved_at") or "").replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise SystemExit("Squad refresh: official snapshot has no valid retrieval timestamp.") from exc
+    if retrieved.tzinfo is None:
+        raise SystemExit("Squad refresh: official snapshot retrieval timestamp must include a timezone.") from live_error
+    age_seconds = (datetime.now(timezone.utc) - retrieved.astimezone(timezone.utc)).total_seconds()
+    if age_seconds < -300 or age_seconds > 48 * 60 * 60:
+        raise SystemExit("Squad refresh: official squad snapshot is future-dated or older than 48 hours.") from live_error
+    provider_ids = snapshot.get("provider_match_ids") or {}
+    if (str(provider_ids.get("cricket_australia") or "") != str(target.get("cricket_australia_match_id") or "")
+            or str(provider_ids.get("cricbuzz") or "") != str(target.get("cricbuzz_match_id") or "")):
+        raise SystemExit("Squad refresh: snapshot provider match IDs do not match the active fixture.") from live_error
+    teams = snapshot.get("teams") or {}
+    configured = fixture.get("squads") or {}
+    if set(teams) != set(expected) or set(configured) != set(expected):
+        raise SystemExit("Squad refresh: snapshot must contain both exact fixture teams.") from live_error
+    normalized = {}
+    for team in expected:
+        names = [re.sub(r"\\s+", " ", str(name)).strip() for name in (teams.get(team) or [])]
+        configured_names = [re.sub(r"\\s+", " ", str(name)).strip() for name in (configured.get(team) or [])]
+        if (len(names) < 11 or len(names) > 30 or len({norm(name) for name in names}) != len(names)
+                or names != configured_names):
+            raise SystemExit("Squad refresh: snapshot roster does not match the configured unique published squad for " + team + ".") from live_error
+        normalized[team] = names
+    excerpt = str(snapshot.get("source_excerpt") or "").strip()
+    digest = hashlib.sha256(excerpt.encode("utf-8")).hexdigest()
+    if digest != str(snapshot.get("source_sha256") or "").casefold():
+        raise SystemExit("Squad refresh: official snapshot content digest does not validate.") from live_error
+    excerpt_key = norm(" ".join((expected[0], expected[1], date, str(target.get("venue") or ""))))
+    if not all(token in norm(excerpt) for token in (norm(expected[0]), norm(expected[1]), date.replace("-", ""), norm(str(target.get("venue") or "").split(",")[0]))):
+        raise SystemExit("Squad refresh: official snapshot excerpt does not identify the exact fixture and venue.") from live_error
+    for team, names in normalized.items():
+        if any(norm(name) not in norm(excerpt) for name in names):
+            raise SystemExit("Squad refresh: official snapshot excerpt is missing a configured player from " + team + ".") from live_error
+    title = str(snapshot.get("source_title") or "").strip()
+    if not title or norm(expected[0]) not in norm(title) or norm(expected[1]) not in norm(title):
+        raise SystemExit("Squad refresh: official snapshot title does not identify both fixture teams.") from live_error
+    return normalized, {
+        "provider": "Cricket Australia official snapshot",
+        "source_url": source_url,
+        "page_title": title,
+        "snapshot_retrieved_at": retrieved.isoformat(),
+        "snapshot_sha256": digest,
+        "snapshot_verified": True,
+        "live_refresh_verified": False,
+        "live_fetch_error": str(live_error),
+        "team_counts": {team: len(names) for team, names in normalized.items()},
+    }
+
+
 def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     target = fixture.get("target_match") or {}
@@ -276,7 +347,16 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     # exact provider page now and use only its parsed roster as the player source.
     target_for_squad = dict(target)
     target_for_squad["squad_fallback_sources"] = fixture.get("squad_fallback_sources") or []
-    live_squads, live_evidence = fetch_live_published_squads(source, target_for_squad, expected)
+    try:
+        live_squads, live_evidence = fetch_live_published_squads(source, target_for_squad, expected)
+        live_evidence["live_refresh_verified"] = True
+        live_evidence["snapshot_verified"] = False
+    except SystemExit as live_error:
+        if not preserve_published_squads:
+            raise
+        live_squads, live_evidence = load_verified_fixture_squad_snapshot(
+            fixture, target, expected, live_error
+        )
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -371,7 +451,11 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         "source": source, "sources": team_sources,
         "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
         "fixture_key": key,
-        "snapshot_loaded_at": checked, "refresh_verified": True, "live_evidence": live_evidence,
+        "snapshot_loaded_at": checked,
+        "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
+        "snapshot_verified": bool(live_evidence.get("snapshot_verified")),
+        "live_refresh_error": live_evidence.get("live_fetch_error", ""),
+        "live_evidence": live_evidence,
         "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
                  if apply_verified_xi else "Verified official XI retained; squad extras removed."
                  if filter_to_xi else
@@ -380,7 +464,11 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     }
     data["published_squads"] = {
         "source": source, "sources": team_sources, "status": "published_match_squads",
-        "fixture_key": key, "snapshot_loaded_at": checked, "refresh_verified": True, "live_evidence": live_evidence,
+        "fixture_key": key, "snapshot_loaded_at": checked,
+        "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
+        "snapshot_verified": bool(live_evidence.get("snapshot_verified")),
+        "live_refresh_error": live_evidence.get("live_fetch_error", ""),
+        "live_evidence": live_evidence,
         "teams": {team: [str(n).strip() for n in squads[team] if str(n).strip()] for team in expected}
     }
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
