@@ -22,6 +22,9 @@ PROFILE_IDS = {
     # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
     # exact player-name search and profile-page identity.
     "hugoburdon": ("1292752", "hugo-burdon"),
+    # Verified ESPNcricinfo profile ID; Google search is not required for this player.
+    "calvinharrison": ("859899", "calvin-harrison"),
+    "joelcurtis": ("1334874", "joel-curtis"),
     "reileymark": ("1446917", "reiley-mark"),
     "aidanoconnor": ("1415033", "aidan-o-connor"),
     "harrydixon": ("1357423", "harry-dixon"),
