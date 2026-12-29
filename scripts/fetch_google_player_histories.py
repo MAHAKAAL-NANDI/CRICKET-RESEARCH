@@ -165,8 +165,9 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         # were found, so Google does not repeatedly search an already complete player.
         if len(unique) >= 15:
             break
-    if not unique and failures:
-        raise RuntimeError("All Google Cricbuzz match-history queries failed: " + " | ".join(failures))
+    if not unique:
+        details = " | ".join(failures) if failures else "Google returned no parseable Cricbuzz performance links across all query variants."
+        raise RuntimeError("Google Cricbuzz match-history discovery produced no usable candidates: " + details)
     return list(unique.values())
 
 
@@ -491,8 +492,9 @@ def google_profile_candidates(player_name, searcher=None):
         parser.feed(str(page or ""))
         for item in parser.profiles:
             unique[item["player_id"]] = item
-    if not unique and failures:
-        raise RuntimeError("All Google player-profile query variants failed: " + " | ".join(failures))
+    if not unique:
+        details = " | ".join(failures) if failures else "Google returned no parseable ESPNcricinfo profile links across all query variants."
+        raise RuntimeError("Google player-profile discovery produced no usable candidates: " + details)
     return list(unique.values())
 
 
