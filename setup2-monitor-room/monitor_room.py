@@ -31,10 +31,13 @@ def parse_time(value):
 
 
 def match_key(match):
-    parts = [str(match.get(k) or "").strip() for k in ("team_1", "team_2", "date")]
-    if any(not x for x in parts) or parts[0].casefold() == parts[1].casefold():
-        raise ValueError("Fixture identity requires two different teams and a date.")
-    return "|".join(parts)
+    teams_date = [str(match.get(k) or "").strip() for k in ("team_1", "team_2", "date")]
+    venue = str(match.get("venue") or "").strip()
+    fixture_ref = str(match.get("cricbuzz_match_id") or match.get("icc_match_url")
+                       or match.get("bcci_match_url") or "").strip()
+    if any(not x for x in teams_date) or teams_date[0].casefold() == teams_date[1].casefold() or not venue:
+        raise ValueError("Fixture identity requires two different teams, date and venue.")
+    return "|".join(teams_date + [venue, fixture_ref])
 
 
 def safe_key(key):
