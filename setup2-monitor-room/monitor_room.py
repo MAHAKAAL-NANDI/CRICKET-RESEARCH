@@ -114,6 +114,16 @@ def ingest_report(path):
         "dismissed_players": {match["team_1"]: [], match["team_2"]: []},
         "match_status": "pre_match", "last_checked_at": None,
     }
+    if report.get("official_playing_xi"):
+        xi = dict(report["official_playing_xi"])
+        event = {
+            "match_key": key, "source_url": xi.get("source"),
+            "source_type": xi.get("source_type") or ("official" if xi.get("announced_at") else "official_live_scorecard"),
+            "observed_at": xi.get("observed_at") or xi.get("verified_at"),
+            "announced_at": xi.get("announced_at"), "verification_method": xi.get("verification_method"),
+            "teams": xi.get("teams"),
+        }
+        record_official_xi(state, event)
     write_json(state_path, state)
     write_live_output(state)
     return state_path, state
