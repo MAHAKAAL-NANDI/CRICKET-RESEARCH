@@ -210,7 +210,18 @@ def apply_filtered_rows(data, venue, fresh_records, coverage_audit=None):
     # row-count-reconciled FenStats index may establish exhaustive coverage.
     for key in ("coverage_complete", "coverage_source_url", "coverage_by_team", "coverage_index"):
         same.pop(key, None)
-    if isinstance(coverage_audit, dict) and coverage_audit.get("complete") is True:
+    audit_declared=(coverage_audit or {}).get("declared_total") if isinstance(coverage_audit,dict) else None
+    audit_observed=(coverage_audit or {}).get("observed_total") if isinstance(coverage_audit,dict) else None
+    audit_valid=(
+        isinstance(coverage_audit,dict)
+        and coverage_audit.get("complete") is True
+        and isinstance(audit_declared,int) and not isinstance(audit_declared,bool)
+        and audit_declared>0 and audit_declared==audit_observed
+        and coverage_audit.get("source_url")==venue_url(venue)
+        and coverage_audit.get("gender")==gender
+        and coverage_audit.get("format")=="T20"
+    )
+    if audit_valid:
         audited_rows=build_same_ground_by_team(
             sorted(fresh_records or [],key=lambda item:str(item.get("date") or ""),reverse=True),
             team_names,
