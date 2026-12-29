@@ -43,6 +43,8 @@ on:
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
       - scripts/fetch_google_player_histories.py
+      - scripts/fetch_northern_territory_top_end_histories.py
+      - scripts/audit_advancecricket_short_careers.py
       - scripts/fetch_espn_player_histories.py
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
