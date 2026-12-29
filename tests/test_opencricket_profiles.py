@@ -129,6 +129,7 @@ class OpenCricketProfileTests(unittest.TestCase):
                 "teams": {"India": india, "Sri Lanka": sri_lanka},
             },
             "opencricket_profile_batch": {
+                "version": 2,
                 "target_match_key": "India|Sri Lanka|2026-12-24",
                 "player_names": ["India Player 1", "Sri Lanka Player 1", "India Player 2",
                                  "Sri Lanka Player 2", "India Player 3"],
@@ -145,6 +146,29 @@ class OpenCricketProfileTests(unittest.TestCase):
         self.assertTrue(any("configured OpenCricket profile allowance" in error for error in errors))
         self.assertEqual(calls, [])
         self.assertEqual(data["opencricket_profile_status"], "fixture_quota_capped")
+
+    def test_legacy_batch_does_not_skip_players_marked_before_requests_completed(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "teams": [{"name": "A", "players": [{"name": "Player A"}]}],
+            "opencricket_profile_batch": {
+                "target_match_key": "A|B|2026-12-30",
+                "player_names": ["Player A", "Player B"],
+                "requested_players": 2,
+            },
+        }
+        calls = []
+        def retryable_429(path, key, params=None):
+            calls.append(path)
+            raise MODULE.urllib.error.HTTPError(
+                "https://opencricketapi.com/v1/search", 429, "Too Many Requests",
+                {"Retry-After": "6.1"}, None,
+            )
+        with patch.object(MODULE.time, "sleep"), patch.object(MODULE.time, "monotonic", return_value=10.0):
+            MODULE.collect(data, "secret-key", max_players=1, get=retryable_429)
+        self.assertEqual(calls, ["/search", "/search", "/search"])
+        self.assertEqual(data["opencricket_profile_batch"]["version"], 2)
+        self.assertEqual(data["opencricket_profile_batch"]["player_names"], [])
 
     def test_profile_collection_can_cover_every_player_in_both_published_squads(self):
         perth = [f"Perth Player {i}" for i in range(1, 13)]
