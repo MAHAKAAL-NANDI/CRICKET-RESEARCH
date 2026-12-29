@@ -182,6 +182,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
 
     def test_accepts_full_histories_for_every_published_squad_member(self):
         self.validate(self.sample())
+
+    def test_accepts_full_histories_when_fixture_format_is_mens_t20(self):
+        data = self.sample()
+        data["target_match"]["format"] = "Men's T20"
+        self.validate(data)
     def test_rejects_missing_history_audit_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0].pop("history_sources_checked")
