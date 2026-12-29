@@ -231,12 +231,28 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
 
 
 def fetch_live_published_squads(url, target, expected):
-    """Use the configured exact-fixture provider; never fall back to cached fixture names."""
-    if url.startswith("https://www.cricket.com.au/news/"):
-        return _fetch_cricket_australia_published_squads(url, target, expected)
-    if url.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
-        return _fetch_cricbuzz_published_squads(url, target, expected)
-    raise SystemExit("Squad refresh: unsupported live squad source; configure Cricket Australia or Cricbuzz.")
+    """Try configured and explicitly listed live sources for this exact fixture.
+
+    Cached squad names are never used as a fallback. Each candidate URL is
+    independently checked against the fixture identity before its roster is
+    accepted.
+    """
+    candidates = [url]
+    for candidate in [target.get("cricbuzz_squad_url"), *(target.get("squad_fallback_sources") or [])]:
+        candidate = str(candidate or "").strip()
+        if candidate and candidate not in candidates:
+            candidates.append(candidate)
+    failures = []
+    for candidate in candidates:
+        try:
+            if candidate.startswith("https://www.cricket.com.au/news/"):
+                return _fetch_cricket_australia_published_squads(candidate, target, expected)
+            if candidate.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
+                return _fetch_cricbuzz_published_squads(candidate, target, expected)
+            failures.append(f"{candidate}: unsupported live squad source")
+        except SystemExit as exc:
+            failures.append(f"{candidate}: {exc}")
+    raise SystemExit("Squad refresh: all live exact-fixture sources failed: " + " | ".join(failures))
 
 def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
@@ -258,7 +274,9 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         raise SystemExit("Fixture squad loader: per-team source URLs must agree with the single configured match-squads page.")
     # Never treat fixture.json's cached names as a live squad refresh. Fetch the
     # exact provider page now and use only its parsed roster as the player source.
-    live_squads, live_evidence = fetch_live_published_squads(source, target, expected)
+    target_for_squad = dict(target)
+    target_for_squad["squad_fallback_sources"] = fixture.get("squad_fallback_sources") or []
+    live_squads, live_evidence = fetch_live_published_squads(source, target_for_squad, expected)
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
