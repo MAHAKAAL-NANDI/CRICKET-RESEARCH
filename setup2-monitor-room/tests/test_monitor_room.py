@@ -100,6 +100,28 @@ class MonitorRoomTests(unittest.TestCase):
         self.assertTrue(report_path.exists())
         self.assertTrue(state_path.exists())
 
+    def test_same_fixture_final_handoff_updates_existing_preview_state(self):
+        token = mr.safe_key(self.key)
+        mr.INBOX.mkdir(parents=True, exist_ok=True)
+        report_path = mr.INBOX / (token + ".json")
+        report_path.write_text(__import__("json").dumps(self.data), encoding="utf-8")
+        _, first = mr.ingest_report(report_path)
+        old_digest = first["report_sha256"]
+        final = report()
+        final["official_playing_xi"] = {
+            "source": "https://www.icc-cricket.com/matches/123/scorecard",
+            "announced_at": "2025-12-30T09:05:00Z",
+            "observed_at": "2025-12-30T09:10:00Z",
+            "teams": {"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]},
+        }
+        report_path.write_text(__import__("json").dumps(final), encoding="utf-8")
+        _, updated = mr.ingest_report(report_path)
+        self.assertNotEqual(updated["report_sha256"], old_digest)
+        self.assertEqual(updated["official_xi"]["status"], "verified")
+        self.assertEqual(len(updated["active_players"]["Alpha"]), 15)
+        mr.trim_at_start(updated, datetime(2025,12,30,10,0,tzinfo=timezone.utc))
+        self.assertEqual(len(updated["active_players"]["Alpha"]), 11)
+
     def test_cleanup_is_match_scoped_and_removes_monitor_room_inbox_copy(self):
         token = mr.safe_key(self.key)
         for folder in (mr.STATE, mr.EVENTS, mr.CACHE, mr.OUTPUT):
