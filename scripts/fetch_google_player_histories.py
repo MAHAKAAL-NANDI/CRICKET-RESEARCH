@@ -32,20 +32,28 @@ PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 # each ID is only a candidate: live Cricbuzz scorecard JSON must independently
 # verify exact player ID, men's T20 format, completed result, date and scorecard rows.
 KNOWN_SCORECARD_MATCHES = {
-    "calvinharrison": [
-        "176470", "176481", "176485",  # England Lions v West Indies A T20s
-        "159210", "159357", "159038", "159133", "159199", "159243",  # T20 Blast 2026
-    ],
+    "calvinharrison": {
+        # Exact target date prevents these reviewed IDs being reused as a stale
+        # career snapshot for a later fixture.
+        "target_date": "2026-12-30",
+        "player_id": "18415",
+        "match_ids": [
+            "176470", "176481", "176485",  # England Lions v West Indies A T20s
+            "159210", "159357", "159038", "159133", "159199", "159243",  # T20 Blast 2026
+        ],
+    },
 }
 
 
-def merge_known_scorecard_candidates(player_name, discovered):
-    """Place verified fallback IDs first, then append unique live Google discoveries."""
+def merge_known_scorecard_candidates(player_name, discovered, target_date=None):
+    """Place current-fixture fallback IDs first, then append unique Google discoveries."""
     result = []
     seen = set()
-    for match_id in KNOWN_SCORECARD_MATCHES.get(norm(player_name), []):
+    known = KNOWN_SCORECARD_MATCHES.get(norm(player_name), {})
+    match_ids = known.get("match_ids", []) if target_date == known.get("target_date") else []
+    for match_id in match_ids:
         if match_id not in seen:
-            result.append({"match_id": match_id, "player_id": "18415"})
+            result.append({"match_id": match_id, "player_id": known["player_id"]})
             seen.add(match_id)
     for candidate in discovered or []:
         match_id = str(candidate.get("match_id") or "").strip()
@@ -505,7 +513,7 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     except Exception as exc:
         discovered = []
         print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
-    candidates = merge_known_scorecard_candidates(name, discovered)
+    candidates = merge_known_scorecard_candidates(name, discovered, target_date)
     print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
           f"{len(candidates) - len(discovered)} verified fallback IDs.")
     fresh = []
