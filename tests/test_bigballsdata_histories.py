@@ -75,6 +75,15 @@ class BigBallsDataHistoryTests(unittest.TestCase):
             {"league": "KFC Big Bash League 2026-27"}, "Big Bash League"
         ))
 
+    def test_rejects_unlabeled_match_even_when_series_query_was_used(self):
+        self.assertFalse(MODULE.belongs_to_series({}, "Big Bash League"))
+        self.assertFalse(MODULE.belongs_to_series(
+            {"league": "India Women in South Africa 2026/27"}, "Big Bash League"
+        ))
+
+    def test_unknown_target_competition_is_not_treated_as_a_series(self):
+        self.assertEqual(MODULE.competition_series("India Women in South Africa 2026/27"), "")
+
     def test_rejects_abandoned_no_result_and_dls_matches(self):
         for status in ("abandoned", "no result", "DLS revised target"):
             self.assertFalse(MODULE.is_finished({"status": status}))
