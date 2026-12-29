@@ -78,7 +78,7 @@ def poll_official_sources(state):
             date_forms = (date.strftime("%-d %B %Y"), date.strftime("%d %B %Y").lstrip("0"),
                           date.strftime("%B %-d, %Y"))
             date_pattern = re.compile(
-                rf"\\b{date.day}(?:st|nd|rd|th)?\\s+{date.strftime('%B')}[,]?\\s+{date.year}\\b", re.I
+                rf"\b{date.day}(?:st|nd|rd|th)?\s+{date.strftime('%B')}[,]?\s+{date.year}\b", re.I
             )
             date_ok = any(form.casefold() in text.casefold() for form in date_forms) or bool(date_pattern.search(text))
             fixture_page_ok = date_ok and all(visible_name_match(text, team) for team in teams)
