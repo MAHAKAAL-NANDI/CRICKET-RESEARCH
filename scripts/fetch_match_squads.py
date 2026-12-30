@@ -107,10 +107,26 @@ def _fetch_cricbuzz_published_squads(url, target, expected):
         raise SystemExit("Squad refresh: live page venue does not match the configured fixture.")
     parser = CricbuzzSquadParser()
     parser.feed(html)
+    # Cricbuzz currently renders both desktop and mobile responsive squad
+    # layouts in the same HTML response. Each layout contains the same two
+    # roster columns, so count distinct ordered rosters rather than raw
+    # containers. Keep exact names and order; never merge or guess players.
     columns = [column for column in parser.columns if column]
-    if len(columns) != 2:
-        raise SystemExit(f"Squad refresh: expected two team roster columns, found {len(columns)}.")
-    live = {expected[0]: columns[0], expected[1]: columns[1]}
+    unique_columns = []
+    seen_rosters = set()
+    for column in columns:
+        cleaned = [re.sub(r"\s+", " ", name).strip() for name in column]
+        signature = tuple(norm(name) for name in cleaned)
+        if signature and signature not in seen_rosters:
+            seen_rosters.add(signature)
+            unique_columns.append(cleaned)
+    if len(unique_columns) != 2:
+        raise SystemExit(
+            "Squad refresh: expected two distinct team roster columns after "
+            f"responsive-layout deduplication, found {len(unique_columns)} "
+            f"from {len(columns)} containers."
+        )
+    live = {expected[0]: unique_columns[0], expected[1]: unique_columns[1]}
     for team, names in live.items():
         cleaned = [re.sub(r"\s+", " ", name).strip() for name in names]
         if len(cleaned) < 11 or len({norm(name) for name in cleaned}) != len(cleaned):
