@@ -69,7 +69,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -328,7 +328,7 @@
                 "runs": 10,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
@@ -359,7 +359,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -884,7 +884,7 @@
                 "runs": 2,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 2.0
+                "economy": 2
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/batting",
@@ -1077,7 +1077,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1121,14 +1121,14 @@
                 "balls": 14,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 39,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/batting",
@@ -1185,7 +1185,7 @@
                 "balls": 20,
                 "fours": 0,
                 "sixes": 2,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1209,7 +1209,7 @@
                 "balls": 25,
                 "fours": 1,
                 "sixes": 4,
-                "strike_rate": 160.0
+                "strike_rate": 160
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1390,7 +1390,7 @@
                 "balls": 20,
                 "fours": 3,
                 "sixes": 2,
-                "strike_rate": 180.0
+                "strike_rate": 180
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1473,7 +1473,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 25.0
+                "strike_rate": 25
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1497,7 +1497,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 25.0
+                "strike_rate": 25
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1544,7 +1544,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1669,7 +1669,7 @@
                 "balls": 4,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 125.0
+                "strike_rate": 125
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -1729,14 +1729,14 @@
                 "balls": 39,
                 "fours": 6,
                 "sixes": 3,
-                "strike_rate": 182.0
+                "strike_rate": 182
               },
               "bowling": {
                 "wickets": 2,
                 "runs": 32,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
@@ -1899,7 +1899,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 1,
-                "economy": 4.0
+                "economy": 4
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -1977,7 +1977,7 @@
                 "runs": 16,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 4.0
+                "economy": 4
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
@@ -2065,7 +2065,7 @@
                 "runs": 22,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
@@ -2093,7 +2093,7 @@
                 "runs": 40,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
@@ -2124,7 +2124,7 @@
                 "maidens": 0,
                 "runs": 40,
                 "wickets": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2586,7 +2586,7 @@
                 "runs": 24,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
@@ -2613,7 +2613,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2633,7 +2633,7 @@
                 "runs": 24,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
@@ -2660,7 +2660,7 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2727,7 +2727,7 @@
                 "runs": 9,
                 "overs": "3",
                 "maidens": 1,
-                "economy": 3.0
+                "economy": 3
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
@@ -2754,7 +2754,7 @@
                 "maidens": 1,
                 "runs": 9,
                 "wickets": 1,
-                "economy": 3.0
+                "economy": 3
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2774,7 +2774,7 @@
                 "runs": 12,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 4.0
+                "economy": 4
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
@@ -2801,7 +2801,7 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 1,
-                "economy": 4.0
+                "economy": 4
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -2854,7 +2854,7 @@
                 "balls": 3,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "wickets": 1,
@@ -2888,7 +2888,7 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 1,
-                "economy": 4.0
+                "economy": 4
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3153,7 +3153,7 @@
                 "balls": 1,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 400.0,
+                "strike_rate": 400,
                 "not_out": true
               },
               "bowling": {
@@ -3211,7 +3211,7 @@
                 "runs": 11,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "source": "https://eyescores.com/match/cricket-20261018-dolphinswomen-vs-easternprovincewomen/scorecard",
               "sources": [
@@ -3235,7 +3235,7 @@
                 "runs": 27,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "source": "https://eyescores.com/match/cricket-20261004-dolphinswomen-vs-titanswomen/scorecard",
               "sources": [
@@ -3330,7 +3330,7 @@
                 "runs": 28,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/36718/seshnie-naidu/all-matches/batting",
@@ -3355,7 +3355,7 @@
                 "runs": 18,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "source": "https://eyescores.com/match/cricket-20260809-bangladeshwomenemergingplayers-vs-southafricaemergingplayerswomen/scorecard",
               "sources": [
@@ -3451,7 +3451,7 @@
                 "maidens": 0,
                 "runs": 9,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3474,7 +3474,7 @@
                 "maidens": 0,
                 "runs": 8,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3616,7 +3616,7 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 2,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -3639,7 +3639,7 @@
                 "maidens": 0,
                 "runs": 8,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4084,7 +4084,7 @@
                 "maidens": 0,
                 "runs": 7,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4134,7 +4134,7 @@
                 "maidens": 0,
                 "runs": 4,
                 "wickets": 0,
-                "economy": 4.0
+                "economy": 4
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4180,7 +4180,7 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4279,7 +4279,7 @@
                 "balls": 16,
                 "fours": 5,
                 "sixes": 0,
-                "strike_rate": 150.0
+                "strike_rate": 150
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4542,7 +4542,7 @@
                 "balls": 15,
                 "fours": 3,
                 "sixes": 2,
-                "strike_rate": 180.0
+                "strike_rate": 180
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4629,7 +4629,7 @@
                 "balls": 25,
                 "fours": 6,
                 "sixes": 2,
-                "strike_rate": 188.0
+                "strike_rate": 188
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4676,7 +4676,7 @@
                 "balls": 6,
                 "fours": 2,
                 "sixes": 0,
-                "strike_rate": 150.0
+                "strike_rate": 150
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4806,7 +4806,7 @@
                 "balls": 10,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 110.0
+                "strike_rate": 110
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4837,7 +4837,7 @@
                 "runs": 15,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 15.0
+                "economy": 15
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
@@ -4865,7 +4865,7 @@
                 "runs": 2,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 2.0
+                "economy": 2
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
@@ -4896,7 +4896,7 @@
                 "maidens": 0,
                 "runs": 2,
                 "wickets": 0,
-                "economy": 2.0
+                "economy": 2
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4913,14 +4913,14 @@
                 "balls": 25,
                 "fours": 6,
                 "sixes": 4,
-                "strike_rate": 220.0
+                "strike_rate": 220
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 7,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
@@ -4951,7 +4951,7 @@
                 "maidens": 0,
                 "runs": 7,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -4968,7 +4968,7 @@
                 "balls": 2,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 200.0
+                "strike_rate": 200
               },
               "bowling": {
                 "wickets": 0,
@@ -5138,7 +5138,7 @@
                 "balls": 8,
                 "fours": 2,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -5518,7 +5518,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 25.0
+                "strike_rate": 25
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -5901,7 +5901,7 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 40.0
+                "strike_rate": 40
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -5925,7 +5925,7 @@
                 "balls": 10,
                 "fours": 4,
                 "sixes": 1,
-                "strike_rate": 260.0
+                "strike_rate": 260
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -5993,7 +5993,7 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 1,
-                "strike_rate": 140.0
+                "strike_rate": 140
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6041,7 +6041,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6065,7 +6065,7 @@
                 "balls": 6,
                 "fours": 2,
                 "sixes": 0,
-                "strike_rate": 200.0
+                "strike_rate": 200
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6433,7 +6433,7 @@
                 "balls": 20,
                 "fours": 4,
                 "sixes": 1,
-                "strike_rate": 140.0
+                "strike_rate": 140
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6457,7 +6457,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 25.0
+                "strike_rate": 25
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6529,7 +6529,7 @@
                 "balls": 18,
                 "fours": 4,
                 "sixes": 0,
-                "strike_rate": 150.0
+                "strike_rate": 150
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6560,7 +6560,7 @@
                 "runs": 4,
                 "overs": "0.1",
                 "maidens": 0,
-                "economy": 40.0
+                "economy": 40
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/22286/anushka-sharma/all-matches/batting",
@@ -6581,7 +6581,7 @@
                 "balls": 13,
                 "fours": 2,
                 "sixes": 0,
-                "strike_rate": 123.0
+                "strike_rate": 123
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6629,7 +6629,7 @@
                 "balls": 25,
                 "fours": 8,
                 "sixes": 0,
-                "strike_rate": 156.0
+                "strike_rate": 156
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6653,7 +6653,7 @@
                 "balls": 8,
                 "fours": 3,
                 "sixes": 0,
-                "strike_rate": 175.0
+                "strike_rate": 175
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -6747,7 +6747,7 @@
                 "runs": 10,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/11098/deepti-sharma/all-matches/batting",
@@ -6768,7 +6768,7 @@
                 "balls": 3,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "wickets": 1,
@@ -7011,14 +7011,14 @@
                 "balls": 10,
                 "fours": 1,
                 "sixes": 1,
-                "strike_rate": 120.0
+                "strike_rate": 120
               },
               "bowling": {
                 "wickets": 1,
                 "runs": 44,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/41078/shree-charani/all-matches/batting",
@@ -7042,7 +7042,7 @@
                 "runs": 30,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/41078/shree-charani/all-matches/batting",
@@ -7186,7 +7186,7 @@
                 "runs": 20,
                 "overs": "4",
                 "maidens": 1,
-                "economy": 5.0
+                "economy": 5
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/41078/shree-charani/all-matches/batting",
@@ -7342,14 +7342,14 @@
                 "balls": 2,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 200.0
+                "strike_rate": 200
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 36,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
@@ -7380,7 +7380,7 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
@@ -7581,7 +7581,7 @@
                 "runs": 24,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/22226/amanjot-kaur/all-matches/batting",
@@ -7602,7 +7602,7 @@
                 "balls": 5,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
@@ -7630,14 +7630,14 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 0,
                 "runs": 11,
                 "overs": "1",
                 "maidens": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/22226/amanjot-kaur/all-matches/batting",
@@ -7658,7 +7658,7 @@
                 "balls": 6,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "wickets": 0,
@@ -7714,7 +7714,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
@@ -7742,14 +7742,14 @@
                 "balls": 3,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
                 "runs": 21,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/22226/amanjot-kaur/all-matches/batting",
@@ -7829,7 +7829,7 @@
                 "runs": 48,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/22226/amanjot-kaur/all-matches/batting",
@@ -7936,7 +7936,7 @@
                 "runs": 16,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/1448841/kranti-gaud/all-matches/batting",
@@ -8008,7 +8008,7 @@
                 "runs": 4,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 2.0
+                "economy": 2
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/1448841/kranti-gaud/all-matches/batting",
@@ -8032,7 +8032,7 @@
                 "runs": 8,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 4.0
+                "economy": 4
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/1448841/kranti-gaud/all-matches/batting",
@@ -8167,7 +8167,7 @@
                 "runs": 36,
                 "overs": "4",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/1448901/nandani-sharma/all-matches/batting",
@@ -8335,7 +8335,7 @@
                 "runs": 6,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 3.0
+                "economy": 3
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/1448901/nandani-sharma/all-matches/batting",
@@ -8383,7 +8383,7 @@
                 "runs": 10,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 5.0
+                "economy": 5
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/1448901/nandani-sharma/all-matches/batting",
@@ -8442,7 +8442,7 @@
                 "runs": 24,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/14491/renuka-singh-thakur/all-matches/batting",
@@ -8514,7 +8514,7 @@
                 "runs": 21,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/14491/renuka-singh-thakur/all-matches/batting",
@@ -8655,7 +8655,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
@@ -8718,7 +8718,7 @@
                 "balls": 2,
                 "fours": 1,
                 "sixes": 0,
-                "strike_rate": 200.0
+                "strike_rate": 200
               },
               "bowling": {
                 "wickets": 1,
@@ -8770,14 +8770,14 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 100.0
+                "strike_rate": 100
               },
               "bowling": {
                 "wickets": 1,
                 "runs": 30,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/13661/arundhati-reddy/all-matches/batting",
@@ -8874,7 +8874,7 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 80.0
+                "strike_rate": 80
               },
               "bowling": {
                 "wickets": 0,
@@ -8930,7 +8930,7 @@
                 "balls": 2,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "wickets": 0,
@@ -9111,7 +9111,7 @@
                 "balls": 1,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 0.0
+                "strike_rate": 0
               },
               "bowling": {
                 "wickets": 0,
@@ -9139,14 +9139,14 @@
                 "balls": 5,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 60.0
+                "strike_rate": 60
               },
               "bowling": {
                 "wickets": 2,
                 "runs": 18,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 6.0
+                "economy": 6
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
@@ -9194,7 +9194,7 @@
                 "runs": 27,
                 "overs": "3",
                 "maidens": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
@@ -9242,7 +9242,7 @@
                 "runs": 20,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 10.0
+                "economy": 10
               },
               "gender": "female",
               "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
@@ -10103,11 +10103,11 @@
       ],
       "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
       "competition_names": {
-        "4702": "England v New Zealand T20Is 2027 - Men",
         "2407": "KFC Big Bash League 2023-24 (BBL|13)",
         "2673": "KFC Big Bash League 2024-25 (BBL|14)",
         "3185": "Big Bash League 2025-26 (BBL|15)",
         "4691": "KFC Big Bash League 2026-27 (BBL|16)",
+        "4702": "England v New Zealand T20Is 2027 - Men",
         "4708": "Study NT Top End T20 Series 2026"
       },
       "competition_metadata": [
@@ -10214,9 +10214,9 @@
     "report_stage": "squad_preview",
     "first_sent_at": "2026-12-30T09:24:08.296128+00:00",
     "send_started_at": "2026-12-30T09:24:08.296128+00:00",
-    "sent_at": null,
-    "status": "send_pending",
-    "telegram_message_id": null,
+    "sent_at": "2026-12-30T09:24:13.932262+00:00",
+    "status": "telegram_confirmed",
+    "telegram_message_id": 88,
     "payload_sha256": "738dc3a3a0f69ac10ce9d256451c1c684c89d76e7d2fb476b7c50f67032729cc",
     "report_data_sha256": "d536e769189b4caef91daae1bdceebec49424ca6bcaacc9d2ab953546d1f9b2b",
     "workflow_run_id": "52720412086"
