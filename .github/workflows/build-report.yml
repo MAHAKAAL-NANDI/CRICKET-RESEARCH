@@ -411,6 +411,11 @@ jobs:
               # Only dismissal membership changes the player list. Ignore
               # polling timestamps/source metadata to avoid needless edits.
               "dismissed_players": (data.get("live_state") or {}).get("dismissed_players"),
+              # Include the renderer implementation so a corrected layout/section
+              # fix triggers an in-place Telegram edit even when source data is unchanged.
+              "renderer_sha256": hashlib.sha256(
+                  open("scripts/render_template_image.py", "rb").read()
+              ).hexdigest(),
           }
           revision_sha256 = hashlib.sha256(
               json.dumps(revision_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
