@@ -250,13 +250,14 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         try:
             page = search(url)
         except Exception as exc:
+            classified = classify_google_search_error(exc, "Google Cricbuzz scorecard discovery")
+            if classified:
+                raise RuntimeError(classified) from exc
             failures.append(f"{query}: {exc}")
             continue
-        lowered = str(page or "").casefold()
-        if any(term in lowered for term in ("unusual traffic", "recaptcha", "captcha", "consent.google.com")):
-            raise RuntimeError("Google Cricbuzz scorecard discovery returned a challenge page.")
+        body = validate_google_search_page(page, "Google Cricbuzz scorecard discovery")
         parser = GoogleCricbuzzPerformanceParser()
-        parser.feed(str(page or ""))
+        parser.feed(body)
         print(f"Google Cricbuzz search for {name!r}: {len(parser.matches)} performance links from query {query!r}.")
         for item in parser.matches:
             # Performance-page links carry a Cricbuzz player ID and can be
@@ -586,6 +587,51 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     return len(fresh)
 
 
+GOOGLE_CHALLENGE_TERMS = (
+    "unusual traffic", "recaptcha", "captcha", "consent.google.com",
+    "before you continue to google", "our systems have detected",
+    "automated queries", "sorry/index", "enable javascript to continue",
+    "consent required", "traffic from your computer network",
+)
+
+
+def classify_google_search_error(exc, provider="Google"):
+    """Return an explicit blocked/challenge reason, or None for a retryable error."""
+    code = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+    message = str(exc).casefold()
+    if code == 429 or "429" in message:
+        return f"search_blocked_429: {provider} rate limited discovery."
+    if code == 403 or "403" in message:
+        return f"search_blocked_403: {provider} refused discovery."
+    if "consent" in message or "before you continue" in message:
+        return f"search_challenge_consent: {provider} returned a consent/challenge page."
+    if any(term in message for term in ("unusual traffic", "recaptcha", "captcha", "google.com/sorry")):
+        return f"search_challenge: {provider} returned CAPTCHA or unusual-traffic markup."
+    return None
+
+
+def validate_google_search_page(page, provider="Google"):
+    """Reject empty, rate-limited and challenge/interstitial bodies as failures."""
+    status_code = getattr(page, "status_code", None)
+    if status_code == 429:
+        raise RuntimeError(f"search_blocked_429: {provider} rate limited this query.")
+    if status_code == 403:
+        raise RuntimeError(f"search_blocked_403: {provider} refused this query.")
+    body = getattr(page, "text", page)
+    if isinstance(body, bytes):
+        body = body.decode("utf-8", errors="replace")
+    body = str(body or "")
+    if not body.strip():
+        raise RuntimeError(f"search_empty_body: {provider} returned an empty HTML body.")
+    lowered = body.casefold()
+    if any(term in lowered for term in GOOGLE_CHALLENGE_TERMS):
+        status = "search_challenge_consent" if "consent" in lowered or "before you continue" in lowered else "search_challenge"
+        raise RuntimeError(f"{status}: {provider} returned CAPTCHA, consent, or unusual-traffic markup.")
+    if "www.google.com/sorry" in lowered or "google.com/sorry" in lowered:
+        raise RuntimeError(f"search_challenge: {provider} unusual-traffic interstitial detected.")
+    return body
+
+
 def google_profile_candidates(player_name, searcher=None):
     name = str(player_name).strip()
     # Repeat Google discovery with distinct query formulations. Keep searching
@@ -603,13 +649,14 @@ def google_profile_candidates(player_name, searcher=None):
         try:
             page = search(url)
         except Exception as exc:
+            classified = classify_google_search_error(exc, "Google player-profile discovery")
+            if classified:
+                raise RuntimeError(classified) from exc
             failures.append(f"{query}: {exc}")
             continue
-        lowered = str(page or "").casefold()
-        if any(term in lowered for term in ("unusual traffic", "recaptcha", "captcha", "consent.google.com")):
-            raise RuntimeError("Google player-profile discovery returned a challenge page.")
+        body = validate_google_search_page(page, "Google player-profile discovery")
         parser = GooglePlayerProfileParser()
-        parser.feed(str(page or ""))
+        parser.feed(body)
         for item in parser.profiles:
             unique[item["player_id"]] = item
     if not unique:
