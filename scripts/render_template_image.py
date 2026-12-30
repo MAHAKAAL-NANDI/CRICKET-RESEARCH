@@ -449,7 +449,7 @@ def players(team,x,y,h,headcolor):
         group.sort(key=lambda p:player_strength(p,category),reverse=True)
         if group:
             verified_groups.append((category,group))
-    unknown=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))=="Role unverified"]
+    unknown=[p for p in selected if normalize_player_role(p.get("role"),p.get("role_verified",False))=="Role unverified"]
     if verified_groups:
         ordered.extend((category,p) for category,group in verified_groups for p in group)
         if unknown:
