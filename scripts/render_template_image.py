@@ -410,7 +410,7 @@ def players(team,x,y,h,headcolor):
     for j in range(10):
         cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),"#0A0A0A",15,True,"#D4AF37")
     yy+=28
-    selected=select_report_players(team["players"], partial_squad_report)
+    selected=select_report_players(team["players"], partial_squad_report, live_state.get("dismissed_players", []))
     categories=("Batsman","All rounder","Bowler")
     def normalize_role(role, verified=True):
         if verified is False:
