@@ -96,9 +96,16 @@ W,H=REPORT_WIDTH,REPORT_HEIGHT
 # All existing layout coordinates scale proportionally to the larger canonical canvas.
 SCALE=2
 LAYOUT=W/1152
-im=Image.new("RGB",(W*SCALE,H*SCALE),"#4b5664"); d=ImageDraw.Draw(im)
+# Approved Claude alert palette: black striped backdrop, gold accents, cream text,
+# Scorchers orange and Thunder teal. Stripe colors are pre-composited with the
+# specified 80% black overlay for the final raster output.
+im=Image.new("RGB",(W*SCALE,H*SCALE),"#0A0A0A"); d=ImageDraw.Draw(im)
+stripe_colors=["#1c0808","#150d04","#131105","#040c07","#040814","#0f0813"]
+stripe_width=max(1,round(80*SCALE*LAYOUT))
+for sx in range(0,W*SCALE,stripe_width):
+    d.rectangle((sx,0,min(W*SCALE-1,sx+stripe_width-1),H*SCALE-1),fill=stripe_colors[(sx//stripe_width)%len(stripe_colors)])
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-NAVY="#17232f"; TEAL="#00b45a"; GREEN="#00b45a"; RED="#e84b4b"; WHITE="#263442"; TEXTWHITE="#ffffff"; INK="#f0f3f6"; EDGE="#536171"; PALE="#1e2b37"; LIGHT="#344250"
+NAVY="#0A0A0A"; TEAL="#0095A8"; GREEN="#2BD67B"; RED="#B83A2E"; WHITE="#080808"; TEXTWHITE="#F5F0E1"; INK="#F5F0E1"; EDGE="#B8860B"; PALE="#080808"; LIGHT="#181818"
 def font(n,b=False):
     try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
@@ -109,7 +116,7 @@ def fit(x,y,s,w,n=10,b=False,c=INK,anchor="mm",mn=6):
     while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w*SCALE*LAYOUT:n-=1
     txt(x,y,s,n,b,c,anchor)
 def panel(x,y,w,h):
-    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=10*SCALE*LAYOUT,fill=WHITE,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
+    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=16*SCALE*LAYOUT,fill=WHITE,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
 def bar(x,y,w,h,s,c=NAVY,n=13):
     d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=7*SCALE*LAYOUT,fill=c)
     d.rectangle((x*SCALE*LAYOUT,(y+h//2)*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,TEXTWHITE)
@@ -152,8 +159,8 @@ def hist(player):
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip — only the requested fixture identifiers; no report title/caption.
 panel(20,10,1112,82)
-d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#ffc857")
-d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#00b45a")
+d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#FFD23F")
+d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#B8860B")
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,NAVY)
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
@@ -162,7 +169,7 @@ LX, LW=34,520
 RX2=598
 SY=102
 def h2h():
-    x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
+    x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD","#B8860B",13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
     all_rows=[r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date'))]
@@ -179,7 +186,7 @@ def h2h():
             cell(xx,yy,half-30,19,f"{own} • {op}",PALE if i%2==0 else WHITE,8,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(rec.get("result"),team))
 def form():
-    x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
+    x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)","#B8860B",13)
     half=(w-10)//2; x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -201,7 +208,7 @@ def venue():
     # then a compact six-metric ground summary derived from those same scorecards.
     x,y,w,h=LX,SY+158,LW,198
     panel(x,y,w,h)
-    bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
+    bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE","#B8860B",11)
     venue_key=canonical_ground(MATCH.get("venue"))
     rows=sorted(
         [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key == canonical_ground(r.get("venue"))],
@@ -281,7 +288,7 @@ def venue():
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
     x,y,w,h=RX2,SY+158,LW,198
-    panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 SAME-GROUND MATCHES — EACH TEAM",NAVY,13)
+    panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 SAME-GROUND MATCHES — EACH TEAM","#B8860B",13)
     sample=DATA.get("same_ground_last_5") or {}
     by_team=sample.get("by_team") or {}
     teams=DATA.get("teams") or []
