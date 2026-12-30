@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 try:
     from validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
 except ModuleNotFoundError:
-    from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, fixture_gender
+    from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
