@@ -172,6 +172,9 @@ jobs:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
         run: python scripts/fetch_bigballsdata_histories.py
+      - name: Refresh player-history ledger after XI filtering and history updates
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        run: python scripts/update_player_history_ledger.py
       - name: Poll live Cricbuzz scorecard
         id: poll
         if: steps.match.outputs.skip != 'true'

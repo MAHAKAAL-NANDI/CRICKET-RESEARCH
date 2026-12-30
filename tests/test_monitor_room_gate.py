@@ -129,6 +129,10 @@ class MonitorRoomGateTests(unittest.TestCase):
         self.assertLess(gate, poll)
         self.assertLess(gate, cleanup)
         self.assertIn('echo "skip=true" >> "$GITHUB_OUTPUT"', workflow)
+        ledger = workflow.index("name: Refresh player-history ledger after XI filtering and history updates")
+        poll = workflow.index("name: Poll live Cricbuzz scorecard")
+        self.assertLess(ledger, poll)
+        self.assertIn("python scripts/update_player_history_ledger.py", workflow)
 
     def test_monitor_scheduler_supports_five_minute_schedule_and_manual_recovery(self):
         workflow = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
