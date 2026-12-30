@@ -81,6 +81,17 @@ class PrepareXiReportDispatchTests(unittest.TestCase):
         self.assertTrue(dispatch)
         self.assertEqual(updated["xi_report_dispatch"]["status"], "initial_final_xi_send_requested")
 
+    def test_report_builder_reuses_legacy_squad_preview_receipt(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        self.assertIn('legacy_preview_receipt = data.get("squad_preview_delivery") or {}', workflow)
+        self.assertIn('previous_receipt = legacy_preview_receipt', workflow)
+        self.assertNotIn("Final delivery remains XI-gated", workflow)
+
+    def test_manual_preview_workflow_describes_immediate_published_squad_delivery(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
+        self.assertIn("may be sent immediately without waiting for official XIs", workflow)
+        self.assertNotIn("preview stays internal until both official XIs", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
