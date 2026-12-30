@@ -160,10 +160,10 @@ def panel(x,y,w,h):
 def bar(x,y,w,h,s,c=NAVY,n=13):
     fit(x+w/2,y+h/2,s,w-10,n,True,"#FFD23F")
     d.rectangle((x*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h+1.5)*SCALE*LAYOUT),fill=EDGE)
-def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center"):
+def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center",mn=5):
     d.rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=bg,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
     anchor="mm" if align=="center" else "lm"; xx=x+w/2 if align=="center" else x+3
-    fit(xx,y+h/2,s,w-5,n,b,c,anchor,5)
+    fit(xx,y+h/2,s,w-5,n,b,c,anchor,mn)
 def pill(x,y,w,h,s):
     col="#1B7F4B" if s=="W" else "#B83A2E" if s=="L" else "#4B5563"
     d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=5*SCALE*LAYOUT,fill=col); fit(x+w/2,y+h/2,s,w-4,9,True,"#FFFFFF")
@@ -231,7 +231,7 @@ def h2h():
         rec=rows[i] if i<len(rows) else {}
         for team,xx in ((A["name"],x1),(B["name"],x2)):
             own,opp,op=side(rec,team); yy=y+51+i*19
-            cell(xx,yy,half-30,19,own,PALE if i%2==0 else WHITE,12,False,INK,"left")
+            cell(xx,yy,half-30,19,own,PALE if i%2==0 else WHITE,12,False,INK,"left",9)
             pill(xx+half-29,yy+2,24,15,win(rec.get("result"),team))
 def form():
     x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)","#B8860B",13)
@@ -249,7 +249,7 @@ def form():
         )[:5]
         for i in range(5):
             r=rows[i] if i<len(rows) else {}; yy=y+51+i*19
-            cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,12,False,INK,"left")
+            cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,12,False,INK,"left",9)
             pill(xx+half-29,yy+2,24,15,win(r.get("result"),team))
 def venue():
     # Show all ten actual fixtures (date, teams, full innings scores and result),
@@ -297,14 +297,14 @@ def venue():
             idx=col*5+i
             yy=y+48+i*30
             if idx>=len(parsed):
-                cell(xx,yy,half,30,"NOT VERIFIED",bg,12,True,"#F59E0B","left")
+                cell(xx,yy,half,30,"NOT VERIFIED",bg,12,True,"#F59E0B","left",9)
                 continue
             p=parsed[idx]
             bg=PALE if i%2==0 else WHITE
             line1=f'{p["date"]} • {p["teams"][0]} vs {p["teams"][1]}'
             line2=f'{p["score"][0]} vs {p["score"][1]} • {p["result"]}'
-            cell(xx,yy,half,15,line1,bg,12,False,"#D4AF37","left")
-            cell(xx,yy+15,half,15,line2,bg,12,True,INK,"left")
+            cell(xx,yy,half,15,line1,bg,12,False,"#D4AF37","left",9)
+            cell(xx,yy+15,half,15,line2,bg,12,True,INK,"left",9)
     # Exclude abandoned/partial second innings from completed-innings metrics.
     # First-innings average retains every valid first innings in the ten-match sample.
     completed=[p for p in parsed if not any(tag in p["result"].casefold()
@@ -357,8 +357,8 @@ def ground():
         for i,record in enumerate(rows[:5]):
             yy=y+50+i*28
             bg=PALE if i%2==0 else WHITE
-            cell(xx,yy,half,14,f"{record.get('date','')} • vs {record.get('opponent','')}",bg,11,True,INK,"left")
-            cell(xx,yy+14,half,13,f"{record.get('score','')} • {record.get('result','')}",bg,11,False,INK,"left")
+            cell(xx,yy,half,14,f"{record.get('date','')} • vs {record.get('opponent','')}",bg,11,True,INK,"left",9)
+            cell(xx,yy+14,half,13,f"{record.get('score','')} • {record.get('result','')}",bg,11,False,INK,"left",9)
 # Player table panels at right side
 RX,RW=20,1112
 from report_player_selection import select_report_players
