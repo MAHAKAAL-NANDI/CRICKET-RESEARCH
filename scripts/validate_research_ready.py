@@ -101,8 +101,8 @@ def derive_ground_stats(venue_records):
         completed_count += 1
         second_scores.append(totals[1])
         completed_scores.extend(totals)
-        winner = result.split(" won by ", 1)[0].strip().casefold()
-        winner_idx = next((i for i, team in enumerate(team_parts) if team.strip().casefold() == winner), None)
+        winner = norm_team(result.split(" won by ", 1)[0].strip())
+        winner_idx = next((i for i, team in enumerate(team_parts) if norm_team(team) == winner), None)
         result_lower = result.casefold()
         # A successful chase is a wicket-based win by the second innings team;
         # a successful defence is a run-based win by the first innings team.
