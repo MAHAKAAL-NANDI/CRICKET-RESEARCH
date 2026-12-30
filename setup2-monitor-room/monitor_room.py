@@ -8,8 +8,11 @@ import hashlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ROOT = Path(__file__).resolve().parent
+from scripts.validate_research_ready import validate_player_history_coverage, validate_player_display_fields
 INBOX = ROOT / "inbox"
 STATE = ROOT / "state"
 EVENTS = ROOT / "events"
@@ -118,6 +121,35 @@ def validate_report(report):
         names = [str(row.get("name") or "").strip().casefold() for row in records if isinstance(row, dict)]
         if len(names) != len(records) or len(names) != len(set(names)) or set(names) != expected_players[team]:
             raise ValueError(f"{section_name} player records do not exactly match the required player list.")
+        # Names alone are not a completed player panel. Validate retained history,
+        # explicit no-appearance audits, timestamps, source checks and display cells.
+        for row in records:
+            name = str(row.get("name") or "").strip()
+            status = str(row.get("history_status") or "")
+            if status not in {"complete_last_10", "complete_career_under_10", "no_prior_appearances_confirmed"}:
+                raise ValueError(f"{section_name} has incomplete history status for {name}.")
+            checked_at = row.get("history_checked_at")
+            try:
+                checked = parse_time(checked_at)
+            except (TypeError, ValueError):
+                raise ValueError(f"{section_name} has no valid history check timestamp for {name}.")
+            sources = row.get("history_sources_checked")
+            if not isinstance(sources, list) or not sources or not all(str(source).startswith("https://") for source in sources):
+                raise ValueError(f"{section_name} has no valid HTTPS history source audit for {name}.")
+            recent = row.get("recent_matches")
+            if not isinstance(recent, list) or len(recent) > 10:
+                raise ValueError(f"{section_name} has invalid recent-match history for {name}.")
+            if row.get("history_required_records", 10) != 10:
+                raise ValueError(f"{section_name} changed the ten-match history target for {name}.")
+            if row.get("history_verified_records", len(recent)) != len(recent):
+                raise ValueError(f"{section_name} history record count does not reconcile for {name}.")
+            coverage_ok, coverage_reason = validate_player_history_coverage(row)
+            if not coverage_ok:
+                raise ValueError(f"{section_name} history coverage is incomplete for {name}: {coverage_reason}")
+            for history_record in recent:
+                display_ok, display_reason = validate_player_display_fields(history_record, name)
+                if not display_ok:
+                    raise ValueError(f"{section_name} has a blank history display cell for {name}: {display_reason}")
     return key
 
 
