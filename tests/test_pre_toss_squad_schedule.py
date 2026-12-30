@@ -5,24 +5,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PreTossSquadScheduleTests(unittest.TestCase):
-    def test_official_xi_watcher_schedules_pre_toss_preview(self):
+    def test_official_xi_watcher_only_verifies_xi_on_each_five_minute_cycle(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 * * * *"', workflow)
         self.assertIn("poll_official_xi.py --timeout-seconds 0", workflow)
         self.assertNotIn("--interval-seconds", workflow)
         self.assertNotIn("--timeout-seconds 240", workflow)
         self.assertIn('minimum 5-minute interval', workflow)
-        self.assertIn('out.write("pre_match="', workflow)
-        self.assertIn('pre_match=watch_start <= now < kickoff', workflow)
         self.assertIn("active=watch_start <= now", workflow)
-        self.assertIn("steps.window.outputs.pre_match == 'true'", workflow)
-        self.assertIn("steps.verify.outputs.confirmed != 'true'", workflow)
-        preview = workflow.split("      - name: Dispatch complete squad preview for this fixture", 1)[1].split(
-            "      - name: Dispatch final XI report build for this fixture", 1
-        )[0]
-        self.assertIn("gh workflow run research-only.yml", preview)
-        self.assertIn("Telegram delivery is governed by GOOGLE IT report completeness, not XI status", preview)
-        self.assertNotIn("gh workflow run build-report.yml", preview)
+        self.assertNotIn("pre_match=", workflow)
+        self.assertNotIn("gh workflow run research-only.yml", workflow)
+        self.assertNotIn("Dispatch complete squad preview", workflow)
+        self.assertIn("steps.verify.outputs.confirmed == 'true'", workflow)
 
     def test_final_xi_delivery_requires_verified_xi(self):
         workflow = (ROOT / ".github" / "workflows" / "official-xi-watcher.yml").read_text(encoding="utf-8")
