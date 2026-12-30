@@ -59,6 +59,24 @@ class LiveMatchDisplayTests(unittest.TestCase):
         result = extract_live_display(self.scorecard, self.research, "Cricbuzz public", live)
         self.assertEqual(result["next_expected_bowler"], "")
 
+    def test_complete_batting_order_identifies_next_unstarted_batter(self):
+        rows = {}
+        for index, name in enumerate(self.names_a, start=1):
+            rows[str(index)] = {
+                "batName": name,
+                "runs": 0 if index >= 3 else index,
+                "balls": 0 if index >= 3 else index,
+                "outDesc": "",
+            }
+        self.scorecard["scoreCard"][0]["batTeamDetails"]["batsmenData"] = rows
+        live = {"miniscore": {
+            "batsmanStriker": {"name": self.names_a[0]},
+            "batsmanNonStriker": {"name": self.names_a[1]},
+            "bowlerStriker": {"name": self.names_b[0]},
+        }}
+        result = extract_live_display(self.scorecard, self.research, "Cricbuzz public", live)
+        self.assertEqual(result["next_expected_batter"], self.names_a[2])
+
     def test_does_not_guess_next_batter_or_bowler(self):
         self.scorecard["scoreCard"][0]["batTeamDetails"]["batsmenData"].pop("3")
         live = {"miniscore": {
