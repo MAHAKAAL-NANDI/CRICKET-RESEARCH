@@ -56,13 +56,13 @@ def fixture():
 
 
 class RendererPathTests(unittest.TestCase):
-    def render(self):
+    def render(self, data=None):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
         shutil.copytree(ROOT / "scripts", tmp / "scripts")
         (tmp / "data").mkdir()
         (tmp / "output").mkdir()
-        data = fixture()
+        data = data or fixture()
         (tmp / "data" / "research.json").write_text(json.dumps(data), encoding="utf-8")
         path = tmp / "scripts" / "render_template_image.py"
         namespace = {"__file__": str(path), "__name__": "renderer_under_test"}
@@ -142,6 +142,39 @@ class RendererPathTests(unittest.TestCase):
         self.assertIn("H. CHASE", output)
         self.assertIn("L. DEFENCE", output)
         self.assertIn("100", output)
+
+    def test_dismissed_player_remains_in_confirmed_xi_history_table(self):
+        data = fixture()
+        data["target_match"]["time"] = "12:00 PM IST"
+        data["target_match"]["cricbuzz_match_id"] = "fixture-123"
+        xi = {
+            "status": "confirmed",
+            "target_match_key": f"A|B|{TARGET}",
+            "teams": {
+                name: [f"{name} Player {i}" for i in range(11)]
+                for name in "AB"
+            },
+        }
+        data["official_playing_xi"] = xi
+        data["live_state"] = {
+            "match_id": "fixture-123",
+            "dismissed_players": ["A Player 0"],
+            "live_display": {},
+        }
+        namespace = self.render(data)
+        self.assertIn("A Player 0", [p["name"] for p in namespace["A"]["players"]])
+        texts = []
+        real = ImageDraw.ImageDraw.text
+
+        def record_text(draw, xy, text, *args, **kwargs):
+            texts.append(str(text))
+            return real(draw, xy, text, *args, **kwargs)
+
+        with patch.object(ImageDraw.ImageDraw, "text", record_text):
+            namespace["players"](namespace["A"], namespace["RX"], namespace["SY"] + 368, 700, "#17365D")
+        rendered = "\\n".join(texts)
+        self.assertIn("A Player 0", rendered)
+        self.assertIn("OFFICIAL PLAYING XI", rendered)
 
     def test_pre_xi_squad_table_shows_full_bat_ball_history_columns(self):
         namespace = self.render()
