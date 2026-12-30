@@ -26,6 +26,16 @@ class AlertSafetyWorkflowTests(unittest.TestCase):
         self.assertLess(push, restore)
         self.assertLess(restore, ready)
 
+    def test_confirmed_receipt_autostashes_and_restages_before_final_persistence(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        receipt = workflow.split("- name: Record confirmed Telegram report delivery", 1)[1].split(
+            "- name: Persist refreshed research data", 1
+        )[0]
+        self.assertIn("git -c rebase.autoStash=true rebase", receipt)
+        push = receipt.index('git push origin "HEAD:refs/heads/$PERSIST_BRANCH"')
+        restore = receipt.index("python3 scripts/match_slot.py stage")
+        self.assertLess(push, restore)
+
     def test_report_stage_summary_receives_preview_readiness(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         stage = workflow.split("- name: Publish explicit report stage", 1)[1].split(
