@@ -41,7 +41,10 @@ class SquadPreviewValidationTests(unittest.TestCase):
                     "opponent": f"Opponent {record_index}",
                     "format": "T20",
                     "gender": "male",
-                    "source": source,
+                    "source": source, "source_url": source,
+                    "source_name": "Example scorecard source",
+                    "match_date": f"2026-11-{record_index:02d}",
+                    "fetched_at": "2026-11-30T10:00:00Z",
                     "batting": {"runs": 12, "balls": 10},
                     "bowling": {"overs": "2", "wickets": 1},
                 } for record_index in range(1, 11)],
@@ -139,6 +142,15 @@ class SquadPreviewValidationTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
+
+    def test_rejects_player_history_missing_row_level_provenance(self):
+        for missing_field in ("source_name", "match_date", "fetched_at", "source_url"):
+            with self.subTest(missing_field=missing_field):
+                data = self.sample()
+                record = data["teams"][0]["players"][0]["recent_matches"][0]
+                record.pop(missing_field, None)
+                with self.assertRaises(SystemExit):
+                    self.validate(data)
 
     def test_rejects_non_t20_player_history_for_t20_fixture(self):
         data = self.sample()
