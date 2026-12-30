@@ -76,7 +76,7 @@ class CricbuzzSquadParser(HTMLParser):
 
 def _fetch_cricbuzz_published_squads(url, target, expected):
     """Fetch and validate live Cricbuzz squad evidence for the exact fixture."""
-    if not url.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
+    if not url.startswith(("https://www.cricbuzz.com/cricket-match-squads/", "https://m.cricbuzz.com/cricket-match-squads/")):
         raise SystemExit("Squad refresh: unsupported Cricbuzz squads URL.")
     match_id = str(target.get("cricbuzz_match_id") or "").strip()
     if not match_id or not re.search(r"/cricket-match-squads/" + re.escape(match_id) + r"(?:/|$)", url):
@@ -248,7 +248,7 @@ def fetch_live_published_squads(url, target, expected):
         try:
             if candidate.startswith("https://www.cricket.com.au/news/"):
                 return _fetch_cricket_australia_published_squads(candidate, target, expected)
-            if candidate.startswith("https://www.cricbuzz.com/cricket-match-squads/"):
+            if candidate.startswith(("https://www.cricbuzz.com/cricket-match-squads/", "https://m.cricbuzz.com/cricket-match-squads/")):
                 return _fetch_cricbuzz_published_squads(candidate, target, expected)
             failures.append(f"{candidate}: unsupported live squad source")
         except SystemExit as exc:
