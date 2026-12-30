@@ -415,7 +415,7 @@ def main():
     live_state = research.setdefault("live_state", {})
     # Only Cricbuzz's explicit scorecard flags can populate current players.
     # Never infer a striker, incoming batter, or bowler from the XI or role order.
-    display = extract_live_display(scorecard, research, score_source) if "scorecard" in locals() else {}
+    display = extract_live_display(scorecard, research, score_source) if "scorecard" in locals() and score_source.startswith("Cricbuzz public") else {}
     comparable_keys = (
         "status", "batting_team", "bowling_team", "current_batters",
         "next_expected_batter", "current_bowler", "next_expected_bowler", "source",
