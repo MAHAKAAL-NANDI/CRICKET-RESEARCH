@@ -1,12 +1,26 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 from scripts.poll_cricbuzz_dismissals import (
     bind_live_snapshot, cricket_australia_scorecard_teams, extract_status,
-    is_live_status, scorecard_teams,
+    is_live_status, scorecard_teams, write_skipped_outputs,
 )
 
 
 class CricbuzzAdapterTests(unittest.TestCase):
+    def test_xi_pending_outputs_are_valid_github_step_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output_path = Path(directory) / "github_output"
+            write_skipped_outputs(str(output_path))
+            content = output_path.read_text(encoding="utf-8")
+        self.assertEqual(content.splitlines(), [
+            "newly_out=[]",
+            "snapshot_changed=false",
+        ])
+        self.assertEqual(json.loads(content.splitlines()[0].split("=", 1)[1]), [])
+
     def test_live_snapshot_is_bound_to_exact_match_id(self):
         research = {"live_state": {"dismissed_players": ["Batter A"]}}
         state = bind_live_snapshot(research, "123456")
