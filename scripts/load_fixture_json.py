@@ -69,7 +69,18 @@ def main():
             "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
             "icc_match_url":str(target.get("icc_match_url") or ""),
             "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
+        # Import a fixture XI only if the payload itself passes the strict
+        # official-XI validator. A pending placeholder must never erase an
+        # already verified XI persisted in research.json on a staging rerun.
+        saved_research_xi=data.get("official_playing_xi")
         data["official_playing_xi"]=fixture_xi
+        try:
+            from xi_validation import validate_official_xi
+            fixture_xi_confirmed=validate_official_xi(data)[0]
+        except Exception:
+            fixture_xi_confirmed=False
+        if not fixture_xi_confirmed:
+            data["official_playing_xi"]=saved_research_xi
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
     try:
         from xi_validation import validate_official_xi
