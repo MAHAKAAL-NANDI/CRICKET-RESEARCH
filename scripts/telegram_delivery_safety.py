@@ -45,3 +45,25 @@ def make_pending_receipt(
         "report_data_sha256": report_data_sha256,
         "workflow_run_id": workflow_run_id,
     }
+
+
+def is_unchanged_edit_response(status_code: int, response_body: str, edit_existing: bool) -> bool:
+    """Return true only for Telegram's exact unchanged-media response on an edit.
+
+    A no-op edit is safe to treat as confirmed because the existing Telegram
+    message is already present and has the same content. Never suppress this
+    response for a first-time sendPhoto request.
+    """
+    if status_code != 400 or not edit_existing:
+        return False
+    import json
+
+    try:
+        payload = json.loads(response_body)
+    except (TypeError, ValueError):
+        return False
+    description = str(payload.get("description") or "").casefold()
+    return (
+        payload.get("error_code") == 400
+        and "message is not modified" in description
+    )
