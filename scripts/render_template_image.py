@@ -346,10 +346,19 @@ def ground():
     for team in teams[:2]:
         name = str(team.get("name") or "")
         rows = by_team.get(name) or []
-        if coverage.get(name) != 5 or len(rows) != 5:
+        index = sample.get("coverage_index") or {}
+        audited_appearances = (index.get("team_appearances_before_fixture") or {}).get(name)
+        exhaustive_shortfall = (
+            index.get("complete") is True
+            and isinstance(audited_appearances, int) and not isinstance(audited_appearances, bool)
+            and 1 <= audited_appearances < 5
+            and coverage.get(name) == audited_appearances
+        )
+        required_count = coverage.get(name) if exhaustive_shortfall else 5
+        if required_count not in (1, 2, 3, 4, 5) or len(rows) != required_count:
             raise SystemExit(
                 f"Report rendering blocked: {name} same-ground panel has "
-                f"{len(rows)}/5 verified records; five are required."
+                f"{len(rows)}/{required_count or 5} verified records; exhaustive index coverage is required."
             )
     half=(w-10)//2
     for idx,team in enumerate(teams[:2]):

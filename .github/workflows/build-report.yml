@@ -268,6 +268,8 @@ jobs:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           FULL_PUBLISHED_SQUAD_HISTORY: "true"
         run: python scripts/run_section_collectors.py
+      - name: Reapply cross-verified JB Marks women's T20 venue history after collectors
+        run: python scripts/apply_jb_marks_womens_venue_evidence.py
       - name: Final Cricbuzz recovery pass for every incomplete published-squad history
         if: steps.refresh.outputs.refresh == 'true'
         continue-on-error: true

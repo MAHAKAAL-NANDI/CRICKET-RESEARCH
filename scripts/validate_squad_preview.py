@@ -215,10 +215,19 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     for team in expected:
         same_matches = same_by_team.get(team) or []
         expected_count = coverage_by_team.get(team)
+        index = same.get("coverage_index") or {}
+        audited_appearances = (index.get("team_appearances_before_fixture") or {}).get(team)
+        exhaustive_shortfall = (
+            index.get("complete") is True
+            and isinstance(audited_appearances, int) and not isinstance(audited_appearances, bool)
+            and 1 <= audited_appearances < 5
+            and expected_count == audited_appearances
+        )
+        required_count = expected_count if exhaustive_shortfall else 5
         if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
-                or expected_count != 5 or len(same_matches) != 5):
+                or expected_count != required_count or len(same_matches) != required_count):
             raise SystemExit(f"Squad preview blocked: {team} same-ground coverage count does not reconcile with the audited venue index.")
-        require_records(same_matches, expected_count, f"{team} same-ground matches", ("date", "teams", "score", "result", "venue", "source", "format", "opponent"))
+        require_records(same_matches, required_count, f"{team} same-ground matches", ("date", "teams", "score", "result", "venue", "source", "format", "opponent"))
         same_keys = [venue_key(row) for row in same_matches]
         if any(key is None for key in same_keys) or len(set(same_keys)) != expected_count or any(str(r["date"]) >= target_date for r in same_matches):
             raise SystemExit(f"Squad preview blocked: {team} needs {expected_count} unique pre-match same-ground scorecards.")

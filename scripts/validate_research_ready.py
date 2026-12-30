@@ -472,10 +472,19 @@ def main():
         records=same_by_team.get(name) or []
         coverage_count=(same.get("coverage_by_team") or {}).get(name)
         coverage_source=same.get("coverage_source_url")
+        index = same.get("coverage_index") or {}
+        audited_appearances = (index.get("team_appearances_before_fixture") or {}).get(name)
+        exhaustive_shortfall = (
+            index.get("complete") is True
+            and isinstance(audited_appearances, int) and not isinstance(audited_appearances, bool)
+            and 1 <= audited_appearances < 5
+            and coverage_count == audited_appearances
+        )
+        required_count = coverage_count if exhaustive_shortfall else 5
         if (same.get("verified") is not True or same.get("coverage_complete") is not True
                 or not secure_source({"source": coverage_source})
                 or not isinstance(coverage_count, int) or isinstance(coverage_count, bool)
-                or coverage_count != 5 or len(records) != 5):
+                or coverage_count != required_count or len(records) != required_count):
             raise SystemExit(f"Report blocked: {name} same-ground history coverage is not independently complete ({len(records)}/{coverage_count or 5}).")
         keys=set()
         for record in records[:5]:
