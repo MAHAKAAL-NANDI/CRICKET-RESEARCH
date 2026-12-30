@@ -23,7 +23,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
 
     def test_verified_profiles_include_unresolved_fixture_players(self):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
-        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["mattgilkes"], ("14495", "matthew-gilkes"))
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["matthewgilkes"], ("14495", "matthew-gilkes"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["elizmarimarx"], ("52467", "eliz-mari-marx"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["kaylareyneke"], ("36727", "kayla-reyneke-c"))
 

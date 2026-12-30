@@ -172,6 +172,11 @@ jobs:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
           BIGBALLSDATA_MAX_MATCHES: "120"
         run: python scripts/fetch_bigballsdata_histories.py
+      - name: Supplement official-XI player histories from ESPNcricinfo
+        if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/fetch_espn_player_histories.py
       - name: Refresh player-history ledger after XI filtering and history updates
         if: steps.match.outputs.skip != 'true' && steps.xi.outputs.confirmed == 'true'
         run: python scripts/update_player_history_ledger.py
