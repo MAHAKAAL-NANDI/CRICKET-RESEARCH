@@ -57,8 +57,7 @@ class HandoffPublisherTests(unittest.TestCase):
         target = {"team_1":"Alpha", "team_2":"Beta", "date":"2025-12-30",
                   "time":"10:00 IST", "venue":"Ground", "sources":[]}
         research_teams = [
-            {"name": team, "players":[{"name": name, "history_status":"verified",
-                "recent_matches":[{"match_id":f"{team}-{i}", "source":"https://example.com"}]}
+            {"name": team, "players":[player_history(name)
                 for i, name in enumerate(squads[team])]}
             for team in teams
         ]
