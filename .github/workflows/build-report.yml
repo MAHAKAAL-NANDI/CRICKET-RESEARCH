@@ -500,6 +500,9 @@ jobs:
       - name: Build A3 landscape Excel report
         if: steps.report_gate.outputs.ready == 'true'
         run: python scripts/build_report.py
+      - name: Install reference design fonts
+        if: steps.report_gate.outputs.ready == 'true'
+        run: sudo apt-get update && sudo apt-get install -y fonts-inter fonts-space-grotesk-ttf && fc-cache -f
       - name: Render exact reference-layout PNG
         if: steps.report_gate.outputs.ready == 'true'
         run: python scripts/render_template_image.py
