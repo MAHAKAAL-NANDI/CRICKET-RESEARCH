@@ -661,7 +661,7 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
     same["verified"] = bool(audit_ok)
     same.setdefault(
         "source",
-        "Verified men's T20-family ground index and retrieved scorecards; each team's audited appearances retained.",
+        "Verified fixture-gender T20-family ground index and retrieved scorecards; each team's audited appearances retained.",
     )
     return same
 
