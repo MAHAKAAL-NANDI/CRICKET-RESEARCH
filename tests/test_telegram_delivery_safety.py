@@ -8,12 +8,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from telegram_delivery_safety import (
     has_valid_message_id,
     is_unchanged_edit_response,
+    is_unchanged_edit_response,
     make_pending_receipt,
     unresolved_send_for_fixture,
 )
 
 
 class TelegramDeliverySafetyTests(unittest.TestCase):
+    def test_unchanged_telegram_edit_is_idempotent_only_for_existing_message(self):
+        body = '{\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: message is not modified\"}'
+        self.assertTrue(is_unchanged_edit_response(400, body, True))
+        self.assertFalse(is_unchanged_edit_response(400, body, False))
+        self.assertFalse(is_unchanged_edit_response(401, body, True))
+        self.assertFalse(is_unchanged_edit_response(400, '{\"description\":\"other error\"}', True)
+
     def test_unchanged_telegram_edit_is_successful_noop(self):
         body = '{"ok":false,"error_code":400,"description":"Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message"}'
         self.assertTrue(is_unchanged_edit_response(400, body, True))
