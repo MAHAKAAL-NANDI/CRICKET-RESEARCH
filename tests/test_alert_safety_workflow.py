@@ -26,6 +26,16 @@ class AlertSafetyWorkflowTests(unittest.TestCase):
         self.assertLess(push, restore)
         self.assertLess(restore, ready)
 
+    def test_unchanged_telegram_edit_is_idempotent_and_does_not_rewrite_receipt(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        send = workflow[workflow.index("name: Send exact-format report image to Telegram"):
+                        workflow.index("name: Record confirmed Telegram report delivery")]
+        self.assertIn("is_idempotent_edit_error(exc.code, detail, edit_existing)", send)
+        self.assertIn('message_not_modified=" + ("true" if message_not_modified else "false")', send)
+        record = workflow[workflow.index("name: Record confirmed Telegram report delivery"):
+                          workflow.index("name: Persist refreshed research data")]
+        self.assertIn("steps.telegram.outputs.message_not_modified != 'true'", record)
+
     def test_confirmed_receipt_autostashes_and_restages_before_final_persistence(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         receipt = workflow.split("- name: Record confirmed Telegram report delivery", 1)[1].split(
