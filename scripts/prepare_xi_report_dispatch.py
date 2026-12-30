@@ -61,20 +61,20 @@ def _receipt_is_valid_for_fixture(receipt, key, kickoff):
         return False
     if sent_at.tzinfo is None or sent_at.utcoffset() is None:
         return False
-    return sent_at.astimezone(kickoff.tzinfo) < kickoff
+    return True
 
 
-def has_existing_report_receipt(data, key, kickoff):
+def has_existing_report_receipt(data, key):
     return any(
-        _receipt_is_valid_for_fixture(receipt, key, kickoff)
+        _receipt_is_valid_for_fixture(receipt, key)
         for receipt in _receipt_candidates(data)
     )
 
 
-def has_final_xi_receipt(data, key, kickoff):
+def has_final_xi_receipt(data, key):
     return any(
         receipt.get("report_stage") == "final_xi"
-        and _receipt_is_valid_for_fixture(receipt, key, kickoff)
+        and _receipt_is_valid_for_fixture(receipt, key)
         for receipt in _receipt_candidates(data)
     )
 
@@ -114,10 +114,10 @@ def prepare(data, now=None):
     except (TypeError, ValueError) as exc:
         raise SystemExit("Refusing final-XI dispatch: fixture kickoff is missing or malformed. " + str(exc))
 
-    if has_final_xi_receipt(data, key, kickoff):
+    if has_final_xi_receipt(data, key):
         return False, data, "A confirmed final-XI Telegram receipt already exists for this fixture."
 
-    existing_report = has_existing_report_receipt(data, key, kickoff)
+    existing_report = has_existing_report_receipt(data, key)
     after_kickoff = now.astimezone(kickoff.tzinfo) >= kickoff
 
     if last_dispatch_is_recent(data, key, now):
