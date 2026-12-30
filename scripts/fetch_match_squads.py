@@ -20,6 +20,7 @@ def norm(value):
 
 
 
+# The mobile Cricbuzz host exposes the exact fixture squad roster when desktop is unavailable.
 class CricbuzzSquadParser(HTMLParser):
     """Extract the two roster columns from Cricbuzz's rendered match-squad page."""
     def __init__(self):
