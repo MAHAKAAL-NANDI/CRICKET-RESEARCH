@@ -10,6 +10,10 @@ try:
 except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+try:
+    from player_role_labels import normalize_player_role
+except ModuleNotFoundError:
+    from scripts.player_role_labels import normalize_player_role
 from fixture_time import parse_fixture_kickoff
 from research_record_utils import is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
@@ -412,14 +416,6 @@ def players(team,x,y,h,headcolor):
     yy+=28
     selected=select_report_players(team["players"], partial_squad_report, live_state.get("dismissed_players", []))
     categories=("Batsman","All rounder","Bowler")
-    def normalize_role(role, verified=True):
-        if verified is False:
-            return "Role unverified"
-        r=re.sub(r"[^a-z]+"," ",str(role or "").casefold()).strip()
-        if any(k in r for k in ("all round","allround")): return "All rounder"
-        if any(k in r for k in ("bowl","spinner","pace","fast bowler")): return "Bowler"
-        if any(k in r for k in ("bat","batter","batsman","opening")): return "Batsman"
-        return "Role unverified"
     def player_strength(player, role):
         # Compare rates per actual batting/bowling appearance, not raw totals
         # that unfairly reward players with more recorded matches.
@@ -449,11 +445,11 @@ def players(team,x,y,h,headcolor):
     ordered=[]
     verified_groups=[]
     for category in categories:
-        group=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))==category]
+        group=[p for p in selected if normalize_player_role(p.get("role"),p.get("role_verified",False))==category]
         group.sort(key=lambda p:player_strength(p,category),reverse=True)
         if group:
             verified_groups.append((category,group))
-    unknown=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))=="Role unverified"]
+    unknown=[p for p in selected if normalize_player_role(p.get("role"),p.get("role_verified",False))=="Role unverified"]
     if verified_groups:
         ordered.extend((category,p) for category,group in verified_groups for p in group)
         if unknown:
