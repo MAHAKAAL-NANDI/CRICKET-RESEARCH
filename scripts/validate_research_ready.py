@@ -35,8 +35,33 @@ def normalize_fixture_format(value):
 
 
 def secure_source(record):
-    source=record.get("source_url") or record.get("source")
-    return isinstance(source,str) and source.startswith("https://")
+    """Accept only well-formed HTTPS source URLs without embedded credentials."""
+    from urllib.parse import urlsplit
+    source = record.get("source_url") or record.get("source")
+    if not isinstance(source, str) or not source or any(ch.isspace() for ch in source):
+        return False
+    try:
+        parsed = urlsplit(source)
+        return parsed.scheme == "https" and bool(parsed.hostname) and parsed.username is None and parsed.password is None and parsed.port in (None, 443, 80, 8080, 8443)
+    except ValueError:
+        return False
+
+
+def validate_player_display_fields(record, player_name="Unknown player"):
+    """Reject nonempty history dictionaries that would render blank player cells."""
+    batting = record.get("batting")
+    bowling = record.get("bowling")
+    if not isinstance(batting, dict) or not batting:
+        return False, f"{player_name} has no batting figures/status."
+    if not isinstance(bowling, dict) or not bowling:
+        return False, f"{player_name} has no bowling figures/status."
+    batting_status = str(batting.get("status") or "").casefold()
+    if batting_status != "did_not_bat" and batting.get("runs") in (None, ""):
+        return False, f"{player_name} batting cell would render blank; require runs or explicit did_not_bat status."
+    bowling_status = str(bowling.get("status") or "").casefold()
+    if bowling_status != "did_not_bowl" and bowling.get("wickets") in (None, "") and bowling.get("runs") in (None, ""):
+        return False, f"{player_name} bowling cell would render blank; require figures or explicit did_not_bowl status."
+    return True, ""
 
 def venue_gender_matches(record, target_gender):
     """Require explicit venue-record gender to match the active fixture."""
