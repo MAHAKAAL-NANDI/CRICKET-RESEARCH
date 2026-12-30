@@ -115,7 +115,7 @@ def _fetch_cricbuzz_published_squads(url, target, expected):
     unique_columns = []
     seen_rosters = set()
     for column in columns:
-        cleaned = [re.sub(r"\\s+", " ", name).strip() for name in column]
+        cleaned = [re.sub(r"\s+", " ", name).strip() for name in column]
         signature = tuple(norm(name) for name in cleaned)
         if signature and signature not in seen_rosters:
             seen_rosters.add(signature)
