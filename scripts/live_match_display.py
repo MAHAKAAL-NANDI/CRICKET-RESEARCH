@@ -1,18 +1,13 @@
 """Build a fixture-bound, source-backed live batting/bowling display.
 
-Only explicit provider flags are treated as current. Expected players are shown
-only when the scorecard explicitly identifies the next batter/bowler; no role,
-batting-order, or bowling-rotation guesses are made.
+Current players come from Cricbuzz's live miniscore, not inferred scorecard flags.
+Expected players are shown only when the provider explicitly identifies them.
 """
 import re
 
 
 def _norm(value):
     return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
-
-
-def _truthy(value):
-    return value is True or str(value or "").strip().casefold() in {"true", "1", "yes", "y"}
 
 
 def _rows(value):
@@ -23,16 +18,16 @@ def _rows(value):
     return []
 
 
-def _name(row, keys):
-    for key in keys:
-        value = row.get(key)
-        if value:
-            return str(value).strip()
-    return ""
+def _name(value):
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("playerName") or value.get("batName") or value.get("bowlName")
+    return str(value or "").strip()
 
 
-def extract_live_display(scorecard, research, source):
+def extract_live_display(scorecard, research, source, live_payload=None):
     """Return current pair/bowler and explicitly identified next players."""
+    if not isinstance(scorecard, dict) or not isinstance(research, dict):
+        return {}
     innings_list = scorecard.get("scoreCard") or scorecard.get("scorecard") or []
     if isinstance(innings_list, dict):
         innings_list = innings_list.get("scoreCard") or innings_list.get("inningsScoreList") or []
@@ -52,7 +47,7 @@ def extract_live_display(scorecard, research, source):
     registered = {}
     for team in research.get("teams") or []:
         team_name = str(team.get("name") or "")
-        names = { _norm(p.get("name")): str(p.get("name")) for p in team.get("players") or [] if p.get("name") }
+        names = {_norm(p.get("name")): str(p.get("name")) for p in team.get("players") or [] if isinstance(p, dict) and p.get("name")}
         xi_names = {_norm(n) for n in xi_teams.get(team_name, [])}
         if len(names) == 11 and len(xi_names) == 11 and set(names) == xi_names:
             registered[_norm(team_name)] = names
@@ -64,58 +59,62 @@ def extract_live_display(scorecard, research, source):
     if not innings:
         return {}
     batting = innings.get("batTeamDetails") or {}
-    batting_team_name = str(batting.get("batTeamName") or batting.get("batTeamShortName") or "").strip()
+    batting_team_name = str(batting.get("batTeamName") or "").strip()
     batting_key = _norm(batting_team_name)
     if batting_key not in expected_teams:
         return {}
     bowling_key = next(iter(expected_teams - {batting_key}))
     team_display_names = {_norm(t.get("name")): str(t.get("name")) for t in research.get("teams") or []}
 
-    batters = _rows(batting.get("batsmenData"))
+    # Cricbuzz's /comm/{matchId} miniscore is the authoritative live snapshot:
+    # batsmanStriker, batsmanNonStriker and bowlerStriker are the displayed
+    # current players. Do not try to infer them from cumulative scorecard rows.
+    miniscore = (live_payload or {}).get("miniscore") or {}
+    if not isinstance(miniscore, dict):
+        miniscore = {}
     active = []
+    for key in ("batsmanStriker", "batsmanNonStriker"):
+        name = _name(miniscore.get(key))
+        normalized = _norm(name)
+        if normalized and normalized in registered[batting_key]:
+            canonical = registered[batting_key][normalized]
+            if canonical not in active:
+                active.append(canonical)
+    current_bowler = ""
+    bowler_name = _name(miniscore.get("bowlerStriker"))
+    if _norm(bowler_name) in registered[bowling_key]:
+        current_bowler = registered[bowling_key][_norm(bowler_name)]
+
+    batters = _rows(batting.get("batsmenData"))
     next_batter = ""
     for row in batters:
-        name = _name(row, ("batName", "name", "playerName"))
+        name = _name(row.get("batName") or row.get("name") or row.get("playerName"))
         key = _norm(name)
-        if not key or key not in registered[batting_key]:
-            continue
-        canonical_name = registered[batting_key][key]
         status = str(row.get("status") or row.get("batStatus") or "").strip().casefold()
-        if _truthy(row.get("isBatting")) or _truthy(row.get("isStriker")) or _truthy(row.get("isNonStriker")) or status in {"batting", "striker", "non striker", "non-striker"}:
-            if canonical_name not in active:
-                active.append(canonical_name)
-        elif not next_batter and (
-            _truthy(row.get("isYetToBat")) or status in {"did not bat", "dnb", "yet to bat", "not batted"}
+        if key in registered[batting_key] and (
+            str(row.get("isYetToBat") or "").casefold() in {"true", "1", "yes"}
+            or status in {"did not bat", "dnb", "yet to bat", "not batted"}
         ):
-            next_batter = canonical_name
-
-    bowling = innings.get("bowlTeamDetails") or {}
-    bowlers = _rows(bowling.get("bowlersData"))
-    current_bowler = ""
-    for row in bowlers:
-        name = _name(row, ("bowlName", "bowlerName", "name", "playerName"))
-        key = _norm(name)
-        status = str(row.get("status") or "").strip().casefold()
-        if key in registered[bowling_key] and (
-            _truthy(row.get("isBowling")) or _truthy(row.get("isCurrentBowler")) or status in {"bowling", "current"}
-        ):
-            current_bowler = registered[bowling_key][key]
+            next_batter = registered[batting_key][key]
             break
 
-    def explicit_next(keys):
-        for container in (innings, scorecard):
+    def explicit_next(keys, allowed_team):
+        for container in (innings, scorecard, live_payload or {}, miniscore):
+            if not isinstance(container, dict):
+                continue
             for key in keys:
-                value = container.get(key) if isinstance(container, dict) else None
-                if isinstance(value, dict):
-                    value = _name(value, ("name", "playerName", "batName", "bowlName"))
-                if isinstance(value, str) and value.strip():
-                    candidate = value.strip()
-                    if _norm(candidate) in registered[bowling_key] | registered[batting_key]:
-                        return registered[bowling_key].get(_norm(candidate), registered[batting_key].get(_norm(candidate), ""))
+                candidate = _name(container.get(key))
+                normalized = _norm(candidate)
+                if normalized and normalized in registered[allowed_team]:
+                    return registered[allowed_team][normalized]
         return ""
 
-    next_batter = next_batter or explicit_next(("nextBatter", "next_batter", "upcomingBatter"))
-    next_bowler = explicit_next(("nextBowler", "next_bowler", "upcomingBowler"))
+    next_batter = next_batter or explicit_next(
+        ("nextBatter", "next_batter", "upcomingBatter"), batting_key
+    )
+    next_bowler = explicit_next(
+        ("nextBowler", "next_bowler", "upcomingBowler"), bowling_key
+    )
     if len(active) > 2:
         return {}
     return {
@@ -126,5 +125,5 @@ def extract_live_display(scorecard, research, source):
         "next_expected_batter": next_batter,
         "current_bowler": current_bowler,
         "next_expected_bowler": next_bowler,
-        "source": str(source or "live scorecard"),
+        "source": str(source or "Cricbuzz live miniscore"),
     }
