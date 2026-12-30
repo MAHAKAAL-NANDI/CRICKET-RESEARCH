@@ -69,7 +69,8 @@ class SquadPreviewValidationTests(unittest.TestCase):
                     "date": f"2026-10-{i:02d}", "teams": f"Side {i} vs Opp {i}",
                     "score": (f"{130+i}/5 vs {150+i}/6" if i % 2 else f"{150+i}/5 vs {130+i}/8"),
                     "result": (f"Opp {i} won by 5 wickets" if i % 2 else f"Side {i} won by 10 runs"),
-                    "venue": "Ground, City", "format": "T20", "gender": "male", "source": source
+                    "venue": "Ground, City", "format": "T20", "gender": "male", "source": source,
+                    "validation_status": "verified", "scorecard_verified": True
                 } for i in range(1, 11)
             ],
             "ground_stats": {
@@ -91,7 +92,8 @@ class SquadPreviewValidationTests(unittest.TestCase):
                          "teams": f"{team} vs Ground Opp {team[-1]} {i}",
                          "score": f"{140+i}/5 vs {130+i}/8",
                          "result": f"{team} won by 10 runs",
-                         "venue": "Ground, City", "format": "T20", "gender": "male", "source": source}
+                         "venue": "Ground, City", "format": "T20", "gender": "male", "source": source,
+                         "validation_status": "verified", "scorecard_verified": True}
                         for i in range(1, 6)
                     ] for team in names
                 }
@@ -247,6 +249,18 @@ class SquadPreviewValidationTests(unittest.TestCase):
     def test_rejects_venue_records_from_another_ground(self):
         data = self.sample()
         data["venue_last_10_matches"][0]["venue"] = "Other Ground"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_aggregate_venue_summary_even_when_all_display_fields_exist(self):
+        data = self.sample()
+        data["venue_last_10_matches"][0]["validation_status"] = "aggregate_summary_not_scorecard_reconciled"
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_unverified_same_ground_summary(self):
+        data = self.sample()
+        data["same_ground_last_5"]["by_team"]["Team A"][0]["validation_status"] = "aggregate_summary_not_scorecard_reconciled"
         with self.assertRaises(SystemExit):
             self.validate(data)
 
