@@ -52,6 +52,24 @@ class MonitorRoomGateTests(unittest.TestCase):
         )
         self.assertTrue(ready, reason)
 
+    def test_activates_from_squad_preview_delivery_receipt(self):
+        data = self.valid_data()
+        data["squad_preview_delivery"] = data.pop("image_delivery")
+        ready, reason = validate_monitor_room_activation(
+            data, now=datetime(2026, 12, 30, 16, 30, tzinfo=timezone.utc)
+        )
+        self.assertTrue(ready, reason)
+
+    def test_uses_valid_squad_preview_receipt_when_image_receipt_is_stale(self):
+        data = self.valid_data()
+        data["squad_preview_delivery"] = dict(data["image_delivery"])
+        data["squad_preview_delivery"]["telegram_message_id"] = 67890
+        data["image_delivery"]["target_match_key"] = "Old Team A|Old Team B|2026-12-30"
+        ready, reason = validate_monitor_room_activation(
+            data, now=datetime(2026, 12, 30, 16, 30, tzinfo=timezone.utc)
+        )
+        self.assertTrue(ready, reason)
+
     def test_blocks_when_no_telegram_receipt_exists(self):
         data = self.valid_data()
         data.pop("image_delivery")
@@ -111,6 +129,13 @@ class MonitorRoomGateTests(unittest.TestCase):
         self.assertLess(gate, poll)
         self.assertLess(gate, cleanup)
         self.assertIn('echo "skip=true" >> "$GITHUB_OUTPUT"', workflow)
+
+    def test_monitor_scheduler_supports_five_minute_schedule_and_manual_recovery(self):
+        workflow = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "*/5 * * * *"', workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("./.github/workflows/cricbuzz-dismissal-monitor.yml", workflow)
+        self.assertIn('slot: ["1", "2"]', workflow)
 
     def test_google_it_workflow_sends_verified_published_squad_without_xi(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")

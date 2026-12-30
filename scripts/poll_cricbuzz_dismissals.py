@@ -134,6 +134,15 @@ def is_terminal_status(status):
     }
 
 
+def write_skipped_outputs(output_path=None):
+    """Write valid empty outputs when official XI is not yet verified."""
+    output_path = output_path or os.getenv("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as output:
+            output.write("newly_out=[]\n")
+            output.write("snapshot_changed=false\n")
+
+
 def bind_live_snapshot(research, match_id):
     """Bind the confirmed live dismissal snapshot to this exact Cricbuzz fixture."""
     state = research.setdefault("live_state", {})
@@ -371,11 +380,7 @@ def main():
     # first-party XI provenance and registered rows matching exactly those 11.
     xi_ready, xi_reason = validate_registered_official_xi(research)
     if not xi_ready:
-        output_path = os.getenv("GITHUB_OUTPUT")
-        if output_path:
-            with open(output_path, "a", encoding="utf-8") as output:
-                output.write("newly_out=[]\\n")
-                output.write("snapshot_changed=false\\n")
+        write_skipped_outputs()
         print("Cricbuzz live dismissal update skipped: " + xi_reason)
         return 0
 

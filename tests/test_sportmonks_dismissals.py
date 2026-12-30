@@ -47,6 +47,14 @@ class SportmonksDismissalAdapterTests(unittest.TestCase):
             ],
         }
 
+    def test_persisted_live_state_remains_parseable_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "research.json"
+            data = {"target_match": self.target, "live_state": {"dismissed_players": []}}
+            with patch.object(sportmonks, "RESEARCH", path):
+                sportmonks.persist_research_snapshot(data)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), data)
+
     def test_provider_heartbeat_is_due_when_missing_or_stale(self):
         from datetime import datetime, timedelta, timezone
         now = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)

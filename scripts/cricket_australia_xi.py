@@ -139,7 +139,10 @@ def _direct_fixture_ids(target):
             host == "cricket.com.au" or host.endswith(".cricket.com.au")
         ):
             continue
-        match = re.search(r"(?:^|[/?:])CA:(\d+)(?:$|[/&#?])", url, re.I)
+        # Cricket Australia match links commonly percent-encode the colon
+        # in CA:40735 as CA%3A40735. Decode before extracting the fixture ID.
+        decoded_url = urllib.parse.unquote(url)
+        match = re.search(r"(?:^|[/?:])CA:(\d+)(?:$|[/&#?])", decoded_url, re.I)
         if match and match.group(1) not in ids:
             ids.append(match.group(1))
     return ids
