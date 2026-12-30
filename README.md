@@ -12,12 +12,12 @@ The generated Telegram alert image must preserve the 1254×1254 square aspect ra
 2. **LAST 5 MATCHES (OVERALL FORM)** — Team A vs Other and Team B vs Other, side by side, with score and W/L indicators.
 3. **LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE** — both teams' venue sample panels, including average first-innings score, average second-innings score, highest score, lowest score, highest successful chase, and lowest successful defence. These metrics must be calculated from the same ten most recent completed matches at the exact target ground before the fixture.
 4. **LAST 5 MATCHES ON SAME GROUND** — both teams displayed side by side.
-5. **TEAM A (PLAYERS) (11) - ACCORDING (BEST TO NEXT)** — exactly the official 11 players, in the required best-to-next order.
-6. **TEAM B (PLAYERS) (11) - ACCORDING (BEST TO NEXT)** — exactly the official 11 players, in the required best-to-next order.
+5. **TEAM A (PLAYERS) - ACCORDING (BEST TO NEXT)** — all verified published-squad players before official XI confirmation; exactly the confirmed 11 afterward.
+6. **TEAM B (PLAYERS) - ACCORDING (BEST TO NEXT)** — all verified published-squad players before official XI confirmation; exactly the confirmed 11 afterward.
 
 ### Mandatory player-table structure
 
-- Each team table must contain exactly 11 player entries — no extra names and no missing players.
+- Before official XI confirmation, each team table contains every player in its verified published squad. After confirmation, each table contains exactly the 11 verified playing-XI members — no extras and no missing players.
 - Preserve the numbered columns **1 through 11**.
 - Every player must occupy exactly two subrows: **BAT** and **BALL**.
 - Preserve the **PLAYER** and **TYPE** columns and the reference table's alignment and compact grid.
@@ -45,7 +45,7 @@ This project builds **one consolidated Excel workbook with one comparison worksh
 
 ## Single-sheet report
 - Both team names appear at the top.
-- All 11 players from each team are grouped and compared side by side in this order: best batsmen, best all-rounders, best bowlers.
+- Before official XI confirmation, all verified published-squad players are grouped and compared side by side; after confirmation, exactly the official 11 per team remain. Group order: best batsmen, best all-rounders, best bowlers.
 - Up to 10 unique, sourced T20 appearances before the target match are shown alongside each player. The per-player minimum is stored in `history_required_records`; if fewer than 10 prior appearances are verified, the unavailable cells remain blank and no figures are fabricated.
 - Each player has exactly two record rows: Batting and Bowling.
 - The last 10 completed matches at the target venue appear at the bottom of the same worksheet.
