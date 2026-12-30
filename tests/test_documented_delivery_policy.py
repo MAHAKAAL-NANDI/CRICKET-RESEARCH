@@ -15,6 +15,8 @@ class DocumentedDeliveryPolicyTests(unittest.TestCase):
         text = README.read_text(encoding="utf-8")
         self.assertIn("every player in both verified published squads", text)
         self.assertIn("exactly the confirmed 11", text)
+        self.assertIn("every player in its verified published squad", text)
+        self.assertNotIn("Each team table must contain exactly 11 player entries", text)
 
     def test_dismissals_do_not_remove_official_xi_or_history_rows(self):
         text = README.read_text(encoding="utf-8")
