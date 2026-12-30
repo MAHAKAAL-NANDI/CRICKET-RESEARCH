@@ -314,7 +314,7 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
 
 def normalize_team_name(value):
     normalized = " ".join(str(value or "").casefold().split())
-    normalized = re.sub(r"\b(women|woman|womens|men|mens)\b", " ", normalized)
+    normalized = re.sub(r"\b(women|woman|womens|men|mens|wmn)\b", " ", normalized)
     normalized = " ".join(normalized.split())
     aliases = {
         "sixers": "sydney sixers", "sydney": "sydney sixers",
@@ -340,7 +340,7 @@ def normalize_venue_name(value):
 
 def fixture_gender(match):
     labels = " ".join(str(match.get(key) or "") for key in ("team_1", "team_2", "team1", "team2"))
-    return "female" if re.search(r"\b(women|woman|womens|female)\b", labels, re.I) else "male"
+    return "female" if re.search(r"\b(women|woman|womens|female|wmn)\b", labels, re.I) else "male"
 
 
 def is_eligible_t20_venue_row(record, venue, target_date, target_gender="male"):
