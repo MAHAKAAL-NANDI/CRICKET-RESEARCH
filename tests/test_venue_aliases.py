@@ -27,6 +27,45 @@ class VenueAliasTests(unittest.TestCase):
         self.assertEqual(ground_norm("Gabba"), "brisbane cricket ground")
         self.assertEqual(ground_norm("Brisbane Cricket Ground"), "brisbane cricket ground")
 
+    def test_potchefstroom_nwc_senwes_and_jb_marks_names_are_one_ground(self):
+        from scripts.venue_names import canonical_ground
+        names = [
+            "NWC Oval (Senwes Park / JB Marks Oval), Potchefstroom",
+            "NWC Oval, Potchefstroom",
+            "Senwes Park, Potchefstroom",
+            "JB Marks Oval, Potchefstroom",
+        ]
+        self.assertEqual({canonical_ground(name) for name in names}, {"senwes park"})
+
+    def test_google_venue_filter_accepts_fixture_gender_womens_scorecards(self):
+        from scripts.fetch_google_discovered_venue import is_eligible_t20_venue_row
+        row = {
+            "date": "2026-12-29", "format": "T20I", "gender": "female",
+            "teams": "South Africa Women vs India Women",
+            "score": "179/6 vs 150/9",
+            "result": "South Africa Women won by 29 runs",
+            "venue": "Senwes Park, Potchefstroom",
+            "source_url": "https://www.bcci.tv/matches/previous-scorecard",
+        }
+        target = "NWC Oval (Senwes Park / JB Marks Oval), Potchefstroom"
+        self.assertTrue(is_eligible_t20_venue_row(row, target, "2026-12-30", "female"))
+        self.assertFalse(is_eligible_t20_venue_row(row, target, "2026-12-30", "male"))
+
+    def test_primary_venue_completeness_uses_fixture_gender(self):
+        from scripts.fetch_google_discovered_venue import primary_venue_sample_complete
+        rows = [{
+            "date": f"2026-12-{day:02d}", "format": "T20I", "gender": "female",
+            "teams": "South Africa Women vs India Women", "score": "179/6 vs 150/9",
+            "result": "South Africa Women won by 29 runs",
+            "venue": "Senwes Park, Potchefstroom",
+            "source_url": "https://www.bcci.tv/matches/previous-scorecard",
+            "source": "https://www.bcci.tv/matches/previous-scorecard",
+            "match_id": f"bcci:{day}", "validation_status": "verified", "scorecard_verified": True,
+        } for day in range(1, 11)]
+        target = "NWC Oval (Senwes Park / JB Marks Oval), Potchefstroom"
+        self.assertTrue(primary_venue_sample_complete(rows, target, "2026-12-30", "female"))
+        self.assertFalse(primary_venue_sample_complete(rows, target, "2026-12-30", "male"))
+
     def test_fenstats_accepts_historical_sydney_showground_alias(self):
         row = {
             "format": "T20", "venue": "Sydney Showground Stadium",
