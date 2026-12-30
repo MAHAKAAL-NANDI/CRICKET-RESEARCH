@@ -86,12 +86,8 @@ jobs:
               # remains active until both official XIs are verified and persisted.
               watch_start=kickoff-timedelta(hours=1)
               active=watch_start <= now
-              # Pre-match research refresh cadence follows the five-minute watcher schedule while watcher
-              # is active before kickoff and official XI is still unconfirmed.
-              pre_match=watch_start <= now < kickoff
           except Exception as exc:
               active=False
-              pre_match=False
               print("Could not parse fixture kickoff; watcher safely disabled: "+str(exc))
           print("XI watcher activation boundary="+str(watch_start if 'watch_start' in locals() else "unavailable"))
           print("XI watch window active="+str(active))
