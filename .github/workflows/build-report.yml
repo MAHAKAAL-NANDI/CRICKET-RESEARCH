@@ -277,6 +277,8 @@ jobs:
         env:
           FULL_PUBLISHED_SQUAD_HISTORY: "true"
         run: python scripts/enforce_t20_histories.py --mark --full-published-squads
+      - name: Apply cross-verified JB Marks women's T20 venue history
+        run: python scripts/apply_jb_marks_womens_venue_evidence.py
       - name: Apply verified XI only after full published-squad history collection
         if: steps.refresh.outputs.xi_verified == 'true'
         run: python scripts/fetch_match_squads.py --apply-verified-xi

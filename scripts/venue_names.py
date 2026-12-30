@@ -21,6 +21,11 @@ ALIASES = {
     "ninja stadium": "bellerive oval",
     "blundstone arena": "bellerive oval",
     "bellerive oval hobart": "bellerive oval",
+    # JB Marks Oval is also published as NWC Oval, Senwes Park or JB Marks Cricket Oval.
+    "nwc oval": "jb marks oval",
+    "senwes park": "jb marks oval",
+    "jb marks cricket oval": "jb marks oval",
+    "jb marks oval": "jb marks oval",
 }
 
 
