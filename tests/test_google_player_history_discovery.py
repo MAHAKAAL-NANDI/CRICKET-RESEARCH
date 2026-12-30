@@ -1,4 +1,5 @@
 import unittest
+from urllib.error import HTTPError
 from unittest.mock import patch
 from scripts.fetch_espncricinfo_statsguru_direct import GooglePlayerSearchParser, resolve_player_id
 
@@ -38,7 +39,7 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
     def test_empty_google_results_raise_for_cricbuzz_candidates(self):
         from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
 
-        with self.assertRaisesRegex(RuntimeError, "no usable candidates"):
+        with self.assertRaisesRegex(RuntimeError, "search_empty_body"):
             google_cricbuzz_match_candidates(
                 "Example Player", "2026-12-30", searcher=lambda _url: ""
             )
@@ -46,8 +47,61 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
     def test_empty_google_results_raise_for_espn_profile_candidates(self):
         from scripts.fetch_google_player_histories import google_profile_candidates
 
-        with self.assertRaisesRegex(RuntimeError, "no usable candidates"):
+        with self.assertRaisesRegex(RuntimeError, "search_empty_body"):
             google_profile_candidates("Example Player", searcher=lambda _url: "")
+
+    def test_google_profile_rate_limit_is_classified(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+
+        def limited(url):
+            raise HTTPError(url, 429, "Too Many Requests", None, None)
+
+        with self.assertRaisesRegex(RuntimeError, "search_blocked_429"):
+            google_profile_candidates("Example Player", searcher=limited)
+
+    def test_google_profile_consent_interstitial_is_classified(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+
+        html = "<html><body>Before you continue to Google, consent required</body></html>"
+        with self.assertRaisesRegex(RuntimeError, "search_challenge_consent"):
+            google_profile_candidates("Example Player", searcher=lambda _url: html)
+
+    def test_google_cricbuzz_rate_limit_is_classified(self):
+        from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
+
+        def limited(url):
+            raise HTTPError(url, 429, "Too Many Requests", None, None)
+
+        with self.assertRaisesRegex(RuntimeError, "search_blocked_429"):
+            google_cricbuzz_match_candidates("Example Player", "2026-12-30", searcher=limited)
+
+    def test_google_cricbuzz_challenge_interstitial_is_classified(self):
+        from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
+
+        html = "<html><body>Our systems have detected unusual traffic</body></html>"
+        with self.assertRaisesRegex(RuntimeError, "search_challenge"):
+            google_cricbuzz_match_candidates("Example Player", "2026-12-30", searcher=lambda _url: html)
+
+    def test_google_history_merge_canonicalizes_known_source_and_rejects_unsourced_rows(self):
+        from scripts.fetch_google_player_histories import merge_history_records
+
+        valid = {
+            "match_id": "cricsheet:123", "date": "2026-12-01", "opponent": "Team A vs Team B",
+            "format": "T20", "gender": "male", "source": "https://cricsheet.org/downloads/all_json.zip",
+            "source_name": "Cricket Australia official scorecard",
+            "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
+        }
+        invalid = {
+            "match_id": "unknown:123", "date": "2026-12-01", "opponent": "Team C vs Team D",
+            "format": "T20", "gender": "male", "source": "https://unknown-scorecards.example/match/123",
+            "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
+        }
+        rows = merge_history_records([valid, invalid], [], verified_at="2026-12-25T00:00:00Z")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["source_name"], "Cricsheet T20 archive")
+        self.assertEqual(rows[0]["source_url"], valid["source"])
+        self.assertEqual(rows[0]["match_date"], valid["date"])
+        self.assertEqual(rows[0]["fetched_at"], "2026-12-25T00:00:00Z")
 
     def test_google_redirect_link_is_parsed_for_cricbuzz_candidate(self):
         from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates

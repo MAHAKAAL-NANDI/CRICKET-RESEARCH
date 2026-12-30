@@ -20,7 +20,10 @@ class CurrentResearchProvenanceTests(unittest.TestCase):
         incomplete = [
             (name, record.get("match_id"), record.get("source_name"), record.get("match_date"), record.get("fetched_at"))
             for name, record in rows
-            if not is_complete_history_provenance(record)
+            if (not is_complete_history_provenance(record)
+                or not str(record.get("opponent") or "").strip()
+                or not isinstance(record.get("batting"), dict) or not record.get("batting")
+                or not isinstance(record.get("bowling"), dict) or not record.get("bowling"))
         ]
         self.assertEqual(incomplete, [])
 
