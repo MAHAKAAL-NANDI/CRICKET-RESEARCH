@@ -7,6 +7,19 @@ An operator must reconcile the Telegram chat and resolve that receipt manually.
 from __future__ import annotations
 
 
+def is_unchanged_edit_response(status_code: int, response_body: str, edit_existing: bool) -> bool:
+    """Treat Telegram's exact unchanged-media response as success only for a known message edit."""
+    if status_code != 400 or not edit_existing:
+        return False
+    import json
+    try:
+        payload = json.loads(response_body)
+    except (TypeError, ValueError):
+        return False
+    description = str(payload.get("description") or "").casefold()
+    return payload.get("error_code") == 400 and "message is not modified" in description
+
+
 def has_valid_message_id(receipt: dict) -> bool:
     value = receipt.get("telegram_message_id")
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
