@@ -26,9 +26,30 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y fonts-inter fonts-space-grotesk-ttf && fc-cache -f
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Check whether the default fixture is still upcoming
+        id: preview_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from scripts.fixture_time import parse_fixture_kickoff
+          try:
+              match = json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match", {})
+              kickoff = parse_fixture_kickoff(match).astimezone(timezone.utc)
+              should_render = kickoff > datetime.now(timezone.utc)
+          except (TypeError, ValueError, KeyError, FileNotFoundError) as exc:
+              should_render = False
+              print("Skipping report preview because fixture kickoff is not valid: " + str(exc))
+          print("Default fixture is upcoming=" + str(should_render))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("should_render=" + ("true" if should_render else "false") + "\\n")
+          PY
       - name: Render report preview
+        if: steps.preview_gate.outputs.should_render == 'true'
         run: python scripts/render_template_image.py
       - name: Upload rendered report preview
+        if: steps.preview_gate.outputs.should_render == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: telegram-report-preview

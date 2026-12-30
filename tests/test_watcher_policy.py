@@ -31,6 +31,14 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
         slot_one_branch = workflow.split('if slot == "1":', 1)[1].split('else:', 1)[0]
         self.assertNotIn("shutil.copyfile", slot_one_branch)
 
+    def test_ci_report_preview_is_skipped_for_a_completed_default_fixture(self):
+        workflow = (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8")
+        self.assertIn("Check whether the default fixture is still upcoming", workflow)
+        self.assertIn("parse_fixture_kickoff(match).astimezone(timezone.utc)", workflow)
+        self.assertIn("FileNotFoundError", workflow)
+        self.assertIn("steps.preview_gate.outputs.should_render == 'true'", workflow)
+        self.assertIn("if-no-files-found: error", workflow)
+
     def test_manual_internal_preview_supports_both_configured_slots(self):
         workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
         self.assertIn('options:\n          - "1"\n          - "2"', workflow)
