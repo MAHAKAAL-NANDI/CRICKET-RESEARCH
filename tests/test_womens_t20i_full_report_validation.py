@@ -51,6 +51,12 @@ class WomensT20IHistoryFormatTests(unittest.TestCase):
                     "T20I", "male", "female", self.accepted, self.womens_aliases
                 ))
 
+    def test_both_validators_normalize_womens_team_name_suffixes(self):
+        self.assertEqual(FULL.norm_team("South Africa Women"), "south africa")
+        self.assertEqual(FULL.norm_team("South Africa"), "south africa")
+        self.assertEqual(PREVIEW.norm("India Women"), "india")
+        self.assertEqual(PREVIEW.norm("India"), "india")
+
     def test_both_venue_validators_require_fixture_gender(self):
         female_row = {"gender": "female"}
         male_row = {"gender": "male"}
