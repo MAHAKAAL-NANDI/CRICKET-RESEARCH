@@ -50,6 +50,9 @@ KNOWN_PROFILE_LINKS = {
     # Exact Cricbuzz profile IDs verified against profile names for this fixture.
     "williambosisto": ("8487", "bosisto"),
     "mattgilkes": ("14495", "matthew-gilkes"),
+    # Official CSA squad members absent from Cricbuzz's stale squad snapshot; IDs verified against their exact profile pages.
+    "elizmarimarx": ("52467", "eliz-mari-marx"),
+    "kaylareyneke": ("36727", "kayla-reyneke-c"),
 }
 
 

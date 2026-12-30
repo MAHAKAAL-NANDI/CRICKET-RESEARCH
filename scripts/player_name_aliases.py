@@ -13,6 +13,12 @@ ALIASES = {
     "lachy shaw": "lachlan shaw",
     "lachlan shaw": "lachlan shaw",
     "oli patterson": "oliver patterson",
+    # Exact display-name variants on Cricbuzz profiles for the current official women’s squads.
+    "chloé tryon": "chloe tryon",
+    "chloe tryon": "chloe tryon",
+    "shree charani": "sree charani",
+    "nandani sharma": "nandni sharma",
+    "gunalan kamalini": "g kamalini",
     "oliver patterson": "oliver patterson",
 }
 
