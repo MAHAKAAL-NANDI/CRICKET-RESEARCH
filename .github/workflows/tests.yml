@@ -34,11 +34,11 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
           from scripts.fixture_time import parse_fixture_kickoff
-          match = json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match", {})
           try:
+              match = json.loads(Path("data/fixture.json").read_text(encoding="utf-8")).get("target_match", {})
               kickoff = parse_fixture_kickoff(match).astimezone(timezone.utc)
               should_render = kickoff > datetime.now(timezone.utc)
-          except (TypeError, ValueError, KeyError) as exc:
+          except (TypeError, ValueError, KeyError, FileNotFoundError) as exc:
               should_render = False
               print("Skipping report preview because fixture kickoff is not valid: " + str(exc))
           print("Default fixture is upcoming=" + str(should_render))
