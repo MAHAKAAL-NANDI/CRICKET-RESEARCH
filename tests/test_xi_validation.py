@@ -134,4 +134,4 @@ class TestSquareReportSpecification(unittest.TestCase):
     def test_report_canvas_is_portrait(self):
         from scripts.report_spec import REPORT_WIDTH, REPORT_HEIGHT, REPORT_ASPECT
         self.assertGreater(REPORT_HEIGHT, REPORT_WIDTH)
-        self.assertEqual(REPORT_ASPECT, "portrait, trimmed to content")
+        self.assertEqual(REPORT_ASPECT, "long portrait, trimmed to content")
