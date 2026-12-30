@@ -94,6 +94,14 @@ class CricketAustraliaOfficialXITests(unittest.TestCase):
         self.assertEqual(mocked_get.call_args_list[0].args[0], "/fixtures")
         self.assertEqual(mocked_get.call_args_list[1].args[1]["fixtureId"], "40731")
 
+    def test_extracts_fixture_id_from_percent_encoded_ca_match_url(self):
+        from scripts.cricket_australia_xi import _direct_fixture_ids
+        target = dict(self.target, sources=[
+            "https://www.cricket.com.au/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-match-17",
+            "https://web.cricket-australia.pulselive.com/matches/CA%3A40735/perth-scorchers-men-sydney-thunder-men-match-17",
+        ])
+        self.assertEqual(_direct_fixture_ids(target), ["40735"])
+
     def test_ignores_untrusted_urls_when_extracting_direct_fixture_ids(self):
         from scripts.cricket_australia_xi import _direct_fixture_ids
         target = dict(self.target, sources=[
