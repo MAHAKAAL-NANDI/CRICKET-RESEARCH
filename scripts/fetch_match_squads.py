@@ -215,8 +215,8 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     # match ID, title, competition, teams and venue. Keep an editorial typo in
     # its human-readable date line visible as evidence, but do not discard the
     # otherwise fixture-matched published squads.
-    when_match = re.search(r"\\bWhen\\s*:\\s*([^<\\n]+)", html, flags=re.I)
-    article_date_text = re.sub(r"\\s+", " ", unescape(re.sub(r"<[^>]+>", " ", when_match.group(1)))).strip() if when_match else ""
+    when_match = re.search(r"\\bWhen\\s*:\\s*(.*?)(?=\\bHow to watch\\s*:|\\bListen\\s*:|\\bBuy tickets\\s*:|\\bLive scores\\s*:|$)", plain, flags=re.I)
+    article_date_text = re.sub(r"\\s+", " ", when_match.group(1)).strip() if when_match else ""
     article_day_month = re.search(
         r"\\b(\\d{1,2})\\s+([A-Za-z]+)\\b", article_date_text, flags=re.I
     )
