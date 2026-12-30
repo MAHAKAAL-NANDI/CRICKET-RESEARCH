@@ -18,6 +18,12 @@ def norm_team(value):
     return re.sub(r"\s+(?:women|womens|men|mens)$", "", value)
 
 
+def h2h_matchup_matches(teams_text, target_sides):
+    """Compare H2H labels after removing provider-omitted gender suffixes."""
+    sides = [norm_team(side) for side in str(teams_text or "").split(" vs ")]
+    return len(sides) == 2 and set(sides) == set(target_sides)
+
+
 def normalize_fixture_format(value):
     """Normalize explicit men's/women's fixture labels before format validation."""
     raw = str(value or "").strip().upper().replace("’", "'")
@@ -501,10 +507,10 @@ def main():
         for part in str(record.get("score") or "").split(" vs "):
             match=re.match(r"\s*(\d+)",part)
             if match: score_nums.append(int(match.group(1)))
-        sides=tuple(sorted(" ".join(str(side).casefold().split()) for side in str(record.get("teams") or "").split(" vs ")))
+        sides=tuple(sorted(norm_team(side) for side in str(record.get("teams") or "").split(" vs ")))
         if len(score_nums)!=2 or len(sides)!=2 or not record.get("date") or str(record.get("date")) >= target_date:
             raise SystemExit("Report blocked: H2H record score/date or team labels are unparseable or not pre-match.")
-        if set(sides)!=target_sides:
+        if not h2h_matchup_matches(record.get("teams"), target_sides):
             raise SystemExit("Report blocked: H2H sample contains a fixture other than the exact target-team matchup.")
         h2h_keys.append((str(record.get("date")),sides,tuple(sorted(score_nums))))
     if len(set(h2h_keys))<5:
