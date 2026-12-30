@@ -147,6 +147,16 @@ class MonitorRoomGateTests(unittest.TestCase):
         self.assertIn("./.github/workflows/cricbuzz-dismissal-monitor.yml", workflow)
         self.assertIn('slot: ["1", "2"]', workflow)
 
+    def test_official_xi_watcher_does_not_restart_google_it_research_every_five_minutes(self):
+        workflow = (ROOT / ".github/workflows/official-xi-watcher.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "*/5 * * * *"', workflow)
+        self.assertIn("python scripts/poll_official_xi.py --timeout-seconds 0", workflow)
+        self.assertNotIn("research-only.yml", workflow)
+        self.assertNotIn("force_refresh=true", workflow.split("Dispatch final XI report build for this fixture")[0])
+        self.assertIn("gh workflow run build-report.yml", workflow)
+        self.assertIn("-f live_refresh=true", workflow)
+        self.assertIn("steps.verify.outputs.confirmed == 'true'", workflow)
+
     def test_google_it_workflow_sends_verified_published_squad_without_xi(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn('echo "stage=squad_preview" >> "$GITHUB_OUTPUT"', workflow)
