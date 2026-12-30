@@ -516,8 +516,8 @@ jobs:
           # After kickoff, allow a first-time alert only for a complete, exact-fixture
           # verified-XI report. A complete squad preview is sent before the XI watcher window.
           final_xi_post_kickoff_send = (
-              should_send and not edit_existing and expected_stage == "final_xi"
-              and final_ready and xi_confirmed
+              should_send and not edit_existing and not existing_page
+              and expected_stage == "final_xi" and final_ready and xi_confirmed
           )
           if (should_send and not edit_existing
                   and datetime.now(kickoff.tzinfo) >= kickoff
