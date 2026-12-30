@@ -276,7 +276,7 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
         date = parse_date(row[ri["match date"]])
         team1, team2 = row[ri["team 1"]].strip(), row[ri["team 2"]].strip()
         team_labels = team1 + " " + team2
-        has_women_label = bool(re.search(r"\\b(women|womens|female)\\b", team_labels, re.I))
+        has_women_label = bool(re.search(r"\b(women|womens|female)\b", team_labels, re.I))
         if target_gender == "female" and not has_women_label:
             continue
         if target_gender == "male" and has_women_label:
@@ -314,7 +314,7 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
 
 def normalize_team_name(value):
     normalized = " ".join(str(value or "").casefold().split())
-    normalized = re.sub(r"\\b(women|woman|womens|men|mens)\\b", " ", normalized)
+    normalized = re.sub(r"\b(women|woman|womens|men|mens)\b", " ", normalized)
     normalized = " ".join(normalized.split())
     aliases = {
         "sixers": "sydney sixers", "sydney": "sydney sixers",
@@ -340,7 +340,7 @@ def normalize_venue_name(value):
 
 def fixture_gender(match):
     labels = " ".join(str(match.get(key) or "") for key in ("team_1", "team_2", "team1", "team2"))
-    return "female" if re.search(r"\\b(women|woman|womens|female)\\b", labels, re.I) else "male"
+    return "female" if re.search(r"\b(women|woman|womens|female)\b", labels, re.I) else "male"
 
 
 def is_eligible_t20_venue_row(record, venue, target_date, target_gender="male"):
@@ -382,12 +382,12 @@ def primary_venue_sample_complete(rows, venue, target_date, target_gender="male"
         date = str(row.get("date") or "")
         teams = frozenset(
             normalize_team_name(part)
-            for part in re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)
+            for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)
         )
         scores = tuple(sorted(
-            re.findall(r"^\\s*(\\d+)", part)[0]
-            for part in re.split(r"\\s+vs\\s+", str(row.get("score") or ""), flags=re.I)
-            if re.match(r"^\\s*\\d+", part)
+            re.findall(r"^\s*(\d+)", part)[0]
+            for part in re.split(r"\s+vs\s+", str(row.get("score") or ""), flags=re.I)
+            if re.match(r"^\s*\d+", part)
         ))
         if date and len(teams) == 2 and len(scores) == 2:
             keys.add((date, teams, scores))
