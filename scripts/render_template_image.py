@@ -10,6 +10,10 @@ try:
 except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
 from report_spec import REPORT_WIDTH, REPORT_HEIGHT
+try:
+    from player_role_labels import normalize_player_role
+except ModuleNotFoundError:
+    from scripts.player_role_labels import normalize_player_role
 from fixture_time import parse_fixture_kickoff
 from research_record_utils import is_completed_match_before_target, is_completed_team_form_before_target
 from cricket_metrics import overs_to_legal_balls
@@ -401,17 +405,6 @@ def ground():
 # Player table panels at right side
 RX,RW=20,1112
 from report_player_selection import select_report_players
-
-def normalize_player_role(role, verified=False):
-    """Map only explicitly verified roles into report groups; default is fail-closed."""
-    if verified is not True:
-        return "Role unverified"
-    r=re.sub(r"[^a-z]+"," ",str(role or "").casefold()).strip()
-    if any(k in r for k in ("all round","allround")): return "All rounder"
-    if any(k in r for k in ("bowl","spinner","pace","fast bowler")): return "Bowler"
-    if any(k in r for k in ("bat","batter","batsman","opening","keeper","wicketkeeper")): return "Batsman"
-    return "Role unverified"
-
 
 def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (OFFICIAL PLAYING XI • PLAYER HISTORY) • LAST 10 MATCHES',headcolor,20)
