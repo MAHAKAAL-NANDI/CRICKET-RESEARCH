@@ -52,6 +52,21 @@ def official_source(url):
     )
 
 
+def official_terminal_status(text, teams):
+    """Recognize explicit terminal states or official team win-margin result text."""
+    terminal = re.search(
+        r"\\bmatch\\s+(?:is\\s+)?(?:completed|complete|ended|tied|abandoned|cancelled|canceled)\\b|\\bno\\s+result\\b|\\bdrawn\\b",
+        text, re.I,
+    )
+    if terminal:
+        return terminal
+    for team in teams:
+        terminal = re.search(r"\\b" + re.escape(team) + r"\\s+won\\s+by\\s+\\d+", text, re.I)
+        if terminal:
+            return terminal
+    return None
+
+
 def poll_official_sources(state):
     """Read only explicitly configured official URLs attached to this report fixture."""
     match = state["match"]
@@ -95,12 +110,7 @@ def poll_official_sources(state):
                             "observed_at":datetime.now(timezone.utc).isoformat(),
                             "outcome":toss.group(0).strip()})
             if fixture_page_ok:
-                terminal = re.search(r"\bmatch\s+(?:is\s+)?(?:completed|complete|ended|tied|abandoned|cancelled|canceled)\b|\bno\s+result\b|\bdrawn\b", text, re.I)
-                if not terminal:
-                    for team in teams:
-                        terminal = re.search(r"\b" + re.escape(team) + r"\s+won\s+by\s+\d+", text, re.I)
-                        if terminal:
-                            break
+                terminal = official_terminal_status(text, teams)
                 if terminal:
                     events.append({"kind":"terminal","match_key":state["match_key"],
                         "source_url":final_url,"source_type":"official",
