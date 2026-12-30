@@ -61,7 +61,7 @@ def official_terminal_status(text, teams):
     if terminal:
         return terminal
     for team in teams:
-        terminal = re.search(r"\b" + re.escape(team) + r"\s+won\s+by\s+\\d+", text, re.I)
+        terminal = re.search(r"\b" + re.escape(team) + r"\s+won\s+by\s+\d+", text, re.I)
         if terminal:
             return terminal
     return None
