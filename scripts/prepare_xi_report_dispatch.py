@@ -39,8 +39,8 @@ def _valid_sha256(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
-def _receipt_is_valid_for_fixture(receipt, key, kickoff):
-    """Only a Telegram-confirmed, hash-bound pre-kickoff report can be edited."""
+def _receipt_is_valid_for_fixture(receipt, key):
+    """Only a Telegram-confirmed, hash-bound report for this fixture can be edited."""
     if receipt.get("target_match_key") != key:
         return False
     if receipt.get("report_stage") not in {"squad_preview", "final_xi"}:
