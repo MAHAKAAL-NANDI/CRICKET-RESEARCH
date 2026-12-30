@@ -21,16 +21,16 @@ The generated Telegram alert image must preserve the 1254×1254 square aspect ra
 - Preserve the numbered columns **1 through 11**.
 - Every player must occupy exactly two subrows: **BAT** and **BALL**.
 - Preserve the **PLAYER** and **TYPE** columns and the reference table's alignment and compact grid.
-- Use the official, verified playing XI only. Do not fill a table with probable, placeholder, bench, substitute, or unconfirmed players.
+- Before official XIs are verified, show every player in both verified published squads with complete verified history. After both official XIs are verified, replace each published squad with exactly the confirmed 11. Never label a probable, bench, substitute, or unconfirmed player as an official XI member.
 
 ### Fail-closed Telegram delivery gate
 
 The Telegram send step MUST be blocked unless all of the following checks pass:
 
 - The target fixture, date, venue, and teams are verified and the match has not passed its scheduled start time.
-- Both official playing XIs are confirmed and contain exactly 11 unique players each.
+- Both published squads are verified against the exact fixture and every published-squad player has complete, source-verified history. Official XI confirmation is not required for the first alert; Setup 2 applies the confirmed 11 later.
 - All six report sections above are present and populated from verified source data. Unknown values must be marked unavailable/left blank as appropriate; never estimate or fabricate statistics.
-- The rendered image matches the approved square reference layout and includes both complete 11-player tables.
+- The rendered image matches the approved square reference layout and includes the complete published-squad player tables before toss, or exactly 11 verified players per team after XI confirmation.
 - The report belongs to the current target fixture; stale reports and previously generated images for another fixture must never be sent.
 
 If any check fails, **do not send a partial, text-only, alternative-layout, placeholder, or stale Telegram alert**. Report the failure in the workflow logs and wait for corrected/verified data. A successful workflow run by itself does not prove that Telegram delivery succeeded; delivery must be confirmed by the Telegram send step.
@@ -52,10 +52,10 @@ This project builds **one consolidated Excel workbook with one comparison worksh
 - The worksheet is configured for one-page A3 landscape printing.
 
 ## Live dismissal rule
-- The active best-to-next-best comparison list excludes players named in `live_state.dismissed_players` in `data/research.json`.
-- A dismissed player is removed from the visible list (both Batting and Bowling rows); remaining players keep their existing order.
+- The live batting pair excludes only explicitly confirmed dismissed batters in `live_state.dismissed_players`; this does not remove anyone from the official XI or player-history tables.
+- A dismissed batter leaves the active live batting pair. The player remains in the official XI and historical player records.
 - The official playing XI and historical player records remain preserved in the source data.
-- `scripts/update_dismissals.py` applies confirmed `status: out` entries from a normalized live-scorecard JSON payload to `live_state.dismissed_players`. It accepts only live match payloads, requires exact player-name matches after case/whitespace normalization, and refuses unknown names. The report generator then removes both rows for those players while preserving the source XI and historical records.\n- **Live-feed limitation:** this repository still has no connected scorecard provider or always-on poller that supplies that normalized payload. The dismissal filter and ingestion adapter are implemented and tested, but automatic real-time updates are not active until a live score feed is connected.
+- `scripts/update_dismissals.py` applies confirmed `status: out` entries from a normalized live-scorecard JSON payload to `live_state.dismissed_players`. It accepts only live match payloads, requires exact player-name matches after case/whitespace normalization, and refuses unknown names. The report generator then removes both rows for those players while preserving the source XI and historical records.\n- **Live-feed status:** Cricbuzz and Sportmonks polling adapters are wired into the scheduled five-minute Monitor Room. Each provider must still resolve the exact active fixture and pass the official-XI/player identity checks before it can update live state. Treat a provider as operational for a match only when that run's logs confirm a successful exact-fixture poll.
 
 ## Data integrity
 Only verified player and match data should be entered in `data/research.json`. Recent matches must be completed before the target match and newest first. Venue records must be from the exact same ground. Missing values remain blank; never estimate or fabricate figures. Players are grouped by their supplied role.
@@ -69,7 +69,7 @@ Only verified player and match data should be entered in `data/research.json`. R
 - The monitor updates `live_state.dismissed_players`, rebuilds the Excel report, and commits confirmed changes.
 - Setup and limitations: see [Cricbuzz dismissal monitor](docs/CRICBUZZ_DISMISSAL_MONITOR.md).
 
-**Important:** Cricbuzz does not provide a supported public developer API. This free integration uses undocumented public website endpoints, which may change or block automated access. The monitor is experimental and is not considered operational until a live match test succeeds. The current template has blank XI names, so populate the verified playing XI before expecting dismissal updates.
+**Important:** Cricbuzz does not provide a supported public developer API. This free integration uses undocumented public website endpoints, which may change or block automated access. The monitor is experimental and is not considered operational until a live match test succeeds. The Monitor Room waits until the kickoff-minus-one-hour boundary and a fixture-bound verified GOOGLE IT Telegram receipt. It then checks official XI sources every five minutes until both teams are verified; live dismissal updates remain fail-closed until the exact official XI is registered.
 
 
 ## Build
