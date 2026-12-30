@@ -136,6 +136,8 @@ def validate_player_history(player, target_date, target_format, target_gender, a
             raise SystemExit(
                 f"Squad preview blocked: {name} history[{index}] lacks accurate source name, canonical match date, or timezone-aware fetched_at provenance."
             )
+        if not str(record.get("opponent") or "").strip():
+            raise SystemExit(f"Squad preview blocked: {name} history[{index}] has a blank opponent field.")
         record_gender = str(record.get("gender") or "").casefold()
         format_error = player_history_format_error(record_format, record_gender, target_gender, accepted_formats, target_aliases)
         if format_error:
