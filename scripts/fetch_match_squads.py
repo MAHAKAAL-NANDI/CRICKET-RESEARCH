@@ -211,9 +211,22 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
         target_date = datetime.strptime(date_text, "%Y-%m-%d")
     except ValueError as exc:
         raise SystemExit("Squad refresh: fixture date is invalid.") from exc
-    date_pattern = rf"\b{target_date.day}\s+{target_date.strftime('%b')}\w*\s+{target_date.year}\b"
-    if not re.search(date_pattern, plain, flags=re.I):
-        raise SystemExit("Squad refresh: Cricket Australia article date does not match the configured fixture.")
+    # The official article is bound to this exact match through its embedded
+    # match ID, title, competition, teams and venue. Keep an editorial typo in
+    # its human-readable date line visible as evidence, but do not discard the
+    # otherwise fixture-matched published squads.
+    when_match = re.search(r"\bWhen\s*:\s*(.*?)(?=\bHow to watch\s*:|\bListen\s*:|\bBuy tickets\s*:|\bLive scores\s*:|$)", plain, flags=re.I)
+    article_date_text = re.sub(r"\s+", " ", when_match.group(1)).strip() if when_match else ""
+    article_day_month = re.search(
+        r"\b(\d{1,2})\s+([A-Za-z]+)\b", article_date_text, flags=re.I
+    )
+    article_date_conflict = False
+    if article_day_month:
+        article_month = article_day_month.group(2)[:3].casefold()
+        article_date_conflict = (
+            int(article_day_month.group(1)) != target_date.day
+            or article_month != target_date.strftime("%b").casefold()
+        )
 
     venue = str(target.get("venue") or "")
     venue_tokens = [token for token in re.findall(r"[a-z0-9]+", venue.casefold()) if len(token) > 3]
@@ -244,6 +257,8 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     return live, {
         "provider": "Cricket Australia", "source_url": url, "page_title": title,
         "match_id": match_id, "fetched_at": datetime.now(timezone.utc).isoformat(),
+        "article_date_text": article_date_text,
+        "article_date_conflict": article_date_conflict,
         "team_counts": {team: len(names) for team, names in live.items()},
     }
 

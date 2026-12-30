@@ -144,6 +144,48 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(evidence["provider"], "Cricket Australia")
         self.assertEqual(evidence["match_id"], "40735")
 
+    def test_cricket_australia_exact_match_article_survives_editorial_date_typo(self):
+        strikers = [
+            "Lachlan Bangs", "Mark Chapman", "Mackenzie Harvey", "Nathan McAndrew",
+            "Harry Nielsen", "Mitch Perry", "Lloyd Pope", "Haris Rauf",
+            "Jason Sangha", "Liam Scott", "Matt Short", "Ben Stokes",
+            "Tom Straker", "Jerrssis Wadia",
+        ]
+        stars = [
+            "Peter Siddle", "Finn Allen", "Austin Anlezark", "Liam Blackford",
+            "Hilton Cartwright", "Liam Hatcher", "Blake Macdonald", "Glenn Maxwell",
+            "Hamish McKenzie", "Craig Overton", "Jamie Overton", "Tom Rogers",
+            "Matt Spoors", "Mac Wright",
+        ]
+        html = (
+            "<html><head><title>Adelaide Strikers v Melbourne Stars: match preview</title></head><body>"
+            "CRICKET_MATCH_40736 Match #18 KFC BBL|16 Adelaide Oval Adelaide "
+            "<p><strong>When:</strong> Thursday 31 January. First ball at 6:45pm ACST</p>"
+            "<blockquote><p><strong>Adelaide Strikers: </strong>" + ", ".join(strikers) + "</p></blockquote>"
+            "<blockquote><p><strong>Melbourne Stars: </strong>" + ", ".join(stars) + "</p></blockquote>"
+            "</body></html>"
+        )
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
+        response.__enter__.return_value = response
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader._fetch_cricket_australia_published_squads(
+                "https://www.cricket.com.au/news/4629211/test-preview",
+                {
+                    "cricket_australia_match_id": "40736",
+                    "competition": "Big Bash League 2026-27",
+                    "date": "2026-12-31",
+                    "venue": "Adelaide Oval, Adelaide",
+                },
+                ["Adelaide Strikers", "Melbourne Stars"],
+            )
+        self.assertEqual(squads["Adelaide Strikers"], strikers)
+        self.assertEqual(squads["Melbourne Stars"], stars)
+        self.assertEqual(evidence["match_id"], "40736")
+        self.assertTrue(evidence["article_date_conflict"])
+        self.assertIn("31 January", evidence["article_date_text"])
+
     def test_verified_xi_does_not_trim_squads_before_history_collection(self):
         self.run_loader(preserve_published_squads=True)
         data = self.read_research()
