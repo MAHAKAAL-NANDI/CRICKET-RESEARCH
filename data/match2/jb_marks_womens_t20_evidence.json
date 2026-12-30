@@ -24,27 +24,6 @@
       "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index"
     },
     {
-      "date": "2026-02-10",
-      "teams": "Pakistan Women vs South Africa Women",
-      "score": "180/9 (20.0) vs 185/5 (20.0)",
-      "result": "South Africa Women won by 5 wickets",
-      "venue": "JB Marks Oval, Potchefstroom, South Africa",
-      "format": "T20I",
-      "gender": "female",
-      "gender_evidence": "PCB Women's T20I scorecard; CricketArchive women's T20 ground index",
-      "competition": "Pakistan Women tour of South Africa 2025/26, 1st T20I",
-      "source": "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
-      "sources": [
-        "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
-        "https://www.cricket.com.au/matches/series/CA%3A3112/south-africa-v-pakistan-t20is-2026-women",
-        "https://archive.nzc.nz/Grounds/1642_wtt.html"
-      ],
-      "match_id": "pcb:36553",
-      "validation_status": "verified",
-      "scorecard_verified": true,
-      "validation_method": "PCB official scorecard cross-checked with CricketArchive exact-ground index"
-    },
-    {
       "date": "2026-02-22",
       "teams": "South Western Districts Women vs North West Women",
       "score": "119/10 (20.0) vs 120/2 (15.3)",
@@ -86,6 +65,27 @@
       "validation_status": "verified",
       "scorecard_verified": true,
       "validation_method": "Women's scorecard totals cross-checked across independent season and venue results"
+    },
+    {
+      "date": "2026-02-10",
+      "teams": "Pakistan Women vs South Africa Women",
+      "score": "180/9 (20.0) vs 185/5 (20.0)",
+      "result": "South Africa Women won by 5 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "PCB Women's T20I scorecard; CricketArchive women's T20 ground index",
+      "competition": "Pakistan Women tour of South Africa 2025/26, 1st T20I",
+      "source": "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+      "sources": [
+        "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+        "https://www.cricket.com.au/matches/series/CA%3A3112/south-africa-v-pakistan-t20is-2026-women",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "pcb:36553",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "PCB official scorecard cross-checked with CricketArchive exact-ground index"
     },
     {
       "date": "2025-12-07",
