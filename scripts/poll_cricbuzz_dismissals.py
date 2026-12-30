@@ -374,8 +374,8 @@ def main():
         output_path = os.getenv("GITHUB_OUTPUT")
         if output_path:
             with open(output_path, "a", encoding="utf-8") as output:
-                output.write("newly_out=[]\\n")
-                output.write("snapshot_changed=false\\n")
+                output.write("newly_out=[]\n")
+                output.write("snapshot_changed=false\n")
         print("Cricbuzz live dismissal update skipped: " + xi_reason)
         return 0
 
