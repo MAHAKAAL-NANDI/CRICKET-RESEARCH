@@ -314,7 +314,7 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
 
 def normalize_team_name(value):
     normalized = " ".join(str(value or "").casefold().split())
-    normalized = re.sub(r"\b(women|woman|womens|men|mens|wmn)\b", " ", normalized)
+    normalized = re.sub(r"\b(women|woman|womens|men|mens|wmn|w|m)\b", " ", normalized)
     normalized = " ".join(normalized.split())
     aliases = {
         "sixers": "sydney sixers", "sydney": "sydney sixers",
