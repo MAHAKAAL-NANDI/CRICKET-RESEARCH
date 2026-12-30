@@ -98,7 +98,7 @@ def poll_official_sources(state):
                 terminal = re.search(r"\bmatch\s+(?:is\s+)?(?:completed|complete|ended|tied|abandoned|cancelled|canceled)\b|\bno\s+result\b|\bdrawn\b", text, re.I)
                 if not terminal:
                     for team in teams:
-                        terminal = re.search(r"\b" + re.escape(team) + r"\s+won\s+by\s+\\d+", text, re.I)
+                        terminal = re.search(r"\b" + re.escape(team) + r"\s+won\s+by\s+\d+", text, re.I)
                         if terminal:
                             break
                 if terminal:
