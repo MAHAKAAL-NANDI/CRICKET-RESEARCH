@@ -88,6 +88,29 @@ class FenStatsVenueTests(unittest.TestCase):
         self.assertEqual(len(by_team["South Africa Women"]), 2)
         self.assertEqual(len(by_team["India Women"]), 2)
 
+    def test_apply_filtered_rows_keeps_only_pre_target_womens_scorecards(self):
+        venue = "NWC Oval (Senwes Park / JB Marks Oval), Potchefstroom"
+        data = {"target_match": {"date": "2026-12-30", "team_1": "South Africa Women", "team_2": "India Women"}}
+        rows = []
+        for day in range(9, 20):
+            rows.append({
+                "date": f"2026-12-{day:02d}", "teams": "SA Women vs India Women",
+                "score": "179/6 vs 150/9", "result": "SA Women won by 29 runs",
+                "venue": venue, "format": "T20I", "gender": "female", "gender_evidence": "female",
+                "source": "https://fenstats.in/venue/senwes-park-potchefstroom",
+                "source_url": "https://fenstats.in/venue/senwes-park-potchefstroom",
+                "match_id": f"fenstats:{day}", "validation_status": "verified", "scorecard_verified": True,
+            })
+        rows.append({**rows[-1], "date": "2026-12-31", "match_id": "future"})
+        audit = {
+            "complete": True, "source_url": MODULE.venue_url(venue),
+            "declared_total": 12, "observed_total": 12, "format": "T20", "gender": "female",
+        }
+        ordered = MODULE.apply_filtered_rows(data, venue, rows, audit)
+        self.assertEqual(len(ordered), 10)
+        self.assertTrue(all(row["date"] < "2026-12-30" for row in ordered))
+        self.assertEqual(data["same_ground_last_5"]["coverage_by_team"]["India Women"], 5)
+
     def test_official_bcci_same_ground_scorecard_is_added_before_target_date(self):
         venue = "NWC Oval (Senwes Park / JB Marks Oval), Potchefstroom"
         rows = MODULE.known_official_ground_records(venue, "2026-12-30", "female")
