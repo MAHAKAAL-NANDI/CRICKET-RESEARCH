@@ -10,6 +10,21 @@ mr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mr)
 
 
+def player_record(name):
+    recent = [{
+        "match_id": f"{name}-{i}", "date": f"2025-12-{i:02d}",
+        "format": "T20", "gender": "male", "source_url": "https://www.espncricinfo.com/",
+        "batting": {"runs": 10 + i}, "bowling": {"status": "did_not_bowl"}
+    } for i in range(1, 11)]
+    return {
+        "name": name, "history_status": "complete_last_10",
+        "history_required_records": 10, "history_verified_records": 10,
+        "history_checked_at": "2025-12-29T12:00:00Z",
+        "history_sources_checked": ["https://www.icc-cricket.com/", "https://www.espncricinfo.com/"],
+        "recent_matches": recent,
+    }
+
+
 def report():
     teams = {"Alpha": [f"A{i}" for i in range(15)], "Beta": [f"B{i}" for i in range(15)]}
     return {
@@ -22,8 +37,8 @@ def report():
             "venue_last_10": {"complete": True, "verified_records": [{"source":"https://example.com"} for _ in range(10)]},
             "same_ground_last_5": {"complete": True, "verified_records": [{"source":"https://example.com"} for _ in range(2)]},
             "ground_stats": {"complete": True, "verified_records": [{"average_first_innings":150}]},
-            "team_1_players": {"complete": True, "verified_records": [{"name": f"A{i}"} for i in range(15)]},
-            "team_2_players": {"complete": True, "verified_records": [{"name": f"B{i}"} for i in range(15)]},
+            "team_1_players": {"complete": True, "verified_records": [player_record(f"A{i}") for i in range(15)]},
+            "team_2_players": {"complete": True, "verified_records": [player_record(f"B{i}") for i in range(15)]},
         },
         "published_squads": teams,
     }
@@ -53,6 +68,13 @@ class MonitorRoomTests(unittest.TestCase):
     def test_incomplete_report_rejected(self):
         bad = report(); bad["sections"]["venue_last_10"]["verified_records"] = []
         with self.assertRaises(ValueError): mr.validate_report(bad)
+
+    def test_blank_player_history_is_rejected_even_when_names_match(self):
+        bad = report()
+        bad["sections"]["team_1_players"]["verified_records"][0]["recent_matches"] = []
+        bad["sections"]["team_1_players"]["verified_records"][0]["history_verified_records"] = 0
+        with self.assertRaises(ValueError):
+            mr.validate_report(bad)
 
     def test_watchdog_starts_exactly_one_hour_before(self):
         before = datetime(2025,12,30,8,59,tzinfo=timezone.utc)
@@ -144,8 +166,8 @@ class MonitorRoomTests(unittest.TestCase):
         old_digest = first["report_sha256"]
         final = report()
         final["report_stage"] = "final_xi"
-        final["sections"]["team_1_players"]["verified_records"] = [{"name": f"A{i}"} for i in range(11)]
-        final["sections"]["team_2_players"]["verified_records"] = [{"name": f"B{i}"} for i in range(11)]
+        final["sections"]["team_1_players"]["verified_records"] = [player_record(f"A{i}") for i in range(11)]
+        final["sections"]["team_2_players"]["verified_records"] = [player_record(f"B{i}") for i in range(11)]
         final["official_playing_xi"] = {
             "source": "https://www.icc-cricket.com/matches/123/scorecard",
             "announced_at": "2025-12-30T09:05:00Z",
