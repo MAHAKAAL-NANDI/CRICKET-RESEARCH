@@ -62,7 +62,7 @@ def apply_evidence(data: dict, evidence: dict) -> bool:
             raise ValueError("JB Marks evidence contains a different or unverified gender.")
         if not row.get("teams") or len(re.split(r"\s+vs\s+", str(row["teams"]), flags=re.I)) != 2:
             raise ValueError("JB Marks evidence is missing its exact two-team identity.")
-        if not row.get("score") or len(re.split(r"\\s+vs\\s+", str(row["score"]), maxsplit=1, flags=re.I)) != 2:
+        if not row.get("score") or len(re.split(r"\s+vs\s+", str(row["score"]), maxsplit=1, flags=re.I)) != 2:
             raise ValueError("JB Marks evidence is missing both innings totals.")
         result = str(row.get("result") or "").casefold()
         if not result or any(term in result for term in ("dls", "revised target", "no result", "abandoned")):
