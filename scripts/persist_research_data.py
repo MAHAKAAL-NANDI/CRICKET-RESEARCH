@@ -4,6 +4,10 @@ import json, os, re, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from match_slot import slot_dir
+try:
+    from persistence_guard import require_current_head
+except ModuleNotFoundError:
+    from scripts.persistence_guard import require_current_head
 
 DATA = Path("data/research.json")
 
@@ -116,6 +120,9 @@ def publish(folder, target, base, local, unchanged, cleaned, expected_key):
 
 
 def main():
+    # Capture the commit this workflow run began from before any local refresh
+    # metadata is written. A stale run must not replace newer mainline research.
+    run_start_sha = git("rev-parse", "HEAD", capture=True).stdout.strip()
     if os.getenv("REFRESH_NEEDED", "").casefold() == "true":
         data = json.loads(DATA.read_text(encoding="utf-8"))
         match = data.get("target_match") or {}
@@ -147,6 +154,11 @@ def main():
     for attempt in range(1, 5):
         try:
             git("fetch", "origin", branch)
+            remote_head = git("rev-parse", "origin/" + branch, capture=True).stdout.strip()
+            changed_paths = git(
+                "diff", "--name-only", run_start_sha, remote_head, capture=True
+            ).stdout.splitlines()
+            require_current_head(run_start_sha, remote_head, target.as_posix(), changed_paths)
             git("reset", "--hard", "origin/" + branch)
             require_fixture_identity(folder, expected_fixture_key)
             if publish(folder, target, base, local, local_text == base_text, cleaned, expected_fixture_key):
