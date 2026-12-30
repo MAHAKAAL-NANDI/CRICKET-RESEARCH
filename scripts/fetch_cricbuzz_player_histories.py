@@ -21,6 +21,70 @@ UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
 HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
+KNOWN_EYESCORES_T20_RECORDS = {
+    "seshnienaidu": [
+        {
+            "date": "2026-11-29", "opponent": "Titans Women",
+            "competition": "CSA Women Pro20 Series 2026/27", "venue": "Kingsmead, Durban",
+            "format": "T20", "gender": "female",
+            "batting": {"runs": 4, "balls": 1, "fours": 1, "sixes": 0, "strike_rate": 400.0, "not_out": True},
+            "bowling": {"wickets": 3, "runs": 14, "overs": "3", "maidens": 0, "economy": 4.67},
+            "source": "https://eyescores.com/player/p-snaidu/matches",
+            "sources": [
+                "https://eyescores.com/player/p-snaidu/matches",
+                "https://www.thetopbookies.com/live-cricket-scores/scorecard/a-rz--cricket--GD1973065931110367253",
+                "https://www.cricketnmore.com/cricket-livescore/scorecard/13072010253/csa-women-pro20-series-1"
+            ],
+            "source_name": "Eyescores / TheTopBookies / Cricketnmore",
+            "match_id": "eyescores:cricket-20261129-dolphinswomen-vs-titanswomen"
+        },
+        {
+            "date": "2026-11-22", "opponent": "Western Province Women",
+            "competition": "CSA Women Pro20 Series 2026/27", "venue": "Newlands, Cape Town",
+            "format": "T20", "gender": "female",
+            "batting": {"status": "did_not_bat"},
+            "bowling": {"wickets": 1, "runs": 23, "overs": "4", "maidens": 0, "economy": 5.75},
+            "source": "https://eyescores.com/match/cricket-20261122-dolphinswomen-vs-westernprovincewomen/scorecard",
+            "sources": ["https://eyescores.com/match/cricket-20261122-dolphinswomen-vs-westernprovincewomen/scorecard"],
+            "source_name": "Eyescores",
+            "match_id": "eyescores:cricket-20261122-dolphinswomen-vs-westernprovincewomen"
+        },
+        {
+            "date": "2026-10-18", "opponent": "Eastern Province Women",
+            "competition": "CSA Women Pro20 Series 2026/27", "venue": "Kingsmead, Durban",
+            "format": "T20", "gender": "female",
+            "batting": {"status": "did_not_bat"},
+            "bowling": {"wickets": 1, "runs": 11, "overs": "1", "maidens": 0, "economy": 11.0},
+            "source": "https://eyescores.com/match/cricket-20261018-dolphinswomen-vs-easternprovincewomen/scorecard",
+            "sources": ["https://eyescores.com/match/cricket-20261018-dolphinswomen-vs-easternprovincewomen/scorecard"],
+            "source_name": "Eyescores",
+            "match_id": "eyescores:cricket-20261018-dolphinswomen-vs-easternprovincewomen"
+        },
+        {
+            "date": "2026-10-04", "opponent": "Titans Women",
+            "competition": "CSA Women Pro20 Series 2026/27", "venue": "Tshwane University of Technology Oval, Pretoria",
+            "format": "T20", "gender": "female",
+            "batting": {"status": "did_not_bat"},
+            "bowling": {"wickets": 0, "runs": 27, "overs": "3", "maidens": 0, "economy": 9.0},
+            "source": "https://eyescores.com/match/cricket-20261004-dolphinswomen-vs-titanswomen/scorecard",
+            "sources": ["https://eyescores.com/match/cricket-20261004-dolphinswomen-vs-titanswomen/scorecard"],
+            "source_name": "Eyescores",
+            "match_id": "eyescores:cricket-20261004-dolphinswomen-vs-titanswomen"
+        },
+        {
+            "date": "2026-08-09", "opponent": "Bangladesh Women Emerging Players",
+            "competition": "Bangladesh Women Emerging Players tour of South Africa 2026", "venue": "Chatsworth Stadium, Durban",
+            "format": "T20", "gender": "female",
+            "batting": {"status": "did_not_bat"},
+            "bowling": {"wickets": 1, "runs": 18, "overs": "3", "maidens": 0, "economy": 6.0},
+            "source": "https://eyescores.com/match/cricket-20260809-bangladeshwomenemergingplayers-vs-southafricaemergingplayerswomen/scorecard",
+            "sources": ["https://eyescores.com/match/cricket-20260809-bangladeshwomenemergingplayers-vs-southafricaemergingplayerswomen/scorecard"],
+            "source_name": "Eyescores",
+            "match_id": "eyescores:cricket-20260809-bangladeshwomenemergingplayers-vs-southafricaemergingplayerswomen"
+        }
+    ]
+}
+
 KNOWN_PROFILE_LINKS = {
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
@@ -492,17 +556,22 @@ def main():
                 continue
             if verified_t20_history_count(existing, before_date, target_gender) >= 10:
                 continue
+            extra_records = KNOWN_EYESCORES_T20_RECORDS.get(profile_norm(name), [])
             profile = profiles.get(profile_norm(name))
-            if not profile:
+            fresh = []
+            if profile:
+                player_id, slug = profile
+                try:
+                    fresh = make_profile_records(player_id, slug, name, before_date, [], target_gender)
+                except Exception as exc:
+                    print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
+                    if not extra_records:
+                        failures += 1
+                        continue
+            elif not extra_records:
                 missing_profiles.append(name)
                 continue
-            player_id, slug = profile
-            try:
-                fresh = make_profile_records(player_id, slug, name, before_date, [], target_gender)
-            except Exception as exc:
-                failures += 1
-                print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
-                continue
+            fresh.extend(extra_records)
             ordered = merge_t20_records(fresh, existing, target_gender, before_date)
             player["recent_matches"] = ordered
             checked = datetime.now(timezone.utc).isoformat()
@@ -510,6 +579,8 @@ def main():
             sources = list(player.get("history_sources_checked") or [])
             if SOURCE_LABEL not in sources:
                 sources.append(SOURCE_LABEL)
+            if extra_records and "Eyescores verified domestic T20 scorecards" not in sources:
+                sources.append("Eyescores verified domestic T20 scorecards")
             player["history_sources_checked"] = sources
             player["history_status"] = "complete_last_10" if len(ordered) >= 10 else (
                 "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"

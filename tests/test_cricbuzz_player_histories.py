@@ -28,6 +28,28 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["kaylareyneke"], ("36727", "kayla-reyneke-c"))
 
 
+    def test_seshnie_domestic_t20_scorecards_complete_latest_ten_history(self):
+        extra = cricbuzz.KNOWN_EYESCORES_T20_RECORDS["seshnienaidu"]
+        self.assertEqual(len(extra), 5)
+        self.assertTrue(all(row["format"] == "T20" and row["gender"] == "female" for row in extra))
+        self.assertTrue(all(row["match_id"] and row["source"].startswith("https://") for row in extra))
+        existing_dates = [
+            "2026-12-29", "2026-09-19", "2026-09-15", "2026-09-13",
+            "2026-09-11", "2024-09-20", "2024-09-18", "2024-09-16",
+        ]
+        existing = [{
+            "date": date, "opponent": "Opponent", "format": "T20I", "gender": "female",
+            "source": "https://www.cricbuzz.com/profile/test", "sources": ["https://www.cricbuzz.com/profile/test"],
+            "match_id": "test:" + date, "batting": {"status": "did_not_bat"},
+            "bowling": {"wickets": 0, "runs": 10, "overs": "2"},
+        } for date in existing_dates]
+        merged = merge_t20_records(extra, existing, "female", "2026-12-30")
+        self.assertEqual(len(merged), 10)
+        self.assertEqual(merged[0]["date"], "2026-12-29")
+        self.assertEqual(merged[1]["date"], "2026-11-29")
+        self.assertEqual(merged[2]["date"], "2026-11-22")
+        self.assertEqual(merged[-1]["date"], "2026-08-09")
+
     def test_batting_parser_keeps_pre_fixture_cross_format_records(self):
         html = """
         <table><thead><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr></thead>
