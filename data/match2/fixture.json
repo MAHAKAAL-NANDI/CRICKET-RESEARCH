@@ -19,8 +19,43 @@
     "venue_slug": "senwes-park-potchefstroom"
   },
   "squads": {
-    "South Africa Women": [],
-    "India Women": []
+    "South Africa Women": [
+      "Laura Wolvaardt",
+      "Anneke Bosch",
+      "Tazmin Brits",
+      "Nadine de Klerk",
+      "Annerie Dercksen",
+      "Sinalo Jafta",
+      "Marizanne Kapp",
+      "Ayabonga Khaka",
+      "Yasmeen Khan",
+      "Eliz-Mari Marx",
+      "Nonkululeko Mlaba",
+      "Seshnie Naidu",
+      "Kayla Reyneke",
+      "Tumi Sekhukhune",
+      "Chloé Tryon",
+      "Faye Tunnicliffe"
+    ],
+    "India Women": [
+      "Smriti Mandhana",
+      "Shafali Verma",
+      "Jemimah Rodrigues",
+      "Harmanpreet Kaur",
+      "Niki Prasad",
+      "Richa Ghosh",
+      "G. Kamalini",
+      "Anushka Sharma",
+      "Deepti Sharma",
+      "Sree Charani",
+      "Prema Rawat",
+      "Amanjot Kaur",
+      "Kranti Gaud",
+      "Nandni Sharma",
+      "Renuka Singh Thakur",
+      "Arundhati Reddy",
+      "Sayali Satghare"
+    ]
   },
   "player_roles": {
     "South Africa Women": {},
@@ -38,19 +73,67 @@
       "India Women": []
     }
   },
-  "squad_fallback_sources": [],
+  "squad_fallback_sources": [
+    "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced",
+    "https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa"
+  ],
   "squad_snapshot": {
-    "status": "pending",
+    "status": "verified",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "source_url": "",
-    "source_title": "",
-    "retrieved_at": null,
+    "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+    "source_title": "Proteas Women squads for India’s multi-format visit confirmed",
+    "retrieved_at": "2026-12-30T00:00:00Z",
     "provider_match_ids": {
       "cricbuzz": "169787"
     },
     "teams": {
-      "South Africa Women": [],
-      "India Women": []
-    }
+      "South Africa Women": [
+        "Laura Wolvaardt",
+        "Anneke Bosch",
+        "Tazmin Brits",
+        "Nadine de Klerk",
+        "Annerie Dercksen",
+        "Sinalo Jafta",
+        "Marizanne Kapp",
+        "Ayabonga Khaka",
+        "Yasmeen Khan",
+        "Eliz-Mari Marx",
+        "Nonkululeko Mlaba",
+        "Seshnie Naidu",
+        "Kayla Reyneke",
+        "Tumi Sekhukhune",
+        "Chloé Tryon",
+        "Faye Tunnicliffe"
+      ],
+      "India Women": [
+        "Smriti Mandhana",
+        "Shafali Verma",
+        "Jemimah Rodrigues",
+        "Harmanpreet Kaur",
+        "Niki Prasad",
+        "Richa Ghosh",
+        "G. Kamalini",
+        "Anushka Sharma",
+        "Deepti Sharma",
+        "Sree Charani",
+        "Prema Rawat",
+        "Amanjot Kaur",
+        "Kranti Gaud",
+        "Nandni Sharma",
+        "Renuka Singh Thakur",
+        "Arundhati Reddy",
+        "Sayali Satghare"
+      ]
+    },
+    "source_urls": {
+      "South Africa Women": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "India Women": "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced"
+    },
+    "verification_method": "Official Cricket South Africa T20I squad and official BCCI T20I squad for the December 2026 India tour; player lists cross-checked against the T20I-specific squads."
+  },
+  "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+  "squad_sources": {
+    "South Africa Women": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+    "India Women": "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced"
   }
 }
