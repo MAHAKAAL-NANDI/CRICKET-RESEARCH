@@ -1,4 +1,5 @@
 """Ensure report-code changes trigger an in-place Monitor Room refresh."""
+import re
 import unittest
 from pathlib import Path
 
@@ -6,10 +7,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class MonitorRefreshTriggerTests(unittest.TestCase):
+    def test_every_direct_monitor_script_call_is_a_push_trigger(self):
+        monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
+        schedule = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
+        invoked = set(re.findall(r"python(?:3)?\s+(scripts/[A-Za-z0-9_.-]+\.py)", monitor))
+        watched = set(re.findall(r'- "(scripts/[^"]+\.py)"', schedule))
+        self.assertFalse(invoked - watched, f"Monitor dependencies missing from push filters: {sorted(invoked - watched)}")
+
     def test_report_rendering_and_validation_changes_trigger_monitor(self):
         workflow = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
         for path in (
             ".github/workflows/build-report.yml",
+            ".github/workflows/monitor-schedule.yml",
+            ".github/workflows/cricbuzz-dismissal-monitor.yml",
             "scripts/render_template_image.py",
             "scripts/report_player_selection.py",
             "scripts/report_spec.py",
@@ -23,6 +33,8 @@ class MonitorRefreshTriggerTests(unittest.TestCase):
             "scripts/telegram_delivery_safety.py",
             "scripts/monitor_room_gate.py",
             "scripts/update_dismissals.py",
+            "scripts/live_match_display.py",
+            "scripts/player_name_aliases.py",
             "scripts/match_slot.py",
             "scripts/load_fixture_json.py",
             "scripts/poll_cricbuzz_playing_xi.py",

@@ -80,6 +80,9 @@ class TelegramDeliverySafetyTests(unittest.TestCase):
     def test_workflow_revision_hash_includes_renderer_dependencies(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn('"renderer_dependencies_sha256"', workflow)
+        self.assertIn('live_display = (data.get("live_state") or {}).get("live_display") or {}', workflow)
+        for field in ("current_batters", "next_expected_batter", "current_bowler", "next_expected_bowler"):
+            self.assertIn(f'"{field}"', workflow)
         for dependency in (
             "scripts/report_player_selection.py",
             "scripts/report_spec.py",
@@ -87,6 +90,8 @@ class TelegramDeliverySafetyTests(unittest.TestCase):
             "scripts/research_record_utils.py",
             "scripts/cricket_metrics.py",
             "scripts/venue_names.py",
+            "scripts/live_match_display.py",
+            "scripts/player_name_aliases.py",
         ):
             self.assertIn(dependency, workflow)
 

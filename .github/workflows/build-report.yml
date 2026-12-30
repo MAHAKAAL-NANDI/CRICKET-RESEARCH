@@ -393,6 +393,7 @@ jobs:
           # Stable fingerprint of report-visible research. This lets a corrected
           # squad preview replace an older incomplete image in the same Telegram
           # message instead of being suppressed as an already-delivered stage.
+          live_display = (data.get("live_state") or {}).get("live_display") or {}
           revision_payload = {
               "target_match": match,
               "teams": [
@@ -413,6 +414,13 @@ jobs:
               # Only dismissal membership changes the player list. Ignore
               # polling timestamps/source metadata to avoid needless edits.
               "dismissed_players": (data.get("live_state") or {}).get("dismissed_players"),
+              # The current batter/bowler strip is report-visible state too.
+              "live_display": {
+                  field: live_display.get(field) for field in (
+                      "status", "batting_team", "bowling_team", "current_batters",
+                      "next_expected_batter", "current_bowler", "next_expected_bowler",
+                  )
+              },
               # Include the renderer implementation so a corrected layout/section
               # fix triggers an in-place Telegram edit even when source data is unchanged.
               # Hash all report-visible rendering logic, not just the entrypoint.
@@ -426,6 +434,8 @@ jobs:
                       "scripts/research_record_utils.py",
                       "scripts/cricket_metrics.py",
                       "scripts/venue_names.py",
+                      "scripts/live_match_display.py",
+                      "scripts/player_name_aliases.py",
                   )
               },
           }
