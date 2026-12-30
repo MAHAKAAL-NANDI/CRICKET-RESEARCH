@@ -96,7 +96,7 @@ class TelegramDeliverySafetyTests(unittest.TestCase):
 
     def test_workflow_blocks_unresolved_pending_receipt(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
-        self.assertIn("unresolved_send_for_fixture(existing, key)", workflow)
+        self.assertIn("unresolved_send_for_fixture(image_receipt, key)", workflow)
         self.assertIn("Automatic resend is blocked to prevent duplicate alerts.", workflow)
 
 
