@@ -96,7 +96,8 @@ class SerperSearchTests(unittest.TestCase):
                 "organic": [{"title": "Player profile", "link": "https://www.espncricinfo.com/cricketers/player-123"}]
             }).encode())
 
-        result = search_google_html("player profile", num=20, opener=opener)
+        with patch.dict(os.environ, {"SERPER_API_KEY": "test-secret"}):
+            result = search_google_html("player profile", num=20, opener=opener)
         self.assertIn(
             '<a href="https://www.espncricinfo.com/cricketers/player-123">Player profile</a>',
             result,
