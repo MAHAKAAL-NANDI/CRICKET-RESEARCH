@@ -22,6 +22,7 @@ PROFILE_IDS = {
     # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
     # exact player-name search and profile-page identity.
     "hugoburdon": ("1292752", "hugo-burdon"),
+    "matthewgilkes": ("1081730", "matthew-gilkes"),
     "albertesterhuysen": ("1499151", "albert-esterhuysen"),
     "willmalajczuk": ("1503855", "will-malajczuk"),
     # Verified ESPNcricinfo profile ID; Google search is not required for this player.
