@@ -106,21 +106,41 @@ for sx in range(0,W*SCALE,stripe_width):
     d.rectangle((sx,0,min(W*SCALE-1,sx+stripe_width-1),H*SCALE-1),fill=stripe_colors[(sx//stripe_width)%len(stripe_colors)])
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY="#0A0A0A"; TEAM_A="#FF5A00"; TEAL="#0095A8"; GREEN="#2BD67B"; RED="#B83A2E"; WHITE="#080808"; TEXTWHITE="#F5F0E1"; INK="#F5F0E1"; EDGE="#B8860B"; PALE="#080808"; LIGHT="#181818"
+_FONT_PATH_CACHE = {}
+
 def font(n,b=False):
-    # Prefer the reference design's Space Grotesk / Inter fonts when installed;
-    # retain deterministic system fallbacks on runners without those font files.
-    candidates = (
-        ("/usr/share/fonts/truetype/space-grotesk/SpaceGrotesk-Bold.ttf",
-         "/usr/share/fonts/truetype/inter/Inter-Bold.ttf",
-         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if b else
-        ("/usr/share/fonts/truetype/inter/Inter-Regular.ttf",
-         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-    )
-    for path in candidates:
+    # Prefer the reference design's Space Grotesk / Inter fonts when installed.
+    # Search installed font folders once, so CI and the delivery runner use them
+    # even when distro package paths differ. DejaVu remains the fallback.
+    key = "bold" if b else "regular"
+    path = _FONT_PATH_CACHE.get(key)
+    if path is None:
+        preferred = (
+            ("/usr/share/fonts/truetype/space-grotesk/SpaceGrotesk-Bold.ttf",
+             "/usr/share/fonts/truetype/inter/Inter-Bold.ttf") if b else
+            ("/usr/share/fonts/truetype/inter/Inter-Regular.ttf",)
+        )
+        for candidate in preferred:
+            try:
+                ImageFont.truetype(candidate, 12)
+                path = candidate
+                break
+            except OSError:
+                continue
+        if path is None:
+            font_root = Path("/usr/share/fonts")
+            patterns = ("*SpaceGrotesk-Bold*.ttf", "*Inter-Bold*.ttf") if b else ("*Inter-Regular*.ttf",)
+            for pattern in patterns:
+                matches = sorted(font_root.rglob(pattern)) if font_root.exists() else []
+                if matches:
+                    path = str(matches[0])
+                    break
+        _FONT_PATH_CACHE[key] = path
+    if path:
         try:
             return ImageFont.truetype(path,round(n*SCALE*LAYOUT))
         except OSError:
-            continue
+            pass
     try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
 def txt(x,y,s,n=10,b=False,c=INK,anchor="mm"):
