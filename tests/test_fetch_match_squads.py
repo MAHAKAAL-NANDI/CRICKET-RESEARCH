@@ -269,6 +269,19 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             loader.load_verified_fixture_squad_snapshot(fixture, fixture["target_match"],
                                                         self.team_names, SystemExit("blocked"))
 
+    def test_preserve_mode_reports_live_source_failures_when_snapshot_is_absent(self):
+        live_failure = (
+            "Squad refresh: all live exact-fixture sources failed: "
+            "Cricbuzz HTTP 403 | Cricket Australia HTTP 401"
+        )
+        with patch.object(loader, "fetch_live_published_squads",
+                          side_effect=SystemExit(live_failure)):
+            with self.assertRaisesRegex(
+                SystemExit,
+                r"no verified official snapshot exists.*Cricbuzz HTTP 403.*Cricket Australia HTTP 401",
+            ):
+                loader.main(preserve_published_squads=True)
+
     def test_squad_refresh_never_uses_cached_names_when_all_live_sources_fail(self):
         with patch.object(loader, "_fetch_cricket_australia_published_squads",
                           side_effect=SystemExit("HTTP 401")), \

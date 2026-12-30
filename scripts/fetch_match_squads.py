@@ -278,7 +278,7 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
     date = str(target.get("date") or "").strip()
     key = "|".join([str(expected[0]), str(expected[1]), date])
     if snapshot.get("status") != "verified" or snapshot.get("fixture_key") != key:
-        raise SystemExit("Squad refresh: no verified official snapshot exists for this exact fixture.") from live_error
+        raise SystemExit("Squad refresh: no verified official snapshot exists for this exact fixture. Live-source failure details: " + str(live_error)) from live_error
     source_url = str(snapshot.get("source_url") or "").strip()
     if source_url != str(fixture.get("squad_source") or "").strip():
         raise SystemExit("Squad refresh: snapshot source does not match the configured official source.") from live_error
