@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplement incomplete men's T20/T20I player histories from Cricbuzz profile match tables."""
+"""Supplement incomplete T20-family player histories from Cricbuzz profile match tables."""
 import json
 import os
 import re
@@ -53,24 +53,24 @@ KNOWN_PROFILE_LINKS = {
     # Official CSA squad members absent from Cricbuzz's stale squad snapshot; IDs verified against their exact profile pages.
     "elizmarimarx": ("52467", "eliz-mari-marx"),
     "kaylareyneke": ("36727", "kayla-reyneke-c"),
-    "laurawolvaardt": ("11374", "wolvaardt-c"),
+    "laurawolvaardt": ("11374", "laura-wolvaardt"),
     "annekebosch": ("11918", "anneke-bosch"),
-    "tazminbrits": ("13684", "tazmin-brits-c"),
+    "tazminbrits": ("13684", "tazmin-brits"),
     "nadinedeklerk": ("12752", "nadine-de-klerk"),
     "anneriedercksen": ("39247", "annerie-dercksen"),
     "sinalojafta": ("11827", "sinalo-jafta"),
     "marizannekapp": ("9182", "marizanne-kapp"),
     "ayabongakhaka": ("11346", "ayabonga-khaka"),
     "yasmeenkhan": ("14537", "yasmeen-khan"),
-    "nonkululekomlaba": ("15470", "mlaba"),
+    "nonkululekomlaba": ("15470", "nonkululeko-mlaba"),
     "seshnienaidu": ("36718", "seshnie-naidu"),
-    "tumisekhukhune": ("14033", "sekhukhune"),
+    "tumisekhukhune": ("14033", "tumi-sekhukhune"),
     "chloetryon": ("9192", "chloe-tryon"),
     "fayetunnicliffe": ("14032", "faye-tunnicliffe"),
-    "smritimandhana": ("10012", "smriti-mandhana-c"),
+    "smritimandhana": ("10012", "smriti-mandhana"),
     "shafaliverma": ("14825", "shafali-verma"),
     "jemimahrodrigues": ("13517", "jemimah-rodrigues"),
-    "harmanpreetkaur": ("9082", "HarmanpreetKaur"),
+    "harmanpreetkaur": ("9082", "harmanpreet-kaur"),
     "nikiprasad": ("40773", "niki-prasad-c"),
     "richaghosh": ("16208", "richa-ghosh"),
     "anushkasharma": ("22286", "anushka-sharma"),
@@ -78,11 +78,12 @@ KNOWN_PROFILE_LINKS = {
     "premarawat": ("53030", "prema-rawat"),
     "amanjotkaur": ("22226", "amanjot-kaur"),
     "krantigaud": ("1448841", "kranti-gaud"),
-    "renukasinghthakur": ("14491", "renuka-singh"),
+    "renukasinghthakur": ("14491", "renuka-singh-thakur"),
     "arundhatireddy": ("13661", "arundhati-reddy"),
     "sayalisatghare": ("40826", "sayali-satghare"),
-    "gkamalini": ("1448805", "g-kamalini"),
+    "gkamalini": ("1448805", "gunalan-kamalini"),
     "sreecharani": ("41078", "shree-charani"),
+    "nandnisharma": ("1448901", "nandani-sharma"),
 }
 
 
