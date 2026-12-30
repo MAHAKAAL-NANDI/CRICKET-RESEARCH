@@ -477,7 +477,11 @@ jobs:
               and receipt_before_kickoff
               and existing.get("report_data_sha256") != revision_sha256
           )
-          edit_existing = changed_squad_preview or (
+          # A live_refresh invocation is explicitly an update request. Once a
+          # valid fixture-bound Telegram receipt exists, always target that same
+          # message ID; do not fall through to sendPhoto because first_sent_at
+          # was missing/malformed or stage metadata differs after report rebuild.
+          edit_existing = existing_page and live_refresh or changed_squad_preview or (
               existing_page and receipt_before_kickoff and live_refresh
               and (expected_stage == "final_xi" or existing.get("report_stage") == expected_stage)
           ) or (
