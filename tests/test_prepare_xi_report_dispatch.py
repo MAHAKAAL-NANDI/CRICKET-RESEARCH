@@ -1,6 +1,7 @@
 """Official XI arrival must edit the pre-kickoff report, even if XI verification is late."""
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts.prepare_xi_report_dispatch import prepare
