@@ -55,8 +55,11 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
             "target_match_key": "Team A|Team B|2026-12-19",
             "report_stage": "final_xi",
             "status": "telegram_confirmed",
+            "first_sent_at": "2026-12-19T03:00:00+00:00",
             "sent_at": now.isoformat(),
             "telegram_message_id": 123,
+            "payload_sha256": "a" * 64,
+            "report_data_sha256": "b" * 64,
         }
         dispatch, _, reason = prepare(data, now)
         self.assertFalse(dispatch)
@@ -82,11 +85,12 @@ class FinalXIDispatchCooldownTests(unittest.TestCase):
         self.assertIn("python scripts/prepare_xi_report_dispatch.py", workflow)
         self.assertIn("steps.persist.outputs.dispatch == 'true'", workflow)
 
-    def test_dispatch_after_kickoff_is_suppressed(self):
+    def test_dispatch_after_kickoff_runs_final_xi_build_under_strict_gate(self):
         now = datetime(2026, 12, 19, 8, 0, tzinfo=timezone.utc)
-        dispatch, _, reason = prepare(self.valid_data(), now)
-        self.assertFalse(dispatch)
-        self.assertIn("Kickoff has passed", reason)
+        dispatch, updated, reason = prepare(self.valid_data(), now)
+        self.assertTrue(dispatch)
+        self.assertEqual(updated["xi_report_dispatch"]["status"], "initial_final_xi_send_requested")
+        self.assertIn("strict final-XI readiness gate", reason)
 
     def test_missing_fixture_time_fails_closed(self):
         now = datetime(2026, 12, 19, 4, 5, tzinfo=timezone.utc)
