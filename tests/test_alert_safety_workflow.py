@@ -6,6 +6,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class AlertSafetyWorkflowTests(unittest.TestCase):
+    def test_report_preview_gate_writes_a_real_newline_to_github_output(self):
+        workflow = (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8")
+        expected = 'output.write("should_render=" + ("true" if should_render else "false") + "\\n")'
+        self.assertIn(expected, workflow)
+
     def test_delivery_receipt_is_persisted_before_research_refresh(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         receipt = workflow.index("- name: Record confirmed Telegram report delivery")
