@@ -282,5 +282,17 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
                 )
 
 
+    def test_active_fixture_per_team_sources_match_single_squad_page(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        source = fixture.get("squad_source")
+        expected = [fixture["target_match"]["team_1"], fixture["target_match"]["team_2"]]
+        self.assertTrue(source.startswith("https://"))
+        self.assertEqual(
+            {team: fixture.get("squad_sources", {}).get(team) for team in expected},
+            {team: source for team in expected},
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
