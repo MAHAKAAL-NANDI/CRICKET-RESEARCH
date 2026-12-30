@@ -34,12 +34,11 @@ try:
         decoded.load()
         if decoded.mode not in {"RGB", "RGBA"}:
             raise SystemExit(f"Telegram blocked: report PNG has unexpected color mode {decoded.mode}.")
-        extrema = decoded.getextrema()
-        if not isinstance(extrema, tuple) or len(extrema) < 3 or any(
-            not isinstance(channel, tuple) or channel[0] == channel[1]
-            for channel in extrema[:3]
-        ):
-            raise SystemExit("Telegram blocked: report PNG is blank or has a uniform color channel.")
+        # Reject a truly uniform raster, not a single uniform channel (valid
+        # templates may legitimately use a fixed channel value).
+        colors = decoded.convert("RGB").getcolors(maxcolors=2)
+        if colors is not None and len(colors) <= 1:
+            raise SystemExit("Telegram blocked: report PNG is blank or uniformly colored.")
 except (OSError, ValueError) as exc:
     raise SystemExit(f"Telegram blocked: report PNG integrity check failed: {exc}")
 print(
