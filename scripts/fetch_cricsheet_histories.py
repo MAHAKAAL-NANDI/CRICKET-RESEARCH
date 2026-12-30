@@ -668,9 +668,33 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
     return same
 
 
+def verified_t20_appearances(player, target_date):
+    """Count only unique, sourced, pre-fixture T20-family records of the target gender."""
+    verified = {}
+    for row in player.get("recent_matches") or []:
+        day = str(row.get("date") or "").strip()
+        opponent = norm(row.get("opponent"))
+        fmt = canonical_t20_format(row.get("format"))
+        gender = canonical_gender(row.get("gender"))
+        sources = list(row.get("sources") or []) + [row.get("source")]
+        sourced = bool(row.get("match_id")) and any(
+            isinstance(source, str) and source.startswith("https://") for source in sources
+        )
+        batting = row.get("batting")
+        bowling = row.get("bowling")
+        if (not day or day >= str(target_date or "") or not opponent or not fmt
+                or gender != TARGET_GENDER or not sourced
+                or not isinstance(batting, dict) or not batting
+                or not isinstance(bowling, dict) or not bowling):
+            continue
+        verified[(day, opponent, fmt)] = row
+    return len(verified)
+
+
 def official_xi_players(data, xi_verified, full_published_squads=False):
     """Return incomplete published-squad histories, unless final-XI collection is explicitly selected."""
     match = data.get("target_match") or {}
+    target_date = str(match.get("date") or "")
     allowed_by_team = None
     if xi_verified and not full_published_squads:
         match_key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
@@ -691,11 +715,9 @@ def official_xi_players(data, xi_verified, full_published_squads=False):
         allowed = allowed_by_team.get(team_name) if allowed_by_team is not None else None
         for player in team.get("players", []):
             name = str(player.get("name") or "").strip()
-            records = player.get("recent_matches") or []
-            unique_keys = {(str(row.get("date") or ""), norm(row.get("opponent"))) for row in records}
-            unique_keys.discard(("", ""))
             required = int(player.get("history_required_records", 10))
-            if name and (allowed is None or norm(name) in allowed) and len(unique_keys) < required:
+            verified_count = verified_t20_appearances(player, target_date)
+            if name and (allowed is None or norm(name) in allowed) and verified_count < required:
                 selected.append(player)
     return selected
 
@@ -906,12 +928,10 @@ def main():
 
     incomplete = []
     for player in player_by_key.values():
-        records=player.get("recent_matches") or []
-        keys={(str(record.get("date") or ""),norm(record.get("opponent"))) for record in records}
-        keys.discard(("", ""))
-        required=int(player.get("history_required_records",10))
-        if len(keys)<required:
-            incomplete.append(str(player.get("name") or "")+" ("+str(len(keys))+"/"+str(required)+" unique appearances)")
+        count = verified_t20_appearances(player, target_date)
+        required = int(player.get("history_required_records", 10))
+        if count < required:
+            incomplete.append(str(player.get("name") or "")+" ("+str(count)+"/"+str(required)+" verified T20-family appearances)")
     if incomplete:
         print("Still incomplete after Cricsheet: " + ", ".join(incomplete))
     else:
