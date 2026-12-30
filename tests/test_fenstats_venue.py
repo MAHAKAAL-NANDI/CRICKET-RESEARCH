@@ -95,7 +95,7 @@ class FenStatsVenueTests(unittest.TestCase):
         for day in range(9, 20):
             rows.append({
                 "date": f"2026-12-{day:02d}", "teams": "SA Women vs India Women",
-                "score": "179/6 vs 150/9", "result": "SA Women won by 29 runs",
+                "score": "179/6 (20.0) vs 150/9 (20.0)", "result": "SA Women won by 29 runs",
                 "venue": venue, "format": "T20I", "gender": "female", "gender_evidence": "female",
                 "source": "https://fenstats.in/venue/senwes-park-potchefstroom",
                 "source_url": "https://fenstats.in/venue/senwes-park-potchefstroom",
