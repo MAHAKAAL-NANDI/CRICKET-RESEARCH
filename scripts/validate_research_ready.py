@@ -475,7 +475,7 @@ def main():
         if (same.get("verified") is not True or same.get("coverage_complete") is not True
                 or not secure_source({"source": coverage_source})
                 or not isinstance(coverage_count, int) or isinstance(coverage_count, bool)
-                or coverage_count < 1 or coverage_count > 5 or len(records) != coverage_count):
+                or coverage_count != 5 or len(records) != 5):
             raise SystemExit(f"Report blocked: {name} same-ground history coverage is not independently complete ({len(records)}/{coverage_count or 5}).")
         keys=set()
         for record in records[:5]:
