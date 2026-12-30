@@ -6,7 +6,7 @@ on:
     paths: ["data/fixture.json", "data/match2/fixture.json"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   detect-changed-slots:
