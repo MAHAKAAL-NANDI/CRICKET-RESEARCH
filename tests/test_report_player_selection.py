@@ -18,6 +18,11 @@ class ReportPlayerSelectionTests(unittest.TestCase):
         reserves = [{"name": f"Reserve {i}"} for i in range(4)]
         self.assertEqual(select_report_players(xi_order + reserves, False), xi_order)
 
+    def test_dismissed_player_remains_in_official_xi_history_rows(self):
+        xi = [{"name": f"Player {i}"} for i in range(11)]
+        dismissed = ["Player 3", "Player 8"]
+        self.assertEqual(select_report_players(xi, False, dismissed), xi)
+
     def test_empty_or_missing_squad_is_safe(self):
         self.assertEqual(select_report_players(None, True), [])
 

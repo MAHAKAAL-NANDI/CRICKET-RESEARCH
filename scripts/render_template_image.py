@@ -84,12 +84,9 @@ try:
     dismissal_snapshot_fresh=(local_now>=kickoff and bool(match_id) and snapshot_match_id==match_id)
 except (ValueError,IndexError):
     dismissal_snapshot_fresh=False
-if dismissal_snapshot_fresh:
-    dismissed={player_key(n) for n in live_state.get("dismissed_players",[]) if player_key(n)}
-    for team in TEAMS:
-        listed=team.get("players",[])
-        team["players"]=[p for p in listed if player_key(p.get("name")) not in dismissed]
-        print(f"Live dismissal status: removed {len(listed)-len(team['players'])} dismissed player(s) for {team.get('name')}.")
+# Dismissals affect only the active live batting pair, never the official-XI
+# or player-history tables. The pair below comes from the fresh Cricbuzz
+# miniscore; dismissed players remain in their historical records.
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
 # Keep the square two-column report, but give the player tables substantially more room.
@@ -406,14 +403,14 @@ RX,RW=20,1112
 from report_player_selection import select_report_players
 
 def players(team,x,y,h,headcolor):
-    bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
+    bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (OFFICIAL PLAYING XI • PLAYER HISTORY) • LAST 10 MATCHES',headcolor,20)
     yy=y+42; namew=250; typew=150; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,28,"PUBLISHED SQUAD PLAYER" if partial_squad_report else "PLAYER","#0A0A0A",15,True,"#D4AF37")
     cell(x+4+namew,yy,typew,28,"HISTORY TYPE","#0A0A0A",13,True,"#D4AF37")
     for j in range(10):
         cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),"#0A0A0A",15,True,"#D4AF37")
     yy+=28
-    selected=select_report_players(team["players"], partial_squad_report)
+    selected=select_report_players(team["players"], partial_squad_report, live_state.get("dismissed_players", []))
     categories=("Batsman","All rounder","Bowler")
     def normalize_role(role, verified=True):
         if verified is False:

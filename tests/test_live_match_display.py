@@ -38,6 +38,16 @@ class LiveMatchDisplayTests(unittest.TestCase):
         self.assertEqual(result["batting_team"], "Team A")
         self.assertEqual(result["bowling_team"], "Team B")
 
+    def test_dismissed_batter_is_removed_from_live_pair_even_if_miniscore_lags(self):
+        self.research["live_state"] = {"dismissed_players": [self.names_a[0]]}
+        live = {"miniscore": {
+            "batsmanStriker": {"name": self.names_a[0]},
+            "batsmanNonStriker": {"name": self.names_a[1]},
+            "bowlerStriker": {"name": self.names_b[0]},
+        }}
+        result = extract_live_display(self.scorecard, self.research, "Cricbuzz public", live)
+        self.assertEqual(result["current_batters"], [self.names_a[1]])
+
     def test_unknown_or_missing_live_players_are_not_guessed(self):
         live = {"miniscore": {
             "batsmanStriker": {"name": "Unknown player"},
