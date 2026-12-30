@@ -48,6 +48,18 @@ def build_handoff(research, fixture, stage):
     ground_ok, reason = validate_ground_stats(venue[:10], ground)
     if not ground_ok:
         raise ValueError("Ground metrics are not verified: " + reason)
+    xi_teams = {}
+    if stage == "final_xi":
+        xi_ok, xi_reason = validate_official_xi(research)
+        if not xi_ok:
+            raise ValueError("Official XI is not independently valid for handoff: " + xi_reason)
+        xi_teams = (research.get("official_playing_xi") or {}).get("teams") or {}
+        for team in expected:
+            xi_names = [str(name).strip() for name in (xi_teams.get(team) or [])]
+            if len(xi_names) != 11 or len({name.casefold() for name in xi_names}) != 11:
+                raise ValueError("Final-XI handoff lacks exactly 11 verified names for " + team)
+            if not {name.casefold() for name in xi_names}.issubset({name.casefold() for name in published[team]}):
+                raise ValueError("Final-XI handoff contains a player outside the published squad for " + team)
     player_records = {}
     target_date = str(match.get("date") or "")
     target_format = str(match.get("format") or "T20").upper()
@@ -56,7 +68,8 @@ def build_handoff(research, fixture, stage):
         player_records[team] = []
         research_team = next(t for t in teams if str(t.get("name") or "") == team)
         by_name = {str(p.get("name") or "").strip().casefold(): p for p in research_team.get("players") or []}
-        for name in published[team]:
+        required_names = published[team] if stage == "squad_preview" else list(xi_teams[team])
+        for name in required_names:
             person = by_name.get(name.casefold())
             if person is None:
                 # The final-XI report may already have narrowed research players.
@@ -86,20 +99,6 @@ def build_handoff(research, fixture, stage):
             })
         if stage == "squad_preview" and len(player_records[team]) != len(published[team]):
             raise ValueError("Full published-squad player histories are not present for " + team)
-
-    if stage == "final_xi":
-        xi_ok, xi_reason = validate_official_xi(research)
-        if not xi_ok:
-            raise ValueError("Official XI is not independently valid for handoff: " + xi_reason)
-        xi_teams = (research.get("official_playing_xi") or {}).get("teams") or {}
-        for team in expected:
-            xi_names = [str(name).strip() for name in (xi_teams.get(team) or [])]
-            if len(xi_names) != 11 or len({name.casefold() for name in xi_names}) != 11:
-                raise ValueError("Final-XI handoff lacks exactly 11 verified names for " + team)
-            wanted = {name.casefold() for name in xi_names}
-            player_records[team] = [row for row in player_records[team] if row["name"].casefold() in wanted]
-            if len(player_records[team]) != 11:
-                raise ValueError("Final-XI player histories do not cover all 11 verified players for " + team)
 
     kickoff = parse_fixture_kickoff(match).astimezone(timezone.utc).isoformat()
     official_sources = []
