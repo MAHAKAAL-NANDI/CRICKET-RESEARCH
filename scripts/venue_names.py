@@ -21,6 +21,11 @@ ALIASES = {
     "ninja stadium": "bellerive oval",
     "blundstone arena": "bellerive oval",
     "bellerive oval hobart": "bellerive oval",
+    # Historical and current names for the Potchefstroom venue.
+    "nwc oval": "senwes park",
+    "jb marks oval": "senwes park",
+    "jb marks cricket oval": "senwes park",
+    "senwes park": "senwes park",
 }
 
 
