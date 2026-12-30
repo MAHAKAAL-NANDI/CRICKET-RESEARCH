@@ -293,7 +293,7 @@ def main():
         max_players = max((len(p) for p in grouped), default=0)
         if max_players == 0:
             ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=24)
-            ws.cell(row, 1, "Player names and verified records will appear here once researched.")
+            ws.cell(row, 1, f"No role-verified {group.lower()} records available; player histories are listed under UNVERIFIED.")
             ws.cell(row, 1).font = Font(name="Arial", size=7, italic=True, color=GREY)
             row += 1
             continue
