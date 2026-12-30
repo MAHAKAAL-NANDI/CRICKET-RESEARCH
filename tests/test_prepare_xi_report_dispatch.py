@@ -63,6 +63,27 @@ class PrepareXiReportDispatchTests(unittest.TestCase):
         self.assertEqual(updated["xi_report_dispatch"]["status"], "in_place_refresh_requested")
 
     @patch("scripts.prepare_xi_report_dispatch.validate_official_xi", return_value=(True, "verified"))
+    def test_existing_report_sent_after_kickoff_is_still_edited_in_place(self, _):
+        late_receipt = receipt()
+        late_receipt["first_sent_at"] = "2026-12-30T22:00:00+00:00"
+        late_receipt["sent_at"] = "2026-12-30T22:00:00+00:00"
+        data = data_with({"image_delivery": late_receipt})
+        dispatch, updated, reason = prepare(data, now=NOW_AFTER)
+        self.assertTrue(dispatch)
+        self.assertEqual(updated["xi_report_dispatch"]["status"], "in_place_refresh_requested")
+        self.assertIn("edit the existing", reason)
+
+    @patch("scripts.prepare_xi_report_dispatch.validate_official_xi", return_value=(True, "verified"))
+    def test_final_xi_receipt_sent_after_kickoff_still_suppresses_repeat(self, _):
+        late_receipt = receipt(stage="final_xi")
+        late_receipt["first_sent_at"] = "2026-12-30T22:00:00+00:00"
+        late_receipt["sent_at"] = "2026-12-30T22:00:00+00:00"
+        data = data_with({"image_delivery": late_receipt})
+        dispatch, _, reason = prepare(data, now=NOW_AFTER)
+        self.assertFalse(dispatch)
+        self.assertIn("final-XI Telegram receipt already exists", reason)
+
+    @patch("scripts.prepare_xi_report_dispatch.validate_official_xi", return_value=(True, "verified"))
     def test_wrong_fixture_receipt_cannot_authorize_in_place_edit(self, _):
         data = data_with({"image_delivery": receipt(key="Other A|Other B|2026-12-30")})
         dispatch, updated, reason = prepare(data, now=NOW_AFTER)
