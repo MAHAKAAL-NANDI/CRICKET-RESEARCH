@@ -48,7 +48,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(merged[0]["date"], "2026-12-29")
         self.assertEqual(merged[1]["date"], "2026-11-29")
         self.assertEqual(merged[2]["date"], "2026-11-22")
-        self.assertEqual(merged[-1]["date"], "2026-09-11")
+        self.assertEqual(merged[-1]["date"], "2026-08-09")
 
     def test_batting_parser_keeps_pre_fixture_cross_format_records(self):
         html = """
