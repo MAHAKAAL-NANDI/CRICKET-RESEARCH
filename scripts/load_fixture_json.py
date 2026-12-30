@@ -11,6 +11,10 @@ def player_record(name,prior=None,role_info=None):
     row=dict(prior or {}); row["name"]=name
     role_info=role_info or {"role":"Unverified","verified":False}
     row["role"]=role_info["role"]; row["role_verified"]=role_info["verified"]
+    row["role_category"]=role_info.get("role_category")
+    row["role_source_url"]=role_info.get("role_source_url")
+    row["role_source_name"]=role_info.get("role_source_name")
+    row["role_verified_at"]=role_info.get("role_verified_at")
     row.setdefault("batting",{}); row.setdefault("bowling",{})
     row.setdefault("recent_matches",[]); row.setdefault("history_required_records",10)
     return row
@@ -29,12 +33,26 @@ def main():
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
         if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
         squad_names[name]=roster
+    try:
+        from fetch_match_squads import build_role_info
+    except ModuleNotFoundError:
+        from scripts.fetch_match_squads import build_role_info
     role_config=fixture.get("player_roles") or {}; role_maps={}
     for team in names:
         role_maps[team]={}
         for role,players in (role_config.get(team) or {}).items():
-            for player in players:
-                role_maps[team][norm(player)]={"role":role,"verified":role!="Unverified"}
+            if isinstance(players,dict):
+                entries=[{"name":player_name,**(metadata if isinstance(metadata,dict) else {})}
+                         for player_name,metadata in players.items()]
+            elif isinstance(players,list):
+                entries=players
+            else:
+                entries=[]
+            for entry in entries:
+                metadata=entry if isinstance(entry,dict) else {}
+                player_name=str(metadata.get("name") or entry or "").strip()
+                if not player_name: continue
+                role_maps[team][norm(player_name)]=build_role_info(role,metadata)
     old_match=data.get("target_match") or {}
     old_key="|".join(str(old_match.get(k) or "") for k in ("team_1","team_2","date"))
     # Teams and date alone are not a unique fixture identity (double-headers,
