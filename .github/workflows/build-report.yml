@@ -780,6 +780,7 @@ jobs:
         if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && (steps.report_gate.outputs.ready == 'true')
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
+          MESSAGE_NOT_MODIFIED: ${{ steps.telegram.outputs.message_not_modified }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
           XI_CONFIRMED: ${{ steps.readiness.outputs.xi_confirmed }}
           PREVIEW_READY: ${{ steps.squad_preview.outputs.ready }}
@@ -795,6 +796,16 @@ jobs:
           data = json.loads(path.read_text(encoding="utf-8"))
           match = data.get("target_match") or {}
           key = "|".join(str(match.get(k) or "") for k in ("team_1", "team_2", "date"))
+          if os.environ.get("MESSAGE_NOT_MODIFIED") == "true":
+              receipt = data.get("image_delivery") or {}
+              message_id = int(os.environ.get("MESSAGE_ID", "0"))
+              if (receipt.get("target_match_key") != key
+                      or receipt.get("status") != "telegram_confirmed"
+                      or receipt.get("telegram_message_id") != message_id
+                      or message_id <= 0):
+                  raise SystemExit("Refusing unchanged-edit no-op without the exact fixture's confirmed delivery receipt.")
+              print("Telegram image is unchanged; confirmed receipt is preserved without rewriting.")
+              raise SystemExit(0)
           report_stage = os.environ.get("REPORT_STAGE", "")
           xi_confirmed = os.environ.get("XI_CONFIRMED") == "true"
           final_ready = os.environ.get("FINAL_READY") == "true"
