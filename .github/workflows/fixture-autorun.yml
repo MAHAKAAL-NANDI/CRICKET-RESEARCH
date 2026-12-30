@@ -6,18 +6,48 @@ on:
     paths: ["data/fixture.json", "data/match2/fixture.json"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  detect-changed-slots:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      slot1: ${{ steps.detect.outputs.slot1 }}
+      slot2: ${{ steps.detect.outputs.slot2 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Detect the fixture files changed by this push
+        id: detect
+        shell: bash
+        run: |
+          changed="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")"
+          printf '%s\n' "$changed"
+          if grep -Fxq 'data/fixture.json' <<<"$changed"; then
+            echo "slot1=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "slot1=false" >> "$GITHUB_OUTPUT"
+          fi
+          if grep -Fxq 'data/match2/fixture.json' <<<"$changed"; then
+            echo "slot2=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "slot2=false" >> "$GITHUB_OUTPUT"
+          fi
+
   report-slot-1:
-    if: github.event_name == 'push' && contains(toJSON(github.event.head_commit.modified), 'data/fixture.json')
+    needs: detect-changed-slots
+    if: needs.detect-changed-slots.outputs.slot1 == 'true'
     uses: ./.github/workflows/build-report.yml
     with:
       slot: "1"
     secrets: inherit
 
   report-slot-2:
-    if: github.event_name == 'push' && contains(toJSON(github.event.head_commit.modified), 'data/match2/fixture.json')
+    needs: detect-changed-slots
+    if: needs.detect-changed-slots.outputs.slot2 == 'true'
     uses: ./.github/workflows/build-report.yml
     with:
       slot: "2"
