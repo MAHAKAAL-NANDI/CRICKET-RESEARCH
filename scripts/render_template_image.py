@@ -107,6 +107,20 @@ for sx in range(0,W*SCALE,stripe_width):
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY="#0A0A0A"; TEAM_A="#FF5A00"; TEAL="#0095A8"; GREEN="#2BD67B"; RED="#B83A2E"; WHITE="#080808"; TEXTWHITE="#F5F0E1"; INK="#F5F0E1"; EDGE="#B8860B"; PALE="#080808"; LIGHT="#181818"
 def font(n,b=False):
+    # Prefer the reference design's Space Grotesk / Inter fonts when installed;
+    # retain deterministic system fallbacks on runners without those font files.
+    candidates = (
+        ("/usr/share/fonts/truetype/space-grotesk/SpaceGrotesk-Bold.ttf",
+         "/usr/share/fonts/truetype/inter/Inter-Bold.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if b else
+        ("/usr/share/fonts/truetype/inter/Inter-Regular.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    )
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path,round(n*SCALE*LAYOUT))
+        except OSError:
+            continue
     try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
 def txt(x,y,s,n=10,b=False,c=INK,anchor="mm"):
@@ -206,7 +220,7 @@ def form():
 def venue():
     # Show all ten actual fixtures (date, teams, full innings scores and result),
     # then a compact six-metric ground summary derived from those same scorecards.
-    x,y,w,h=LX,SY+158,LW,198
+    x,y,w,h=20,SY,1112,198
     panel(x,y,w,h)
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE","#B8860B",11)
     venue_key=canonical_ground(MATCH.get("venue"))
@@ -416,8 +430,11 @@ def players(team,x,y,h,headcolor):
                     cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,16,True)
             yy+=rh*2
     return yy+10
-# draw panels
-h2h();form();venue();ground()
+# Draw in the approved PDF sequence: venue sample + metrics, form/H2H,
+# same-ground results, then the two complete player-history tables.
+venue()
+SY=310
+h2h();form();ground()
 bottom=players(A,RX,SY+368,700,TEAM_A)
 bottom=players(B,RX,bottom,700,TEAL)
 im=im.crop((0,0,W*SCALE,min(H*SCALE,round(bottom*SCALE*LAYOUT))))
