@@ -29,6 +29,10 @@ def valid_https(url):
     parsed = urlparse(str(url or ""))
     return parsed.scheme == "https" and bool(parsed.netloc)
 
+def venue_gender_matches(record, target_gender):
+    """Require explicit venue-record gender to match the active fixture."""
+    return str((record or {}).get("gender") or "").casefold() == str(target_gender or "").casefold()
+
 
 def normalize_fixture_format(value):
     """Normalize explicit men's/women's fixture labels before format validation."""
@@ -161,6 +165,7 @@ def venue_key(row):
 
 
 def validate_sections(data, expected, target_date, target_venue, target_format):
+    target_gender = fixture_gender(data.get("target_match") or {})
     expected_sides = {norm(team) for team in expected}
     h2h = data.get("h2h_last_5") or []
     require_records(h2h, 5, "head-to-head last five", ("date", "teams", "score", "result", "source"))
@@ -177,14 +182,13 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     require_records(venue, 10, "exact-ground last ten", ("date", "teams", "score", "result", "venue", "source", "format"))
     keys = [venue_key(row) for row in venue[:10]]
     venue_name = canonical_ground(target_venue)
-    # Venue panels are restricted to men's T20-family scorecards only.
-    # ODI, Test, women's and unlabelled venue rows must never enter this sample.
+    # Venue panels use the target fixture's gender and T20-family formats only.
     format_aliases = {"T20", "T20I", "IT20"}
     if any(key is None for key in keys) or len(set(keys)) != 10 or any(str(r["date"]) >= target_date for r in venue[:10]):
         raise SystemExit("Squad preview blocked: exact-ground last ten must contain ten unique, pre-match scorecards.")
     if any(canonical_ground(row["venue"]) != venue_name
            or str(row["format"]).upper() not in format_aliases
-           or str(row.get("gender") or "").casefold() != "male"
+           or not venue_gender_matches(row, target_gender)
            or any(tag in str(row.get("result") or "").casefold()
                   for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned"))
            for row in venue[:10]):
