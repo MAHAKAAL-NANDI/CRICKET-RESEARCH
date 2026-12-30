@@ -9905,7 +9905,8 @@
     "highest_innings": 192,
     "lowest_completed_innings": 72,
     "highest_successful_chase": 185,
-    "lowest_successful_defence": 128
+    "lowest_successful_defence": 128,
+    "sample_description": "10 most recent completed matches at target venue, any teams, before target match"
   },
   "official_playing_xi": {
     "status": "pending",
@@ -9927,7 +9928,7 @@
   },
   "research_refresh": {
     "target_match_key": "South Africa Women|India Women|2026-12-30",
-    "refreshed_at": "2026-12-30T13:13:27.714193+00:00"
+    "refreshed_at": "2026-12-30T13:30:59.897618+00:00"
   },
   "selected_fixture": {
     "fixture_key": "South Africa Women|India Women|2026-12-30",
