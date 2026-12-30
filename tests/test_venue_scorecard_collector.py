@@ -61,6 +61,19 @@ class VenueScorecardCollectorTests(unittest.TestCase):
         self.assertEqual([r["match_id"] for r in result["records"]],
                          [str(i) for i in range(12, 2, -1)])
 
+    def test_collect_last_ten_accepts_only_fixture_gender_womens_scorecards(self):
+        rows = [record(i, i, match_gender="female") for i in range(1, 13)]
+        result = collect_last_ten(
+            rows, venue_id="392627",
+            venue_slug="dubai-international-cricket-stadium",
+            target_date="2025-02-01",
+            google_discovered_source_urls=self.discovered(rows),
+            target_gender="female",
+        )
+        self.assertEqual(result["status"], "verified", result)
+        self.assertEqual(len(result["records"]), 10)
+        self.assertTrue(all(row["match_gender"] == "female" for row in rows))
+
     def test_exclusions_before_slice_never_backfill(self):
         rows = self.records()[:9] + [
             record(30, 30, match_gender="female"),
