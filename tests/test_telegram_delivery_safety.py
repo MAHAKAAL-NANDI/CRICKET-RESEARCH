@@ -7,6 +7,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from telegram_delivery_safety import (
     has_valid_message_id,
+    is_unchanged_edit_response,
     make_pending_receipt,
     unresolved_send_for_fixture,
 )
