@@ -1,5 +1,6 @@
 import json
 import unittest
+from pathlib import Path
 
 from scripts.apply_jb_marks_womens_venue_evidence import EVIDENCE_PATH, apply_evidence
 
@@ -54,6 +55,14 @@ class JBMarksWomensVenueEvidenceTests(unittest.TestCase):
         self.assertEqual(len(same["by_team"]["India Women"]), 2)
         self.assertTrue(all(row["team"] == "South Africa Women" for row in same["by_team"]["South Africa Women"]))
         self.assertTrue(all(row["team"] == "India Women" for row in same["by_team"]["India Women"]))
+
+    def test_workflow_applies_ground_evidence_before_collector_early_stop(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "build-report.yml").read_text(encoding="utf-8")
+        self.assertLess(
+            workflow.index("Apply cross-verified JB Marks women's T20 venue history"),
+            workflow.index("Run independent section collectors"),
+        )
+        self.assertIn("cancel-in-progress: true", workflow)
 
     def test_does_not_apply_fixture_specific_evidence_to_another_match(self):
         data = self.fixture_data()
