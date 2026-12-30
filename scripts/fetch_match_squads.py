@@ -273,6 +273,7 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
         "cricket.com.au", "www.cricket.com.au", "web.cricket-australia.pulselive.com",
         "perthscorchers.com.au", "www.perthscorchers.com.au",
         "sydneythunder.com.au", "www.sydneythunder.com.au",
+        "cricket.co.za", "www.cricket.co.za", "links.cricket.co.za",
     }:
         raise SystemExit("Squad refresh: snapshot must come from an approved official cricket publisher.") from live_error
     try:
