@@ -691,6 +691,20 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     return len(fresh)
 
 
+def collection_failure_reason(final_count, source_errors, history_status=None):
+    """Only fail this player when verified coverage is still incomplete.
+
+    One source may fail (e.g. ESPN HTTP 403) while another source supplies the
+    required ten verified scorecards. Source errors remain logged, but they must
+    not override successful evidence coverage and block the report.
+    """
+    if int(final_count or 0) >= 10 or history_status == "complete_career_under_10":
+        return None
+    if source_errors:
+        return " | ".join(str(error) for error in source_errors)
+    return f"Only {int(final_count or 0)}/10 verified T20-family records after Cricbuzz and ESPN Google searches."
+
+
 def main(searcher=None, fetcher=None):
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
@@ -738,11 +752,20 @@ def main(searcher=None, fetcher=None):
             if count:
                 updated += 1
                 print(f"Google player history: {name} added {count} scorecards; retained {final_count}/10.")
-            if source_errors:
-                failures[name] = " | ".join(source_errors)
-                print(f"Google player history source issue for {name}: {failures[name]}", file=sys.stderr)
-            elif final_count < 10 and player.get("history_status") != "complete_career_under_10":
-                failures[name] = f"Only {final_count}/10 verified T20-family records after Cricbuzz and ESPN Google searches."
+            failure_reason = collection_failure_reason(
+                final_count, source_errors, player.get("history_status")
+            )
+            if failure_reason:
+                failures[name] = failure_reason
+                print(f"Google player history unresolved for {name}: {failure_reason}", file=sys.stderr)
+            elif source_errors:
+                # Coverage passed with verified scorecards despite a degraded
+                # source. Keep this diagnostic visible without failing readiness.
+                print(
+                    f"Google player history for {name} reached {final_count}/10; "
+                    f"non-blocking source issues: {' | '.join(source_errors)}",
+                    file=sys.stderr,
+                )
 
     data["google_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["google_player_history_updated_count"] = updated
