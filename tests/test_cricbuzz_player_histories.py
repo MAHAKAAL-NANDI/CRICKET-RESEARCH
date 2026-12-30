@@ -91,9 +91,9 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
 
     def test_verified_womens_squad_profiles_are_seeded_without_google_search(self):
         expected = {
-            "laurawolvaardt": ("11374", "wolvaardt-c"),
+            "laurawolvaardt": ("11374", "laura-wolvaardt"),
             "annekebosch": ("11918", "anneke-bosch"),
-            "tazminbrits": ("13684", "tazmin-brits-c"),
+            "tazminbrits": ("13684", "tazmin-brits"),
             "nadinedeklerk": ("12752", "nadine-de-klerk"),
             "anneriedercksen": ("39247", "annerie-dercksen"),
             "sinalojafta": ("11827", "sinalo-jafta"),
@@ -101,16 +101,16 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "ayabongakhaka": ("11346", "ayabonga-khaka"),
             "yasmeenkhan": ("14537", "yasmeen-khan"),
             "elizmarimarx": ("52467", "eliz-mari-marx"),
-            "nonkululekomlaba": ("15470", "mlaba"),
+            "nonkululekomlaba": ("15470", "nonkululeko-mlaba"),
             "seshnienaidu": ("36718", "seshnie-naidu"),
             "kaylareyneke": ("36727", "kayla-reyneke-c"),
-            "tumisekhukhune": ("14033", "sekhukhune"),
+            "tumisekhukhune": ("14033", "tumi-sekhukhune"),
             "chloetryon": ("9192", "chloe-tryon"),
             "fayetunnicliffe": ("14032", "faye-tunnicliffe"),
-            "smritimandhana": ("10012", "smriti-mandhana-c"),
+            "smritimandhana": ("10012", "smriti-mandhana"),
             "shafaliverma": ("14825", "shafali-verma"),
             "jemimahrodrigues": ("13517", "jemimah-rodrigues"),
-            "harmanpreetkaur": ("9082", "HarmanpreetKaur"),
+            "harmanpreetkaur": ("9082", "harmanpreet-kaur"),
             "nikiprasad": ("40773", "niki-prasad-c"),
             "richaghosh": ("16208", "richa-ghosh"),
             "anushkasharma": ("22286", "anushka-sharma"),
@@ -118,15 +118,29 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "premarawat": ("53030", "prema-rawat"),
             "amanjotkaur": ("22226", "amanjot-kaur"),
             "krantigaud": ("1448841", "kranti-gaud"),
-            "renukasinghthakur": ("14491", "renuka-singh"),
+            "renukasinghthakur": ("14491", "renuka-singh-thakur"),
             "arundhatireddy": ("13661", "arundhati-reddy"),
             "sayalisatghare": ("40826", "sayali-satghare"),
-            "gkamalini": ("1448805", "g-kamalini"),
+            "gkamalini": ("1448805", "gunalan-kamalini"),
             "sreecharani": ("41078", "shree-charani"),
+            "nandnisharma": ("1448901", "nandani-sharma"),
         }
         for player, profile in expected.items():
             with self.subTest(player=player):
                 self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS[player], profile)
+
+
+    def test_build_report_retries_cricbuzz_after_independent_collectors(self):
+        workflow = (ROOT / ".github" / "workflows" / "build-report.yml").read_text(encoding="utf-8")
+        collectors = workflow.index("- name: Run independent section collectors")
+        retry = workflow.index("- name: Final Cricbuzz recovery pass for every incomplete published-squad history")
+        ledger = workflow.index("- name: Refresh fixture-bound player-history ledger after squad/history updates")
+        self.assertLess(collectors, retry)
+        self.assertLess(retry, ledger)
+        retry_block = workflow[retry:ledger]
+        self.assertIn('FULL_PUBLISHED_SQUAD_HISTORY: "true"', retry_block)
+        self.assertIn("continue-on-error: true", retry_block)
+        self.assertIn("python scripts/fetch_cricbuzz_player_histories.py", retry_block)
 
     def test_profile_history_falls_back_to_www_when_mobile_is_blocked(self):
         batting = """
