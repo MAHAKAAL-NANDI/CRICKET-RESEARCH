@@ -235,8 +235,7 @@ def draw_live_match_strip():
     cell(left, y + 3, half, 17, str(live_display.get("batting_team") or "BATTING") + " • BATTING", TEAM_A, 10, True, CHIP_TEXT)
     cell(right, y + 3, half, 17, str(live_display.get("bowling_team") or "BOWLING") + " • BOWLING", TEAL, 10, True, CHIP_TEXT)
     batters = " • ".join(str(n) for n in (live_display.get("current_batters") or [])[:2] if n) or "Not confirmed"
-    if live_display.get("next_expected_batter"):
-        batters += " | NEXT EXPECTED: " + str(live_display["next_expected_batter"])
+    batters += " | NEXT EXPECTED: " + str(live_display.get("next_expected_batter") or "Not confirmed")
     bowler = "CURRENT: " + str(live_display.get("current_bowler") or "Not confirmed")
     bowler += " | NEXT EXPECTED: " + str(live_display.get("next_expected_bowler") or "Not confirmed")
     cell(left, y + 21, half, 36, batters, PALE, 11, True, INK, "left", 7)
