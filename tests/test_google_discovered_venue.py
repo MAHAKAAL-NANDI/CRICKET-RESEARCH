@@ -55,7 +55,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
     def test_consent_and_captcha_html_are_blocked_challenges(self):
         for html in ("<html><body>Before you continue to Google</body></html>",
                      "<html><body>Our systems have detected unusual traffic <div class='g-recaptcha'></div></body></html>"):
-            with patch.object(google_venue, "fetch", return_value=html):
+            with patch.object(google_venue, "search_google_html", return_value=html):
                 with self.assertRaises(google_venue.DiscoveryError) as caught:
                     google_venue.discover_source_url("exact query", "venue-slug", {"primecaptain.com"})
             self.assertEqual(caught.exception.status, "blocked_or_challenge")
@@ -64,7 +64,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         exact = "<html><body><a href='https://example.org/other'>other</a></body></html>"
         alias = '<html><body><a href="https://primecaptain.com/cricket/records/venues-grounds/venue-slug/twenty20-internationals-1/">Venue</a></body></html>'
         attempts = []
-        with patch.object(google_venue, "fetch", side_effect=[exact, alias]):
+        with patch.object(google_venue, "search_google_html", side_effect=[exact, alias]):
             found = google_venue.discover_source_url("exact quoted query", "venue-slug",
                 {"primecaptain.com"}, alias_query="broad venue alias", attempts=attempts)
         self.assertIn("venue-slug", found)
@@ -74,7 +74,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
 
     def test_zero_hits_after_alias_retry_is_empty_discovery(self):
         html = "<html><body><a href='https://example.org/other'>other</a></body></html>"
-        with patch.object(google_venue, "fetch", return_value=html):
+        with patch.object(google_venue, "search_google_html", return_value=html):
             with self.assertRaises(google_venue.DiscoveryError) as caught:
                 google_venue.discover_source_url("exact", "venue-slug", {"primecaptain.com"},
                                                   alias_query="broad")
@@ -82,7 +82,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
 
     def test_same_ground_history_is_separate_for_each_team(self):
         rows = [
-            {"date":f"2025-01-{i:02d}", "teams":teams, "score":"150/5 vs 140/8"}
+            {"date":f"2025-01-{i:02d}", "teams":teams, "score":"150/5 vs 140/8", "validation_status":"verified"}
             for i, teams in enumerate(
                 ["Team A vs X", "Team B vs Y", "Team A vs Z", "Team B vs Q",
                  "Team A vs R", "Team B vs S", "Team A vs T", "Team B vs U",
@@ -97,7 +97,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
 
     def test_same_ground_history_normalizes_bbl_abbreviations(self):
         rows = [
-            {"date": f"2025-02-{i:02d}", "teams": teams, "score": "150/5 vs 140/8"}
+            {"date": f"2025-02-{i:02d}", "teams": teams, "score": "150/5 vs 140/8", "validation_status": "verified"}
             for i, teams in enumerate(
                 ["Sixers vs Stars", "Heat vs Thunder", "Sydney Sixers vs Renegades",
                  "Brisbane Heat vs Hurricanes", "Sixers vs Scorchers",
@@ -120,6 +120,23 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         row.pop("gender")
         self.assertFalse(google_venue.is_eligible_mens_t20_venue_row(row, "Sydney Cricket Ground", "2025-12-31"))
 
+    def test_aggregate_summaries_never_enter_venue_or_same_ground_panels(self):
+        aggregate = {
+            "date": "2025-01-01", "teams": "Side A vs Side B",
+            "score": "150/5 vs 140/8", "result": "Side A won by 10 runs",
+            "venue": "Sydney Cricket Ground", "format": "T20I", "gender": "male",
+            "source": "https://primecaptain.com/results",
+            "source_url": "https://primecaptain.com/totals",
+            "validation_status": "aggregate_summary_not_scorecard_reconciled",
+        }
+        self.assertFalse(google_venue.is_eligible_mens_t20_venue_row(
+            aggregate, "Sydney Cricket Ground", "2025-12-31"
+        ))
+        by_team = google_venue.build_same_ground_by_team(
+            [aggregate], ["Side A", "Side B"]
+        )
+        self.assertEqual(by_team, {"Side A": [], "Side B": []})
+
     def test_barabati_stadium_resolves_to_known_exact_ground_records(self):
         self.assertEqual(
             google_venue.venue_slug("Barabati Stadium, Cuttack, India"),
@@ -137,7 +154,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
 
     def test_discovers_allowlisted_espncricinfo_ground_results(self):
         page = '<a href="https://www.cricinfo.com/records/ground/team-match-results/ind-niranjan-shah-stadium-rajkot-2401/twenty20-matches-6">Match results</a>'
-        with patch.object(google_venue, "fetch", return_value=page):
+        with patch.object(google_venue, "search_google_html", return_value=page):
             found = google_venue.discover_source_url("Rajkot T20 match results", "ind-niranjan-shah-stadium-rajkot", {"cricinfo.com", "www.cricinfo.com"})
         self.assertIn("/team-match-results/", found)
     def test_collect_rows_requires_both_innings_and_excludes_target_date(self):
