@@ -394,7 +394,7 @@ def primary_venue_sample_complete(rows, venue, target_date, target_gender="male"
     return len(keys) >= 10
 
 def build_same_ground_by_team(rows, team_names):
-    """Return each finalist's five latest men's T20-family appearances at this venue."""
+    """Return each finalist's five latest fixture-gender T20-family appearances at this venue."""
     result = {}
     for team_name in team_names:
         wanted = normalize_team_name(team_name)
@@ -501,7 +501,7 @@ def main():
     same_candidates = []
     for rows in prior_by_team.values():
         same_candidates.extend(row for row in (rows or [])
-                              if is_eligible_mens_t20_venue_row(row, venue, target_date))
+                              if is_eligible_t20_venue_row(row, venue, target_date, target_gender))
     same_candidates.extend(unique.values())
     same_unique = {}
     for item in same_candidates:
