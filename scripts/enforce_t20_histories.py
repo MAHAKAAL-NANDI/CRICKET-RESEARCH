@@ -133,6 +133,8 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
                     continue
                 if not isinstance(row.get("bowling"), dict) or not row.get("bowling"):
                     continue
+                if not str(row.get("opponent") or "").strip():
+                    continue
                 row["format"] = record_format
                 row["gender"] = record_gender
                 rows.append(row)
