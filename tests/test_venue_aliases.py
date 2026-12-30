@@ -43,7 +43,7 @@ class VenueAliasTests(unittest.TestCase):
             "score": "130/10 (18.4) vs 131/4 (14.0)",
             "result": "Perth Scorchers won by 6 wickets",
             "venue": "Perth Stadium", "source_url": "https://fenstats.in/venue/perth-stadium",
-            "gender_evidence": "male",
+            "gender_evidence": "male", "validation_status": "verified",
         }
         self.assertTrue(is_eligible_mens_t20_venue_row(
             row, "Perth Stadium (Optus Stadium), Perth, Australia", "2026-12-26"
