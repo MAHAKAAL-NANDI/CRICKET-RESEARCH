@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "setup2-monitor-room"))
 from scripts.fixture_time import parse_fixture_kickoff
-from scripts.validate_research_ready import validate_ground_stats
+from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
+from scripts.validate_squad_preview import validate_player_history
 from scripts.xi_validation import validate_official_xi
 from monitor_room import safe_key, match_key, validate_report, write_json
 
@@ -48,6 +49,9 @@ def build_handoff(research, fixture, stage):
     if not ground_ok:
         raise ValueError("Ground metrics are not verified: " + reason)
     player_records = {}
+    target_date = str(match.get("date") or "")
+    target_format = str(match.get("format") or "T20").upper()
+    target_gender = fixture_gender(match)
     for team in expected:
         player_records[team] = []
         research_team = next(t for t in teams if str(t.get("name") or "") == team)
@@ -61,11 +65,24 @@ def build_handoff(research, fixture, stage):
                 if stage != "final_xi":
                     raise ValueError("Published-squad history missing for " + name)
                 continue
+            # Re-run the same strict per-player validator at the handoff boundary.
+            # Do not rely only on an earlier workflow step or on the presence of a name.
+            try:
+                validate_player_history(person, target_date, target_format, target_gender)
+            except SystemExit as exc:
+                raise ValueError(f"Player history is not complete for {team}/{name}: {exc}") from exc
+            coverage_ok, coverage_reason = validate_player_history_coverage(person)
+            if not coverage_ok:
+                raise ValueError(f"Player history coverage is not verified for {team}/{name}: {coverage_reason}")
             player_records[team].append({
                 "name": name, "history_status": person.get("history_status"),
+                "history_required_records": person.get("history_required_records", 10),
+                "history_verified_records": person.get("history_verified_records", len(person.get("recent_matches") or [])),
                 "history_checked_at": person.get("history_checked_at"),
-                "recent_matches": person.get("recent_matches") or [],
                 "history_sources_checked": person.get("history_sources_checked") or [],
+                "history_no_appearances_evidence": person.get("history_no_appearances_evidence"),
+                "history_career_coverage": person.get("history_career_coverage"),
+                "recent_matches": person.get("recent_matches") or [],
             })
         if stage == "squad_preview" and len(player_records[team]) != len(published[team]):
             raise ValueError("Full published-squad player histories are not present for " + team)
