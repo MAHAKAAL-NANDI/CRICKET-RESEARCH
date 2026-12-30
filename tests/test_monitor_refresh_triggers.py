@@ -18,6 +18,8 @@ class MonitorRefreshTriggerTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
         for path in (
             ".github/workflows/build-report.yml",
+            ".github/workflows/monitor-schedule.yml",
+            ".github/workflows/cricbuzz-dismissal-monitor.yml",
             "scripts/render_template_image.py",
             "scripts/report_player_selection.py",
             "scripts/report_spec.py",
