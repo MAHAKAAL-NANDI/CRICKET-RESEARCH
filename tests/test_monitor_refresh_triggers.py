@@ -23,6 +23,21 @@ class MonitorRefreshTriggerTests(unittest.TestCase):
             "scripts/telegram_delivery_safety.py",
             "scripts/monitor_room_gate.py",
             "scripts/update_dismissals.py",
+            "scripts/match_slot.py",
+            "scripts/load_fixture_json.py",
+            "scripts/poll_cricbuzz_playing_xi.py",
+            "scripts/verify_official_board_xi.py",
+            "scripts/fetch_match_squads.py",
+            "scripts/fetch_cricsheet_histories.py",
+            "scripts/fetch_cricket_australia_histories.py",
+            "scripts/fetch_bigballsdata_histories.py",
+            "scripts/poll_cricbuzz_dismissals.py",
+            "scripts/poll_sportmonks_dismissals.py",
+            "scripts/cleanup_completed_match.py",
+            "scripts/persist_research_data.py",
+            "scripts/build_report.py",
+            "scripts/xi_validation.py",
+            "scripts/poll_official_xi.py",
         ):
             with self.subTest(path=path):
                 self.assertIn(f'- "{path}"', workflow)
