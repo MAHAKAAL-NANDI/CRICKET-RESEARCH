@@ -55,7 +55,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -74,11 +78,15 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -147,7 +155,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -172,7 +183,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -198,7 +212,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -224,7 +241,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-17",
@@ -247,7 +267,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-17",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-13",
@@ -270,7 +294,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-13",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-12",
@@ -293,7 +321,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-10",
@@ -316,7 +348,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-09",
@@ -339,7 +375,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-09",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-04",
@@ -362,7 +402,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-04",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -423,7 +467,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -448,7 +495,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -473,7 +523,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -498,7 +551,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-11",
@@ -523,7 +579,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23794"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23794",
+              "match_date": "2026-01-11",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-09",
@@ -548,7 +607,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790",
+              "match_date": "2026-01-09",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-06",
@@ -573,7 +635,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23787"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23787",
+              "match_date": "2026-01-06",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-04",
@@ -598,7 +663,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23785"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23785",
+              "match_date": "2026-01-04",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-12-31",
@@ -623,7 +691,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23779"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23779",
+              "match_date": "2025-12-31",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-12-27",
@@ -648,7 +719,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23775"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23775",
+              "match_date": "2025-12-27",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -707,7 +781,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -731,7 +808,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-12",
@@ -758,7 +838,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-10",
@@ -781,7 +865,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-08",
@@ -808,7 +896,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-08",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-05",
@@ -835,7 +927,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-05",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-03",
@@ -858,7 +954,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-03",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-06-26",
@@ -881,7 +981,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-06-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-06-07",
@@ -908,7 +1012,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-06-07",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-06-05",
@@ -935,7 +1043,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-06-05",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -991,7 +1103,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -1011,7 +1126,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -1032,7 +1150,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -1053,7 +1174,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -1078,7 +1202,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40933"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40933",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -1103,7 +1230,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-29",
@@ -1123,7 +1253,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40931"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40931",
+              "match_date": "2026-08-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-28",
@@ -1148,7 +1281,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40928"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40928",
+              "match_date": "2026-08-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-26",
@@ -1168,7 +1304,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40922"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40922",
+              "match_date": "2026-08-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-25",
@@ -1193,7 +1332,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40920"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40920",
+              "match_date": "2026-08-25",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -1259,7 +1401,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23766"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2025-12-17",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-12-14",
@@ -1284,7 +1429,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23763"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2025-12-14",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-01-24",
@@ -1309,7 +1457,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20906"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2025-01-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-01-21",
@@ -1334,7 +1485,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20904"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2025-01-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2021-01-01",
@@ -1357,7 +1511,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2021-01-01",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -1427,7 +1585,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -1451,7 +1612,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -1476,7 +1640,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -1501,7 +1668,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-10",
@@ -1524,7 +1694,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-17",
@@ -1549,7 +1723,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23800"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-17",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-13",
@@ -1573,13 +1750,16 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23796"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-13",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-11",
@@ -1598,13 +1778,16 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 2,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23794"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-11",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-09",
@@ -1628,13 +1811,16 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-09",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-06",
@@ -1659,7 +1845,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23787"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-06",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -1719,7 +1908,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -1743,7 +1935,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -1768,7 +1963,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -1787,13 +1985,16 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 5,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-16",
@@ -1812,11 +2013,15 @@
                 "maidens": 0,
                 "runs": 52,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-15",
@@ -1839,7 +2044,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-15",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-10",
@@ -1866,7 +2075,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-08",
@@ -1885,11 +2098,15 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 2,
-                "economy": 6.0
+                "economy": 6
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-08",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-05",
@@ -1912,7 +2129,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-05",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-04",
@@ -1939,7 +2160,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-04",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -2000,7 +2225,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -2025,7 +2253,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -2046,7 +2277,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -2067,7 +2301,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -2092,7 +2329,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40933"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40933",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -2117,7 +2357,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-29",
@@ -2142,7 +2385,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40931"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40931",
+              "match_date": "2026-08-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-28",
@@ -2167,7 +2413,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40928"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40928",
+              "match_date": "2026-08-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-17",
@@ -2188,7 +2437,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23800"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-17",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-13",
@@ -2214,7 +2466,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23796"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-13",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -2279,7 +2534,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -2308,7 +2566,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -2334,7 +2595,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -2360,7 +2624,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-12",
@@ -2387,7 +2654,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-10",
@@ -2410,11 +2681,15 @@
                 "maidens": 0,
                 "runs": 16,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-05",
@@ -2437,11 +2712,15 @@
                 "maidens": 0,
                 "runs": 44,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-05",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-04",
@@ -2468,7 +2747,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-04",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-01",
@@ -2491,11 +2774,15 @@
                 "maidens": 0,
                 "runs": 39,
                 "wickets": 0,
-                "economy": 13.0
+                "economy": 13
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-01",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-06-26",
@@ -2522,7 +2809,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-06-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -2583,7 +2874,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -2608,7 +2902,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -2638,7 +2935,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -2668,7 +2968,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-12",
@@ -2691,7 +2994,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-08-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-09",
@@ -2714,7 +3021,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-08-09",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-05",
@@ -2741,7 +3052,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-08-05",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-03",
@@ -2768,7 +3083,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-08-03",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-29",
@@ -2791,7 +3110,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-25",
@@ -2814,7 +3137,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-25",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -2879,7 +3206,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -2908,7 +3238,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -2938,7 +3271,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -2962,13 +3298,16 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 0,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-08-11",
@@ -2995,7 +3334,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2024-08-11",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-08-08",
@@ -3018,11 +3361,15 @@
                 "maidens": 0,
                 "runs": 3,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2024-08-08",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-08-06",
@@ -3049,7 +3396,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2024-08-06",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-04-03",
@@ -3072,12 +3423,16 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               },
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/ipl_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2023-04-03",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-03-31",
@@ -3101,7 +3456,11 @@
               "sources": [
                 "https://cricsheet.org/downloads/ipl_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/ipl_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2023-03-31",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2022-11-13",
@@ -3124,12 +3483,16 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2022-11-13",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -3231,7 +3594,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40733",
+              "match_date": "2026-12-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-23",
@@ -3260,7 +3626,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
+              "match_date": "2026-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -3290,7 +3659,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-16",
@@ -3309,13 +3681,16 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -3344,7 +3719,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40933"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40933",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -3373,7 +3751,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-29",
@@ -3402,7 +3783,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40931"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40931",
+              "match_date": "2026-08-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-28",
@@ -3431,7 +3815,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40928"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40928",
+              "match_date": "2026-08-28",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-26",
@@ -3460,7 +3847,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40922"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40922",
+              "match_date": "2026-08-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-25",
@@ -3489,7 +3879,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40920"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40920",
+              "match_date": "2026-08-25",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -3573,7 +3966,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -3597,7 +3993,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-21",
@@ -3627,7 +4026,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -3646,13 +4048,16 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 1,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-11",
@@ -3675,7 +4080,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-11",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-06-24",
@@ -3702,7 +4111,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-06-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-06-20",
@@ -3721,11 +4134,15 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 3,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-06-20",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-06-19",
@@ -3744,11 +4161,15 @@
                 "maidens": 0,
                 "runs": 27,
                 "wickets": 2,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-06-19",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-04-29",
@@ -3775,7 +4196,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-04-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-04-26",
@@ -3794,11 +4219,15 @@
                 "maidens": 0,
                 "runs": 24,
                 "wickets": 1,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-04-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -3859,7 +4288,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -3884,7 +4316,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-01",
@@ -3908,7 +4343,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-11-01",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-10-30",
@@ -3932,7 +4371,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-10-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-10-27",
@@ -3945,7 +4388,7 @@
                 "balls": 25,
                 "fours": 0,
                 "sixes": 5,
-                "strike_rate": 160.0
+                "strike_rate": 160
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -3956,7 +4399,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-10-27",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-10-24",
@@ -3980,7 +4427,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-10-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-10-22",
@@ -4004,7 +4455,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-10-22",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-05-24",
@@ -4028,7 +4483,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-05-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-05-20",
@@ -4041,7 +4500,7 @@
                 "balls": 5,
                 "fours": 2,
                 "sixes": 0,
-                "strike_rate": 160.0
+                "strike_rate": 160
               },
               "bowling": {
                 "status": "did_not_bowl"
@@ -4052,7 +4511,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-05-20",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-05-16",
@@ -4076,7 +4539,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
                 "https://www.cricbuzz.com/profiles/11172/finn-allen/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/11172/finn-allen/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-05-16",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -4141,7 +4608,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932",
+              "match_date": "2026-08-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-26",
@@ -4165,7 +4635,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921",
+              "match_date": "2026-08-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-24",
@@ -4194,7 +4667,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40916"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40916",
+              "match_date": "2026-08-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-21",
@@ -4218,7 +4694,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40906"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40906",
+              "match_date": "2026-08-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -4277,7 +4756,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -4302,7 +4784,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40934"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40934",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -4327,7 +4812,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-29",
@@ -4352,7 +4840,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932",
+              "match_date": "2026-08-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-27",
@@ -4377,7 +4868,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40924"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40924",
+              "match_date": "2026-08-27",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-26",
@@ -4402,7 +4896,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921",
+              "match_date": "2026-08-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-24",
@@ -4427,7 +4924,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40916"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40916",
+              "match_date": "2026-08-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-21",
@@ -4452,7 +4952,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40906"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40906",
+              "match_date": "2026-08-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -4516,7 +5019,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -4541,7 +5047,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-21",
@@ -4567,7 +5076,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -4593,7 +5105,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-18",
@@ -4616,7 +5131,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-18",
@@ -4639,7 +5158,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-15",
@@ -4662,7 +5185,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-15",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-12",
@@ -4685,7 +5212,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-10",
@@ -4708,7 +5239,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-07-08",
@@ -4731,7 +5266,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-07-08",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -4791,7 +5330,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -4820,7 +5362,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-08",
@@ -4850,7 +5395,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23789"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-08",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-14",
@@ -4880,7 +5428,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17728"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-14",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-12",
@@ -4910,7 +5461,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17725"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-01",
@@ -4940,7 +5494,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17712"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-01",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-12-30",
@@ -4961,7 +5518,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17710"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2023-12-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-12-23",
@@ -4980,13 +5540,16 @@
                 "maidens": 0,
                 "runs": 33,
                 "wickets": 1,
-                "economy": 11.0
+                "economy": 11
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17703"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2023-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-12-19",
@@ -5010,13 +5573,16 @@
                 "maidens": 0,
                 "runs": 36,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17699"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2023-12-19",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-12-12",
@@ -5046,7 +5612,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17697"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2023-12-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -5102,7 +5671,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -5127,7 +5699,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-21",
@@ -5153,7 +5728,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -5179,7 +5757,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -5204,7 +5785,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40934"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40934",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -5229,7 +5813,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-29",
@@ -5254,7 +5841,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932",
+              "match_date": "2026-08-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-27",
@@ -5279,7 +5869,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40924"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40924",
+              "match_date": "2026-08-27",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-26",
@@ -5304,7 +5897,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921",
+              "match_date": "2026-08-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-22",
@@ -5329,7 +5925,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40910"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40910",
+              "match_date": "2026-08-22",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -5394,7 +5993,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -5423,7 +6025,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-21",
@@ -5449,7 +6054,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -5479,7 +6087,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-20",
@@ -5506,7 +6117,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-20",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-19",
@@ -5533,7 +6148,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-19",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-17",
@@ -5560,7 +6179,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-17",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-13",
@@ -5583,11 +6206,15 @@
                 "maidens": 0,
                 "runs": 10,
                 "wickets": 1,
-                "economy": 10.0
+                "economy": 10
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-13",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-12",
@@ -5610,7 +6237,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-10",
@@ -5633,11 +6264,15 @@
                 "maidens": 0,
                 "runs": 7,
                 "wickets": 0,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -5703,7 +6338,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20867"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-12-15",
@@ -5733,7 +6371,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=20864"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-12-15",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-10",
@@ -5757,13 +6398,16 @@
                 "maidens": 0,
                 "runs": 32,
                 "wickets": 0,
-                "economy": 8.0
+                "economy": 8
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-08",
@@ -5788,7 +6432,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17721"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-08",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-12-13",
@@ -5807,13 +6454,16 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 2,
-                "economy": 3.0
+                "economy": 3
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17698"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2023-12-13",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2023-12-10",
@@ -5834,7 +6484,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17693"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2023-12-10",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -5897,7 +6550,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -5926,7 +6582,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-21",
@@ -5950,13 +6609,16 @@
                 "maidens": 0,
                 "runs": 20,
                 "wickets": 1,
-                "economy": 5.0
+                "economy": 5
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -5981,7 +6643,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-02",
@@ -6009,7 +6674,11 @@
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-12-02",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-29",
@@ -6037,7 +6706,11 @@
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-11-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-27",
@@ -6056,12 +6729,16 @@
                 "maidens": 1,
                 "runs": 12,
                 "wickets": 5,
-                "economy": 3.0
+                "economy": 3
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-11-27",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-24",
@@ -6080,12 +6757,16 @@
                 "maidens": 0,
                 "runs": 28,
                 "wickets": 1,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-11-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-21",
@@ -6113,7 +6794,11 @@
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-11-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-19",
@@ -6137,7 +6822,11 @@
               "sources": [
                 "https://cricsheet.org/downloads/t20s_male_json.zip",
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/t20s_male_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-09-19",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -6197,7 +6886,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -6226,7 +6918,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-21",
@@ -6255,7 +6950,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -6279,7 +6977,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-02",
@@ -6292,7 +6993,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 75.0
+                "strike_rate": 75
               },
               "bowling": {
                 "wickets": 2,
@@ -6307,7 +7008,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-12-02",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-29",
@@ -6335,7 +7040,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-11-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-27",
@@ -6351,7 +7060,7 @@
                 "runs": 12,
                 "overs": "4",
                 "maidens": 1,
-                "economy": 3.0
+                "economy": 3
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
@@ -6359,7 +7068,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-11-27",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-24",
@@ -6375,7 +7088,7 @@
                 "runs": 28,
                 "overs": "2",
                 "maidens": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "gender": "male",
               "source": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
@@ -6383,7 +7096,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-11-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-11-21",
@@ -6396,7 +7113,7 @@
                 "balls": 4,
                 "fours": 0,
                 "sixes": 0,
-                "strike_rate": 50.0
+                "strike_rate": 50
               },
               "bowling": {
                 "wickets": 1,
@@ -6411,7 +7128,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-11-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-09-19",
@@ -6435,7 +7156,11 @@
               "sources": [
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
                 "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/bowling"
-              ]
+              ],
+              "source_url": "https://m.cricbuzz.com/profiles/8512/jamie-overton/all-matches/batting",
+              "source_name": "Cricbuzz scorecard",
+              "match_date": "2026-09-19",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -6497,7 +7222,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-27",
@@ -6526,7 +7254,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40732"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40732",
+              "match_date": "2026-12-27",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -6551,7 +7282,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-24",
@@ -6575,7 +7309,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40728",
+              "match_date": "2026-12-24",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-22",
@@ -6604,7 +7341,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40727",
+              "match_date": "2026-12-22",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-12",
@@ -6634,7 +7374,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40719"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-12",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -6659,7 +7402,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40934"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40934",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-30",
@@ -6684,7 +7430,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40935",
+              "match_date": "2026-08-30",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-29",
@@ -6709,7 +7458,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40932",
+              "match_date": "2026-08-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-08-26",
@@ -6734,7 +7486,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40921",
+              "match_date": "2026-08-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -6797,7 +7552,11 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -6820,11 +7579,15 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 1,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-04",
@@ -6847,11 +7610,15 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 0,
-                "economy": 14.0
+                "economy": 14
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-01-04",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-01",
@@ -6874,11 +7641,15 @@
                 "maidens": 0,
                 "runs": 14,
                 "wickets": 1,
-                "economy": 7.0
+                "economy": 7
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2026-01-01",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-12-15",
@@ -6897,11 +7668,15 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2025-12-15",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-01-18",
@@ -6924,11 +7699,15 @@
                 "maidens": 0,
                 "runs": 18,
                 "wickets": 0,
-                "economy": 18.0
+                "economy": 18
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2025-01-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-01-13",
@@ -6951,11 +7730,15 @@
                 "maidens": 0,
                 "runs": 8,
                 "wickets": 1,
-                "economy": 4.0
+                "economy": 4
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2025-01-13",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-01-11",
@@ -6978,11 +7761,15 @@
                 "maidens": 0,
                 "runs": 12,
                 "wickets": 0,
-                "economy": 12.0
+                "economy": 12
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2025-01-11",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-01-03",
@@ -7001,11 +7788,15 @@
                 "maidens": 0,
                 "runs": 9,
                 "wickets": 0,
-                "economy": 9.0
+                "economy": 9
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2025-01-03",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-12-23",
@@ -7028,11 +7819,15 @@
                 "maidens": 0,
                 "runs": 15,
                 "wickets": 0,
-                "economy": 15.0
+                "economy": 15
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
-              ]
+              ],
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "source_name": "Cricsheet T20 archive",
+              "match_date": "2024-12-23",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -7092,7 +7887,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40734",
+              "match_date": "2026-12-29",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-26",
@@ -7112,7 +7910,10 @@
               },
               "sources": [
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731"
-              ]
+              ],
+              "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40731",
+              "match_date": "2026-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-21",
@@ -7138,7 +7939,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40726"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-21",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-12-18",
@@ -7164,7 +7968,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40723"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-12-18",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-09",
@@ -7190,7 +7997,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23790"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-09",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2026-01-01",
@@ -7216,7 +8026,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23781"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2026-01-01",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2025-12-26",
@@ -7242,7 +8055,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23774"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2025-12-26",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-15",
@@ -7268,7 +8084,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17729"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-15",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-11",
@@ -7294,7 +8113,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17724"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-11",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             },
             {
               "date": "2024-01-09",
@@ -7320,7 +8142,10 @@
                 "https://cricsheet.org/downloads/all_json.zip",
                 "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=17722"
               ],
-              "source_name": "Cricket Australia official scorecard"
+              "source_name": "Cricsheet T20 archive",
+              "source_url": "https://cricsheet.org/downloads/all_json.zip",
+              "match_date": "2024-01-09",
+              "fetched_at": "2026-12-30T21:47:04.624148+00:00"
             }
           ],
           "history_required_records": 10,
@@ -8051,11 +8876,11 @@
       ],
       "competition_catalogue_source": "https://apiv2.cricket.com.au/web/competitions?jsconfig=eccn%3Atrue&format=json",
       "competition_names": {
-        "4702": "England v New Zealand T20Is 2027 - Men",
         "2407": "KFC Big Bash League 2023-24 (BBL|13)",
         "2673": "KFC Big Bash League 2024-25 (BBL|14)",
         "3185": "Big Bash League 2025-26 (BBL|15)",
         "4691": "KFC Big Bash League 2026-27 (BBL|16)",
+        "4702": "England v New Zealand T20Is 2027 - Men",
         "4708": "Study NT Top End T20 Series 2026"
       },
       "competition_metadata": [

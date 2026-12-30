@@ -163,6 +163,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
                 player["recent_matches"] = [{
                     "date": "2026-12-01", "opponent": "Opponent", "format": "T20",
                     "gender": "male", "match_id": f"{team}-{i}", "source": "https://example.com/card",
+                    "source_name": "Example scorecard source", "match_date": "2026-12-01",
+                    "fetched_at": "2026-12-25T00:00:00Z",
                     "batting": {"runs": 10}, "bowling": {"wickets": 0},
                 }]
                 players.append(player)
@@ -321,6 +323,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
                             "date": "2026-12-01", "opponent": "Team X",
                             "format": "Men's T20 Domestic", "gender": "Men",
                             "match_id": "t20-1", "source": "https://example.com/t20-1",
+                            "source_name": "Example scorecard source", "match_date": "2026-12-01",
+                            "fetched_at": "2026-12-25T00:00:00Z",
                             "batting": {"runs": 10}, "bowling": {"status": "did_not_bowl"},
                         },
                         {

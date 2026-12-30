@@ -14,8 +14,10 @@ from zoneinfo import ZoneInfo
 
 try:
     from validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
+    from history_provenance import is_complete_history_provenance
 except ModuleNotFoundError:
     from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
+    from scripts.history_provenance import is_complete_history_provenance
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
@@ -130,6 +132,10 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         source = record.get("source_url") or record.get("source")
         if not match_id or not record_date or record_date >= target_date or not valid_https(source):
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] lacks a unique match ID, pre-match date, or HTTPS source.")
+        if not is_complete_history_provenance(record):
+            raise SystemExit(
+                f"Squad preview blocked: {name} history[{index}] lacks accurate source name, canonical match date, or timezone-aware fetched_at provenance."
+            )
         record_gender = str(record.get("gender") or "").casefold()
         format_error = player_history_format_error(record_format, record_gender, target_gender, accepted_formats, target_aliases)
         if format_error:

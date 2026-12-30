@@ -41,7 +41,10 @@ class SquadPreviewValidationTests(unittest.TestCase):
                     "opponent": f"Opponent {record_index}",
                     "format": "T20",
                     "gender": "male",
-                    "source": source,
+                    "source": source, "source_url": source,
+                    "source_name": "Example scorecard source",
+                    "match_date": f"2026-11-{record_index:02d}",
+                    "fetched_at": "2026-11-30T10:00:00Z",
                     "batting": {"runs": 12, "balls": 10},
                     "bowling": {"overs": "2", "wickets": 1},
                 } for record_index in range(1, 11)],
@@ -139,6 +142,22 @@ class SquadPreviewValidationTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
+
+    def test_rejects_player_history_missing_row_level_provenance(self):
+        cases = {
+            "source_name": ("source_name",),
+            "match_date": ("match_date", "date"),
+            "fetched_at": ("fetched_at",),
+            "source_url": ("source_url", "source"),
+        }
+        for missing_field, fields in cases.items():
+            with self.subTest(missing_field=missing_field):
+                data = self.sample()
+                record = data["teams"][0]["players"][0]["recent_matches"][0]
+                for field in fields:
+                    record.pop(field, None)
+                with self.assertRaises(SystemExit):
+                    self.validate(data)
 
     def test_rejects_non_t20_player_history_for_t20_fixture(self):
         data = self.sample()
@@ -270,7 +289,9 @@ class SquadPreviewValidationTests(unittest.TestCase):
             self.validate(data)
     def test_rejects_history_without_https_source_before_official_xi(self):
         data = self.sample()
-        data["teams"][0]["players"][0]["recent_matches"][0]["source"] = "http://scores.example/match"
+        record = data["teams"][0]["players"][0]["recent_matches"][0]
+        record["source"] = "http://scores.example/match"
+        record["source_url"] = "http://scores.example/match"
         with self.assertRaises(SystemExit):
             self.validate(data)
     def test_rejects_duplicate_history_ids_before_official_xi(self):

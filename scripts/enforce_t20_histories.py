@@ -6,8 +6,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 try:
     from scripts.validate_research_ready import validate_player_history_coverage
+    from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
 except ImportError:
     from validate_research_ready import validate_player_history_coverage
+    from history_provenance import canonicalize_history_record, is_complete_history_provenance
 
 P = Path("data/research.json")
 
@@ -118,12 +120,19 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
             if not is_t20:
                 continue
             rows = []
+            player_checked_at = str(player.get("history_checked_at") or checked or "").strip()
             for source_row in player.get("recent_matches") or []:
                 record_format = canonical_t20_format(source_row.get("format"))
                 record_gender = canonical_gender(source_row.get("gender"))
                 if not record_format or record_gender != gender:
                     continue
-                row = dict(source_row)
+                row = canonicalize_history_record(source_row, player_checked_at)
+                if not is_complete_history_provenance(row):
+                    continue
+                if not isinstance(row.get("batting"), dict) or not row.get("batting"):
+                    continue
+                if not isinstance(row.get("bowling"), dict) or not row.get("bowling"):
+                    continue
                 row["format"] = record_format
                 row["gender"] = record_gender
                 rows.append(row)
@@ -132,14 +141,7 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
             player["recent_matches"] = rows
             player["history_target_records"] = 10
             player["history_required_records"] = 10
-            sourced = [
-                row for row in rows
-                if row.get("match_id")
-                and any(str(source).startswith("https://") for source in
-                        (list(row.get("sources") or []) + [row.get("source")]))
-                and isinstance(row.get("batting"), dict) and row.get("batting")
-                and isinstance(row.get("bowling"), dict) and row.get("bowling")
-            ]
+            sourced = rows
             player["history_verified_records"] = min(10, len(sourced))
             if is_marked:
                 player["history_checked_at"] = checked
