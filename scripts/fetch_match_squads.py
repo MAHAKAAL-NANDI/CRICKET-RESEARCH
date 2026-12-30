@@ -322,8 +322,12 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
         if any(norm(name) not in norm(excerpt) for name in names):
             raise SystemExit("Squad refresh: official snapshot excerpt is missing a configured player from " + team + ".") from live_error
     title = str(snapshot.get("source_title") or "").strip()
-    if not title or "proteaswomensquads" not in norm(title):
-        raise SystemExit("Squad refresh: snapshot title is not the official Cricket South Africa women’s squad announcement.") from live_error
+    if host in {"cricket.co.za", "www.cricket.co.za", "links.cricket.co.za"}:
+        title_valid = "proteaswomensquads" in norm(title)
+    else:
+        title_valid = bool(title) and norm(expected[0]) in norm(title) and norm(expected[1]) in norm(title)
+    if not title_valid:
+        raise SystemExit("Squad refresh: official snapshot title does not match its approved publisher and fixture.") from live_error
     return normalized, {
         "provider": ("Cricket South Africa official snapshot" if host in {"cricket.co.za", "www.cricket.co.za", "links.cricket.co.za"} else "Cricket Australia official snapshot"),
         "source_url": source_url,
