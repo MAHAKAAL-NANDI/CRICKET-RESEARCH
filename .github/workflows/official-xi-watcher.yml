@@ -129,12 +129,17 @@ jobs:
           import os, shutil
           from pathlib import Path
           slot=os.environ["MATCH_SLOT"]
-          target=Path("data/research.json") if slot=="1" else Path("data/match2/research.json")
           if slot not in {"1","2"}:
               raise SystemExit("Invalid match slot")
-          target.parent.mkdir(parents=True,exist_ok=True)
-          shutil.copyfile("data/research.json",target)
-          print("Persisting verified XI to "+str(target))
+          if slot == "1":
+              # Slot 1 already uses data/research.json; copying the file onto
+              # itself raises shutil.SameFileError and fails a valid XI persist.
+              print("Slot 1 verified XI is already in its canonical research file.")
+          else:
+              target=Path("data/match2/research.json")
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile("data/research.json",target)
+              print("Persisting verified XI to "+str(target))
           PY
           # Record a bounded dispatch marker and suppress repeat builds while a
           # final-XI Telegram receipt exists or the five-minute cooldown is active.
