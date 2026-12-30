@@ -339,18 +339,24 @@ def ground():
     sample=DATA.get("same_ground_last_5") or {}
     by_team=sample.get("by_team") or {}
     teams=DATA.get("teams") or []
-    if not sample.get("verified") or len(teams)<2:
-        fit(x+w/2,y+116,"NOT VERIFIED — FIVE MATCHES PER TEAM REQUIRED",w-20,10,True,"#b54708")
-        return
+    if (sample.get("verified") is not True or sample.get("coverage_complete") is not True
+            or len(teams) < 2):
+        raise SystemExit("Report rendering blocked: same-ground history is not verified for both teams.")
+    coverage = sample.get("coverage_by_team") or {}
+    for team in teams[:2]:
+        name = str(team.get("name") or "")
+        rows = by_team.get(name) or []
+        if coverage.get(name) != 5 or len(rows) != 5:
+            raise SystemExit(
+                f"Report rendering blocked: {name} same-ground panel has "
+                f"{len(rows)}/5 verified records; five are required."
+            )
     half=(w-10)//2
     for idx,team in enumerate(teams[:2]):
         xx=x+4+idx*(half+6)
         name=str(team.get("name") or f"TEAM {idx+1}")
         rows=by_team.get(name) or []
         cell(xx,y+31,half,18,name.upper()+" — LATEST 5 HERE",NAVY if idx==0 else TEAL,8,True,WHITE)
-        if len(rows)<5:
-            fit(xx+half/2,y+82,"INCOMPLETE — "+str(len(rows))+"/5",half-8,8,True,"#b54708")
-            continue
         for i,record in enumerate(rows[:5]):
             yy=y+50+i*28
             bg=PALE if i%2==0 else WHITE

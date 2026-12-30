@@ -216,7 +216,7 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
         same_matches = same_by_team.get(team) or []
         expected_count = coverage_by_team.get(team)
         if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
-                or expected_count < 1 or expected_count > 5 or len(same_matches) != expected_count):
+                or expected_count != 5 or len(same_matches) != 5):
             raise SystemExit(f"Squad preview blocked: {team} same-ground coverage count does not reconcile with the audited venue index.")
         require_records(same_matches, expected_count, f"{team} same-ground matches", ("date", "teams", "score", "result", "venue", "source", "format", "opponent"))
         same_keys = [venue_key(row) for row in same_matches]
