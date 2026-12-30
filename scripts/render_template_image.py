@@ -419,7 +419,7 @@ def players(team,x,y,h,headcolor):
 # draw panels
 h2h();form();venue();ground()
 bottom=players(A,RX,SY+368,700,TEAM_A)
-bottom=players(B,RX,bottom,700,"#159c8b")
+bottom=players(B,RX,bottom,700,TEAL)
 im=im.crop((0,0,W*SCALE,min(H*SCALE,round(bottom*SCALE*LAYOUT))))
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 im.save(out,optimize=True)
