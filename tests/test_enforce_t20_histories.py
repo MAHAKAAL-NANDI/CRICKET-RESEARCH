@@ -113,7 +113,9 @@ class T20HistoryGenderTests(unittest.TestCase):
         player = {"name": "Player", "recent_matches": [
             {"format": "ODI", "gender": "female", "match_id": "odi"},
             {"format": "Test", "gender": "female", "match_id": "test"},
-            {"format": "T20I", "gender": "female", "match_id": "w-t20i"},
+            {"format": "T20I", "gender": "female", "match_id": "w-t20i",
+             "date": "2026-12-01", "opponent": "Opponent", "source": "https://cricsheet.org/downloads/all_json.zip",
+             "source_name": "Cricsheet T20 archive", "batting": {"runs": 0}, "bowling": {"status": "did_not_bowl"}},
             {"format": "T20I", "gender": "male", "match_id": "m-t20i"},
         ]}
         data = {"target_match": {"team_1": "South Africa Women", "team_2": "India Women",
