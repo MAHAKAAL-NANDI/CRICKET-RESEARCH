@@ -401,19 +401,43 @@ def main():
     }
     # The script directory is on sys.path when this file is executed directly.
     from update_dismissals import apply_dismissals
+    from scripts.live_match_display import extract_live_display
+    from datetime import datetime, timezone, timedelta
 
     research["target_match"] = match
+    live_state = research.get("live_state") or {}
     previous_dismissals = sorted(
-        str(name).casefold() for name in (research.get("live_state") or {}).get("dismissed_players", [])
+        str(name).casefold() for name in live_state.get("dismissed_players", [])
     )
+    previous_display = dict(live_state.get("live_display") or {})
     newly_out = apply_dismissals(research, normalized, preserve_existing=True)
     bind_live_snapshot(research, args.match_id)
-    current_dismissals = sorted(
-        str(name).casefold() for name in research.get("live_state", {}).get("dismissed_players", [])
+    live_state = research.setdefault("live_state", {})
+    # Only Cricbuzz's explicit scorecard flags can populate current players.
+    # Never infer a striker, incoming batter, or bowler from the XI or role order.
+    display = extract_live_display(scorecard, research, score_source, live) if "scorecard" in locals() and score_source.startswith("Cricbuzz public") else {}
+    comparable_keys = (
+        "status", "batting_team", "bowling_team", "current_batters",
+        "next_expected_batter", "current_bowler", "next_expected_bowler", "source",
     )
-    snapshot_changed = previous_dismissals != current_dismissals
-    # Persist both new wickets and corrections/restorations from a complete snapshot.
-    if snapshot_changed:
+    display_changed = any(previous_display.get(key) != display.get(key) for key in comparable_keys)
+    if display:
+        display["checked_at"] = datetime.now(timezone.utc).isoformat()
+    live_state["live_display"] = display
+    current_dismissals = sorted(
+        str(name).casefold() for name in live_state.get("dismissed_players", [])
+    )
+    snapshot_changed = previous_dismissals != current_dismissals or display_changed
+    previous_checked = str(previous_display.get("checked_at") or "")
+    heartbeat_due = True
+    try:
+        checked = datetime.fromisoformat(previous_checked.replace("Z", "+00:00"))
+        heartbeat_due = datetime.now(timezone.utc) - checked.astimezone(timezone.utc) >= timedelta(minutes=10)
+    except (TypeError, ValueError):
+        heartbeat_due = True
+    # Persist changes immediately; refresh the timestamp every ten minutes even
+    # when the scorecard is unchanged so the live display does not go stale.
+    if snapshot_changed or heartbeat_due:
         RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
