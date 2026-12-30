@@ -130,6 +130,13 @@ class MonitorRoomGateTests(unittest.TestCase):
         self.assertLess(gate, cleanup)
         self.assertIn('echo "skip=true" >> "$GITHUB_OUTPUT"', workflow)
 
+    def test_monitor_scheduler_supports_five_minute_schedule_and_manual_recovery(self):
+        workflow = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "*/5 * * * *"', workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("./.github/workflows/cricbuzz-dismissal-monitor.yml", workflow)
+        self.assertIn('slot: ["1", "2"]', workflow)
+
     def test_google_it_workflow_sends_verified_published_squad_without_xi(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn('echo "stage=squad_preview" >> "$GITHUB_OUTPUT"', workflow)
