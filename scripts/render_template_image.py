@@ -331,9 +331,6 @@ def venue():
         cell(xx,yy,statw,40,"",LIGHT,8)
         fit(xx+statw/2,yy+14,str(value),statw-16,22,True,"#FFD23F")
         fit(xx+statw/2,yy+31,label,statw-16,10,True,"#D4AF37")
-    note=str((DATA.get("ground_stats") or {}).get("note") or "")
-    if note:
-        
     if len(parsed)!=10:
         fit(x+w/2,y+310,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,9,True,"#F59E0B")
 def ground():
