@@ -51,6 +51,11 @@ class WomensT20IHistoryFormatTests(unittest.TestCase):
                     "T20I", "male", "female", self.accepted, self.womens_aliases
                 ))
 
+    def test_full_validator_normalizes_common_womens_scorecard_abbreviations(self):
+        self.assertEqual(FULL.norm_team("SA Women"), "south africa")
+        self.assertEqual(FULL.norm_team("SL Women"), "sri lanka")
+        self.assertEqual(FULL.norm_team("NWW North West W"), "north west")
+
     def test_full_validator_matches_h2h_labels_without_women_suffix(self):
         target_sides = {FULL.norm_team("South Africa Women"), FULL.norm_team("India Women")}
         self.assertTrue(FULL.h2h_matchup_matches("India vs South Africa", target_sides))
