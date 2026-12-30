@@ -144,11 +144,18 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 MODULE.main()
 
     def test_rejects_player_history_missing_row_level_provenance(self):
-        for missing_field in ("source_name", "match_date", "fetched_at", "source_url"):
+        cases = {
+            "source_name": ("source_name",),
+            "match_date": ("match_date", "date"),
+            "fetched_at": ("fetched_at",),
+            "source_url": ("source_url", "source"),
+        }
+        for missing_field, fields in cases.items():
             with self.subTest(missing_field=missing_field):
                 data = self.sample()
                 record = data["teams"][0]["players"][0]["recent_matches"][0]
-                record.pop(missing_field, None)
+                for field in fields:
+                    record.pop(field, None)
                 with self.assertRaises(SystemExit):
                     self.validate(data)
 
@@ -282,7 +289,9 @@ class SquadPreviewValidationTests(unittest.TestCase):
             self.validate(data)
     def test_rejects_history_without_https_source_before_official_xi(self):
         data = self.sample()
-        data["teams"][0]["players"][0]["recent_matches"][0]["source"] = "http://scores.example/match"
+        record = data["teams"][0]["players"][0]["recent_matches"][0]
+        record["source"] = "http://scores.example/match"
+        record["source_url"] = "http://scores.example/match"
         with self.assertRaises(SystemExit):
             self.validate(data)
     def test_rejects_duplicate_history_ids_before_official_xi(self):
