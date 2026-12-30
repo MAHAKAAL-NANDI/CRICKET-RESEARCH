@@ -105,7 +105,7 @@ stripe_width=max(1,round(80*SCALE*LAYOUT))
 for sx in range(0,W*SCALE,stripe_width):
     d.rectangle((sx,0,min(W*SCALE-1,sx+stripe_width-1),H*SCALE-1),fill=stripe_colors[(sx//stripe_width)%len(stripe_colors)])
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-NAVY="#0A0A0A"; TEAL="#0095A8"; GREEN="#2BD67B"; RED="#B83A2E"; WHITE="#080808"; TEXTWHITE="#F5F0E1"; INK="#F5F0E1"; EDGE="#B8860B"; PALE="#080808"; LIGHT="#181818"
+NAVY="#0A0A0A"; TEAM_A="#FF5A00"; TEAL="#0095A8"; GREEN="#2BD67B"; RED="#B83A2E"; WHITE="#080808"; TEXTWHITE="#F5F0E1"; INK="#F5F0E1"; EDGE="#B8860B"; PALE="#080808"; LIGHT="#181818"
 def font(n,b=False):
     try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
@@ -162,7 +162,7 @@ panel(20,10,1112,82)
 d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#FFD23F")
 d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#B8860B")
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
-fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,NAVY)
+fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,"#FFD23F")
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
 # Main column cards on left
 LX, LW=34,520
@@ -171,7 +171,7 @@ SY=102
 def h2h():
     x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD","#B8860B",13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
-    cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
+    cell(x1,y+31,half,20,A["name"],TEAM_A,10,True,NAVY); cell(x2,y+31,half,20,B["name"],TEAL,10,True,NAVY)
     all_rows=[r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date'))]
     target_pair=sorted((norm(A["name"]),norm(B["name"])))
     rows=sorted(
@@ -188,7 +188,7 @@ def h2h():
 def form():
     x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)","#B8860B",13)
     half=(w-10)//2; x1=x+4;x2=x+5+half
-    cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
+    cell(x1,y+31,half,20,A["name"],TEAM_A,9,True,NAVY);cell(x2,y+31,half,20,B["name"],TEAL,9,True,NAVY)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
         rows=sorted(
             [r for r in shared_rows("team_form",sections=["team_last_5"])
@@ -242,7 +242,7 @@ def venue():
     half=(w-10)//2
     x1=x+4
     x2=x+5+half
-    cell(x1,y+31,half,16,"MATCHES 1–5",NAVY,8,True,WHITE)
+    cell(x1,y+31,half,16,"MATCHES 1–5",TEAM_A,8,True,NAVY)
     cell(x2,y+31,half,16,"MATCHES 6–10",TEAL,8,True,WHITE)
     for col,xx in enumerate((x1,x2)):
         for i in range(5):
@@ -418,7 +418,7 @@ def players(team,x,y,h,headcolor):
     return yy+10
 # draw panels
 h2h();form();venue();ground()
-bottom=players(A,RX,SY+368,700,NAVY)
+bottom=players(A,RX,SY+368,700,TEAM_A)
 bottom=players(B,RX,bottom,700,"#159c8b")
 im=im.crop((0,0,W*SCALE,min(H*SCALE,round(bottom*SCALE*LAYOUT))))
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
