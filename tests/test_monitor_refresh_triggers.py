@@ -23,6 +23,8 @@ class MonitorRefreshTriggerTests(unittest.TestCase):
             "scripts/telegram_delivery_safety.py",
             "scripts/monitor_room_gate.py",
             "scripts/update_dismissals.py",
+            "scripts/live_match_display.py",
+            "scripts/player_name_aliases.py",
             "scripts/match_slot.py",
             "scripts/load_fixture_json.py",
             "scripts/poll_cricbuzz_playing_xi.py",
