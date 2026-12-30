@@ -60,7 +60,7 @@ def apply_evidence(data: dict, evidence: dict) -> bool:
             raise ValueError("JB Marks evidence contains a non-T20-family match.")
         if str(row.get("gender") or "").casefold() != target_gender:
             raise ValueError("JB Marks evidence contains a different or unverified gender.")
-        if not row.get("teams") or len(re.split(r"\\s+vs\\s+", str(row["teams"]), flags=re.I)) != 2:
+        if not row.get("teams") or len(re.split(r"\s+vs\s+", str(row["teams"]), flags=re.I)) != 2:
             raise ValueError("JB Marks evidence is missing its exact two-team identity.")
         if not row.get("score") or len(re.split(r"\\s+vs\\s+", str(row["score"]), maxsplit=1, flags=re.I)) != 2:
             raise ValueError("JB Marks evidence is missing both innings totals.")
@@ -151,7 +151,7 @@ def main() -> int:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     evidence = json.loads(EVIDENCE_PATH.read_text(encoding="utf-8"))
     if apply_evidence(data, evidence):
-        DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("Applied ten verified JB Marks women's T20-family scorecards and exhaustive per-team venue history.")
         print("GROUND_STATS=" + json.dumps(data["ground_stats"], sort_keys=True))
     else:
