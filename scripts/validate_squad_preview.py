@@ -145,7 +145,8 @@ def validate_player_history(player, target_date, target_format, target_gender, a
 
 
 def norm(value):
-    return " ".join(str(value or "").casefold().split())
+    value = " ".join(str(value or "").casefold().split())
+    return re.sub(r"\s+(?:women|womens|men|mens)$", "", value)
 
 
 def venue_key(row):

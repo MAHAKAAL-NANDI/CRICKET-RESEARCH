@@ -452,7 +452,7 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
 
 
 
-def merge_h2h_rows(stored, found):
+def merge_h2h_rows(stored, found, target_teams=None):
     """Merge H2H rows by match identity (date and team pair), never by score.
 
     Rows parsed in this run replace every stored row for the same date and teams.
@@ -477,14 +477,21 @@ def merge_h2h_rows(stored, found):
             return ""
         return str(row.get("match_id") or "")
 
+    def matches_target_pair(row):
+        if target_teams is None:
+            return True
+        sides = tuple(sorted(norm(side) for side in str(row.get("teams") or "").split(" vs ")))
+        wanted = tuple(sorted(norm(team) for team in target_teams))
+        return len(wanted) == 2 and sides == wanted
+
     merged={}
     for row in found:
-        if identity(row):
+        if identity(row) and matches_target_pair(row):
             merged.setdefault(identity(row),{}).setdefault(cricsheet_id(row),row)
 
     older={}
     for row in stored:
-        if identity(row) and identity(row) not in merged:
+        if identity(row) and matches_target_pair(row) and identity(row) not in merged:
             older.setdefault(identity(row),[]).append(row)
     for key,rows in older.items():
         # Prefer identified Cricsheet rows, then the fuller (regulation) score.
@@ -878,7 +885,7 @@ def main():
         print(player.get("name", key) + ": " + str(len(eligible)) + "/10 eligible verified T20-family records after Cricsheet.")
 
     # Replace duplicate and stale H2H rows with one row per match.
-    h2h_ordered=merge_h2h_rows(data.get("h2h_last_5") or [], h2h_found)
+    h2h_ordered=merge_h2h_rows(data.get("h2h_last_5") or [], h2h_found, target_teams)
     # Save even a short sample, otherwise stale rows would stay in the file.
     data["h2h_last_5"]=h2h_ordered[:5]
     print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
