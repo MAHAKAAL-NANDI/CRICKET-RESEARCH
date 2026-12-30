@@ -122,7 +122,7 @@ def infer_gender(text):
 def target_gender(target):
     teams=" ".join(str(target.get(key) or "") for key in ("team_1","team_2","team1","team2","team_a","team_b"))
     labels = teams.casefold()
-    if re.search(r"\b(women|woman|womens|female)\b", labels):
+    if re.search(r"\b(women|woman|womens|female|wmn)\b", labels):
         return "female"
     return "male"
 
@@ -181,7 +181,7 @@ def innings_within_t20_limit(score):
 def normalize_team_name(value):
     """Normalize common scorecard abbreviations to canonical BBL team names."""
     normalized = " ".join(str(value or "").casefold().split())
-    normalized = re.sub(r"\b(women|woman|womens|men|mens)\b", " ", normalized)
+    normalized = re.sub(r"\b(women|woman|womens|men|mens|wmn)\b", " ", normalized)
     normalized = " ".join(normalized.split())
     aliases = {
         "sixers": "sydney sixers", "sydney": "sydney sixers",
