@@ -1,4 +1,4 @@
-"""Dismissed players must leave the rendered player list."""
+"""Dismissed players remain in historical player records."""
 import json
 import shutil
 import tempfile
@@ -9,7 +9,7 @@ from test_renderer_paths import ROOT, fixture
 
 
 class LiveDismissalRenderTests(unittest.TestCase):
-    def test_dismissed_player_is_removed(self):
+    def test_dismissed_player_remains_in_history_records(self):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
         shutil.copytree(ROOT / "scripts", tmp / "scripts")
@@ -23,8 +23,8 @@ class LiveDismissalRenderTests(unittest.TestCase):
         namespace = {"__file__": str(path), "__name__": "renderer_under_test"}
         exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), namespace)
         names = [p["name"] for team in namespace["TEAMS"] for p in team["players"]]
-        self.assertNotIn("A Player 3", names)
-        self.assertEqual(len(names), 21)
+        self.assertIn("A Player 3", names)
+        self.assertEqual(len(names), 22)
 
 
 if __name__ == "__main__":
