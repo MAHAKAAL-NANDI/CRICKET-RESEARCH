@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.fetch_match_squads import build_role_info
-from scripts.render_template_image import normalize_player_role
+from scripts.player_role_labels import normalize_player_role
 
 
 class PlayerRoleEvidenceTests(unittest.TestCase):
