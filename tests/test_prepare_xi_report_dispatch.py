@@ -48,11 +48,11 @@ class PrepareXiReportDispatchTests(unittest.TestCase):
         self.assertIn("edit the existing", reason)
 
     @patch("scripts.prepare_xi_report_dispatch.validate_official_xi", return_value=(True, "verified"))
-    def test_after_kickoff_does_not_send_new_alert_without_prior_receipt(self, _):
+    def test_after_kickoff_dispatches_final_xi_build_without_receipt_for_strict_gate(self, _):
         dispatch, updated, reason = prepare(data_with(), now=NOW_AFTER)
-        self.assertFalse(dispatch)
-        self.assertNotIn("xi_report_dispatch", updated)
-        self.assertIn("refusing to send a new alert", reason)
+        self.assertTrue(dispatch)
+        self.assertEqual(updated["xi_report_dispatch"]["status"], "initial_final_xi_send_requested")
+        self.assertIn("strict final-XI readiness gate", reason)
 
     @patch("scripts.prepare_xi_report_dispatch.validate_official_xi", return_value=(True, "verified"))
     def test_after_kickoff_recognizes_legacy_squad_preview_receipt(self, _):
