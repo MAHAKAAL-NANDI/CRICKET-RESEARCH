@@ -45,6 +45,9 @@ def extract_live_display(scorecard, research, source):
         return {}
 
     xi = research.get("official_playing_xi") or {}
+    expected_match_key = "|".join(str(target.get(key) or "") for key in ("team_1", "team_2", "date"))
+    if str(xi.get("status") or "").casefold() != "confirmed" or xi.get("target_match_key") != expected_match_key:
+        return {}
     xi_teams = xi.get("teams") or {}
     registered = {}
     for team in research.get("teams") or []:
