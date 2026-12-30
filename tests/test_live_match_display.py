@@ -8,8 +8,8 @@ class LiveMatchDisplayTests(unittest.TestCase):
         self.names_a = [f"Team A Player {i}" for i in range(1, 12)]
         self.names_b = [f"Team B Player {i}" for i in range(1, 12)]
         self.research = {
-            "target_match": {"team_1": "Team A", "team_2": "Team B"},
-            "official_playing_xi": {"status": "confirmed", "teams": {
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-31"},
+            "official_playing_xi": {"status": "confirmed", "target_match_key": "Team A|Team B|2026-12-31", "teams": {
                 "Team A": self.names_a, "Team B": self.names_b}},
             "teams": [
                 {"name": "Team A", "players": [{"name": n} for n in self.names_a]},
