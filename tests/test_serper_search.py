@@ -101,7 +101,7 @@ def test_search_google_html_is_only_discovery_anchor_markup():
             "organic": [{"title": "Player profile", "link": "https://www.espncricinfo.com/cricketers/player-123"}]
         }).encode())
 
-    result = search_google_html("player profile", num=20)
+    result = search_google_html("player profile", num=20, opener=opener)
     assert '<a href="https://www.espncricinfo.com/cricketers/player-123">Player profile</a>' in result
 
 
