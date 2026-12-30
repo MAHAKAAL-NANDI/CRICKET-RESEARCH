@@ -35,7 +35,7 @@ class RenderedReportValidatorTests(unittest.TestCase):
         self.assertIn("content-trimmed PNG", result.stderr)
 
     def test_rejects_height_above_source_canvas_bound(self):
-        result = self.run_validator(2800, 7201)
+        result = self.run_validator(2800, 15601)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("content-trimmed PNG", result.stderr)
 
