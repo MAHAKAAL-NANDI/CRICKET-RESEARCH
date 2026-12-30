@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/monitor-schedule.yml"
       - ".github/workflows/cricbuzz-dismissal-monitor.yml"
       - "scripts/fetch_cricbuzz_player_histories.py"
       - "scripts/fetch_espn_player_histories.py"
