@@ -111,21 +111,19 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
     def test_short_career_is_ready_only_with_explicit_complete_audit(self):
         from scripts.fetch_google_player_histories import collection_failure_reason
 
-        self.assertIsNone(collection_failure_reason(
-            6, [], "complete_career_under_10", {"coverage_complete": True, "career_total": 6}
-        ))
+        self.assertIsNone(collection_failure_reason(6, [], "complete_career_under_10", True))
 
     def test_short_career_status_without_complete_audit_remains_blocked(self):
         from scripts.fetch_google_player_histories import collection_failure_reason
 
-        reason = collection_failure_reason(6, [], "complete_career_under_10", {"coverage_complete": False})
+        reason = collection_failure_reason(6, [], "complete_career_under_10", False)
         self.assertEqual(reason, "Only 6/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
 
     def test_short_career_with_source_error_and_invalid_audit_remains_blocked(self):
         from scripts.fetch_google_player_histories import collection_failure_reason
 
         reason = collection_failure_reason(
-            6, ["ESPNcricinfo: HTTP 403"], "complete_career_under_10", {"coverage_complete": False}
+            6, ["ESPNcricinfo: HTTP 403"], "complete_career_under_10", False
         )
         self.assertEqual(reason, "ESPNcricinfo: HTTP 403")
 
