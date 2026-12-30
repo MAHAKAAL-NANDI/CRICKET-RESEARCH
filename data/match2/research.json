@@ -4502,24 +4502,7 @@
           "history_coverage_note": "Latest ten verified T20-family scorecards."
         }
       ],
-      "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T13:30:33.928863+00:00",
-      "squad_refresh_verified": false,
-      "squad_snapshot_verified": true,
-      "live_evidence": {
-        "provider": "Cricket South Africa official snapshot",
-        "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-        "page_title": "PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED",
-        "snapshot_retrieved_at": "2026-12-30T00:00:00+00:00",
-        "snapshot_sha256": "ebcc36cd157749d68b20be7cd43af17a3f6f5637f0375e5fc006e97ea13c940b",
-        "snapshot_verified": true,
-        "live_refresh_verified": false,
-        "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
-        "team_counts": {
-          "South Africa Women": 16,
-          "India Women": 17
-        }
-      }
+      "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/"
     },
     {
       "name": "India Women",
@@ -9282,24 +9265,7 @@
           "history_coverage_note": "Latest ten verified T20-family scorecards."
         }
       ],
-      "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T13:30:33.928863+00:00",
-      "squad_refresh_verified": false,
-      "squad_snapshot_verified": true,
-      "live_evidence": {
-        "provider": "Cricket South Africa official snapshot",
-        "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-        "page_title": "PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED",
-        "snapshot_retrieved_at": "2026-12-30T00:00:00+00:00",
-        "snapshot_sha256": "ebcc36cd157749d68b20be7cd43af17a3f6f5637f0375e5fc006e97ea13c940b",
-        "snapshot_verified": true,
-        "live_refresh_verified": false,
-        "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
-        "team_counts": {
-          "South Africa Women": 16,
-          "India Women": 17
-        }
-      }
+      "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/"
     }
   ],
   "squad_source": {
@@ -9328,7 +9294,8 @@
         "India Women": 17
       }
     },
-    "note": "Full published squads retained for independent player-history collection; official XI filtering is deferred."
+    "note": "Published match squads for this exact fixture; preview only, not the official playing XI.",
+    "checked_at": "2026-12-30T17:31:24.078611+00:00"
   },
   "h2h_last_5": [
     {
