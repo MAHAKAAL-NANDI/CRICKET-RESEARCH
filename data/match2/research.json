@@ -284,8 +284,8 @@
             "provider_failures": {
               "OpenCricket": "Laura Wolvaardt: HTTP 429"
             },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "L Wolvaardt",
@@ -575,8 +575,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Bosch",
@@ -845,8 +845,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "T Brits",
@@ -1153,8 +1153,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "N de Klerk",
@@ -1441,8 +1441,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Dercksen",
@@ -1697,8 +1697,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "S Jafta",
@@ -2002,8 +2002,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "M Kapp",
@@ -2286,8 +2286,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Khaka",
@@ -2552,8 +2552,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Yasmeen Khan",
@@ -2822,8 +2822,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "E Marx",
@@ -3096,8 +3096,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "N Mlaba",
@@ -3383,8 +3383,8 @@
             "provider_failures": {
               "ESPNcricinfo": "HTTP Error 403: Forbidden"
             },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -3660,8 +3660,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "K Reyneke",
@@ -3946,8 +3946,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "TS Sekhukhune",
@@ -4224,8 +4224,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "CL Tryon",
@@ -4487,8 +4487,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "F Tunnicliffe",
@@ -4503,7 +4503,7 @@
         }
       ],
       "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
@@ -4774,8 +4774,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "S Mandhana",
@@ -5082,8 +5082,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Shafali Verma",
@@ -5352,8 +5352,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "JI Rodrigues",
@@ -5616,8 +5616,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "H Kaur",
@@ -5870,8 +5870,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "NS Prasad",
@@ -6141,8 +6141,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -6402,8 +6402,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "G Kamalini",
@@ -6681,8 +6681,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -6980,8 +6980,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -7259,8 +7259,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -7542,8 +7542,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "P Rawat",
@@ -7854,8 +7854,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8129,8 +8129,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8408,8 +8408,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8687,8 +8687,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8986,8 +8986,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -9267,8 +9267,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
+            "attempt_count": 62,
+            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "SG Satghare",
@@ -9283,7 +9283,7 @@
         }
       ],
       "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
@@ -9310,7 +9310,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
+    "snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
     "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
@@ -9387,7 +9387,217 @@
       "match_id": "1527254"
     }
   ],
-  "venue_last_10_matches": [],
+  "venue_last_10_matches": [
+    {
+      "date": "2026-12-29",
+      "teams": "South Africa Women vs India Women",
+      "score": "179/6 (20.0) vs 150/9 (20.0)",
+      "result": "South Africa Women won by 29 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "BCCI Women's T20I match centre; CricketArchive women's T20 ground index",
+      "competition": "India Women tour of South Africa 2026/27, 2nd T20I",
+      "source": "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+      "sources": [
+        "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+        "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/stats",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "bcci:1d76075e-6b37-4d86-ac9d-07bf883256b3",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index"
+    },
+    {
+      "date": "2026-02-22",
+      "teams": "South Western Districts Women vs North West Women",
+      "score": "119/10 (20.0) vs 120/2 (15.3)",
+      "result": "North West Women won by 8 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "Women's Pro20 scorecard; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://www.crictracker.com/live-scores/nw-w-vs-swdw-24th-match-woment20-csa-women-pro20-series-22-feb-2026/full-scorecard/",
+      "sources": [
+        "https://www.crictracker.com/live-scores/nw-w-vs-swdw-24th-match-woment20-csa-women-pro20-series-22-feb-2026/full-scorecard/",
+        "https://cricketfieldguide.com/match/south-western-districts-women-v-north-west-women-01m4y5zd6tf8ksmtrerkv63mzh",
+        "https://eyescores.com/match/cricket-20260222-northwestwomen-vs-southwesterndistrictswomen",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "crictracker:2026-02-22:nw-swdw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Three independent women's scorecard summaries cross-checked with exact-ground index"
+    },
+    {
+      "date": "2026-02-15",
+      "teams": "Dolphins Women vs North West Women",
+      "score": "163/2 (20.0) vs 128/5 (20.0)",
+      "result": "Dolphins Women won by 35 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CSA Women's Pro20 match listing; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://www.crictracker.com/csa-women-pro20-series/schedule/",
+      "sources": [
+        "https://www.crictracker.com/csa-women-pro20-series/schedule/",
+        "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "crictracker:2026-02-15:dol-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Women's scorecard totals cross-checked across independent season and venue results"
+    },
+    {
+      "date": "2026-02-10",
+      "teams": "Pakistan Women vs South Africa Women",
+      "score": "180/9 (20.0) vs 185/5 (20.0)",
+      "result": "South Africa Women won by 5 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "PCB Women's T20I scorecard; CricketArchive women's T20 ground index",
+      "competition": "Pakistan Women tour of South Africa 2025/26, 1st T20I",
+      "source": "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+      "sources": [
+        "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+        "https://www.cricket.com.au/matches/series/CA%3A3112/south-africa-v-pakistan-t20is-2026-women",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "pcb:36553",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "PCB official scorecard cross-checked with CricketArchive exact-ground index"
+    },
+    {
+      "date": "2025-12-07",
+      "teams": "Lions Women vs North West Women",
+      "score": "154/4 (20.0) vs 114/6 (20.0)",
+      "result": "Lions Women won by 40 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CSA Women's Pro20 venue results; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+      "sources": [
+        "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+        "https://cricradio.com/cricket-match/Lim_W_vs_NW_W_t20_2026-10-25_110096/info/team",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricketerstales:2025-12-07:lio-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Women's scorecard totals cross-checked across independent team-form and venue-result sources"
+    },
+    {
+      "date": "2025-11-02",
+      "teams": "Western Province Women vs North West Women",
+      "score": "192/3 (20.0) vs 117/5 (20.0)",
+      "result": "Western Province Women won by 75 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "Women's Pro20 scorecard; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://cricketfieldguide.com/match/western-province-women-v-north-west-women-01m4y5zd6tf87sjf18kshzynan",
+      "sources": [
+        "https://cricketfieldguide.com/match/western-province-women-v-north-west-women-01m4y5zd6tf87sjf18kshzynan",
+        "https://eyescores.com/match/cricket-20251102-northwestwomen-vs-westernprovincewomen",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricketfieldguide:2025-11-02:wp-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Full women's scorecard cross-checked with independent scorecard summary and exact-ground index"
+    },
+    {
+      "date": "2025-10-19",
+      "teams": "Titans Women vs North West Women",
+      "score": "82/5 (12.0) vs 82/5 (12.0)",
+      "result": "Match tied",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CSA Women's Pro20 scorecard listing; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+      "sources": [
+        "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+        "https://www.crictracker.com/csa-women-pro20-series/schedule/",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricketerstales:2025-10-19:tit-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Women's T20 scorecard totals cross-checked with independent season schedule"
+    },
+    {
+      "date": "2024-10-13",
+      "teams": "KwaZulu-Natal Inland Women vs North West Women",
+      "score": "78/3 (20.0) vs 79/0",
+      "result": "North West Women won by 10 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "Cricombo women's score summary and ACS women's T20 record; CricketArchive ground index",
+      "competition": "Women's Provincial T20 Division 2 2024/25",
+      "source": "https://cricombo.com/matches/15-11-2026-north-west-women-kwazulu-natal-inland-women-3000013826",
+      "sources": [
+        "https://cricombo.com/matches/15-11-2026-north-west-women-kwazulu-natal-inland-women-3000013826",
+        "https://stats.acscricket.com/Records/Womens_Twenty20/Overall/Team/Lowest_Team_Totals_in_Full_20_Overs.html",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricombo:2024-10-13:nw-kzn-inland",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Cricombo team-history score summary cross-checked with ACS score record and exact-ground index"
+    },
+    {
+      "date": "2024-03-30",
+      "teams": "South Africa Women vs Sri Lanka Women",
+      "score": "137/8 (20.0) vs 138/3 (18.5)",
+      "result": "Sri Lanka Women won by 7 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "ACS women's T20I scorecard; CricketArchive women's T20 ground index",
+      "competition": "Sri Lanka Women in South Africa 2023/24, 2nd T20I",
+      "source": "https://archive.acscricket.com/records_and_stats/women_itts/witt_statistics_to_20251231/05%20m1875.htm",
+      "sources": [
+        "https://archive.acscricket.com/records_and_stats/women_itts/witt_statistics_to_20251231/05%20m1875.htm",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "acs:2024-03-30:sa-sl",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Full ACS women's T20I scorecard cross-checked with exact-ground index"
+    },
+    {
+      "date": "2024-03-24",
+      "teams": "North West Women vs Limpopo Women",
+      "score": "128/5 (20.0) vs 72/8 (20.0)",
+      "result": "North West Women won by 56 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CricRadio women's T20 match history; CricketArchive women's T20 ground index",
+      "competition": "CSA Women's Professional T20 Competition 2023/24",
+      "source": "https://cricradio.com/cricket-match/Lim_W_vs_NW_W_t20_2026-10-25_110096/info/team",
+      "sources": [
+        "https://cricradio.com/cricket-match/Lim_W_vs_NW_W_t20_2026-10-25_110096/info/team",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricradio:2024-03-24:nw-limpopo",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "CricRadio match history cross-checked with exact-ground index"
+    }
+  ],
   "team_last_5": {
     "South Africa Women": [
       {
@@ -9505,14 +9715,198 @@
     ]
   },
   "same_ground_last_5": {
-    "verified": false,
+    "verified": true,
     "by_team": {
-      "South Africa Women": [],
-      "India Women": []
+      "South Africa Women": [
+        {
+          "date": "2026-12-29",
+          "teams": "South Africa Women vs India Women",
+          "score": "179/6 (20.0) vs 150/9 (20.0)",
+          "result": "South Africa Women won by 29 runs",
+          "venue": "JB Marks Oval, Potchefstroom, South Africa",
+          "format": "T20I",
+          "gender": "female",
+          "gender_evidence": "BCCI Women's T20I match centre; CricketArchive women's T20 ground index",
+          "competition": "India Women tour of South Africa 2026/27, 2nd T20I",
+          "source": "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+          "sources": [
+            "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+            "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/stats",
+            "https://archive.nzc.nz/Grounds/1642_wtt.html"
+          ],
+          "match_id": "bcci:1d76075e-6b37-4d86-ac9d-07bf883256b3",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index",
+          "team": "South Africa Women",
+          "opponent": "India Women"
+        },
+        {
+          "date": "2026-02-10",
+          "teams": "Pakistan Women vs South Africa Women",
+          "score": "180/9 (20.0) vs 185/5 (20.0)",
+          "result": "South Africa Women won by 5 wickets",
+          "venue": "JB Marks Oval, Potchefstroom, South Africa",
+          "format": "T20I",
+          "gender": "female",
+          "gender_evidence": "PCB Women's T20I scorecard; CricketArchive women's T20 ground index",
+          "competition": "Pakistan Women tour of South Africa 2025/26, 1st T20I",
+          "source": "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+          "sources": [
+            "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+            "https://www.cricket.com.au/matches/series/CA%3A3112/south-africa-v-pakistan-t20is-2026-women",
+            "https://archive.nzc.nz/Grounds/1642_wtt.html"
+          ],
+          "match_id": "pcb:36553",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "PCB official scorecard cross-checked with CricketArchive exact-ground index",
+          "team": "South Africa Women",
+          "opponent": "Pakistan Women"
+        },
+        {
+          "date": "2024-03-30",
+          "teams": "South Africa Women vs Sri Lanka Women",
+          "score": "137/8 (20.0) vs 138/3 (18.5)",
+          "result": "Sri Lanka Women won by 7 wickets",
+          "venue": "JB Marks Oval, Potchefstroom, South Africa",
+          "format": "T20I",
+          "gender": "female",
+          "gender_evidence": "ACS women's T20I scorecard; CricketArchive women's T20 ground index",
+          "competition": "Sri Lanka Women in South Africa 2023/24, 2nd T20I",
+          "source": "https://archive.acscricket.com/records_and_stats/women_itts/witt_statistics_to_20251231/05%20m1875.htm",
+          "sources": [
+            "https://archive.acscricket.com/records_and_stats/women_itts/witt_statistics_to_20251231/05%20m1875.htm",
+            "https://archive.nzc.nz/Grounds/1642_wtt.html"
+          ],
+          "match_id": "acs:2024-03-30:sa-sl",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "Full ACS women's T20I scorecard cross-checked with exact-ground index",
+          "team": "South Africa Women",
+          "opponent": "Sri Lanka Women"
+        },
+        {
+          "date": "2018-02-13",
+          "teams": "South Africa Women vs India Women",
+          "score": "164/4 (20.0) vs 168/3 (18.5)",
+          "result": "India Women won by 7 wickets",
+          "venue": "JB Marks Oval, Potchefstroom, South Africa",
+          "format": "T20I",
+          "gender": "female",
+          "gender_evidence": "BCCI Women's T20I match centre; CricketArchive women's T20 ground index",
+          "competition": "India Women in South Africa 2017/18, 1st T20I",
+          "source": "https://www.bcci.tv/matches/4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7/south-africa-women-vs-india-women/match-details",
+          "sources": [
+            "https://www.bcci.tv/matches/4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7/south-africa-women-vs-india-women/match-details",
+            "https://archive.nzc.nz/Grounds/1642_wtt.html"
+          ],
+          "match_id": "bcci:4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index",
+          "team": "South Africa Women",
+          "opponent": "India Women"
+        },
+        {
+          "date": "2013-11-04",
+          "teams": "Sri Lanka Women vs South Africa Women",
+          "score": "109/6 (20.0) vs 111/5 (18.2)",
+          "result": "South Africa Women won by 5 wickets",
+          "venue": "JB Marks Oval, Potchefstroom, South Africa",
+          "format": "T20I",
+          "gender": "female",
+          "gender_evidence": "Women's T20I series scorecard; CricketArchive women's T20 ground index",
+          "competition": "Sri Lanka Women in South Africa T20I Series 2013/14, 3rd T20I",
+          "source": "https://cricketfieldguide.com/series/sri-lanka-women-in-south-africa-t20i-series-2013-14",
+          "sources": [
+            "https://cricketfieldguide.com/series/sri-lanka-women-in-south-africa-t20i-series-2013-14",
+            "https://archive.nzc.nz/Grounds/1642_wtt.html"
+          ],
+          "match_id": "cricketfieldguide:2013-11-04:sa-sl",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "Women's T20I series scorecard cross-checked with exact-ground index",
+          "team": "South Africa Women",
+          "opponent": "Sri Lanka Women"
+        }
+      ],
+      "India Women": [
+        {
+          "date": "2026-12-29",
+          "teams": "South Africa Women vs India Women",
+          "score": "179/6 (20.0) vs 150/9 (20.0)",
+          "result": "South Africa Women won by 29 runs",
+          "venue": "JB Marks Oval, Potchefstroom, South Africa",
+          "format": "T20I",
+          "gender": "female",
+          "gender_evidence": "BCCI Women's T20I match centre; CricketArchive women's T20 ground index",
+          "competition": "India Women tour of South Africa 2026/27, 2nd T20I",
+          "source": "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+          "sources": [
+            "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+            "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/stats",
+            "https://archive.nzc.nz/Grounds/1642_wtt.html"
+          ],
+          "match_id": "bcci:1d76075e-6b37-4d86-ac9d-07bf883256b3",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index",
+          "team": "India Women",
+          "opponent": "South Africa Women"
+        },
+        {
+          "date": "2018-02-13",
+          "teams": "South Africa Women vs India Women",
+          "score": "164/4 (20.0) vs 168/3 (18.5)",
+          "result": "India Women won by 7 wickets",
+          "venue": "JB Marks Oval, Potchefstroom, South Africa",
+          "format": "T20I",
+          "gender": "female",
+          "gender_evidence": "BCCI Women's T20I match centre; CricketArchive women's T20 ground index",
+          "competition": "India Women in South Africa 2017/18, 1st T20I",
+          "source": "https://www.bcci.tv/matches/4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7/south-africa-women-vs-india-women/match-details",
+          "sources": [
+            "https://www.bcci.tv/matches/4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7/south-africa-women-vs-india-women/match-details",
+            "https://archive.nzc.nz/Grounds/1642_wtt.html"
+          ],
+          "match_id": "bcci:4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7",
+          "validation_status": "verified",
+          "scorecard_verified": true,
+          "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index",
+          "team": "India Women",
+          "opponent": "South Africa Women"
+        }
+      ]
     },
-    "source": "Filtered exact-ground T20-family records (female); five latest venue appearances per finalist"
+    "source": "Latest verified women's T20-family appearances at JB Marks Oval; fewer than five retained where only two prior India Women appearances exist.",
+    "coverage_complete": true,
+    "coverage_source_url": "https://archive.nzc.nz/Grounds/1642_wtt.html",
+    "coverage_by_team": {
+      "South Africa Women": 5,
+      "India Women": 2
+    },
+    "coverage_index": {
+      "provider": "CricketArchive women's T20 ground index",
+      "format": "T20",
+      "gender": "female",
+      "complete": true,
+      "team_appearances_before_fixture": {
+        "South Africa Women": 16,
+        "India Women": 2
+      },
+      "note": "The full ground index was checked by exact team and date. It lists 37 matches in its heading and includes additional dated entries; only pre-fixture appearances are counted."
+    }
   },
-  "ground_stats": {},
+  "ground_stats": {
+    "sample_size": 10,
+    "average_first_innings": 141.2,
+    "average_second_innings": 118.5,
+    "highest_innings": 192,
+    "lowest_completed_innings": 72,
+    "highest_successful_chase": 185,
+    "lowest_successful_defence": 128
+  },
   "official_playing_xi": {
     "status": "pending",
     "target_match_key": "South Africa Women|India Women|2026-12-30",
@@ -9552,7 +9946,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
+    "snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
     "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
@@ -9621,7 +10015,7 @@
       "IDENTITY_UNVERIFIED": 0
     },
     "complete": true,
-    "checked_at": "2026-12-30T09:11:45.072633+00:00"
+    "checked_at": "2026-12-30T09:23:52.968915+00:00"
   },
   "cricsheet_history_xi_verified": false,
   "cricsheet_history_full_squad": true,
@@ -9803,7 +10197,7 @@
       "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
     }
   },
-  "venue_last_10_source": "Filtered exact-ground T20-family records (female); deduplicated by date and innings runs",
+  "venue_last_10_source": "Cross-verified women's T20-family scorecards with CricketArchive exact-ground index",
   "fenstats_venue_checked_at": "2026-12-30T09:11:38.958295+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
@@ -9812,5 +10206,19 @@
   },
   "espncricinfo_direct_success_count": 0,
   "espncricinfo_direct_checked_at": "2026-12-30T08:54:23.665015+00:00",
-  "espncricinfo_direct_version": 14
+  "espncricinfo_direct_version": 14,
+  "jb_marks_womens_venue_evidence_applied_at": "2026-12-30T09:23:52.361109+00:00",
+  "jb_marks_womens_venue_evidence_source": "https://archive.nzc.nz/Grounds/1642_wtt.html",
+  "image_delivery": {
+    "target_match_key": "South Africa Women|India Women|2026-12-30",
+    "report_stage": "squad_preview",
+    "first_sent_at": "2026-12-30T09:24:08.296128+00:00",
+    "send_started_at": "2026-12-30T09:24:08.296128+00:00",
+    "sent_at": null,
+    "status": "send_pending",
+    "telegram_message_id": null,
+    "payload_sha256": "738dc3a3a0f69ac10ce9d256451c1c684c89d76e7d2fb476b7c50f67032729cc",
+    "report_data_sha256": "d536e769189b4caef91daae1bdceebec49424ca6bcaacc9d2ab953546d1f9b2b",
+    "workflow_run_id": "52720412086"
+  }
 }
