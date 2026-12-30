@@ -90,6 +90,7 @@ class PrepareXiReportDispatchTests(unittest.TestCase):
     def test_manual_preview_workflow_describes_immediate_published_squad_delivery(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/send-squad-preview.yml").read_text(encoding="utf-8")
         self.assertIn("may be sent immediately without waiting for official XIs", workflow)
+        self.assertIn("name: Published-Squad Research and Report Refresh", workflow)
         self.assertNotIn("preview stays internal until both official XIs", workflow)
 
 
