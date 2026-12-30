@@ -13,9 +13,9 @@ except ModuleNotFoundError:
 from zoneinfo import ZoneInfo
 
 try:
-    from validate_research_ready import validate_ground_stats, validate_player_history_coverage, fixture_gender
+    from validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
 except ModuleNotFoundError:
-    from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, fixture_gender
+    from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
 HISTORY_STATUSES = {
@@ -139,9 +139,9 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         seen.add(match_id)
         if record.get("is_estimated") or record.get("placeholder"):
             raise SystemExit(f"Squad preview blocked: {name} history[{index}] contains estimated or placeholder data.")
-        if not (isinstance(record.get("batting"), dict) and record["batting"]
-                and isinstance(record.get("bowling"), dict) and record["bowling"]):
-            raise SystemExit(f"Squad preview blocked: {name} history[{index}] lacks batting or bowling figures/status.")
+        display_ok, display_reason = validate_player_display_fields(record, name)
+        if not display_ok:
+            raise SystemExit(f"Squad preview blocked: {name} history[{index}]: {display_reason}")
 
 
 def norm(value):
