@@ -324,11 +324,41 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows, 
     return records
 
 
-def merge_t20_records(fresh, existing):
+def _verified_t20_record(record, target_gender=None, before_date=None):
+    if not isinstance(record, dict) or str(record.get("format") or "").upper() not in T20_FORMATS:
+        return False
+    date = str(record.get("date") or "")
+    if not date or (before_date and date >= before_date):
+        return False
+    if target_gender:
+        gender = str(record.get("gender") or "").casefold()
+        if gender not in ({ "female", "f", "women", "w" } if target_gender == "female" else { "male", "m", "men" }):
+            return False
+    sources = list(record.get("sources") or []) + [record.get("source")]
+    if not str(record.get("match_id") or "").strip() or not any(
+        isinstance(source, str) and source.startswith("https://") for source in sources
+    ):
+        return False
+    return (isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling")))
+
+
+def verified_t20_history_count(records, target_date, target_gender):
+    unique = {}
+    for record in records or []:
+        if not _verified_t20_record(record, target_gender, target_date):
+            continue
+        key = (str(record.get("date") or ""), norm(record.get("opponent")),
+               str(record.get("format") or "").upper())
+        unique[key] = record
+    return len(unique)
+
+
+def merge_t20_records(fresh, existing, target_gender=None, before_date=None):
     """Keep the latest ten verified T20-family appearances, not mixed-format rows."""
     merged = {}
     for record in list(fresh or []) + list(existing or []):
-        if str(record.get("format") or "").upper() not in T20_FORMATS:
+        if not _verified_t20_record(record, target_gender, before_date):
             continue
         key = record_key(record)
         if key not in merged or record in (existing or []):
@@ -429,7 +459,7 @@ def main():
             if (player.get("history_status") == "no_prior_appearances_confirmed"
                     and player.get("history_no_appearances_evidence")):
                 continue
-            if len(existing) >= 10:
+            if verified_t20_history_count(existing, before_date, target_gender) >= 10:
                 continue
             profile = profiles.get(profile_norm(name))
             if not profile:
@@ -442,7 +472,7 @@ def main():
                 failures += 1
                 print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
                 continue
-            ordered = merge_t20_records(fresh, existing)
+            ordered = merge_t20_records(fresh, existing, target_gender, before_date)
             player["recent_matches"] = ordered
             checked = datetime.now(timezone.utc).isoformat()
             player["history_checked_at"] = checked
