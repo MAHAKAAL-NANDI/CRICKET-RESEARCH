@@ -302,6 +302,8 @@ jobs:
           else:
               print("Official XI is pending/unverified; this does not block the published-squad report. " + reason)
           PY
+      - name: Refresh fixture-bound player-history ledger before report readiness
+        run: python scripts/update_player_history_ledger.py
       - name: Verify official-XI player research completeness
         id: readiness
         if: steps.xi_gate.outputs.confirmed == 'true'
