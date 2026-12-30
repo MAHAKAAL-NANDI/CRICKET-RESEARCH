@@ -47,22 +47,32 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertEqual(bridge.canonical_scorecard_url("https://espncricinfo.com.evil.test/x/full-scorecard"), "")
         self.assertEqual(bridge.canonical_scorecard_url("https://www.espncricinfo.com/news/example"), "")
 
-    def test_missing_venue_identity_stops_before_network_or_writes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            fixture = root / "fixture.json"
-            research = root / "research.json"
-            fixture.write_text(json.dumps({"target_match": {"venue": "ENGIE Stadium"}}))
-            original = {"target_match": {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"}}
-            research.write_text(json.dumps(original))
-            with patch.object(bridge, "discover_scorecard_urls", side_effect=AssertionError("network called")):
-                result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
-            self.assertEqual(result["status"], "missing_venue_identity")
-            self.assertFalse((root / "cache.sqlite").exists())
-            self.assertEqual(json.loads(research.read_text()), original)
+    def test_missing_provider_ids_resolve_to_exact_name_bound_alias(self):
+        identity, error = bridge._venue_identity({"target_match": {
+            "venue": "ENGIE Stadium, Sydney, Australia",
+        }})
+        self.assertEqual(error, "")
+        self.assertEqual(identity["venue_id"], "ground-sydney-showground-stadium")
+        self.assertEqual(identity["venue_slug"], "sydney-showground-stadium")
+        self.assertFalse(identity["numeric_venue_id"])
+        self.assertEqual(identity["identity_source"], "fixture_venue_name_alias")
+        # Alias identity accepts only the fixture's canonical ground name.
+        self.assertTrue(bridge._matches_fixture_venue(
+            {"venue_name": "Sydney Showground Stadium"}, identity
+        ))
+        self.assertFalse(bridge._matches_fixture_venue(
+            {"venue_name": "Allan Border Field"}, identity
+        ))
+
+    def test_missing_venue_name_still_fails_closed(self):
+        identity, error = bridge._venue_identity({"target_match": {}})
+        self.assertIsNone(identity)
+        self.assertEqual(error, "missing_venue_name")
 
     def test_malformed_venue_identity_is_rejected(self):
-        self.assertEqual(bridge._venue_identity({"target_match": {"venue_id": "abc", "venue_slug": "Bad Slug"}})[1], "invalid_venue_identity")
+        self.assertEqual(bridge._venue_identity({"target_match": {
+            "venue": "ENGIE Stadium", "venue_id": "abc", "venue_slug": "Bad Slug"
+        }})[1], "invalid_venue_identity")
 
     def test_human_readable_fixture_venue_id_matches_canonical_scorecard_ground(self):
         identity, error = bridge._venue_identity({"target_match": {
