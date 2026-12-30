@@ -141,6 +141,9 @@ class MonitorRoomGateTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 * * * *"', workflow)
         self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("push:", workflow)
+        self.assertIn("scripts/fetch_cricbuzz_player_histories.py", workflow)
+        self.assertIn("scripts/fetch_espn_player_histories.py", workflow)
         self.assertIn("./.github/workflows/cricbuzz-dismissal-monitor.yml", workflow)
         self.assertIn('slot: ["1", "2"]', workflow)
 
