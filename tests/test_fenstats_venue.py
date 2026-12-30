@@ -54,6 +54,49 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/bellerive-oval-hobart",
         )
 
+    def test_senwes_park_resolves_all_current_venue_aliases(self):
+        target = "NWC Oval (Senwes Park / JB Marks Oval), Potchefstroom"
+        self.assertEqual(MODULE.canonical_ground(target), "senwes park")
+        self.assertEqual(MODULE.venue_url(target), "https://fenstats.in/venue/senwes-park-potchefstroom")
+
+    def test_womens_t20_and_t20i_panels_are_selected_and_reconciled(self):
+        def panel(label, count):
+            rows = "".join(
+                f'<tr><td data-l="Date">{day:02d} Jan 2026</td><td data-l="Match">SA Women vs India Women</td>'
+                f'<td data-l="1st innings">150/5 (20.0)</td><td data-l="2nd innings">140/8 (20.0)</td>'
+                f'<td data-l="Result">SA Women won by 10 runs</td></tr>'
+                for day in range(1, count + 1)
+            )
+            fmt = "T20I" if "T20I" in label else "T20s"
+            return (f'<section data-sec="matches"><h2>Recent Matches at Senwes Park</h2>'
+                    f'<p>All {count} · Women\'s {fmt}</p>'
+                    f'<p>Every Women\'s {fmt} match at Senwes Park ({count} matches)</p>'
+                    f'<table><tr><th>Date</th></tr>{rows}</table></section>')
+        panels = [panel("Women's T20s", 16), panel("Women's T20I", 12),
+                  panel("Men's T20s", 95)]
+        selected = MODULE.select_matches_panels(panels, "female")
+        self.assertEqual([row[0] for row in selected], ["T20", "T20I"])
+        self.assertEqual([row[2]["declared_total"] for row in selected], [16, 12])
+        self.assertEqual([row[2]["observed_total"] for row in selected], [16, 12])
+
+    def test_fenstats_uses_womens_team_aliases_for_same_ground_coverage(self):
+        rows = [
+            {"date": "2026-12-29", "teams": "SA Women vs IND Women", "score": "179/6 vs 150/9"},
+            {"date": "2018-02-13", "teams": "SA Women vs India Women", "score": "164/4 vs 168/3"},
+        ]
+        by_team = MODULE.build_same_ground_by_team(rows, ["South Africa Women", "India Women"])
+        self.assertEqual(len(by_team["South Africa Women"]), 2)
+        self.assertEqual(len(by_team["India Women"]), 2)
+
+    def test_official_bcci_same_ground_scorecard_is_added_before_target_date(self):
+        venue = "NWC Oval (Senwes Park / JB Marks Oval), Potchefstroom"
+        rows = MODULE.known_official_ground_records(venue, "2026-12-30", "female")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["date"], "2026-12-29")
+        self.assertEqual(rows[0]["score"], "179/6 vs 150/9")
+        self.assertEqual(rows[0]["gender"], "female")
+        self.assertIn("bcci.tv", rows[0]["source_url"])
+
     def test_expanded_all_matches_panel_wins_over_last20_preview(self):
         preview = """
         <section data-sec="matches">
