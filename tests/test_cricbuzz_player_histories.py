@@ -142,6 +142,11 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertIn("continue-on-error: true", retry_block)
         self.assertIn("python scripts/fetch_cricbuzz_player_histories.py", retry_block)
 
+    def test_fixture_autorun_runs_only_the_slot_whose_fixture_changed(self):
+        workflow = (ROOT / ".github" / "workflows" / "fixture-autorun.yml").read_text(encoding="utf-8")
+        self.assertIn("contains(toJSON(github.event.commits.*.modified), 'data/fixture.json')", workflow)
+        self.assertIn("contains(toJSON(github.event.commits.*.modified), 'data/match2/fixture.json')", workflow)
+
     def test_profile_history_falls_back_to_www_when_mobile_is_blocked(self):
         batting = """
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
