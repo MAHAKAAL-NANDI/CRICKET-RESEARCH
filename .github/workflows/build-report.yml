@@ -695,7 +695,16 @@ jobs:
                   result = json.loads(response.read().decode("utf-8"))
           except urllib.error.HTTPError as exc:
               detail = exc.read().decode("utf-8", errors="replace")[:1200]
-              raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
+              # Telegram returns HTTP 400 when editMessageMedia receives an
+              # identical image/caption. For an edit of our known message_id,
+              # this is a successful no-op, not a delivery failure.
+              from scripts.telegram_delivery_safety import is_unchanged_edit_response
+              if is_unchanged_edit_response(exc.code, detail, edit_existing):
+                  status = 200
+                  result = {"ok": True, "result": {"message_id": int(os.environ.get("EXISTING_MESSAGE_ID", "0"))}}
+                  print("Telegram report is already identical; treating the unchanged edit as confirmed.")
+              else:
+                  raise SystemExit(f"Telegram HTTP {exc.code}: {detail or exc.reason}") from exc
           message = result.get("result") or {}
           message_id = message.get("message_id")
           if edit_existing:
