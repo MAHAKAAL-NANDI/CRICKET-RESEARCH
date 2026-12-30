@@ -1,0 +1,64 @@
+{
+  "target_match": {
+    "team_1": "Adelaide Strikers",
+    "team_2": "Melbourne Stars",
+    "date": "2026-12-31",
+    "time": "13:45 IST",
+    "venue": "Adelaide Oval, Adelaide",
+    "format": "T20",
+    "competition": "Big Bash League 2026-27",
+    "cricket_australia_match_id": "40736",
+    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA%3A40736/adelaide-strikers-men-melbourne-stars-men-match-18",
+    "cricbuzz_match_id": "167557",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
+    "cricbuzz_squad_url": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
+    "squad_fallback_sources": [
+      "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    ],
+    "sources": [
+      "https://www.cricket.com.au/matches/CA%3A40736/adelaide-strikers-men-melbourne-stars-men-match-18",
+      "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+      "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
+      "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
+    ]
+  },
+  "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
+  "squad_sources": {
+    "Adelaide Strikers": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "Melbourne Stars": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+  },
+  "squads": {
+    "Adelaide Strikers": [
+      "Matthew Short",
+      "Harry Nielsen",
+      "Ben Stokes",
+      "Mackenzie Harvey",
+      "Liam Scott",
+      "Mark Chapman",
+      "Jason Sangha",
+      "Jerrssis Wadia",
+      "Lachlan Bangs",
+      "Nathan McAndrew",
+      "Haris Rauf",
+      "Lloyd Pope",
+      "Mitchell Perry",
+      "Tom Straker"
+    ],
+    "Melbourne Stars": [
+      "Peter Siddle",
+      "Liam Blackford",
+      "Thomas Fraser Rogers",
+      "Finn Allen",
+      "Macalister Wright",
+      "Hilton Cartwright",
+      "Glenn Maxwell",
+      "Matthew Spoors",
+      "Blake Macdonald",
+      "Jamie Overton",
+      "Craig Overton",
+      "Liam Hatcher",
+      "Austin Anlezark",
+      "Hamish McKenzie"
+    ]
+  }
+}
