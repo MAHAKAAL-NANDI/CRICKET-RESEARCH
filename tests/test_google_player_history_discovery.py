@@ -103,6 +103,32 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
         self.assertEqual(rows[0]["match_date"], valid["date"])
         self.assertEqual(rows[0]["fetched_at"], "2026-12-25T00:00:00Z")
 
+    def test_complete_verified_ten_rows_are_not_blocked_by_source_error(self):
+        from scripts.fetch_google_player_histories import collection_failure_reason
+
+        self.assertIsNone(collection_failure_reason(10, ["ESPNcricinfo HTTP 403"], "complete_last_10"))
+
+    def test_short_career_is_ready_only_with_explicit_complete_audit(self):
+        from scripts.fetch_google_player_histories import collection_failure_reason
+
+        self.assertIsNone(collection_failure_reason(
+            6, [], "complete_career_under_10", {"coverage_complete": True, "career_total": 6}
+        ))
+
+    def test_short_career_status_without_complete_audit_remains_blocked(self):
+        from scripts.fetch_google_player_histories import collection_failure_reason
+
+        reason = collection_failure_reason(6, [], "complete_career_under_10", {"coverage_complete": False})
+        self.assertEqual(reason, "Only 6/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
+
+    def test_short_career_with_source_error_and_invalid_audit_remains_blocked(self):
+        from scripts.fetch_google_player_histories import collection_failure_reason
+
+        reason = collection_failure_reason(
+            6, ["ESPNcricinfo: HTTP 403"], "complete_career_under_10", {"coverage_complete": False}
+        )
+        self.assertEqual(reason, "ESPNcricinfo: HTTP 403")
+
     def test_google_redirect_link_is_parsed_for_cricbuzz_candidate(self):
         from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
 
