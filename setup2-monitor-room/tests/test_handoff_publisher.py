@@ -8,6 +8,20 @@ sys.path.insert(0, str(ROOT))
 import scripts.publish_monitor_room_handoff as publisher
 
 
+def player_history(name, index=0):
+    return {
+        "name": name, "history_status": "complete_last_10",
+        "history_required_records": 10, "history_verified_records": 10,
+        "history_checked_at": "2025-12-29T12:00:00Z",
+        "history_sources_checked": ["https://www.icc-cricket.com/", "https://www.espncricinfo.com/"],
+        "recent_matches": [{
+            "match_id": f"{name}-{i}", "date": f"2025-12-{i:02d}",
+            "format": "T20", "gender": "male", "source_url": "https://www.espncricinfo.com/",
+            "batting": {"runs": 10 + i}, "bowling": {"status": "did_not_bowl"}
+        } for i in range(1, 11)]
+    }
+
+
 class HandoffPublisherTests(unittest.TestCase):
     def test_builds_complete_handoff_only_from_validated_full_squad_data(self):
         teams = ("Alpha", "Beta")
@@ -15,8 +29,7 @@ class HandoffPublisherTests(unittest.TestCase):
         target = {"team_1":"Alpha", "team_2":"Beta", "date":"2025-12-30",
                   "time":"10:00 IST", "venue":"Ground", "sources":[]}
         research_teams = [
-            {"name": team, "players":[{"name": name, "history_status":"verified",
-                "recent_matches":[{"match_id":f"{team}-{i}", "source":"https://example.com"}]}
+            {"name": team, "players":[player_history(name)
                 for i, name in enumerate(squads[team])]}
             for team in teams
         ]
