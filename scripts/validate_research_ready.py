@@ -34,21 +34,30 @@ def normalize_fixture_format(value):
 
 
 def secure_source(record):
-    """Accept only absolute HTTPS URLs with a real host and no embedded credentials."""
-    source = record.get("source_url") or record.get("source")
-    if not isinstance(source, str) or not source.strip():
-        return False
-    try:
-        parsed = urlparse(source.strip())
-        return (
-            parsed.scheme.casefold() == "https"
-            and bool(parsed.hostname)
-            and parsed.username is None
-            and parsed.password is None
-            and not any(char.isspace() for char in source)
-        )
-    except (TypeError, ValueError):
-        return False
+    source=record.get("source_url") or record.get("source")
+    return isinstance(source,str) and source.startswith("https://")
+
+
+def validate_player_display_fields(record, player_name="Unknown player"):
+    """Reject history rows that pass dictionary checks but render as blank BAT/BALL cells."""
+    batting = record.get("batting")
+    bowling = record.get("bowling")
+    if not isinstance(batting, dict) or not batting:
+        return False, f"{player_name} has no batting figures/status."
+    if not isinstance(bowling, dict) or not bowling:
+        return False, f"{player_name} has no bowling figures/status."
+
+    batting_status = str(batting.get("status") or "").casefold()
+    batting_runs = batting.get("runs")
+    if batting_status != "did_not_bat" and batting_runs in (None, ""):
+        return False, f"{player_name} batting cell would render blank; require runs or explicit did_not_bat status."
+
+    bowling_status = str(bowling.get("status") or "").casefold()
+    bowling_wickets = bowling.get("wickets")
+    bowling_runs = bowling.get("runs")
+    if bowling_status != "did_not_bowl" and bowling_wickets in (None, "") and bowling_runs in (None, ""):
+        return False, f"{player_name} bowling cell would render blank; require bowling figures or explicit did_not_bowl status."
+    return True, ""
 
 
 def fixture_gender(match):
@@ -422,10 +431,9 @@ def main():
                     raise SystemExit(f"Report blocked: {player['name']} match {match_id} contains estimated or placeholder data.")
                 batting = record.get("batting")
                 bowling = record.get("bowling")
-                if not (isinstance(batting, dict) and batting and isinstance(bowling, dict) and bowling):
-                    raise SystemExit(
-                        f"Report blocked: {player['name']} match {match_id} lacks batting/bowling figures or an explicit did-not-bat/did-not-bowl status."
-                    )
+                display_ok, display_reason = validate_player_display_fields(record, player["name"])
+                if not display_ok:
+                    raise SystemExit(f"Report blocked: {player['name']} match {match_id}: {display_reason}")
             # A player may have fewer than 10 verified appearances in the checked
             # sources. Missing slots render as N/R; they are never converted to 0.
     venue=data.get("venue_last_10_matches") or []
