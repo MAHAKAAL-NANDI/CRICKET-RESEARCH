@@ -439,11 +439,10 @@ def main():
                 seen_ids.add(match_id)
                 if record.get("is_estimated") or record.get("placeholder"):
                     raise SystemExit(f"Report blocked: {player['name']} match {match_id} contains estimated or placeholder data.")
-                batting = record.get("batting")
-                bowling = record.get("bowling")
-                if not (isinstance(batting, dict) and batting and isinstance(bowling, dict) and bowling):
+                display_ok, display_reason = validate_player_display_fields(record, player["name"])
+                if not display_ok:
                     raise SystemExit(
-                        f"Report blocked: {player['name']} match {match_id} lacks batting/bowling figures or an explicit did-not-bat/did-not-bowl status."
+                        f"Report blocked: {player['name']} match {match_id}: {display_reason}"
                     )
             # A player may have fewer than 10 verified appearances in the checked
             # sources. Missing slots render as N/R; they are never converted to 0.
