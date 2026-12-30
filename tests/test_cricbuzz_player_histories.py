@@ -144,8 +144,11 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
 
     def test_fixture_autorun_runs_only_the_slot_whose_fixture_changed(self):
         workflow = (ROOT / ".github" / "workflows" / "fixture-autorun.yml").read_text(encoding="utf-8")
-        self.assertIn("contains(toJSON(github.event.head_commit.modified), 'data/fixture.json')", workflow)
-        self.assertIn("contains(toJSON(github.event.head_commit.modified), 'data/match2/fixture.json')", workflow)
+        self.assertIn("git diff --name-only", workflow)
+        self.assertIn("data/fixture.json", workflow)
+        self.assertIn("data/match2/fixture.json", workflow)
+        self.assertIn("needs.detect-changed-slots.outputs.slot1 == 'true'", workflow)
+        self.assertIn("needs.detect-changed-slots.outputs.slot2 == 'true'", workflow)
 
     def test_profile_history_falls_back_to_www_when_mobile_is_blocked(self):
         batting = """
