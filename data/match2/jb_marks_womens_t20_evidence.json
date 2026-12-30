@@ -1,0 +1,270 @@
+{
+  "fixture_key": "South Africa Women|India Women|2026-12-30",
+  "ground_index_url": "https://archive.nzc.nz/Grounds/1642_wtt.html",
+  "venue_last_10_matches": [
+    {
+      "date": "2026-12-29",
+      "teams": "South Africa Women vs India Women",
+      "score": "179/6 (20.0) vs 150/9 (20.0)",
+      "result": "South Africa Women won by 29 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "BCCI Women's T20I match centre; CricketArchive women's T20 ground index",
+      "competition": "India Women tour of South Africa 2026/27, 2nd T20I",
+      "source": "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+      "sources": [
+        "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/match-details",
+        "https://www.bcci.tv/matches/1d76075e-6b37-4d86-ac9d-07bf883256b3/south-africa-women-vs-india-women/stats",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "bcci:1d76075e-6b37-4d86-ac9d-07bf883256b3",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index"
+    },
+    {
+      "date": "2026-02-10",
+      "teams": "Pakistan Women vs South Africa Women",
+      "score": "180/9 (20.0) vs 185/5 (16.1)",
+      "result": "South Africa Women won by 5 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "PCB Women's T20I scorecard; CricketArchive women's T20 ground index",
+      "competition": "Pakistan Women tour of South Africa 2025/26, 1st T20I",
+      "source": "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+      "sources": [
+        "https://www.pcb.com.pk/pakistan-women-tour-of-south-africa-odis-t20is-202526/match/36553.html",
+        "https://www.cricket.com.au/matches/series/CA%3A3112/south-africa-v-pakistan-t20is-2026-women",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "pcb:36553",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "PCB official scorecard cross-checked with CricketArchive exact-ground index"
+    },
+    {
+      "date": "2026-02-22",
+      "teams": "South Western Districts Women vs North West Women",
+      "score": "119/10 (20.0) vs 120/2 (15.3)",
+      "result": "North West Women won by 8 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "Women's Pro20 scorecard; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://www.crictracker.com/live-scores/nw-w-vs-swdw-24th-match-woment20-csa-women-pro20-series-22-feb-2026/full-scorecard/",
+      "sources": [
+        "https://www.crictracker.com/live-scores/nw-w-vs-swdw-24th-match-woment20-csa-women-pro20-series-22-feb-2026/full-scorecard/",
+        "https://cricketfieldguide.com/match/south-western-districts-women-v-north-west-women-01m4y5zd6tf8ksmtrerkv63mzh",
+        "https://eyescores.com/match/cricket-20260222-northwestwomen-vs-southwesterndistrictswomen",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "crictracker:2026-02-22:nw-swdw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Three independent women's scorecard summaries cross-checked with exact-ground index"
+    },
+    {
+      "date": "2026-02-15",
+      "teams": "Dolphins Women vs North West Women",
+      "score": "163/2 (20.0) vs 128/5 (20.0)",
+      "result": "Dolphins Women won by 35 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CSA Women's Pro20 match listing; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://www.crictracker.com/csa-women-pro20-series/schedule/",
+      "sources": [
+        "https://www.crictracker.com/csa-women-pro20-series/schedule/",
+        "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "crictracker:2026-02-15:dol-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Women's scorecard totals cross-checked across independent season and venue results"
+    },
+    {
+      "date": "2025-12-07",
+      "teams": "Lions Women vs North West Women",
+      "score": "154/4 (20.0) vs 114/6 (20.0)",
+      "result": "Lions Women won by 40 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CSA Women's Pro20 venue results; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+      "sources": [
+        "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+        "https://cricradio.com/cricket-match/Lim_W_vs_NW_W_t20_2026-10-25_110096/info/team",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricketerstales:2025-12-07:lio-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Women's scorecard totals cross-checked across independent team-form and venue-result sources"
+    },
+    {
+      "date": "2025-11-02",
+      "teams": "Western Province Women vs North West Women",
+      "score": "192/3 (20.0) vs 117/5 (20.0)",
+      "result": "Western Province Women won by 75 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "Women's Pro20 scorecard; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://cricketfieldguide.com/match/western-province-women-v-north-west-women-01m4y5zd6tf87sjf18kshzynan",
+      "sources": [
+        "https://cricketfieldguide.com/match/western-province-women-v-north-west-women-01m4y5zd6tf87sjf18kshzynan",
+        "https://eyescores.com/match/cricket-20251102-northwestwomen-vs-westernprovincewomen",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricketfieldguide:2025-11-02:wp-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Full women's scorecard cross-checked with independent scorecard summary and exact-ground index"
+    },
+    {
+      "date": "2025-10-19",
+      "teams": "Titans Women vs North West Women",
+      "score": "82/5 (12.0) vs 82/5 (12.0)",
+      "result": "Match tied",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CSA Women's Pro20 scorecard listing; CricketArchive women's T20 ground index",
+      "competition": "CSA Women Pro20 Series 2025/26",
+      "source": "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+      "sources": [
+        "https://cricketerstales.com/t20-stats/csa-women-pro20/?venue=id299",
+        "https://www.crictracker.com/csa-women-pro20-series/schedule/",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricketerstales:2025-10-19:tit-nw",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Women's T20 scorecard totals cross-checked with independent season schedule"
+    },
+    {
+      "date": "2024-10-13",
+      "teams": "KwaZulu-Natal Inland Women vs North West Women",
+      "score": "78/3 (20.0) vs 79/0 (8.3)",
+      "result": "North West Women won by 10 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "Cricombo women's score summary and ACS women's T20 record; CricketArchive ground index",
+      "competition": "Women's Provincial T20 Division 2 2024/25",
+      "source": "https://cricombo.com/matches/15-11-2026-north-west-women-kwazulu-natal-inland-women-3000013826",
+      "sources": [
+        "https://cricombo.com/matches/15-11-2026-north-west-women-kwazulu-natal-inland-women-3000013826",
+        "https://stats.acscricket.com/Records/Womens_Twenty20/Overall/Team/Lowest_Team_Totals_in_Full_20_Overs.html",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricombo:2024-10-13:nw-kzn-inland",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Cricombo team-history score summary cross-checked with ACS score record and exact-ground index"
+    },
+    {
+      "date": "2024-03-30",
+      "teams": "South Africa Women vs Sri Lanka Women",
+      "score": "137/8 (20.0) vs 138/3 (18.5)",
+      "result": "Sri Lanka Women won by 7 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "ACS women's T20I scorecard; CricketArchive women's T20 ground index",
+      "competition": "Sri Lanka Women in South Africa 2023/24, 2nd T20I",
+      "source": "https://archive.acscricket.com/records_and_stats/women_itts/witt_statistics_to_20251231/05%20m1875.htm",
+      "sources": [
+        "https://archive.acscricket.com/records_and_stats/women_itts/witt_statistics_to_20251231/05%20m1875.htm",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "acs:2024-03-30:sa-sl",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Full ACS women's T20I scorecard cross-checked with exact-ground index"
+    },
+    {
+      "date": "2024-03-24",
+      "teams": "North West Women vs Limpopo Women",
+      "score": "128/5 (20.0) vs 72/8 (20.0)",
+      "result": "North West Women won by 56 runs",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20",
+      "gender": "female",
+      "gender_evidence": "CricRadio women's T20 match history; CricketArchive women's T20 ground index",
+      "competition": "CSA Women's Professional T20 Competition 2023/24",
+      "source": "https://cricradio.com/cricket-match/Lim_W_vs_NW_W_t20_2026-10-25_110096/info/team",
+      "sources": [
+        "https://cricradio.com/cricket-match/Lim_W_vs_NW_W_t20_2026-10-25_110096/info/team",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricradio:2024-03-24:nw-limpopo",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "CricRadio match history cross-checked with exact-ground index"
+    }
+  ],
+  "same_ground_match_ids": {
+    "South Africa Women": [
+      {"match_id": "bcci:1d76075e-6b37-4d86-ac9d-07bf883256b3", "opponent": "India Women"},
+      {"match_id": "pcb:36553", "opponent": "Pakistan Women"},
+      {"match_id": "acs:2024-03-30:sa-sl", "opponent": "Sri Lanka Women"},
+      {"match_id": "bcci:4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7", "opponent": "India Women"},
+      {"match_id": "cricketfieldguide:2013-11-04:sa-sl", "opponent": "Sri Lanka Women"}
+    ],
+    "India Women": [
+      {"match_id": "bcci:1d76075e-6b37-4d86-ac9d-07bf883256b3", "opponent": "South Africa Women"},
+      {"match_id": "bcci:4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7", "opponent": "South Africa Women"}
+    ]
+  },
+  "same_ground_extra_records": [
+    {
+      "date": "2018-02-13",
+      "teams": "South Africa Women vs India Women",
+      "score": "164/4 (20.0) vs 168/3 (18.5)",
+      "result": "India Women won by 7 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "BCCI Women's T20I match centre; CricketArchive women's T20 ground index",
+      "competition": "India Women in South Africa 2017/18, 1st T20I",
+      "source": "https://www.bcci.tv/matches/4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7/south-africa-women-vs-india-women/match-details",
+      "sources": [
+        "https://www.bcci.tv/matches/4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7/south-africa-women-vs-india-women/match-details",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "bcci:4329a1ed-f1f3-407f-9a94-d3d8ab0fc9f7",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "BCCI official scorecard cross-checked with CricketArchive exact-ground index"
+    },
+    {
+      "date": "2013-11-04",
+      "teams": "Sri Lanka Women vs South Africa Women",
+      "score": "109/6 (20.0) vs 111/5 (18.2)",
+      "result": "South Africa Women won by 5 wickets",
+      "venue": "JB Marks Oval, Potchefstroom, South Africa",
+      "format": "T20I",
+      "gender": "female",
+      "gender_evidence": "Women's T20I series scorecard; CricketArchive women's T20 ground index",
+      "competition": "Sri Lanka Women in South Africa T20I Series 2013/14, 3rd T20I",
+      "source": "https://cricketfieldguide.com/series/sri-lanka-women-in-south-africa-t20i-series-2013-14",
+      "sources": [
+        "https://cricketfieldguide.com/series/sri-lanka-women-in-south-africa-t20i-series-2013-14",
+        "https://archive.nzc.nz/Grounds/1642_wtt.html"
+      ],
+      "match_id": "cricketfieldguide:2013-11-04:sa-sl",
+      "validation_status": "verified",
+      "scorecard_verified": true,
+      "validation_method": "Women's T20I series scorecard cross-checked with exact-ground index"
+    }
+  ]
+}
