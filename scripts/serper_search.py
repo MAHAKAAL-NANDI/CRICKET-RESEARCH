@@ -86,10 +86,10 @@ def search_google(query: str, *, api_key: str | None = None,
     return results
 
 
-def search_google_html(query: str, *, num: int = 100) -> str:
+def search_google_html(query: str, *, num: int = 100, opener=None) -> str:
     """Compatibility adapter for existing HTML-anchor discovery parsers."""
     anchors = []
-    for result in search_google(query, num=min(max(int(num), 1), 100)):
+    for result in search_google(query, num=min(max(int(num), 1), 100), opener=opener):
         title = html.escape(result["title"] or result["link"])
         href = html.escape(result["link"], quote=True)
         anchors.append(f'<a href="{href}">{title}</a>')
