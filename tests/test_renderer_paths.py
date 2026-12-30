@@ -128,11 +128,15 @@ class RendererPathTests(unittest.TestCase):
         with patch.object(ImageDraw.ImageDraw, "text", record_text):
             namespace["venue"]()
         output = "\\n".join(texts)
-        self.assertIn("AVG 2ND: 111.8", output)
-        self.assertIn("HIGHEST: 118", output)
-        self.assertIn("LOWEST: 90", output)
-        self.assertIn("H. CHASE: 118", output)
-        self.assertIn("L. DEFENCE: 100", output)
+        self.assertIn("AVG 2ND", output)
+        self.assertIn("111.8", output)
+        self.assertIn("HIGHEST", output)
+        self.assertIn("118", output)
+        self.assertIn("LOWEST", output)
+        self.assertIn("90", output)
+        self.assertIn("H. CHASE", output)
+        self.assertIn("L. DEFENCE", output)
+        self.assertIn("100", output)
 
     def test_pre_xi_squad_table_shows_full_bat_ball_history_columns(self):
         namespace = self.render()
@@ -164,6 +168,36 @@ class RendererPathTests(unittest.TestCase):
         run = subprocess.run([sys.executable, str(tmp / "scripts" / "build_report.py")],
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr[-2000:])
+
+    def test_reference_palette_stripes_and_team_accents(self):
+        namespace = self.render()
+        self.assertEqual(namespace["TEAM_A"], "#FF5A00")
+        self.assertEqual(namespace["TEAL"], "#0095A8")
+        self.assertEqual(namespace["GREEN"], "#2BD67B")
+        self.assertEqual(namespace["RED"], "#B83A2E")
+        self.assertEqual(namespace["WHITE"], "#0E0E0E")
+        self.assertEqual(namespace["PALE"], "#080808")
+        self.assertNotEqual(namespace["WHITE"], namespace["PALE"])
+        source = (ROOT / "scripts/render_template_image.py").read_text(encoding="utf-8")
+        self.assertIn('"#1B7F4B" if s=="W"', source)
+        self.assertIn('"#B83A2E" if s=="L"', source)
+        image = namespace["im"]
+        layout = namespace["LAYOUT"]
+        stripe_width = round(80 * namespace["SCALE"] * layout)
+        self.assertEqual(image.getpixel((0, 0)), (28, 8, 8))
+        self.assertEqual(image.getpixel((stripe_width + 1, 0)), (34, 20, 6))
+
+    def test_reference_sections_draw_in_expected_order_and_venue_full_width(self):
+        source = (ROOT / "scripts/render_template_image.py").read_text(encoding="utf-8")
+        venue_geometry = "x,y,w,h=20,SY,1112,330"
+        self.assertIn(venue_geometry, source)
+        draw_start = source.index("# Draw in the approved PDF sequence:")
+        draw_calls = source[draw_start:]
+        positions = [draw_calls.index(token) for token in
+                     ("venue()", "h2h();form();ground()", "players(A,", "players(B,")]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('"/usr/share/fonts/truetype/space-grotesk/SpaceGrotesk-Bold.ttf"', source)
+        self.assertIn('"/usr/share/fonts/truetype/inter/Inter-Regular.ttf"', source)
 
     def test_renderer_rejects_stale_xi_and_uses_shared_fixture_time(self):
         source = (ROOT / "scripts/render_template_image.py").read_text(encoding="utf-8")

@@ -96,10 +96,51 @@ W,H=REPORT_WIDTH,REPORT_HEIGHT
 # All existing layout coordinates scale proportionally to the larger canonical canvas.
 SCALE=2
 LAYOUT=W/1152
-im=Image.new("RGB",(W*SCALE,H*SCALE),"#4b5664"); d=ImageDraw.Draw(im)
+# Approved Claude alert palette: black striped backdrop, gold accents, cream text,
+# Scorchers orange and Thunder teal. Stripe colors are pre-composited with the
+# specified 80% black overlay for the final raster output.
+im=Image.new("RGB",(W*SCALE,H*SCALE),"#0A0A0A"); d=ImageDraw.Draw(im)
+stripe_colors=["#1C0808","#221406","#1F1C06","#06130C","#060C18","#0F0814"]
+stripe_width=max(1,round(80*SCALE*LAYOUT))
+for sx in range(0,W*SCALE,stripe_width):
+    d.rectangle((sx,0,min(W*SCALE-1,sx+stripe_width-1),H*SCALE-1),fill=stripe_colors[(sx//stripe_width)%len(stripe_colors)])
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-NAVY="#17232f"; TEAL="#00b45a"; GREEN="#00b45a"; RED="#e84b4b"; WHITE="#263442"; TEXTWHITE="#ffffff"; INK="#f0f3f6"; EDGE="#536171"; PALE="#1e2b37"; LIGHT="#344250"
+NAVY="#0A0A0A"; TEAM_A="#FF5A00"; TEAL="#0095A8"; GREEN="#2BD67B"; RED="#B83A2E"; WHITE="#0E0E0E"; TEXTWHITE="#F5F0E1"; INK="#F5F0E1"; EDGE="#B8860B"; PALE="#080808"; LIGHT="#181818"; CHIP_TEXT="#FFFFFF"
+_FONT_PATH_CACHE = {}
+
 def font(n,b=False):
+    # Prefer the reference design's Space Grotesk / Inter fonts when installed.
+    # Search installed font folders once, so CI and the delivery runner use them
+    # even when distro package paths differ. DejaVu remains the fallback.
+    key = "bold" if b else "regular"
+    path = _FONT_PATH_CACHE.get(key)
+    if path is None:
+        preferred = (
+            ("/usr/share/fonts/truetype/space-grotesk/SpaceGrotesk-Bold.ttf",
+             "/usr/share/fonts/truetype/inter/Inter-Bold.ttf") if b else
+            ("/usr/share/fonts/truetype/inter/Inter-Regular.ttf",)
+        )
+        for candidate in preferred:
+            try:
+                ImageFont.truetype(candidate, 12)
+                path = candidate
+                break
+            except OSError:
+                continue
+        if path is None:
+            font_root = Path("/usr/share/fonts")
+            patterns = ("*SpaceGrotesk-Bold*.ttf", "*Inter-Bold*.ttf") if b else ("*Inter-Regular*.ttf",)
+            for pattern in patterns:
+                matches = sorted(font_root.rglob(pattern)) if font_root.exists() else []
+                if matches:
+                    path = str(matches[0])
+                    break
+        _FONT_PATH_CACHE[key] = path
+    if path:
+        try:
+            return ImageFont.truetype(path,round(n*SCALE*LAYOUT))
+        except OSError:
+            pass
     try:return ImageFont.truetype(FB if b else F,round(n*SCALE*LAYOUT))
     except:return ImageFont.load_default()
 def txt(x,y,s,n=10,b=False,c=INK,anchor="mm"):
@@ -109,17 +150,23 @@ def fit(x,y,s,w,n=10,b=False,c=INK,anchor="mm",mn=6):
     while n>mn and d.textbbox((0,0),s,font=font(n,b))[2]>w*SCALE*LAYOUT:n-=1
     txt(x,y,s,n,b,c,anchor)
 def panel(x,y,w,h):
-    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=10*SCALE*LAYOUT,fill=WHITE,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
+    global d
+    box=(round(x*SCALE*LAYOUT),round(y*SCALE*LAYOUT),round((x+w)*SCALE*LAYOUT),round((y+h)*SCALE*LAYOUT))
+    region=im.crop(box).convert("RGBA")
+    tint=Image.new("RGBA",region.size,(8,8,8,235))
+    im.paste(Image.alpha_composite(region,tint).convert("RGB"),box[:2])
+    d=ImageDraw.Draw(im)
+    d.rounded_rectangle(box,radius=16*SCALE*LAYOUT,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
 def bar(x,y,w,h,s,c=NAVY,n=13):
-    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=7*SCALE*LAYOUT,fill=c)
-    d.rectangle((x*SCALE*LAYOUT,(y+h//2)*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=c); fit(x+w/2,y+h/2,s,w-10,n,True,TEXTWHITE)
-def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center"):
+    fit(x+w/2,y+h/2,s,w-10,n,True,"#FFD23F")
+    d.rectangle((x*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h+1.5)*SCALE*LAYOUT),fill=EDGE)
+def cell(x,y,w,h,s="",bg=WHITE,n=8,b=False,c=INK,align="center",mn=5):
     d.rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),fill=bg,outline=EDGE,width=max(1,round(SCALE*LAYOUT)))
     anchor="mm" if align=="center" else "lm"; xx=x+w/2 if align=="center" else x+3
-    fit(xx,y+h/2,s,w-5,n,b,c,anchor,5)
+    fit(xx,y+h/2,s,w-5,n,b,c,anchor,mn)
 def pill(x,y,w,h,s):
-    col=GREEN if s=="W" else RED if s=="L" else "#778899"
-    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=5*SCALE*LAYOUT,fill=col); fit(x+w/2,y+h/2,s,w-4,8,True,WHITE)
+    col="#1B7F4B" if s=="W" else "#B83A2E" if s=="L" else "#4B5563"
+    d.rounded_rectangle((x*SCALE*LAYOUT,y*SCALE*LAYOUT,(x+w)*SCALE*LAYOUT,(y+h)*SCALE*LAYOUT),radius=5*SCALE*LAYOUT,fill=col); fit(x+w/2,y+h/2,s,w-4,9,True,"#FFFFFF")
 def norm(s):return " ".join(str(s or "").casefold().split())
 def win(result,team):
     r=str(result or "")
@@ -151,20 +198,28 @@ def hist(player):
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip — only the requested fixture identifiers; no report title/caption.
+d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#000000")
 panel(20,10,1112,82)
-d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#ffc857")
-d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#00b45a")
+d.rectangle((20*SCALE*LAYOUT,89*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#FFD23F")
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
-fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,NAVY)
+title_left=str(MATCH.get("team_1","")); title_mid=" vs "; title_right=str(MATCH.get("team_2",""))
+title_size=30; title_font=font(title_size,True)
+while title_size>18 and sum(d.textbbox((0,0),part,font=title_font)[2] for part in (title_left,title_mid,title_right))>1060*SCALE*LAYOUT:
+    title_size-=1; title_font=font(title_size,True)
+total_title_width=sum(d.textbbox((0,0),part,font=title_font)[2] for part in (title_left,title_mid,title_right))
+title_x=(576*SCALE*LAYOUT)-(total_title_width/2)
+for part,color in ((title_left,"#F5F0E1"),(title_mid,"#FFD23F"),(title_right,"#F5F0E1")):
+    d.text((title_x,35*SCALE*LAYOUT),part,font=title_font,fill=color,anchor="lm")
+    title_x+=d.textbbox((0,0),part,font=title_font)[2]
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
 # Main column cards on left
 LX, LW=34,520
 RX2=598
 SY=102
 def h2h():
-    x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
+    x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD","#B8860B",13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
-    cell(x1,y+31,half,20,A["name"],NAVY,10,True,WHITE); cell(x2,y+31,half,20,B["name"],TEAL,10,True,WHITE)
+    cell(x1,y+31,half,20,A["name"],TEAM_A,10,True,CHIP_TEXT); cell(x2,y+31,half,20,B["name"],TEAL,10,True,CHIP_TEXT)
     all_rows=[r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date'))]
     target_pair=sorted((norm(A["name"]),norm(B["name"])))
     rows=sorted(
@@ -176,12 +231,12 @@ def h2h():
         rec=rows[i] if i<len(rows) else {}
         for team,xx in ((A["name"],x1),(B["name"],x2)):
             own,opp,op=side(rec,team); yy=y+51+i*19
-            cell(xx,yy,half-30,19,f"{own} • {op}",PALE if i%2==0 else WHITE,8,False,INK,"left")
+            cell(xx,yy,half-30,19,own,PALE if i%2==0 else WHITE,12,False,INK,"left",9)
             pill(xx+half-29,yy+2,24,15,win(rec.get("result"),team))
 def form():
-    x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
+    x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)","#B8860B",13)
     half=(w-10)//2; x1=x+4;x2=x+5+half
-    cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
+    cell(x1,y+31,half,20,A["name"],TEAM_A,9,True,CHIP_TEXT);cell(x2,y+31,half,20,B["name"],TEAL,9,True,CHIP_TEXT)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
         rows=sorted(
             [r for r in shared_rows("team_form",sections=["team_last_5"])
@@ -194,14 +249,14 @@ def form():
         )[:5]
         for i in range(5):
             r=rows[i] if i<len(rows) else {}; yy=y+51+i*19
-            cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,8,False,INK,"left")
+            cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,12,False,INK,"left",9)
             pill(xx+half-29,yy+2,24,15,win(r.get("result"),team))
 def venue():
     # Show all ten actual fixtures (date, teams, full innings scores and result),
     # then a compact six-metric ground summary derived from those same scorecards.
-    x,y,w,h=LX,SY+158,LW,198
+    x,y,w,h=20,SY,1112,330
     panel(x,y,w,h)
-    bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
+    bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE","#B8860B",11)
     venue_key=canonical_ground(MATCH.get("venue"))
     rows=sorted(
         [r for r in shared_rows() if is_completed_match_before_target(r, MATCH.get('date')) and venue_key and venue_key == canonical_ground(r.get("venue"))],
@@ -235,21 +290,21 @@ def venue():
     half=(w-10)//2
     x1=x+4
     x2=x+5+half
-    cell(x1,y+31,half,16,"MATCHES 1–5",NAVY,8,True,WHITE)
+    cell(x1,y+31,half,16,"MATCHES 1–5",TEAM_A,8,True,NAVY)
     cell(x2,y+31,half,16,"MATCHES 6–10",TEAL,8,True,WHITE)
     for col,xx in enumerate((x1,x2)):
         for i in range(5):
             idx=col*5+i
-            yy=y+48+i*19
+            yy=y+48+i*30
             if idx>=len(parsed):
-                cell(xx,yy,half,18,"— NOT VERIFIED —",PALE,6,True,"#b54708","left")
+                cell(xx,yy,half,30,"NOT VERIFIED",PALE,12,True,"#F59E0B","left",9)
                 continue
             p=parsed[idx]
             bg=PALE if i%2==0 else WHITE
             line1=f'{p["date"]} • {p["teams"][0]} vs {p["teams"][1]}'
             line2=f'{p["score"][0]} vs {p["score"][1]} • {p["result"]}'
-            cell(xx,yy,half,9,line1,bg,6,False,INK,"left")
-            cell(xx,yy+9,half,9,line2,bg,6,True,INK,"left")
+            cell(xx,yy,half,15,line1,bg,12,False,"#D4AF37","left",9)
+            cell(xx,yy+15,half,15,line2,bg,12,True,INK,"left",9)
     # Exclude abandoned/partial second innings from completed-innings metrics.
     # First-innings average retains every valid first innings in the ten-match sample.
     completed=[p for p in parsed if not any(tag in p["result"].casefold()
@@ -272,16 +327,15 @@ def venue():
         row=i//3
         col=i%3
         xx=x+4+col*(statw+1)
-        yy=y+145+row*17
-        cell(xx,yy,statw,16,f"{label}: {value}",LIGHT if row==0 else PALE,7,True,INK,"center")
-    note=str((DATA.get("ground_stats") or {}).get("note") or "")
-    if note:
-        fit(x+w/2,y+181,note,w-18,6,False,"#53677d")
+        yy=y+208+row*46
+        cell(xx,yy,statw,40,"",LIGHT,8)
+        fit(xx+statw/2,yy+14,str(value),statw-16,22,True,"#FFD23F")
+        fit(xx+statw/2,yy+31,label,statw-16,10,True,"#D4AF37")
     if len(parsed)!=10:
-        fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
+        fit(x+w/2,y+310,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,9,True,"#F59E0B")
 def ground():
-    x,y,w,h=RX2,SY+158,LW,198
-    panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 SAME-GROUND MATCHES — EACH TEAM",NAVY,13)
+    x,y,w,h=20,SY+158,1112,198
+    panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 SAME-GROUND MATCHES — EACH TEAM","#B8860B",13)
     sample=DATA.get("same_ground_last_5") or {}
     by_team=sample.get("by_team") or {}
     teams=DATA.get("teams") or []
@@ -300,8 +354,8 @@ def ground():
         for i,record in enumerate(rows[:5]):
             yy=y+50+i*28
             bg=PALE if i%2==0 else WHITE
-            cell(xx,yy,half,14,f"{record.get('date','')} • vs {record.get('opponent','')}",bg,7,True,INK,"left")
-            cell(xx,yy+14,half,13,f"{record.get('score','')} • {record.get('result','')}",bg,7,False,INK,"left")
+            cell(xx,yy,half,14,f"{record.get('date','')} • vs {record.get('opponent','')}",bg,11,True,INK,"left",9)
+            cell(xx,yy+14,half,13,f"{record.get('score','')} • {record.get('result','')}",bg,11,False,INK,"left",9)
 # Player table panels at right side
 RX,RW=20,1112
 from report_player_selection import select_report_players
@@ -309,10 +363,10 @@ from report_player_selection import select_report_players
 def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
     yy=y+42; namew=250; typew=150; colw=(RW-8-namew-typew)/10
-    cell(x+4,yy,namew,28,"PUBLISHED SQUAD PLAYER" if partial_squad_report else "PLAYER",NAVY,15,True,WHITE)
-    cell(x+4+namew,yy,typew,28,"ROLE",NAVY,13,True,WHITE)
+    cell(x+4,yy,namew,28,"PUBLISHED SQUAD PLAYER" if partial_squad_report else "PLAYER","#0A0A0A",15,True,"#D4AF37")
+    cell(x+4+namew,yy,typew,28,"ROLE","#0A0A0A",13,True,"#D4AF37")
     for j in range(10):
-        cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),NAVY,15,True,WHITE)
+        cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),"#0A0A0A",15,True,"#D4AF37")
     yy+=28
     selected=select_report_players(team["players"], partial_squad_report)
     categories=("Batsman","All rounder","Bowler")
@@ -384,7 +438,7 @@ def players(team,x,y,h,headcolor):
             career_label=""
             if career_bat or career_bowl:
                 career_label=f" • T20 CAREER {career_bat.get(chr(114)+chr(117)+chr(110)+chr(115), 0)}R/{career_bowl.get(chr(119)+chr(105)+chr(99)+chr(107)+chr(101)+chr(116)+chr(115), 0)}W"
-            cell(x+4,yy,namew,rh,p.get("name",""),bg,19,True,INK,"left")
+            cell(x+4,yy,namew,rh,p.get("name",""),bg,19,True,"#FFD23F","left")
             coverage=sum(
                 1 for record in records
                 if record.get("match_id")
@@ -406,13 +460,16 @@ def players(team,x,y,h,headcolor):
                         value="NO T20"
                     else:
                         value="N/R" if j>=len(records) else "—"
-                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,16,True)
+                    cell(x+4+namew+typew+j*colw,cy,colw,rh,value,bg,16,True,"#6B6B6B" if value in ("DNB","N/B","N/R","—","NO T20") else INK)
             yy+=rh*2
     return yy+10
-# draw panels
-h2h();form();venue();ground()
-bottom=players(A,RX,SY+368,700,NAVY)
-bottom=players(B,RX,bottom,700,"#159c8b")
+# Draw in the approved PDF sequence: venue sample + metrics, form/H2H,
+# same-ground results, then the two complete player-history tables.
+venue()
+SY=442
+h2h();form();ground()
+bottom=players(A,RX,SY+368,700,TEAM_A)
+bottom=players(B,RX,bottom,700,TEAL)
 im=im.crop((0,0,W*SCALE,min(H*SCALE,round(bottom*SCALE*LAYOUT))))
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
 im.save(out,optimize=True)
