@@ -586,7 +586,10 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     player["history_verified_records"] = verified_count
     if verified_count == 10:
         player["history_status"] = "complete_last_10"
-    elif player.get("history_status") != "complete_career_under_10":
+    elif not (
+        player.get("history_status") == "complete_career_under_10"
+        and (player.get("history_career_coverage") or {}).get("coverage_complete") is True
+    ):
         player["history_status"] = "partial_verified_history"
     player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
     checked = list(player.get("history_sources_checked") or [])
@@ -752,14 +755,12 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     return len(fresh)
 
 
-def collection_failure_reason(final_count, source_errors, history_status=None):
-    """Only fail this player when verified coverage is still incomplete.
-
-    One source may fail (e.g. ESPN HTTP 403) while another source supplies the
-    required ten verified scorecards. Source errors remain logged, but they must
-    not override successful evidence coverage and block the report.
-    """
-    if int(final_count or 0) >= 10 or history_status == "complete_career_under_10":
+def collection_failure_reason(final_count, source_errors, history_status=None, history_career_coverage=None):
+    """Fail closed unless ten verified rows or an explicitly audited short career exist."""
+    if int(final_count or 0) >= 10:
+        return None
+    coverage = history_career_coverage if isinstance(history_career_coverage, dict) else {}
+    if history_status == "complete_career_under_10" and coverage.get("coverage_complete") is True:
         return None
     if source_errors:
         return " | ".join(str(error) for error in source_errors)
@@ -814,7 +815,8 @@ def main(searcher=None, fetcher=None):
                 updated += 1
                 print(f"Google player history: {name} added {count} scorecards; retained {final_count}/10.")
             failure_reason = collection_failure_reason(
-                final_count, source_errors, player.get("history_status")
+                final_count, source_errors, player.get("history_status"),
+                player.get("history_career_coverage"),
             )
             if failure_reason:
                 failures[name] = failure_reason
