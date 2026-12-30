@@ -118,10 +118,10 @@ class ResearchDedupTests(unittest.TestCase):
         ]
         merged = merge_h2h_rows(stored, found, ["South Africa Women", "India Women"])
         self.assertEqual(len(merged), 2)
-        self.assertTrue(all(
-            sorted(norm for norm in row["teams"].casefold().replace(" women", "").split(" vs "))
-            == ["india", "south africa"] for row in merged
-        ))
+        self.assertEqual(
+            {row["teams"].casefold().replace(" women", "") for row in merged},
+            {"india vs south africa", "south africa vs india"},
+        )
         self.assertEqual(merged[0]["match_id"], "new-1")
 
     def test_player_history_collapses_same_date_opponent_and_merges_missing_stats(self):
