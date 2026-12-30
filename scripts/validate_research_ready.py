@@ -14,7 +14,8 @@ except ModuleNotFoundError:
 DATA=Path("data/research.json")
 
 def norm_team(value):
-    return " ".join(str(value or "").casefold().split())
+    value = " ".join(str(value or "").casefold().split())
+    return re.sub(r"\\s+(?:women|womens|men|mens)$", "", value)
 
 
 def normalize_fixture_format(value):
