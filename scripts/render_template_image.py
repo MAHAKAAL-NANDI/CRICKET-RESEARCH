@@ -402,6 +402,17 @@ def ground():
 RX,RW=20,1112
 from report_player_selection import select_report_players
 
+def normalize_player_role(role, verified=False):
+    """Map only explicitly verified roles into report groups; default is fail-closed."""
+    if verified is not True:
+        return "Role unverified"
+    r=re.sub(r"[^a-z]+"," ",str(role or "").casefold()).strip()
+    if any(k in r for k in ("all round","allround")): return "All rounder"
+    if any(k in r for k in ("bowl","spinner","pace","fast bowler")): return "Bowler"
+    if any(k in r for k in ("bat","batter","batsman","opening","keeper","wicketkeeper")): return "Batsman"
+    return "Role unverified"
+
+
 def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (OFFICIAL PLAYING XI • PLAYER HISTORY) • LAST 10 MATCHES',headcolor,20)
     yy=y+42; namew=250; typew=150; colw=(RW-8-namew-typew)/10
@@ -412,14 +423,6 @@ def players(team,x,y,h,headcolor):
     yy+=28
     selected=select_report_players(team["players"], partial_squad_report, live_state.get("dismissed_players", []))
     categories=("Batsman","All rounder","Bowler")
-    def normalize_role(role, verified=True):
-        if verified is False:
-            return "Role unverified"
-        r=re.sub(r"[^a-z]+"," ",str(role or "").casefold()).strip()
-        if any(k in r for k in ("all round","allround")): return "All rounder"
-        if any(k in r for k in ("bowl","spinner","pace","fast bowler")): return "Bowler"
-        if any(k in r for k in ("bat","batter","batsman","opening")): return "Batsman"
-        return "Role unverified"
     def player_strength(player, role):
         # Compare rates per actual batting/bowling appearance, not raw totals
         # that unfairly reward players with more recorded matches.
@@ -449,7 +452,7 @@ def players(team,x,y,h,headcolor):
     ordered=[]
     verified_groups=[]
     for category in categories:
-        group=[p for p in selected if normalize_role(p.get("role"),p.get("role_verified",True))==category]
+        group=[p for p in selected if normalize_player_role(p.get("role"),p.get("role_verified",False))==category]
         group.sort(key=lambda p:player_strength(p,category),reverse=True)
         if group:
             verified_groups.append((category,group))
