@@ -212,10 +212,41 @@ for part,color in ((title_left,"#F5F0E1"),(title_mid,"#FFD23F"),(title_right,"#F
     d.text((title_x,35*SCALE*LAYOUT),part,font=title_font,fill=color,anchor="lm")
     title_x+=d.textbbox((0,0),part,font=title_font)[2]
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
+
+# Live names are shown only from a fresh, fixture-bound scorecard snapshot.
+live_display = live_state.get("live_display") or {}
+live_display_fresh = False
+try:
+    checked_at = datetime.fromisoformat(str(live_display.get("checked_at") or "").replace("Z", "+00:00"))
+    if checked_at.tzinfo is None:
+        checked_at = checked_at.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    live_display_fresh = (dismissal_snapshot_fresh and live_display.get("status") == "live" and
+                          datetime.now(ZoneInfo("Asia/Kolkata")) - checked_at.astimezone(ZoneInfo("Asia/Kolkata")) <= __import__("datetime").timedelta(minutes=15))
+except (TypeError, ValueError):
+    live_display_fresh = False
+
+def draw_live_match_strip():
+    if not live_display_fresh:
+        return
+    x, y, w, h = 20, 100, 1112, 64
+    panel(x, y, w, h)
+    half = (w - 10) // 2
+    left, right = x + 4, x + 5 + half
+    cell(left, y + 3, half, 17, str(live_display.get("batting_team") or "BATTING") + " • BATTING", TEAM_A, 10, True, CHIP_TEXT)
+    cell(right, y + 3, half, 17, str(live_display.get("bowling_team") or "BOWLING") + " • BOWLING", TEAL, 10, True, CHIP_TEXT)
+    batters = " • ".join(str(n) for n in (live_display.get("current_batters") or [])[:2] if n) or "Not confirmed"
+    if live_display.get("next_expected_batter"):
+        batters += " | NEXT EXPECTED: " + str(live_display["next_expected_batter"])
+    bowler = "CURRENT: " + str(live_display.get("current_bowler") or "Not confirmed")
+    bowler += " | NEXT EXPECTED: " + str(live_display.get("next_expected_bowler") or "Not confirmed")
+    cell(left, y + 21, half, 36, batters, PALE, 11, True, INK, "left", 7)
+    cell(right, y + 21, half, 36, bowler, PALE, 11, True, INK, "left", 7)
+
+draw_live_match_strip()
 # Main column cards on left
 LX, LW=34,520
 RX2=598
-SY=102
+SY=180
 def h2h():
     x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD","#B8860B",13)
     half=(w-10)//2; x1=x+4; x2=x+5+half
@@ -481,7 +512,7 @@ def players(team,x,y,h,headcolor):
 # Draw in the approved PDF sequence: venue sample + metrics, form/H2H,
 # same-ground results, then the two complete player-history tables.
 venue()
-SY=442
+SY=520
 h2h();form();ground()
 bottom=players(A,RX,SY+368,700,TEAM_A)
 bottom=players(B,RX,bottom,700,TEAL)
