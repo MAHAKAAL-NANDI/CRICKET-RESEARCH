@@ -96,7 +96,7 @@ def last_dispatch_is_recent(data, key, now, cooldown=COOLDOWN):
 
 
 def prepare(data, now=None):
-    """Return (dispatch, updated_data, reason); only refresh after kickoff if a valid prior post exists."""
+    """Return (dispatch, updated_data, reason); downstream gates decide whether a first final-XI send is ready."""
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None or now.utcoffset() is None:
         now = now.replace(tzinfo=timezone.utc)
@@ -119,8 +119,6 @@ def prepare(data, now=None):
 
     existing_report = has_existing_report_receipt(data, key, kickoff)
     after_kickoff = now.astimezone(kickoff.tzinfo) >= kickoff
-    if after_kickoff and not existing_report:
-        return False, data, "Kickoff has passed and no valid pre-kickoff Telegram report exists; refusing to send a new alert."
 
     if last_dispatch_is_recent(data, key, now):
         return False, data, "Final-XI report refresh was dispatched within the five-minute cooldown."
@@ -130,8 +128,10 @@ def prepare(data, now=None):
         "last_dispatched_at": now.isoformat(),
         "status": "in_place_refresh_requested" if existing_report else "initial_final_xi_send_requested",
     }
-    if after_kickoff:
+    if after_kickoff and existing_report:
         return True, data, "Official XI verified after kickoff; dispatching a live_refresh to edit the existing fixture-bound Telegram report in place."
+    if after_kickoff:
+        return True, data, "Official XI verified after kickoff; dispatching the final-XI build. Telegram's strict final-XI readiness gate decides whether a first alert is permitted."
     if existing_report:
         return True, data, "Official XI verified; dispatching a live_refresh to edit the existing Telegram report in place."
     return True, data, "Official XI verified before kickoff; dispatching the final-XI report build."
