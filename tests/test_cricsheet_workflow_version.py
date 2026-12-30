@@ -35,17 +35,17 @@ class CricsheetWorkflowVersionTests(unittest.TestCase):
         self.assertNotIn("steps.refresh.outputs.refresh == 'true' && steps.refresh.outputs.xi_verified == 'true'", workflow)
 
 
-    def test_mens_ground_sample_is_collected_for_womens_target_fixture(self):
+    def test_ground_sample_matches_womens_fixture_gender(self):
         from scripts import fetch_cricsheet_histories as collector
         old_format, old_gender, old_archives = collector.TARGET_FORMAT, collector.TARGET_GENDER, collector.ARCHIVES
         try:
             collector.TARGET_FORMAT = "T20I"
             collector.TARGET_GENDER = "female"
-            collector.ARCHIVES = [("Cricsheet men's T20 archive", "t20s_male_json.zip")]
+            collector.ARCHIVES = [("Cricsheet Women T20 archive", "t20s_female_json.zip")]
             payload = {
                 "info": {
                     "dates": ["2026-12-01"], "venue": "NWC Oval",
-                    "gender": "male", "match_type": "T20",
+                    "gender": "female", "match_type": "T20",
                     "teams": ["Team A", "Team B"],
                     "outcome": {"winner": "Team A", "by": {"runs": 5}},
                 },
@@ -54,10 +54,13 @@ class CricsheetWorkflowVersionTests(unittest.TestCase):
                     {"team": "Team B", "overs": [{"over": 0, "deliveries": [{"runs": {"total": 5}, "batter": "B", "bowler": "A"}]}]},
                 ],
             }
-            row = collector.parse_ground_match(payload, "match.json", "Cricsheet men's T20 archive",
+            row = collector.parse_ground_match(payload, "match.json", "Cricsheet Women T20 archive",
                 "2026-12-29", "NWC Oval")
             self.assertIsNotNone(row)
-            self.assertEqual(row["gender"], "male")
+            self.assertEqual(row["gender"], "female")
+            wrong_gender = {**payload, "info": {**payload["info"], "gender": "male"}}
+            self.assertIsNone(collector.parse_ground_match(wrong_gender, "mens.json",
+                "Cricsheet men's T20 archive", "2026-12-29", "NWC Oval"))
         finally:
             collector.TARGET_FORMAT, collector.TARGET_GENDER, collector.ARCHIVES = old_format, old_gender, old_archives
 

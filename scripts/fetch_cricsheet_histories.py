@@ -338,13 +338,11 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
 
 
 def is_ground_t20_match(info):
-    """Ground profile uses men's T20-family samples, independent of fixture gender."""
+    """Accept only explicitly labelled T20-family matches matching fixture gender."""
     info = info or {}
-    gender = norm(info.get("gender") or "")
-    match_type = norm(info.get("match_type") or "")
-    return gender in {"male", "m"} and (
-        match_type in {"t20", "t20i", "it20"} or "t20" in match_type
-    )
+    gender = canonical_gender(info.get("gender"))
+    match_type = canonical_t20_format(info.get("match_type"))
+    return gender == TARGET_GENDER and bool(match_type)
 
 
 def parse_ground_match(payload, filename, archive_name, target_date, target_venue):
@@ -364,7 +362,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
             return None
     elif not is_target_format(info):
         # Preserve the existing target-format/gender path for ODI and Test
-        # research; the men's-only ground-profile rule is specifically T20.
+        # research; T20-family ground samples above are fixture-gender only.
         return None
     teams = info.get("teams") or []
     if len(teams) != 2:
@@ -405,7 +403,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
         "result": result, "format": str(info.get("match_type") or "T20"),
         "competition": (info.get("event") or {}).get("name") or archive_name,
         "venue": venue, "source": BASE_URL + slug, "match_id": Path(filename).stem,
-        "gender": ("male" if TARGET_FORMAT in {"T20", "T20I", "IT20"} else TARGET_GENDER),
+        "gender": TARGET_GENDER,
     }
 
 
@@ -663,7 +661,7 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
     same["verified"] = bool(audit_ok)
     same.setdefault(
         "source",
-        "Verified men's T20-family ground index and retrieved scorecards; each team's audited appearances retained.",
+        "Verified fixture-gender T20-family ground index and retrieved scorecards; each team's audited appearances retained.",
     )
     return same
 

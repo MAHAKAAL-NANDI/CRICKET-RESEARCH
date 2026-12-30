@@ -201,6 +201,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 for record in player["recent_matches"]:
                     record["format"] = "T20I"
                     record["gender"] = "female"
+        for row in data["venue_last_10_matches"]:
+            row["gender"] = "female"
+        for rows in data["same_ground_last_5"]["by_team"].values():
+            for row in rows:
+                row["gender"] = "female"
         self.validate(data)
 
     def test_rejects_generic_t20i_history_without_gender_tag_for_womens_fixture(self):
@@ -212,6 +217,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 for record in player["recent_matches"]:
                     record["format"] = "T20I"
                     record.pop("gender", None)
+        for row in data["venue_last_10_matches"]:
+            row["gender"] = "female"
+        for rows in data["same_ground_last_5"]["by_team"].values():
+            for row in rows:
+                row["gender"] = "female"
         with self.assertRaises(SystemExit):
             self.validate(data)
 
@@ -311,6 +321,26 @@ class SquadPreviewValidationTests(unittest.TestCase):
             row["format"] = match_format
         with self.assertRaises(SystemExit):
             self.validate(data)
+
+    def test_accepts_womens_venue_and_same_ground_rows_for_womens_fixture(self):
+        data = self.sample()
+        data["target_match"]["gender"] = "female"
+        for row in data["venue_last_10_matches"]:
+            row["gender"] = "female"
+        for rows in data["same_ground_last_5"]["by_team"].values():
+            for row in rows:
+                row["gender"] = "female"
+        MODULE.validate_sections(
+            data, ["Team A", "Team B"], "2099-12-20", "Ground, City", "T20"
+        )
+
+    def test_rejects_mens_venue_rows_for_womens_fixture(self):
+        data = self.sample()
+        data["target_match"]["gender"] = "female"
+        with self.assertRaises(SystemExit):
+            MODULE.validate_sections(
+                data, ["Team A", "Team B"], "2099-12-20", "Ground, City", "T20"
+            )
 
     def test_derives_ground_profile_metrics_when_not_precomputed(self):
         data = self.sample()
