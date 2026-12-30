@@ -34,8 +34,21 @@ def normalize_fixture_format(value):
 
 
 def secure_source(record):
-    source=record.get("source_url") or record.get("source")
-    return isinstance(source,str) and source.startswith("https://")
+    """Accept only absolute HTTPS URLs with a real host and no embedded credentials."""
+    source = record.get("source_url") or record.get("source")
+    if not isinstance(source, str) or not source.strip():
+        return False
+    try:
+        parsed = urlparse(source.strip())
+        return (
+            parsed.scheme.casefold() == "https"
+            and bool(parsed.hostname)
+            and parsed.username is None
+            and parsed.password is None
+            and not any(char.isspace() for char in source)
+        )
+    except (TypeError, ValueError):
+        return False
 
 
 def fixture_gender(match):
