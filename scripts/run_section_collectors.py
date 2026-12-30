@@ -60,10 +60,10 @@ def _report_is_ready():
     )
     if ledger.returncode:
         print("Readiness checkpoint: player-history ledger is not yet valid; continuing.", flush=True)
-        if ledger.stdout:
-            print(ledger.stdout[-1500:], flush=True)
-        if ledger.stderr:
-            print(ledger.stderr[-1500:], flush=True)
+        if getattr(ledger, "stdout", ""):
+            print(getattr(ledger, "stdout", "")[-1500:], flush=True)
+        if getattr(ledger, "stderr", ""):
+            print(getattr(ledger, "stderr", "")[-1500:], flush=True)
         return False
     check = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "validate_squad_preview.py")],
@@ -71,10 +71,10 @@ def _report_is_ready():
     )
     if check.returncode == 0:
         print("EARLY STOP: complete published-squad report passed every readiness gate.", flush=True)
-        if check.stdout:
-            print(check.stdout.strip(), flush=True)
+        if getattr(check, "stdout", ""):
+            print(getattr(check, "stdout", "").strip(), flush=True)
         return True
-    detail = (check.stdout or check.stderr or "required report data is still incomplete").strip().splitlines()
+    detail = (getattr(check, "stdout", "") or getattr(check, "stderr", "") or "required report data is still incomplete").strip().splitlines()
     print("Readiness checkpoint: still collecting; " + (detail[-1] if detail else "validation pending"), flush=True)
     return False
 
