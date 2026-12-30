@@ -202,7 +202,15 @@ d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),
 panel(20,10,1112,82)
 d.rectangle((20*SCALE*LAYOUT,89*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#FFD23F")
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
-fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,"#F5F0E1")
+title_left=str(MATCH.get("team_1","")); title_mid=" vs "; title_right=str(MATCH.get("team_2",""))
+title_size=30; title_font=font(title_size,True)
+while title_size>18 and sum(d.textbbox((0,0),part,font=title_font)[2] for part in (title_left,title_mid,title_right))>1060*SCALE*LAYOUT:
+    title_size-=1; title_font=font(title_size,True)
+total_title_width=sum(d.textbbox((0,0),part,font=title_font)[2] for part in (title_left,title_mid,title_right))
+title_x=(576*SCALE*LAYOUT)-(total_title_width/2)
+for part,color in ((title_left,"#F5F0E1"),(title_mid,"#FFD23F"),(title_right,"#F5F0E1")):
+    d.text((title_x,35*SCALE*LAYOUT),part,font=title_font,fill=color,anchor="lm")
+    title_x+=d.textbbox((0,0),part,font=title_font)[2]
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
 # Main column cards on left
 LX, LW=34,520
@@ -241,7 +249,7 @@ def form():
         )[:5]
         for i in range(5):
             r=rows[i] if i<len(rows) else {}; yy=y+51+i*19
-            cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,8,False,INK,"left")
+            cell(xx,yy,half-30,19,f'{r.get("score","—")} vs {r.get("opponent_score","—")}',PALE if i%2==0 else WHITE,12,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(r.get("result"),team))
 def venue():
     # Show all ten actual fixtures (date, teams, full innings scores and result),
