@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
+
 from scripts.fetch_espn_player_histories import (
     DATA, FORMAT_ALIASES, PROFILE_IDS, fetch, norm, rows_from_html, to_record,
 )
@@ -482,34 +484,38 @@ def verified_t20_history_count(records, target_date, target_gender):
     return len(seen)
 
 
-def merge_history_records(existing, incoming):
-    """Merge by date + opponent + format, preserving source provenance and real IDs."""
+def merge_history_records(existing, incoming, verified_at=None):
+    """Merge only scorecard rows with complete, canonical provenance and figures."""
     merged = {}
     for source_row in list(existing or []) + list(incoming or []):
-        row = dict(source_row or {})
-        date = str(row.get("date") or "")
+        row = canonicalize_history_record(source_row, verified_at)
+        if not is_complete_history_provenance(row):
+            continue
+        if not str(row.get("opponent") or "").strip():
+            continue
+        if not isinstance(row.get("batting"), dict) or not row.get("batting):
+            continue
+        if not isinstance(row.get("bowling"), dict) or not row.get("bowling):
+            continue
+        date = str(row.get("match_date") or row.get("date") or "")
         opponent = norm(row.get("opponent"))
         record_format = str(row.get("format") or "").upper()
         key = (date, opponent, record_format)
-        if not date or not opponent:
-            key = ("id", str(row.get("match_id") or ""))
         current = merged.get(key)
         if current is None:
             row["sources"] = list(row.get("sources") or [])
-            if row.get("source") and row["source"] not in row["sources"]:
-                row["sources"].append(row["source"])
+            if row.get("source_url") and row["source_url"] not in row["sources"]:
+                row["sources"].append(row["source_url"])
             merged[key] = row
             continue
-        for source in list(row.get("sources") or []) + [row.get("source")]:
+        for source in list(row.get("sources") or []) + [row.get("source_url") or row.get("source")]:
             if source and source not in current.setdefault("sources", []):
                 current["sources"].append(source)
-        # Prefer a real Cricbuzz/ESPN/CA/Cricsheet scorecard ID over a profile-row
-        # composite key when both sources describe the same appearance.
         incoming_id = str(row.get("match_id") or "")
         current_id = str(current.get("match_id") or "")
         if incoming_id.startswith(("cricbuzz_scorecard:", "espn_scorecard:", "ca_fixture:", "cricsheet:")) and not current_id.startswith(("cricbuzz_scorecard:", "espn_scorecard:", "ca_fixture:", "cricsheet:")):
             current["match_id"] = incoming_id
-        for field in ("opponent", "competition", "venue", "format", "gender", "source", "source_url", "source_name", "source_match_id", "result", "content_sha256", "fetched_at"):
+        for field in ("opponent", "competition", "venue", "format", "gender", "source", "source_url", "source_name", "source_match_id", "result", "content_sha256", "fetched_at", "match_date"):
             if not current.get(field) and row.get(field):
                 current[field] = row[field]
         for field in ("batting", "bowling"):
@@ -522,7 +528,7 @@ def merge_history_records(existing, incoming):
                     if value not in (None, "") and old_stats.get(stat) in (None, ""):
                         old_stats[stat] = value
             current[field] = old_stats
-    return sorted(merged.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:10]
+    return sorted(merged.values(), key=lambda row: str(row.get("match_date") or row.get("date") or ""), reverse=True)[:10]
 
 
 def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
@@ -569,7 +575,11 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         return 0
     print(f"Google Cricbuzz scorecard discovery for {name}: accepted {len(fresh)} scorecards; rejected {len(candidates) - len(fresh)} candidates.")
 
-    ordered = merge_history_records(player.get("recent_matches") or [], fresh)
+    checked_at = datetime.now(timezone.utc).isoformat()
+    ordered = merge_history_records(
+        player.get("recent_matches") or [], fresh,
+        verified_at=player.get("history_checked_at") or checked_at,
+    )
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
     verified_count = verified_t20_history_count(ordered, target_date, target_gender)
@@ -717,7 +727,11 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
         if record and record.get("format") in {"T20", "T20I"}:
             fresh.append(record)
 
-    ordered = merge_history_records(player.get("recent_matches") or [], fresh)
+    fetched_at = datetime.now(timezone.utc).isoformat()
+    ordered = merge_history_records(
+        player.get("recent_matches") or [], fresh,
+        verified_at=player.get("history_checked_at") or fetched_at,
+    )
     if not ordered:
         raise RuntimeError("Google-discovered profile yielded no eligible sourced T20/T20I scorecards.")
 
