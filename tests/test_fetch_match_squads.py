@@ -297,6 +297,25 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
                 )
 
 
+    def test_main_reads_fallback_sources_nested_under_target_match(self):
+        fallback = "https://www.cricket.com.au/news/4629211/test-preview"
+        fixture = json.loads(self.fixture_path.read_text(encoding="utf-8"))
+        fixture["target_match"]["squad_fallback_sources"] = [fallback]
+        self.fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
+        live = {team: list(names) for team, names in self.squads.items()}
+        evidence = {
+            "provider": "Cricbuzz",
+            "source_url": fixture["squad_source"],
+            "page_title": "Perth Scorchers vs Sydney Thunder Squads",
+            "fetched_at": "2099-12-30T08:00:00+00:00",
+            "team_counts": {team: len(names) for team, names in live.items()},
+        }
+        with patch.object(loader, "fetch_live_published_squads",
+                          return_value=(live, evidence)) as fetch:
+            loader.main(preserve_published_squads=True)
+        passed_target = fetch.call_args.args[1]
+        self.assertEqual(passed_target["squad_fallback_sources"], [fallback])
+
     def test_active_fixture_per_team_sources_match_single_squad_page(self):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))

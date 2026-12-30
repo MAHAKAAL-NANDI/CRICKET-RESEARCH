@@ -378,7 +378,9 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     # Never treat fixture.json's cached names as a live squad refresh. Fetch the
     # exact provider page now and use only its parsed roster as the player source.
     target_for_squad = dict(target)
-    target_for_squad["squad_fallback_sources"] = fixture.get("squad_fallback_sources") or []
+    target_for_squad["squad_fallback_sources"] = (
+        target.get("squad_fallback_sources") or fixture.get("squad_fallback_sources") or []
+    )
     try:
         live_squads, live_evidence = fetch_live_published_squads(source, target_for_squad, expected)
         live_evidence["live_refresh_verified"] = True
