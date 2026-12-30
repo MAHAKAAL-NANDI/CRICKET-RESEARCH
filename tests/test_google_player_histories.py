@@ -7,11 +7,23 @@ from scripts.fetch_google_player_histories import (
     collect_player_history, GoogleCricbuzzPerformanceParser,
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
-    merge_known_scorecard_candidates,
+    merge_known_scorecard_candidates, collection_failure_reason,
 )
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
+    def test_source_failure_does_not_block_when_verified_history_is_complete(self):
+        reason = collection_failure_reason(10, ["ESPNcricinfo: HTTP 403"], "complete_last_10")
+        self.assertIsNone(reason)
+
+    def test_source_failure_blocks_when_verified_history_remains_incomplete(self):
+        reason = collection_failure_reason(6, ["ESPNcricinfo: HTTP 403"], "partial_verified_history")
+        self.assertEqual(reason, "ESPNcricinfo: HTTP 403")
+
+    def test_low_record_count_without_source_error_remains_a_readiness_failure(self):
+        reason = collection_failure_reason(8, [], "partial_verified_history")
+        self.assertEqual(reason, "Only 8/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
+
     def test_direct_script_bootstraps_repository_root_before_package_import(self):
         source = (Path(__file__).resolve().parents[1] / "scripts" /
                   "fetch_google_player_histories.py").read_text(encoding="utf-8")
