@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.serper_search import search_google_html
+
 from scripts.fetch_espn_player_histories import (
     DATA, FORMAT_ALIASES, fetch, norm, rows_from_html, to_record,
 )
@@ -93,7 +95,7 @@ class ProfileIdentityParser(HTMLParser):
 def google_profile_candidates(player_name, searcher=None):
     query = '(site:cricinfo.com/cricketers/ OR site:espncricinfo.com/cricketers/) "' + str(player_name).strip() + '" matches'
     url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
-    html = (searcher or fetch)(url)
+    html = search_google_html(query, num=20) if searcher is None else searcher(url)
     lowered = str(html or "").casefold()
     if any(term in lowered for term in ("unusual traffic", "recaptcha", "captcha", "consent.google.com")):
         raise RuntimeError("Google player-profile discovery returned a challenge page.")
