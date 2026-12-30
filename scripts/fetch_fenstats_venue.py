@@ -181,7 +181,7 @@ def innings_within_t20_limit(score):
 def normalize_team_name(value):
     """Normalize common scorecard abbreviations to canonical BBL team names."""
     normalized = " ".join(str(value or "").casefold().split())
-    normalized = re.sub(r"\b(women|woman|womens|men|mens|wmn)\b", " ", normalized)
+    normalized = re.sub(r"\b(women|woman|womens|men|mens|wmn|w|m)\b", " ", normalized)
     normalized = " ".join(normalized.split())
     aliases = {
         "sixers": "sydney sixers", "sydney": "sydney sixers",
