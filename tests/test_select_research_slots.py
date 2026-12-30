@@ -36,6 +36,9 @@ class SelectResearchSlotsTests(unittest.TestCase):
         now = datetime(2026, 12, 30, 9, 40, tzinfo=timezone.utc)
         self.assertEqual(select_research_slots(now=now, requested_slot="1", fixture_paths=self.paths), ["1"])
 
+    def test_manual_dispatch_skips_requested_slot_when_fixture_is_missing(self):
+        self.assertEqual(select_research_slots(requested_slot="2", fixture_paths=self.paths), [])
+
     def test_malformed_fixture_is_not_auto_selected(self):
         self.paths["1"].write_text("{bad json", encoding="utf-8")
         self.write_fixture("2", "2026-12-30", "9:30 PM IST")
