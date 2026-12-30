@@ -181,7 +181,7 @@ jobs:
           players=[p for team in data.get("teams",[])[:2] for p in team.get("players",[])]
           print(("Official XI verified; collecting all published-squad histories before filtering to 22."
                  if xi_valid else
-                 "Official XI pending; collecting all published-squad player histories. Final delivery remains XI-gated. " + str(xi_reason)))
+                 "Official XI pending; collecting all published-squad player histories. The first Telegram alert is permitted once the complete published-squad report passes validation; XI monitoring is independent. " + str(xi_reason)))
           def unique_history_count(player):
               records=player.get("recent_matches") or []
               keys={(str(r.get("date") or ""), " ".join(str(r.get("opponent") or "").casefold().split())) for r in records}
@@ -452,15 +452,34 @@ jobs:
                   and isinstance(mid, int) and not isinstance(mid, bool) and mid > 0
                   and receipt.get("status") == expected_status
               )
-          existing = data.get("image_delivery") or {}
+          image_receipt = data.get("image_delivery") or {}
           from scripts.telegram_delivery_safety import unresolved_send_for_fixture
-          if unresolved_send_for_fixture(existing, key):
+          if unresolved_send_for_fixture(image_receipt, key):
               raise SystemExit(
                   "An earlier Telegram send for this fixture has an unresolved send_pending receipt. "
                   "Automatic resend is blocked to prevent duplicate alerts. Reconcile the Telegram chat "
                   "and resolve the pending receipt manually before retrying."
               )
+          # Older full-squad delivery runs may have stored the first confirmed
+          # message under squad_preview_delivery. Reuse that same message ID
+          # rather than accidentally sending a duplicate after XI confirmation.
+          existing = image_receipt
+          if not valid_receipt(existing):
+              legacy_preview_receipt = data.get("squad_preview_delivery") or {}
+              if valid_receipt(legacy_preview_receipt):
+                  existing = legacy_preview_receipt
           existing_page = valid_receipt(existing)
+          receipt_claims_existing_page = any(
+              receipt.get("target_match_key") == key
+              and receipt.get("status") == "telegram_confirmed"
+              for receipt in (image_receipt, data.get("squad_preview_delivery") or {})
+              if isinstance(receipt, dict)
+          )
+          if receipt_claims_existing_page and not existing_page:
+              raise SystemExit(
+                  "A fixture-bound Telegram-confirmed receipt exists but is malformed. "
+                  "Automatic resend is blocked to prevent a duplicate alert; reconcile the existing Telegram post first."
+              )
           message_id = existing.get("telegram_message_id") if existing_page else None
           # Never downgrade a confirmed final-XI Telegram receipt to squad preview.
           stage_regression_blocked = existing_page and existing.get("report_stage") == "final_xi" and expected_stage == "squad_preview"
@@ -508,8 +527,8 @@ jobs:
           # After kickoff, allow a first-time alert only for a complete, exact-fixture
           # verified-XI report. A complete squad preview is sent before the XI watcher window.
           final_xi_post_kickoff_send = (
-              should_send and not edit_existing and expected_stage == "final_xi"
-              and final_ready and xi_confirmed
+              should_send and not edit_existing and not existing_page
+              and expected_stage == "final_xi" and final_ready and xi_confirmed
           )
           if (should_send and not edit_existing
                   and datetime.now(kickoff.tzinfo) >= kickoff
@@ -785,6 +804,12 @@ jobs:
           if not image.is_file():
               raise SystemExit("Refusing to persist delivery without the sent report image.")
           previous_receipt = data.get(field) or {}
+          if previous_receipt.get("target_match_key") != key:
+              legacy_preview_receipt = data.get("squad_preview_delivery") or {}
+              if (legacy_preview_receipt.get("target_match_key") == key
+                      and legacy_preview_receipt.get("telegram_message_id") == message_id
+                      and legacy_preview_receipt.get("status") == "telegram_confirmed"):
+                  previous_receipt = legacy_preview_receipt
           now_sent = datetime.now(timezone.utc).isoformat()
           # Preserve the original send time only when editing the same fixture.
           # A stale receipt from the previous match must not leak into this one.

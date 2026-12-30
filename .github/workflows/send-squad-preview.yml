@@ -1,4 +1,4 @@
-name: Full-Squad Internal Preview Refresh
+name: Published-Squad Research and Report Refresh
 
 on:
   workflow_dispatch:
@@ -20,11 +20,11 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch full-squad internal research and preview build
+      - name: Dispatch published-squad research and report build
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SLOT: ${{ inputs.slot || '1' }}
         run: |
           gh workflow run research-only.yml --ref main -f slot="$SLOT" -f force_refresh=true
-          echo "Triggered full-squad internal preview research for configured slot $SLOT."
-          echo "No Telegram message is sent for an unconfirmed XI. The preview stays internal until both official XIs and every final report section are verified."
+          echo "Triggered published-squad GOOGLE IT research for configured slot $SLOT."
+          echo "A complete, verified published-squad report may be sent immediately without waiting for official XIs. Setup 2 verifies the official XIs and updates that same Telegram report in place."
