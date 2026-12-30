@@ -181,7 +181,7 @@ def innings_within_t20_limit(score):
 def normalize_team_name(value):
     """Normalize common scorecard abbreviations to canonical BBL team names."""
     normalized = " ".join(str(value or "").casefold().split())
-    normalized = re.sub(r"\\b(women|woman|womens|men|mens)\\b", " ", normalized)
+    normalized = re.sub(r"\b(women|woman|womens|men|mens)\b", " ", normalized)
     normalized = " ".join(normalized.split())
     aliases = {
         "sixers": "sydney sixers", "sydney": "sydney sixers",
@@ -345,15 +345,11 @@ def select_matches_panels(panels, target_gender):
 
 
 def select_matches_panel(panels):
-    """Compatibility helper: select the largest exhaustive panel regardless of gender."""
-    candidates = []
-    for panel in panels:
-        if not re.search(r"<tr\b", panel, re.I):
-            continue
-        audit = exhaustive_match_index(panel)
-        row_count = len(re.findall(r"<tr\b", panel, re.I))
-        if audit:
-            candidates.append((row_count, panel))
+    """Compatibility helper: select the panel with the most scorecard rows."""
+    candidates = [
+        (len(re.findall(r"<tr\b", panel, re.I)), panel)
+        for panel in panels if re.search(r"<tr\b", panel, re.I)
+    ]
     return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
@@ -364,7 +360,7 @@ def exhaustive_match_index(panel):
     if not match:
         match = re.search(r"\bevery\b.*?\((\d+)\s+matches\)", plain, re.I)
     if not match:
-        match = re.search(r"\ball\s+(\d+)\s+matches\s*[·|]", plain, re.I)
+        match = re.search(r"\ball\s+(\d+)\s*[·|]", plain, re.I)
     if not match:
         return None
     declared_total = int(match.group(1))
