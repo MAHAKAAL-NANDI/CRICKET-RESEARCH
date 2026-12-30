@@ -20,6 +20,8 @@ ALIASES = {
     "nandani sharma": "nandni sharma",
     "gunalan kamalini": "g kamalini",
     "oliver patterson": "oliver patterson",
+    # Published squad short name; provider profiles use the full first name.
+    "mitch perry": "mitchell perry",
 }
 
 

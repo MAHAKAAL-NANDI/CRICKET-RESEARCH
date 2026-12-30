@@ -23,6 +23,9 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
             "samelliott": "1219974",
             "matthennig": "1446921",
             "callumstow": "1446918",
+            "tomstraker": "1356606",
+            "matthewspoors": "1062334",
+            "mitchperry": "1088619",
         }
         for name, player_id in expected.items():
             self.assertEqual(PROFILE_IDS[name][0], player_id)

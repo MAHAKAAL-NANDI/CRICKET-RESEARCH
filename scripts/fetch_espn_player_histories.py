@@ -43,6 +43,10 @@ PROFILE_IDS = {
     "callumvidler": ("1357426", "callum-vidler"),
     "olipatterson": ("1451793", "oli-patterson"),
     "thomasbalkin": ("1356604", "thomas-balkin"),
+    # Verified ESPNcricinfo profile identities for the current Strikers/Stars squads.
+    "tomstraker": ("1356606", "tom-straker"),
+    "matthewspoors": ("1062334", "matthew-spoors"),
+    "mitchperry": ("1088619", "mitchell-perry"),
 }
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
