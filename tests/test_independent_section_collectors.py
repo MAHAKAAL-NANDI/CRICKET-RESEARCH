@@ -67,9 +67,10 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertIn("fetch_cricbuzz_player_histories.py", scripts)
         self.assertNotIn("fetch_espncricinfo_statsguru_direct.py", scripts)
 
+    @patch("scripts.run_section_collectors._report_is_ready", return_value=False)
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.run")
-    def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock):
+    def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock, _readiness):
         total = (len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL)
                  + len(runner.SHORT_CAREER_AUDITS) + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
         run.side_effect = [type("Result", (), {"returncode": 1})()] + [
@@ -78,9 +79,10 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertEqual(runner.run_collectors(), 0)
         self.assertEqual(run.call_count, total)
 
+    @patch("scripts.run_section_collectors._report_is_ready", return_value=False)
     @patch("scripts.run_section_collectors.time.monotonic", return_value=0)
     @patch("scripts.run_section_collectors.subprocess.run")
-    def test_google_runs_after_primary_collectors_and_before_statsguru(self, run, _clock):
+    def test_google_runs_after_primary_collectors_and_before_statsguru(self, run, _clock, _readiness):
         run.return_value = type("Result", (), {"returncode": 0})()
         runner.run_collectors()
         called = [Path(call.args[0][-1]).name for call in run.call_args_list]

@@ -52,6 +52,33 @@ SHORT_CAREER_AUDITS = (
 )
 
 
+def _report_is_ready():
+    """Persist the latest player ledger, then stop collection only on full validation."""
+    ledger = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "update_player_history_ledger.py")],
+        cwd=ROOT, capture_output=True, text=True, timeout=60, check=False,
+    )
+    if ledger.returncode:
+        print("Readiness checkpoint: player-history ledger is not yet valid; continuing.", flush=True)
+        if getattr(ledger, "stdout", ""):
+            print(getattr(ledger, "stdout", "")[-1500:], flush=True)
+        if getattr(ledger, "stderr", ""):
+            print(getattr(ledger, "stderr", "")[-1500:], flush=True)
+        return False
+    check = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "validate_squad_preview.py")],
+        cwd=ROOT, capture_output=True, text=True, timeout=60, check=False,
+    )
+    if check.returncode == 0:
+        print("EARLY STOP: complete published-squad report passed every readiness gate.", flush=True)
+        if getattr(check, "stdout", ""):
+            print(getattr(check, "stdout", "").strip(), flush=True)
+        return True
+    detail = (getattr(check, "stdout", "") or getattr(check, "stderr", "") or "required report data is still incomplete").strip().splitlines()
+    print("Readiness checkpoint: still collecting; " + (detail[-1] if detail else "validation pending"), flush=True)
+    return False
+
+
 def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_prefix=""):
     for label, script, cap in group:
         remaining = deadline - time.monotonic()
@@ -83,6 +110,12 @@ def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_
             print(f"WARNING: {label} failed ({result.returncode}); continuing.", flush=True)
         else:
             print(f"OK: {label} completed.", flush=True)
+        # Each provider writes verified evidence directly. Refresh the ledger
+        # and validate the complete report now; do not run later providers once
+        # every required section and published-squad history is already ready.
+        if _report_is_ready():
+            return True
+    return False
 
 
 def run_collectors():
@@ -97,23 +130,28 @@ def run_collectors():
         elif script == "fetch_bigballsdata_histories.py":
             env["BIGBALLSDATA_MAX_MATCHES"] = "120"
 
-    _run_group(
-        PRIMARY_COLLECTORS, deadline=deadline, failures=failures, env=env,
-        reserve_seconds=GOOGLE_RESERVE_SECONDS,
-        label_prefix="INDEPENDENT COLLECTOR: ",
-    )
-    _run_group(
-        GOOGLE_GAP_FILL, deadline=deadline, failures=failures,
-        label_prefix="GOOGLE GAP-FILL: ",
-    )
-    _run_group(
-        SHORT_CAREER_AUDITS, deadline=deadline, failures=failures,
-        label_prefix="POST-COLLECTION AUDIT: ",
-    )
-    _run_group(
-        OPTIONAL_FALLBACK_COLLECTORS, deadline=deadline, failures=failures,
-        label_prefix="OPTIONAL FALLBACK (AFTER GOOGLE): ",
-    )
+    ready = _report_is_ready()
+    if not ready:
+        ready = _run_group(
+            PRIMARY_COLLECTORS, deadline=deadline, failures=failures, env=env,
+            reserve_seconds=GOOGLE_RESERVE_SECONDS,
+            label_prefix="INDEPENDENT COLLECTOR: ",
+        )
+    if not ready:
+        ready = _run_group(
+            GOOGLE_GAP_FILL, deadline=deadline, failures=failures,
+            label_prefix="GOOGLE GAP-FILL: ",
+        )
+    if not ready:
+        ready = _run_group(
+            SHORT_CAREER_AUDITS, deadline=deadline, failures=failures,
+            label_prefix="POST-COLLECTION AUDIT: ",
+        )
+    if not ready:
+        _run_group(
+            OPTIONAL_FALLBACK_COLLECTORS, deadline=deadline, failures=failures,
+            label_prefix="OPTIONAL FALLBACK (AFTER GOOGLE): ",
+        )
 
     print()
     print("=== INDEPENDENT SECTION COLLECTOR SUMMARY ===")
