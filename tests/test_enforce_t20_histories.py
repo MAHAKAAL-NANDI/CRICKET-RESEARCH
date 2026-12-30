@@ -4,8 +4,14 @@ from enforce_t20_histories import normalize_histories, target_gender
 
 class T20HistoryGenderTests(unittest.TestCase):
     def player(self, name, gender):
-        return {"name": name, "recent_matches": [
-            {"format": "T20I", "gender": gender, "match_id": str(i)}
+        return {"name": name, "history_checked_at": "2026-12-25T00:00:00Z", "recent_matches": [
+            {
+                "format": "T20I", "gender": gender, "match_id": str(i),
+                "date": f"2026-12-{i:02d}", "opponent": f"Opponent {i}",
+                "source": "https://cricsheet.org/downloads/all_json.zip",
+                "source_name": "Cricket Australia official scorecard",
+                "batting": {"runs": 0}, "bowling": {"status": "did_not_bowl"},
+            }
             for i in range(1, 13)
         ]}
 
@@ -15,6 +21,32 @@ class T20HistoryGenderTests(unittest.TestCase):
         names2 = list(players2 or []) + [f"{team2} reserve {i}" for i in range(1, 12-len(players2 or []))]
         return {"status": "confirmed", "target_match_key": key,
                 "teams": {team1: names1, team2: names2}}
+
+    def test_normalization_canonicalizes_source_name_and_row_provenance(self):
+        player = self.player("Player", "male")
+        data = {"target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-26", "format": "T20I"},
+                "official_playing_xi": {"status": "pending"},
+                "teams": [{"name": "India", "players": [player]}, {"name": "Sri Lanka", "players": []}]}
+        normalize_histories(data)
+        row = player["recent_matches"][0]
+        self.assertEqual(row["source_name"], "Cricsheet T20 archive")
+        self.assertEqual(row["source_url"], "https://cricsheet.org/downloads/all_json.zip")
+        self.assertEqual(row["match_date"], row["date"])
+        self.assertEqual(row["fetched_at"], player["history_checked_at"])
+
+    def test_rows_without_known_or_explicit_source_name_are_not_verified(self):
+        player = {"name": "Player", "history_checked_at": "2026-12-25T00:00:00Z", "recent_matches": [{
+            "format": "T20I", "gender": "male", "match_id": "unmapped-1",
+            "date": "2026-12-01", "opponent": "Opponent",
+            "source": "https://unknown-scorecards.example/match/1",
+            "batting": {"runs": 0}, "bowling": {"status": "did_not_bowl"},
+        }]}
+        data = {"target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-26", "format": "T20I"},
+                "official_playing_xi": {"status": "pending"},
+                "teams": [{"name": "India", "players": [player]}, {"name": "Sri Lanka", "players": []}]}
+        normalize_histories(data)
+        self.assertEqual(player["recent_matches"], [])
+        self.assertEqual(player["history_verified_records"], 0)
 
     def test_mens_t20_keeps_mens_records_and_excludes_womens(self):
         data = {"target_match": {"team_1": "India", "team_2": "Sri Lanka", "date": "2026-12-26", "format": "T20I"},
