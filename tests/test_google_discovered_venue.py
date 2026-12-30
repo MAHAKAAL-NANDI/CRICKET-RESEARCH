@@ -72,6 +72,18 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         self.assertEqual(attempts[0]["canonical_url_count"], 0)
         self.assertEqual(attempts[1]["canonical_url_count"], 1)
 
+    def test_empty_serper_results_are_zero_hits_not_challenge_pages(self):
+        attempts = []
+        with patch.object(google_venue, "search_google_html", return_value=""):
+            with self.assertRaises(google_venue.DiscoveryError) as caught:
+                google_venue.discover_source_url(
+                    "exact", "venue-slug", {"primecaptain.com"},
+                    alias_query="broad", attempts=attempts,
+                )
+        self.assertEqual(caught.exception.status, "empty_discovery")
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0]["raw_result_count"], 0)
+
     def test_zero_hits_after_alias_retry_is_empty_discovery(self):
         html = "<html><body><a href='https://example.org/other'>other</a></body></html>"
         with patch.object(google_venue, "search_google_html", return_value=html):
