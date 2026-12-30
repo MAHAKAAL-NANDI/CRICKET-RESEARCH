@@ -209,4 +209,51 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertNotIn("cricsheet_history_checked_at",loaded); self.assertNotIn("fenstats_venue_checked_at",loaded); self.assertNotIn("image_delivery",loaded)
             self.assertNotIn("cricket_australia_h2h_records_found",loaded); self.assertNotIn("fenstats_venue_status",loaded); self.assertNotIn("espncricinfo_direct_success_count",loaded)
 
+    def test_same_fixture_confirmed_xi_updates_squad_status_and_drops_candidate(self):
+        fixture=self.fixture()
+        fixture["official_playing_xi"]={
+            "status":"pending","target_match_key":"Team A|Team B|2099-12-20",
+            "target_match_venue":"Ground","target_match_id":"12345",
+            "source":None,"announced_at":None,"teams":{}
+        }
+        research=self.research()
+        research["target_match"]["venue"]="Ground"
+        research["target_match"]["cricbuzz_match_id"]="12345"
+        research["official_playing_xi_candidate"]={"status":"candidate","source":"https://www.cricbuzz.com/example"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,research)
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["official_playing_xi"]["status"],"confirmed")
+            self.assertEqual(loaded["squad_source"]["status"],"official_playing_xi")
+            self.assertIn("Verified XI",loaded["squad_source"]["note"])
+            self.assertNotIn("official_playing_xi_candidate",loaded)
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[11,11])
+
+    def test_invalid_stored_confirmed_xi_is_downgraded_and_candidate_removed(self):
+        fixture=self.fixture()
+        research=self.research()
+        research["target_match"]["venue"]="Ground"
+        research["target_match"]["cricbuzz_match_id"]="12345"
+        research["official_playing_xi"]["source"]="https://www.cricbuzz.com/live-cricket-scorecard/12345"
+        research["official_playing_xi_candidate"]={"status":"candidate","source":"https://www.cricbuzz.com/example"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,research)
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
+            self.assertIsNone(loaded["official_playing_xi"]["source"])
+            self.assertEqual(loaded["squad_source"]["status"],"published_match_squads")
+            self.assertNotIn("official_playing_xi_candidate",loaded)
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
+
+    def test_stale_confirmed_xi_fixture_key_is_downgraded(self):
+        fixture=self.fixture()
+        research=self.research()
+        research["official_playing_xi"]["target_match_key"]="Old Team A|Old Team B|2099-12-20"
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.prepare(root,fixture,research)
+            loaded=self.run_loader(root)
+            self.assertEqual(loaded["official_playing_xi"]["status"],"unconfirmed")
+            self.assertEqual(loaded["squad_source"]["status"],"published_match_squads")
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
+
 if __name__=="__main__": unittest.main()
