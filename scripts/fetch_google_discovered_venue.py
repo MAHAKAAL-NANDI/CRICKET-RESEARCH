@@ -15,6 +15,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
+from scripts.serper_search import SerperSearchError, search_google_html
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ALLOWED_HOSTS = {"primecaptain.com", "www.primecaptain.com", "cricinfo.com", "www.cricinfo.com"}
@@ -109,16 +111,19 @@ class DiscoveryError(RuntimeError):
 
 
 def _search_attempt(query, venue_slug, allowed_hosts):
-    url = "https://www.google.com/search?" + urllib.parse.urlencode({"q": query, "num": "10"})
-    html = fetch(url)
+    try:
+        html = search_google_html(query, num=10)
+    except SerperSearchError as exc:
+        raise DiscoveryError("search_provider_unavailable",
+                             "Serper Google Search request failed: " + str(exc)) from exc
     lowered = str(html or "").casefold()
     challenge_terms = ("our systems have detected unusual traffic", "unusual traffic from your computer",
                        "before you continue to google", "consent.google.com", "recaptcha",
                        "g-recaptcha", "captcha")
     if any(term in lowered for term in challenge_terms):
-        raise DiscoveryError("blocked_or_challenge", "Google returned consent/CAPTCHA challenge HTML.")
-    if not isinstance(html, str) or "<" not in html or not re.search(r"<a\b", html, re.I):
-        raise DiscoveryError("blocked_or_challenge", "Google response did not have the expected HTML search-result structure.")
+        raise DiscoveryError("blocked_or_challenge", "Search provider returned challenge HTML.")
+    if not isinstance(html, str) or "<" not in html or not re.search(r"<a\\b", html, re.I):
+        raise DiscoveryError("blocked_or_challenge", "Search provider response did not have the expected result structure.")
     parser = PageParser()
     parser.feed(html)
     raw_count = len(parser.links)
@@ -324,6 +329,12 @@ def normalize_venue_name(value):
 
 
 def is_eligible_mens_t20_venue_row(record, venue, target_date):
+    # Aggregate venue tables are discovery hints, not reconciled scorecards.
+    # Only rows independently marked verified may enter a report panel.
+    if not isinstance(record, dict) or record.get("validation_status") != "verified":
+        return False
+    if record.get("scorecard_verified") is False:
+        return False
     fmt = str(record.get("format") or "").upper()
     if fmt not in {"T20", "T20I", "IT20"}:
         return False
@@ -376,6 +387,10 @@ def build_same_ground_by_team(rows, team_names):
         wanted = normalize_team_name(team_name)
         appearances = []
         for record in rows:
+            if not isinstance(record, dict) or record.get("validation_status") != "verified":
+                continue
+            if record.get("scorecard_verified") is False:
+                continue
             raw_sides = re.split(r"\s+vs\s+", str(record.get("teams") or ""), flags=re.I)
             sides = [normalize_team_name(part) for part in raw_sides]
             if len(sides) != 2 or wanted not in sides:
