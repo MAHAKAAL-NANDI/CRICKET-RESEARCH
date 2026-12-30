@@ -276,7 +276,7 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
         date = parse_date(row[ri["match date"]])
         team1, team2 = row[ri["team 1"]].strip(), row[ri["team 2"]].strip()
         team_labels = team1 + " " + team2
-        has_women_label = bool(re.search(r"\b(women|womens|female)\b", team_labels, re.I))
+        has_women_label = bool(re.search(r"\b(women|womens|female|wmn|w)\b", team_labels, re.I))
         if target_gender == "female" and not has_women_label:
             continue
         if target_gender == "male" and has_women_label:
