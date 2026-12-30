@@ -48,6 +48,8 @@ jobs:
       - name: Render report preview
         if: steps.preview_gate.outputs.should_render == 'true'
         run: python scripts/render_template_image.py
+      - name: Run MONITOR ROOM Setup 2 tests
+        run: python -m unittest discover -s setup2-monitor-room/tests -v
       - name: Upload rendered report preview
         if: steps.preview_gate.outputs.should_render == 'true'
         uses: actions/upload-artifact@v4
