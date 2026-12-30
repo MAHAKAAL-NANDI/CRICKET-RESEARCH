@@ -297,7 +297,7 @@ def venue():
             idx=col*5+i
             yy=y+48+i*30
             if idx>=len(parsed):
-                cell(xx,yy,half,30,"NOT VERIFIED",bg,12,True,"#F59E0B","left",9)
+                cell(xx,yy,half,30,"NOT VERIFIED",PALE,12,True,"#F59E0B","left",9)
                 continue
             p=parsed[idx]
             bg=PALE if i%2==0 else WHITE
