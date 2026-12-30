@@ -201,6 +201,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 for record in player["recent_matches"]:
                     record["format"] = "T20I"
                     record["gender"] = "female"
+        for row in data["venue_last_10_matches"]:
+            row["gender"] = "female"
+        for rows in data["same_ground_last_5"]["by_team"].values():
+            for row in rows:
+                row["gender"] = "female"
         self.validate(data)
 
     def test_rejects_generic_t20i_history_without_gender_tag_for_womens_fixture(self):
@@ -212,6 +217,11 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 for record in player["recent_matches"]:
                     record["format"] = "T20I"
                     record.pop("gender", None)
+        for row in data["venue_last_10_matches"]:
+            row["gender"] = "female"
+        for rows in data["same_ground_last_5"]["by_team"].values():
+            for row in rows:
+                row["gender"] = "female"
         with self.assertRaises(SystemExit):
             self.validate(data)
 
