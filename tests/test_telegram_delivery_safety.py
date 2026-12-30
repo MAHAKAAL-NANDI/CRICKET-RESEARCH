@@ -7,12 +7,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from telegram_delivery_safety import (
     has_valid_message_id,
+    is_idempotent_edit_error,
     make_pending_receipt,
     unresolved_send_for_fixture,
 )
 
 
 class TelegramDeliverySafetyTests(unittest.TestCase):
+    def test_message_not_modified_is_success_only_for_existing_message_edits(self):
+        detail = "Bad Request: message is not modified: specified new message content is exactly the same"
+        self.assertTrue(is_idempotent_edit_error(400, detail, True))
+        self.assertFalse(is_idempotent_edit_error(400, detail, False))
+        self.assertFalse(is_idempotent_edit_error(401, detail, True))
+        self.assertFalse(is_idempotent_edit_error(400, "Bad Request: chat not found", True))
+
     def test_pending_receipt_blocks_automatic_retry_for_same_fixture(self):
         receipt = {"target_match_key": "A|B|2026-12-26", "status": "send_pending"}
         self.assertTrue(unresolved_send_for_fixture(receipt, "A|B|2026-12-26"))
