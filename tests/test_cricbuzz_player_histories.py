@@ -110,6 +110,8 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "renukasinghthakur": ("14491", "renuka-singh"),
             "arundhatireddy": ("13661", "arundhati-reddy"),
             "sayalisatghare": ("40826", "sayali-satghare"),
+            "gkamalini": ("1448805", "g-kamalini"),
+            "sreecharani": ("41078", "shree-charani"),
         }
         for player, profile in expected.items():
             with self.subTest(player=player):
