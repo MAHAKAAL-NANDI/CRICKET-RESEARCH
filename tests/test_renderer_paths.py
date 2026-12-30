@@ -165,6 +165,30 @@ class RendererPathTests(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr[-2000:])
 
+    def test_reference_palette_stripes_and_team_accents(self):
+        namespace = self.render()
+        self.assertEqual(namespace["TEAM_A"], "#FF5A00")
+        self.assertEqual(namespace["TEAL"], "#0095A8")
+        self.assertEqual(namespace["GREEN"], "#2BD67B")
+        self.assertEqual(namespace["RED"], "#B83A2E")
+        image = namespace["im"]
+        layout = namespace["LAYOUT"]
+        stripe_width = round(80 * namespace["SCALE"] * layout)
+        self.assertEqual(image.getpixel((0, 0)), (28, 8, 8))
+        self.assertEqual(image.getpixel((stripe_width + 1, 0)), (21, 13, 4))
+
+    def test_reference_sections_draw_in_expected_order_and_venue_full_width(self):
+        source = (ROOT / "scripts/render_template_image.py").read_text(encoding="utf-8")
+        venue_geometry = "x,y,w,h=20,SY,1112,198"
+        self.assertIn(venue_geometry, source)
+        draw_start = source.index("# Draw in the approved PDF sequence:")
+        draw_calls = source[draw_start:]
+        positions = [draw_calls.index(token) for token in
+                     ("venue()", "h2h();form();ground()", "players(A,", "players(B,")]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('"/usr/share/fonts/truetype/space-grotesk/SpaceGrotesk-Bold.ttf"', source)
+        self.assertIn('"/usr/share/fonts/truetype/inter/Inter-Regular.ttf"', source)
+
     def test_renderer_rejects_stale_xi_and_uses_shared_fixture_time(self):
         source = (ROOT / "scripts/render_template_image.py").read_text(encoding="utf-8")
         self.assertIn('XI.get("target_match_key") != expected_key', source)
