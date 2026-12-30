@@ -221,15 +221,19 @@ def to_record(row, target_date, player_name, player_id, target_gender="male"):
                 "runs": sum(x["runs"] for x in bowl_figures),
                 "innings_figures": bowl_figures, "status": "overs_not_reported"}
                if bowl_figures is not None else {"status": "did_not_bowl"})
+    fetched_at = datetime.now(timezone.utc).isoformat()
     return {
         "date": date,
+        "match_date": date,
+        "fetched_at": fetched_at,
         "opponent": str(row.get("match") or "").strip(),
         "competition": "ESPNcricinfo player match history",
         "venue": str(row.get("ground") or "").strip(),
         "format": fmt,
         "gender": target_gender,
         "source": url,
-        "source_name": SOURCE_LABEL,
+        "source_url": url,
+        "source_name": "ESPNcricinfo scorecard",
         "match_id": "espn_scorecard:" + match.group(1),
         "player_profile": f"https://www.espncricinfo.com/ci/content/player/{player_id}.html",
         "batting": batting,
