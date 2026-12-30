@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - fix/telegram-alert-gold-stripe-design
       - fix/google-it-independent-collectors-report-gaps
       - fix/fail-closed-player-and-squad-evidence
       - fix/cricbuzz-scorecard-fallback
