@@ -198,11 +198,11 @@ def hist(player):
         if all(k) and k not in seen:seen[k]=r
     return sorted(seen.values(),key=lambda r:str(r.get("date") or ""),reverse=True)[:10]
 # Header strip — only the requested fixture identifiers; no report title/caption.
+d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#000000")
 panel(20,10,1112,82)
-d.rectangle((20*SCALE*LAYOUT,10*SCALE*LAYOUT,1132*SCALE*LAYOUT,20*SCALE*LAYOUT),fill="#FFD23F")
-d.rectangle((20*SCALE*LAYOUT,82*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#B8860B")
+d.rectangle((20*SCALE*LAYOUT,89*SCALE*LAYOUT,1132*SCALE*LAYOUT,92*SCALE*LAYOUT),fill="#FFD23F")
 partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
-fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,"#FFD23F")
+fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,"#F5F0E1")
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
 # Main column cards on left
 LX, LW=34,520
