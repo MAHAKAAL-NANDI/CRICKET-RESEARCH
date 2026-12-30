@@ -122,7 +122,7 @@ def _search_attempt(query, venue_slug, allowed_hosts):
                        "g-recaptcha", "captcha")
     if any(term in lowered for term in challenge_terms):
         raise DiscoveryError("blocked_or_challenge", "Search provider returned challenge HTML.")
-    if not isinstance(html, str) or "<" not in html or not re.search(r"<a\\b", html, re.I):
+    if not isinstance(html, str) or "<" not in html or not re.search(r"<a\b", html, re.I):
         raise DiscoveryError("blocked_or_challenge", "Search provider response did not have the expected result structure.")
     parser = PageParser()
     parser.feed(html)
