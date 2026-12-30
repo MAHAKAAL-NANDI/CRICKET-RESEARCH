@@ -379,7 +379,7 @@ def players(team,x,y,h,headcolor):
     bar(x+3,y+3,RW-6,38,f'{team["name"].upper()} (FULL PUBLISHED SQUAD — BAT/BALL HISTORY)' if partial_squad_report else f'{team["name"].upper()} (PLAYERS LEFT) • LAST 10 MATCHES',headcolor,20)
     yy=y+42; namew=250; typew=150; colw=(RW-8-namew-typew)/10
     cell(x+4,yy,namew,28,"PUBLISHED SQUAD PLAYER" if partial_squad_report else "PLAYER","#0A0A0A",15,True,"#D4AF37")
-    cell(x+4+namew,yy,typew,28,"ROLE","#0A0A0A",13,True,"#D4AF37")
+    cell(x+4+namew,yy,typew,28,"HISTORY TYPE","#0A0A0A",13,True,"#D4AF37")
     for j in range(10):
         cell(x+4+namew+typew+j*colw,yy,colw,28,str(j+1),"#0A0A0A",15,True,"#D4AF37")
     yy+=28
