@@ -493,9 +493,9 @@ def merge_history_records(existing, incoming, verified_at=None):
             continue
         if not str(row.get("opponent") or "").strip():
             continue
-        if not isinstance(row.get("batting"), dict) or not row.get("batting):
+        if not isinstance(row.get("batting"), dict) or not row.get("batting"):
             continue
-        if not isinstance(row.get("bowling"), dict) or not row.get("bowling):
+        if not isinstance(row.get("bowling"), dict) or not row.get("bowling"):
             continue
         date = str(row.get("match_date") or row.get("date") or "")
         opponent = norm(row.get("opponent"))
