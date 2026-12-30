@@ -15,7 +15,13 @@ DATA=Path("data/research.json")
 
 def norm_team(value):
     value = " ".join(str(value or "").casefold().split())
-    return re.sub(r"\s+(?:women|womens|men|mens)$", "", value)
+    value = re.sub(r"\s+(?:women|womens|woman|men|mens|wmn|w|m)$", "", value)
+    aliases = {
+        "sa": "south africa", "rsa": "south africa", "sl": "sri lanka",
+        "pak": "pakistan", "ind": "india", "nww north west": "north west",
+        "nww": "north west", "dw dolphins": "dolphins", "dolphins wmn": "dolphins",
+    }
+    return aliases.get(value, value)
 
 
 def h2h_matchup_matches(teams_text, target_sides):
@@ -458,8 +464,8 @@ def main():
         if len(totals)!=2:
             raise SystemExit("Report blocked: venue innings totals cannot be parsed for venue metrics.")
         result=str(record.get("result") or "")
-        winner=result.split(" won by ",1)[0].strip().casefold()
-        winner_idx=next((i for i,t in enumerate(team_parts) if t.strip().casefold()==winner),None)
+        winner=norm_team(result.split(" won by ",1)[0].strip())
+        winner_idx=next((i for i,t in enumerate(team_parts) if norm_team(t)==winner),None)
         if winner_idx is not None and "wicket" in result.casefold():
             chase_values.append(totals[winner_idx])
         elif winner_idx is not None and "run" in result.casefold():
