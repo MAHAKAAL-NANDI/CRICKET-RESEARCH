@@ -22,6 +22,17 @@ class TomRogersAliasTests(unittest.TestCase):
         self.assertEqual(canonical_player_name("Lachy Shaw"), canonical_player_name("Lachlan Shaw"))
         self.assertEqual(canonical_player_name("Oli Patterson"), canonical_player_name("Oliver Patterson"))
 
+    def test_womens_cricbuzz_profile_name_variants_resolve_to_published_squad_names(self):
+        pairs = [
+            ("Chloé Tryon", "Chloe Tryon"),
+            ("Sree Charani", "Shree Charani"),
+            ("Nandni Sharma", "Nandani Sharma"),
+            ("G. Kamalini", "Gunalan Kamalini"),
+        ]
+        for published, profile in pairs:
+            with self.subTest(published=published, profile=profile):
+                self.assertEqual(histories.profile_norm(published), histories.profile_norm(profile))
+
     def test_playing_xi_keeps_squad_display_name(self):
         first = ["Tom Rogers"] + [f"A{i}" for i in range(10)]
         second = [f"B{i}" for i in range(11)]
