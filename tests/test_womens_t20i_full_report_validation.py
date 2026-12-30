@@ -51,6 +51,16 @@ class WomensT20IHistoryFormatTests(unittest.TestCase):
                     "T20I", "male", "female", self.accepted, self.womens_aliases
                 ))
 
+    def test_both_venue_validators_require_fixture_gender(self):
+        female_row = {"gender": "female"}
+        male_row = {"gender": "male"}
+        for validator in (FULL, PREVIEW):
+            with self.subTest(validator=validator.__name__):
+                self.assertTrue(validator.venue_gender_matches(female_row, "female"))
+                self.assertFalse(validator.venue_gender_matches(male_row, "female"))
+                self.assertTrue(validator.venue_gender_matches(male_row, "male"))
+                self.assertFalse(validator.venue_gender_matches(female_row, "male"))
+
     def test_both_validators_reject_odi_and_test_history(self):
         for validator in (FULL, PREVIEW):
             for match_format in ("ODI", "TEST"):
