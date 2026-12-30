@@ -34,8 +34,23 @@ def normalize_fixture_format(value):
 
 
 def secure_source(record):
-    source=record.get("source_url") or record.get("source")
-    return isinstance(source,str) and source.startswith("https://")
+    """Accept only well-formed absolute HTTPS source URLs without embedded credentials."""
+    from urllib.parse import urlsplit
+
+    source = record.get("source_url") or record.get("source")
+    if not isinstance(source, str) or not source or any(ch.isspace() for ch in source):
+        return False
+    try:
+        parsed = urlsplit(source)
+        return (
+            parsed.scheme == "https"
+            and bool(parsed.hostname)
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.port in (None, 443, 80, 8080, 8443)
+        )
+    except ValueError:
+        return False
 
 
 def validate_player_display_fields(record, player_name="Unknown player"):
