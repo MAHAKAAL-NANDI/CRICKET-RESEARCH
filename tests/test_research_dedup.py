@@ -102,6 +102,28 @@ class ResearchDedupTests(unittest.TestCase):
             rejected={"info":dict(base_info,match_type=match_type,gender=gender),"innings":payload["innings"]}
             self.assertIsNone(parse_ground_match(rejected,"match.json","archive","2026-12-22","Sydney Cricket Ground"))
 
+    def test_h2h_merge_discards_stored_rows_outside_exact_fixture_pair(self):
+        stored = [
+            {"date": "2025-09-26", "teams": "India vs Sri Lanka",
+             "score": "150/5 (20.0) vs 145/8 (20.0)", "result": "tie",
+             "source": "https://cricsheet.org/downloads/all_json.zip", "match_id": "old-1"},
+            {"date": "2025-08-10", "teams": "South Africa vs India",
+             "score": "160/5 (20.0) vs 150/8 (20.0)", "result": "South Africa won",
+             "source": "https://example.com/old-target-row", "match_id": "old-2"},
+        ]
+        found = [
+            {"date": "2026-06-21", "teams": "India vs South Africa",
+             "score": "158/7 (20.0) vs 161/4 (19.1)", "result": "South Africa won",
+             "source": "https://cricsheet.org/downloads/all_json.zip", "match_id": "new-1"},
+        ]
+        merged = merge_h2h_rows(stored, found, ["South Africa Women", "India Women"])
+        self.assertEqual(len(merged), 2)
+        self.assertTrue(all(
+            sorted(norm for norm in row["teams"].casefold().replace(" women", "").split(" vs "))
+            == ["india", "south africa"] for row in merged
+        ))
+        self.assertEqual(merged[0]["match_id"], "new-1")
+
     def test_player_history_collapses_same_date_opponent_and_merges_missing_stats(self):
         records=[
             {"date":"2026-12-10","opponent":"Dubai Capitals","batting":{"runs":18,"balls":12},"bowling":{},"source":"scorecard-a"},
