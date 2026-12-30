@@ -153,7 +153,9 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
     format_aliases = {"T20", "T20I", "IT20"}
     if any(key is None for key in keys) or len(set(keys)) != 10 or any(str(r["date"]) >= target_date for r in venue[:10]):
         raise SystemExit("Squad preview blocked: exact-ground last ten must contain ten unique, pre-match scorecards.")
-    if any(canonical_ground(row["venue"]) != venue_name
+    if any(row.get("validation_status") != "verified"
+           or row.get("scorecard_verified") is False
+           or canonical_ground(row["venue"]) != venue_name
            or str(row["format"]).upper() not in format_aliases
            or str(row.get("gender") or "").casefold() != "male"
            or any(tag in str(row.get("result") or "").casefold()
@@ -188,7 +190,9 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
         same_keys = [venue_key(row) for row in same_matches]
         if any(key is None for key in same_keys) or len(set(same_keys)) != expected_count or any(str(r["date"]) >= target_date for r in same_matches):
             raise SystemExit(f"Squad preview blocked: {team} needs {expected_count} unique pre-match same-ground scorecards.")
-        if any(canonical_ground(row["venue"]) != venue_name
+        if any(row.get("validation_status") != "verified"
+               or row.get("scorecard_verified") is False
+               or canonical_ground(row["venue"]) != venue_name
                or str(row["format"]).upper() not in format_aliases
                or str(row.get("gender") or "").casefold() != "male"
                or norm(str(row.get("team") or "")) != norm(team)
