@@ -284,12 +284,12 @@
             "provider_failures": {
               "OpenCricket": "Laura Wolvaardt: HTTP 429"
             },
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "L Wolvaardt",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -300,7 +300,7 @@
           "opencricket_history_recovery": {
             "status": "RETRY_REQUIRED",
             "last_error": "Laura Wolvaardt: HTTP 429",
-            "checked_at": "2026-12-30T09:00:09.109672+00:00"
+            "checked_at": "2026-12-30T09:11:23.044187+00:00"
           }
         },
         {
@@ -575,12 +575,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Bosch",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -845,12 +845,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "T Brits",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1153,12 +1153,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "N de Klerk",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1441,12 +1441,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Dercksen",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1697,12 +1697,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "S Jafta",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2002,12 +2002,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "M Kapp",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2286,12 +2286,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Khaka",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2552,13 +2552,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Yasmeen Khan",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2822,12 +2822,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "E Marx",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3096,12 +3096,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "N Mlaba",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3383,11 +3383,11 @@
             "provider_failures": {
               "ESPNcricinfo": "HTTP Error 403: Forbidden"
             },
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3660,13 +3660,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "K Reyneke",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3946,12 +3946,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "TS Sekhukhune",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4224,13 +4224,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "CL Tryon",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4487,12 +4487,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "F Tunnicliffe",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4503,7 +4503,7 @@
         }
       ],
       "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T08:55:47.095619+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
@@ -4774,12 +4774,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "S Mandhana",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5082,12 +5082,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Shafali Verma",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5352,12 +5352,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "JI Rodrigues",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5616,12 +5616,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "H Kaur",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5870,13 +5870,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "NS Prasad",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6141,11 +6141,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6402,13 +6402,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "G Kamalini",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6681,11 +6681,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6980,11 +6980,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7259,11 +7259,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7542,12 +7542,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "P Rawat",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7854,11 +7854,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -8129,11 +8129,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -8408,11 +8408,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -8687,11 +8687,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -8986,11 +8986,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9267,12 +9267,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 40,
-            "last_checked_at": "2026-12-30T09:00:33.264593+00:00",
+            "attempt_count": 60,
+            "last_checked_at": "2026-12-30T09:11:45.072633+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "SG Satghare",
-          "history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+          "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -9283,7 +9283,7 @@
         }
       ],
       "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T08:55:47.095619+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
@@ -9310,7 +9310,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T08:55:47.095619+00:00",
+    "snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
     "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
@@ -9533,7 +9533,7 @@
   },
   "research_refresh": {
     "target_match_key": "South Africa Women|India Women|2026-12-30",
-    "refreshed_at": "2026-12-30T09:00:33.444794+00:00"
+    "refreshed_at": "2026-12-30T09:11:45.265750+00:00"
   },
   "selected_fixture": {
     "fixture_key": "South Africa Women|India Women|2026-12-30",
@@ -9552,7 +9552,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T08:55:47.095619+00:00",
+    "snapshot_loaded_at": "2026-12-30T09:06:54.929906+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
     "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
@@ -9621,11 +9621,11 @@
       "IDENTITY_UNVERIFIED": 0
     },
     "complete": true,
-    "checked_at": "2026-12-30T09:00:33.264593+00:00"
+    "checked_at": "2026-12-30T09:11:45.072633+00:00"
   },
   "cricsheet_history_xi_verified": false,
   "cricsheet_history_full_squad": true,
-  "northern_territory_cricket_history_checked_at": "2026-12-30T08:56:23.133695+00:00",
+  "northern_territory_cricket_history_checked_at": "2026-12-30T09:07:34.621912+00:00",
   "northern_territory_cricket_history_target_key": "South Africa Women|India Women|2026-12-30",
   "northern_territory_cricket_history_failures": {},
   "opencricket_profile_batch": {
@@ -9633,24 +9633,24 @@
     "target_match_key": "South Africa Women|India Women|2026-12-30",
     "player_names": [],
     "requested_players": 0,
-    "checked_at": "2026-12-30T09:00:09.109822+00:00",
-    "request_count": 21
+    "checked_at": "2026-12-30T09:11:23.044370+00:00",
+    "request_count": 24
   },
   "opencricket_profile_status": "partial",
   "opencricket_profiles_updated": 0,
-  "opencricket_profiles_checked_at": "2026-12-30T09:00:09.109826+00:00",
+  "opencricket_profiles_checked_at": "2026-12-30T09:11:23.044376+00:00",
   "opencricket_profile_errors": [
     "Laura Wolvaardt: HTTP 429"
   ],
-  "pcb_top_end_history_checked_at": "2026-12-30T09:00:13.683309+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-30T09:11:27.941337+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "South Africa Women|India Women|2026-12-30",
-  "pavilion_t20_max_checked_at": "2026-12-30T09:00:25.678987+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-30T09:11:37.548128+00:00",
   "pavilion_t20_max_target_key": "South Africa Women|India Women|2026-12-30",
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-30T09:00:30.077715+00:00",
+  "official_league_sources_checked_at": "2026-12-30T09:11:42.456634+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
-  "google_player_history_checked_at": "2026-12-30T09:00:30.258234+00:00",
+  "google_player_history_checked_at": "2026-12-30T09:11:42.658208+00:00",
   "google_player_history_updated_count": 0,
   "google_player_history_failures": {},
   "google_scorecard_records": [],
@@ -9666,7 +9666,7 @@
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-30T09:00:31.871374+00:00"
+    "checked_at": "2026-12-30T09:11:43.746121+00:00"
   },
   "google_panel_scorecard_import": {
     "h2h_count": 5,
@@ -9680,17 +9680,17 @@
       "skipped_reason": "missing_venue_identity"
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-30T09:00:31.871744+00:00"
+    "checked_at": "2026-12-30T09:11:43.746610+00:00"
   },
-  "advancecricket_short_career_checked_at": "2026-12-30T09:00:32.039346+00:00",
+  "advancecricket_short_career_checked_at": "2026-12-30T09:11:43.949793+00:00",
   "advancecricket_short_career_target_key": "South Africa Women|India Women|2026-12-30",
   "advancecricket_short_career_failures": {},
-  "cricsheet_history_checked_at": "2026-12-30T08:56:22.926997+00:00",
+  "cricsheet_history_checked_at": "2026-12-30T09:07:34.420039+00:00",
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "South Africa Women|India Women|2026-12-30",
   "cricsheet_archives_checked": 1,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-30T08:56:52.602011+00:00",
+  "team_last_5_checked_at": "2026-12-30T09:08:06.714126+00:00",
   "cricket_australia_player_history_checked_at": "2026-12-30T08:54:02.409711+00:00",
   "cricket_australia_player_history_version": 3,
   "cricket_australia_player_history_target_key": "South Africa Women|India Women|2026-12-30",
@@ -9757,11 +9757,11 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-30T09:00:13.683309+00:00"
+      "checked_at": "2026-12-30T09:11:27.941337+00:00"
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-30T09:00:25.678987+00:00",
+      "checked_at": "2026-12-30T09:11:37.548128+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -9804,7 +9804,7 @@
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (female); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-30T09:00:27.073386+00:00",
+  "fenstats_venue_checked_at": "2026-12-30T09:11:38.958295+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
