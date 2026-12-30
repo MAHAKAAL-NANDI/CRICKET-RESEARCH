@@ -27,6 +27,7 @@ if str(ROOT) not in __import__('sys').path:
 
 from scripts.scorecard_validation import ScorecardCache, canonicalize_url
 from scripts.venue_scorecard_collector import collect_from_discovered_urls
+from scripts.serper_search import SerperSearchError, search_google_html
 from scripts.venue_names import canonical_ground
 
 FIXTURE_PATH = Path(os.environ.get("CRICKET_FIXTURE_PATH", ROOT / "data/fixture.json"))
@@ -90,15 +91,11 @@ def canonical_scorecard_url(href: str) -> str:
 
 
 def _google_search_html(query: str) -> str:
-    url = "https://www.google.com/search?" + urllib.parse.urlencode({"q": query, "num": "100"})
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; CricketResearch/1.0)",
-        "Accept": "text/html,application/xhtml+xml",
-    })
-    with urllib.request.urlopen(request, timeout=25) as response:
-        if response.status != 200:
-            raise DiscoveryError(f"Google search returned HTTP {response.status}")
-        return response.read().decode("utf-8", errors="replace")
+    """Use the authenticated Serper Google Search API, not brittle Google HTML."""
+    try:
+        return search_google_html(query, num=100)
+    except SerperSearchError as exc:
+        raise DiscoveryError(str(exc)) from exc
 
 
 def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
