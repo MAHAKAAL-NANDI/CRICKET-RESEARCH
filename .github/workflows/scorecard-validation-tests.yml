@@ -6,6 +6,7 @@ on:
       - feat/google-scorecard-validation-pipeline
       - feat/espncricinfo-full-scorecard-parser
       - feat/venue-scorecard-collector
+      - feat/team-form-collector
     paths:
       - scripts/scorecard_validation.py
       - tests/test_scorecard_validation.py
@@ -14,6 +15,8 @@ on:
       - tests/fixtures/espncricinfo/**
       - scripts/venue_scorecard_collector.py
       - tests/test_venue_scorecard_collector.py
+      - scripts/team_form_collector.py
+      - tests/test_team_form_collector.py
   pull_request:
     paths:
       - scripts/scorecard_validation.py
@@ -23,6 +26,8 @@ on:
       - tests/fixtures/espncricinfo/**
       - scripts/venue_scorecard_collector.py
       - tests/test_venue_scorecard_collector.py
+      - scripts/team_form_collector.py
+      - tests/test_team_form_collector.py
 
 permissions:
   contents: read
@@ -39,3 +44,4 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*scorecard*.py' -v
           python -m unittest discover -s tests -p 'test_venue_scorecard_collector.py' -v
+          python -m unittest discover -s tests -p 'test_team_form_collector.py' -v

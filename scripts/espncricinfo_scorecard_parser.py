@@ -250,6 +250,35 @@ def parse_espncricinfo_scorecard(html: str, requested_url: str, fetched_at=None)
                 "innings": extracted_innings,
             }
 
+        raw_teams = match.get("teams")
+        if not isinstance(raw_teams, list) or len(raw_teams) != 2:
+            raise ValueError("structured match team identities are missing")
+        team_identities = []
+        for entry in raw_teams:
+            if not isinstance(entry, dict) or not isinstance(entry.get("team"), dict):
+                raise ValueError("malformed structured team identity")
+            team = entry["team"]
+            team_id = team.get("objectId") or team.get("id")
+            team_slug = str(team.get("slug") or "").strip()
+            team_name = str(team.get("longName") or team.get("name") or "").strip()
+            if not team_id or not team_slug or not team_name:
+                raise ValueError("canonical team ID/slug/name is missing")
+            team_identities.append({
+                "team_id": str(team_id), "team_slug": team_slug,
+                "team_name": team_name,
+            })
+        if (len({item["team_id"] for item in team_identities}) != 2
+                or len({item["team_slug"] for item in team_identities}) != 2):
+            raise ValueError("duplicate canonical team identity")
+        by_exact_name = {item["team_name"].casefold(): item for item in team_identities}
+        for inning in scorecard["innings"]:
+            identity = by_exact_name.get(str(inning.get("team") or "").strip().casefold())
+            if identity is None:
+                raise ValueError("innings team does not exactly match a structured team identity")
+            inning["team_id"] = identity["team_id"]
+            inning["team_slug"] = identity["team_slug"]
+        scorecard["teams"] = team_identities
+
         ground = match.get("ground") or {}
         if not isinstance(ground, dict):
             raise ValueError("structured ground identity is missing")
@@ -310,7 +339,7 @@ def validate_espncricinfo_html(html: str, requested_url: str, fetched_at=None):
     result["match_gender"] = parsed.get("gender", result.get("gender", ""))
     result["match_result"] = parsed.get("result", result.get("result", ""))
     for field in ("venue_id", "venue_slug", "venue_name", "match_date",
-                  "dls_applied", "innings"):
+                  "dls_applied", "innings", "teams"):
         if field in parsed:
             result[field] = parsed[field]
     return result
