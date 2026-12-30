@@ -273,6 +273,7 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
         "cricket.com.au", "www.cricket.com.au", "web.cricket-australia.pulselive.com",
         "perthscorchers.com.au", "www.perthscorchers.com.au",
         "sydneythunder.com.au", "www.sydneythunder.com.au",
+        "cricket.co.za", "www.cricket.co.za", "links.cricket.co.za",
     }:
         raise SystemExit("Squad refresh: snapshot must come from an approved official cricket publisher.") from live_error
     try:
@@ -321,10 +322,14 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
         if any(norm(name) not in norm(excerpt) for name in names):
             raise SystemExit("Squad refresh: official snapshot excerpt is missing a configured player from " + team + ".") from live_error
     title = str(snapshot.get("source_title") or "").strip()
-    if not title or norm(expected[0]) not in norm(title) or norm(expected[1]) not in norm(title):
-        raise SystemExit("Squad refresh: official snapshot title does not identify both fixture teams.") from live_error
+    if host in {"cricket.co.za", "www.cricket.co.za", "links.cricket.co.za"}:
+        title_valid = "proteaswomensquads" in norm(title)
+    else:
+        title_valid = bool(title) and norm(expected[0]) in norm(title) and norm(expected[1]) in norm(title)
+    if not title_valid:
+        raise SystemExit("Squad refresh: official snapshot title does not match its approved publisher and fixture.") from live_error
     return normalized, {
-        "provider": "Cricket Australia official snapshot",
+        "provider": ("Cricket South Africa official snapshot" if host in {"cricket.co.za", "www.cricket.co.za", "links.cricket.co.za"} else "Cricket Australia official snapshot"),
         "source_url": source_url,
         "page_title": title,
         "snapshot_retrieved_at": retrieved.isoformat(),
