@@ -43,7 +43,7 @@ jobs:
               print("Skipping report preview because fixture kickoff is not valid: " + str(exc))
           print("Default fixture is upcoming=" + str(should_render))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("should_render=" + ("true" if should_render else "false") + "\\n")
+              output.write("should_render=" + ("true" if should_render else "false") + "\n")
           PY
       - name: Render report preview
         if: steps.preview_gate.outputs.should_render == 'true'
