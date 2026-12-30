@@ -70,7 +70,7 @@ def _serper_search(query: str, key: str, *, opener=None, num: int = 20):
         raise SerperSearchError("Serper returned invalid JSON.") from None
     if not isinstance(data, dict):
         raise SerperSearchError("Serper returned an unexpected response.")
-    return _normalize_organic(data.get("organic") or [])
+    organic = data.get("organic")\n    if organic is None:\n        organic = []\n    return _normalize_organic(organic)
 
 
 def _google_cse_search(query: str, key: str, cx: str, *, opener=None, num: int = 20):
