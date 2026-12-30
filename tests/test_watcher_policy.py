@@ -23,6 +23,14 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
         self.assertIn("Telegram delivery is governed by GOOGLE IT report completeness, not XI status", workflow)
         self.assertIn("steps.verify.outputs.confirmed == 'true'", workflow)
 
+    def test_slot_one_xi_persistence_does_not_copy_research_file_onto_itself(self):
+        workflow = (ROOT / ".github/workflows/official-xi-watcher.yml").read_text(encoding="utf-8")
+        self.assertIn('if slot == "1":', workflow)
+        self.assertIn('target=Path("data/match2/research.json")', workflow)
+        self.assertIn('shutil.copyfile("data/research.json",target)', workflow)
+        slot_one_branch = workflow.split('if slot == "1":', 1)[1].split('else:', 1)[0]
+        self.assertNotIn("shutil.copyfile", slot_one_branch)
+
     def test_manual_internal_preview_supports_both_configured_slots(self):
         workflow = (ROOT / ".github/workflows/research-only.yml").read_text(encoding="utf-8")
         self.assertIn('options:\n          - "1"\n          - "2"', workflow)
