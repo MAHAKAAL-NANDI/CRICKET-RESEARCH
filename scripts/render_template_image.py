@@ -92,8 +92,7 @@ if dismissal_snapshot_fresh:
         print(f"Live dismissal status: removed {len(listed)-len(team['players'])} dismissed player(s) for {team.get('name')}.")
 A,B=TEAMS
 W,H=REPORT_WIDTH,REPORT_HEIGHT
-# Keep the square two-column report, but give the player tables substantially more room.
-# All existing layout coordinates scale proportionally to the larger canonical canvas.
+# Long portrait stack aligned to the approved Premium Stats Card reference.
 SCALE=2
 LAYOUT=W/1152
 im=Image.new("RGB",(W*SCALE,H*SCALE),"#080707"); d=ImageDraw.Draw(im)
@@ -158,8 +157,8 @@ partial_squad_report = str(XI.get("status","")).casefold() != "confirmed"
 fit(576,35,f'{MATCH.get("team_1","")} vs {MATCH.get("team_2","")}',1060,30,True,TEXTWHITE)
 fit(576,70,f'{MATCH.get("venue","")} • {MATCH.get("time","")}',1060,18,True,INK)
 # Main column cards on left
-LX, LW=34,520
-RX2=598
+LX, LW=34,1084
+RX2=34
 SY=102
 def h2h():
     x,y,w,h=LX,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 HEAD TO HEAD",NAVY,13)
@@ -179,7 +178,7 @@ def h2h():
             cell(xx,yy,half-30,19,f"{own} • {op}",PALE if i%2==0 else WHITE,8,False,INK,"left")
             pill(xx+half-29,yy+2,24,15,win(rec.get("result"),team))
 def form():
-    x,y,w,h=RX2,SY,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
+    x,y,w,h=RX2,SY+158,LW,150; panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 MATCHES (OVERALL FORM)",NAVY,13)
     half=(w-10)//2; x1=x+4;x2=x+5+half
     cell(x1,y+31,half,20,A["name"],NAVY,9,True,WHITE);cell(x2,y+31,half,20,B["name"],TEAL,9,True,WHITE)
     for team,xx in ((A["name"],x1),(B["name"],x2)):
@@ -199,7 +198,7 @@ def form():
 def venue():
     # Show all ten actual fixtures (date, teams, full innings scores and result),
     # then a compact six-metric ground summary derived from those same scorecards.
-    x,y,w,h=LX,SY+158,LW,198
+    x,y,w,h=LX,SY+316,LW,198
     panel(x,y,w,h)
     bar(x+3,y+3,w-6,27,"LAST 10 MATCHES (RECENT) ON TODAY'S MATCH VENUE",NAVY,11)
     venue_key=canonical_ground(MATCH.get("venue"))
@@ -280,7 +279,7 @@ def venue():
     if len(parsed)!=10:
         fit(x+w/2,y+139,f"VERIFIED SCORECARDS: {len(parsed)}/10",w-20,7,True,"#b54708")
 def ground():
-    x,y,w,h=RX2,SY+158,LW,198
+    x,y,w,h=RX2,SY+514,LW,198
     panel(x,y,w,h); bar(x+3,y+3,w-6,27,"LAST 5 SAME-GROUND MATCHES — EACH TEAM",NAVY,13)
     sample=DATA.get("same_ground_last_5") or {}
     by_team=sample.get("by_team") or {}
@@ -411,7 +410,7 @@ def players(team,x,y,h,headcolor):
     return yy+10
 # draw panels
 h2h();form();venue();ground()
-bottom=players(A,RX,SY+368,700,NAVY)
+bottom=players(A,RX,SY+720,700,NAVY)
 bottom=players(B,RX,bottom,700,"#159c8b")
 im=im.crop((0,0,W*SCALE,min(H*SCALE,round(bottom*SCALE*LAYOUT))))
 out=ROOT/"output"/"cricket_match_analysis.png";out.parent.mkdir(parents=True,exist_ok=True)
