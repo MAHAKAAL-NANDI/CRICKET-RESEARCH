@@ -62,11 +62,12 @@ class PrepareXiReportDispatchTests(unittest.TestCase):
         self.assertEqual(updated["xi_report_dispatch"]["status"], "in_place_refresh_requested")
 
     @patch("scripts.prepare_xi_report_dispatch.validate_official_xi", return_value=(True, "verified"))
-    def test_wrong_fixture_receipt_cannot_authorize_post_kickoff_send(self, _):
+    def test_wrong_fixture_receipt_cannot_authorize_in_place_edit(self, _):
         data = data_with({"image_delivery": receipt(key="Other A|Other B|2026-12-30")})
-        dispatch, _, reason = prepare(data, now=NOW_AFTER)
-        self.assertFalse(dispatch)
-        self.assertIn("no valid pre-kickoff Telegram report", reason)
+        dispatch, updated, reason = prepare(data, now=NOW_AFTER)
+        self.assertTrue(dispatch)
+        self.assertEqual(updated["xi_report_dispatch"]["status"], "initial_final_xi_send_requested")
+        self.assertIn("strict final-XI readiness gate", reason)
 
     @patch("scripts.prepare_xi_report_dispatch.validate_official_xi", return_value=(True, "verified"))
     def test_final_xi_receipt_suppresses_repeat_dispatch(self, _):
