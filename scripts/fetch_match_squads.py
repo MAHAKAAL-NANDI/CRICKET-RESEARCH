@@ -19,6 +19,53 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
 
+ROLE_ALIASES = {
+    "batsman": "Batsman", "batter": "Batsman", "batters": "Batsman",
+    "bowler": "Bowler", "bowlers": "Bowler",
+    "all rounder": "All rounder", "all-rounder": "All rounder", "allrounder": "All rounder",
+    "wicketkeeper": "Wicketkeeper", "wicket keeper": "Wicketkeeper",
+    "wicketkeeper batter": "Wicketkeeper", "wk batter": "Wicketkeeper", "keeper": "Wicketkeeper",
+}
+ROLE_ALLOWLIST = {"Batsman", "Bowler", "All rounder", "Wicketkeeper"}
+
+
+def build_role_info(role_label, entry):
+    """Return a role label only as verified when explicit HTTPS provenance is valid."""
+    from urllib.parse import urlparse
+
+    metadata = entry if isinstance(entry, dict) else {}
+    role_category = str(metadata.get("role_category") or role_label or "").strip()
+    normalized_label = " ".join(role_category.casefold().replace("_", " ").split())
+    category = ROLE_ALIASES.get(normalized_label)
+    source_url = str(metadata.get("role_source_url") or "").strip()
+    source_name = str(metadata.get("role_source_name") or "").strip()
+    verified_at = str(metadata.get("role_verified_at") or "").strip()
+    source_ok = False
+    timestamp_ok = False
+    try:
+        parsed = urlparse(source_url)
+        source_ok = (parsed.scheme == "https" and bool(parsed.hostname)
+                     and parsed.username is None and parsed.password is None
+                     and not any(ch.isspace() for ch in source_url))
+    except ValueError:
+        source_ok = False
+    try:
+        timestamp = datetime.fromisoformat(verified_at.replace("Z", "+00:00"))
+        timestamp_ok = (timestamp.tzinfo is not None
+                        and timestamp <= datetime.now(timezone.utc))
+    except (TypeError, ValueError):
+        timestamp_ok = False
+    verified = bool(category in ROLE_ALLOWLIST and source_ok and source_name and timestamp_ok)
+    return {
+        "role": category if verified else "Unverified",
+        "role_category": category if category in ROLE_ALLOWLIST else None,
+        "role_source_url": source_url or None,
+        "role_source_name": source_name or None,
+        "role_verified_at": verified_at or None,
+        "verified": verified,
+    }
+
+
 
 # The mobile Cricbuzz host exposes the exact fixture squad roster when desktop is unavailable.
 class CricbuzzSquadParser(HTMLParser):
@@ -422,8 +469,22 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     for team in expected:
         role_maps[team] = {}
         for role, players_in_role in (role_config.get(team) or {}).items():
-            for player_name in players_in_role:
-                role_maps[team][norm(player_name)] = {"role": role, "verified": role != "Unverified"}
+            if isinstance(players_in_role, dict):
+                entries = [
+                    {"name": player_name, **(metadata if isinstance(metadata, dict) else {})}
+                    for player_name, metadata in players_in_role.items()
+                ]
+            elif isinstance(players_in_role, list):
+                entries = players_in_role
+            else:
+                entries = []
+            for entry in entries:
+                metadata = entry if isinstance(entry, dict) else {}
+                player_name = str(metadata.get("name") or entry or "").strip()
+                if not player_name:
+                    continue
+                role_info = build_role_info(role, metadata)
+                role_maps[team][norm(player_name)] = role_info
 
     xi = data.get("official_playing_xi") or {}
     try:
@@ -479,8 +540,15 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         for name in selected:
             old = dict(old_players.get(norm(name)) or {})
             old["name"] = name
-            role_info = role_maps[team].get(norm(name), {"role": "Unverified", "verified": False})
+            role_info = role_maps[team].get(norm(name), {
+                "role": "Unverified", "role_category": None, "role_source_url": None,
+                "role_source_name": None, "role_verified_at": None, "verified": False,
+            })
             old["role"] = role_info["role"]
+            old["role_category"] = role_info.get("role_category")
+            old["role_source_url"] = role_info.get("role_source_url")
+            old["role_source_name"] = role_info.get("role_source_name")
+            old["role_verified_at"] = role_info.get("role_verified_at")
             old["role_verified"] = role_info["verified"]
             old.setdefault("batting", {})
             old.setdefault("bowling", {})
