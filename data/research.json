@@ -293,7 +293,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "AJ Turner",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -302,7 +302,7 @@
           "opencricket_history_recovery": {
             "status": "RETRY_REQUIRED",
             "last_error": "Ashton Turner: HTTP 429",
-            "checked_at": "2026-12-29T23:38:54.734184+00:00"
+            "checked_at": "2026-12-30T07:45:10.385622+00:00"
           },
           "history_recovery": {
             "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
@@ -318,8 +318,8 @@
             "provider_failures": {
               "OpenCricket": "Ashton Turner: HTTP 429"
             },
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -608,7 +608,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "AC Agar",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -626,8 +626,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -896,7 +896,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "M Beardman",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -914,8 +914,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -1189,7 +1189,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "C Connolly",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1207,8 +1207,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -1459,7 +1459,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "Z Crawley",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1477,8 +1477,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -1799,7 +1799,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "JL Curtis",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1818,8 +1818,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -2078,7 +2078,7 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2097,8 +2097,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -2259,7 +2259,7 @@
           "history_verified_records": 4,
           "cricsheet_canonical_name": "A Esterhuysen",
           "history_status": "complete_career_under_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2323,8 +2323,8 @@
               "Google discovery": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Albert Esterhuysen",
               "ESPNcricinfo": "Google did not identify one unambiguous ESPN player profile for Albert Esterhuysen."
             },
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "retain_audited_career_evidence"
           }
         },
@@ -2607,7 +2607,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "AM Hardie",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2625,8 +2625,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -2981,7 +2981,7 @@
           "history_target_records": 10,
           "history_verified_records": 10,
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3001,8 +3001,8 @@
               "Cricbuzz scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -3100,7 +3100,7 @@
           "history_verified_records": 3,
           "cricsheet_canonical_name": "W Malajczuk",
           "history_status": "complete_career_under_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3120,8 +3120,8 @@
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40725",
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40719"
                 ],
-                "content_sha256": "d1aa2877f2731f32da1b347b0ef260f95a69f15eaf88df51bc2c9da0351493dc",
-                "retrieved_at": "2026-12-29T23:41:21.524550+00:00",
+                "content_sha256": "be66c63d3329e868794c2705008a61e190fceed07f891340343402e542d6befa",
+                "retrieved_at": "2026-12-30T07:47:53.440665+00:00",
                 "player_name": "Will Malajczuk",
                 "career_t20_appearances": 3,
                 "match_ids": [
@@ -3161,8 +3161,8 @@
             "provider_failures": {
               "ESPNcricinfo": "Google did not identify one unambiguous ESPN player profile for Will Malajczuk."
             },
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "retain_audited_career_evidence"
           }
         },
@@ -3422,7 +3422,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "MR Marsh",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3440,8 +3440,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -3717,7 +3717,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "LR Morris",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3735,8 +3735,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -4022,7 +4022,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "JA Richardson",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4040,14 +4040,14 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_snapshot_loaded_at": "2026-12-29T23:34:55.043148+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T07:40:55.313516+00:00",
       "squad_refresh_verified": true,
       "squad_snapshot_verified": false,
       "live_evidence": {
@@ -4055,7 +4055,7 @@
         "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
         "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
         "match_id": "40735",
-        "fetched_at": "2026-12-29T23:34:55.040618+00:00",
+        "fetched_at": "2026-12-30T07:40:55.311558+00:00",
         "team_counts": {
           "Perth Scorchers": 14,
           "Sydney Thunder": 14
@@ -4320,7 +4320,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "DA Warner",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4338,8 +4338,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -4619,7 +4619,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "WA Agar",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4637,8 +4637,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -4914,7 +4914,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "TD Andrews",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4932,8 +4932,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -5203,7 +5203,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "CT Bancroft",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5221,8 +5221,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -5479,7 +5479,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "SW Billings",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5497,8 +5497,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -5769,7 +5769,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "WG Bosisto",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5786,8 +5786,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -6058,7 +6058,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "TA Boult",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6076,8 +6076,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -6181,7 +6181,7 @@
           "history_verified_records": 4,
           "cricsheet_canonical_name": "HR Burdon",
           "history_status": "complete_career_under_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6202,8 +6202,8 @@
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40724",
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40721"
                 ],
-                "content_sha256": "14461c72ed4e22a9871ed1a58e9614556a82815dcf7b2d9b8afed0e037b42452",
-                "retrieved_at": "2026-12-29T23:41:26.476393+00:00",
+                "content_sha256": "618f7f53da14a3571eb5df14cb2f8b1be3b5bf1a432770736289b286a5411ff5",
+                "retrieved_at": "2026-12-30T07:47:54.696408+00:00",
                 "player_name": "Hugo Burdon",
                 "career_t20_appearances": 4,
                 "match_ids": [
@@ -6245,8 +6245,8 @@
             "provider_failures": {
               "ESPNcricinfo": "HTTP Error 403: Forbidden"
             },
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "retain_audited_career_evidence"
           }
         },
@@ -6506,7 +6506,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "LH Ferguson",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6524,8 +6524,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -6772,7 +6772,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "M Gilkes",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6789,8 +6789,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -7079,7 +7079,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "CJ Green",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7097,8 +7097,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -7194,7 +7194,7 @@
           "history_verified_records": 3,
           "cricsheet_canonical_name": "AP O'Connor",
           "history_status": "complete_career_under_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7214,8 +7214,8 @@
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40729",
                   "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=23799"
                 ],
-                "content_sha256": "6f100c51a06b2d7aaedbc04b52be45e90a696f9de358c15a2c863273221f5f7e",
-                "retrieved_at": "2026-12-29T23:41:27.643664+00:00",
+                "content_sha256": "a54f0c5b0b2e064880bb6d534061c36b76972b4c3801642c30ec19f0fe96a167",
+                "retrieved_at": "2026-12-30T07:47:55.512871+00:00",
                 "player_name": "Aidan O'Connor",
                 "career_t20_appearances": 3,
                 "match_ids": [
@@ -7255,8 +7255,8 @@
             "provider_failures": {
               "ESPNcricinfo": "HTTP Error 403: Forbidden"
             },
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "retain_audited_career_evidence"
           }
         },
@@ -7541,7 +7541,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "DR Sams",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7559,8 +7559,8 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         },
@@ -7840,7 +7840,7 @@
           "history_verified_records": 10,
           "cricsheet_canonical_name": "T Sangha",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+          "history_checked_at": "2026-12-30T07:41:23.716570+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7858,14 +7858,14 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 1,
-            "last_checked_at": "2026-12-29T23:41:30.042046+00:00",
+            "attempt_count": 2,
+            "last_checked_at": "2026-12-30T07:47:57.397500+00:00",
             "next_action": "none"
           }
         }
       ],
       "squad_source": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "squad_snapshot_loaded_at": "2026-12-29T23:34:55.043148+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T07:40:55.313516+00:00",
       "squad_refresh_verified": true,
       "squad_snapshot_verified": false,
       "live_evidence": {
@@ -7873,7 +7873,7 @@
         "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
         "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
         "match_id": "40735",
-        "fetched_at": "2026-12-29T23:34:55.040618+00:00",
+        "fetched_at": "2026-12-30T07:40:55.311558+00:00",
         "team_counts": {
           "Perth Scorchers": 14,
           "Sydney Thunder": 14
@@ -7891,7 +7891,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "snapshot_loaded_at": "2026-12-29T23:34:55.043148+00:00",
+    "snapshot_loaded_at": "2026-12-30T07:40:55.313516+00:00",
     "refresh_verified": true,
     "snapshot_verified": false,
     "live_refresh_error": "",
@@ -7900,7 +7900,7 @@
       "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
       "match_id": "40735",
-      "fetched_at": "2026-12-29T23:34:55.040618+00:00",
+      "fetched_at": "2026-12-30T07:40:55.311558+00:00",
       "team_counts": {
         "Perth Scorchers": 14,
         "Sydney Thunder": 14
@@ -8454,7 +8454,7 @@
   },
   "research_refresh": {
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "refreshed_at": "2026-12-29T23:41:42.246366+00:00"
+    "refreshed_at": "2026-12-30T07:48:13.705568+00:00"
   },
   "selected_fixture": {
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
@@ -8473,7 +8473,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-    "snapshot_loaded_at": "2026-12-29T23:34:55.043148+00:00",
+    "snapshot_loaded_at": "2026-12-30T07:40:55.313516+00:00",
     "refresh_verified": true,
     "snapshot_verified": false,
     "live_refresh_error": "",
@@ -8482,7 +8482,7 @@
       "source_url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Perth Scorchers v Sydney Thunder: match preview | cricket.com.au",
       "match_id": "40735",
-      "fetched_at": "2026-12-29T23:34:55.040618+00:00",
+      "fetched_at": "2026-12-30T07:40:55.311558+00:00",
       "team_counts": {
         "Perth Scorchers": 14,
         "Sydney Thunder": 14
@@ -8531,27 +8531,27 @@
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
     "player_names": [],
     "requested_players": 0,
-    "checked_at": "2026-12-29T23:38:54.734347+00:00",
-    "request_count": 16
+    "checked_at": "2026-12-30T07:45:10.385851+00:00",
+    "request_count": 19
   },
   "opencricket_profile_status": "partial",
   "opencricket_profiles_updated": 0,
-  "opencricket_profiles_checked_at": "2026-12-29T23:38:54.734352+00:00",
+  "opencricket_profiles_checked_at": "2026-12-30T07:45:10.385856+00:00",
   "opencricket_profile_errors": [
     "Ashton Turner: HTTP 429"
   ],
-  "pcb_top_end_history_checked_at": "2026-12-29T23:40:50.285137+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-30T07:46:56.342529+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "pavilion_t20_max_checked_at": "2026-12-29T23:41:01.341834+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-30T07:47:08.500713+00:00",
   "pavilion_t20_max_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "bigballsdata_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
-  "bigballsdata_player_history_attempted_at": "2026-12-29T23:41:01.438579+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-30T07:47:08.557954+00:00",
   "google_discovered_venue_checked_at": "2026-12-27T12:31:38.008374+00:00",
   "google_discovered_venue_status": "empty_discovery",
   "google_discovered_venue_source_urls": [],
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-29T23:41:13.547253+00:00",
+  "official_league_sources_checked_at": "2026-12-30T07:47:48.144715+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
   "bigballsdata_player_history_series": [
     "Big Bash League",
@@ -8590,7 +8590,7 @@
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-29T23:41:18.332097+00:00"
+    "checked_at": "2026-12-30T07:47:52.060035+00:00"
   },
   "google_panel_scorecard_import": {
     "h2h_count": 5,
@@ -8604,27 +8604,27 @@
       "skipped_reason": "missing_venue_identity"
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-29T23:41:18.332317+00:00"
+    "checked_at": "2026-12-30T07:47:52.060187+00:00"
   },
-  "google_player_history_checked_at": "2026-12-29T23:41:16.696374+00:00",
+  "google_player_history_checked_at": "2026-12-30T07:47:50.746856+00:00",
   "google_player_history_updated_count": 0,
   "google_player_history_failures": {
     "Albert Esterhuysen": "ESPNcricinfo: No uniquely identity-verified ESPNcricinfo profile for Albert Esterhuysen"
   },
-  "cricsheet_history_checked_at": "2026-12-29T23:00:43.337849+00:00",
+  "cricsheet_history_checked_at": "2026-12-30T07:41:23.716570+00:00",
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "cricsheet_archives_checked": 3,
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-29T23:35:31.055012+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-29T23:40:46.544847+00:00",
+  "team_last_5_checked_at": "2026-12-30T07:41:46.879402+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-30T07:46:52.149139+00:00",
   "cricket_australia_player_history_version": 3,
   "cricket_australia_player_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-29T23:40:46.544847+00:00",
+      "checked_at": "2026-12-30T07:46:52.149139+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -8659,7 +8659,7 @@
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-29T23:41:01.341834+00:00",
+      "checked_at": "2026-12-30T07:47:08.500713+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -8721,30 +8721,29 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-29T23:40:50.285137+00:00"
+      "checked_at": "2026-12-30T07:46:56.342529+00:00"
     }
   },
   "venue_last_10_source": "Filtered exact-ground T20-family records (male); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-29T23:41:10.668566+00:00",
+  "fenstats_venue_checked_at": "2026-12-30T07:47:45.305881+00:00",
   "fenstats_venue_status": "success",
   "fenstats_venue_version": 5,
   "espncricinfo_direct_failures": {
-    "Hugo Burdon": "HTTP Error 403: Forbidden",
     "Aidan O'Connor": "HTTP Error 403: Forbidden",
-    "Will Malajczuk": "Google did not identify one unambiguous ESPN player profile for Will Malajczuk.",
-    "Albert Esterhuysen": "Google did not identify one unambiguous ESPN player profile for Albert Esterhuysen."
+    "Hugo Burdon": "HTTP Error 403: Forbidden",
+    "Albert Esterhuysen": "Google did not identify one unambiguous ESPN player profile for Albert Esterhuysen.",
+    "Will Malajczuk": "Google did not identify one unambiguous ESPN player profile for Will Malajczuk."
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-29T23:41:29.819629+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-30T07:47:57.232591+00:00",
   "espncricinfo_direct_version": 14,
   "cricsheet_history_full_squad": true,
-  "northern_territory_cricket_history_checked_at": "2026-12-29T23:35:00.025127+00:00",
+  "northern_territory_cricket_history_checked_at": "2026-12-30T07:41:23.966210+00:00",
   "northern_territory_cricket_history_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "northern_territory_cricket_history_failures": {},
-  "advancecricket_short_career_checked_at": "2026-12-29T23:41:27.643958+00:00",
+  "advancecricket_short_career_checked_at": "2026-12-30T07:47:55.513082+00:00",
   "advancecricket_short_career_target_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
   "advancecricket_short_career_failures": {},
-  "bigballsdata_player_history_checked_at": "2026-12-29T23:41:02.921509+00:00",
   "player_history_ledger": {
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
     "published_squad_player_count": 28,
@@ -8756,7 +8755,7 @@
       "IDENTITY_UNVERIFIED": 0
     },
     "complete": true,
-    "checked_at": "2026-12-29T23:41:30.042046+00:00"
+    "checked_at": "2026-12-30T07:47:57.397500+00:00"
   },
   "image_delivery": {
     "target_match_key": "Perth Scorchers|Sydney Thunder|2026-12-30",
