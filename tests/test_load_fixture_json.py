@@ -53,6 +53,31 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             "cricket_australia_h2h_records_found":20,"fenstats_venue_status":"unavailable","espncricinfo_direct_success_count":0,
             "image_delivery":{"target_match_key":"Team A|Team B|2099-12-20","sent_at":"2026-12-20T10:00:00+00:00"}}
 
+    def test_pending_fixture_xi_cannot_overwrite_verified_research_xi(self):
+        fixture=self.fixture()
+        fixture["official_playing_xi"]={
+            "status":"pending",
+            "target_match_key":"Team A|Team B|2099-12-20",
+            "target_match_venue":"Ground",
+            "target_match_id":"12345",
+            "source":None,
+            "announced_at":None,
+            "teams":{},
+        }
+        research=self.research()
+        research["target_match"]["venue"]="Ground"
+        research["target_match"]["cricbuzz_match_id"]="12345"
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.prepare(root,fixture,research)
+            first=self.run_loader(root)
+            second=self.run_loader(root)
+            for loaded in (first,second):
+                self.assertEqual(loaded["official_playing_xi"]["status"],"confirmed")
+                self.assertEqual(loaded["official_playing_xi"]["teams"],research["official_playing_xi"]["teams"])
+                self.assertEqual([len(team["players"]) for team in loaded["teams"]],[11,11])
+                self.assertTrue(all(player["recent_matches"] for team in loaded["teams"] for player in team["players"]))
+
     def test_loader_twice_preserves_research_and_verified_xi(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.prepare(root,self.fixture(),self.research())
