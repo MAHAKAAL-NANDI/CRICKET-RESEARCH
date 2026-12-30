@@ -98,6 +98,30 @@ def extract_live_display(scorecard, research, source, live_payload=None):
             next_batter = registered[batting_key][key]
             break
 
+    # Some Cricbuzz scorecards omit a DNB status but include all 11 players
+    # in batting order. Only in that complete-XI case, the first non-active
+    # row with zero runs, zero balls and no dismissal is the next unstarted
+    # batter. If the full XI/order is absent, leave the field unconfirmed.
+    if not next_batter:
+        ordered_names = [
+            _norm(_name(row.get("batName") or row.get("name") or row.get("playerName")))
+            for row in batters
+        ]
+        listed_xi = {name for name in ordered_names if name in registered[batting_key]}
+        if listed_xi == set(registered[batting_key]) and len(ordered_names) >= 11:
+            for row, key in zip(batters, ordered_names):
+                if not key or key not in registered[batting_key] or registered[batting_key][key] in active:
+                    continue
+                dismissal = str(row.get("outDesc") or row.get("dismissal") or "").strip()
+                try:
+                    balls = int(row.get("balls"))
+                    runs = int(row.get("runs"))
+                except (TypeError, ValueError):
+                    continue
+                if not dismissal and balls == 0 and runs == 0:
+                    next_batter = registered[batting_key][key]
+                    break
+
     def explicit_next(keys, allowed_team):
         for container in (innings, scorecard, live_payload or {}, miniscore):
             if not isinstance(container, dict):
