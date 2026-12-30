@@ -78,6 +78,45 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(KNOWN_PROFILE_LINKS["hugoburdon"], ("54210", "hugo-burdon"))
         self.assertEqual(KNOWN_PROFILE_LINKS["aidanoconnor"], ("54836", "aidan-oconnor"))
 
+    def test_verified_womens_squad_profiles_are_seeded_without_google_search(self):
+        expected = {
+            "laurawolvaardt": ("11374", "wolvaardt-c"),
+            "annekebosch": ("11918", "anneke-bosch"),
+            "tazminbrits": ("13684", "tazmin-brits-c"),
+            "nadinedeklerk": ("12752", "nadine-de-klerk"),
+            "anneriedercksen": ("39247", "annerie-dercksen"),
+            "sinalojafta": ("11827", "sinalo-jafta"),
+            "marizannekapp": ("9182", "marizanne-kapp"),
+            "ayabongakhaka": ("11346", "ayabonga-khaka"),
+            "yasmeenkhan": ("14537", "yasmeen-khan"),
+            "elizmarimarx": ("52467", "eliz-mari-marx"),
+            "nonkululekomlaba": ("15470", "mlaba"),
+            "seshnienaidu": ("36718", "seshnie-naidu"),
+            "kaylareyneke": ("36727", "kayla-reyneke-c"),
+            "tumisekhukhune": ("14033", "sekhukhune"),
+            "chloetryon": ("9192", "chloe-tryon"),
+            "fayetunnicliffe": ("14032", "faye-tunnicliffe"),
+            "smritimandhana": ("10012", "smriti-mandhana-c"),
+            "shafaliverma": ("14825", "shafali-verma"),
+            "jemimahrodrigues": ("13517", "jemimah-rodrigues"),
+            "harmanpreetkaur": ("9082", "HarmanpreetKaur"),
+            "nikiprasad": ("40773", "niki-prasad-c"),
+            "richaghosh": ("16208", "richa-ghosh"),
+            "anushkasharma": ("22286", "anushka-sharma"),
+            "deeptisharma": ("11098", "deepti-sharma"),
+            "premarawat": ("53030", "prema-rawat"),
+            "amanjotkaur": ("22226", "amanjot-kaur"),
+            "krantigaud": ("1448841", "kranti-gaud"),
+            "renukasinghthakur": ("14491", "renuka-singh"),
+            "arundhatireddy": ("13661", "arundhati-reddy"),
+            "sayalisatghare": ("40826", "sayali-satghare"),
+            "gkamalini": ("1448805", "g-kamalini"),
+            "sreecharani": ("41078", "shree-charani"),
+        }
+        for player, profile in expected.items():
+            with self.subTest(player=player):
+                self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS[player], profile)
+
     def test_profile_history_falls_back_to_www_when_mobile_is_blocked(self):
         batting = """
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
