@@ -14,6 +14,7 @@ ROW = {
     "score": "150/5 (20.0) vs 151/4 (19.0)", "result": "Melbourne Renegades won by 6 wickets",
     "venue": ARCHIVE, "format": "T20", "gender": "male",
     "source": "https://cricsheet.org/downloads/all_json.zip",
+    "validation_status": "verified",
 }
 
 
