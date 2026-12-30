@@ -251,6 +251,38 @@ def _importable_records(records, identity: dict, target_date: str) -> list[dict]
     return accepted
 
 
+
+def _provider_identity_from_verified_rows(rows, expected_venue_name):
+    """Discover a real ESPN ground ID only from verified, exact-name scorecards."""
+    expected = canonical_ground(expected_venue_name)
+    identities = {}
+    for row in rows or []:
+        if not isinstance(row, dict) or row.get("validation_status") != "verified":
+            continue
+        if canonical_ground(row.get("venue_name") or row.get("venue")) != expected:
+            continue
+        venue_id = str(row.get("venue_id") or "").strip()
+        venue_slug = str(row.get("venue_slug") or "").strip()
+        source_url = canonical_scorecard_url(row.get("source_url") or "")
+        if (not re.fullmatch(r"[1-9][0-9]*", venue_id)
+                or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug)
+                or not source_url):
+            continue
+        identities.setdefault((venue_id, venue_slug), set()).add(source_url)
+    # Conflicting IDs/slugs are not resolved by guessing or majority vote.
+    if len(identities) != 1:
+        return None
+    (venue_id, venue_slug), sources = next(iter(identities.items()))
+    return {
+        "provider": "espncricinfo",
+        "venue_id": venue_id,
+        "venue_slug": venue_slug,
+        "canonical_venue_name": expected,
+        "identity_source": "verified_scorecard_structured_metadata",
+        "source_urls": sorted(sources),
+    }
+
+
 def _record_key(row: dict) -> tuple[str, str] | None:
     match_id = str(row.get("match_id") or "").strip()
     source_url = str(row.get("source_url") or "").strip()
@@ -422,7 +454,8 @@ def _scorecard_panel_row(record: dict) -> dict | None:
         "venue": str(record.get("venue_name") or ""),
         "format": str(record.get("match_format") or "").upper(),
         "gender": "male", "source": source_url, "source_url": source_url,
-        "match_id": match_id,
+        "match_id": match_id, "validation_status": "verified",
+        "scorecard_verified": True,
     }
 
 
@@ -694,6 +727,14 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     qualifying_records = collected.get("qualifying_records") or collected.get("records") or []
     matched_venue_keys = {_record_key(row) for row in qualifying_records if _record_key(row)}
     missing_venue_rows = len(accepted_keys - matched_venue_keys) + len(accepted_missing_id)
+
+    discovered_provider_identity = _provider_identity_from_verified_rows(
+        accepted, identity.get("venue_name", "")
+    )
+    if discovered_provider_identity:
+        research["google_venue_provider_identity"] = discovered_provider_identity
+    else:
+        research["google_venue_provider_identity_status"] = "not_discovered_or_conflicting"
 
     research["google_scorecard_records"] = all_raw
     research["google_scorecard_records_missing_identifiers"] = all_missing
