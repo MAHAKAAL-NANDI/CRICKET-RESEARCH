@@ -91,6 +91,8 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
                 for i in range(12)
             )
             columns.append(f'<div class="w-1/2">{cards}</div>')
+        # Cricbuzz serves duplicate responsive (desktop/mobile) copies.
+        columns.extend(list(columns))
         html = (
             "<html><head><title>Perth Scorchers vs Sydney Thunder, 17th Match, "
             "Big Bash League 2099 - Squads</title></head><body>"
