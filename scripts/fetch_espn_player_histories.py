@@ -154,10 +154,13 @@ def rows_from_html(html):
     parser = MatchTableParser()
     parser.feed(html)
     expected = ["match", "bat", "bowl", "date", "ground", "format"]
+    # Cricinfo has deployed both legacy "Bowl" and current "Wkt" headings.
+    # The position of the field remains the third column; accept either label.
+    expected_wkt = ["match", "bat", "wkt", "date", "ground", "format"]
     for table in parser.tables:
         for index, row in enumerate(table):
             header = [norm(cell.get("value")) for cell in row]
-            if header[:6] != expected:
+            if header[:6] not in (expected, expected_wkt):
                 continue
             result = []
             for cells in table[index + 1:]:
