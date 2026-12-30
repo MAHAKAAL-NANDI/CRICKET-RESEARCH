@@ -85,6 +85,7 @@ class PrepareXiReportDispatchTests(unittest.TestCase):
     def test_report_builder_reuses_legacy_squad_preview_receipt(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn('legacy_preview_receipt = data.get("squad_preview_delivery") or {}', workflow)
+        self.assertIn("should_send and not edit_existing and not existing_page", workflow)
         self.assertIn('previous_receipt = legacy_preview_receipt', workflow)
         self.assertNotIn("Final delivery remains XI-gated", workflow)
 
