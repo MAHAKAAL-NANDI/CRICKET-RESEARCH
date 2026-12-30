@@ -19,16 +19,25 @@ FIXTURE_PATHS = {
 
 def select_research_slots(now=None, requested_slot=None, fixture_paths=None):
     """Return a manual slot, or all configured fixtures not yet started."""
+    paths = fixture_paths or FIXTURE_PATHS
     if requested_slot:
         slot = str(requested_slot).strip()
         if slot not in FIXTURE_PATHS:
             raise ValueError("slot must be 1 or 2")
+        path = paths.get(slot)
+        if path is None or not Path(path).is_file():
+            return []
+        try:
+            fixture = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            return []
+        if not isinstance(fixture, dict) or not isinstance(fixture.get("target_match"), dict):
+            return []
         return [slot]
 
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
-    paths = fixture_paths or FIXTURE_PATHS
     selected = []
     for slot in ("1", "2"):
         path = paths.get(slot)
