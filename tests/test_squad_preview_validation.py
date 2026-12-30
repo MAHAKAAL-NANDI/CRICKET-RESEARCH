@@ -392,14 +392,30 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
-    def test_accepts_audited_shorter_same_ground_history_when_fewer_exist(self):
+    def test_rejects_audited_shorter_same_ground_history_when_fewer_than_five_exist(self):
         data = self.sample()
         same = data["same_ground_last_5"]
         same["coverage_complete"] = True
         same["coverage_source_url"] = "https://www.espncricinfo.com/records/ground/team-match-results/example"
         same["coverage_by_team"] = {"Team A": 5, "Team B": 3}
         same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
-        self.validate(data)
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_missing_same_ground_panel_for_either_team(self):
+        data = self.sample()
+        same = data["same_ground_last_5"]
+        same["coverage_by_team"]["Team B"] = 0
+        same["by_team"]["Team B"] = []
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
+    def test_rejects_four_same_ground_records_even_when_audit_claims_five(self):
+        data = self.sample()
+        same = data["same_ground_last_5"]
+        same["by_team"]["Team B"] = same["by_team"]["Team B"][:4]
+        with self.assertRaises(SystemExit):
+            self.validate(data)
 
     def test_rejects_shorter_same_ground_history_without_exhaustive_source_audit(self):
         data = self.sample()
