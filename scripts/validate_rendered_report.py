@@ -27,9 +27,21 @@ try:
                 f"got {im.format} {im.size}."
             )
         im.verify()
+    # verify() checks chunk integrity but does not fully decode pixels. Reopen,
+    # decode the entire raster, and reject blank/near-uniform output before it
+    # can be attached to a Telegram alert.
+    with Image.open(p) as decoded:
+        decoded.load()
+        if decoded.mode not in {"RGB", "RGBA"}:
+            raise SystemExit(f"Telegram blocked: report PNG has unexpected color mode {decoded.mode}.")
+        # Reject a truly uniform raster, not a single uniform channel (valid
+        # templates may legitimately use a fixed channel value).
+        colors = decoded.convert("RGB").getcolors(maxcolors=2)
+        if colors is not None and len(colors) <= 1:
+            raise SystemExit("Telegram blocked: report PNG is blank or uniformly colored.")
 except (OSError, ValueError) as exc:
     raise SystemExit(f"Telegram blocked: report PNG integrity check failed: {exc}")
 print(
-    f"Report image passed PNG integrity and content-trim bounds "
+    f"Report image passed PNG integrity, full raster decode, color-content and content-trim bounds "
     f"(width={EXPECTED_WIDTH}px; height={MIN_CONTENT_HEIGHT}-{MAX_CONTENT_HEIGHT}px)."
 )

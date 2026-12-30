@@ -33,7 +33,8 @@ class AlertSafetyWorkflowTests(unittest.TestCase):
         self.assertIn('message_not_modified=" + ("true" if message_not_modified else "false")', send)
         record = workflow[workflow.index("name: Record confirmed Telegram report delivery"):
                           workflow.index("name: Persist refreshed research data")]
-        self.assertIn("steps.telegram.outputs.message_not_modified != 'true'", record)
+        self.assertNotIn("steps.telegram.outputs.message_not_modified != 'true'", record)
+        self.assertIn("steps.report_gate.outputs.ready == 'true'", record)
 
     def test_confirmed_receipt_autostashes_and_restages_before_final_persistence(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")

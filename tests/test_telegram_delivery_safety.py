@@ -70,6 +70,30 @@ class TelegramDeliverySafetyTests(unittest.TestCase):
         self.assertIn("steps.pending_send.outputs.ready == 'true'", send_block)
         self.assertIn("steps.delivery.outputs.edit == 'true'", send_block)
 
+    def test_workflow_records_confirmed_noop_edits_and_prevents_stage_regression(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        receipt = workflow[workflow.index("name: Record confirmed Telegram report delivery"):]
+        self.assertNotIn("steps.telegram.outputs.message_not_modified != 'true'", receipt.split("env:", 1)[0])
+        self.assertIn('stage_regression_blocked = existing_page and existing.get("report_stage") == "final_xi" and expected_stage == "squad_preview"', workflow)
+        self.assertIn("and not stage_regression_blocked", workflow)
+
+    def test_workflow_revision_hash_includes_renderer_dependencies(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        self.assertIn('"renderer_dependencies_sha256"', workflow)
+        for dependency in (
+            "scripts/report_player_selection.py",
+            "scripts/report_spec.py",
+            "scripts/fixture_time.py",
+            "scripts/research_record_utils.py",
+            "scripts/cricket_metrics.py",
+            "scripts/venue_names.py",
+        ):
+            self.assertIn(dependency, workflow)
+
+    def test_report_builder_does_not_cancel_active_run(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        self.assertIn("cancel-in-progress: false", workflow)
+
     def test_workflow_blocks_unresolved_pending_receipt(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         self.assertIn("unresolved_send_for_fixture(existing, key)", workflow)

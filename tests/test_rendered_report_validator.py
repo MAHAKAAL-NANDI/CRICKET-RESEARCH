@@ -4,7 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR = ROOT / "scripts" / "validate_rendered_report.py"
@@ -15,7 +15,12 @@ class RenderedReportValidatorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "output"
             output.mkdir()
-            Image.new("RGB", (width, height), "white").save(output / "cricket_match_analysis.png")
+            image = Image.new("RGB", (width, height), "white")
+            # Exercise dimension checks with a non-uniform raster.
+            ImageDraw.Draw(image).rectangle((100, 100, 900, 700), fill="black")
+            # Guarantee pixel-level contrast even if drawing behavior changes.
+            image.putpixel((width - 2, height - 2), (17, 83, 149))
+            image.save(output / "cricket_match_analysis.png")
             return subprocess.run(
                 [sys.executable, str(VALIDATOR)],
                 cwd=tmp,

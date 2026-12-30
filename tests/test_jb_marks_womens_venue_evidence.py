@@ -62,7 +62,7 @@ class JBMarksWomensVenueEvidenceTests(unittest.TestCase):
             workflow.index("Apply cross-verified JB Marks women's T20 venue history"),
             workflow.index("Run independent section collectors"),
         )
-        self.assertIn("cancel-in-progress: true", workflow)
+        self.assertIn("cancel-in-progress: false", workflow)
 
     def test_does_not_apply_fixture_specific_evidence_to_another_match(self):
         data = self.fixture_data()
