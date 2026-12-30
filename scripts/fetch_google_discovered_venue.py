@@ -15,9 +15,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from scripts.serper_search import SerperSearchError, search_google_html
 
-ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ALLOWED_HOSTS = {"primecaptain.com", "www.primecaptain.com", "cricinfo.com", "www.cricinfo.com"}
 
