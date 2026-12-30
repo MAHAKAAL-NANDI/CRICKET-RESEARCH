@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/monitor-schedule.yml"
+      - ".github/workflows/cricbuzz-dismissal-monitor.yml"
+      - "scripts/fetch_cricbuzz_player_histories.py"
+      - "scripts/fetch_espn_player_histories.py"
+      - "scripts/update_player_history_ledger.py"
 
 permissions:
   contents: write
