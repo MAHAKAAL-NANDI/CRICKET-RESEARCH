@@ -223,7 +223,7 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
             raise SystemExit(f"Squad preview blocked: {team} needs {expected_count} unique pre-match same-ground scorecards.")
         if any(canonical_ground(row["venue"]) != venue_name
                or str(row["format"]).upper() not in format_aliases
-               or str(row.get("gender") or "").casefold() != "male"
+               or not venue_gender_matches(row, target_gender)
                or norm(str(row.get("team") or "")) != norm(team)
                or any(tag in str(row.get("result") or "").casefold()
                       for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned"))
