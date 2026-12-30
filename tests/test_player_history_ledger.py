@@ -10,9 +10,13 @@ from scripts.update_player_history_ledger import refresh_player_history_ledger, 
 def make_records(count):
     return [
         {
-            "date": f"2026-12-{index:02d}", "opponent": f"Opponent {index}",
-            "format": "T20", "gender": "male", "match_id": f"match-{index}",
+            "date": f"2026-12-{index:02d}", "match_date": f"2026-12-{index:02d}",
+            "opponent": f"Opponent {index}", "format": "T20", "gender": "male",
+            "match_id": f"match-{index}",
             "source": f"https://scorecards.example/match-{index}",
+            "source_url": f"https://scorecards.example/match-{index}",
+            "source_name": "Example scorecard source",
+            "fetched_at": "2026-12-29T00:00:00Z",
             "batting": {"runs": index}, "bowling": {"status": "did_not_bowl"},
         }
         for index in range(1, count + 1)
@@ -45,6 +49,8 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         official_urls = [f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={i}" for i in range(1, 4)]
         for row, url in zip(records, official_urls):
             row["source"] = url
+            row["source_url"] = url
+            row["source_name"] = "Cricket Australia official scorecard"
             row["sources"] = [url]
         evidence = [
             {
