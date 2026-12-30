@@ -469,6 +469,17 @@ jobs:
               if valid_receipt(legacy_preview_receipt):
                   existing = legacy_preview_receipt
           existing_page = valid_receipt(existing)
+          receipt_claims_existing_page = any(
+              receipt.get("target_match_key") == key
+              and receipt.get("status") == "telegram_confirmed"
+              for receipt in (image_receipt, data.get("squad_preview_delivery") or {})
+              if isinstance(receipt, dict)
+          )
+          if receipt_claims_existing_page and not existing_page:
+              raise SystemExit(
+                  "A fixture-bound Telegram-confirmed receipt exists but is malformed. "
+                  "Automatic resend is blocked to prevent a duplicate alert; reconcile the existing Telegram post first."
+              )
           message_id = existing.get("telegram_message_id") if existing_page else None
           # Never downgrade a confirmed final-XI Telegram receipt to squad preview.
           stage_regression_blocked = existing_page and existing.get("report_stage") == "final_xi" and expected_stage == "squad_preview"
