@@ -14,6 +14,18 @@ class AlertSafetyWorkflowTests(unittest.TestCase):
         self.assertIn('"first_sent_at": first_sent', workflow)
         self.assertIn('existing.get("first_sent_at") or existing.get("sent_at")', workflow)
 
+    def test_pending_send_autostashes_and_restores_active_slot_before_telegram(self):
+        workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
+        pending = workflow.split("- name: Persist Telegram send intent before first-time send", 1)[1].split(
+            "- name: Send exact-format report image to Telegram", 1
+        )[0]
+        self.assertIn("git -c rebase.autoStash=true rebase", pending)
+        push = pending.index('git push origin "HEAD:refs/heads/$PERSIST_BRANCH"')
+        restore = pending.index("python3 scripts/match_slot.py stage")
+        ready = pending.index('echo "ready=true"')
+        self.assertLess(push, restore)
+        self.assertLess(restore, ready)
+
     def test_report_stage_summary_receives_preview_readiness(self):
         workflow = (ROOT / ".github/workflows/build-report.yml").read_text(encoding="utf-8")
         stage = workflow.split("- name: Publish explicit report stage", 1)[1].split(
