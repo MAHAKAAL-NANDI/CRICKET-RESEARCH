@@ -51,7 +51,7 @@ permissions:
 
 concurrency:
   group: nandi-cricket-report-builder-${{ inputs.slot || '1' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   MATCH_SLOT: ${{ inputs.slot || '1' }}
@@ -415,9 +415,19 @@ jobs:
               "dismissed_players": (data.get("live_state") or {}).get("dismissed_players"),
               # Include the renderer implementation so a corrected layout/section
               # fix triggers an in-place Telegram edit even when source data is unchanged.
-              "renderer_sha256": hashlib.sha256(
-                  open("scripts/render_template_image.py", "rb").read()
-              ).hexdigest(),
+              # Hash all report-visible rendering logic, not just the entrypoint.
+              "renderer_dependencies_sha256": {
+                  path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                  for path in (
+                      "scripts/render_template_image.py",
+                      "scripts/report_player_selection.py",
+                      "scripts/report_spec.py",
+                      "scripts/fixture_time.py",
+                      "scripts/research_record_utils.py",
+                      "scripts/cricket_metrics.py",
+                      "scripts/venue_names.py",
+                  )
+              },
           }
           revision_sha256 = hashlib.sha256(
               json.dumps(revision_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -452,7 +462,9 @@ jobs:
               )
           existing_page = valid_receipt(existing)
           message_id = existing.get("telegram_message_id") if existing_page else None
-          verified_receipt = existing_page and existing.get("report_stage") == expected_stage
+          # Never downgrade a confirmed final-XI Telegram receipt to squad preview.
+          stage_regression_blocked = existing_page and existing.get("report_stage") == "final_xi" and expected_stage == "squad_preview"
+          verified_receipt = existing_page and (existing.get("report_stage") == expected_stage or stage_regression_blocked)
           live_refresh = os.environ.get("LIVE_REFRESH", "").casefold() == "true"
           from scripts.poll_official_xi import parse_kickoff_ist
           try:
@@ -490,7 +502,9 @@ jobs:
               existing_page and expected_stage == "final_xi" and receipt_before_kickoff
               and existing.get("report_stage") == "squad_preview"
           )
-          should_send = edit_existing or not verified_receipt
+          should_send = (edit_existing or not verified_receipt) and not stage_regression_blocked
+          if stage_regression_blocked:
+              print("Existing final-XI receipt is preserved; refusing stage downgrade to squad_preview.")
           # After kickoff, allow a first-time alert only for a complete, exact-fixture
           # verified-XI report. A complete squad preview is sent before the XI watcher window.
           final_xi_post_kickoff_send = (
@@ -734,7 +748,7 @@ jobs:
           PY
       # Save the Telegram message ID before any later research-data persistence can fail.
       - name: Record confirmed Telegram report delivery
-        if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && steps.telegram.outputs.message_not_modified != 'true' && (steps.report_gate.outputs.ready == 'true')
+        if: steps.delivery.outputs.send == 'true' && steps.telegram.outputs.message_id != '' && (steps.report_gate.outputs.ready == 'true')
         env:
           MESSAGE_ID: ${{ steps.telegram.outputs.message_id }}
           FINAL_READY: ${{ steps.readiness.outputs.ready }}
