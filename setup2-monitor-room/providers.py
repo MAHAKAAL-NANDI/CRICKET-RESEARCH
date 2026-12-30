@@ -55,13 +55,13 @@ def official_source(url):
 def official_terminal_status(text, teams):
     """Recognize explicit terminal states or official team win-margin result text."""
     terminal = re.search(
-        r"\\bmatch\\s+(?:is\\s+)?(?:completed|complete|ended|tied|abandoned|cancelled|canceled)\\b|\\bno\\s+result\\b|\\bdrawn\\b",
+        r"\bmatch\s+(?:is\s+)?(?:completed|complete|ended|tied|abandoned|cancelled|canceled)\b|\bno\s+result\b|\bdrawn\b",
         text, re.I,
     )
     if terminal:
         return terminal
     for team in teams:
-        terminal = re.search(r"\\b" + re.escape(team) + r"\\s+won\\s+by\\s+\\d+", text, re.I)
+        terminal = re.search(r"\b" + re.escape(team) + r"\s+won\s+by\s+\\d+", text, re.I)
         if terminal:
             return terminal
     return None
