@@ -238,7 +238,7 @@ def main():
     # Keep a durable health timestamp even when there are no wickets, without
     # creating a repository commit on every five-minute poll.
     if changed or heartbeat_due(previous_provider_check, checked_at):
-        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as output:
