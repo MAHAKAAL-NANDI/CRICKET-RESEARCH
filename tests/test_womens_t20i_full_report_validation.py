@@ -51,6 +51,20 @@ class WomensT20IHistoryFormatTests(unittest.TestCase):
                     "T20I", "male", "female", self.accepted, self.womens_aliases
                 ))
 
+    def test_ground_metrics_recognize_womens_abbreviated_winners(self):
+        records = []
+        for index in range(10):
+            if index % 2 == 0:
+                teams, score, result = "SA Women vs IND Women", "179/6 vs 150/9", "SA Women won by 29 runs"
+            else:
+                teams, score, result = "PAK Women vs SA Women", "150/8 vs 151/5", "SA Women won by 5 wickets"
+            records.append({"teams": teams, "score": score, "result": result})
+        metrics, error = FULL.derive_ground_stats(records)
+        self.assertIsNone(error)
+        self.assertIsNotNone(metrics)
+        self.assertEqual(metrics["highest_successful_chase"], 151)
+        self.assertEqual(metrics["lowest_successful_defence"], 179)
+
     def test_full_validator_normalizes_common_womens_scorecard_abbreviations(self):
         self.assertEqual(FULL.norm_team("SA Women"), "south africa")
         self.assertEqual(FULL.norm_team("SL Women"), "sri lanka")
