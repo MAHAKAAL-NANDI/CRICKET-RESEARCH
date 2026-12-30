@@ -80,9 +80,9 @@
   "squad_snapshot": {
     "status": "verified",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-    "source_title": "Proteas Women squads for India’s multi-format visit confirmed",
-    "retrieved_at": "2026-12-30T00:00:00Z",
+    "source_url": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+    "source_title": "PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED",
+    "retrieved_at": "2026-12-30T13:30:00+05:30",
     "provider_match_ids": {
       "cricbuzz": "169787"
     },
@@ -126,14 +126,16 @@
       ]
     },
     "source_urls": {
-      "South Africa Women": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "South Africa Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
       "India Women": "https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced"
     },
-    "verification_method": "Official Cricket South Africa T20I squad and official BCCI T20I squad for the December 2026 India tour; player lists cross-checked against the T20I-specific squads."
+    "verification_method": "Separate official CSA T20I squad announcement and BCCI T20I squad announcement; excerpt records both T20I rosters and the exact 30 December 2026 third-T20I fixture at Potchefstroom.",
+    "source_excerpt": "Cricket South Africa — PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED\nSouth African Women’s National Selection Panel announced the T20 International squad for the series against India from 09–30 December.\nThird T20I: Wednesday 30 December 2026 at NWC Oval, Potchefstroom.\nProteas Women’s T20I Squad: Laura Wolvaardt, Anneke Bosch, Tazmin Brits, Nadine de Klerk, Annerie Dercksen, Sinalo Jafta, Marizanne Kapp, Ayabonga Khaka, Yasmeen Khan, Eliz-Mari Marx, Nonkululeko Mlaba, Seshnie Naidu, Kayla Reyneke, Tumi Sekhukhune, Chloé Tryon, Faye Tunnicliffe.\nBCCI — India’s Women’s squad for all-format tour of South Africa announced. MEDIA ADVISORY, November 9, 2026.\nIndia’s T20I Squad: Smriti Mandhana, Shafali Verma, Jemimah Rodrigues, Harmanpreet Kaur, Niki Prasad, Richa Ghosh, G. Kamalini, Anushka Sharma, Deepti Sharma, Sree Charani, Prema Rawat, Amanjot Kaur, Kranti Gaud, Nandni Sharma, Renuka Singh Thakur, Arundhati Reddy, Sayali Satghare.\nIndia Women’s Tour of South Africa: 3rd T20I, Wednesday 30-Dec-26, Potchefstroom.",
+    "source_sha256": "c4bed7de77025f831da24524a8ef309ecbb1fbcfffce2d40a1b94ffcfe05f867"
   },
-  "squad_source": "https://m.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026",
+  "squad_source": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
   "squad_sources": {
-    "South Africa Women": "https://m.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026",
-    "India Women": "https://m.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026"
+    "South Africa Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+    "India Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/"
   }
 }
