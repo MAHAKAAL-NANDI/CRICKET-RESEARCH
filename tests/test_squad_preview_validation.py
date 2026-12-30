@@ -282,6 +282,12 @@ class SquadPreviewValidationTests(unittest.TestCase):
         data["teams"][0]["players"][0]["history_verified_records"] = 2
         with self.assertRaises(SystemExit):
             self.validate(data)
+    def test_rejects_blank_opponent_in_player_history_before_official_xi(self):
+        data = self.sample()
+        data["teams"][0]["players"][0]["recent_matches"][0]["opponent"] = ""
+        with self.assertRaises(SystemExit):
+            self.validate(data)
+
     def test_rejects_incomplete_history_figures_before_official_xi(self):
         data = self.sample()
         data["teams"][0]["players"][0]["recent_matches"][0]["batting"] = {}
