@@ -93,6 +93,34 @@ class GoogleITBridgeTests(unittest.TestCase):
         )
         self.assertEqual(bridge._importable_records([wrong_ground], identity, "2026-12-27"), [])
 
+    def test_verified_scorecard_metadata_discovers_real_provider_venue_identity(self):
+        rows = [
+            raw_record(venue_id="2401", venue_slug="sydney-showground-stadium-sydney"),
+            raw_record(match_id="98766", venue_id="2401",
+                       venue_slug="sydney-showground-stadium-sydney",
+                       source_url=URL.replace("98765", "98766"),
+                       source=URL.replace("98765", "98766")),
+        ]
+        identity = bridge._provider_identity_from_verified_rows(
+            rows, "ENGIE Stadium, Sydney, Australia"
+        )
+        self.assertEqual(identity["provider"], "espncricinfo")
+        self.assertEqual(identity["venue_id"], "2401")
+        self.assertEqual(identity["venue_slug"], "sydney-showground-stadium-sydney")
+        self.assertEqual(identity["identity_source"], "verified_scorecard_structured_metadata")
+
+    def test_conflicting_provider_venue_ids_are_not_guessed(self):
+        rows = [
+            raw_record(venue_id="2401", venue_slug="sydney-showground-stadium-sydney"),
+            raw_record(match_id="98766", venue_id="9999",
+                       venue_slug="another-sydney-ground",
+                       source_url=URL.replace("98765", "98766"),
+                       source=URL.replace("98765", "98766")),
+        ]
+        self.assertIsNone(bridge._provider_identity_from_verified_rows(
+            rows, "ENGIE Stadium, Sydney, Australia"
+        ))
+
     def test_fixture_mismatch_stops_before_google_discovery(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
