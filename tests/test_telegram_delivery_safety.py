@@ -7,12 +7,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from telegram_delivery_safety import (
     has_valid_message_id,
+    is_unchanged_edit_response,
     make_pending_receipt,
     unresolved_send_for_fixture,
 )
 
 
 class TelegramDeliverySafetyTests(unittest.TestCase):
+    def test_unchanged_telegram_edit_is_successful_noop(self):
+        body = '{"ok":false,"error_code":400,"description":"Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message"}'
+        self.assertTrue(is_unchanged_edit_response(400, body, True))
+        self.assertFalse(is_unchanged_edit_response(400, body, False))
+        self.assertFalse(is_unchanged_edit_response(401, body, True))
+        self.assertFalse(is_unchanged_edit_response(400, '{"description":"other error"}', True))
+
     def test_pending_receipt_blocks_automatic_retry_for_same_fixture(self):
         receipt = {"target_match_key": "A|B|2026-12-26", "status": "send_pending"}
         self.assertTrue(unresolved_send_for_fixture(receipt, "A|B|2026-12-26"))
