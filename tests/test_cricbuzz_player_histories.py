@@ -10,6 +10,17 @@ from fetch_espn_player_histories import rows_from_html, to_record
 
 
 class CricbuzzPlayerHistoryTests(unittest.TestCase):
+    def test_history_recovery_counts_only_verified_pre_fixture_t20_family_rows(self):
+        rows = []
+        for i in range(10):
+            rows.append({
+                "date": f"2026-11-{i + 1:02d}", "opponent": f"OP{i}",
+                "format": "T20I" if i < 7 else "ODI", "gender": "female",
+                "source": "https://example.com/card", "match_id": f"match-{i}",
+                "batting": {"runs": 1}, "bowling": {"wickets": 0},
+            })
+        self.assertEqual(cricbuzz.verified_t20_history_count(rows, "2026-12-30", "female"), 7)
+
     def test_verified_profiles_include_unresolved_fixture_players(self):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["mattgilkes"], ("14495", "matthew-gilkes"))
