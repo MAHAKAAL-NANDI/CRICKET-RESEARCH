@@ -72,11 +72,15 @@ def extract_live_display(scorecard, research, source, live_payload=None):
     miniscore = (live_payload or {}).get("miniscore") or {}
     if not isinstance(miniscore, dict):
         miniscore = {}
+    dismissed_names = {
+        _norm(name) for name in ((research.get("live_state") or {}).get("dismissed_players") or [])
+        if _norm(name)
+    }
     active = []
     for key in ("batsmanStriker", "batsmanNonStriker"):
         name = _name(miniscore.get(key))
         normalized = _norm(name)
-        if normalized and normalized in registered[batting_key]:
+        if normalized and normalized not in dismissed_names and normalized in registered[batting_key]:
             canonical = registered[batting_key][normalized]
             if canonical not in active:
                 active.append(canonical)
