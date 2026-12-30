@@ -284,8 +284,8 @@
             "provider_failures": {
               "OpenCricket": "Laura Wolvaardt: HTTP 429"
             },
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "L Wolvaardt",
@@ -575,8 +575,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Bosch",
@@ -845,8 +845,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "T Brits",
@@ -1153,8 +1153,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "N de Klerk",
@@ -1441,8 +1441,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Dercksen",
@@ -1697,8 +1697,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "S Jafta",
@@ -2002,8 +2002,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "M Kapp",
@@ -2286,8 +2286,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "A Khaka",
@@ -2552,8 +2552,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Yasmeen Khan",
@@ -2822,8 +2822,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "E Marx",
@@ -3096,8 +3096,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "N Mlaba",
@@ -3383,8 +3383,8 @@
             "provider_failures": {
               "ESPNcricinfo": "HTTP Error 403: Forbidden"
             },
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -3660,8 +3660,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "K Reyneke",
@@ -3946,8 +3946,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "TS Sekhukhune",
@@ -4224,8 +4224,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "CL Tryon",
@@ -4487,8 +4487,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "F Tunnicliffe",
@@ -4503,7 +4503,7 @@
         }
       ],
       "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T09:47:12.698710+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
@@ -4774,8 +4774,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "S Mandhana",
@@ -5082,8 +5082,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Shafali Verma",
@@ -5352,8 +5352,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "JI Rodrigues",
@@ -5616,8 +5616,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "H Kaur",
@@ -5870,8 +5870,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "NS Prasad",
@@ -6141,8 +6141,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -6402,8 +6402,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "G Kamalini",
@@ -6681,8 +6681,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -6980,8 +6980,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -7259,8 +7259,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -7542,8 +7542,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "P Rawat",
@@ -7854,8 +7854,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8129,8 +8129,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8408,8 +8408,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8687,8 +8687,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -8986,8 +8986,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "history_checked_at": "2026-12-30T09:07:34.420039+00:00",
@@ -9267,8 +9267,8 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 62,
-            "last_checked_at": "2026-12-30T09:23:52.968915+00:00",
+            "attempt_count": 64,
+            "last_checked_at": "2026-12-30T09:47:15.790085+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "SG Satghare",
@@ -9283,7 +9283,7 @@
         }
       ],
       "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
+      "squad_snapshot_loaded_at": "2026-12-30T09:47:12.698710+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
@@ -9310,7 +9310,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
+    "snapshot_loaded_at": "2026-12-30T09:47:12.698710+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
     "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
@@ -9946,7 +9946,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T09:23:49.751960+00:00",
+    "snapshot_loaded_at": "2026-12-30T09:47:12.698710+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
     "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
@@ -10015,7 +10015,7 @@
       "IDENTITY_UNVERIFIED": 0
     },
     "complete": true,
-    "checked_at": "2026-12-30T09:23:52.968915+00:00"
+    "checked_at": "2026-12-30T09:47:15.790085+00:00"
   },
   "cricsheet_history_xi_verified": false,
   "cricsheet_history_full_squad": true,
@@ -10207,18 +10207,17 @@
   "espncricinfo_direct_success_count": 0,
   "espncricinfo_direct_checked_at": "2026-12-30T08:54:23.665015+00:00",
   "espncricinfo_direct_version": 14,
-  "jb_marks_womens_venue_evidence_applied_at": "2026-12-30T09:23:52.361109+00:00",
+  "jb_marks_womens_venue_evidence_applied_at": "2026-12-30T09:47:15.086104+00:00",
   "jb_marks_womens_venue_evidence_source": "https://archive.nzc.nz/Grounds/1642_wtt.html",
   "image_delivery": {
     "target_match_key": "South Africa Women|India Women|2026-12-30",
     "report_stage": "squad_preview",
     "first_sent_at": "2026-12-30T09:24:08.296128+00:00",
-    "send_started_at": "2026-12-30T09:24:08.296128+00:00",
-    "sent_at": "2026-12-30T09:24:13.932262+00:00",
+    "sent_at": "2026-12-30T09:47:38.640406+00:00",
     "status": "telegram_confirmed",
     "telegram_message_id": 88,
     "payload_sha256": "738dc3a3a0f69ac10ce9d256451c1c684c89d76e7d2fb476b7c50f67032729cc",
-    "report_data_sha256": "d536e769189b4caef91daae1bdceebec49424ca6bcaacc9d2ab953546d1f9b2b",
-    "workflow_run_id": "52720412086"
+    "report_data_sha256": "e242662c0287a2ef0c9b945627bdbf52c1946e468f62274ec349ec7ab129c10b",
+    "workflow_run_id": "52723869425"
   }
 }
