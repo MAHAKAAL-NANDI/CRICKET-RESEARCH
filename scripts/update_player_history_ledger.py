@@ -5,6 +5,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DATA = Path("data/research.json")
+try:
+    from scripts.history_provenance import is_complete_history_provenance
+except ModuleNotFoundError:
+    from history_provenance import is_complete_history_provenance
 
 
 def fixture_key(data):
@@ -13,14 +17,12 @@ def fixture_key(data):
 
 
 def _record_is_verified(record):
-    if not isinstance(record, dict) or not str(record.get("match_id") or "").strip():
+    if not is_complete_history_provenance(record):
         return False
-    sources = list(record.get("sources") or []) + [record.get("source")]
-    if not any(isinstance(source, str) and source.startswith("https://") for source in sources):
+    if not str(record.get("opponent") or "").strip():
         return False
-    if not str(record.get("date") or "").strip() or not str(record.get("opponent") or "").strip():
-        return False
-    return isinstance(record.get("batting"), dict) and bool(record.get("batting")) and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
+    return (isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling")))
 
 
 def _player_failures(data, player):
