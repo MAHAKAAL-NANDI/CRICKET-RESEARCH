@@ -188,6 +188,14 @@ def heartbeat_due(previous_checked_at, now=None, interval_minutes=15):
         return True
 
 
+def persist_research_snapshot(research):
+    """Persist valid JSON with a real trailing newline."""
+    RESEARCH.write_text(
+        json.dumps(research, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main():
     token = os.getenv("SPORTMONKS_API_TOKEN", "").strip()
     if not token:
@@ -238,7 +246,7 @@ def main():
     # Keep a durable health timestamp even when there are no wickets, without
     # creating a repository commit on every five-minute poll.
     if changed or heartbeat_due(previous_provider_check, checked_at):
-        RESEARCH.write_text(json.dumps(research, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        persist_research_snapshot(research)
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as output:
