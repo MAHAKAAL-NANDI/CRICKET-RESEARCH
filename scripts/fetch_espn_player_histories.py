@@ -47,6 +47,9 @@ PROFILE_IDS = {
     "tomstraker": ("1356606", "tom-straker"),
     "matthewspoors": ("1062334", "matthew-spoors"),
     "mitchperry": ("1088619", "mitchell-perry"),
+    # Verified BBL|16 Melbourne Stars published-squad player identities.
+    "austinanlezark": ("1357425", "austin-anlezark"),
+    "liamblackford": ("1295849", "liam-blackford"),
 }
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
