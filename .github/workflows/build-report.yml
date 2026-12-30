@@ -786,13 +786,14 @@ jobs:
           # Retry concurrent updates with a normal rebase; never force-push.
           for attempt in 1 2 3; do
             git fetch origin "$PERSIST_BRANCH"
-            if ! git rebase "origin/$PERSIST_BRANCH"; then
+            if ! git -c rebase.autoStash=true rebase "origin/$PERSIST_BRANCH"; then
               git rebase --abort || true
               echo "::error::Could not safely rebase Telegram receipt onto latest main."
               exit 1
             fi
             if git push origin "HEAD:refs/heads/$PERSIST_BRANCH"; then
-              echo "Persisted Telegram delivery receipt to $PERSIST_BRANCH."
+              python3 scripts/match_slot.py stage
+              echo "Persisted Telegram delivery receipt and restored the active slot before final research persistence."
               exit 0
             fi
             echo "Main advanced during receipt push (attempt $attempt/3); retrying."
