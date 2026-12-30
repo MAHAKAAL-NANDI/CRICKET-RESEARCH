@@ -255,6 +255,8 @@ def _importable_records(records, identity: dict, target_date: str) -> list[dict]
 def _provider_identity_from_verified_rows(rows, expected_venue_name):
     """Discover a real ESPN ground ID only from verified, exact-name scorecards."""
     expected = canonical_ground(expected_venue_name)
+    if not expected:
+        return None
     identities = {}
     for row in rows or []:
         if not isinstance(row, dict) or row.get("validation_status") != "verified":
