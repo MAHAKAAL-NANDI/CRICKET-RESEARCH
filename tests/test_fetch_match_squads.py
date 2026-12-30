@@ -358,6 +358,21 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         passed_target = fetch.call_args.args[1]
         self.assertEqual(passed_target["squad_fallback_sources"], [fallback])
 
+    def test_configured_role_without_evidence_is_not_marked_verified(self):
+        fixture = json.loads(self.fixture_path.read_text(encoding="utf-8"))
+        fixture["player_roles"] = {
+            self.team_names[0]: {"Batter": [self.squads[self.team_names[0]][0]]},
+            self.team_names[1]: {},
+        }
+        self.fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
+        self.run_loader(preserve_published_squads=True)
+        data = self.read_research()
+        player = data["teams"][0]["players"][0]
+        self.assertEqual(player["role"], "Unverified")
+        self.assertFalse(player["role_verified"])
+        self.assertEqual(player["role_category"], "Batsman")
+        self.assertIsNone(player["role_source_url"])
+
     def test_active_fixture_per_team_sources_match_single_squad_page(self):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
