@@ -22,6 +22,8 @@ class DocumentedDeliveryPolicyTests(unittest.TestCase):
         text = README.read_text(encoding="utf-8")
         self.assertIn("does not remove anyone from the official XI or player-history tables", text)
         self.assertNotIn("A dismissed player is removed from the visible list (both Batting and Bowling rows)", text)
+        self.assertNotIn("The report generator then removes both rows for those players", text)
+        self.assertIn("player-history tables retain every official-XI member", text)
 
 
 if __name__ == "__main__":
