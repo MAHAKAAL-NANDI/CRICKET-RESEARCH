@@ -215,9 +215,15 @@ def build_same_ground_by_team(rows, team_names):
     return result
 
 def apply_filtered_rows(data, venue, fresh_records, coverage_audit=None):
+    target=data.get("target_match") or {}
+    target_date=str(target.get("date") or "")
+    gender=target_gender(target)
+    def pre_target(item):
+        date=str(item.get("date") or "")
+        return bool(date and (not target_date or date < target_date))
     merged=list(data.get("venue_last_10_matches") or [])+list(fresh_records or [])
-    gender=target_gender(data.get("target_match") or {})
-    filtered=[item for item in merged if is_exact_ground_t20(item,venue,gender)
+    filtered=[item for item in merged if pre_target(item)
+              and is_exact_ground_t20(item,venue,gender)
               and innings_within_t20_limit(item.get("score"))]
     # Deduplicate by match date and innings runs (order-independent), retaining first source row.
     unique={}
@@ -239,7 +245,7 @@ def apply_filtered_rows(data, venue, fresh_records, coverage_audit=None):
     prior_by_team=same.get("by_team") or {}
     for prior_rows in prior_by_team.values():
         candidates.extend(row for row in (prior_rows or [])
-                          if is_exact_ground_t20(row,venue,gender)
+                          if pre_target(row) and is_exact_ground_t20(row,venue,gender)
                           and innings_within_t20_limit(row.get("score")))
     candidate_unique={}
     for item in candidates:
@@ -268,7 +274,7 @@ def apply_filtered_rows(data, venue, fresh_records, coverage_audit=None):
     )
     if audit_valid:
         audited_rows=build_same_ground_by_team(
-            sorted(fresh_records or [],key=lambda item:str(item.get("date") or ""),reverse=True),
+            sorted([row for row in (fresh_records or []) if pre_target(row)],key=lambda item:str(item.get("date") or ""),reverse=True),
             team_names,
         )
         audited_counts={name:min(5,len(audited_rows.get(name) or [])) for name in team_names}
@@ -437,7 +443,7 @@ def main():
         # immediately previous same-ground match from the official BCCI scorecard.
         records.extend(known_official_ground_records(venue,target_date,target_gender_value))
         if len(records)<10:
-            raise RuntimeError("FenStats page yielded only "+str(len(records))+" completed pre-match T20 scorecards; ten are required.")
+            raise RuntimeError("FenStats plus official scorecard sources yielded only "+str(len(records))+" completed pre-match fixture-gender T20-family scorecards; ten are required.")
     except Exception as exc:
         request_error=exc
 
