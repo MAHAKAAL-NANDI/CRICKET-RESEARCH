@@ -35,6 +35,7 @@ class OfficialXIWatcherPolicyTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8")
         self.assertIn("Check whether the default fixture is still upcoming", workflow)
         self.assertIn("parse_fixture_kickoff(match).astimezone(timezone.utc)", workflow)
+        self.assertIn("FileNotFoundError", workflow)
         self.assertIn("steps.preview_gate.outputs.should_render == 'true'", workflow)
         self.assertIn("if-no-files-found: error", workflow)
 
