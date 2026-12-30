@@ -13,7 +13,7 @@
     "bcci_match_url": "https://www.bcci.tv/matches/fc6fa560-887e-4cfe-bef9-b887e141296f/More/video",
     "icc_match_url": "",
     "sources": [
-      "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
       "https://www.bcci.tv/matches/fc6fa560-887e-4cfe-bef9-b887e141296f/More/video",
       "https://www.cricbuzz.com/cricket-match-facts/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026",
       "https://womenscricket.co.za/fixtures/",
@@ -33,6 +33,54 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 2,
+                "balls": 6,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/batting",
+              "match_id": "cricbuzz-profile:11374:2026-12-29:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 0,
+                "balls": 2,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/batting",
+              "match_id": "cricbuzz-profile:11374:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-11-29",
               "opponent": "Hobart Hurricanes",
@@ -193,15 +241,39 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 7,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 77.7
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/batting",
+              "match_id": "cricbuzz-profile:11374:2026-09-19:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11374/laura-wolvaardt/all-matches/bowling"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 7,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "RETRY_REQUIRED",
-            "verified_records": 7,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
@@ -209,26 +281,26 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
               "OpenCricket": "Laura Wolvaardt: HTTP 429"
             },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "retry_failed_provider_or_use_another_source"
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "L Wolvaardt",
           "opencricket_history_recovery": {
             "status": "RETRY_REQUIRED",
             "last_error": "Laura Wolvaardt: HTTP 429",
-            "checked_at": "2026-12-30T08:28:37.273404+00:00"
+            "checked_at": "2026-12-30T08:37:04.256571+00:00"
           },
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Anneke Bosch",
@@ -237,6 +309,34 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-09-19",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 33,
+                "balls": 27,
+                "fours": 4,
+                "sixes": 0,
+                "strike_rate": 122.2
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 10,
+                "overs": "1",
+                "maidens": 0,
+                "economy": 10.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+              "match_id": "cricbuzz-profile:11918:2026-09-19:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-09-19",
               "opponent": "Zimbabwe",
@@ -266,6 +366,30 @@
             },
             {
               "date": "2026-09-17",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 33,
+                "balls": 24,
+                "fours": 7,
+                "sixes": 0,
+                "strike_rate": 137.5
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+              "match_id": "cricbuzz-profile:11918:2026-09-17:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-17",
               "opponent": "Zimbabwe",
               "competition": "South Africa Women tour of Zimbabwe",
               "venue": "Queens Sports Club, Bulawayo",
@@ -285,6 +409,34 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 65,
+                "balls": 31,
+                "fours": 12,
+                "sixes": 0,
+                "strike_rate": 209.6
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 5,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 2.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+              "match_id": "cricbuzz-profile:11918:2026-09-13:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/bowling"
               ]
             },
             {
@@ -312,6 +464,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-11",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 83,
+                "balls": 44,
+                "fours": 11,
+                "sixes": 3,
+                "strike_rate": 188.6
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+              "match_id": "cricbuzz-profile:11918:2026-09-11:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11918/anneke-bosch/all-matches/bowling"
               ]
             },
             {
@@ -382,82 +558,35 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
-            },
-            {
-              "date": "2026-07-07",
-              "opponent": "Somerset",
-              "competition": "Vitality Blast Women",
-              "venue": "The County Ground, Chelmsford",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1512933",
-              "batting": {
-                "runs": 18,
-                "balls": 11,
-                "fours": 2,
-                "sixes": 1,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-07-05",
-              "opponent": "Surrey",
-              "competition": "Vitality Blast Women",
-              "venue": "The County Ground, Chelmsford",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1512929",
-              "batting": {
-                "runs": 84,
-                "balls": 54,
-                "fours": 13,
-                "sixes": 1,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 8,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 8,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "A Bosch",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Tazmin Brits",
@@ -466,6 +595,54 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 11,
+                "balls": 13,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 84.6
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+              "match_id": "cricbuzz-profile:13684:2026-12-29:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 51,
+                "balls": 38,
+                "fours": 6,
+                "sixes": 2,
+                "strike_rate": 134.2
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+              "match_id": "cricbuzz-profile:13684:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-09-17",
               "opponent": "Trinbago Knight Riders",
@@ -583,6 +760,30 @@
             },
             {
               "date": "2026-07-02",
+              "opponent": "ENGW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "runs": 51,
+                "balls": 45,
+                "fours": 6,
+                "sixes": 0,
+                "strike_rate": 113.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+              "match_id": "cricbuzz-profile:13684:2026-07-02:ENGW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-02",
               "opponent": "England",
               "competition": "ICC Women's T20 World Cup",
               "venue": "The Oval",
@@ -606,79 +807,56 @@
             },
             {
               "date": "2026-06-28",
-              "opponent": "Bangladesh",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "Lord's",
+              "opponent": "BANW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
               "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490705",
               "batting": {
                 "runs": 20,
                 "balls": 24,
                 "fours": 2,
                 "sixes": 0,
-                "dismissal": "caught"
+                "strike_rate": 83.3
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-06-25",
-              "opponent": "Netherlands",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "County Ground, Bristol",
-              "format": "T20I",
               "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490700",
-              "batting": {
-                "runs": 114,
-                "balls": 69,
-                "fours": 15,
-                "sixes": 3,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
+              "source": "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+              "match_id": "cricbuzz-profile:13684:2026-06-28:BANW:T20I",
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
+                "https://m.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/13684/tazmin-brits/all-matches/bowling"
               ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 8,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 8,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "T Brits",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Nadine de Klerk",
@@ -687,6 +865,34 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 18,
+                "balls": 16,
+                "fours": 4,
+                "sixes": 0,
+                "strike_rate": 112.5
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 2,
+                "overs": "1",
+                "maidens": 0,
+                "economy": 2.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/batting",
+              "match_id": "cricbuzz-profile:12752:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-11-28",
               "opponent": "Sydney Sixers",
@@ -902,36 +1108,63 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "ENGW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "runs": 14,
+                "balls": 14,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 100.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 39,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 13.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/batting",
+              "match_id": "cricbuzz-profile:12752:2026-07-02:ENGW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/12752/nadine-de-klerk/all-matches/bowling"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 8,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 8,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "N de Klerk",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Annerie Dercksen",
@@ -940,6 +1173,82 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 20,
+                "balls": 20,
+                "fours": 0,
+                "sixes": 2,
+                "strike_rate": 100.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+              "match_id": "cricbuzz-profile:39247:2026-12-29:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 40,
+                "balls": 25,
+                "fours": 1,
+                "sixes": 4,
+                "strike_rate": 160.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+              "match_id": "cricbuzz-profile:39247:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 8,
+                "balls": 3,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 266.6
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 28,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 9.3
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+              "match_id": "cricbuzz-profile:39247:2026-09-19:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-09-19",
               "opponent": "Zimbabwe",
@@ -965,6 +1274,34 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-17",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 33,
+                "balls": 16,
+                "fours": 4,
+                "sixes": 1,
+                "strike_rate": 206.2
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 11,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 3.6
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+              "match_id": "cricbuzz-profile:39247:2026-09-17:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/bowling"
               ]
             },
             {
@@ -996,6 +1333,30 @@
             },
             {
               "date": "2026-09-15",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 5,
+                "runs": 15,
+                "overs": "4",
+                "maidens": 1,
+                "economy": 3.7
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+              "match_id": "cricbuzz-profile:39247:2026-09-15:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-15",
               "opponent": "Zimbabwe",
               "competition": "South Africa Women tour of Zimbabwe",
               "venue": "Queens Sports Club, Bulawayo",
@@ -1015,6 +1376,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 36,
+                "balls": 20,
+                "fours": 3,
+                "sixes": 2,
+                "strike_rate": 180.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+              "match_id": "cricbuzz-profile:39247:2026-09-13:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/39247/annerie-dercksen/all-matches/bowling"
               ]
             },
             {
@@ -1039,113 +1424,35 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
-            },
-            {
-              "date": "2026-09-11",
-              "opponent": "Zimbabwe",
-              "competition": "South Africa Women tour of Zimbabwe",
-              "venue": "Queens Sports Club, Bulawayo",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1543887",
-              "batting": {
-                "runs": 2,
-                "balls": 4,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "3.0",
-                "maidens": 0,
-                "runs": 15,
-                "wickets": 2,
-                "economy": 5.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-08-12",
-              "opponent": "MI London",
-              "competition": "The Hundred Women's Competition",
-              "venue": "Edgbaston",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1521228",
-              "batting": {
-                "runs": 2,
-                "balls": 3,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-08-09",
-              "opponent": "London Spirit",
-              "competition": "The Hundred Women's Competition",
-              "venue": "Lord's",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1521224",
-              "batting": {
-                "runs": 1,
-                "balls": 5,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "overs": "0.5",
-                "maidens": 0,
-                "runs": 5,
-                "wickets": 0,
-                "economy": 6.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 7,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 7,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "A Dercksen",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Sinalo Jafta",
@@ -1154,6 +1461,54 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 25.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+              "match_id": "cricbuzz-profile:11827:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "ENGW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 25.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+              "match_id": "cricbuzz-profile:11827:2026-07-02:ENGW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-07-02",
               "opponent": "England",
@@ -1175,6 +1530,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "BANW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+              "match_id": "cricbuzz-profile:11827:2026-06-28:BANW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/bowling"
               ]
             },
             {
@@ -1202,6 +1581,26 @@
             },
             {
               "date": "2026-06-25",
+              "opponent": "NEDW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "Bristol",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+              "match_id": "cricbuzz-profile:11827:2026-06-25:NEDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-06-25",
               "opponent": "Netherlands",
               "competition": "ICC Women's T20 World Cup",
               "venue": "County Ground, Bristol",
@@ -1217,6 +1616,26 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-06-21",
+              "opponent": "INDW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "Manchester",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+              "match_id": "cricbuzz-profile:11827:2026-06-21:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/bowling"
               ]
             },
             {
@@ -1240,125 +1659,56 @@
             },
             {
               "date": "2026-06-17",
-              "opponent": "Pakistan",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "Edgbaston",
+              "opponent": "PAKW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "Birmingham",
               "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490687",
               "batting": {
                 "runs": 5,
                 "balls": 4,
                 "fours": 1,
                 "sixes": 0,
-                "dismissal": "bowled"
+                "strike_rate": 125.0
               },
               "bowling": {
                 "status": "did_not_bowl"
               },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-06-13",
-              "opponent": "Australia",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "Old Trafford",
-              "format": "T20I",
               "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490679",
-              "batting": {
-                "runs": 2,
-                "balls": 3,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
+              "source": "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+              "match_id": "cricbuzz-profile:11827:2026-06-17:PAKW:T20I",
               "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-04-27",
-              "opponent": "India",
-              "competition": "India Women tour of South Africa",
-              "venue": "Willowmoore Park, Benoni",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1527257",
-              "batting": {
-                "runs": 16,
-                "balls": 8,
-                "fours": 2,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-04-25",
-              "opponent": "India",
-              "competition": "India Women tour of South Africa",
-              "venue": "Wanderers Stadium, Johannesburg",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1527256",
-              "batting": {
-                "runs": 6,
-                "balls": 4,
-                "fours": 1,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
+                "https://m.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/11827/sinalo-jafta/all-matches/bowling"
               ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 8,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 8,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "S Jafta",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Marizanne Kapp",
@@ -1367,6 +1717,62 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 71,
+                "balls": 39,
+                "fours": 6,
+                "sixes": 3,
+                "strike_rate": 182.0
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 32,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 8.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
+              "match_id": "cricbuzz-profile:9182:2026-12-29:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 5,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 166.6
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 34,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 8.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
+              "match_id": "cricbuzz-profile:9182:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-09-17",
               "opponent": "Guyana Amazon Warriors",
@@ -1551,36 +1957,63 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "ENGW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "runs": 5,
+                "balls": 7,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 71.4
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 16,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 4.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
+              "match_id": "cricbuzz-profile:9182:2026-07-02:ENGW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9182/marizanne-kapp/all-matches/bowling"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 7,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 7,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "M Kapp",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Ayabonga Khaka",
@@ -1589,6 +2022,86 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 34,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 8.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+              "match_id": "cricbuzz-profile:11346:2026-12-29:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 1,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.3
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 22,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 11.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+              "match_id": "cricbuzz-profile:11346:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-02",
+              "opponent": "ENGW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 133.3
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 40,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 10.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+              "match_id": "cricbuzz-profile:11346:2026-07-02:ENGW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-07-02",
               "opponent": "England",
@@ -1618,6 +2131,30 @@
             },
             {
               "date": "2026-06-28",
+              "opponent": "BANW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 29,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 7.2
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+              "match_id": "cricbuzz-profile:11346:2026-06-28:BANW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-06-28",
               "opponent": "Bangladesh",
               "competition": "ICC Women's T20 World Cup",
               "venue": "Lord's",
@@ -1637,6 +2174,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-06-25",
+              "opponent": "NEDW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "Bristol",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 3,
+                "runs": 19,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 6.3
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+              "match_id": "cricbuzz-profile:11346:2026-06-25:NEDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/bowling"
               ]
             },
             {
@@ -1664,6 +2225,30 @@
             },
             {
               "date": "2026-06-21",
+              "opponent": "INDW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "Manchester",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 31,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 7.7
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+              "match_id": "cricbuzz-profile:11346:2026-06-21:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/11346/ayabonga-khaka/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-06-21",
               "opponent": "India",
               "competition": "ICC Women's T20 World Cup",
               "venue": "Old Trafford",
@@ -1684,140 +2269,35 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
-            },
-            {
-              "date": "2026-06-17",
-              "opponent": "Pakistan",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "Edgbaston",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490687",
-              "batting": {
-                "runs": 0,
-                "balls": 0,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "3.0",
-                "maidens": 0,
-                "runs": 21,
-                "wickets": 1,
-                "economy": 7.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-06-13",
-              "opponent": "Australia",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "Old Trafford",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490679",
-              "batting": {
-                "runs": 1,
-                "balls": 2,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "3.0",
-                "maidens": 0,
-                "runs": 33,
-                "wickets": 2,
-                "economy": 11.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-04-27",
-              "opponent": "India",
-              "competition": "India Women tour of South Africa",
-              "venue": "Willowmoore Park, Benoni",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1527257",
-              "batting": {
-                "status": "did_not_bat"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 29,
-                "wickets": 1,
-                "economy": 7.25
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-04-25",
-              "opponent": "India",
-              "competition": "India Women tour of South Africa",
-              "venue": "Wanderers Stadium, Johannesburg",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1527256",
-              "batting": {
-                "runs": 1,
-                "balls": 3,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "lbw"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 27,
-                "wickets": 0,
-                "economy": 6.75
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 8,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 8,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "A Khaka",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Yasmeen Khan",
@@ -2071,13 +2551,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Yasmeen Khan",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2091,6 +2571,30 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-09-17",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 24,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 8.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+              "match_id": "cricbuzz-profile:52467:2026-09-17:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-09-17",
               "opponent": "Zimbabwe",
@@ -2112,6 +2616,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-15",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 24,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 8.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+              "match_id": "cricbuzz-profile:52467:2026-09-15:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/bowling"
               ]
             },
             {
@@ -2139,6 +2667,30 @@
             },
             {
               "date": "2026-09-13",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 18,
+                "overs": "4",
+                "maidens": 1,
+                "economy": 4.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+              "match_id": "cricbuzz-profile:52467:2026-09-13:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-13",
               "opponent": "Zimbabwe",
               "competition": "South Africa Women tour of Zimbabwe",
               "venue": "Queens Sports Club, Bulawayo",
@@ -2158,6 +2710,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-11",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 9,
+                "overs": "3",
+                "maidens": 1,
+                "economy": 3.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+              "match_id": "cricbuzz-profile:52467:2026-09-11:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/bowling"
               ]
             },
             {
@@ -2185,6 +2761,30 @@
             },
             {
               "date": "2026-04-27",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 12,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 4.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+              "match_id": "cricbuzz-profile:52467:2026-04-27:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/52467/eliz-mari-marx/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-04-27",
               "opponent": "India",
               "competition": "India Women tour of South Africa",
               "venue": "Willowmoore Park, Benoni",
@@ -2205,90 +2805,35 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
-            },
-            {
-              "date": "2026-04-25",
-              "opponent": "India",
-              "competition": "India Women tour of South Africa",
-              "venue": "Wanderers Stadium, Johannesburg",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1527256",
-              "batting": {
-                "runs": 21,
-                "balls": 13,
-                "fours": 3,
-                "sixes": 1,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 28,
-                "wickets": 2,
-                "economy": 7.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2024-11-30",
-              "opponent": "England",
-              "competition": "England Women tour of South Africa",
-              "venue": "SuperSport Park, Centurion",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1432227",
-              "batting": {
-                "runs": 12,
-                "balls": 10,
-                "fours": 2,
-                "sixes": 0,
-                "dismissal": "bowled"
-              },
-              "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 29,
-                "wickets": 0,
-                "economy": 14.5
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 7,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 7,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "E Marx",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Nonkululeko Mlaba",
@@ -2297,6 +2842,34 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 0,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 32,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 10.6
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+              "match_id": "cricbuzz-profile:15470:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-09-12",
               "opponent": "Barbados Tridents",
@@ -2368,6 +2941,30 @@
             },
             {
               "date": "2026-07-02",
+              "opponent": "ENGW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 25,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 6.2
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+              "match_id": "cricbuzz-profile:15470:2026-07-02:ENGW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-07-02",
               "opponent": "England",
               "competition": "ICC Women's T20 World Cup",
               "venue": "The Oval",
@@ -2387,6 +2984,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "BANW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 22,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 5.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+              "match_id": "cricbuzz-profile:15470:2026-06-28:BANW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/bowling"
               ]
             },
             {
@@ -2414,6 +3035,30 @@
             },
             {
               "date": "2026-06-25",
+              "opponent": "NEDW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "Bristol",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 22,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 5.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+              "match_id": "cricbuzz-profile:15470:2026-06-25:NEDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/batting",
+                "https://www.cricbuzz.com/profiles/15470/nonkululeko-mlaba/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-06-25",
               "opponent": "Netherlands",
               "competition": "ICC Women's T20 World Cup",
               "venue": "County Ground, Bristol",
@@ -2434,59 +3079,35 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
-            },
-            {
-              "date": "2026-06-21",
-              "opponent": "India",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "Old Trafford",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490694",
-              "batting": {
-                "status": "did_not_bat"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 0,
-                "runs": 33,
-                "wickets": 1,
-                "economy": 8.25
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 7,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 7,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "N Mlaba",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Seshnie Naidu",
@@ -2705,11 +3326,11 @@
               "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
               "ESPNcricinfo": "HTTP Error 403: Forbidden"
             },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "retry_failed_provider_or_use_another_source"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2982,13 +3603,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "K Reyneke",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3002,6 +3623,34 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-04-25",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa 2026",
+              "venue": "Johannesburg",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 3,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 133.3
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 45,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 11.2
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+              "match_id": "cricbuzz-profile:14033:2026-04-25:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-04-25",
               "opponent": "India",
@@ -3031,6 +3680,30 @@
             },
             {
               "date": "2026-04-22",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa 2026",
+              "venue": "Johannesburg",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 51,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 12.7
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+              "match_id": "cricbuzz-profile:14033:2026-04-22:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-04-22",
               "opponent": "India",
               "competition": "India Women tour of South Africa",
               "venue": "Wanderers Stadium, Johannesburg",
@@ -3050,6 +3723,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-04-19",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa 2026",
+              "venue": "Durban",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 3,
+                "runs": 31,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 7.7
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+              "match_id": "cricbuzz-profile:14033:2026-04-19:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/bowling"
               ]
             },
             {
@@ -3077,6 +3774,30 @@
             },
             {
               "date": "2026-04-17",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa 2026",
+              "venue": "Durban",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 27,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 6.7
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+              "match_id": "cricbuzz-profile:14033:2026-04-17:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-04-17",
               "opponent": "India",
               "competition": "India Women tour of South Africa",
               "venue": "Kingsmead, Durban",
@@ -3096,6 +3817,34 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-03-25",
+              "opponent": "NZW",
+              "competition": "South Africa Women tour of New Zealand, 2026",
+              "venue": "Christchurch",
+              "format": "T20I",
+              "batting": {
+                "runs": 3,
+                "balls": 9,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.3
+              },
+              "bowling": {
+                "wickets": 3,
+                "runs": 32,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 10.6
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+              "match_id": "cricbuzz-profile:14033:2026-03-25:NZW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14033/tumi-sekhukhune/all-matches/bowling"
               ]
             },
             {
@@ -3128,32 +3877,31 @@
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 5,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 5,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "TS Sekhukhune",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Chloé Tryon",
@@ -3419,13 +4167,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "CL Tryon",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3439,6 +4187,78 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 19,
+                "balls": 16,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 118.7
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+              "match_id": "cricbuzz-profile:14032:2026-12-29:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "INDW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 24,
+                "balls": 16,
+                "fours": 5,
+                "sixes": 0,
+                "strike_rate": 150.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+              "match_id": "cricbuzz-profile:14032:2026-12-26:INDW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-19",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 25,
+                "balls": 13,
+                "fours": 6,
+                "sixes": 0,
+                "strike_rate": 192.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+              "match_id": "cricbuzz-profile:14032:2026-09-19:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-09-19",
               "opponent": "Zimbabwe",
@@ -3464,6 +4284,26 @@
             },
             {
               "date": "2026-09-15",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+              "match_id": "cricbuzz-profile:14032:2026-09-15:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-15",
               "opponent": "Zimbabwe",
               "competition": "South Africa Women tour of Zimbabwe",
               "venue": "Queens Sports Club, Bulawayo",
@@ -3479,6 +4319,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-13",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 52,
+                "balls": 34,
+                "fours": 3,
+                "sixes": 4,
+                "strike_rate": 152.9
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+              "match_id": "cricbuzz-profile:14032:2026-09-13:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/bowling"
               ]
             },
             {
@@ -3506,6 +4370,30 @@
             },
             {
               "date": "2026-09-11",
+              "opponent": "ZIMW",
+              "competition": "South Africa Women tour of Zimbabwe, 2026",
+              "venue": "Bulawayo",
+              "format": "T20I",
+              "batting": {
+                "runs": 1,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 33.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+              "match_id": "cricbuzz-profile:14032:2026-09-11:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14032/faye-tunnicliffe/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-11",
               "opponent": "Zimbabwe",
               "competition": "South Africa Women tour of Zimbabwe",
               "venue": "Queens Sports Club, Bulawayo",
@@ -3526,120 +4414,50 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
-            },
-            {
-              "date": "2025-12-07",
-              "opponent": "Ireland",
-              "competition": "Ireland Women tour of South Africa",
-              "venue": "Boland Park, Paarl",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1477592",
-              "batting": {
-                "runs": 51,
-                "balls": 42,
-                "fours": 7,
-                "sixes": 0,
-                "dismissal": "lbw"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2025-12-05",
-              "opponent": "Ireland",
-              "competition": "Ireland Women tour of South Africa",
-              "venue": "Newlands, Cape Town",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1477591",
-              "batting": {
-                "runs": 1,
-                "balls": 5,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2024-11-30",
-              "opponent": "England",
-              "competition": "England Women tour of South Africa",
-              "venue": "SuperSport Park, Centurion",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1432227",
-              "batting": {
-                "runs": 1,
-                "balls": 4,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "caught"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 7,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 7,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "F Tunnicliffe",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         }
       ],
-      "squad_source": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T08:24:20.670862+00:00",
+      "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "squad_snapshot_loaded_at": "2026-12-30T08:32:21.309199+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
         "provider": "Cricket South Africa official snapshot",
-        "source_url": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+        "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
         "page_title": "PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED",
         "snapshot_retrieved_at": "2026-12-30T00:00:00+00:00",
         "snapshot_sha256": "ebcc36cd157749d68b20be7cd43af17a3f6f5637f0375e5fc006e97ea13c940b",
         "snapshot_verified": true,
         "live_refresh_verified": false,
-        "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
+        "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
         "team_counts": {
           "South Africa Women": 16,
           "India Women": 17
@@ -3657,6 +4475,74 @@
           "bowling": {},
           "recent_matches": [
             {
+              "date": "2026-12-29",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 27,
+                "balls": 15,
+                "fours": 3,
+                "sixes": 2,
+                "strike_rate": 180.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+              "match_id": "cricbuzz-profile:10012:2026-12-29:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 8,
+                "balls": 6,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 133.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+              "match_id": "cricbuzz-profile:10012:2026-12-26:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+              "match_id": "cricbuzz-profile:10012:2026-10-20:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/bowling"
+              ]
+            },
+            {
               "date": "2026-10-20",
               "opponent": "Zimbabwe",
               "competition": "Zimbabwe Women tour of India",
@@ -3673,6 +4559,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-10-18",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 47,
+                "balls": 25,
+                "fours": 6,
+                "sixes": 2,
+                "strike_rate": 188.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+              "match_id": "cricbuzz-profile:10012:2026-10-18:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/bowling"
               ]
             },
             {
@@ -3700,6 +4610,30 @@
             },
             {
               "date": "2026-10-16",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 9,
+                "balls": 6,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 150.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+              "match_id": "cricbuzz-profile:10012:2026-10-16:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-16",
               "opponent": "Zimbabwe",
               "competition": "Zimbabwe Women tour of India",
               "venue": "Shaheed Veer Narayan Singh International Stadium, Raipur",
@@ -3719,6 +4653,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-22",
+              "opponent": "SLW",
+              "competition": "Women's Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 79,
+                "balls": 45,
+                "fours": 5,
+                "sixes": 7,
+                "strike_rate": 175.5
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+              "match_id": "cricbuzz-profile:10012:2026-09-22:SLW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/10012/smriti-mandhana/all-matches/bowling"
               ]
             },
             {
@@ -3747,32 +4705,31 @@
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 4,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 4,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "S Mandhana",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Shafali Verma",
@@ -3781,6 +4738,86 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 11,
+                "balls": 10,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 110.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+              "match_id": "cricbuzz-profile:14825:2026-12-29:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 61,
+                "balls": 45,
+                "fours": 3,
+                "sixes": 3,
+                "strike_rate": 135.5
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 15,
+                "overs": "1",
+                "maidens": 0,
+                "economy": 15.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+              "match_id": "cricbuzz-profile:14825:2026-12-26:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 69,
+                "balls": 37,
+                "fours": 6,
+                "sixes": 5,
+                "strike_rate": 186.4
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 2,
+                "overs": "1",
+                "maidens": 0,
+                "economy": 2.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+              "match_id": "cricbuzz-profile:14825:2026-10-20:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-10-20",
               "opponent": "Zimbabwe",
@@ -3806,6 +4843,34 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-10-18",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 55,
+                "balls": 25,
+                "fours": 6,
+                "sixes": 4,
+                "strike_rate": 220.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 7,
+                "overs": "1",
+                "maidens": 0,
+                "economy": 7.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+              "match_id": "cricbuzz-profile:14825:2026-10-18:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/bowling"
               ]
             },
             {
@@ -3837,6 +4902,34 @@
             },
             {
               "date": "2026-10-16",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 2,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 200.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 20,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 6.6
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+              "match_id": "cricbuzz-profile:14825:2026-10-16:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-16",
               "opponent": "Zimbabwe",
               "competition": "Zimbabwe Women tour of India",
               "venue": "Shaheed Veer Narayan Singh International Stadium, Raipur",
@@ -3860,6 +4953,34 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-22",
+              "opponent": "SLW",
+              "competition": "Women's Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 48,
+                "balls": 29,
+                "fours": 3,
+                "sixes": 3,
+                "strike_rate": 165.5
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 3,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 1.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+              "match_id": "cricbuzz-profile:14825:2026-09-22:SLW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/14825/shafali-verma/all-matches/bowling"
               ]
             },
             {
@@ -3892,32 +5013,31 @@
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 4,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 4,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "Shafali Verma",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Jemimah Rodrigues",
@@ -3926,6 +5046,54 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 17,
+                "balls": 16,
+                "fours": 3,
+                "sixes": 0,
+                "strike_rate": 106.2
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+              "match_id": "cricbuzz-profile:13517:2026-12-29:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 8,
+                "balls": 8,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 100.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+              "match_id": "cricbuzz-profile:13517:2026-12-26:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-08-03",
               "opponent": "Welsh Fire",
@@ -4063,36 +5231,83 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
+            },
+            {
+              "date": "2026-06-28",
+              "opponent": "AUSW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "London",
+              "format": "T20I",
+              "batting": {
+                "runs": 34,
+                "balls": 28,
+                "fours": 1,
+                "sixes": 1,
+                "strike_rate": 121.4
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+              "match_id": "cricbuzz-profile:13517:2026-06-28:AUSW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-06-25",
+              "opponent": "BANW",
+              "competition": "ICC Women's T20 World Cup 2026",
+              "venue": "Manchester",
+              "format": "T20I",
+              "batting": {
+                "runs": 26,
+                "balls": 15,
+                "fours": 3,
+                "sixes": 1,
+                "strike_rate": 173.3
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+              "match_id": "cricbuzz-profile:13517:2026-06-25:BANW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/13517/jemimah-rodrigues/all-matches/bowling"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 6,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 6,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "JI Rodrigues",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Harmanpreet Kaur",
@@ -4101,6 +5316,78 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 7,
+                "balls": 11,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 63.6
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+              "match_id": "cricbuzz-profile:9082:2026-12-29:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "runs": 34,
+                "balls": 22,
+                "fours": 5,
+                "sixes": 1,
+                "strike_rate": 154.5
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+              "match_id": "cricbuzz-profile:9082:2026-12-26:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 91,
+                "balls": 41,
+                "fours": 10,
+                "sixes": 5,
+                "strike_rate": 221.9
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+              "match_id": "cricbuzz-profile:9082:2026-10-20:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-10-20",
               "opponent": "Zimbabwe",
@@ -4126,6 +5413,26 @@
             },
             {
               "date": "2026-10-18",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+              "match_id": "cricbuzz-profile:9082:2026-10-18:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-18",
               "opponent": "Zimbabwe",
               "competition": "Zimbabwe Women tour of India",
               "venue": "Shaheed Veer Narayan Singh International Stadium, Raipur",
@@ -4141,6 +5448,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-10-16",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 1,
+                "balls": 4,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 25.0
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+              "match_id": "cricbuzz-profile:9082:2026-10-16:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/bowling"
               ]
             },
             {
@@ -4164,6 +5495,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-22",
+              "opponent": "SLW",
+              "competition": "Women's Asian Games 2026",
+              "venue": "Nisshin",
+              "format": "T20I",
+              "batting": {
+                "runs": 19,
+                "balls": 17,
+                "fours": 3,
+                "sixes": 0,
+                "strike_rate": 111.7
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+              "match_id": "cricbuzz-profile:9082:2026-09-22:SLW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/9082/harmanpreet-kaur/all-matches/bowling"
               ]
             },
             {
@@ -4192,32 +5547,31 @@
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 4,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 4,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "H Kaur",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Niki Prasad",
@@ -4459,13 +5813,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "NS Prasad",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4730,11 +6084,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4991,13 +6345,13 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "G Kamalini",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5270,11 +6624,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5569,11 +6923,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5848,12 +7202,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5868,6 +7222,86 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-12-29",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Potchefstroom",
+              "format": "T20I",
+              "batting": {
+                "runs": 2,
+                "balls": 3,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 66.6
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 23,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 5.7
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+              "match_id": "cricbuzz-profile:53030:2026-12-29:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "opponent": "RSAW",
+              "competition": "India Women tour of South Africa, 2026",
+              "venue": "Benoni",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 25,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 6.2
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+              "match_id": "cricbuzz-profile:53030:2026-12-26:RSAW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-10-20",
+              "opponent": "ZIMW",
+              "competition": "Zimbabwe Women tour of India, 2026",
+              "venue": "Raipur",
+              "format": "T20I",
+              "batting": {
+                "runs": 4,
+                "balls": 2,
+                "fours": 1,
+                "sixes": 0,
+                "strike_rate": 200.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 36,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 12.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+              "match_id": "cricbuzz-profile:53030:2026-10-20:ZIMW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-10-20",
               "opponent": "Zimbabwe",
@@ -5897,6 +7331,30 @@
             },
             {
               "date": "2026-09-13",
+              "opponent": "SLW",
+              "competition": "Women's Asia Cup 2026",
+              "venue": "Dubai",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 22,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 7.3
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+              "match_id": "cricbuzz-profile:53030:2026-09-13:SLW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-13",
               "opponent": "Sri Lanka",
               "competition": "Women's Asia Cup",
               "venue": "Dubai International Cricket Stadium",
@@ -5916,6 +7374,30 @@
               },
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
+              ]
+            },
+            {
+              "date": "2026-09-10",
+              "opponent": "BANW",
+              "competition": "Women's Asia Cup 2026",
+              "venue": "Dubai",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 21,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 5.2
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+              "match_id": "cricbuzz-profile:53030:2026-09-10:BANW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/bowling"
               ]
             },
             {
@@ -5943,6 +7425,30 @@
             },
             {
               "date": "2026-09-05",
+              "opponent": "PAKW",
+              "competition": "Women's Asia Cup 2026",
+              "venue": "Dubai",
+              "format": "T20I",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 3,
+                "runs": 9,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 2.2
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+              "match_id": "cricbuzz-profile:53030:2026-09-05:PAKW:T20I",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/53030/prema-rawat/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-09-05",
               "opponent": "Pakistan",
               "competition": "Women's Asia Cup",
               "venue": "Dubai International Cricket Stadium",
@@ -5963,132 +7469,35 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
-            },
-            {
-              "date": "2026-09-03",
-              "opponent": "Hong Kong",
-              "competition": "Women's Asia Cup",
-              "venue": "Dubai International Cricket Stadium",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1548897",
-              "batting": {
-                "status": "did_not_bat"
-              },
-              "bowling": {
-                "overs": "3.0",
-                "maidens": 0,
-                "runs": 12,
-                "wickets": 2,
-                "economy": 4.0
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-08-30",
-              "opponent": "Thailand",
-              "competition": "Women's Twenty20 Asia Cup",
-              "venue": "Dubai International Cricket Stadium",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1548893",
-              "batting": {
-                "runs": 6,
-                "balls": 5,
-                "fours": 1,
-                "sixes": 0,
-                "dismissal": "stumped"
-              },
-              "bowling": {
-                "overs": "4.0",
-                "maidens": 1,
-                "runs": 11,
-                "wickets": 0,
-                "economy": 2.75
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-06-21",
-              "opponent": "South Africa",
-              "competition": "ICC Women's T20 World Cup",
-              "venue": "Old Trafford",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1490694",
-              "batting": {
-                "runs": 3,
-                "balls": 2,
-                "fours": 0,
-                "sixes": 0,
-                "dismissal": "Not out"
-              },
-              "bowling": {
-                "overs": "2.0",
-                "maidens": 0,
-                "runs": 21,
-                "wickets": 0,
-                "economy": 10.5
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
-            },
-            {
-              "date": "2026-01-19",
-              "opponent": "Gujarat Giants",
-              "competition": "Women's Premier League",
-              "venue": "Kotambi Stadium, Vadodara",
-              "format": "T20I",
-              "gender": "female",
-              "source": "https://cricsheet.org/downloads/all_json.zip",
-              "match_id": "1513693",
-              "batting": {
-                "status": "did_not_bat"
-              },
-              "bowling": {
-                "status": "did_not_bowl"
-              },
-              "sources": [
-                "https://cricsheet.org/downloads/all_json.zip"
-              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 8,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 8,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "P Rawat",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         },
         {
           "name": "Amanjot Kaur",
@@ -6388,11 +7797,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6663,11 +8072,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6942,12 +8351,12 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7221,11 +8630,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7520,11 +8929,11 @@
               "Cricsheet match archives"
             ],
             "provider_failures": {},
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7540,6 +8949,30 @@
           "batting": {},
           "bowling": {},
           "recent_matches": [
+            {
+              "date": "2026-02-05",
+              "opponent": "DCW",
+              "competition": "Women's Premier League 2026",
+              "venue": "Vadodara",
+              "format": "T20",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 1,
+                "runs": 46,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 11.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2026-02-05:DCW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
+            },
             {
               "date": "2026-02-05",
               "opponent": "Delhi Capitals",
@@ -7565,6 +8998,30 @@
             },
             {
               "date": "2026-01-29",
+              "opponent": "UPW",
+              "competition": "Women's Premier League 2026",
+              "venue": "Vadodara",
+              "format": "T20",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 21,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 10.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2026-01-29:UPW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-01-29",
               "opponent": "UP Warriorz",
               "competition": "Women's Premier League",
               "venue": "Kotambi Stadium, Vadodara",
@@ -7585,51 +9042,202 @@
               "sources": [
                 "https://cricsheet.org/downloads/all_json.zip"
               ]
+            },
+            {
+              "date": "2026-01-26",
+              "opponent": "MIW",
+              "competition": "Women's Premier League 2026",
+              "venue": "Vadodara",
+              "format": "T20",
+              "batting": {
+                "runs": 0,
+                "balls": 1,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 0.0
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 42,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 10.5
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2026-01-26:MIW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-01-24",
+              "opponent": "DCW",
+              "competition": "Women's Premier League 2026",
+              "venue": "Vadodara",
+              "format": "T20",
+              "batting": {
+                "runs": 3,
+                "balls": 5,
+                "fours": 0,
+                "sixes": 0,
+                "strike_rate": 60.0
+              },
+              "bowling": {
+                "wickets": 2,
+                "runs": 18,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 6.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2026-01-24:DCW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-01-19",
+              "opponent": "GGTW",
+              "competition": "Women's Premier League 2026",
+              "venue": "Vadodara",
+              "format": "T20",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 3,
+                "runs": 21,
+                "overs": "4",
+                "maidens": 0,
+                "economy": 5.2
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2026-01-19:GGTW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2026-01-17",
+              "opponent": "DCW",
+              "competition": "Women's Premier League 2026",
+              "venue": "Navi Mumbai",
+              "format": "T20",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 3,
+                "runs": 27,
+                "overs": "3",
+                "maidens": 0,
+                "economy": 9.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2026-01-17:DCW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-02-18",
+              "opponent": "MIW",
+              "competition": "Women's Premier League 2025",
+              "venue": "Vadodara",
+              "format": "T20",
+              "batting": {
+                "runs": 13,
+                "balls": 11,
+                "fours": 2,
+                "sixes": 0,
+                "strike_rate": 118.1
+              },
+              "bowling": {
+                "status": "did_not_bowl"
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2025-02-18:MIW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
+            },
+            {
+              "date": "2025-02-16",
+              "opponent": "UPW",
+              "competition": "Women's Premier League 2025",
+              "venue": "Vadodara",
+              "format": "T20",
+              "batting": {
+                "status": "did_not_bat"
+              },
+              "bowling": {
+                "wickets": 0,
+                "runs": 20,
+                "overs": "2",
+                "maidens": 0,
+                "economy": 10.0
+              },
+              "gender": "female",
+              "source": "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+              "match_id": "cricbuzz-profile:40826:2025-02-16:UPW:T20",
+              "sources": [
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/batting",
+                "https://m.cricbuzz.com/profiles/40826/sayali-satghare/all-matches/bowling"
+              ]
             }
           ],
           "history_required_records": 10,
           "history_target_records": 10,
-          "history_verified_records": 2,
+          "history_verified_records": 10,
           "history_recovery": {
             "target_match_key": "South Africa Women|India Women|2026-12-30",
-            "status": "INCOMPLETE",
-            "verified_records": 2,
+            "status": "COMPLETE",
+            "verified_records": 10,
             "required_records": 10,
             "sources_checked": [
               "Cricsheet T20 archive",
               "Cricket Australia official scorecards",
               "Cricsheet match archives"
             ],
-            "provider_failures": {
-              "Google discovery": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
-            },
-            "attempt_count": 60,
-            "last_checked_at": "2026-12-30T08:31:13.555785+00:00",
-            "next_action": "discover_and_verify_additional_scorecards"
+            "provider_failures": {},
+            "attempt_count": 80,
+            "last_checked_at": "2026-12-30T08:38:37.973419+00:00",
+            "next_action": "none"
           },
           "cricsheet_canonical_name": "SG Satghare",
-          "history_status": "partial_verified_history",
-          "history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+          "history_status": "complete_last_10",
+          "history_checked_at": "2026-12-30T08:33:02.238693+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
             "Cricsheet match archives"
-          ]
+          ],
+          "history_coverage_note": "Latest ten verified T20-family scorecards."
         }
       ],
-      "squad_source": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "squad_snapshot_loaded_at": "2026-12-30T08:24:20.670862+00:00",
+      "squad_source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "squad_snapshot_loaded_at": "2026-12-30T08:32:21.309199+00:00",
       "squad_refresh_verified": false,
       "squad_snapshot_verified": true,
       "live_evidence": {
         "provider": "Cricket South Africa official snapshot",
-        "source_url": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+        "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
         "page_title": "PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED",
         "snapshot_retrieved_at": "2026-12-30T00:00:00+00:00",
         "snapshot_sha256": "ebcc36cd157749d68b20be7cd43af17a3f6f5637f0375e5fc006e97ea13c940b",
         "snapshot_verified": true,
         "live_refresh_verified": false,
-        "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
+        "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
         "team_counts": {
           "South Africa Women": 16,
           "India Women": 17
@@ -7638,26 +9246,26 @@
     }
   ],
   "squad_source": {
-    "source": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+    "source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
     "sources": {
-      "South Africa Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "India Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/"
+      "South Africa Women": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "India Women": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/"
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T08:24:20.670862+00:00",
+    "snapshot_loaded_at": "2026-12-30T08:32:21.309199+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
-    "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
+    "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
     "live_evidence": {
       "provider": "Cricket South Africa official snapshot",
-      "source_url": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
       "page_title": "PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED",
       "snapshot_retrieved_at": "2026-12-30T00:00:00+00:00",
       "snapshot_sha256": "ebcc36cd157749d68b20be7cd43af17a3f6f5637f0375e5fc006e97ea13c940b",
       "snapshot_verified": true,
       "live_refresh_verified": false,
-      "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
+      "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
       "team_counts": {
         "South Africa Women": 16,
         "India Women": 17
@@ -7868,7 +9476,7 @@
   },
   "research_refresh": {
     "target_match_key": "South Africa Women|India Women|2026-12-30",
-    "refreshed_at": "2026-12-30T08:31:13.834912+00:00"
+    "refreshed_at": "2026-12-30T08:38:38.157302+00:00"
   },
   "selected_fixture": {
     "fixture_key": "South Africa Women|India Women|2026-12-30",
@@ -7880,26 +9488,26 @@
     "checked_at": "2026-12-30T08:00:35.974918+00:00"
   },
   "published_squads": {
-    "source": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+    "source": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
     "sources": {
-      "South Africa Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
-      "India Women": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/"
+      "South Africa Women": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "India Women": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/"
     },
     "status": "published_match_squads",
     "fixture_key": "South Africa Women|India Women|2026-12-30",
-    "snapshot_loaded_at": "2026-12-30T08:24:20.670862+00:00",
+    "snapshot_loaded_at": "2026-12-30T08:32:21.309199+00:00",
     "refresh_verified": false,
     "snapshot_verified": true,
-    "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
+    "live_refresh_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
     "live_evidence": {
       "provider": "Cricket South Africa official snapshot",
-      "source_url": "https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
+      "source_url": "https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/",
       "page_title": "PROTEAS WOMEN SQUADS FOR INDIA’S MULTI-FORMAT VISIT CONFIRMED",
       "snapshot_retrieved_at": "2026-12-30T00:00:00+00:00",
       "snapshot_sha256": "ebcc36cd157749d68b20be7cd43af17a3f6f5637f0375e5fc006e97ea13c940b",
       "snapshot_verified": true,
       "live_refresh_verified": false,
-      "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
+      "live_fetch_error": "Squad refresh: all live exact-fixture sources failed: https://links.cricket.co.za/proteas-women-squads-for-indias-multi-format-visit-confirmed/: unsupported live squad source | https://www.cricbuzz.com/cricket-match-squads/169787/rsaw-vs-indw-3rd-t20i-india-women-tour-of-south-africa-2026: Squad refresh: live Cricbuzz fetch failed: HTTP Error 403: Forbidden | https://www.bcci.tv/news/article/indias-womens-squad-for-all-format-tour-of-south-africa-announced: unsupported live squad source | https://www.icc-cricket.com/news/india-name-squads-for-multi-format-tour-of-south-africa: unsupported live squad source",
       "team_counts": {
         "South Africa Women": 16,
         "India Women": 17
@@ -7949,48 +9557,48 @@
     "target_match_key": "South Africa Women|India Women|2026-12-30",
     "published_squad_player_count": 33,
     "status_counts": {
-      "COMPLETE": 14,
+      "COMPLETE": 32,
       "AUDITED_SHORT_CAREER": 0,
-      "INCOMPLETE": 17,
-      "RETRY_REQUIRED": 2,
+      "INCOMPLETE": 0,
+      "RETRY_REQUIRED": 1,
       "IDENTITY_UNVERIFIED": 0
     },
     "complete": false,
-    "checked_at": "2026-12-30T08:31:13.555785+00:00"
+    "checked_at": "2026-12-30T08:38:37.973419+00:00"
   },
-  "cricsheet_history_checked_at": "2026-12-30T08:24:56.056873+00:00",
+  "cricsheet_history_checked_at": "2026-12-30T08:33:02.238693+00:00",
   "cricsheet_history_version": 16,
   "cricsheet_history_target_key": "South Africa Women|India Women|2026-12-30",
   "cricsheet_archives_checked": 1,
   "cricsheet_history_xi_verified": false,
   "cricsheet_history_full_squad": true,
-  "northern_territory_cricket_history_checked_at": "2026-12-30T08:24:56.268276+00:00",
+  "northern_territory_cricket_history_checked_at": "2026-12-30T08:33:02.444757+00:00",
   "northern_territory_cricket_history_target_key": "South Africa Women|India Women|2026-12-30",
   "northern_territory_cricket_history_failures": {},
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
-  "team_last_5_checked_at": "2026-12-30T08:25:20.888886+00:00",
+  "team_last_5_checked_at": "2026-12-30T08:33:31.801816+00:00",
   "opencricket_profile_batch": {
     "version": 2,
     "target_match_key": "South Africa Women|India Women|2026-12-30",
     "player_names": [],
     "requested_players": 0,
-    "checked_at": "2026-12-30T08:28:37.273572+00:00",
-    "request_count": 9
+    "checked_at": "2026-12-30T08:37:04.256743+00:00",
+    "request_count": 12
   },
   "opencricket_profile_status": "partial",
   "opencricket_profiles_updated": 0,
-  "opencricket_profiles_checked_at": "2026-12-30T08:28:37.273576+00:00",
+  "opencricket_profiles_checked_at": "2026-12-30T08:37:04.256747+00:00",
   "opencricket_profile_errors": [
     "Laura Wolvaardt: HTTP 429"
   ],
-  "cricket_australia_player_history_checked_at": "2026-12-30T08:30:21.519382+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-30T08:38:15.507485+00:00",
   "cricket_australia_player_history_version": 3,
   "cricket_australia_player_history_target_key": "South Africa Women|India Women|2026-12-30",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-30T08:30:21.519382+00:00",
+      "checked_at": "2026-12-30T08:38:15.507485+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -8049,11 +9657,11 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-30T08:30:24.719844+00:00"
+      "checked_at": "2026-12-30T08:38:17.642670+00:00"
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-30T08:30:35.983501+00:00",
+      "checked_at": "2026-12-30T08:38:29.776002+00:00",
       "players_matched": 0,
       "player_match_counts": {},
       "players_not_found_in_archive": [
@@ -8095,40 +9703,22 @@
       "archive_player_lookup": "https://pavilion-cricket.com/api/public/clubs/tdcc/app/club/archive-address?kind=players&key={slug}"
     }
   },
-  "pcb_top_end_history_checked_at": "2026-12-30T08:30:24.719844+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-30T08:38:17.642670+00:00",
   "pcb_top_end_history_version": 1,
   "pcb_top_end_history_target_key": "South Africa Women|India Women|2026-12-30",
-  "pavilion_t20_max_checked_at": "2026-12-30T08:30:35.983501+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-30T08:38:29.776002+00:00",
   "pavilion_t20_max_target_key": "South Africa Women|India Women|2026-12-30",
   "venue_last_10_source": "Filtered exact-ground T20-family records (female); deduplicated by date and innings runs",
-  "fenstats_venue_checked_at": "2026-12-30T08:30:37.321287+00:00",
+  "fenstats_venue_checked_at": "2026-12-30T08:38:31.047541+00:00",
   "fenstats_venue_status": "unavailable",
   "fenstats_venue_version": 5,
   "official_league_records": [],
-  "official_league_sources_checked_at": "2026-12-30T08:30:40.280737+00:00",
+  "official_league_sources_checked_at": "2026-12-30T08:38:33.758143+00:00",
   "official_league_sources_status": "no_structured_fixture_data",
-  "google_player_history_checked_at": "2026-12-30T08:31:10.929163+00:00",
+  "google_player_history_checked_at": "2026-12-30T08:38:35.328345+00:00",
   "google_player_history_updated_count": 0,
   "google_player_history_failures": {
-    "Laura Wolvaardt": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Anneke Bosch": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Tazmin Brits": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Nadine de Klerk": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Annerie Dercksen": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Sinalo Jafta": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Marizanne Kapp": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Ayabonga Khaka": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Eliz-Mari Marx": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Nonkululeko Mlaba": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Seshnie Naidu": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Tumi Sekhukhune": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Faye Tunnicliffe": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Smriti Mandhana": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Shafali Verma": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Jemimah Rodrigues": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Harmanpreet Kaur": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Prema Rawat": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants.",
-    "Sayali Satghare": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
+    "Seshnie Naidu": "ESPNcricinfo: Google player-profile discovery produced no usable candidates: Google returned no parseable ESPNcricinfo profile links across all query variants."
   },
   "google_scorecard_records": [],
   "google_scorecard_records_missing_identifiers": [],
@@ -8143,7 +9733,7 @@
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-30T08:31:11.938955+00:00"
+    "checked_at": "2026-12-30T08:38:36.234547+00:00"
   },
   "google_panel_scorecard_import": {
     "h2h_count": 5,
@@ -8157,15 +9747,15 @@
       "skipped_reason": "missing_venue_identity"
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-30T08:31:11.939360+00:00"
+    "checked_at": "2026-12-30T08:38:36.235005+00:00"
   },
-  "advancecricket_short_career_checked_at": "2026-12-30T08:31:12.095371+00:00",
+  "advancecricket_short_career_checked_at": "2026-12-30T08:38:36.401037+00:00",
   "advancecricket_short_career_target_key": "South Africa Women|India Women|2026-12-30",
   "advancecricket_short_career_failures": {},
   "espncricinfo_direct_failures": {
     "Seshnie Naidu": "HTTP Error 403: Forbidden"
   },
   "espncricinfo_direct_success_count": 0,
-  "espncricinfo_direct_checked_at": "2026-12-30T08:31:13.286461+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-30T08:38:37.710445+00:00",
   "espncricinfo_direct_version": 14
 }
