@@ -82,22 +82,30 @@ def main():
         if not fixture_xi_confirmed:
             data["official_playing_xi"]=saved_research_xi
     prior_teams={str(team.get("name") or ""):team for team in (data.get("teams") or [])}; prior_xi=data.get("official_playing_xi") or {}
-    try:
-        from xi_validation import validate_official_xi
-        xi_confirmed=(same_fixture or fixture_identity_matches) and validate_official_xi(data)[0]
-    except Exception:
-        xi_confirmed=False
+    # Apply the selected fixture identity before validating any persisted XI.
+    # A stored "confirmed" label is not proof: source, timestamp, fixture key
+    # and both exact 11-player lists must still validate for this fixture.
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
         "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
         "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
         "bcci_match_id":str(target.get("bcci_match_id") or ""),"bcci_match_url":str(target.get("bcci_match_url") or ""),
         "icc_match_url":str(target.get("icc_match_url") or ""),
         "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
+    try:
+        from xi_validation import validate_official_xi
+        xi_confirmed=(same_fixture or fixture_identity_matches) and bool(validate_official_xi(data)[0])
+    except Exception:
+        xi_confirmed=False
+    if not xi_confirmed and str((data.get("official_playing_xi") or {}).get("status") or "").casefold()=="confirmed":
+        data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},
+            "retrieval_provider":"Stored XI failed revalidation for the selected fixture; awaiting independently verified official XI"}
+    # Candidate XIs are discovery-only and must never survive a fixture load.
+    data.pop("official_playing_xi_candidate",None)
     if same_fixture:
         prior_squad=data.get("squad_source") or {}
-        data["squad_source"]={**prior_squad,"status":"published_match_squads","fixture_key":key,"source":source,
+        data["squad_source"]={**prior_squad,"status":"official_playing_xi" if xi_confirmed else "published_match_squads","fixture_key":key,"source":source,
             "checked_at":prior_squad.get("checked_at") or datetime.now(timezone.utc).isoformat(),"sources":team_sources,
-            "note":"Published match squads for this exact fixture; preview only, not the official playing XI."}
+            "note":"Verified XI for this exact fixture; squad extras removed." if xi_confirmed else "Published match squads for this exact fixture; preview only, not the official playing XI."}
         team_records=[]
         for name in names:
             prior_players={norm(p.get("name")):p for p in (prior_teams.get(name) or {}).get("players",[]) if p.get("name")}
@@ -122,7 +130,7 @@ def main():
             data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
         if not xi_confirmed:
             data["official_playing_xi"]={"status":"unconfirmed","target_match_key":key,"source":None,"announced_at":None,"teams":{},"retrieval_provider":"Awaiting independently verified official XI"}
-        data.pop("official_playing_xi_candidate",None); data["live_state"]={"dismissed_players":[],"last_updated":None,"source":"","match_id":""}
+        data["live_state"]={"dismissed_players":[],"last_updated":None,"source":"","match_id":""}
         data["research_refresh"]={"target_match_key":"","refreshed_at":""}
         for field in ("espncricinfo_direct_checked_at","espncricinfo_direct_version","tigzig_odi_checked_at","tigzig_odi_version","cricsheet_archives_checked",
             "cricsheet_history_checked_at","cricsheet_history_version","cricsheet_history_target_key","cricket_australia_player_history_checked_at",
