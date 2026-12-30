@@ -119,6 +119,12 @@ def _search_attempt(query, venue_slug, allowed_hosts):
     except SerperSearchError as exc:
         raise DiscoveryError("search_provider_unavailable",
                              "Serper Google Search request failed: " + str(exc)) from exc
+    if not str(html or "").strip():
+        counts = {"query": query, "raw_result_count": 0,
+                  "after_domain_filter_count": 0,
+                  "after_page_type_filter_count": 0, "canonical_url_count": 0}
+        print("Google venue discovery funnel: " + json.dumps(counts, sort_keys=True))
+        return [], counts
     lowered = str(html or "").casefold()
     challenge_terms = ("our systems have detected unusual traffic", "unusual traffic from your computer",
                        "before you continue to google", "consent.google.com", "recaptcha",
