@@ -8,8 +8,8 @@ from scripts import run_section_collectors as runner
 class IndependentSectionCollectorTests(unittest.TestCase):
     def test_google_gap_fill_precedes_optional_statsguru_fallback(self):
         self.assertTrue(runner.PRIMARY_COLLECTORS)
-        self.assertEqual(runner.GOOGLE_GAP_FILL[0][1], "fetch_google_player_histories.py")
-        self.assertEqual(runner.GOOGLE_GAP_FILL[-1][1], "google_it_bridge.py")
+        self.assertEqual(runner.GOOGLE_GAP_FILL[0][1], "google_it_bridge.py")
+        self.assertEqual(runner.GOOGLE_GAP_FILL[-1][1], "fetch_google_player_histories.py")
         self.assertNotIn("fetch_google_discovered_venue.py",
                          [item[1] for item in runner.GOOGLE_GAP_FILL])
         self.assertTrue(all(item not in runner.PRIMARY_COLLECTORS for item in runner.GOOGLE_GAP_FILL))
@@ -21,6 +21,30 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         for _, script, _ in (runner.PRIMARY_COLLECTORS + runner.GOOGLE_GAP_FILL
                              + runner.SHORT_CAREER_AUDITS + runner.OPTIONAL_FALLBACK_COLLECTORS):
             self.assertTrue((runner.ROOT / "scripts" / script).is_file(), script)
+
+    def test_match_level_report_sections_run_before_long_player_history_sources(self):
+        scripts = [item[1] for item in runner.PRIMARY_COLLECTORS]
+        panel_sources = [
+            "fetch_team_last_5_cricsheet.py",
+            "fetch_h2h_cricsheet.py",
+            "fetch_opencricket_research.py",
+            "fetch_fenstats_venue.py",
+            "fetch_official_league_sources.py",
+        ]
+        player_sources = [
+            "fetch_cricsheet_histories.py",
+            "fetch_northern_territory_top_end_histories.py",
+            "fetch_cricbuzz_player_histories.py",
+            "fetch_espn_player_histories.py",
+            "fetch_opencricket_profiles.py",
+            "fetch_cricket_australia_histories.py",
+            "fetch_pcb_top_end_histories.py",
+            "fetch_pavilion_t20_max_histories.py",
+            "fetch_bigballsdata_histories.py",
+        ]
+        self.assertEqual(scripts[:len(panel_sources)], panel_sources)
+        self.assertEqual(scripts[len(panel_sources):], player_sources)
+        self.assertEqual(runner.GOOGLE_GAP_FILL[0][1], "google_it_bridge.py")
 
     def test_primary_collectors_reserve_google_and_short_career_audit_budgets(self):
         google_budget = sum(cap for _, _, cap in runner.GOOGLE_GAP_FILL)
