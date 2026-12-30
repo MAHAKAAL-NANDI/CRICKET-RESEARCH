@@ -10,8 +10,8 @@ class MonitorRefreshTriggerTests(unittest.TestCase):
     def test_every_direct_monitor_script_call_is_a_push_trigger(self):
         monitor = (ROOT / ".github/workflows/cricbuzz-dismissal-monitor.yml").read_text(encoding="utf-8")
         schedule = (ROOT / ".github/workflows/monitor-schedule.yml").read_text(encoding="utf-8")
-        invoked = set(re.findall(r"python(?:3)?\\s+(scripts/[A-Za-z0-9_.-]+\\.py)", monitor))
-        watched = set(re.findall(r'- "(scripts/[^"]+\\.py)"', schedule))
+        invoked = set(re.findall(r"python(?:3)?\s+(scripts/[A-Za-z0-9_.-]+\.py)", monitor))
+        watched = set(re.findall(r'- "(scripts/[^"]+\.py)"', schedule))
         self.assertFalse(invoked - watched, f"Monitor dependencies missing from push filters: {sorted(invoked - watched)}")
 
     def test_report_rendering_and_validation_changes_trigger_monitor(self):
