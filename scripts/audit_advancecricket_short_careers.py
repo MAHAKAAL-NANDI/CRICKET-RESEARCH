@@ -81,11 +81,11 @@ def profile_t20_total(html, player_name):
         label = match.group(1).upper()
         counts[label] = max(counts.get(label, 0), int(match.group(3)))
     if not counts:
-        cricombo = re.search(r"\\bT20\\s+since\\s+20\\d{2}\\s*[|:]?\\s*(\\d+)\\b", visible, re.I)
+        cricombo = re.search(r"\bT20\s+since\s+20\d{2}\s*[|:]?\s*(\d+)\b", visible, re.I)
         if cricombo:
             counts["T20"] = int(cricombo.group(1))
     if not counts:
-        statz = re.search(r"\\b(\\d+)\\s+T20\\s+matches?\\s+on\\s+record\\b", visible, re.I)
+        statz = re.search(r"\b(\d+)\s+T20\s+matches?\s+on\s+record\b", visible, re.I)
         if statz:
             counts["T20"] = int(statz.group(1))
     if not counts:
@@ -385,18 +385,18 @@ def profile_confirms_no_t20(html, player_name):
     visible = " ".join(parser.parts).casefold()
     if norm(player_name) not in norm(visible):
         return False
-    if re.search(r"\\b\\d+\\s+T20\\s+matches?\\s+on\\s+record\\b", visible, re.I):
+    if re.search(r"\b\d+\s+T20\s+matches?\s+on\s+record\b", visible, re.I):
         return False
     # Statz.ai describes this table as its complete format index. A listed
     # career-format table with no T20/T20I/IT20 row is explicit zero coverage.
     has_complete_index = (
         "every format on our scorecards" in visible
-        and re.search(r"\\bformat\\s+match(?:es)?\\b", visible, re.I)
+        and re.search(r"\bformat\s+match(?:es)?\b", visible, re.I)
     )
     if not has_complete_index:
         return False
     format_rows = re.findall(
-        r"\\b(first[- ]class|list a|t10|t20i|it20|t20l|t20|bbl|ipl|psl|sa20)\\s+(\\d+)\\b",
+        r"\b(first[- ]class|list a|t10|t20i|it20|t20l|t20|bbl|ipl|psl|sa20)\s+(\d+)\b",
         visible,
         re.I,
     )
