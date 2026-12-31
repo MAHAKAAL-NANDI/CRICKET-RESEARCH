@@ -207,6 +207,82 @@ def snapshot_scorecard(snapshot, player_name, record):
     return item
 
 
+
+def capture_identity_page_evidence(player, fetcher=None):
+    """Fetch and retain two real identity pages before identity readiness is evaluated.
+
+    Candidate URLs must already be attached to the player by a source-specific
+    collector. This function never manufactures URLs or identity claims.
+    """
+    from urllib.parse import urlsplit
+
+    identity = player.get("history_identity_corroboration")
+    if not isinstance(identity, dict):
+        return False, "identity claims/source URLs are not configured"
+    claims = {
+        "stable_player_id": str(identity.get("stable_player_id") or "").strip(),
+        "date_of_birth": str(identity.get("date_of_birth") or "").strip(),
+        "team": str(identity.get("team") or "").strip(),
+        "country": str(identity.get("country") or "").strip(),
+    }
+    if any(not value for value in claims.values()):
+        return False, "one or more required identity claims are missing"
+
+    official_hosts = {"cricket.com.au", "icc-cricket.com", "cricclubs.com"}
+    independent_hosts = {
+        "cricsheet.org", "cricbuzz.com", "cricketarchive.com", "advancecricket.com",
+    }
+    candidates = list(identity.get("source_urls") or [])
+    for item in identity.get("source_evidence") or []:
+        if isinstance(item, dict):
+            candidates.append(item.get("source_url"))
+    fetcher = fetcher or fetch
+    evidence = []
+    seen_hosts = set()
+    for candidate in candidates:
+        url = str(candidate or "").strip()
+        try:
+            parsed = urlsplit(url)
+            _ = parsed.port
+            host = (parsed.hostname or "").casefold().removeprefix("www.").rstrip(".")
+        except ValueError:
+            continue
+        if parsed.scheme != "https" or parsed.username is not None or parsed.password is not None:
+            continue
+        if host not in official_hosts | independent_hosts or host in seen_hosts:
+            continue
+        try:
+            raw = fetcher(url)
+            if isinstance(raw, str):
+                body = raw
+            elif isinstance(raw, bytes):
+                body = raw.decode("utf-8", "replace")
+            else:
+                continue
+            if not body or len(body.encode("utf-8")) > 2_000_000:
+                continue
+            normalized = " ".join(body.casefold().split())
+            if any(" ".join(value.casefold().split()) not in normalized for value in claims.values()):
+                continue
+        except Exception:
+            continue
+        evidence.append({
+            "source_url": url,
+            "response_body": body,
+            "content_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        })
+        seen_hosts.add(host)
+        if len(seen_hosts & official_hosts) and len(seen_hosts & independent_hosts):
+            break
+
+    if not (seen_hosts & official_hosts and seen_hosts & independent_hosts):
+        identity.pop("source_evidence", None)
+        return False, "could not fetch matching identity claims from both approved official and independent pages"
+    identity["source_evidence"] = evidence
+    identity["source_evidence_captured_at"] = datetime.now(timezone.utc).isoformat()
+    return True, "captured and hashed official plus independent identity-page response bodies"
+
 def audit_player(player, target_date, snapshot=None):
     name = str(player.get("name") or "").strip()
     profile_url = PROFILE_URLS.get(norm(name))
@@ -328,15 +404,23 @@ def main():
     audited = 0
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
-            if norm(player.get("name")) not in PROFILE_URLS:
+            name = str(player.get("name") or "Unknown player")
+            captured, capture_message = capture_identity_page_evidence(player)
+            if not captured:
+                player["history_identity_capture_status"] = "not_verified"
+                player["history_identity_capture_note"] = capture_message
+            else:
+                player["history_identity_capture_status"] = "verified"
+                player["history_identity_capture_note"] = capture_message
+            if norm(name) not in PROFILE_URLS:
                 continue
             try:
                 changed, message = audit_player(player, target_date, snapshot=snapshot)
                 audited += int(changed)
-                print(f"{player.get('name')}: {message}")
+                print(f"{name}: {message}; identity evidence: {capture_message}")
             except Exception as exc:
-                failures[str(player.get("name") or "")] = str(exc)[:240]
-                print(f"AdvanceCricket short-career audit unavailable for {player.get('name')}: {str(exc)[:240]}")
+                failures[name] = str(exc)[:240]
+                print(f"AdvanceCricket short-career audit unavailable for {name}: {str(exc)[:240]}")
     data["advancecricket_short_career_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["advancecricket_short_career_target_key"] = "|".join(
         str((data.get("target_match") or {}).get(key) or "")
