@@ -66,6 +66,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
                 "gender": "male",
                 "match_id": f"m{day}",
                 "source": f"https://cricsheet.org/matches/m{day}",
+                "fetched_at": "2026-12-27T12:00:00+00:00",
                 "batting": {"runs": day},
                 "bowling": {"status": "did_not_bowl"},
             } for day in range(1, 7)],
