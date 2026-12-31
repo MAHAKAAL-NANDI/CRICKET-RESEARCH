@@ -93,7 +93,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
     def test_synthetic_six_column_player_matches_table_is_parsed(self):
         from pathlib import Path
 
-        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_jake_scott_six_column.html"
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_jake_scott_six_column_synthetic.html"
         rows = rows_from_html(fixture.read_text(encoding="utf-8"))
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["format"], "T20")
@@ -106,7 +106,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
     def test_synthetic_five_column_player_matches_table_is_parsed(self):
         from pathlib import Path
 
-        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_harry_dixon_five_column.html"
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_harry_dixon_five_column_synthetic.html"
         rows = rows_from_html(fixture.read_text(encoding="utf-8"))
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["format"], "T20")
