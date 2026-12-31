@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from html import escape
 from pathlib import Path
 
 # Direct script execution places scripts/ on sys.path; add the repository root.
@@ -159,6 +160,85 @@ class ProfileIdentityParser(HTMLParser):
             self.in_heading = False
 
 
+class DuckDuckGoResultParser(HTMLParser):
+    """Unwrap DDG redirect links into direct URLs for strict source-specific parsing."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        href = dict(attrs).get("href") or ""
+        parsed = urllib.parse.urlsplit(href)
+        params = urllib.parse.parse_qs(parsed.query)
+        target = (params.get("uddg") or params.get("url") or params.get("q") or [""])[0]
+        if target:
+            href = urllib.parse.unquote(target)
+            parsed = urllib.parse.urlsplit(href)
+        if parsed.scheme == "https" and parsed.hostname:
+            self.urls.append(urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, ""))
+
+
+def duckduckgo_search_links(query, searcher=None):
+    """Run a secondary public search-engine query after Google discovery fails."""
+    search = searcher or fetch
+    url = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": query})
+    page = search(url)
+    body = getattr(page, "text", page)
+    if isinstance(body, bytes):
+        body = body.decode("utf-8", errors="replace")
+    parser = DuckDuckGoResultParser()
+    parser.feed(str(body or ""))
+    return parser.urls
+
+
+def duckduckgo_cricbuzz_candidates(player_name, target_date, player_id=None, searcher=None):
+    name = str(player_name or "").strip()
+    queries = (
+        f'"{name}" site:cricbuzz.com/player-match-performance/match T20',
+        f'"{name}" site:cricbuzz.com/live-cricket-scorecard T20 scorecard',
+        f'"{name}" site:cricbuzz.com/cricket-match-facts T20 scorecard',
+    )
+    unique = {}
+    for query in queries:
+        try:
+            urls = duckduckgo_search_links(query, searcher=searcher)
+        except Exception as exc:
+            print(f"DuckDuckGo Cricbuzz fallback query failed for {name}: {exc}")
+            continue
+        # Existing parser applies Cricbuzz host and endpoint allowlists to URLs.
+        parser = GoogleCricbuzzPerformanceParser()
+        parser.feed("".join(f'<a href="{escape(url, quote=True)}">result</a>' for url in urls))
+        for item in parser.matches:
+            if player_id and item.get("player_id") and str(item["player_id"]) != str(player_id):
+                continue
+            unique[item["match_id"]] = item
+        if len(unique) >= 15:
+            break
+    return list(unique.values())
+
+
+def duckduckgo_espn_profile_candidates(player_name, searcher=None):
+    name = str(player_name or "").strip()
+    queries = (
+        f'"{name}" site:espncricinfo.com/cricketers profile',
+        f'"{name}" ESPNcricinfo cricketer T20',
+    )
+    unique = {}
+    for query in queries:
+        try:
+            urls = duckduckgo_search_links(query, searcher=searcher)
+        except Exception as exc:
+            print(f"DuckDuckGo ESPN profile fallback query failed for {name}: {exc}")
+            continue
+        parser = GooglePlayerProfileParser()
+        parser.feed("".join(f'<a href="{escape(url, quote=True)}">result</a>' for url in urls))
+        for item in parser.profiles:
+            unique[item["player_id"]] = item
+    return list(unique.values())
+
+
 class GoogleCricbuzzPerformanceParser(HTMLParser):
     """Extract Cricbuzz match IDs from performance pages and scorecard URLs.
 
@@ -296,8 +376,12 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         if len(unique) >= 15:
             break
     if not unique:
+        fallback = duckduckgo_cricbuzz_candidates(name, target_date, player_id, searcher=search)
+        for item in fallback:
+            unique[item["match_id"]] = item
+    if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable Cricbuzz performance links across all query variants."
-        raise RuntimeError("Google Cricbuzz match-history discovery produced no usable candidates: " + details)
+        raise RuntimeError("Google/DuckDuckGo Cricbuzz match-history discovery produced no usable candidates: " + details)
     return list(unique.values())
 
 
@@ -707,8 +791,12 @@ def google_profile_candidates(player_name, searcher=None):
         for item in parser.profiles:
             unique[item["player_id"]] = item
     if not unique:
+        fallback = duckduckgo_espn_profile_candidates(name, searcher=search)
+        for item in fallback:
+            unique[item["player_id"]] = item
+    if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable ESPNcricinfo profile links across all query variants."
-        raise RuntimeError("Google player-profile discovery produced no usable candidates: " + details)
+        raise RuntimeError("Google/DuckDuckGo player-profile discovery produced no usable candidates: " + details)
     return list(unique.values())
 
 
