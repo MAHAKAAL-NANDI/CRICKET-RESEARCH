@@ -54,7 +54,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         profile = resolve_google_profile("Sample Player", searcher=searcher, fetcher=fetcher)
         self.assertEqual(profile["player_id"], "12345")
 
-    def test_verified_registry_profile_is_used_when_google_returns_no_links(self):
+    def test_registry_profile_candidate_is_used_when_google_returns_no_links(self):
         # These squad players have independently reviewed profile IDs in the
         # shared ESPN registry; Google link parsing must not be the only route.
         for name, profile_slug in (
