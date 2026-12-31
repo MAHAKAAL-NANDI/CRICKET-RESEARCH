@@ -149,6 +149,8 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         self.assertEqual(diagnostic["diagnostic_source"], "ESPNcricinfo profile match summary")
         self.assertNotIn("match_id", diagnostic)
         self.assertNotIn("source_url", diagnostic)
+        self.assertNotIn("fetched_at", diagnostic)
+        self.assertEqual(diagnostic["identity_status"], "name_match_only_unverified")
         self.assertEqual(verified_t20_history_count(player["recent_matches"], "2026-12-28", "male"), 0)
 
     def test_ten_google_profile_summary_rows_never_complete_history(self):
