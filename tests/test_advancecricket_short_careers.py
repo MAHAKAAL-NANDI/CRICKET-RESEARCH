@@ -217,7 +217,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
 
         ca_body=json.dumps({"players":[{"id":"77","displayName":"Example Player","dob":"2000-01-01"}]})
         cricbuzz_body=(
-            "<html><img alt='example-player'><h1>Example Player</h1><img alt='Example Country'>"
+            "<html><img alt='example-player'><h1>Example Player</h1><img alt='Example Country'><h2>PERSONAL INFORMATION</h2>"
             "<h2>PERSONAL INFORMATION</h2><div>Born January 01, 2000 (26 years)</div>"
             "<div>Teams Example Club, Other Club</div><h3>ICC RANKINGS</h3></html>"
         )
@@ -244,7 +244,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
 
         # A national-team player's country and current team can be identical.
         same_country_team_body=(
-            "<html><h1>Example Player</h1><img alt='Example Country'>"
+            "<html><h1>Example Player</h1><img alt='Example Country'><h2>PERSONAL INFORMATION</h2>"
             "<div>Born January 01, 2000</div><div>Teams Example Country</div>"
             "<h3>ICC RANKINGS</h3></html>"
         )
@@ -269,11 +269,11 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             },
             "cricbuzz_profile_url":"https://www.cricbuzz.com/profiles/123/example-player",
         }
-        wrong_dob="<html><h1>Example Player</h1><img alt='Example Country'><div>Born January 02, 2000</div><div>Teams Example Club</div><h3>ICC RANKINGS</h3></html>"
+        wrong_dob="<html><h1>Example Player</h1><img alt='Example Country'><h2>PERSONAL INFORMATION</h2><div>Born January 02, 2000</div><div>Teams Example Club</div><h3>ICC RANKINGS</h3></html>"
         captured,message=capture_identity_page_evidence(dict(base),"Example Club",fetcher=Mock(return_value=wrong_dob))
         self.assertFalse(captured)
         self.assertIn("dates of birth do not match",message)
-        missing_team="<html><h1>Example Player</h1><img alt='Example Country'><div>Born January 01, 2000</div><div>Teams Other Club</div><h3>ICC RANKINGS</h3></html>"
+        missing_team="<html><h1>Example Player</h1><img alt='Example Country'><h2>PERSONAL INFORMATION</h2><div>Born January 01, 2000</div><div>Teams Other Club</div><h3>ICC RANKINGS</h3></html>"
         captured,message=capture_identity_page_evidence(dict(base),"Example Club",fetcher=Mock(return_value=missing_team))
         self.assertFalse(captured)
         self.assertIn("does not list",message)
