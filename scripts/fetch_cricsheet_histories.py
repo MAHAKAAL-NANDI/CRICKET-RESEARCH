@@ -1124,6 +1124,7 @@ def main():
                 if (record.get("source") == bbl_archive_url
                         or record.get("original_source_url") == bbl_archive_url):
                     record["source_snapshot_latest_match_date"] = bbl_archive_latest_match_date
+                    record["target_match_date"] = target_date
 
     for key, player in player_by_key.items():
         combined = merge_records(player.get("recent_matches") or [], found.get(key) or [])
