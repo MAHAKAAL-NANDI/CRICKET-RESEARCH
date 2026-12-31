@@ -197,74 +197,96 @@ def _normalized_audit_host(host):
         return ""
 
 
+
+def _identity_date_in_body(body, iso_date):
+    try:
+        day=datetime.strptime(str(iso_date),"%Y-%m-%d").date()
+    except ValueError:
+        return False
+    variants=(day.isoformat(),day.strftime("%B %d, %Y"),day.strftime("%b %d, %Y"),
+              day.strftime("%d %B %Y"),day.strftime("%d %b %Y"),day.strftime("%d/%m/%Y"))
+    folded=" ".join(str(body or "").casefold().split())
+    return any(value.casefold() in folded for value in variants)
+
+
 def _has_identity_corroboration(player):
-    """Require two captured source-page bodies that independently support identity claims.
+    """Validate official CA identity plus independent Cricbuzz profile evidence.
 
-    Each evidence item carries the exact fetched response body and its SHA-256.
-    This binds the claimed identity fields to retained source material rather than
-    accepting a list of URLs plus caller-asserted DOB/team/country metadata.
+    Provider IDs are provider-specific: CA's stable player ID must occur in its
+    official profile response, while Cricbuzz's distinct ID must be bound to its
+    canonical profile URL. Both sources must agree on exact player name and DOB;
+    the independent profile must also list the current team and country.
     """
-    identity = player.get("history_identity_corroboration")
-    if not isinstance(identity, dict):
+    identity=player.get("history_identity_corroboration")
+    if not isinstance(identity,dict):
         return False
-    claims = {
-        "stable_player_id": str(identity.get("stable_player_id") or "").strip(),
-        "date_of_birth": str(identity.get("date_of_birth") or "").strip(),
-        "team": str(identity.get("team") or "").strip(),
-        "country": str(identity.get("country") or "").strip(),
-    }
-    if any(not value for value in claims.values()):
-        return False
-
-    evidence = identity.get("source_evidence")
-    if not isinstance(evidence, list) or len(evidence) < 2:
+    stable_id=str(identity.get("stable_player_id") or "").strip()
+    player_name=str(identity.get("player_name") or "").strip()
+    dob=str(identity.get("date_of_birth") or "").strip()
+    team=str(identity.get("team") or "").strip()
+    country=str(identity.get("country") or "").strip()
+    evidence=identity.get("source_evidence")
+    if not all((stable_id,player_name,dob,team,country)) or not isinstance(evidence,list) or len(evidence)!=2:
         return False
 
-    official_hosts = {"cricket.com.au", "icc-cricket.com", "cricclubs.com"}
-    independent_hosts = {
-        "cricsheet.org", "cricbuzz.com", "cricketarchive.com", "advancecricket.com",
-    }
-    verified_hosts = set()
+    official_hosts={"apiv2.cricket.com.au"}
+    independent_hosts={"cricbuzz.com"}
+    found_official=False
+    found_independent=False
+    verified_hosts=set()
     for item in evidence:
-        if not isinstance(item, dict):
+        if not isinstance(item,dict):
             return False
-        source_url = str(item.get("source_url") or "").strip()
-        body = item.get("response_body")
-        digest = str(item.get("content_sha256") or "").strip().casefold()
-        retrieved_at = str(item.get("retrieved_at") or "").strip()
-        if not isinstance(body, str) or not body or len(body) > 2_000_000:
+        source_url=str(item.get("source_url") or "").strip()
+        source_id=str(item.get("source_player_id") or "").strip()
+        body=item.get("response_body")
+        digest=str(item.get("content_sha256") or "").strip().casefold()
+        retrieved_at=str(item.get("retrieved_at") or "").strip()
+        if not isinstance(body,str) or not body or len(body)>2_000_000:
             return False
         try:
-            parsed = urlparse(source_url)
-            _ = parsed.port
-            host = _normalized_audit_host(parsed.hostname).removeprefix("www.")
-            timestamp = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
-        except (TypeError, ValueError):
+            parsed=urlparse(source_url)
+            _=parsed.port
+            host=_normalized_audit_host(parsed.hostname).removeprefix("www.")
+            timestamp=datetime.fromisoformat(retrieved_at.replace("Z","+00:00"))
+        except (TypeError,ValueError):
             return False
-        if (parsed.scheme != "https" or not host or parsed.username is not None
+        if (parsed.scheme!="https" or not host or parsed.username is not None
                 or parsed.password is not None or timestamp.tzinfo is None
-                or timestamp > datetime.now(timezone.utc)):
+                or timestamp>datetime.now(timezone.utc)):
             return False
         if host not in official_hosts | independent_hosts:
             return False
-        actual_digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
-        if not re.fullmatch(r"[0-9a-f]{64}", digest) or digest != actual_digest:
+        if not re.fullmatch(r"[0-9a-f]{64}",digest) or hashlib.sha256(body.encode("utf-8")).hexdigest()!=digest:
             return False
-        normalized_body = " ".join(body.casefold().split())
-        # Require every claimed identity attribute to be present in the captured
-        # page response. This is intentionally conservative: ambiguous or
-        # differently formatted identity data remains not-ready for manual review.
-        if any(" ".join(value.casefold().split()) not in normalized_body
-               for value in claims.values()):
+        if norm(player_name) not in norm(body) or not _identity_date_in_body(body,dob):
             return False
+        if host in official_hosts:
+            if found_official or source_id!=stable_id or stable_id not in body:
+                return False
+            try:
+                payload=json.loads(body)
+                rows=payload.get("players") or []
+                row=next((entry for entry in rows if isinstance(entry,dict)
+                          and str(entry.get("id") or "")==stable_id),None)
+            except (TypeError,ValueError):
+                return False
+            if not row or norm(row.get("displayName"))!=norm(player_name):
+                return False
+            found_official=True
+        else:
+            if found_independent:
+                return False
+            match=re.fullmatch(r"/profiles/(\d+)/[a-z0-9-]+/?",parsed.path,re.I)
+            if not match or source_id!=match.group(1):
+                return False
+            normalized_body=" ".join(body.casefold().split())
+            if (" ".join(team.casefold().split()) not in normalized_body
+                    or " ".join(country.casefold().split()) not in normalized_body):
+                return False
+            found_independent=True
         verified_hosts.add(host)
-
-    return (
-        len(verified_hosts) >= 2
-        and bool(verified_hosts & official_hosts)
-        and bool(verified_hosts & independent_hosts)
-    )
-
+    return found_official and found_independent and len(verified_hosts)==2
 
 def validate_player_history_coverage(player):
     """Require ten verified appearances or structured, reconciled proof of a shorter career."""
