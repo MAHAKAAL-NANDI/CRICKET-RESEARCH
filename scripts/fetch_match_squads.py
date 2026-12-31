@@ -22,14 +22,13 @@ def norm(value):
 
 def title_matches_fixture_teams(title, expected):
     """Match ordered fixture team names separated by common cricket title forms."""
-    normalized_title = re.sub(r"\\s+", " ", str(title or "")).strip()
+    normalized_title = re.sub(r"\s+", " ", str(title or "")).strip()
     pattern = (
-        r"^\\s*" + re.escape(str(expected[0]))
-        + r"\\s+(?:v|vs\\.?|versus)\\s+"
-        + re.escape(str(expected[1])) + r"(?:\\s*[:|,-].*|\\s*)$"
+        r"^\s*" + re.escape(str(expected[0]))
+        + r"\s+(?:v|vs\.?|versus)\s+"
+        + re.escape(str(expected[1])) + r"(?:\s*[:|,-].*|\s*)$"
     )
     return bool(re.search(pattern, normalized_title, flags=re.I))
-
 
 ROLE_ALIASES = {
     "batsman": "Batsman", "batter": "Batsman", "batters": "Batsman",
