@@ -235,7 +235,7 @@ def resolve_player_id(name):
         return meta_id
     registered_id=PLAYER_IDS.get(registry_name_key(name)) or LEGACY_PLAYER_IDS.get(str(name or "").strip())
     if registered_id:
-        print("Resolved ESPNcricinfo ID from verified local profile registry: "+str(name)+" -> "+str(registered_id))
+        print("Resolved ESPNcricinfo ID from local diagnostic candidate registry: "+str(name)+" -> "+str(registered_id))
         return str(registered_id)
     print("No exact ESPN metadata name match; attempting public Statsguru search for "+str(name))
     query=urllib.parse.quote(str(name or "").strip())
