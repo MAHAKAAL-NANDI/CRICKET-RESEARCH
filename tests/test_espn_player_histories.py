@@ -91,6 +91,21 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
 
+    def test_captured_live_six_column_player_matches_table_is_parsed(self):
+        from pathlib import Path
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_jake_scott_six_column.html"
+        rows = rows_from_html(fixture.read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["format"], "T20")
+        self.assertEqual(rows[0]["date"], "25-Dec-2026")
+        self.assertEqual(rows[0]["bowl"], "--")
+        record = to_record(rows[0], "2026-12-31", "Jake Scott", "1512023")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["match_id"], "espn_scorecard:1545509")
+        self.assertEqual(record["batting"], {"status": "did_not_bat"})
+        self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
+
     def test_captured_live_five_column_player_matches_table_is_parsed(self):
         from pathlib import Path
 
