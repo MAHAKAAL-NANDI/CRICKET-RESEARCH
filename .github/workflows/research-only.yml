@@ -55,6 +55,8 @@ on:
       - tests/test_opencricket_research.py
       - scripts/fetch_opencricket_research.py
       - tests/test_official_board_xi_verifier.py
+      - scripts/serper_search.py
+      - tests/test_serper_search.py
       - tests/test_opencricket_profiles.py
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
