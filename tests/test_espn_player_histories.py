@@ -90,7 +90,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["batting"], {"status": "did_not_bat"})
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
-    def test_captured_live_six_column_player_matches_table_is_parsed(self):
+    def test_synthetic_six_column_player_matches_table_is_parsed(self):
         from pathlib import Path
 
         fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_jake_scott_six_column.html"
@@ -105,7 +105,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["batting"], {"status": "did_not_bat"})
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
-    def test_captured_live_five_column_player_matches_table_is_parsed(self):
+    def test_synthetic_five_column_player_matches_table_is_parsed(self):
         from pathlib import Path
 
         fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_harry_dixon_five_column.html"
@@ -120,11 +120,11 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["batting"]["runs"], 16)
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
-    def test_live_austin_anlezark_profile_heading_and_match_table_parse(self):
+    def test_synthetic_austin_anlezark_profile_heading_and_match_table_parse(self):
         from pathlib import Path
         from scripts.espn_profile_registry import identity_name_matches
 
-        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_live_capture.html"
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_synthetic.html"
         html = fixture.read_text(encoding="utf-8")
         self.assertIn("<h1", html)
         self.assertTrue(identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
