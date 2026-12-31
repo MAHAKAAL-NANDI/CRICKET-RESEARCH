@@ -13,7 +13,7 @@
     "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scorecard/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
     "cricbuzz_squad_url": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
     "squad_fallback_sources": [
-      "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+      "https://www.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27"
     ],
     "sources": [
       "https://www.cricket.com.au/matches/CA%3A40737/melbourne-renegades-men-sydney-sixers-men-match-19",
@@ -21,10 +21,10 @@
       "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27"
     ]
   },
-  "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
+  "squad_source": "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
   "squad_sources": {
-    "Melbourne Renegades": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
-    "Sydney Sixers": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27"
+    "Melbourne Renegades": "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+    "Sydney Sixers": "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
   },
   "squads": {
     "Melbourne Renegades": [
