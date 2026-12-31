@@ -448,6 +448,39 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         self.assertEqual(player["recent_matches"][0]["source_name"], "Cricbuzz scorecard")
 
 
+
+    def setUp(self):
+        from scripts import fetch_google_player_histories as module
+        module._DDG_BREAKER.update({"open": False, "reason": ""})
+
+    def test_http_202_opens_run_wide_ddg_breaker(self):
+        import urllib.error
+        from scripts import fetch_google_player_histories as module
+        calls = []
+
+        def deferred(url):
+            calls.append(url)
+            raise urllib.error.HTTPError(url, 202, "Accepted", {}, None)
+
+        with self.assertRaisesRegex(module.DuckDuckGoChallengeError, "HTTP 202"):
+            module.duckduckgo_search_links("first query", searcher=deferred)
+        self.assertEqual(module.duckduckgo_search_links("second query", searcher=deferred), [])
+        self.assertEqual(len(calls), 1)
+
+    def test_http_200_challenge_html_opens_run_wide_ddg_breaker(self):
+        from scripts import fetch_google_player_histories as module
+        calls = []
+
+        def challenged(url):
+            calls.append(url)
+            return "<html><div class='anomaly-modal'>automated requests</div></html>"
+
+        with self.assertRaisesRegex(module.DuckDuckGoChallengeError, "challenge HTML"):
+            module.duckduckgo_search_links("first query", searcher=challenged)
+        self.assertEqual(module.duckduckgo_search_links("second query", searcher=challenged), [])
+        self.assertEqual(len(calls), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
 
