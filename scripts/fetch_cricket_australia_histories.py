@@ -350,6 +350,7 @@ def main():
                 wanted[key]=p["name"]
                 players[key]=p
     if not wanted: raise SystemExit("No squad players.")
+    identity_target_keys={key for key,p in players.items() if p.get("cricbuzz_profile_url")}
     # The /fixtures?year=... parameter is not a reliable historical filter.
     # Use Cricket Australia's full competition catalogue, then query each
     # discovered men's T20 competition by its official competition ID.
@@ -414,7 +415,6 @@ def main():
             break
     # Resolve the official player IDs obtained from exact-name scorecard rosters
     # into Cricket Australia's own profile records, retaining the exact API body.
-    identity_target_keys={key for key,p in players.items() if p.get("cricbuzz_profile_url")}
     if ca_player_ids and identity_target_keys:
         ids=sorted({ca_player_ids[key] for key in identity_target_keys if key in ca_player_ids})
         try:
