@@ -198,9 +198,11 @@ def to_record(row, target_date, player_name, player_id, target_gender="male"):
                 "runs": sum(x["runs"] for x in bowl_figures),
                 "innings_figures": bowl_figures, "status": "overs_not_reported"}
                if bowl_figures is not None else {"status": "did_not_bowl"})
-    # Profile tables are diagnostic summaries, not retrieved scorecards; do not\n    # stamp them with a scorecard retrieval timestamp or provenance fields.\n    return {\n        "date": date,
+    # Profile tables are diagnostic summaries, not retrieved scorecards; do not
+    # stamp them with a scorecard retrieval timestamp or provenance fields.
+    return {
+        "date": date,
         "match_date": date,
-        "fetched_at": fetched_at,
         "opponent": str(row.get("match") or "").strip(),
         "competition": "ESPNcricinfo player match history",
         "venue": str(row.get("ground") or "").strip(),
