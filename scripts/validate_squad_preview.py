@@ -293,7 +293,10 @@ def main():
     squad = data.get("squad_source") or {}
     status = str(squad.get("status") or "")
     source = str(squad.get("source") or "")
-    match_squad = status == "published_match_squads"
+    match_squad = (
+        status == "published_match_squads"
+        and (squad.get("refresh_verified") is True or squad.get("snapshot_verified") is True)
+    )
     roster_preview = (
         status == "published_squad"
         and squad.get("fixture_key") == key
