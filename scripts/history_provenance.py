@@ -16,19 +16,23 @@ SOURCE_NAMES_BY_HOST = {
 }
 
 
+def _host_matches_domain(host, domain):
+    """Match a provider domain and all of its subdomains without suffix ambiguity."""
+    return host == domain or host.endswith("." + domain)
+
+
 def source_name_for_url(source_url):
-    """Return the canonical provider label for known hosts; otherwise None."""
+    """Return the canonical provider label for known hosts and their subdomains."""
     try:
         host = (urlsplit(str(source_url or "")).hostname or "").casefold()
     except ValueError:
         return None
-    if host.startswith("www."):
-        host = host[4:]
-    if host.startswith("m."):
-        host = host[2:]
     if host == "apiv2.cricket.com.au":
         return SOURCE_NAMES_BY_HOST["apiv2.cricket.com.au"]
-    return SOURCE_NAMES_BY_HOST.get(host)
+    for domain, label in SOURCE_NAMES_BY_HOST.items():
+        if _host_matches_domain(host, domain):
+            return label
+    return None
 
 
 def canonicalize_history_record(record, verified_at=None):
@@ -59,7 +63,13 @@ def canonicalize_history_record(record, verified_at=None):
 
 
 def is_unverified_espn_profile_summary(record):
-    """Identify ESPN-hosted rows lacking proof that the full scorecard was fetched."""
+    """Fail closed on ESPN-hosted rows until fetched scorecard bytes are verifiably hashed.
+
+    A 64-character value alone cannot prove that a hash was computed from fetched
+    scorecard bytes. No current ESPN collector supplies a persisted, independently
+    checkable scorecard artifact, so all ESPN/cricinfo-hosted rows remain ineligible
+    for readiness, regardless of a caller-supplied content_sha256 field.
+    """
     if not isinstance(record, dict):
         return False
     source_url = str(record.get("source_url") or record.get("source") or "").strip()
@@ -67,16 +77,8 @@ def is_unverified_espn_profile_summary(record):
         host = (urlsplit(source_url).hostname or "").casefold()
     except ValueError:
         return False
-    if host.startswith("www."):
-        host = host[4:]
-    if host.startswith("m."):
-        host = host[2:]
-    return (
-        host in {"espncricinfo.com", "cricinfo.com"}
-        and not re.fullmatch(
-            r"[0-9a-f]{64}", str(record.get("content_sha256") or "").casefold()
-        )
-    )
+    return any(_host_matches_domain(host, domain)
+               for domain in ("espncricinfo.com", "cricinfo.com"))
 
 
 def is_complete_history_provenance(record):
