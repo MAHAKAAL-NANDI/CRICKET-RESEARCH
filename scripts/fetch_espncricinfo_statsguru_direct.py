@@ -472,5 +472,5 @@ def main():
 if __name__=="__main__":
     try: main()
     except Exception as exc:
-        print("Direct Statsguru fallback failed safely: "+str(exc),file=sys.stderr)
+        print("Direct Statsguru collector failed safely: "+str(exc),file=sys.stderr)
         sys.exit(1)
