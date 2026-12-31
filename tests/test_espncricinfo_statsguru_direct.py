@@ -46,8 +46,20 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             "bowling": {"wickets": 2},
         }]
         normalized, count = finalize_history_rows(rows)
-        self.assertEqual(count, 1)
+        self.assertEqual(count, 0, "ESPN profile/Statsguru evidence is diagnostic-only")
         self.assertEqual(normalized[0]["batting"], {"status": "did_not_bat"})
+
+    def test_finalize_history_rows_never_counts_profile_summary_shape(self):
+        row = {
+            "date": "2026-12-19", "opponent": "Opponent",
+            "match_id": "espn_scorecard:987654",
+            "source": "https://www.espncricinfo.com/series/example/full-scorecard/987654",
+            "source_name": "ESPNcricinfo scorecard",
+            "match_date": "2026-12-19", "fetched_at": "2026-12-20T12:00:00Z",
+            "batting": {"runs": 22}, "bowling": {"wickets": 1},
+        }
+        _, count = finalize_history_rows([row])
+        self.assertEqual(count, 0)
 
     def test_final_normalizer_downgrades_stale_complete_status_for_six_records(self):
         from scripts.enforce_t20_histories import normalize_histories
