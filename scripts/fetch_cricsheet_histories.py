@@ -405,6 +405,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
         "competition": (info.get("event") or {}).get("name") or archive_name,
         "venue": venue, "source": BASE_URL + slug, "match_id": Path(filename).stem,
         "gender": TARGET_GENDER,
+        "archive_name": archive_name,
     }
 
 
@@ -616,6 +617,52 @@ def build_same_ground_by_team(rows, team_names):
 
 
 
+def build_same_ground_coverage_index(rows, team_names, target_date, source_url,
+                                    archive_json_files, archive_matches_read):
+    """Prove target-team MCG appearance coverage from the dedicated men's BBL archive.
+
+    Cricsheet publishes a separate complete men's Big Bash League archive. The
+    index is complete only when every JSON file in that archive was parsed.
+    """
+    eligible = [
+        row for row in (rows or [])
+        if isinstance(row, dict)
+        and str(row.get("source") or "") == source_url
+        and str(row.get("gender") or "").casefold() == "male"
+        and str(row.get("format") or "").upper() in {"T20", "T20I", "IT20"}
+        and str(row.get("date") or "") < str(target_date)
+    ]
+    counts = {}
+    for team in team_names:
+        ids = {
+            str(row.get("match_id") or "")
+            for row in eligible
+            if str(row.get("match_id") or "")
+            and norm(team) in [norm(side) for side in re.split(
+                r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I
+            )]
+        }
+        counts[team] = len(ids)
+    complete = (
+        len(team_names) == 2
+        and isinstance(archive_json_files, int) and archive_json_files > 0
+        and isinstance(archive_matches_read, int)
+        and archive_matches_read == archive_json_files
+        and all(counts.get(team, 0) >= 1 for team in team_names)
+    )
+    return {
+        "complete": bool(complete),
+        "source_name": "Cricsheet Big Bash League men's archive",
+        "source_url": source_url,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "target_date": str(target_date),
+        "archive_json_files": archive_json_files,
+        "archive_matches_read": archive_matches_read,
+        "venue_match_count": len(eligible),
+        "team_appearances_before_fixture": counts,
+    }
+
+
 def merge_same_ground_coverage(existing, discovered_rows, team_names):
     """Merge scorecards without discarding an independently verified venue audit.
 
@@ -745,6 +792,7 @@ def main():
         # IPL and men's T20 internationals are scanned alongside all_json;
         # every record is still filtered by format, gender and cutoff date.
         ARCHIVES = [
+            ("Cricsheet Big Bash League archive", "bbl_male_json.zip"),
             ("Cricsheet IPL archive", "ipl_json.zip"),
             ("Cricsheet men's T20 archive", "t20s_male_json.zip"),
             ("All Cricsheet matches (target format filtered)", "all_json.zip"),
@@ -832,6 +880,9 @@ def main():
     target_teams=[str((data.get("target_match") or {}).get("team_1") or ""),str((data.get("target_match") or {}).get("team_2") or "")]
     target_venue = str((data.get("target_match") or {}).get("venue") or "").split(",")[0].strip()
     archive_successes = 0
+    bbl_archive_json_files = 0
+    bbl_archive_matches_read = 0
+    bbl_archive_url = BASE_URL + "bbl_male_json.zip"
     # Download independent public archives concurrently to reduce wall-clock time.
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures = {pool.submit(fetch_archive, slug): (archive_name, slug)
@@ -842,9 +893,10 @@ def main():
                 raw = future.result()
                 matches_read = 0
                 with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-                    for filename in archive.namelist():
-                        if not filename.lower().endswith(".json"):
-                            continue
+                    json_files = [name for name in archive.namelist() if name.lower().endswith(".json")]
+                    if archive_name == "Cricsheet Big Bash League archive":
+                        bbl_archive_json_files = len(json_files)
+                    for filename in json_files:
                         try:
                             payload = json.loads(archive.read(filename).decode("utf-8"))
                         except (UnicodeDecodeError, json.JSONDecodeError):
@@ -865,6 +917,9 @@ def main():
                 if not matches_read:
                     raise RuntimeError("ZIP contained no readable match files")
                 archive_successes += 1
+                if archive_name == "Cricsheet Big Bash League archive":
+                    bbl_archive_matches_read = matches_read
+                    print(f"Cricsheet BBL coverage archive: parsed {matches_read}/{bbl_archive_json_files} JSON match files.")
                 print("Read Cricsheet archive: " + archive_name)
             except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError,
                     http.client.HTTPException) as exc:
@@ -915,6 +970,26 @@ def main():
     same_ground = merge_same_ground_coverage(
         data.get("same_ground_last_5") or {}, merged_venue, teams
     )
+    bbl_ground_index = build_same_ground_coverage_index(
+        ground_found, teams, target_date, bbl_archive_url,
+        bbl_archive_json_files, bbl_archive_matches_read,
+    )
+    if bbl_ground_index.get("complete"):
+        same_ground["coverage_complete"] = True
+        same_ground["coverage_source_url"] = bbl_archive_url
+        same_ground["coverage_by_team"] = {
+            team: min(5, int(bbl_ground_index["team_appearances_before_fixture"].get(team, 0)))
+            for team in teams
+        }
+        same_ground["coverage_index"] = bbl_ground_index
+        # Re-run the merger with the verified coverage metadata so the
+        # per-team samples and the independent archive index agree.
+        same_ground = merge_same_ground_coverage(same_ground, merged_venue, teams)
+        same_ground["coverage_index"] = bbl_ground_index
+    else:
+        same_ground["verified"] = False
+        same_ground["coverage_complete"] = False
+        same_ground["coverage_index"] = bbl_ground_index
     data["same_ground_last_5"] = same_ground
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
