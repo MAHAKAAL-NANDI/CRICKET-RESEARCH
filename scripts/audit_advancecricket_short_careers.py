@@ -216,6 +216,18 @@ def audit_player(player, target_date, snapshot=None):
     if not records or any(str(row.get("date") or "") >= target_date for row in records):
         return False, "scorecard set is empty or contains a non-pre-match record"
 
+    # This collector has a static profile URL and name matching only. Until a
+    # stable ID, DOB, team and country are corroborated by two sources, its
+    # short-career result remains diagnostic and cannot promote readiness.
+    identity = player.get("history_identity_corroboration") or {}
+    if not (
+        str(identity.get("stable_player_id") or "").strip()
+        and all(str(identity.get(field) or "").strip() for field in ("date_of_birth", "team", "country"))
+        and isinstance(identity.get("source_urls"), list)
+        and len(set(identity["source_urls"])) >= 2
+    ):
+        return False, "stable player ID, DOB, team and country corroboration is unavailable; audit remains diagnostic-only"
+
     profile_total = None
     format_counts = {}
     profile_digest = ""
