@@ -315,7 +315,7 @@ def validate_player_history_coverage(player):
         evidence=player.get("history_no_appearances_evidence")
         if not isinstance(evidence,list) or len(evidence)!=2:
             return False, f"{name} zero-appearance status requires exactly two independent source audits."
-        official_hosts={"cricket.com.au","icc-cricket.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com"}
         independent_hosts={"cricbuzz.com","cricsheet.org","cricketarchive.com"}
         seen_hosts=set()
         for item in evidence:
