@@ -57,7 +57,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
                      "retrieved_at": "2026-12-24T08:01:00Z",
                      "response_body": "<html><h1>Debutant</h1>Born January 01, 2004 Example Team Example Country</html>",
                      "content_sha256": __import__("hashlib").sha256(
-                         b"<html>Debutant Born January 01, 2004 Example Team Example Country</html>"
+                         b"<html><h1>Debutant</h1>Born January 01, 2004 Example Team Example Country</html>"
                      ).hexdigest()},
                 ],
             },
