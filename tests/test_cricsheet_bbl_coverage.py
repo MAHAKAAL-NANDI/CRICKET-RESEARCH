@@ -1,9 +1,12 @@
 import unittest
-from unittest.mock import patch
+import urllib.error
+from unittest.mock import MagicMock, patch
 
 from scripts.fetch_cricsheet_histories import (
     build_same_ground_coverage_index,
     fetch_archive,
+    fetch_register_rows,
+    PEOPLE_REGISTER_URL,
 )
 
 
@@ -122,6 +125,21 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
             ) as mirror:
                 self.assertEqual(fetch_archive("bbl_male_json.zip"), b"validated-mirror-zip")
                 mirror.assert_called_once()
+
+
+    def test_cricsheet_register_uses_pinned_mirror_when_official_register_is_blocked(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = (
+            b"identifier,name,unique_name\\nabc123,Michael Archer,Michael Archer\\n"
+        )
+        with patch(
+            "scripts.fetch_cricsheet_histories.urllib.request.urlopen",
+            side_effect=[urllib.error.URLError("403 blocked"), response],
+        ):
+            rows = fetch_register_rows(PEOPLE_REGISTER_URL)
+        self.assertEqual(rows[0]["identifier"], "abc123")
+        self.assertEqual(rows[0]["name"], "Michael Archer")
 
     def test_non_bbl_archive_does_not_use_bbl_mirror_fallback(self):
         response = type("Response", (), {
