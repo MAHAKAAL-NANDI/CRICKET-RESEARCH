@@ -22,6 +22,8 @@ class HistoryProvenanceTests(unittest.TestCase):
             ("https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40736", "Cricket Australia official scorecard"),
             ("https://m.cricbuzz.com/live-cricket-scorecard/123/test", "Cricbuzz scorecard"),
             ("https://www.espncricinfo.com/series/example/scorecard/123", "ESPNcricinfo scorecard"),
+            ("https://stats.espncricinfo.com/ci/engine/player/123.html", "ESPNcricinfo scorecard"),
+            ("https://core.espncricinfo.com/series/example/scorecard/123", "ESPNcricinfo scorecard"),
         ]
         for url, expected in cases:
             with self.subTest(url=url):
@@ -29,13 +31,16 @@ class HistoryProvenanceTests(unittest.TestCase):
                     "match_id": "match-1", "date": "2026-12-01", "source": url,
                     "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
                 }
-                if "espncricinfo.com" in url:
-                    source_record["content_sha256"] = "a" * 64
                 row = canonicalize_history_record(
                     source_record, "2026-12-25T00:00:00Z"
                 )
                 self.assertEqual(row["source_name"], expected)
-                self.assertTrue(is_complete_history_provenance(row))
+                if "espncricinfo.com" in url:
+                    # Every ESPN subdomain is recognized, but no ESPN row is
+                    # readiness evidence until fetched bytes can be verified.
+                    self.assertFalse(is_complete_history_provenance(row))
+                else:
+                    self.assertTrue(is_complete_history_provenance(row))
 
     def test_unknown_host_requires_explicit_source_name(self):
         row = canonicalize_history_record({
