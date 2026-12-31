@@ -690,7 +690,7 @@ def profile_identity_matches(identity, player_name):
     if any(norm(value) == wanted for value in identity.heading_text):
         return True
     for value in identity.identity_text:
-        leading = re.split(r"\\s*[|–—:]\\s*", str(value or ""), maxsplit=1)[0]
+        leading = re.split(r"\s*[|–—:]\s*", str(value or ""), maxsplit=1)[0]
         if norm(leading) == wanted:
             return True
     return False
