@@ -160,15 +160,23 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "maintenance page"):
                 load_player(player, before_date="2026-12-31")
 
-    def test_statsguru_403_diagnostic_preserves_proxy_failure(self):
+    def test_statsguru_provider_blocks_are_not_bypassed_with_proxy(self):
         from unittest.mock import patch
         import urllib.error
 
-        original = urllib.error.HTTPError("https://stats.espncricinfo.com/page", 403, "Forbidden", {}, None)
-        proxy = urllib.error.HTTPError("https://r.jina.ai/page", 403, "Forbidden", {}, None)
-        with patch("urllib.request.urlopen", side_effect=[original, proxy]):
-            with self.assertRaisesRegex(RuntimeError, "ESPNcricinfo HTTP 403 Forbidden.*Jina Reader fallback failed"):
-                fetch("https://stats.espncricinfo.com/ci/engine/player/1357425.html?class=6")
+        cases = ((401, "unauthorized"), (403, "provider access blocked"),
+                 (429, "rate limited"), (503, "provider unavailable"))
+        for status, label in cases:
+            with self.subTest(status=status):
+                original = urllib.error.HTTPError(
+                    "https://stats.espncricinfo.com/page", status,
+                    "Provider response", {}, None,
+                )
+                with patch("urllib.request.urlopen", side_effect=original) as urlopen:
+                    with self.assertRaisesRegex(RuntimeError, label) as raised:
+                        fetch("https://stats.espncricinfo.com/ci/engine/player/1357425.html?class=6")
+                self.assertIn("HTTP " + str(status), str(raised.exception))
+                self.assertEqual(urlopen.call_count, 1, "must not issue proxy fallback request")
 
     def test_direct_entrypoints_import_from_outside_repository_root(self):
         import subprocess
