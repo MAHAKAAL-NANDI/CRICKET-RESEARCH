@@ -678,14 +678,12 @@ def google_profile_candidates(player_name, searcher=None):
 def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     fetcher = fetcher or fetch
     wanted = norm(player_name)
+    registry_entry = PROFILE_IDS.get(wanted)
     try:
         candidates = google_profile_candidates(player_name, searcher=searcher)
-    except RuntimeError as discovery_error:
-        # Google may return no parseable links even when an independently
-        # reviewed ESPNcricinfo profile ID exists in the shared verified registry.
-        # Treat registry entries as candidates only; fetch the page and verify
-        # its visible identity before accepting the profile.
-        registry_entry = PROFILE_IDS.get(wanted)
+    except RuntimeError:
+        # Google discovery may be blocked or may return no parseable profile links.
+        # A registry profile is still fetched and independently identity-checked.
         if not registry_entry:
             raise
         player_id, slug = registry_entry
@@ -696,6 +694,31 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             "label": str(player_name),
             "registry_fallback": True,
         }]
+
+    # A verified registry entry must not be ignored merely because Google
+    # returned unrelated or ambiguous candidates. Check the registered profile
+    # directly; its visible title/name must still corroborate the requested player.
+    if registry_entry:
+        player_id, slug = registry_entry
+        registered = {
+            "url": f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}",
+            "slug": slug,
+            "player_id": str(player_id),
+            "label": str(player_name),
+            "registry_fallback": True,
+        }
+        try:
+            html = fetcher(registered["url"])
+            identity = ProfileIdentityParser()
+            identity.feed(str(html or ""))
+            visible = norm(" ".join(identity.identity_text))
+            if wanted and wanted in visible:
+                return registered
+        except Exception:
+            # Fall through to discovered candidates; a registry ID is not
+            # accepted without a successful page fetch and visible identity.
+            pass
+
     matches = []
     for candidate in candidates:
         try:
