@@ -13,8 +13,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 1020  # 420s player gap fill + 180s scorecards + 420s identity/short-career audit
+TOTAL_BUDGET_SECONDS = 55 * 60
+GOOGLE_RESERVE_SECONDS = 1500  # 900s player gap fill + 180s scorecards + 420s identity/short-career audit
 
 # Collect match-level report panels first. Long player-history providers must
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
@@ -33,14 +33,14 @@ PRIMARY_COLLECTORS = (
     ("player histories / Cricket Australia", "fetch_cricket_australia_histories.py", 600),
     ("player histories / PCB Top End", "fetch_pcb_top_end_histories.py", 300),
     ("player histories / Pavilion T20 Max", "fetch_pavilion_t20_max_histories.py", 480),
-    ("player histories / BigBallsData", "fetch_bigballsdata_histories.py", 480),
+    ("player histories / BigBallsData", "fetch_bigballsdata_histories.py", 1200),
 )
 
 # Google scorecards fill match panels before the longer Google player-history
 # sweep, while all evidence still passes the exact-ground and format validators.
 GOOGLE_GAP_FILL = (
     ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),
-    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 420),
+    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 900),
 )
 
 # Optional player-history supplementation only. It runs after Google and all
@@ -53,7 +53,7 @@ OPTIONAL_FALLBACK_COLLECTORS = (
 # gap filling; any later optional Statsguru record causes the short-career
 # reconciliation gate to fail safely.
 SHORT_CAREER_AUDITS = (
-    ("identity evidence + short-career audit / CA + Cricbuzz + AdvanceCricket", "audit_advancecricket_short_careers.py", 420),
+    ("identity evidence + short-career audit / CA + Cricbuzz + career profiles", "audit_advancecricket_short_careers.py", 600),
 )
 
 
