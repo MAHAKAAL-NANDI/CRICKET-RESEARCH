@@ -690,7 +690,7 @@ def profile_identity_matches(identity, player_name):
     if any(norm(value) == wanted for value in identity.heading_text):
         return True
     for value in identity.identity_text:
-        leading = re.split(r"\s*[|–—:]\s*", str(value or ""), maxsplit=1)[0]
+        leading = re.split(r"\s*[|–—:\-]\s*", str(value or ""), maxsplit=1)[0]
         normalized_leading = norm(leading)
         # Permit ESPN's exact player identity with the literal Profile suffix.
         if normalized_leading in {wanted, wanted + "profile"}:
