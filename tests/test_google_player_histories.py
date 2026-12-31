@@ -121,7 +121,16 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
                 return matches_html
             return profile_html
         player = {
-            "name": "Sample Player", "recent_matches": [],
+            "name": "Sample Player",
+            "recent_matches": [{
+                "date": "2026-12-10", "opponent": "Legacy Summary",
+                "match_id": "espn_scorecard:98764",
+                "source": "https://www.espncricinfo.com/series/example/scorecard/98764/full-scorecard",
+                "source_url": "https://www.espncricinfo.com/series/example/scorecard/98764/full-scorecard",
+                "source_name": "ESPNcricinfo scorecard",
+                "fetched_at": "2026-12-10T12:00:00Z",
+                "batting": {"runs": 12}, "bowling": {"status": "did_not_bowl"},
+            }],
             "history_verified_records": 2, "history_status": "partial_verified_history",
         }
         count = collect_player_history(
