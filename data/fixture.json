@@ -12,7 +12,9 @@
     "cricbuzz_match_id": "167567",
     "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scorecard/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
     "cricbuzz_squad_url": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
-    "squad_fallback_sources": [],
+    "squad_fallback_sources": [
+      "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
+    ],
     "sources": [
       "https://www.cricket.com.au/matches/CA%3A40737/melbourne-renegades-men-sydney-sixers-men-match-19",
       "https://www.cricbuzz.com/live-cricket-scorecard/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
@@ -26,44 +28,36 @@
   },
   "squads": {
     "Melbourne Renegades": [
+      "Will Sutherland",
+      "Michael Archer",
+      "Jonny Bairstow",
       "Michael Bracewell",
       "Josh Brown",
-      "Brendan Doggett",
-      "Jake Fraser-McGurk",
-      "Ben Manenti",
-      "Will Sutherland",
-      "Mustafizur Rahman",
-      "Matt Hennig",
-      "Michael Archer",
-      "Sam Elliott",
-      "Jason Behrendorff",
-      "Jonny Bairstow",
       "Harry Dixon",
-      "Caleb Jewell",
-      "Thomas Stewart Rogers",
-      "Oliver Peake",
-      "Callum Stow",
-      "Chris Lynn"
+      "Sam Elliott",
+      "Jake Fraser-McGurk",
+      "Matt Hennig",
+      "Ben Manenti",
+      "Harry Manenti",
+      "Mustafizur Rahman",
+      "Tom Rogers",
+      "Callum Stow"
     ],
     "Sydney Sixers": [
-      "Oliver Davies",
-      "Riley Kingsell",
-      "Jordan Silk",
-      "Lachlan Shaw",
-      "Steven Smith",
-      "Josh Philippe",
-      "Tim Seifert",
-      "Joel Davies",
       "Jack Edwards",
-      "Hayden Kerr",
-      "Chris Jordan",
-      "Jake Scott",
       "Sean Abbott",
+      "Joel Davies",
+      "Ollie Davies",
       "Ben Dwarshuis",
+      "Bryce Jackson",
+      "Chris Jordan",
+      "Hayden Kerr",
       "Fergus O'Neill",
-      "Corey Rocchiccioli",
-      "Jafer Chohan",
-      "Bryce Jackson"
+      "Josh Philippe",
+      "Jake Scott",
+      "Tim Seifert",
+      "Lachy Shaw",
+      "Jordan Silk"
     ]
   }
 }
