@@ -128,6 +128,10 @@ def refresh_player_history_ledger(data, checked_at=None):
                     career = player.get("history_career_coverage")
                     if isinstance(career, dict):
                         career["coverage_complete"] = False
+                    # The old audit timestamp must not imply that the reduced
+                    # post-purge record set was freshly checked.
+                    player.pop("history_checked_at", None)
+                    player["history_sources_checked"] = []
             # A fully reconciled short T20 career can arrive from the independent
             # career-audit collector with a provisional partial status. Let the
             # strict coverage validator decide whether the evidence is sufficient;
