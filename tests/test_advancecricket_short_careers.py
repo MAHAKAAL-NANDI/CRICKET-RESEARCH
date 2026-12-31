@@ -98,6 +98,13 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         player = {
             "name": "Riley Kingsell",
             "recent_matches": [],
+            "history_identity_corroboration": {
+                "stable_player_id": "15459",
+                "date_of_birth": "2005-09-26",
+                "team": "Sydney Sixers",
+                "country": "Australia",
+                "source_evidence": [{}, {}],
+            },
             "history_no_appearances_evidence": [{
                 "source_url": "https://apiv2.cricket.com.au/web/fixtures",
                 "source_role": "official",
