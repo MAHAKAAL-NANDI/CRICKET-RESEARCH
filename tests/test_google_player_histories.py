@@ -450,3 +450,33 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DuckDuckGoFallbackDiscoveryTests(unittest.TestCase):
+    def test_ddg_redirect_parser_unwraps_direct_source_url(self):
+        from scripts.fetch_google_player_histories import duckduckgo_search_links
+        target = "https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting"
+        html = '<a href="https://duckduckgo.com/l/?uddg=' + __import__("urllib.parse", fromlist=["quote"]).quote(target, safe="") + '">result</a>'
+        links = duckduckgo_search_links("sample query", searcher=lambda _url: html)
+        self.assertEqual(links, [target])
+
+    def test_cricbuzz_discovery_uses_ddg_when_google_has_no_parseable_links(self):
+        from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
+        target = "https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting"
+        ddg_html = '<a href="' + target + '">Calvin Harrison</a>'
+        def searcher(url):
+            return ddg_html if "html.duckduckgo.com" in url else "<html><body>no links</body></html>"
+        candidates = google_cricbuzz_match_candidates("Calvin Harrison", "2026-12-30", "18415", searcher=searcher)
+        self.assertEqual(candidates, [{"match_id": "159243", "player_id": "18415", "url": target}])
+
+    def test_espn_profile_discovery_uses_ddg_when_google_has_no_parseable_links(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        target = "https://www.espncricinfo.com/cricketers/sample-player-12345"
+        ddg_html = '<a href="' + target + '">Sample Player profile</a>'
+        def searcher(url):
+            return ddg_html if "html.duckduckgo.com" in url else "<html><body>no links</body></html>"
+        candidates = google_profile_candidates("Sample Player", searcher=searcher)
+        self.assertEqual(candidates, [{
+            "url": target, "slug": "sample-player", "player_id": "12345",
+            "text": [], "label": "Sample Player profile",
+        }])
