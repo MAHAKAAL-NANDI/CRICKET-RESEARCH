@@ -227,6 +227,22 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertNotIn("ModuleNotFoundError", result.stderr)
 
+    def test_espn_profile_summary_without_scorecard_hash_is_not_complete_provenance(self):
+        from scripts.history_provenance import is_complete_history_provenance
+
+        summary = {
+            "date": "2026-12-20", "opponent": "Opponent",
+            "match_id": "espn_scorecard:98765",
+            "source": "https://www.espncricinfo.com/series/example/scorecard/98765/full-scorecard",
+            "source_url": "https://www.espncricinfo.com/series/example/scorecard/98765/full-scorecard",
+            "source_name": "ESPNcricinfo scorecard",
+            "fetched_at": "2026-12-20T12:00:00Z",
+            "batting": {"runs": 34}, "bowling": {"status": "did_not_bowl"},
+        }
+        self.assertFalse(is_complete_history_provenance(summary))
+        fetched_scorecard = dict(summary, content_sha256="a" * 64)
+        self.assertTrue(is_complete_history_provenance(fetched_scorecard))
+
     def test_verified_count_preserves_mixed_source_scorecard_records(self):
         from scripts.history_provenance import is_complete_history_provenance
 
