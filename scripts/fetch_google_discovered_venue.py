@@ -38,6 +38,12 @@ KNOWN_VENUE_RECORD_PAGES = {
             "https://primecaptain.com/cricket/records/venues-grounds/ind-barabati-stadium-cuttack/twenty20-internationals-30967/",
         ),
     },
+    "melbourne-cricket-ground": {
+        "T20I": (
+            "https://primecaptain.com/cricket/records/venues-grounds/aus-melbourne-cricket-ground/twenty20-internationals-25252/",
+            "https://primecaptain.com/cricket/records/venues-grounds/aus-melbourne-cricket-ground/twenty20-internationals-25270/",
+        ),
+    },
 }
 
 
