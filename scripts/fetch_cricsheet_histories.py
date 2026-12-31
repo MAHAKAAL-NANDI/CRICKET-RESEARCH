@@ -1147,36 +1147,30 @@ def main():
         bbl_archive_json_files, bbl_archive_matches_read,
         archive_latest_match_date=bbl_archive_latest_match_date,
     )
-    if bbl_ground_index.get("complete"):
-        same_ground["coverage_complete"] = True
-        same_ground["coverage_source_url"] = bbl_archive_url
-        same_ground["coverage_by_team"] = {
-            team: min(5, int(bbl_ground_index["team_appearances_before_fixture"].get(team, 0)))
-            for team in teams
-        }
+    # A complete BBL archive proves coverage only within the BBL competition.
+    # It cannot certify the last five T20-family appearances for a team across
+    # all competitions, so it must never replace an independent venue audit.
+    bbl_ground_index["archive_complete"] = bool(bbl_ground_index.get("complete"))
+    bbl_ground_index["complete"] = False
+    bbl_ground_index["coverage_scope"] = (
+        "BBL competition only; not exhaustive across all men's T20-family venue appearances"
+    )
+    existing_index = same_ground.get("coverage_index") or {}
+    if not isinstance(existing_index, dict):
+        existing_index = {}
+    existing_provider = str(existing_index.get("provider") or "").casefold()
+    existing_source_name = str(existing_index.get("source_name") or "").casefold()
+    independent_audit_ok = (
+        same_ground.get("coverage_complete") is True
+        and same_ground.get("verified") is True
+        and existing_index.get("complete") is True
+        and existing_provider not in {"cricsheet", "cricsheet bbl archive"}
+        and not existing_source_name.startswith("cricsheet")
+    )
+    if not independent_audit_ok:
+        same_ground["verified"] = False
+        same_ground["coverage_complete"] = False
         same_ground["coverage_index"] = bbl_ground_index
-        # Re-run the merger with the verified coverage metadata so the
-        # per-team samples and the independent archive index agree.
-        same_ground = merge_same_ground_coverage(same_ground, merged_venue, teams)
-        same_ground["coverage_index"] = bbl_ground_index
-    else:
-        existing_index = same_ground.get("coverage_index") or {}
-        if not isinstance(existing_index, dict):
-            existing_index = {}
-        existing_provider = str(existing_index.get("provider") or "").casefold()
-        existing_source_name = str(existing_index.get("source_name") or "").casefold()
-        independent_audit_ok = (
-            same_ground.get("coverage_complete") is True
-            and same_ground.get("verified") is True
-            and isinstance(existing_index, dict)
-            and existing_index.get("complete") is True
-            and existing_provider not in {"cricsheet", "cricsheet bbl archive"}
-            and not existing_source_name.startswith("cricsheet")
-        )
-        if not independent_audit_ok:
-            same_ground["verified"] = False
-            same_ground["coverage_complete"] = False
-            same_ground["coverage_index"] = bbl_ground_index
     data["same_ground_last_5"] = same_ground
     if CRICSHEET_MIRROR_AUDIT:
         data["cricsheet_mirror_fallback"] = {
