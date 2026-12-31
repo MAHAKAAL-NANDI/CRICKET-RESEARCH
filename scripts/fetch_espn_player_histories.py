@@ -277,38 +277,22 @@ def main():
                 continue
             failure_map = data.setdefault(PROFILE_FAILURES_KEY, {})
             failure_map.pop(name, None)
+            # Profile match-history tables are summaries, not fetched/validated full scorecards.
+            # Retain extracted rows for diagnosis only; they must never enter recent_matches
+            # or count toward the ten-scorecard readiness gate.
             fresh = []
             for row in rows:
                 record = to_record(row, target_date, name, player_id, target_gender)
                 if record:
+                    record["verification_status"] = "unverified_profile_summary"
+                    record["verification_note"] = "Full scorecard fetch and validate_espncricinfo_html not completed."
                     fresh.append(record)
-            merged = {}
-            for record in fresh + existing:
-                key = record_key(record)
-                if key not in merged or record in existing:
-                    merged[key] = record
-            ordered = sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
-            if len(ordered) == len(existing) and {record_key(x) for x in ordered} == {record_key(x) for x in existing}:
-                if len(ordered) < 10:
-                    failures += 1
-                continue
-            player["recent_matches"] = ordered
-            player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
-            sources = list(player.get("history_sources_checked") or [])
-            if SOURCE_LABEL not in sources:
-                sources.append(SOURCE_LABEL)
-            player["history_sources_checked"] = sources
-            player["history_required_records"] = 10
-            player["history_verified_records"] = len(ordered)
-            player["history_status"] = ("complete_last_10" if len(ordered) >= 10 else
-                                        "partial_verified_history" if ordered else
-                                        "no_verified_records_in_checked_sources")
-            player["history_coverage_note"] = (
-                f"{len(ordered)} verified scorecards retained; profile summaries do not expose balls or overs for every match."
-                if len(ordered) < 10 else
-                "Latest ten verified scorecards; profile summary may omit balls/overs."
-            )
-            changed += 1
+            player["espn_profile_summary_diagnostics"] = fresh
+            verified_existing = len(existing)
+            if verified_existing < 10:
+                failures += 1
+            print(f"{name}: ESPNcricinfo profile summary produced {len(fresh)} diagnostic rows; "
+                  f"existing verified history retained at {verified_existing}/10. Summary rows do not count.")
             print(f"{name}: ESPNcricinfo supplied {len(fresh)} rows; retained {len(ordered)}/10 verified records.")
             if len(ordered) < 10:
                 failures += 1
