@@ -127,7 +127,9 @@ class ProfileIdentityParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.identity_text = []
+        self.heading_text = []
         self.in_title = False
+        self.in_heading = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -137,14 +139,19 @@ class ProfileIdentityParser(HTMLParser):
             self.identity_text.append(attrs.get("content") or "")
         if tag == "h1":
             self.in_title = True
+            self.in_heading = True
 
     def handle_data(self, data):
         if self.in_title and data.strip():
             self.identity_text.append(data.strip())
+            if self.in_heading:
+                self.heading_text.append(data.strip())
 
     def handle_endtag(self, tag):
         if tag in {"title", "h1"}:
             self.in_title = False
+        if tag == "h1":
+            self.in_heading = False
 
 
 class GoogleCricbuzzPerformanceParser(HTMLParser):
@@ -675,6 +682,20 @@ def google_profile_candidates(player_name, searcher=None):
     return list(unique.values())
 
 
+def profile_identity_matches(identity, player_name):
+    """Require an exact visible heading or exact leading title identity."""
+    wanted = norm(player_name)
+    if not wanted:
+        return False
+    if any(norm(value) == wanted for value in identity.heading_text):
+        return True
+    for value in identity.identity_text:
+        leading = re.split(r"\\s*[|–—:]\\s*", str(value or ""), maxsplit=1)[0]
+        if norm(leading) == wanted:
+            return True
+    return False
+
+
 def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     fetcher = fetcher or fetch
     wanted = norm(player_name)
@@ -711,8 +732,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             html = fetcher(registered["url"])
             identity = ProfileIdentityParser()
             identity.feed(str(html or ""))
-            visible = norm(" ".join(identity.identity_text))
-            if wanted and wanted in visible:
+            if profile_identity_matches(identity, player_name):
                 return registered
         except Exception:
             # Fall through to discovered candidates; a registry ID is not
@@ -727,8 +747,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             continue
         identity = ProfileIdentityParser()
         identity.feed(str(html or ""))
-        visible = norm(" ".join(identity.identity_text))
-        if wanted and wanted in visible:
+        if profile_identity_matches(identity, player_name):
             matches.append(candidate)
     ids = {item["player_id"] for item in matches}
     if len(ids) != 1:
