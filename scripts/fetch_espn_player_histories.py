@@ -198,9 +198,7 @@ def to_record(row, target_date, player_name, player_id, target_gender="male"):
                 "runs": sum(x["runs"] for x in bowl_figures),
                 "innings_figures": bowl_figures, "status": "overs_not_reported"}
                if bowl_figures is not None else {"status": "did_not_bowl"})
-    fetched_at = datetime.now(timezone.utc).isoformat()
-    return {
-        "date": date,
+    # Profile tables are diagnostic summaries, not retrieved scorecards; do not\n    # stamp them with a scorecard retrieval timestamp or provenance fields.\n    return {\n        "date": date,
         "match_date": date,
         "fetched_at": fetched_at,
         "opponent": str(row.get("match") or "").strip(),
@@ -279,9 +277,20 @@ def main():
             for row in rows:
                 record = to_record(row, target_date, name, player_id, target_gender)
                 if record:
-                    record["verification_status"] = "unverified_profile_summary"
-                    record["verification_note"] = "Full scorecard fetch and validate_espncricinfo_html not completed."
-                    fresh.append(record)
+                    diagnostic = dict(record)
+                    for field in (
+                        "match_id", "source", "source_url", "source_name", "fetched_at",
+                        "retrieved_at", "content_sha256", "sources",
+                    ):
+                        diagnostic.pop(field, None)
+                    diagnostic["profile_id"] = str(player_id)
+                    diagnostic["identity_status"] = "name_match_only_unverified"
+                    diagnostic["verification_status"] = "unverified_profile_summary"
+                    diagnostic["verification_note"] = (
+                        "Abbreviated profile row only; no independent identity corroboration "
+                        "or fetched and validated full scorecard."
+                    )
+                    fresh.append(diagnostic)
             player["espn_profile_summary_diagnostics"] = fresh
             retained_count = len(existing)
             changed += 1
