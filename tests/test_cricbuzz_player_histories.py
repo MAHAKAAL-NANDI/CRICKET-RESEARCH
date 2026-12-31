@@ -40,6 +40,24 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         ))
 
 
+
+    def test_fixture_profile_sources_resolves_mobile_squad_and_scorecard(self):
+        match={
+            "cricbuzz_match_url":"https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls",
+            "sources":[
+                "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls",
+                "https://www.cricket.com.au/matches/CA%3A40736/example",
+            ],
+        }
+        self.assertEqual(cricbuzz.fixture_profile_sources(match),[
+            "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls",
+            "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls",
+        ])
+        self.assertEqual(cricbuzz.fixture_profile_sources({
+            "sources":["https://m.cricbuzz.com.attacker.example/cricket-match-squads/167557"]
+        }),[])
+
+
     def test_verified_profiles_include_unresolved_fixture_players(self):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["matthewgilkes"], ("14495", "matthew-gilkes"))
