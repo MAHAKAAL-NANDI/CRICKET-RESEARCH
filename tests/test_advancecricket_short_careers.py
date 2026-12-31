@@ -217,7 +217,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
 
         ca_body=json.dumps({"players":[{"id":"77","displayName":"Example Player","dob":"2000-01-01"}]})
         cricbuzz_body=(
-            "<html><h1>Example Player</h1><img alt='Example Country'>"
+            "<html><img alt='example-player'><h1>Example Player</h1><img alt='Example Country'>"
             "<h2>PERSONAL INFORMATION</h2><div>Born January 01, 2000 (26 years)</div>"
             "<div>Teams Example Club, Other Club</div><h3>ICC RANKINGS</h3></html>"
         )
