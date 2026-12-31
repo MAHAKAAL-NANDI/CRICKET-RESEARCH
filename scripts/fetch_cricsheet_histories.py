@@ -27,6 +27,20 @@ ARCHIVES = [
     ("All Cricsheet matches (target format filtered)", "all_json.zip"),
 ]
 BASE_URL = "https://cricsheet.org/downloads/"
+# Pinned, read-only mirror of Cricsheet's published BBL JSON files. This is a
+# transport fallback only: its historical snapshot must never prove current
+# venue/H2H coverage for a later fixture.
+CRICSHEET_MIRROR_REPO = "jeyasuryaur/cricket-data-by-cricsheet"
+CRICSHEET_MIRROR_REVISION = "0fe0db8cfea7d9106367fd850c01484356cf9712"
+CRICSHEET_MIRROR_TREE = (
+    "https://huggingface.co/api/datasets/" + CRICSHEET_MIRROR_REPO
+    + "/tree/" + CRICSHEET_MIRROR_REVISION + "/bbl_json?recursive=true&expand=false&limit=1000"
+)
+CRICSHEET_MIRROR_ROOT = (
+    "https://huggingface.co/datasets/" + CRICSHEET_MIRROR_REPO
+    + "/resolve/" + CRICSHEET_MIRROR_REVISION + "/"
+)
+CRICSHEET_MIRROR_AUDIT = None
 BOWLER_CREDITED = {
     "bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket"
 }
@@ -330,6 +344,10 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "format": ("T20I" if TARGET_GENDER == "female" and str(info.get("match_type") or "").upper() == "T20" else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")),
             "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
+            **({
+                "retrieved_via": CRICSHEET_MIRROR_AUDIT.get("source_url"),
+                "retrieval_snapshot_revision": CRICSHEET_MIRROR_AUDIT.get("revision"),
+            } if archive_name == "Cricsheet Big Bash League archive" and CRICSHEET_MIRROR_AUDIT else {}),
             "fetched_at": datetime.now(timezone.utc).isoformat(),
             "match_id": Path(filename).stem,
             "batting": batting_data,
@@ -529,20 +547,114 @@ def log_match_rows(label, rows, parsed_rows):
               f"{kind}: {score} | result={clean(row.get('result'))} | match_id={clean(row.get('match_id'))}")
 
 
+def fetch_cricsheet_bbl_mirror_archive():
+    """Build a validated ZIP from the pinned Cricsheet BBL mirror snapshot."""
+    global CRICSHEET_MIRROR_AUDIT
+    headers = {
+        "User-Agent": "MAHAKAAL-CRICKET-RESEARCH/1.0 (Cricsheet mirror fallback)",
+        "Accept": "application/json,*/*",
+    }
+    request = urllib.request.Request(CRICSHEET_MIRROR_TREE, headers=headers)
+    with urllib.request.urlopen(request, timeout=60) as response:
+        listing = json.loads(response.read().decode("utf-8"))
+    if not isinstance(listing, list):
+        raise RuntimeError("Cricsheet mirror index did not return a file list")
+    files = [
+        item for item in listing
+        if isinstance(item, dict)
+        and item.get("type") == "file"
+        and re.fullmatch(r"bbl_json/[0-9]+\\.json", str(item.get("path") or ""))
+        and isinstance(item.get("size"), int)
+        and 1024 <= item["size"] <= 250000
+    ]
+    # The published BBL archive contains 670 matches. A truncated/incorrect
+    # mirror listing must not be accepted as a usable archive.
+    if len(files) < 600:
+        raise RuntimeError(
+            f"Cricsheet mirror index is incomplete: {len(files)} BBL JSON files"
+        )
+
+    def fetch_one(item):
+        path = str(item["path"])
+        url = CRICSHEET_MIRROR_ROOT + path
+        request = urllib.request.Request(url, headers={
+            "User-Agent": headers["User-Agent"],
+            "Accept": "application/json,*/*",
+        })
+        with urllib.request.urlopen(request, timeout=60) as response:
+            raw = response.read()
+        if len(raw) != int(item["size"]):
+            raise RuntimeError(f"mirror file size mismatch for {path}")
+        payload = json.loads(raw.decode("utf-8"))
+        if (not isinstance(payload, dict) or not isinstance(payload.get("info"), dict)
+                or not payload["info"] or not isinstance(payload.get("innings"), list)):
+            raise RuntimeError(f"mirror file is not a readable Cricsheet match: {path}")
+        dates = payload["info"].get("dates") or []
+        match_date = str(dates[0]) if dates else ""
+        return path.rsplit("/", 1)[-1], raw, match_date
+
+    downloaded = []
+    failures = []
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        futures = {pool.submit(fetch_one, item): item for item in files}
+        for future in as_completed(futures):
+            try:
+                downloaded.append(future.result())
+            except Exception as exc:
+                failures.append(f"{futures[future].get('path')}: {exc}")
+    if len(downloaded) < int(len(files) * 0.90):
+        raise RuntimeError(
+            f"Cricsheet mirror retrieval incomplete: {len(downloaded)}/{len(files)} files; "
+            + "; ".join(failures[:3])
+        )
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+        for filename, raw, _ in downloaded:
+            archive.writestr(filename, raw)
+    latest_date = max((row[2] for row in downloaded if row[2]), default="")
+    CRICSHEET_MIRROR_AUDIT = {
+        "provider": "Cricsheet data mirror (Hugging Face)",
+        "source_url": "https://huggingface.co/datasets/" + CRICSHEET_MIRROR_REPO
+                       + "/tree/" + CRICSHEET_MIRROR_REVISION + "/bbl_json",
+        "revision": CRICSHEET_MIRROR_REVISION,
+        "expected_files": len(files),
+        "retrieved_files": len(downloaded),
+        "failed_files": failures,
+        "latest_match_date": latest_date,
+        "historical_snapshot_only": True,
+    }
+    print(
+        "Cricsheet official BBL archive was blocked; loaded pinned historical mirror: "
+        f"{len(downloaded)}/{len(files)} JSON files, latest match {latest_date or 'unknown'}. "
+        "Mirror data is player-history evidence only, not current venue/H2H coverage."
+    )
+    return buffer.getvalue()
+
+
 def fetch_archive(slug):
     url = BASE_URL + slug
     request = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "*/*",
-        })
-    with urllib.request.urlopen(request, timeout=180) as response:
-        raw = response.read()
-        status = getattr(response, "status", "unknown")
-        content_type = response.headers.get("Content-Type", "unknown")
-    if not zipfile.is_zipfile(io.BytesIO(raw)):
-        raise RuntimeError(f"Cricsheet returned a non-ZIP response (HTTP {status}, "
-                           f"Content-Type {content_type}, {len(raw)} bytes)")
-    return raw
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            raw = response.read()
+            status = getattr(response, "status", "unknown")
+            content_type = response.headers.get("Content-Type", "unknown")
+        if zipfile.is_zipfile(io.BytesIO(raw)):
+            return raw
+        failure = RuntimeError(
+            f"Cricsheet returned a non-ZIP response (HTTP {status}, "
+            f"Content-Type {content_type}, {len(raw)} bytes)"
+        )
+    except Exception as exc:
+        failure = exc
+    if slug == "bbl_male_json.zip":
+        print(f"Official Cricsheet BBL download unavailable ({failure}); trying pinned mirror.")
+        return fetch_cricsheet_bbl_mirror_archive()
+    raise RuntimeError(f"Cricsheet archive unavailable ({slug}): {failure}")
 
 
 def merge_records(existing, incoming):
@@ -618,7 +730,8 @@ def build_same_ground_by_team(rows, team_names):
 
 
 def build_same_ground_coverage_index(rows, team_names, target_date, source_url,
-                                    archive_json_files, archive_matches_read):
+                                    archive_json_files, archive_matches_read,
+                                    archive_latest_match_date=""):
     """Prove target-team MCG appearance coverage from the dedicated men's BBL archive.
 
     Cricsheet publishes a separate complete men's Big Bash League archive. The
@@ -643,15 +756,27 @@ def build_same_ground_coverage_index(rows, team_names, target_date, source_url,
             )]
         }
         counts[team] = len(ids)
+    try:
+        target_day = date.fromisoformat(str(target_date)[:10])
+        latest_day = date.fromisoformat(str(archive_latest_match_date)[:10])
+        # The BBL archive must be fresh enough to include the current season's
+        # completed matches; parsing every file in an old snapshot is not proof
+        # that it contains the latest ten venue appearances before this fixture.
+        freshness_ok = latest_day >= target_day - timedelta(days=45)
+    except (TypeError, ValueError):
+        freshness_ok = False
     complete = (
         len(team_names) == 2
         and isinstance(archive_json_files, int) and archive_json_files > 0
         and isinstance(archive_matches_read, int)
         and archive_matches_read == archive_json_files
+        and freshness_ok
         and all(counts.get(team, 0) >= 1 for team in team_names)
     )
     return {
         "complete": bool(complete),
+        "archive_latest_match_date": str(archive_latest_match_date or ""),
+        "freshness_ok": bool(freshness_ok),
         "source_name": "Cricsheet Big Bash League men's archive",
         "source_url": source_url,
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
@@ -879,9 +1004,12 @@ def main():
     h2h_found = []
     target_teams=[str((data.get("target_match") or {}).get("team_1") or ""),str((data.get("target_match") or {}).get("team_2") or "")]
     target_venue = str((data.get("target_match") or {}).get("venue") or "").split(",")[0].strip()
+    global CRICSHEET_MIRROR_AUDIT
+    CRICSHEET_MIRROR_AUDIT = None
     archive_successes = 0
     bbl_archive_json_files = 0
     bbl_archive_matches_read = 0
+    bbl_archive_latest_match_date = ""
     bbl_archive_url = BASE_URL + "bbl_male_json.zip"
     # Download independent public archives concurrently to reduce wall-clock time.
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -895,7 +1023,10 @@ def main():
                 with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                     json_files = [name for name in archive.namelist() if name.lower().endswith(".json")]
                     if archive_name == "Cricsheet Big Bash League archive":
-                        bbl_archive_json_files = len(json_files)
+                        bbl_archive_json_files = (
+                            CRICSHEET_MIRROR_AUDIT.get("expected_files")
+                            if CRICSHEET_MIRROR_AUDIT else len(json_files)
+                        )
                     for filename in json_files:
                         try:
                             payload = json.loads(archive.read(filename).decode("utf-8"))
@@ -905,15 +1036,33 @@ def main():
                                 and payload["info"] and isinstance(payload.get("innings"), list)):
                             continue
                         matches_read += 1
+                        if archive_name == "Cricsheet Big Bash League archive":
+                            match_dates = (payload.get("info") or {}).get("dates") or []
+                            if match_dates:
+                                bbl_archive_latest_match_date = max(
+                                    bbl_archive_latest_match_date, str(match_dates[0])
+                                )
                         matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
                         for key, record in matches.items():
                             found[key].append(record)
-                        ground_record = parse_ground_match(payload, filename, archive_name, target_date, target_venue)
-                        if ground_record:
-                            ground_found.append(ground_record)
-                        h2h_record = parse_h2h_match(payload, filename, archive_name, target_date, target_teams)
-                        if h2h_record:
-                            h2h_found.append(h2h_record)
+                        # The pinned mirror is a historical snapshot. It may
+                        # enrich individual player histories, but it cannot
+                        # establish current H2H or last-10 venue windows.
+                        mirror_snapshot = (
+                            archive_name == "Cricsheet Big Bash League archive"
+                            and CRICSHEET_MIRROR_AUDIT is not None
+                        )
+                        if not mirror_snapshot:
+                            ground_record = parse_ground_match(
+                                payload, filename, archive_name, target_date, target_venue
+                            )
+                            if ground_record:
+                                ground_found.append(ground_record)
+                            h2h_record = parse_h2h_match(
+                                payload, filename, archive_name, target_date, target_teams
+                            )
+                            if h2h_record:
+                                h2h_found.append(h2h_record)
                 if not matches_read:
                     raise RuntimeError("ZIP contained no readable match files")
                 archive_successes += 1
@@ -973,6 +1122,7 @@ def main():
     bbl_ground_index = build_same_ground_coverage_index(
         ground_found, teams, target_date, bbl_archive_url,
         bbl_archive_json_files, bbl_archive_matches_read,
+        archive_latest_match_date=bbl_archive_latest_match_date,
     )
     if bbl_ground_index.get("complete"):
         same_ground["coverage_complete"] = True
@@ -991,6 +1141,23 @@ def main():
         same_ground["coverage_complete"] = False
         same_ground["coverage_index"] = bbl_ground_index
     data["same_ground_last_5"] = same_ground
+    if CRICSHEET_MIRROR_AUDIT:
+        data["cricsheet_mirror_fallback"] = {
+            key: value for key, value in CRICSHEET_MIRROR_AUDIT.items()
+            if key != "failed_files"
+        }
+        # Never let a historical mirror snapshot certify current venue coverage.
+        bbl_ground_index["complete"] = False
+        bbl_ground_index["freshness_ok"] = False
+        bbl_ground_index["historical_snapshot_only"] = True
+        bbl_ground_index["mirror_revision"] = CRICSHEET_MIRROR_AUDIT.get("revision")
+        bbl_ground_index["mirror_latest_match_date"] = CRICSHEET_MIRROR_AUDIT.get("latest_match_date")
+        same_ground["coverage_complete"] = False
+        same_ground["verified"] = False
+        same_ground["coverage_index"] = bbl_ground_index
+        data["same_ground_last_5"] = same_ground
+    else:
+        data.pop("cricsheet_mirror_fallback", None)
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
     log_match_rows("VENUE", data["venue_last_10_matches"], ground_found)
     # Only a successful, validated download starts the six-hour cooldown.
