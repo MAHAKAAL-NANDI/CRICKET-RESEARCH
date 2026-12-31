@@ -320,6 +320,15 @@ def finalize_history_rows(records, before_date=None):
     return ordered,len(verified)
 
 
+def merge_source_failures(existing_failures, previous_statsguru_failures, current_statsguru_failures):
+    """Merge Statsguru diagnostics without clobbering other ESPN collectors."""
+    aggregate=dict(existing_failures or {})
+    for player_name in (previous_statsguru_failures or {}):
+        aggregate.pop(player_name,None)
+    aggregate.update(current_statsguru_failures or {})
+    return aggregate
+
+
 def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     def unique_history_count(player):
@@ -396,12 +405,10 @@ def main():
     # Keep collector-specific diagnostics so a later Statsguru run cannot erase
     # failures recorded by the ESPN profile-history supplement (or vice versa).
     prior_statsguru_failures=dict(data.get("espncricinfo_statsguru_failures") or {})
-    aggregate_failures=dict(data.get("espncricinfo_direct_failures") or {})
-    for player_name in prior_statsguru_failures:
-        aggregate_failures.pop(player_name,None)
-    aggregate_failures.update(failures)
     data["espncricinfo_statsguru_failures"]=failures
-    data["espncricinfo_direct_failures"]=aggregate_failures
+    data["espncricinfo_direct_failures"]=merge_source_failures(
+        data.get("espncricinfo_direct_failures"), prior_statsguru_failures, failures
+    )
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["espncricinfo_direct_version"]=14
