@@ -776,7 +776,7 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     # Remove legacy ESPN profile-summary rows before network discovery, so a
     # failed provider request cannot leave old unverified rows in recent_matches.
     # Remove legacy ESPN profile-summary rows persisted by earlier collector
-    # versions. Such rows have no independently fetched scorecard content hash.
+    # versions. ESPN-hosted records are currently ineligible without a byte-verifiable scorecard artifact.
     original_records = list(player.get("recent_matches") or [])
     retained = [
         existing for existing in original_records
@@ -792,9 +792,10 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
             and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
         )
         player["history_verified_records"] = verified_count
-        if player.get("history_status") in {
-            "complete_last_10", "complete_career_under_10",
-            "no_prior_appearances_confirmed",
+        if (
+            player.get("history_status") == "complete_last_10" and verified_count < 10
+        ) or player.get("history_status") in {
+            "complete_career_under_10", "no_prior_appearances_confirmed",
         }:
             player["history_status"] = (
                 "partial_verified_history" if verified_count
