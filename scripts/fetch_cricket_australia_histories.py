@@ -328,7 +328,7 @@ def main():
         for team in data.get("teams",[])[:2] for p in team.get("players",[])
     )
     identity_profile_gaps=any(
-        not p.get("cricket_australia_identity_profile")
+        p.get("cricbuzz_profile_url") and not p.get("cricket_australia_identity_profile")
         for team in data.get("teams",[])[:2] for p in team.get("players",[])
     )
     if data.get("cricket_australia_player_history_version")==3 and last_key==target_key and last_check:
@@ -404,7 +404,7 @@ def main():
                     fixtures_checked += 1
                     failures.append(str(fixture.get("id"))+": "+str(exc)[:150])
         histories_complete=all(history_coverage_satisfied(player) for player in players.values())
-        identity_ids_complete=len(ca_player_ids)==len(players)
+        identity_ids_complete=identity_target_keys.issubset(ca_player_ids)
         if histories_complete and (identity_ids_complete or fixtures_checked>=identity_scan_limit):
             print(
                 "Stopped Cricket Australia scan: published-squad histories are complete and "
@@ -414,8 +414,9 @@ def main():
             break
     # Resolve the official player IDs obtained from exact-name scorecard rosters
     # into Cricket Australia's own profile records, retaining the exact API body.
-    if ca_player_ids:
-        ids=sorted(set(ca_player_ids.values()))
+    identity_target_keys={key for key,p in players.items() if p.get("cricbuzz_profile_url")}
+    if ca_player_ids and identity_target_keys:
+        ids=sorted({ca_player_ids[key] for key in identity_target_keys if key in ca_player_ids})
         try:
             profile_payload,profile_url,profile_body=get_with_body("/players",{"playerIds":",".join(ids)})
             profile_rows=profile_payload.get("players") or []
