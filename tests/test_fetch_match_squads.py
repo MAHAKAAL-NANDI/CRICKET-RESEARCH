@@ -188,13 +188,13 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
 
     def test_cricket_australia_live_preview_accepts_match_centre_link_and_h1_title(self):
         renegades = [
-            "Will Sutherland (c)", "Michael Archer", "Jonny Bairstow", "Michael Bracewell",
+            "Will Sutherland", "Michael Archer", "Jonny Bairstow", "Michael Bracewell",
             "Josh Brown", "Harry Dixon", "Sam Elliott", "Jake Fraser-McGurk",
             "Matt Hennig", "Ben Manenti", "Harry Manenti", "Mustafizur Rahman",
             "Tom Rogers", "Callum Stow",
         ]
         sixers = [
-            "Jack Edwards (c)", "Sean Abbott", "Joel Davies", "Ollie Davies",
+            "Jack Edwards", "Sean Abbott", "Joel Davies", "Ollie Davies",
             "Ben Dwarshuis", "Bryce Jackson", "Chris Jordan", "Hayden Kerr",
             "Fergus O'Neill", "Josh Philippe", "Jake Scott", "Tim Seifert",
             "Lachy Shaw", "Jordan Silk",
@@ -204,8 +204,8 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             "<h1>Melbourne Renegades v Sydney Sixers: match preview</h1>"
             '<a href="https://www.cricket.com.au/matches/CA:40737">Match Centre</a>'
             "KFC Big Bash League BBL|16 Match 19 MCG Melbourne Friday 1 January, 2027"
-            "<blockquote><p><strong>Melbourne Renegades: </strong>" + ", ".join(renegades) + "</p></blockquote>"
-            "<blockquote><p><strong>Sydney Sixers: </strong>" + ", ".join(sixers) + "</p></blockquote>"
+            "<blockquote><p><strong>Melbourne Renegades: </strong>" + ", ".join(["Will Sutherland (c)", *renegades[1:]]) + "</p></blockquote>"
+            "<blockquote><p><strong>Sydney Sixers: </strong>" + ", ".join(["Jack Edwards (c)", *sixers[1:]]) + "</p></blockquote>"
             "</body></html>"
         )
         response = MagicMock()
