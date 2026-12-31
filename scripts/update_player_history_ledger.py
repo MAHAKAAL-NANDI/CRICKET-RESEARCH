@@ -28,6 +28,7 @@ def _record_is_verified(record):
 def _player_failures(data, player):
     name = str(player.get("name") or "")
     failures = {}
+    owned_espn_failures_found = False
     for field, provider in (
         ("google_player_history_failures", "Google discovery"),
         ("espncricinfo_profile_failures", "ESPNcricinfo profile collector"),
@@ -36,6 +37,15 @@ def _player_failures(data, player):
         value = data.get(field) or {}
         if isinstance(value, dict) and value.get(name):
             failures[provider] = str(value[name])
+            if field in {"espncricinfo_profile_failures", "espncricinfo_statsguru_failures"}:
+                owned_espn_failures_found = True
+    # Backward compatibility for research snapshots written before collector-owned
+    # maps existed. The legacy aggregate is only consulted when neither owned map
+    # carries this player's failure; it never hides a current collector's details.
+    if not owned_espn_failures_found:
+        legacy = data.get("espncricinfo_direct_failures") or {}
+        if isinstance(legacy, dict) and legacy.get(name):
+            failures["ESPNcricinfo"] = str(legacy[name])
     recovery = player.get("opencricket_history_recovery") or {}
     if recovery.get("last_error"):
         failures["OpenCricket"] = str(recovery["last_error"])
