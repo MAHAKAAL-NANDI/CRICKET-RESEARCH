@@ -25,10 +25,15 @@ class HistoryProvenanceTests(unittest.TestCase):
         ]
         for url, expected in cases:
             with self.subTest(url=url):
-                row = canonicalize_history_record({
+                source_record = {
                     "match_id": "match-1", "date": "2026-12-01", "source": url,
                     "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
-                }, "2026-12-25T00:00:00Z")
+                }
+                if "espncricinfo.com" in url:
+                    source_record["content_sha256"] = "a" * 64
+                row = canonicalize_history_record(
+                    source_record, "2026-12-25T00:00:00Z"
+                )
                 self.assertEqual(row["source_name"], expected)
                 self.assertTrue(is_complete_history_provenance(row))
 
