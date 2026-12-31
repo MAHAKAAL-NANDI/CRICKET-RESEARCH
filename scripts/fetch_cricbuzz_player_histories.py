@@ -89,6 +89,10 @@ KNOWN_EYESCORES_T20_RECORDS = {
 KNOWN_PROFILE_LINKS = {
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
+    # Exact player identities verified against Cricbuzz and Cricket Australia/CREX profiles for this live recovery.
+    "michaelarcher": ("1468542", "michael-archer"),
+    "matthennig": ("1481312", "matt-hennig"),
+    "jakescott": ("1464717", "jake-scott"),
     # Exact Cricbuzz profile identities independently matched to the current
     # Hobart Hurricanes / Melbourne Stars published squads.
     "timward": ("17937", "tim-ward"),
