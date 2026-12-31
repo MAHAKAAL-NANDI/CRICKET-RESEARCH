@@ -108,6 +108,18 @@ class PlayerIdentityParser(HTMLParser):
             self._capture=None
 
 
+def statsguru_identity_name_matches(identity_value, requested_name):
+    """Match the exact leading player name plus a small known page-label suffix."""
+    wanted=registry_name_key(requested_name)
+    value=str(identity_value or "").strip()
+    # ESPN titles commonly separate the player identity from site/page labels.
+    leading=re.split(r"\\s*[|–—:]\\s*|\\s+-\\s+",value,maxsplit=1)[0]
+    normalized=registry_name_key(leading)
+    if normalized==wanted:
+        return True
+    return normalized in {wanted+"profile",wanted+"home",wanted+"statsguru"}
+
+
 class PlayerSearchParser(HTMLParser):
     def __init__(self):
         super().__init__(); self.current=None; self.anchors=[]
@@ -144,9 +156,15 @@ def fetch(url):
             "X-Return-Format":"html",
             "Accept":"text/html",
         })
-        with urllib.request.urlopen(proxy_req,timeout=90) as response:
-            body=response.read().decode("utf-8","replace")
-        print("Jina Statsguru response preview: "+body[:700].replace("\\n"," "))
+        try:
+            with urllib.request.urlopen(proxy_req,timeout=90) as response:
+                body=response.read().decode("utf-8","replace")
+        except Exception as proxy_exc:
+            raise RuntimeError(
+                f"ESPNcricinfo HTTP {exc.code} {exc.reason}; Jina Reader fallback failed: "
+                f"{type(proxy_exc).__name__}: {proxy_exc}"
+            ) from proxy_exc
+        print("Jina Statsguru fallback succeeded after ESPN HTTP "+str(exc.code)+".")
         return body
 
 def stats_guru_name_match(query_name,candidate_name):
@@ -297,9 +315,7 @@ def load_player(player, before_date=None):
     batting_html=fetch(batting_url)
     identity=PlayerIdentityParser()
     identity.feed(str(batting_html or ""))
-    wanted=registry_name_key(name)
-    visible=[registry_name_key(value) for value in identity.identity_text]
-    if not wanted or not any(wanted in value for value in visible):
+    if not any(statsguru_identity_name_matches(value,name) for value in identity.identity_text):
         raise RuntimeError("Statsguru page identity did not verify requested player "+str(name))
     batting=get_rows(batting_html,batting_url,"batting")
     bowling=get_rows(fetch(bowling_url),bowling_url,"bowling")
@@ -432,8 +448,15 @@ def main():
                 print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)} rows; retained {verified_count}/10 verified T20 records.")
             except Exception as exc:
                 player_name=str(player.get("name") or "")
-                failures[player_name]=str(exc)
-                print(f"Direct Statsguru unavailable for {player_name}: {exc}",file=sys.stderr)
+                raw_reason=str(exc)
+                status_match=re.search(r"HTTP\\s+(401|403|429|503)\\b",raw_reason,re.I)
+                if status_match:
+                    status=int(status_match.group(1))
+                    label={401:"unauthorized",403:"provider access blocked",429:"rate limited",503:"provider unavailable"}[status]
+                    failures[player_name]=f"ESPN Statsguru {label} (HTTP {status}); fallback outcome: {raw_reason[:240]}"
+                else:
+                    failures[player_name]=raw_reason[:400]
+                print(f"Direct Statsguru unavailable for {player_name}: {failures[player_name]}",file=sys.stderr)
     # Full replacement clears this collector's stale failures on success;
     # the aggregate is derived from independently owned collector maps.
     data[STATSGURU_FAILURES_KEY]=failures
