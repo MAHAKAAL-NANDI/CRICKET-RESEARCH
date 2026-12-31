@@ -6,9 +6,9 @@ from pathlib import Path
 
 DATA = Path("data/research.json")
 try:
-    from scripts.history_provenance import is_complete_history_provenance
+    from scripts.history_provenance import is_complete_history_provenance, is_unverified_espn_profile_summary
 except ModuleNotFoundError:
-    from history_provenance import is_complete_history_provenance
+    from history_provenance import is_complete_history_provenance, is_unverified_espn_profile_summary
 
 
 def fixture_key(data):
@@ -96,6 +96,14 @@ def refresh_player_history_ledger(data, checked_at=None):
                 continue
             squad_total += 1
             records = player.get("recent_matches") or []
+            # Scrub legacy ESPN profile summaries from persisted history, even
+            # when the Google fallback is not otherwise needed for this player.
+            retained_records = [
+                row for row in records if not is_unverified_espn_profile_summary(row)
+            ]
+            if len(retained_records) != len(records):
+                player["recent_matches"] = retained_records
+            records = retained_records
             verified = [row for row in records if _record_is_verified(row)]
             # A fully reconciled short T20 career can arrive from the independent
             # career-audit collector with a provisional partial status. Let the
