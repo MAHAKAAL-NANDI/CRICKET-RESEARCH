@@ -549,10 +549,15 @@ def main():
             profile = profiles.get(profile_norm(canonical_name))
             if profile:
                 player_id, slug = profile
-                player["cricbuzz_profile_url"] = (
+                profile_url = (
                     "https://www.cricbuzz.com/profiles/"
                     + str(player_id) + "/" + str(slug)
                 )
+                if player.get("cricbuzz_profile_url") != profile_url:
+                    player.pop("cricket_australia_player_id_status", None)
+                    player.pop("cricket_australia_identity_scan_target_key", None)
+                    player.pop("cricket_australia_identity_profile", None)
+                player["cricbuzz_profile_url"] = profile_url
                 player["cricbuzz_profile_id"] = str(player_id)
             existing = player.get("recent_matches") or []
             coverage = player.get("history_career_coverage") or {}
