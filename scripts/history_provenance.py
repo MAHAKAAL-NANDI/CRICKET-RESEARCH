@@ -39,6 +39,11 @@ def source_name_for_url(source_url):
     except ValueError:
         return None
     parsed = urlsplit(str(source_url or ""))
+    if (host == "huggingface.co"
+            and parsed.path.casefold().startswith(
+                "/datasets/jeyasuryaur/cricket-data-by-cricsheet/resolve/"
+            )):
+        return "Cricsheet data mirror (Hugging Face; original dataset attributed to Cricsheet)"
     if host == "cricclubs.com" and parsed.path.casefold().startswith("/ntd/"):
         return "Northern Territory Cricket official scorecard"
     if host == "apiv2.cricket.com.au":
