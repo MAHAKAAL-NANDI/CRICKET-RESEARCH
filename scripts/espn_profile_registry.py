@@ -4,7 +4,7 @@ import re
 
 def name_key(value):
     """Normalize names into Unicode-aware word tokens without accent collisions."""
-    return " ".join(re.findall(r"[^\\W_]+", str(value or "").casefold(), flags=re.UNICODE))
+    return " ".join(re.findall(r"[^\W_]+", str(value or "").casefold(), flags=re.UNICODE))
 
 
 def norm(value):
