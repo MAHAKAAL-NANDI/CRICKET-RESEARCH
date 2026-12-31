@@ -1,24 +1,40 @@
 """Canonical reviewed ESPNcricinfo profile ID registry shared by collectors."""
 import re
+import unicodedata
 
 
 def name_key(value):
-    """Normalize names into Unicode-aware word tokens without accent collisions."""
-    return " ".join(re.findall(r"[^\W_]+", str(value or "").casefold(), flags=re.UNICODE))
+    """Return NFC-normalized Unicode letter/number tokens, preserving accents."""
+    normalized = unicodedata.normalize("NFC", str(value or "").casefold())
+    tokens = []
+    current = []
+    for character in normalized:
+        category = unicodedata.category(character)
+        if character != "_" and category[0] in {"L", "M", "N"}:
+            current.append(character)
+        elif current:
+            tokens.append("".join(current))
+            current = []
+    if current:
+        tokens.append("".join(current))
+    return " ".join(tokens)
 
 
 def norm(value):
+    # Registry keys are stored compactly; identity matching below uses tokens
+    # so a missing token boundary cannot make two different names equivalent.
     return name_key(value).replace(" ", "")
 
+
 def identity_name_matches(identity_value, requested_name):
-    """Shared exact-leading-identity matcher for ESPN profile and Statsguru pages."""
-    wanted = norm(requested_name)
+    """Match exact leading name tokens plus known ESPN heading suffixes."""
+    wanted = name_key(requested_name).split()
     value = str(identity_value or "").strip()
     if not wanted or not value:
         return False
     leading = re.split(r"\s*[|–—:]\s*|\s+-\s+", value, maxsplit=1)[0]
-    normalized = norm(leading)
-    return normalized in {wanted, wanted + "profile", wanted + "home", wanted + "statsguru"}
+    actual = name_key(leading).split()
+    return actual in (wanted, wanted + ["profile"], wanted + ["home"], wanted + ["statsguru"])
 
 PROFILE_IDS = {
     # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
@@ -54,5 +70,5 @@ PROFILE_IDS = {
     "liamblackford": ("1295849", "liam-blackford"),
 }
 
-# Statsguru player IDs correspond to the ESPN profile IDs in the registry.
+# Statsguru lookup uses these registry IDs as candidates; this registry alone does not independently confirm a Statsguru identity.
 PLAYER_IDS = {name: profile[0] for name, profile in PROFILE_IDS.items()}
