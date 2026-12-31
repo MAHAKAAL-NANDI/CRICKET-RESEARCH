@@ -69,6 +69,15 @@ class BigBallsDataHistoryTests(unittest.TestCase):
             {"league": "Top End T20 Series 2025"}, "Top End T20 Series"
         ))
         self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Top End T20 Series 2024"}, "Top End T20 Series 2024"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Global Super League 2026"}, "Global Super League 2026"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Mackay T20 Championship 2025"}, "Mackay T20 Championship 2025"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
             {"league": "Global Super League 2026"}, "Global Super League"
         ))
         self.assertTrue(MODULE.belongs_to_series(
