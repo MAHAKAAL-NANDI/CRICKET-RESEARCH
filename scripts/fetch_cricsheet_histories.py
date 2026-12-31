@@ -1161,6 +1161,8 @@ def main():
         same_ground["coverage_index"] = bbl_ground_index
     else:
         existing_index = same_ground.get("coverage_index") or {}
+        if not isinstance(existing_index, dict):
+            existing_index = {}
         existing_provider = str(existing_index.get("provider") or "").casefold()
         existing_source_name = str(existing_index.get("source_name") or "").casefold()
         independent_audit_ok = (
