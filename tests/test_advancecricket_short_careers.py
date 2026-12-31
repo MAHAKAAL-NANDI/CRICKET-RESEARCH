@@ -2,6 +2,8 @@ import unittest
 from unittest.mock import patch
 
 from scripts.audit_advancecricket_short_careers import (
+    audit_no_prior_player,
+    profile_confirms_no_t20,
     audit_player,
     capture_identity_page_evidence,
     official_source_url,
@@ -69,6 +71,45 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "sources": [],
         }
         self.assertEqual(official_source_url(row), row["source"])
+
+    def test_statz_complete_format_index_confirms_zero_t20_only_when_no_t20_row(self):
+        no_t20 = """
+        <h1>Riley Kingsell</h1>
+        <p>Every format on our scorecards</p>
+        <table><tr><th>Format</th><th>Matches</th></tr>
+        <tr><td>First-class</td><td>1</td></tr>
+        <tr><td>List A</td><td>3</td></tr></table>
+        """
+        has_t20 = no_t20.replace("</table>", "<tr><td>T20</td><td>1</td></tr></table>")
+        self.assertTrue(profile_confirms_no_t20(no_t20, "Riley Kingsell"))
+        self.assertFalse(profile_confirms_no_t20(has_t20, "Riley Kingsell"))
+
+    def test_zero_appearance_audit_requires_official_scan_and_independent_profile(self):
+        player = {
+            "name": "Riley Kingsell",
+            "recent_matches": [],
+            "history_no_appearances_evidence": [{
+                "source_url": "https://apiv2.cricket.com.au/web/fixtures",
+                "source_role": "official",
+                "content_sha256": "a" * 64,
+                "career_t20_appearances": 0,
+                "match_ids": [],
+                "finding": "no senior men's T20 scorecards found",
+            }],
+        }
+        profile = b"""
+        <h1>Riley Kingsell</h1>
+        <p>Every format on our scorecards</p>
+        <table><tr><th>Format</th><th>Matches</th></tr>
+        <tr><td>First-class</td><td>1</td></tr>
+        <tr><td>List A</td><td>3</td></tr></table>
+        """
+        with patch("scripts.audit_advancecricket_short_careers.fetch", return_value=profile):
+            changed, message = audit_no_prior_player(player)
+        self.assertTrue(changed, message)
+        self.assertEqual(player["history_status"], "no_prior_appearances_confirmed")
+        self.assertEqual(player["history_verified_records"], 0)
+        self.assertEqual(len(player["history_no_appearances_evidence"]), 2)
 
     def test_profile_total_normalizes_curly_apostrophes(self):
         html = "<p>Aidan O’Connor is a player. In BBL, Aidan O’Connor has played 3 matches.</p>"
