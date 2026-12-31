@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 780  # 420s player gap fill + 180s scorecards + 180s short-career audit
+GOOGLE_RESERVE_SECONDS = 1020  # 420s player gap fill + 180s scorecards + 420s identity/short-career audit
 
 # Collect match-level report panels first. Long player-history providers must
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
@@ -53,7 +53,7 @@ OPTIONAL_FALLBACK_COLLECTORS = (
 # gap filling; any later optional Statsguru record causes the short-career
 # reconciliation gate to fail safely.
 SHORT_CAREER_AUDITS = (
-    ("short-career audit / AdvanceCricket", "audit_advancecricket_short_careers.py", 180),
+    ("identity evidence + short-career audit / CA + Cricbuzz + AdvanceCricket", "audit_advancecricket_short_careers.py", 420),
 )
 
 
