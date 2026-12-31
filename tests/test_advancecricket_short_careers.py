@@ -4,6 +4,7 @@ from unittest.mock import patch
 from scripts.audit_advancecricket_short_careers import (
     audit_player,
     capture_identity_page_evidence,
+    official_source_url,
     profile_t20_total,
 )
 from scripts.validate_research_ready import validate_player_history_coverage
@@ -45,6 +46,29 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         total, formats = profile_t20_total(html, "Will Malajczuk")
         self.assertEqual(total, 3)
         self.assertEqual(formats, {"BBL": 3})
+
+    def test_profile_total_parses_cricombo_career_table(self):
+        html = """
+        <h1>Matt Hennig</h1>
+        <table><tr><th>Format</th><th>Matches</th></tr>
+        <tr><td>T20 since 2024</td><td>9</td></tr></table>
+        """
+        total, formats = profile_t20_total(html, "Matt Hennig")
+        self.assertEqual(total, 9)
+        self.assertEqual(formats, {"T20": 9})
+
+    def test_profile_total_parses_statz_t20_matches_on_record(self):
+        html = "<h1>Jake Scott</h1><p>Jake Scott has 4 T20 matches on record.</p>"
+        total, formats = profile_t20_total(html, "Jake Scott")
+        self.assertEqual(total, 4)
+        self.assertEqual(formats, {"T20": 4})
+
+    def test_pcb_scorecards_are_accepted_as_official_short_career_evidence(self):
+        row = {
+            "source": "https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35669.html",
+            "sources": [],
+        }
+        self.assertEqual(official_source_url(row), row["source"])
 
     def test_profile_total_normalizes_curly_apostrophes(self):
         html = "<p>Aidan O’Connor is a player. In BBL, Aidan O’Connor has played 3 matches.</p>"
