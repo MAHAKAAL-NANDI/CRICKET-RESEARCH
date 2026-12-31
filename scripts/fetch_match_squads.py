@@ -419,6 +419,50 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
     }
 
 
+def load_configured_squad_candidate(fixture, target, expected, live_error):
+    """Keep fixture-bound names available for research without calling them verified.
+
+    This fallback is only for the pre-research preserve mode. It deliberately
+    marks the roster as a candidate so the published-squad report validator and
+    Telegram readiness gate continue to reject it until a live page or a
+    separately verified official snapshot is available.
+    """
+    date = str(target.get("date") or "").strip()
+    key = "|".join([str(expected[0]), str(expected[1]), date])
+    source = str(fixture.get("squad_source") or "").strip()
+    parsed = urllib.parse.urlparse(source)
+    host = (parsed.hostname or "").casefold()
+    match_id = str(target.get("cricbuzz_match_id") or "").strip()
+    path_match = re.fullmatch(
+        r"/cricket-match-squads/" + re.escape(match_id) + r"/[^/]+/?",
+        parsed.path,
+    ) if match_id else None
+    if (parsed.scheme != "https" or host not in {"cricbuzz.com", "www.cricbuzz.com", "m.cricbuzz.com"}
+            or parsed.username or parsed.password or not path_match):
+        raise SystemExit("Squad refresh: configured candidate must use the exact HTTPS Cricbuzz fixture URL.") from live_error
+    configured = fixture.get("squads") or {}
+    if set(configured) != set(expected):
+        raise SystemExit("Squad refresh: configured candidate must contain both exact fixture teams.") from live_error
+    normalized = {}
+    for team in expected:
+        names = [re.sub(r"\\s+", " ", str(name)).strip() for name in (configured.get(team) or [])]
+        if (len(names) < 11 or len(names) > 30 or any(not name for name in names)
+                or len({norm(name) for name in names}) != len(names)):
+            raise SystemExit("Squad refresh: configured candidate roster is incomplete or has duplicate names for " + team + ".") from live_error
+        normalized[team] = names
+    return normalized, {
+        "provider": "Cricbuzz fixture-configured candidate",
+        "source_url": source,
+        "configured_at": datetime.now(timezone.utc).isoformat(),
+        "verification_status": "unverified_candidate",
+        "configured_candidate": True,
+        "live_refresh_verified": False,
+        "snapshot_verified": False,
+        "live_fetch_error": str(live_error),
+        "team_counts": {team: len(names) for team, names in normalized.items()},
+    }
+
+
 def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     target = fixture.get("target_match") or {}
@@ -453,9 +497,18 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         # cached squad snapshot for a live, exact-fixture refresh.
         if not preserve_published_squads:
             raise
-        live_squads, live_evidence = load_verified_fixture_squad_snapshot(
-            fixture, target, expected, live_error
-        )
+        try:
+            live_squads, live_evidence = load_verified_fixture_squad_snapshot(
+                fixture, target, expected, live_error
+            )
+        except SystemExit:
+            # Do not stop before player-history collection merely because the
+            # provider blocks the live roster fetch. Preserve the configured
+            # names as explicitly unverified candidates; report validation
+            # remains blocked and no Telegram delivery can occur.
+            live_squads, live_evidence = load_configured_squad_candidate(
+                fixture, target, expected, live_error
+            )
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -575,7 +628,9 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     data["teams"] = output
     data["squad_source"] = {
         "source": source, "sources": team_sources,
-        "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
+        "status": ("official_playing_xi" if filter_to_xi else
+                   "configured_squad_candidate" if live_evidence.get("configured_candidate") else
+                   "published_match_squads"),
         "fixture_key": key,
         "snapshot_loaded_at": checked,
         "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
@@ -589,7 +644,8 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
                  "Published squads for this fixture; not the official playing XI.")
     }
     data["published_squads"] = {
-        "source": source, "sources": team_sources, "status": "published_match_squads",
+        "source": source, "sources": team_sources,
+        "status": "configured_squad_candidate" if live_evidence.get("configured_candidate") else "published_match_squads",
         "fixture_key": key, "snapshot_loaded_at": checked,
         "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
         "snapshot_verified": bool(live_evidence.get("snapshot_verified")),
@@ -600,10 +656,15 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = [len(team["players"]) for team in output]
     stage = ("verified official XI after full-squad collection" if apply_verified_xi else
-             "verified official XI" if filter_to_xi else "full published squads")
+             "verified official XI" if filter_to_xi else
+             "configured unverified squad candidates" if live_evidence.get("configured_candidate") else
+             "full published squads")
     if live_evidence.get("live_refresh_verified"):
         print(f"Fetched live published squads: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
         print("Verified live source page identity, fixture ID, competition and both roster columns.")
+    elif live_evidence.get("configured_candidate"):
+        print(f"Preserved configured squad candidates: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+        print("WARNING: live source refresh failed; names remain unverified candidates. Published-squad readiness and Telegram delivery stay blocked.")
     else:
         print(f"Loaded verified official squad snapshot: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
         print("Live source refresh failed; exact-fixture snapshot integrity, source, age, provider IDs and all squad names passed validation.")
