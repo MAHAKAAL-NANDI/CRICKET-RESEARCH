@@ -41,3 +41,5 @@ class GoogleITVenueAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# Regression: generic archive URLs are valid when the underlying venue index is audited.
