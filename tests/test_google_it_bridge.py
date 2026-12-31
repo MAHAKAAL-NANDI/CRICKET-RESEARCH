@@ -47,22 +47,30 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertEqual(bridge.canonical_scorecard_url("https://espncricinfo.com.evil.test/x/full-scorecard"), "")
         self.assertEqual(bridge.canonical_scorecard_url("https://www.espncricinfo.com/news/example"), "")
 
-    def test_missing_provider_ids_resolve_to_exact_name_bound_alias(self):
+    def test_missing_provider_ids_use_name_only_without_fabricating_identity(self):
         identity, error = bridge._venue_identity({"target_match": {
             "venue": "ENGIE Stadium, Sydney, Australia",
         }})
         self.assertEqual(error, "")
-        self.assertEqual(identity["venue_id"], "ground-sydney-showground-stadium")
-        self.assertEqual(identity["venue_slug"], "sydney-showground-stadium")
+        self.assertEqual(identity["venue_id"], "")
+        self.assertEqual(identity["venue_slug"], "")
         self.assertFalse(identity["numeric_venue_id"])
-        self.assertEqual(identity["identity_source"], "fixture_venue_name_alias")
-        # Alias identity accepts only the fixture's canonical ground name.
+        self.assertEqual(identity["identity_source"], "fixture_name_only")
         self.assertTrue(bridge._matches_fixture_venue(
             {"venue_name": "Sydney Showground Stadium"}, identity
         ))
         self.assertFalse(bridge._matches_fixture_venue(
             {"venue_name": "Allan Border Field"}, identity
         ))
+
+    def test_partial_or_non_numeric_fixture_identity_is_rejected(self):
+        for target in (
+            {"venue": "The Gabba", "venue_id": "123"},
+            {"venue": "The Gabba", "venue_slug": "the-gabba"},
+            {"venue": "The Gabba", "venue_id": "The-Gabba", "venue_slug": "the-gabba"},
+        ):
+            self.assertEqual(bridge._venue_identity({"target_match": target})[1],
+                             "invalid_venue_identity")
 
     def test_missing_venue_name_still_fails_closed(self):
         identity, error = bridge._venue_identity({"target_match": {}})
@@ -74,9 +82,8 @@ class GoogleITBridgeTests(unittest.TestCase):
             "venue": "ENGIE Stadium", "venue_id": "abc", "venue_slug": "Bad Slug"
         }})[1], "invalid_venue_identity")
 
-    def test_human_readable_fixture_venue_id_matches_canonical_scorecard_ground(self):
+    def test_name_only_fixture_matches_canonical_ground_but_not_other_grounds(self):
         identity, error = bridge._venue_identity({"target_match": {
-            "venue_id": "The-Gabba", "venue_slug": "the-gabba-brisbane",
             "venue": "The Gabba, Brisbane, Australia",
         }})
         self.assertEqual(error, "")
