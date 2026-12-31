@@ -489,7 +489,11 @@ def main():
             if (player.get("cricket_australia_player_id")
                     and not player.get("recent_matches")
                     and player.get("history_status") != "complete_career_under_10"):
-                player["history_no_appearances_evidence"] = [official_evidence]
+                player["history_no_appearances_evidence"] = [{
+                    **official_evidence,
+                    "player_name": str(player.get("name") or ""),
+                    "player_id": str(player.get("cricket_australia_player_id") or ""),
+                }]
                 player["history_no_appearances_scan_complete"] = True
                 player["history_no_appearances_fixture_count"] = len(fixtures_ordered)
 
