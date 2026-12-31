@@ -214,18 +214,28 @@ class IdentityPageParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
+        self.headings = []
+        self.in_h1 = False
 
     def handle_data(self, data):
         value = " ".join(str(data or "").split())
         if value:
             self.parts.append(value)
+            if self.in_h1:
+                self.headings.append(value)
 
     def handle_starttag(self, tag, attrs):
         attrs=dict(attrs)
+        if tag == "h1":
+            self.in_h1 = True
         if tag == "img" and attrs.get("alt"):
             value=" ".join(str(attrs["alt"]).split())
             if value:
                 self.parts.append(value)
+
+    def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_h1 = False
 
 
 def normalized_date(value):
@@ -309,8 +319,9 @@ def capture_identity_page_evidence(player, team_name, fetcher=None):
         parser.feed(body)
         parts=parser.parts
         visible=" ".join(parts)
-        if norm(player.get("name")) not in norm(visible):
-            return False, "Cricbuzz profile does not identify the exact player"
+        heading=" ".join(parser.headings)
+        if norm(heading)!=norm(player.get("name")):
+            return False, "Cricbuzz profile heading does not exactly identify the requested player"
         born=re.search(r"\bBorn\s+([A-Za-z]+\s+\d{1,2},\s+\d{4})",visible,re.I)
         cricbuzz_dob=normalized_date(born.group(1)) if born else ""
         if not cricbuzz_dob or cricbuzz_dob!=ca_dob:
