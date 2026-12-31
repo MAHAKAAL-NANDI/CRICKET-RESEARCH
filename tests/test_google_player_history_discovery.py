@@ -48,10 +48,6 @@ class GooglePlayerDiscoveryTests(unittest.TestCase):
         self.assertEqual(parser.anchors, [])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
     def test_empty_google_results_raise_for_cricbuzz_candidates(self):
         from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
@@ -134,3 +130,7 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
         )
         self.assertEqual(candidates[0]["match_id"], "12345")
         self.assertEqual(candidates[0]["player_id"], "678")
+
+
+if __name__ == "__main__":
+    unittest.main()
