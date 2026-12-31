@@ -355,9 +355,8 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
             page = search(url)
         except Exception as exc:
             classified = classify_google_search_error(exc, "Google Cricbuzz scorecard discovery")
-            if classified:
-                raise RuntimeError(classified) from exc
-            failures.append(f"{query}: {exc}")
+            failures.append(f"{query}: {classified or exc}")
+            continue
             continue
         body = validate_google_search_page(page, "Google Cricbuzz scorecard discovery")
         parser = GoogleCricbuzzPerformanceParser()
@@ -781,9 +780,8 @@ def google_profile_candidates(player_name, searcher=None):
             page = search(url)
         except Exception as exc:
             classified = classify_google_search_error(exc, "Google player-profile discovery")
-            if classified:
-                raise RuntimeError(classified) from exc
-            failures.append(f"{query}: {exc}")
+            failures.append(f"{query}: {classified or exc}")
+            continue
             continue
         body = validate_google_search_page(page, "Google player-profile discovery")
         parser = GooglePlayerProfileParser()
