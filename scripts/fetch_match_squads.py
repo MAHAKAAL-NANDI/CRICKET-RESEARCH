@@ -240,9 +240,10 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     if norm(expected[0] + " v " + expected[1]) not in norm(title):
         raise SystemExit("Squad refresh: Cricket Australia article title does not match both fixture teams.")
     has_embedded_match_id = f"CRICKET_MATCH_{match_id}" in html
-    has_match_centre_link = bool(re.search(
-        rf"/matches/CA(?::|%3A){re.escape(match_id)}(?:[/?#""']|$)", html, flags=re.I
-    ))
+    has_match_centre_link = (
+        f"/matches/CA:{match_id}" in html
+        or f"/matches/CA%3A{match_id}" in html
+    )
     if not (has_embedded_match_id or has_match_centre_link):
         raise SystemExit("Squad refresh: Cricket Australia article does not reference the configured match ID.")
 
