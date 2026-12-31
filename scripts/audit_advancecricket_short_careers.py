@@ -99,7 +99,8 @@ def official_source_url(record):
         url = str(value or "").strip()
         parsed = urlsplit(url)
         host = (parsed.hostname or "").casefold()
-        if host.endswith(".cricket.com.au") or host == "cricket.com.au" or host == "pcb.com.pk":
+        if (host.endswith(".cricket.com.au") or host == "cricket.com.au"
+                or host == "pcb.com.pk" or host.endswith(".pcb.com.pk")):
             return url
         if host == "cricclubs.com" and parsed.path.startswith("/NTD/"):
             return url
