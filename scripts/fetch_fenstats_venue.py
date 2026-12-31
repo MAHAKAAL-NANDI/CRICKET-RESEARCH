@@ -20,6 +20,8 @@ VENUE_SLUGS={
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "sydney cricket ground":"sydney-cricket-ground",
+    "melbourne cricket ground":"melbourne-cricket-ground",
+    "mcg":"melbourne-cricket-ground",
     # FenStats indexes the current sponsor name under Bellerive Oval.
     "ninja stadium (bellerive oval)":"bellerive-oval-hobart",
     "ninja stadium":"bellerive-oval-hobart",
