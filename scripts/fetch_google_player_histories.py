@@ -170,8 +170,12 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
         r"^/player-match-performance/match/(\d+)/player/(\d+)/(?:batting|bowling)/?$",
         re.I,
     )
+    # Google sometimes indexes Cricbuzz scorecards under older/alternate URL
+    # families. These remain candidates only; scorecard JSON identity checks
+    # below determine whether a URL actually belongs to the requested player.
     SCORECARD_RE = re.compile(
-        r"^/(?:live-cricket-scorecard|live-cricket-score|live-cricket-scores|cricket-match-facts)/(\d+)(?:/[^/]*)*/?$",
+        r"^/(?:live-cricket-scorecard|live-cricket-score|live-cricket-scores|"
+        r"cricket-match-facts|cricket-match|match/scorecard)/(\d+)(?:/[^/]*)*/?$",
         re.I,
     )
     GOOGLE_HOSTS = {"", "google.com", "www.google.com"}
@@ -240,6 +244,12 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 scorecard',
         f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 scorecard',
         f'site:cricbuzz.com "{name}" "T20 scorecard" match',
+        # Alternate index phrasing used by Cricbuzz's older scorecard pages.
+        f'site:cricbuzz.com "{name}" "match scorecard" T20',
+        f'site:cricbuzz.com "{name}" "batting" "bowling" "Big Bash League"',
+        f'site:cricbuzz.com "{name}" "scorecard" "T20 Blast"',
+        f'site:cricbuzz.com/cricket-match/ "{name}" T20 scorecard',
+        f'site:cricbuzz.com/match/scorecard/ "{name}" T20',
     ]
     if player_id:
         queries.append(
