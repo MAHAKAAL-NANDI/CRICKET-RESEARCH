@@ -138,7 +138,15 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
                 "match_id": f"ca_fixture_{fixture_id}", "source": url, "sources": [url],
                 "batting": {"runs": 10}, "bowling": {"status": "did_not_bowl"},
             })
-        player = {"name": name, "recent_matches": records}
+        player = {
+            "name": name,
+            "history_identity_corroboration": {
+                "stable_player_id": "ca-player-will-malajczuk-23592928",
+                "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
+                "source_urls": ["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"],
+            },
+            "recent_matches": records,
+        }
         with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=RuntimeError("offline")):
             changed, message = audit_player(player, "2026-12-30", snapshot=snapshot)
         self.assertTrue(changed, message)
@@ -149,6 +157,11 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
     def test_audit_does_not_mark_short_career_when_independent_total_disagrees(self):
         player = {
             "name": "Will Malajczuk",
+            "history_identity_corroboration": {
+                "stable_player_id": "ca-player-will-malajczuk-23592928",
+                "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
+                "source_urls": ["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"],
+            },
             "recent_matches": [
                 {
                     "date": "2026-12-26", "opponent": "Melbourne Stars",
