@@ -255,7 +255,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
              "player_name":player["name"],"career_t20_appearances":0,"match_ids":[],
              "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,
              "retrieved_at":"2026-12-29T10:00:00Z"},
-            {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent archive",
+            {"source_url":"https://cricsheet.org/players/example","source_name":"Independent archive",
              "player_name":player["name"],"career_t20_appearances":0,"match_ids":[],
              "finding":"No T20 scorecards found; no senior T20 appearances","content_sha256":"b"*64,
              "retrieved_at":"2026-12-29T10:01:00Z"},
