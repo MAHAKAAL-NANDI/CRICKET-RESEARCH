@@ -99,11 +99,9 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(rows[0]["format"], "T20")
         self.assertEqual(rows[0]["date"], "02-Dec-2026")
         self.assertEqual(rows[0]["bowl"], "--")
+        # example.invalid links deliberately cannot be promoted to evidence.
         record = to_record(rows[0], "2026-12-31", "Jake Scott", "1512023")
-        self.assertIsNotNone(record)
-        self.assertEqual(record["match_id"], "espn_scorecard:000002")
-        self.assertEqual(record["batting"], {"status": "did_not_bat"})
-        self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
+        self.assertIsNone(record)
 
     def test_synthetic_five_column_player_matches_table_is_parsed(self):
         from pathlib import Path
@@ -114,11 +112,9 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(rows[0]["format"], "T20")
         self.assertEqual(rows[0]["date"], "01-Dec-2026")
         self.assertEqual(rows[0]["bowl"], "")
+        # example.invalid links deliberately cannot be promoted to evidence.
         record = to_record(rows[0], "2026-12-31", "Harry Dixon", "1357423")
-        self.assertIsNotNone(record)
-        self.assertEqual(record["match_id"], "espn_scorecard:000001")
-        self.assertEqual(record["batting"]["runs"], 16)
-        self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
+        self.assertIsNone(record)
 
     def test_synthetic_austin_anlezark_profile_heading_and_match_table_parse(self):
         from pathlib import Path
