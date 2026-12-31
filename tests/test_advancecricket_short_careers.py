@@ -9,14 +9,28 @@ from scripts.audit_advancecricket_short_careers import (
 from scripts.validate_research_ready import validate_player_history_coverage
 
 
-def _identity_source_evidence(urls, stable_id, dob, team, country):
-    import hashlib
-    body = f"<html>{stable_id} {dob} {team} {country}</html>"
-    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+def _identity_source_evidence(urls, stable_id, dob, team, country, player_name):
+    import hashlib, json
+    official_body=json.dumps({"players":[{"id":stable_id,"displayName":player_name,"dob":dob}]})
+    cricbuzz_body=(
+        f"<html><h1>{player_name}</h1><img alt='{country}'>"
+        f"<h2>PERSONAL INFORMATION</h2><div>Born January 01, 2000</div>"
+        f"<div>Teams {team}</div><h3>ICC RANKINGS</h3></html>"
+    )
+    # The fixture DOBs are normalized to 1 January in these focused tests.
+    if dob!="2000-01-01":
+        import datetime
+        day=datetime.date.fromisoformat(dob)
+        cricbuzz_body=cricbuzz_body.replace("January 01, 2000",day.strftime("%B %d, %Y"))
+    official_url="https://apiv2.cricket.com.au/web/players?playerIds="+stable_id
+    independent_url="https://www.cricbuzz.com/profiles/123/"+player_name.lower().replace(" ","-")
     return [
-        {"source_url": url, "retrieved_at": "2026-12-29T10:00:00Z",
-         "response_body": body, "content_sha256": digest}
-        for url in urls
+        {"source_url":official_url,"source_player_id":stable_id,"source_role":"official",
+         "retrieved_at":"2026-12-29T10:00:00Z","response_body":official_body,
+         "content_sha256":hashlib.sha256(official_body.encode()).hexdigest()},
+        {"source_url":independent_url,"source_player_id":"123","source_role":"independent",
+         "retrieved_at":"2026-12-29T10:01:00Z","response_body":cricbuzz_body,
+         "content_sha256":hashlib.sha256(cricbuzz_body.encode()).hexdigest()},
     ]
 
 
@@ -44,7 +58,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ca-player-will-malajczuk-23592928",
                 "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
-                "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/will-malajczuk", "https://cricsheet.org/players/will-malajczuk"], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia"),
+                "source_evidence": _identity_source_evidence([], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia", "Will Malajczuk"),
             },
             "history_required_records": 10,
             "recent_matches": [
@@ -83,7 +97,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ntd-player-albert-esterhuysen-64278686",
                 "date_of_birth": "1998-01-01", "team": "Northern Territory", "country": "South Africa",
-                "source_evidence": _identity_source_evidence(["https://cricclubs.com/NTD/players/albert-esterhuysen", "https://advancecricket.com/player/albert-esterhuysen/64278686"], "ntd-player-albert-esterhuysen-64278686", "1998-01-01", "Northern Territory", "South Africa"),
+                "source_evidence": _identity_source_evidence([], "ntd-player-albert-esterhuysen-64278686", "1998-01-01", "Northern Territory", "South Africa", "Albert Esterhuysen"),
             },
             "recent_matches": [
                 {
@@ -155,7 +169,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ca-player-will-malajczuk-23592928",
                 "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
-                "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia"),
+                "source_evidence": _identity_source_evidence([], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia", "Will Malajczuk"),
             },
             "recent_matches": records,
         }
@@ -196,70 +210,71 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertNotIn("history_career_coverage", player)
 
 
-    def test_identity_capture_fetches_and_hashes_real_source_bodies(self):
-        import hashlib
+
+    def test_identity_capture_joins_real_ca_and_cricbuzz_profile_bodies(self):
+        import hashlib, json
         from unittest.mock import Mock
 
-        body = "<html>player-77 2000-02-03 Example Club Example Country</html>"
-        player = {"name": "Example Player", "history_identity_corroboration": {
-            "stable_player_id": "player-77", "date_of_birth": "2000-02-03",
-            "team": "Example Club", "country": "Example Country",
-            "source_urls": [
-                "https://www.cricket.com.au/player/example",
-                "https://advancecricket.com/player/example",
+        ca_body=json.dumps({"players":[{"id":"77","displayName":"Example Player","dob":"2000-01-01"}]})
+        cricbuzz_body=(
+            "<html><h1>Example Player</h1><img alt='Example Country'>"
+            "<h2>PERSONAL INFORMATION</h2><div>Born January 01, 2000 (26 years)</div>"
+            "<div>Teams Example Club, Other Club</div><h3>ICC RANKINGS</h3></html>"
+        )
+        player={
+            "name":"Example Player",
+            "cricket_australia_player_id":"77",
+            "cricket_australia_identity_profile":{
+                "player_id":"77","source_url":"https://apiv2.cricket.com.au/web/players?playerIds=77",
+                "response_body":ca_body,"retrieved_at":"2026-12-31T08:00:00Z",
+            },
+            "cricbuzz_profile_url":"https://www.cricbuzz.com/profiles/123/example-player",
+        }
+        captured,message=capture_identity_page_evidence(
+            player,"Example Club",fetcher=Mock(return_value=cricbuzz_body.encode())
+        )
+        self.assertTrue(captured,message)
+        evidence=player["history_identity_corroboration"]["source_evidence"]
+        self.assertEqual(len(evidence),2)
+        self.assertEqual(evidence[0]["content_sha256"],hashlib.sha256(ca_body.encode()).hexdigest())
+        self.assertEqual(evidence[1]["content_sha256"],hashlib.sha256(cricbuzz_body.encode()).hexdigest())
+        self.assertEqual(player["history_identity_corroboration"]["country"],"Example Country")
+        self.assertTrue(validate_player_history_coverage({
+            **player,"history_status":"no_prior_appearances_confirmed",
+            "history_required_records":10,"recent_matches":[],
+            "history_no_appearances_evidence":[
+                {"source_url":"https://apiv2.cricket.com.au/web/players?playerIds=77",
+                 "source_name":"Official player profile","player_name":"Example Player",
+                 "career_t20_appearances":0,"match_ids":[],"finding":"No appearances",
+                 "content_sha256":"a"*64,"retrieved_at":"2026-12-31T08:00:00Z"},
+                {"source_url":"https://www.cricbuzz.com/profiles/123/example-player",
+                 "source_name":"Independent player profile","player_name":"Example Player",
+                 "career_t20_appearances":0,"match_ids":[],"finding":"No appearances",
+                 "content_sha256":"b"*64,"retrieved_at":"2026-12-31T08:01:00Z"},
             ],
-        }}
-        fetcher = Mock(return_value=body.encode("utf-8"))
-        captured, message = capture_identity_page_evidence(player, fetcher=fetcher)
-        self.assertTrue(captured, message)
-        evidence = player["history_identity_corroboration"]["source_evidence"]
-        self.assertEqual(len(evidence), 2)
-        self.assertEqual({item["content_sha256"] for item in evidence},
-                         {hashlib.sha256(body.encode("utf-8")).hexdigest()})
-        self.assertTrue(all(item["response_body"] == body for item in evidence))
-        self.assertTrue(all(item["retrieved_at"] for item in evidence))
+        })[0])
 
-    def test_identity_capture_rejects_unapproved_hosts_and_missing_claims(self):
+    def test_identity_capture_rejects_wrong_name_dob_or_missing_team(self):
+        import json
         from unittest.mock import Mock
 
-        player = {"name": "Example Player", "history_identity_corroboration": {
-            "stable_player_id": "player-77", "date_of_birth": "2000-02-03",
-            "team": "Example Club", "country": "Example Country",
-            "source_urls": [
-                "https://attacker.example/player",
-                "https://another-attacker.example/player",
-            ],
-        }}
-        captured, message = capture_identity_page_evidence(
-            player, fetcher=Mock(return_value=(
-                b"<html>player-77 2000-02-03 Example Club Example Country</html>"
-            )),
-        )
+        ca_body=json.dumps({"players":[{"id":"77","displayName":"Example Player","dob":"2000-01-01"}]})
+        base={
+            "name":"Example Player","cricket_australia_player_id":"77",
+            "cricket_australia_identity_profile":{
+                "player_id":"77","source_url":"https://apiv2.cricket.com.au/web/players?playerIds=77",
+                "response_body":ca_body,"retrieved_at":"2026-12-31T08:00:00Z",
+            },
+            "cricbuzz_profile_url":"https://www.cricbuzz.com/profiles/123/example-player",
+        }
+        wrong_dob="<html><h1>Example Player</h1><img alt='Example Country'><div>Born January 02, 2000</div><div>Teams Example Club</div><h3>ICC RANKINGS</h3></html>"
+        captured,message=capture_identity_page_evidence(dict(base),"Example Club",fetcher=Mock(return_value=wrong_dob))
         self.assertFalse(captured)
-        self.assertIn("both approved", message)
-        self.assertNotIn("source_evidence", player["history_identity_corroboration"])
-
-        player["history_identity_corroboration"]["source_urls"] = [
-            "https://www.cricket.com.au/player/example",
-            "https://advancecricket.com/player/example",
-        ]
-        captured, message = capture_identity_page_evidence(
-            player, fetcher=Mock(return_value=b"<html>Example Player only</html>"),
-        )
+        self.assertIn("dates of birth do not match",message)
+        missing_team="<html><h1>Example Player</h1><img alt='Example Country'><div>Born January 01, 2000</div><div>Teams Other Club</div><h3>ICC RANKINGS</h3></html>"
+        captured,message=capture_identity_page_evidence(dict(base),"Example Club",fetcher=Mock(return_value=missing_team))
         self.assertFalse(captured)
-        self.assertIn("both approved", message)
-        self.assertNotIn("source_evidence", player["history_identity_corroboration"])
-
-    def test_identity_capture_requires_all_claims(self):
-        player = {"name": "Example Player", "history_identity_corroboration": {
-            "stable_player_id": "player-77", "date_of_birth": "2000-02-03",
-            "team": "Example Club", "country": "",
-            "source_urls": ["https://www.cricket.com.au/player/example",
-                            "https://advancecricket.com/player/example"],
-        }}
-        captured, message = capture_identity_page_evidence(player, fetcher=lambda _: b"")
-        self.assertFalse(captured)
-        self.assertIn("claims are missing", message)
+        self.assertIn("does not list",message)
 
 
 if __name__ == "__main__":
