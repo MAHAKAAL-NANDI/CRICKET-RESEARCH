@@ -382,6 +382,9 @@ def main():
         reverse=True,
     )
     failures=[]; fixtures_checked=0
+    # Continue beyond history completion long enough to resolve roster IDs for
+    # the full squad, but cap the identity-only scan to protect the public API.
+    identity_scan_limit=32
     ca_player_ids={}
     ca_player_id_conflicts=set()
     def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
@@ -400,8 +403,14 @@ def main():
                 except Exception as exc:
                     fixtures_checked += 1
                     failures.append(str(fixture.get("id"))+": "+str(exc)[:150])
-        if all(history_coverage_satisfied(player) for player in players.values()):
-            print("Stopped Cricket Australia scan early: all published-squad player histories meet their verified coverage target.")
+        histories_complete=all(history_coverage_satisfied(player) for player in players.values())
+        identity_ids_complete=len(ca_player_ids)==len(players)
+        if histories_complete and (identity_ids_complete or fixtures_checked>=identity_scan_limit):
+            print(
+                "Stopped Cricket Australia scan: published-squad histories are complete and "
+                + ("all available roster IDs were resolved." if identity_ids_complete
+                   else f"the {identity_scan_limit}-fixture identity lookup cap was reached; unresolved players remain fail-closed.")
+            )
             break
     # Resolve the official player IDs obtained from exact-name scorecard rosters
     # into Cricket Australia's own profile records, retaining the exact API body.
