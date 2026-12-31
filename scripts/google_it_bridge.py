@@ -175,16 +175,25 @@ def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
     venue_id = str(target.get("venue_id") or "").strip()
     venue_slug = str(target.get("venue_slug") or "").strip()
     venue_name = str(target.get("venue") or "").strip()
+    if not venue_id and not venue_slug:
+        if not venue_name:
+            return None, "missing_venue_identity"
+        return {"venue_id": "", "venue_slug": "", "venue_name": venue_name,
+                "numeric_venue_id": False, "identity_source": "fixture_name_only"}, ""
     if not venue_id or not venue_slug:
-        return None, "missing_venue_identity"
-    if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", venue_id)
-            or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug)):
         return None, "invalid_venue_identity"
-    numeric_id = bool(re.fullmatch(r"[1-9][0-9]*", venue_id))
-    if not numeric_id and not venue_name:
-        return None, "missing_venue_name_for_alias_identity"
-    return {"venue_id": venue_id, "venue_slug": venue_slug,
-            "venue_name": venue_name, "numeric_venue_id": numeric_id}, ""
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug):
+        return None, "invalid_venue_identity"
+    if re.fullmatch(r"[1-9][0-9]*", venue_id):
+        return {"venue_id": venue_id, "venue_slug": venue_slug,
+                "venue_name": venue_name, "numeric_venue_id": True,
+                "identity_source": "fixture_provider_identity"}, ""
+    if not venue_name:
+        return None, "missing_venue_identity"
+    # Legacy text IDs/slugs are aliases, never provider identity. Match only
+    # against the canonical ground name and learn provider IDs from verified rows.
+    return {"venue_id": "", "venue_slug": "", "venue_name": venue_name,
+            "numeric_venue_id": False, "identity_source": "fixture_name_only"}, ""
 
 
 def _matches_fixture_venue(row: dict, identity: dict) -> bool:

@@ -58,7 +58,17 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
                      google_discovered_source_urls, venue_name=""):
     """Apply exclusions before slicing, matching exact provider IDs or canonical venue aliases."""
     numeric_venue_id = bool(re.fullmatch(r"[1-9][0-9]*", str(venue_id or "")))
-    if not venue_id or not venue_slug or (not numeric_venue_id and not venue_name):
+    if numeric_venue_id:
+        if not venue_slug:
+            return {"status": "invalid_venue_identity", "records": [], "ground_stats": None}
+    elif venue_id or venue_slug:
+        # Human-readable legacy aliases may be supplied as a pair, but they
+        # are discarded: matching is by canonical ground name only.
+        if (not venue_id or not venue_slug or not venue_name
+                or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(venue_slug))):
+            return {"status": "invalid_venue_identity", "records": [], "ground_stats": None}
+        venue_id, venue_slug = "", ""
+    elif not venue_name:
         return {"status": "invalid_venue_identity", "records": [], "ground_stats": None}
     try:
         cutoff = date.fromisoformat(str(target_date)[:10])
