@@ -560,16 +560,18 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         player_id = str(known[0]) if known else None
     except Exception:
         player_id = None
+    discovery_error = None
     try:
         discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
     except Exception as exc:
+        discovery_error = exc
         discovered = []
         print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
     candidates = merge_known_scorecard_candidates(name, discovered, target_date)
     print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
           f"{len(candidates) - len(discovered)} verified fallback IDs.")
     fresh = []
-    errors = []
+    errors = [f"Google discovery: {discovery_error}"] if discovery_error else []
     for candidate in candidates:
         match_id = candidate["match_id"]
         try:
@@ -711,10 +713,12 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     registry_entry = PROFILE_IDS.get(wanted)
     try:
         candidates = google_profile_candidates(player_name, searcher=searcher)
-    except RuntimeError:
-        # Google discovery may be blocked or may return no parseable profile links.
-        # A registry profile is still fetched and independently identity-checked.
-        if not registry_entry:
+    except RuntimeError as exc:
+        # Preserve provider blocks: a registry fallback must not hide a Google
+        # 401/403 or challenge response in the recovery ledger.
+        if not registry_entry or any(token in str(exc).casefold() for token in (
+            "search_blocked_401", "search_blocked_403", "search_challenge",
+        )):
             raise
         player_id, slug = registry_entry
         candidates = [{
@@ -745,7 +749,10 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             identity.feed(str(html or ""))
             if profile_identity_matches(identity, player_name):
                 return registered
-        except Exception:
+        except Exception as exc:
+            code = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+            if code in (401, 403):
+                raise RuntimeError(f"BLOCKED_PROVIDER: ESPNcricinfo profile HTTP {code}") from exc
             # Do not fetch the same profile again through a Google candidate.
             pass
 
