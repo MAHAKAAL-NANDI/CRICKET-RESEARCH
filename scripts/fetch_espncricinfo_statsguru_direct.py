@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
-from scripts.espn_profile_registry import PLAYER_IDS, norm as registry_name_key, identity_name_matches
+from scripts.espn_profile_registry import PLAYER_IDS, norm as registry_name_key, name_key, identity_name_matches
 from scripts.espn_failure_diagnostics import build_espn_failure_view, STATSGURU_FAILURES_KEY
 from scripts.history_provenance import is_complete_history_provenance
 
@@ -25,9 +25,6 @@ LEGACY_PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
 PLAYER_META_URL="https://raw.githubusercontent.com/robjhyndman/cricketdata/master/data/player_meta.rda"
 PLAYER_META_ROWS=None
 PLAYER_META_LOCK=threading.Lock()
-
-def name_key(value):
-    return " ".join(re.sub(r"[^a-z0-9]+"," ",str(value or "").casefold()).split())
 
 def find_id_in_meta(name, rows):
     wanted=name_key(name)
@@ -335,6 +332,15 @@ def load_player(player, before_date=None):
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
+def _verified_history_records(records):
+    """Return only rows with complete scorecard provenance and both discipline panels."""
+    return [record for record in records
+            if is_complete_history_provenance(record)
+            and str(record.get("opponent") or "").strip()
+            and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))]
+
+
 def finalize_history_rows(records, before_date=None):
     """Fill discipline statuses and count only sourced pre-fixture T20 records."""
     eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
@@ -356,9 +362,6 @@ def finalize_history_rows(records, before_date=None):
               and any(str(u).startswith("https://") for u in
                       (list(r.get("sources") or [])+[r.get("source")]))]
     return ordered,len(verified)
-
-
-
 
 
 def main():
@@ -419,19 +422,11 @@ def main():
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
                 ordered,_=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
-                verified_count=sum(1 for record in ordered
-                    if is_complete_history_provenance(record)
-                    and str(record.get("opponent") or "").strip()
-                    and isinstance(record.get("batting"),dict) and bool(record.get("batting"))
-                    and isinstance(record.get("bowling"),dict) and bool(record.get("bowling")))
+                verified_records=_verified_history_records(ordered)
+                verified_count=len(verified_records)
                 # Statsguru innings logs do not carry complete independently verified scorecard provenance.
                 # Keep them in a diagnostic field; only provenance-complete records feed the report ledger.
                 player["espncricinfo_statsguru_innings_diagnostics"]=ordered
-                verified_records=[record for record in ordered
-                    if is_complete_history_provenance(record)
-                    and str(record.get("opponent") or "").strip()
-                    and isinstance(record.get("batting"),dict) and bool(record.get("batting"))
-                    and isinstance(record.get("bowling"),dict) and bool(record.get("bowling"))]
                 player["recent_matches"]=verified_records
                 player["history_required_records"]=10
                 player["history_verified_records"]=verified_count
@@ -455,7 +450,7 @@ def main():
                 if status_match:
                     status=int(status_match.group(1))
                     label={401:"unauthorized",403:"provider access blocked",429:"rate limited",503:"provider unavailable"}[status]
-                    failures[player_name]=f"ESPN Statsguru {label} (HTTP {status}); {raw_reason[:240]}"
+                    failures[player_name]=raw_reason[:400]
                 else:
                     failures[player_name]=raw_reason[:400]
                 print(f"Direct Statsguru unavailable for {player_name}: {failures[player_name]}",file=sys.stderr)
