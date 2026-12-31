@@ -154,12 +154,12 @@ def discover_scorecard_urls(venue: str, target_date: str, searcher=None,
     return found
 
 def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
-    """Resolve fixture venue identity, using a name-bound alias only as a safe fallback.
+    """Resolve only a genuine provider identity or a name-only matching target.
 
-    ESPN scorecard pages expose their structured ground ID, slug and name. When
-    the fixture lacks provider IDs, use a deterministic non-provider alias and
-    require every retrieved scorecard's structured ground name to match the
-    fixture's canonical ground name. Never infer or fabricate a numeric ID.
+    Fixture text and generated slugs are never promoted to provider IDs. When
+    the fixture has no complete numeric ESPN identity, scorecards are matched
+    by canonical ground name and their structured provider identity is learned
+    only from independently verified scorecard metadata.
     """
     target = fixture.get("target_match") if isinstance(fixture, dict) else None
     target = target if isinstance(target, dict) else {}
@@ -168,28 +168,18 @@ def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
     venue_name = str(target.get("venue") or "").strip()
     if not venue_name:
         return None, "missing_venue_name"
-    if not venue_id or not venue_slug:
-        canonical_name = canonical_ground(venue_name)
-        alias_slug = re.sub(r"[^a-z0-9]+", "-", canonical_name.casefold()).strip("-")
-        if not alias_slug or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", alias_slug):
-            return None, "unresolvable_venue_name"
-        # This is explicitly an alias, not a provider ID. Downstream matching
-        # therefore uses exact canonical venue-name equality.
-        venue_id = "ground-" + alias_slug
-        venue_slug = alias_slug
-        numeric_id = False
-        identity_source = "fixture_venue_name_alias"
-    else:
-        if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", venue_id)
-                or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug)):
-            return None, "invalid_venue_identity"
-        numeric_id = bool(re.fullmatch(r"[1-9][0-9]*", venue_id))
-        if not numeric_id and not venue_name:
-            return None, "missing_venue_name_for_alias_identity"
-        identity_source = "fixture_provider_identity" if numeric_id else "fixture_alias_identity"
-    return {"venue_id": venue_id, "venue_slug": venue_slug,
-            "venue_name": venue_name, "numeric_venue_id": numeric_id,
-            "identity_source": identity_source}, ""
+    if not venue_id and not venue_slug:
+        return {
+            "venue_id": "", "venue_slug": "", "venue_name": venue_name,
+            "numeric_venue_id": False, "identity_source": "fixture_name_only",
+        }, ""
+    if (not re.fullmatch(r"[1-9][0-9]*", venue_id)
+            or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug)):
+        return None, "invalid_venue_identity"
+    return {
+        "venue_id": venue_id, "venue_slug": venue_slug, "venue_name": venue_name,
+        "numeric_venue_id": True, "identity_source": "fixture_provider_identity",
+    }, ""
 
 
 def _matches_fixture_venue(row: dict, identity: dict) -> bool:
