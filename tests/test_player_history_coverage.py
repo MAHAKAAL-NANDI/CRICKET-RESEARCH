@@ -55,13 +55,28 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
              "player_name":"Example Player","career_t20_appearances":0,"match_ids":[],
              "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,
              "retrieved_at":"2026-12-29T10:00:00Z"},
-            {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent archive",
+            {"source_url":"https://cricsheet.org/players/example","source_name":"Independent archive",
              "player_name":"Example Player","career_t20_appearances":0,"match_ids":[],
              "finding":"No T20 scorecards found; no senior T20 appearances","content_sha256":"b"*64,
              "retrieved_at":"2026-12-29T10:01:00Z"},
         ]
         ok, reason=validate_player_history_coverage(player)
         self.assertTrue(ok, reason)
+
+    def test_rejects_espn_as_independent_zero_appearance_audit(self):
+        player=self.player(0,"no_prior_appearances_confirmed")
+        player["history_sources_checked"]=["Official player profile","ESPN profile"]
+        player["history_no_appearances_evidence"]=[
+            {"source_url":"https://www.cricket.com.au/players/example","player_name":"Example Player",
+             "career_t20_appearances":0,"match_ids":[],"finding":"No senior T20 appearances recorded",
+             "content_sha256":"a"*64,"retrieved_at":"2026-12-29T10:00:00Z"},
+            {"source_url":"https://www.espncricinfo.com/cricketers/example","player_name":"Example Player",
+             "career_t20_appearances":0,"match_ids":[],"finding":"No T20 appearances recorded",
+             "content_sha256":"b"*64,"retrieved_at":"2026-12-29T10:01:00Z"},
+        ]
+        ok, reason=validate_player_history_coverage(player)
+        self.assertFalse(ok)
+        self.assertIn("distinct official and independent", reason)
 
     def test_rejects_zero_t20_appearances_with_two_same_type_sources(self):
         player=self.player(0,"no_prior_appearances_confirmed")
@@ -137,7 +152,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             "career_t20_appearances":7,"verified_match_records":5,"coverage_complete":True,
             "evidence":[
                 {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board","finding":"Seven appearances"},
-                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Stats archive","finding":"Seven appearances"},
+                {"source_url":"https://advancecricket.com/player/example/123","source_name":"Stats archive","finding":"Seven appearances"},
             ],
         }
         self.assertFalse(validate_player_history_coverage(player)[0])
