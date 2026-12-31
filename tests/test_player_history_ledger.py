@@ -198,6 +198,36 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertEqual(failures["ESPNcricinfo profile collector"], "profile blocked HTTP 403")
         self.assertEqual(failures["ESPNcricinfo Statsguru"], "Statsguru maintenance page")
         self.assertNotIn("ESPNcricinfo", failures)
+
+    def test_google_discovery_401_403_and_challenge_are_provider_blocked(self):
+        cases = (
+            "search_blocked_401: Google refused discovery (unauthorized).",
+            "search_blocked_403: Google refused discovery.",
+            "search_challenge: Google returned CAPTCHA or unusual-traffic markup.",
+            "search_challenge_consent: Google returned a consent/challenge page.",
+        )
+        for message in cases:
+            with self.subTest(message=message):
+                data = {
+                    "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+                    "google_player_history_failures": {"Player A": message},
+                    "teams": [{"name": "A", "players": [{"name": "Player A", "recent_matches": [],
+                        "history_status": "no_verified_records_in_checked_sources"}]}],
+                }
+                refresh_player_history_ledger(data)
+                player = data["teams"][0]["players"][0]
+                self.assertEqual(player["history_recovery"]["status"], "BLOCKED_PROVIDER")
+
+    def test_urllib_http_error_401_unauthorized_from_profile_collector_is_blocked(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "espncricinfo_profile_failures": {"Player A": "HTTP Error 401: Unauthorized"},
+            "teams": [{"name": "A", "players": [{"name": "Player A", "recent_matches": [],
+                "history_status": "no_verified_records_in_checked_sources"}]}],
+        }
+        refresh_player_history_ledger(data)
+        self.assertEqual(data["teams"][0]["players"][0]["history_recovery"]["status"], "BLOCKED_PROVIDER")
+
     def test_urllib_http_error_403_forbidden_is_provider_blocked(self):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
@@ -206,8 +236,7 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
                 "history_status": "no_verified_records_in_checked_sources"}]}],
         }
         refresh_player_history_ledger(data)
-        player = data["teams"][0]["players"][0]
-        self.assertEqual(player["history_recovery"]["status"], "BLOCKED_PROVIDER")
+        self.assertEqual(data["teams"][0]["players"][0]["history_recovery"]["status"], "BLOCKED_PROVIDER")
 
     def test_statsguru_unauthorized_401_is_provider_blocked(self):
         data = {
