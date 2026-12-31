@@ -341,6 +341,33 @@ def _provenance_complete_scorecard_records(records):
             and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))]
 
 
+def store_statsguru_diagnostics(player, rows):
+    """Append Statsguru innings logs without mutating verified history or readiness."""
+    diagnostics = list(player.get("espncricinfo_statsguru_innings_diagnostics") or [])
+    seen = {
+        (str(item.get("date") or ""), " ".join(str(item.get("opponent") or "").casefold().split()))
+        for item in diagnostics if isinstance(item, dict)
+    }
+    added = 0
+    for row in rows:
+        diagnostic = dict(row)
+        diagnostic["diagnostic_source"] = "ESPNcricinfo Statsguru innings log"
+        diagnostic["diagnostic_reason"] = (
+            "Innings-log summary; no independently fetched full-scorecard "
+            "artifact or byte-verified provenance is available."
+        )
+        key = (
+            str(diagnostic.get("date") or ""),
+            " ".join(str(diagnostic.get("opponent") or "").casefold().split()),
+        )
+        if key not in seen:
+            diagnostics.append(diagnostic)
+            seen.add(key)
+            added += 1
+    player["espncricinfo_statsguru_innings_diagnostics"] = diagnostics
+    return added
+
+
 def finalize_history_rows(records, before_date=None):
     """Fill discipline statuses and count only sourced pre-fixture T20 records."""
     eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
@@ -389,29 +416,8 @@ def main():
             player=futures[future]
             try:
                 name,pid,rows=future.result()
-                # Statsguru innings logs are diagnostic research only. They are
-                # not independently fetched full scorecards and must never be
-                # merged into recent_matches or used to change readiness fields.
-                diagnostics = list(player.get("espncricinfo_statsguru_innings_diagnostics") or [])
-                seen = {
-                    (str(item.get("date") or ""), " ".join(str(item.get("opponent") or "").casefold().split()))
-                    for item in diagnostics if isinstance(item, dict)
-                }
-                for row in rows:
-                    diagnostic = dict(row)
-                    diagnostic["diagnostic_source"] = "ESPNcricinfo Statsguru innings log"
-                    diagnostic["diagnostic_reason"] = (
-                        "Innings-log summary; no independently fetched full-scorecard "
-                        "artifact or byte-verified provenance is available."
-                    )
-                    key = (
-                        str(diagnostic.get("date") or ""),
-                        " ".join(str(diagnostic.get("opponent") or "").casefold().split()),
-                    )
-                    if key not in seen:
-                        diagnostics.append(diagnostic)
-                        seen.add(key)
-                player["espncricinfo_statsguru_innings_diagnostics"] = diagnostics
+                # Statsguru innings logs are diagnostic research only.
+                store_statsguru_diagnostics(player, rows)
                 successes += 1
                 print(f"Direct Statsguru diagnostics: {name} ({pid}) supplied {len(rows)} innings-log rows; verified history unchanged.")
             except Exception as exc:
