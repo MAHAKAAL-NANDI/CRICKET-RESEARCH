@@ -351,10 +351,23 @@ def store_statsguru_diagnostics(player, rows):
     added = 0
     for row in rows:
         diagnostic = dict(row)
+        diagnostic_url = str(
+            diagnostic.get("diagnostic_url") or diagnostic.get("source_url")
+            or diagnostic.get("source") or ""
+        )
+        for field in (
+            "match_id", "source", "source_url", "source_name", "fetched_at",
+            "retrieved_at", "content_sha256", "sources",
+        ):
+            diagnostic.pop(field, None)
+        if diagnostic_url:
+            diagnostic["diagnostic_url"] = diagnostic_url
+        diagnostic["identity_status"] = "name_match_only_unverified"
+        diagnostic["verification_status"] = "unverified_statsguru_innings_summary"
         diagnostic["diagnostic_source"] = "ESPNcricinfo Statsguru innings log"
         diagnostic["diagnostic_reason"] = (
-            "Innings-log summary; no independently fetched full-scorecard "
-            "artifact or byte-verified provenance is available."
+            "Innings-log summary only; no independent identity corroboration "
+            "or fetched and validated full-scorecard artifact is available."
         )
         key = (
             str(diagnostic.get("date") or ""),
