@@ -38,6 +38,9 @@ def source_name_for_url(source_url):
         host = _normalize_hostname(urlsplit(str(source_url or "")).hostname)
     except ValueError:
         return None
+    parsed = urlsplit(str(source_url or ""))
+    if host == "cricclubs.com" and parsed.path.casefold().startswith("/ntd/"):
+        return "Northern Territory Cricket official scorecard"
     if host == "apiv2.cricket.com.au":
         return SOURCE_NAMES_BY_HOST["apiv2.cricket.com.au"]
     for domain, label in SOURCE_NAMES_BY_HOST.items():
