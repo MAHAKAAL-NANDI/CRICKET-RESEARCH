@@ -36,6 +36,20 @@ def get(path,params=None):
     if not isinstance(data,dict) or data.get("responseError"): raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:250])
     return data,url
 
+
+def get_with_body(path,params=None):
+    """Fetch an official CA API response while retaining its exact response bytes."""
+    q=dict(params or {}); q.update({"jsconfig":"eccn:true","format":"json"})
+    url=BASE+path+"?"+urllib.parse.urlencode(q)
+    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; NandiCricketResearch/1.0)","Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=40) as response:
+        raw=response.read()
+    body=raw.decode("utf-8")
+    data=json.loads(body)
+    if not isinstance(data,dict) or data.get("responseError"):
+        raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:250])
+    return data,url,body
+
 def is_supported_mens_t20_competition(label):
     """Accept explicitly named men's T20 competitions, not just Australian leagues.
 
@@ -345,6 +359,7 @@ def main():
         reverse=True,
     )
     failures=[]; fixtures_checked=0
+    ca_player_ids={}
     def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
     for offset in range(0,len(fixtures_ordered),4):
         batch=fixtures_ordered[offset:offset+4]
@@ -355,6 +370,17 @@ def main():
                 try:
                     f,card=future.result()
                     fixtures_checked += 1
+                    for roster_player in card.get("players") or []:
+                        pid=str(first(roster_player,["id","playerId","cricketerId"]) or "").strip()
+                        pname=str(roster_player.get("displayName") or roster_player.get("name") or "")
+                        key=wanted_key(pname,wanted)
+                        if pid and key in players and canonical_player_name(pname)==canonical_player_name(players[key].get("name")):
+                            prior=ca_player_ids.get(key)
+                            if prior is None:
+                                ca_player_ids[key]=pid
+                            elif prior != pid:
+                                ca_player_ids.pop(key,None)
+                                players[key]["cricket_australia_player_id_status"]="conflicting_scorecard_ids"
                     for k,row in parse(f,card,wanted,target_date).items():
                         merge(players[k],[row])
                 except Exception as exc:
@@ -363,6 +389,32 @@ def main():
         if all(history_coverage_satisfied(player) for player in players.values()):
             print("Stopped Cricket Australia scan early: all published-squad player histories meet their verified coverage target.")
             break
+    # Resolve the official player IDs obtained from exact-name scorecard rosters
+    # into Cricket Australia's own profile records, retaining the exact API body.
+    if ca_player_ids:
+        ids=sorted(set(ca_player_ids.values()))
+        try:
+            profile_payload,profile_url,profile_body=get_with_body("/players",{"playerIds":",".join(ids)})
+            profile_rows=profile_payload.get("players") or []
+            by_id={str(row.get("id") or ""):row for row in profile_rows if isinstance(row,dict)}
+            retrieved=datetime.now(timezone.utc).isoformat()
+            for key,pid in ca_player_ids.items():
+                row=by_id.get(str(pid))
+                if not row:
+                    continue
+                display=str(row.get("displayName") or "").strip()
+                dob=str(row.get("dob") or "").strip()
+                if canonical_player_name(display)!=canonical_player_name(players[key].get("name")) or not dob:
+                    continue
+                players[key]["cricket_australia_player_id"]=str(pid)
+                players[key]["cricket_australia_identity_profile"]={
+                    "player_id":str(pid),"display_name":display,"date_of_birth":dob,
+                    "source_url":profile_url,"response_body":profile_body,
+                    "retrieved_at":retrieved,
+                }
+                players[key]["cricket_australia_player_id_status"]="profile_verified"
+        except Exception as exc:
+            failures.append("CA player-profile batch: "+str(exc)[:180])
     counts={}
     for k,p in players.items():
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
