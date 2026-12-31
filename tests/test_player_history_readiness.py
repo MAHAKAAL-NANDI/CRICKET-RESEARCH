@@ -41,6 +41,11 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             "history_status": "no_prior_appearances_confirmed",
             "history_checked_at": "2026-12-24T08:00:00+00:00",
             "history_sources_checked": ["Official board player profile", "Independent career statistics"],
+            "history_identity_corroboration": {
+                "stable_player_id": "test-debutant-123", "date_of_birth": "2004-01-01",
+                "team": "Example Team", "country": "Example Country",
+                "source_urls": ["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"],
+            },
             "history_no_appearances_evidence": [
                 {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board player profile",
                  "player_name":"Debutant","career_t20_appearances":0,"match_ids":[],
