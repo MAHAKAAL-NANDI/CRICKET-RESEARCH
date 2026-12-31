@@ -332,7 +332,7 @@ def capture_identity_page_evidence(player, team_name, fetcher=None):
             return False, "Cricbuzz profile does not list the player's current squad team"
         country=""
         personal_index=next((index for index,value in enumerate(parts)
-                             if norm(value)=="personal information"),None)
+                             if norm(value)=="personalinformation"),None)
         if personal_index is not None:
             before_personal=parts[max(0,personal_index-6):personal_index]
             country=next((candidate for candidate in reversed(before_personal)
