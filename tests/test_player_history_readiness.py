@@ -45,7 +45,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
                 {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board player profile",
                  "player_name":"Debutant","career_t20_appearances":0,"match_ids":[],
                  "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,"retrieved_at":"2026-12-24T08:00:00Z"},
-                {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent career statistics",
+                {"source_url":"https://cricsheet.org/players/example","source_name":"Independent career statistics",
                  "player_name":"Debutant","career_t20_appearances":0,"match_ids":[],
                  "finding":"No senior T20 appearances recorded","content_sha256":"b"*64,"retrieved_at":"2026-12-24T08:01:00Z"},
             ],
