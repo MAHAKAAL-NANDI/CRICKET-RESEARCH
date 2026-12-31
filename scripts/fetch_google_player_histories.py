@@ -725,7 +725,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             "registry_fallback": True,
         }]
 
-    # A verified registry entry must not be ignored merely because Google
+    # A registered candidate must not be ignored merely because Google
     # returned unrelated or ambiguous candidates. Check the registered profile
     # directly; its visible title/name must still corroborate the requested player.
     attempted_profile_ids = set()
@@ -763,7 +763,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             matches.append(candidate)
     ids = {item["player_id"] for item in matches}
     if len(ids) != 1:
-        raise RuntimeError("No uniquely identity-verified ESPNcricinfo profile for " + str(player_name))
+        raise RuntimeError("No uniquely name-matched ESPNcricinfo profile candidate for " + str(player_name))
     return matches[0]
 
 
