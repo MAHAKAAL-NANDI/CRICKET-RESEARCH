@@ -488,6 +488,13 @@ def verified_t20_history_count(records, target_date, target_gender):
         if not (isinstance(row.get("batting"), dict) and row.get("batting")
                 and isinstance(row.get("bowling"), dict) and row.get("bowling")):
             continue
+        host = (urllib.parse.urlsplit(source).hostname or "").casefold()
+        if host.startswith("www."):
+            host = host[4:]
+        if host in {"espncricinfo.com", "cricinfo.com"} and not re.fullmatch(
+            r"[0-9a-f]{64}", str(row.get("content_sha256") or "").casefold()
+        ):
+            continue
         seen.add(match_id)
     return len(seen)
 
@@ -770,6 +777,20 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     fetcher = fetcher or fetch
     matches_url = profile["url"].rstrip("/") + "/matches"
     rows = rows_from_html(fetcher(matches_url))
+    # Remove legacy ESPN profile-summary rows persisted by earlier collector
+    # versions. Such rows have no independently fetched scorecard content hash.
+    retained = []
+    for existing in player.get("recent_matches") or []:
+        source = str((existing or {}).get("source_url") or (existing or {}).get("source") or "")
+        host = (urllib.parse.urlsplit(source).hostname or "").casefold()
+        if host.startswith("www."):
+            host = host[4:]
+        if host in {"espncricinfo.com", "cricinfo.com"} and not re.fullmatch(
+            r"[0-9a-f]{64}", str((existing or {}).get("content_sha256") or "").casefold()
+        ):
+            continue
+        retained.append(existing)
+    player["recent_matches"] = retained
     diagnostics = []
     for row in rows:
         record = to_record(row, target_date, name, profile["player_id"], target_gender)
