@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Supplement incomplete squad histories from ESPNcricinfo's player match-history tables.
+"""Collect ESPNcricinfo profile-match summaries as diagnostics only.
 
-The player table links to individual scorecards and exposes match date, format,
-ground, batting summary and bowling figures. The collector never fabricates
-balls/overs that the profile table does not publish, and only accepts exact
-player-profile IDs maintained in the verified registry below.
+Profile tables expose abbreviated match summaries, not independently validated
+full scorecards. Rows are retained under espn_profile_summary_diagnostics and
+must not be counted in recent_matches or the ten-record readiness gate.
 """
 import json
 import re
