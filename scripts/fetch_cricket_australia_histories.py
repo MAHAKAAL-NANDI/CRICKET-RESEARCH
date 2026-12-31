@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Supplement T20 player histories from Cricket Australia's official scorecards (no key)."""
-import json,re,urllib.parse,urllib.request
+import json,re,hashlib,urllib.parse,urllib.request
 try:
     from scripts.player_name_aliases import canonical_player_name
 except ImportError:
@@ -413,7 +413,7 @@ def main():
         key=lambda f: (date_of(f), str(f.get("id") or "")),
         reverse=True,
     )
-    failures=[]; fixtures_checked=0
+    failures=[]; fixtures_checked=0; fixtures_succeeded=0
     # Continue beyond history completion long enough to resolve roster IDs for
     # the full squad, but cap the identity-only scan to protect the public API.
     identity_scan_limit=32
@@ -437,8 +437,10 @@ def main():
                     f,card=future.result()
                     fixtures_checked += 1
                     collect_official_player_ids(card,wanted,players,ca_player_ids,ca_player_id_conflicts)
-                    for k,row in parse(f,card,wanted,target_date).items():
+                    parsed_rows = parse(f,card,wanted,target_date)
+                    for k,row in parsed_rows.items():
                         merge(players[k],[row])
+                    fixtures_succeeded += 1
                 except Exception as exc:
                     fixtures_checked += 1
                     failures.append(str(fixture.get("id"))+": "+str(exc)[:150])
@@ -451,6 +453,46 @@ def main():
                    else f"the {identity_scan_limit}-fixture identity lookup cap was reached; unresolved players remain fail-closed.")
             )
             break
+    # A zero-history conclusion is only eligible after every completed men's
+    # T20 scorecard in the discovered Cricket Australia competition index was
+    # fetched and parsed successfully. This is evidence, not a timeout fallback.
+    scan_complete = (
+        fixtures_checked == len(fixtures_ordered)
+        and fixtures_succeeded == len(fixtures_ordered)
+        and not failures
+    )
+    if scan_complete:
+        fixture_index_body = json.dumps({
+            "target_date": target_date,
+            "competition_ids": sorted(comp_ids),
+            "fixture_ids_checked": sorted(str(row.get("id") or "") for row in fixtures_ordered),
+            "fixture_count": len(fixtures_ordered),
+            "scan_complete": True,
+        }, sort_keys=True, separators=(",", ":"))
+        fixture_index_digest = hashlib.sha256(fixture_index_body.encode("utf-8")).hexdigest()
+        official_evidence = {
+            "source_url": BASE + "/fixtures",
+            "source_urls": [
+                BASE + "/fixtures?competitionId=" + urllib.parse.quote(str(comp_id))
+                for comp_id in sorted(comp_ids)
+            ],
+            "source_name": "Cricket Australia complete men's T20 fixture index",
+            "source_role": "official",
+            "content_sha256": fixture_index_digest,
+            "content_excerpt": fixture_index_body,
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "career_t20_appearances": 0,
+            "match_ids": [],
+            "finding": "no senior men's T20 scorecards found for this official player ID in the fully checked Cricket Australia T20 fixture index before the target date",
+        }
+        for key, player in players.items():
+            if (player.get("cricket_australia_player_id")
+                    and not player.get("recent_matches")
+                    and player.get("history_status") != "complete_career_under_10"):
+                player["history_no_appearances_evidence"] = [official_evidence]
+                player["history_no_appearances_scan_complete"] = True
+                player["history_no_appearances_fixture_count"] = len(fixtures_ordered)
+
     # Resolve the official player IDs obtained from exact-name scorecard rosters
     # into Cricket Australia's own profile records, retaining the exact API body.
     if ca_player_ids and identity_target_keys and any(key in ca_player_ids for key in identity_target_keys):
