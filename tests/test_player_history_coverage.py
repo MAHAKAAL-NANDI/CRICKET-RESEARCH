@@ -50,6 +50,11 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_accepts_zero_t20_appearances_with_two_independent_audits(self):
         player=self.player(0,"no_prior_appearances_confirmed")
         player["history_sources_checked"]=["Official player profile","Independent career stats"]
+        player["history_identity_corroboration"] = {
+            "stable_player_id": "test-player-123", "date_of_birth": "1998-01-01",
+            "team": "Example Team", "country": "Example Country",
+            "source_urls": ["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"],
+        }
         player["history_no_appearances_evidence"]=[
             {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board",
              "player_name":"Example Player","career_t20_appearances":0,"match_ids":[],
@@ -222,6 +227,11 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
              "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
             for n in (1,2,3)
         ]
+        player["history_identity_corroboration"] = {
+            "stable_player_id": "test-player-123", "date_of_birth": "1998-01-01",
+            "team": "Example Team", "country": "Example Country",
+            "source_urls": ["https://www.cricket.com.au/players/example", "https://advancecricket.com/player/example/123"],
+        }
         player["history_career_coverage"]={
             "career_t20_appearances":3,"verified_match_records":3,"coverage_complete":True,
             "evidence":[
