@@ -20,7 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.history_provenance import (canonicalize_history_record, is_complete_history_provenance,\n                                        is_unverified_espn_profile_summary)
+from scripts.history_provenance import (
+    canonicalize_history_record,
+    is_complete_history_provenance,
+    is_unverified_espn_profile_summary,
+)
 from scripts.espn_profile_registry import identity_name_matches
 
 from scripts.fetch_espn_player_histories import (
