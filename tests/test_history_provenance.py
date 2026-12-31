@@ -31,6 +31,7 @@ class HistoryProvenanceTests(unittest.TestCase):
             with self.subTest(url=url):
                 source_record = {
                     "match_id": "match-1", "date": "2026-12-01", "source": url,
+                    "fetched_at": "2026-12-25T00:00:00Z",
                     "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
                 }
                 row = canonicalize_history_record(
