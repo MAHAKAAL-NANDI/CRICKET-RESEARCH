@@ -111,6 +111,30 @@ def competition_series(competition):
 
 
 
+def fetch_series_matches(api_key, series_name, max_rows=120, page_size=200):
+    """Fetch a bounded series index using the provider's documented offset pagination."""
+    collected = []
+    offset = 0
+    max_rows = max(1, int(max_rows))
+    page_size = min(200, max(1, int(page_size)))
+    while offset < max_rows:
+        limit = min(page_size, max_rows - offset)
+        query = urllib.parse.urlencode({
+            "series": series_name,
+            "limit": limit,
+            "offset": offset,
+        })
+        payload = request_json("/v1/cricket/matches?" + query, api_key)
+        page = extract_rows(payload, "matches", "items")
+        if not page:
+            break
+        collected.extend(row for row in page if isinstance(row, dict))
+        offset += len(page)
+        if len(page) < limit:
+            break
+    return collected
+
+
 def build_players_by_name(players):
     """Map exact names and uniquely matching first-initial aliases only.
 
@@ -212,6 +236,10 @@ def belongs_to_series(match, series_name):
         "vitality blast": ("vitality blast", "t20 blast"),
         "t20 max": ("t20 max",),
         "top end t20": ("top end t20",),
+        "top end t20 series": ("top end t20 series", "top end t20"),
+        "global super league": ("global super league",),
+        "mackay t20 championship": ("mackay t20 championship",),
+        "the hundred": ("the hundred",),
         "ipl": ("ipl", "indian premier league"),
         "pakistan super league": ("pakistan super league", "psl"),
         "sa20": ("sa20",),
@@ -448,15 +476,23 @@ def main():
         return 0
     target_key = "|".join(str(target.get(key) or "") for key in ("team_1", "team_2", "date"))
     force = os.environ.get("FORCE_HISTORY_REFRESH", "").casefold() == "true"
-    history_gaps=any(
-        sum(1 for row in (p.get("recent_matches") or [])[:10]
+    complete_history_statuses = {
+        "complete_last_10", "complete_career_under_10", "no_prior_appearances_confirmed",
+    }
+    history_gaps = any(
+        str(player.get("history_status") or "") not in complete_history_statuses
+        and sum(
+            1 for row in (player.get("recent_matches") or [])[:10]
             if row.get("match_id")
-            and any(str(src).startswith("https://") for src in (list(row.get("sources") or [])+[row.get("source")]))
-            and isinstance(row.get("batting"),dict) and row.get("batting")
-            and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
-        for team in data.get("teams",[])[:2] for p in team.get("players",[]) if p.get("name")
+            and any(str(src).startswith("https://") for src in (list(row.get("sources") or []) + [row.get("source")]))
+            and isinstance(row.get("batting"), dict) and row.get("batting")
+            and isinstance(row.get("bowling"), dict) and row.get("bowling")
+        ) < int(player.get("history_required_records", 10) or 10)
+        for team in data.get("teams", [])[:2]
+        for player in team.get("players", [])
+        if player.get("name")
     )
-    if data.get("bigballsdata_player_history_version") == 3 and cooldown_active(data, target_key, force=force) and not history_gaps:
+    if data.get("bigballsdata_player_history_version") == 4 and cooldown_active(data, target_key, force=force) and not history_gaps:
         print("BigBallsData scorecard histories are complete; six-hour cooldown applies.")
         return 0
     if history_gaps and cooldown_active(data, target_key, force=force):
@@ -475,23 +511,23 @@ def main():
         print("No unambiguous squad names are available for BigBallsData matching.")
         return 0
 
-    max_matches = min(max(int(os.environ.get("BIGBALLSDATA_MAX_MATCHES", DEFAULT_MAX_MATCHES)), 1), 200)
+    max_matches = min(max(int(os.environ.get("BIGBALLSDATA_MAX_MATCHES", DEFAULT_MAX_MATCHES)), 1), 1000)
     # Search the target league and other credible men's T20 competitions. A
     # player's history must not be restricted to the target match's league
     # (for example, an English T20 Blast player selected for a BBL squad).
     series_names = list(dict.fromkeys([
         series_name, "Big Bash League", "Vitality Blast", "T20 Max",
-        "Top End T20", "IPL", "Pakistan Super League", "SA20",
-        "Caribbean Premier League", "ILT20", "Major League Cricket",
+        "Top End T20 Series", "Top End T20", "Global Super League",
+        "Mackay T20 Championship", "The Hundred", "IPL",
+        "Pakistan Super League", "SA20", "Caribbean Premier League",
+        "ILT20", "Major League Cricket",
     ]))
     matches_by_id = {}
     series_failures = []
     for candidate_series in series_names:
-        limit = max_matches if candidate_series == series_name else min(max_matches, 50)
-        query = urllib.parse.urlencode({"series": candidate_series, "limit": limit})
         try:
-            match_payload = request_json("/v1/cricket/matches?" + query, api_key)
-            rows = extract_rows(match_payload, "matches", "items")
+            rows = fetch_series_matches(api_key, candidate_series, max_rows=max_matches)
+            print(f"BigBallsData series {candidate_series}: {len(rows)} match rows indexed.", flush=True)
         except ProviderError as exc:
             series_failures.append(candidate_series + ": " + str(exc))
             continue
@@ -510,7 +546,7 @@ def main():
         data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
         data["bigballsdata_player_history_series"] = series_names
         data["bigballsdata_player_history_matches_checked"] = 0
-        data["bigballsdata_player_history_version"] = 3
+        data["bigballsdata_player_history_version"] = 4
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         details = " | ".join(series_failures[:4])
         print("BigBallsData returned no completed men's T20 matches across configured series." + ((" " + details) if details else ""))
@@ -571,7 +607,7 @@ def main():
     data["bigballsdata_player_history_scorecards_fetched"] = fetched
     data["bigballsdata_player_history_unavailable_scorecards"] = unavailable
     data["bigballsdata_player_history_invalid_scorecards"] = invalid
-    data["bigballsdata_player_history_version"] = 3
+    data["bigballsdata_player_history_version"] = 4
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("BigBallsData T20 series checked=" + str(len(series_names)) +
           "; scorecards checked=" + str(len(eligible)) + "; fetched=" + str(fetched) +
