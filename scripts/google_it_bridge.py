@@ -175,9 +175,9 @@ def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
         }, ""
     if not venue_id or not venue_slug:
         return None, "invalid_venue_identity"
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug):
+        return None, "invalid_venue_identity"
     if re.fullmatch(r"[1-9][0-9]*", venue_id):
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug):
-            return None, "invalid_venue_identity"
         return {
             "venue_id": venue_id, "venue_slug": venue_slug, "venue_name": venue_name,
             "numeric_venue_id": True, "identity_source": "fixture_provider_identity",
