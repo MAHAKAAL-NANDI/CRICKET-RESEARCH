@@ -20,6 +20,17 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
 
+def title_matches_fixture_teams(title, expected):
+    """Match ordered fixture team names separated by common cricket title forms."""
+    normalized_title = re.sub(r"\\s+", " ", str(title or "")).strip()
+    pattern = (
+        r"^\\s*" + re.escape(str(expected[0]))
+        + r"\\s+(?:v|vs\\.?|versus)\\s+"
+        + re.escape(str(expected[1])) + r"(?:\\s*[:|,-].*|\\s*)$"
+    )
+    return bool(re.search(pattern, normalized_title, flags=re.I))
+
+
 ROLE_ALIASES = {
     "batsman": "Batsman", "batter": "Batsman", "batters": "Batsman",
     "bowler": "Bowler", "bowlers": "Bowler",
@@ -144,7 +155,7 @@ def _fetch_cricbuzz_published_squads(url, target, expected):
     title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S) or re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     page_identity = norm(title)
-    if norm(expected[0] + " vs " + expected[1]) not in page_identity:
+    if not title_matches_fixture_teams(title, expected):
         raise SystemExit("Squad refresh: live page title does not match both fixture teams and squads page.")
     competition_tokens = [token for token in re.findall(r"[a-z0-9]+", str(target.get("competition") or "").casefold()) if len(token) > 2]
     if competition_tokens and sum(token in page_identity for token in competition_tokens) < min(2, len(competition_tokens)):
@@ -238,7 +249,7 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S) or re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     page_identity = norm(title)
-    if norm(expected[0] + " vs " + expected[1]) not in page_identity:
+    if not title_matches_fixture_teams(title, expected):
         raise SystemExit("Squad refresh: Cricket Australia article title does not match both fixture teams.")
     has_embedded_match_id = f"CRICKET_MATCH_{match_id}" in html
     has_match_centre_link = (
