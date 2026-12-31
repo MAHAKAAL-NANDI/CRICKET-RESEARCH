@@ -28,6 +28,18 @@ class ProviderError(RuntimeError):
     pass
 
 
+class ProviderRateLimitError(ProviderError):
+    def __init__(self, retry_after=None):
+        self.retry_after = str(retry_after or "").strip()
+        message = "BigBallsData rate limit reached (429); provider requests stopped for this run."
+        if self.retry_after:
+            message += " Retry-After=" + self.retry_after
+        super().__init__(message)
+
+
+RATE_LIMIT_STATE = {"active": False, "retry_after": ""}
+
+
 def norm(value):
     value = re.sub(r"\s+(men|women|mens|womens|male|female)$", "", str(value or "").casefold().strip())
     return " ".join(re.sub(r"[^a-z0-9]+", " ", value).split())
@@ -45,6 +57,10 @@ def response_data(payload):
 
 
 def request_json(path, api_key):
+    # A 429 is a run-wide circuit breaker: do not spend more requests against
+    # the same exhausted provider during this workflow execution.
+    if RATE_LIMIT_STATE["active"]:
+        raise ProviderRateLimitError(RATE_LIMIT_STATE.get("retry_after"))
     request = urllib.request.Request(
         BASE + path,
         headers={
@@ -63,7 +79,10 @@ def request_json(path, api_key):
         if exc.code == 403:
             raise ProviderError("BigBallsData denied a scorecard endpoint for this plan (403).") from None
         if exc.code == 429:
-            raise ProviderError("BigBallsData rate limit reached (429); retry on the next scheduled run.") from None
+            retry_after = exc.headers.get("Retry-After") if exc.headers else ""
+            RATE_LIMIT_STATE["active"] = True
+            RATE_LIMIT_STATE["retry_after"] = str(retry_after or "").strip()
+            raise ProviderRateLimitError(retry_after) from None
         raise ProviderError("BigBallsData request failed with HTTP " + str(exc.code) + ".") from None
     except (urllib.error.URLError, TimeoutError):
         raise ProviderError("BigBallsData API could not be reached.") from None
@@ -463,6 +482,7 @@ def merge_history(existing, incoming, required):
 
 
 def main():
+    RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
     api_key = os.environ.get("BIGBALLSDATA_API_KEY", "").strip()
     if not api_key:
         print("BIGBALLSDATA_API_KEY is not configured; scorecard collector skipped.")
@@ -537,6 +557,10 @@ def main():
         try:
             rows = fetch_series_matches(api_key, candidate_series, max_rows=series_limit)
             print(f"BigBallsData series {candidate_series}: {len(rows)} match rows indexed (limit {series_limit}).", flush=True)
+        except ProviderRateLimitError as exc:
+            series_failures.append(candidate_series + ": " + str(exc))
+            print("BigBallsData breaker opened during series discovery; remaining series requests skipped.", flush=True)
+            break
         except ProviderError as exc:
             series_failures.append(candidate_series + ": " + str(exc))
             continue
@@ -552,10 +576,16 @@ def main():
 
     eligible = sorted(matches_by_id.values(), key=lambda row: match_date(row), reverse=True)
     if not eligible:
-        data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
+        if RATE_LIMIT_STATE["active"]:
+            data["bigballsdata_player_history_rate_limited"] = True
+            data["bigballsdata_player_history_retry_after"] = RATE_LIMIT_STATE.get("retry_after") or None
+        else:
+            data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
+            data["bigballsdata_player_history_version"] = 4
+            data.pop("bigballsdata_player_history_rate_limited", None)
+            data.pop("bigballsdata_player_history_retry_after", None)
         data["bigballsdata_player_history_series"] = series_names
         data["bigballsdata_player_history_matches_checked"] = 0
-        data["bigballsdata_player_history_version"] = 4
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         details = " | ".join(series_failures[:4])
         print("BigBallsData returned no completed men's T20 matches across configured series." + ((" " + details) if details else ""))
@@ -569,7 +599,12 @@ def main():
         match_id = str(match.get("id") or match.get("match_id"))
         candidate_series = str(match.get("_history_series") or series_name)
         path = "/v1/cricket/matches/" + urllib.parse.quote(match_id, safe="") + "/scorecard"
-        scorecard = request_json(path, api_key)
+        try:
+            scorecard = request_json(path, api_key)
+        except ProviderRateLimitError as exc:
+            series_failures.append("scorecard " + match_id + ": " + str(exc))
+            print("BigBallsData breaker opened during scorecard retrieval; preserving records already collected.", flush=True)
+            break
         records, status = build_match_records(match, scorecard, players_by_name, target_date, candidate_series)
         if status == "unavailable":
             unavailable += 1
@@ -609,14 +644,22 @@ def main():
         player["history_sources_checked"] = sources_checked
         updated += 1
 
-    data["bigballsdata_player_history_checked_at"] = checked_at
+    if RATE_LIMIT_STATE["active"]:
+        data["bigballsdata_player_history_rate_limited"] = True
+        data["bigballsdata_player_history_retry_after"] = RATE_LIMIT_STATE.get("retry_after") or None
+        data.pop("bigballsdata_player_history_checked_at", None)
+        data.pop("bigballsdata_player_history_version", None)
+    else:
+        data["bigballsdata_player_history_checked_at"] = checked_at
+        data["bigballsdata_player_history_version"] = 4
+        data.pop("bigballsdata_player_history_rate_limited", None)
+        data.pop("bigballsdata_player_history_retry_after", None)
     data["bigballsdata_player_history_series"] = series_names
     data["bigballsdata_player_history_matches_checked"] = len(eligible)
     data["bigballsdata_player_history_series_failures"] = series_failures
     data["bigballsdata_player_history_scorecards_fetched"] = fetched
     data["bigballsdata_player_history_unavailable_scorecards"] = unavailable
     data["bigballsdata_player_history_invalid_scorecards"] = invalid
-    data["bigballsdata_player_history_version"] = 4
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("BigBallsData T20 series checked=" + str(len(series_names)) +
           "; scorecards checked=" + str(len(eligible)) + "; fetched=" + str(fetched) +
