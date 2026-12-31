@@ -186,6 +186,47 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertTrue(evidence["article_date_conflict"])
         self.assertIn("31 January", evidence["article_date_text"])
 
+    def test_cricket_australia_live_preview_accepts_match_centre_link_and_h1_title(self):
+        renegades = [
+            "Will Sutherland", "Michael Archer", "Jonny Bairstow", "Michael Bracewell",
+            "Josh Brown", "Harry Dixon", "Sam Elliott", "Jake Fraser-McGurk",
+            "Matt Hennig", "Ben Manenti", "Harry Manenti", "Mustafizur Rahman",
+            "Tom Rogers", "Callum Stow",
+        ]
+        sixers = [
+            "Jack Edwards", "Sean Abbott", "Joel Davies", "Ollie Davies",
+            "Ben Dwarshuis", "Bryce Jackson", "Chris Jordan", "Hayden Kerr",
+            "Fergus O'Neill", "Josh Philippe", "Jake Scott", "Tim Seifert",
+            "Lachy Shaw", "Jordan Silk",
+        ]
+        html = (
+            "<html><head><title>The Surge | Big Bash Podcast</title></head><body>"
+            "<h1>Melbourne Renegades v Sydney Sixers: match preview</h1>"
+            '<a href="https://www.cricket.com.au/matches/CA:40737">Match Centre</a>'
+            "KFC Big Bash League BBL|16 Match 19 MCG Melbourne Friday 1 January, 2027"
+            "<blockquote><p><strong>Melbourne Renegades: </strong>" + ", ".join(renegades) + "</p></blockquote>"
+            "<blockquote><p><strong>Sydney Sixers: </strong>" + ", ".join(sixers) + "</p></blockquote>"
+            "</body></html>"
+        )
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
+        response.__enter__.return_value = response
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader._fetch_cricket_australia_published_squads(
+                "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview",
+                {
+                    "cricket_australia_match_id": "40737",
+                    "competition": "Big Bash League 2026-27 — 19th Match",
+                    "date": "2027-01-01",
+                    "venue": "Melbourne Cricket Ground, Melbourne",
+                },
+                ["Melbourne Renegades", "Sydney Sixers"],
+            )
+        self.assertEqual(squads["Melbourne Renegades"], renegades)
+        self.assertEqual(squads["Sydney Sixers"], sixers)
+        self.assertEqual(evidence["match_id"], "40737")
+
     def test_verified_xi_does_not_trim_squads_before_history_collection(self):
         self.run_loader(preserve_published_squads=True)
         data = self.read_research()
