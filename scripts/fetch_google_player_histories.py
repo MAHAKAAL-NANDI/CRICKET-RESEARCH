@@ -615,6 +615,8 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         checked.append(GOOGLE_LABEL)
     player["history_sources_checked"] = checked
     player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google Cricbuzz scorecard discovery."
+    if discovery_error and verified_count < 10:
+        raise RuntimeError(f"Google Cricbuzz discovery provider failure: {discovery_error}")
     return len(fresh)
 
 
