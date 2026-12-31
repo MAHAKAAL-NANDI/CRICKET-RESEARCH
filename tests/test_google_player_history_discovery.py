@@ -5,6 +5,23 @@ from scripts.fetch_espncricinfo_statsguru_direct import GooglePlayerSearchParser
 
 
 class GooglePlayerDiscoveryTests(unittest.TestCase):
+    def test_verified_registry_profile_is_checked_even_when_google_has_candidates(self):
+        from scripts.fetch_google_player_histories import resolve_google_profile
+
+        discovered = [
+            {"url": "https://www.espncricinfo.com/cricketers/unrelated-111"},
+            {"url": "https://www.espncricinfo.com/cricketers/possible-match-222"},
+        ]
+        def fetcher(url):
+            if "austin-anlezark-1357425" in url:
+                return "<html><head><title>Austin Anlezark | ESPNcricinfo</title></head></html>"
+            return "<html><head><title>Different Player | ESPNcricinfo</title></head></html>"
+
+        with patch("scripts.fetch_google_player_histories.google_profile_candidates", return_value=discovered):
+            profile = resolve_google_profile("Austin Anlezark", fetcher=fetcher)
+        self.assertEqual(profile["player_id"], "1357425")
+        self.assertTrue(profile["registry_fallback"])
+
     def test_extracts_exact_espn_profile_from_google_redirect(self):
         parser = GooglePlayerSearchParser()
         parser.feed('<a href="/url?q=https%3A%2F%2Fstats.espncricinfo.com%2Fci%2Fengine%2Fplayer%2F12345.html&sa=U">Shreyas Iyer profile</a>')
