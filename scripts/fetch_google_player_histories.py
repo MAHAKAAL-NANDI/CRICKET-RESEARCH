@@ -773,10 +773,8 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     name = str(player.get("name") or "").strip()
     if not name:
         return 0
-    profile = resolve_google_profile(name, searcher=searcher, fetcher=fetcher)
-    fetcher = fetcher or fetch
-    matches_url = profile["url"].rstrip("/") + "/matches"
-    rows = rows_from_html(fetcher(matches_url))
+    # Remove legacy ESPN profile-summary rows before network discovery, so a
+    # failed provider request cannot leave old unverified rows in recent_matches.
     # Remove legacy ESPN profile-summary rows persisted by earlier collector
     # versions. Such rows have no independently fetched scorecard content hash.
     retained = []
@@ -791,6 +789,10 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
             continue
         retained.append(existing)
     player["recent_matches"] = retained
+    profile = resolve_google_profile(name, searcher=searcher, fetcher=fetcher)
+    fetcher = fetcher or fetch
+    matches_url = profile["url"].rstrip("/") + "/matches"
+    rows = rows_from_html(fetcher(matches_url))
     diagnostics = []
     for row in rows:
         record = to_record(row, target_date, name, profile["player_id"], target_gender)
