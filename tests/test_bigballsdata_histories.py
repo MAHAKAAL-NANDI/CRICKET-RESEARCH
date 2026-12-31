@@ -64,6 +64,46 @@ class BigBallsDataHistoryTests(unittest.TestCase):
         self.assertEqual(MODULE.competition_series("T20 Max"), "T20 Max")
         self.assertEqual(MODULE.competition_series("Top End T20 Series"), "Top End T20")
 
+    def test_accepts_exact_top_end_global_super_league_and_mackay_series_labels(self):
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Top End T20 Series 2025"}, "Top End T20 Series"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Global Super League 2026"}, "Global Super League"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Mackay T20 Championship 2025"}, "Mackay T20 Championship"
+        ))
+
+    def test_fetch_series_matches_uses_offset_pagination(self):
+        calls = []
+        original = MODULE.request_json
+
+        def fake_request(path, api_key):
+            query = MODULE.urllib.parse.parse_qs(path.split("?", 1)[1])
+            offset = int(query["offset"][0])
+            limit = int(query["limit"][0])
+            calls.append((offset, limit, query["series"][0]))
+            pages = {
+                0: [{"id": "m1"}, {"id": "m2"}],
+                2: [{"id": "m3"}],
+            }
+            return {"data": {"matches": pages.get(offset, [])}}
+
+        MODULE.request_json = fake_request
+        try:
+            rows = MODULE.fetch_series_matches(
+                "test-key", "Top End T20 Series", max_rows=5, page_size=2
+            )
+        finally:
+            MODULE.request_json = original
+
+        self.assertEqual([row["id"] for row in rows], ["m1", "m2", "m3"])
+        self.assertEqual(calls, [
+            (0, 2, "Top End T20 Series"),
+            (2, 2, "Top End T20 Series"),
+        ])
+
     def test_filters_big_bash_and_vitality_blast_series_independently(self):
         self.assertTrue(MODULE.belongs_to_series(
             {"league": "Vitality Blast Men 2025"}, "Vitality Blast"
