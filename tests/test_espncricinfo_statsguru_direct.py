@@ -241,8 +241,35 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             "batting": {"runs": 34}, "bowling": {"status": "did_not_bowl"},
         }
         self.assertFalse(is_complete_history_provenance(summary))
+        # A fabricated digest is not proof that scorecard bytes were fetched.
         fetched_scorecard = dict(summary, content_sha256="a" * 64)
-        self.assertTrue(is_complete_history_provenance(fetched_scorecard))
+        self.assertFalse(is_complete_history_provenance(fetched_scorecard))
+
+    def test_statsguru_rows_are_diagnostics_only_and_do_not_change_readiness(self):
+        from scripts.fetch_espncricinfo_statsguru_direct import store_statsguru_diagnostics
+
+        player = {
+            "name": "Player A",
+            "recent_matches": [{"match_id": "independent-1"}],
+            "history_status": "partial_verified_history",
+            "history_verified_records": 1,
+            "history_coverage_note": "1/10 verified",
+        }
+        before = {
+            key: player[key] for key in (
+                "recent_matches", "history_status",
+                "history_verified_records", "history_coverage_note",
+            )
+        }
+        rows = [{
+            "date": "2026-12-20", "opponent": "Opponent",
+            "source": "https://stats.espncricinfo.com/ci/engine/player/123.html?class=6",
+            "batting": {"runs": 25}, "bowling": {},
+        }]
+        self.assertEqual(store_statsguru_diagnostics(player, rows), 1)
+        self.assertEqual({key: player[key] for key in before}, before)
+        self.assertEqual(len(player["espncricinfo_statsguru_innings_diagnostics"]), 1)
+        self.assertIn("diagnostic_reason", player["espncricinfo_statsguru_innings_diagnostics"][0])
 
     def test_verified_count_preserves_mixed_source_scorecard_records(self):
         from scripts.history_provenance import is_complete_history_provenance
@@ -256,8 +283,13 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
                 "bowling": {"status": "did_not_bowl"},
             },
             {
-                "date": "2026-12-19", "opponent": "B", "match_id": "espn:innings-b",
+                "date": "2026-12-19", "match_date": "2026-12-19", "opponent": "B",
+                "match_id": "espn:innings-b",
                 "source": "https://stats.espncricinfo.com/ci/engine/player/123.html?class=6",
+                "source_url": "https://stats.espncricinfo.com/ci/engine/player/123.html?class=6",
+                "source_name": "ESPNcricinfo scorecard",
+                "fetched_at": "2026-12-20T12:00:00Z",
+                "content_sha256": "a" * 64,
                 "batting": {"runs": 12}, "bowling": {"status": "did_not_bowl"},
             },
         ]
