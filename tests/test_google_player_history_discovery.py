@@ -136,7 +136,7 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
         from pathlib import Path
         from scripts.fetch_google_player_histories import ProfileIdentityParser, profile_identity_matches
 
-        fixture = Path(__file__).parent / "fixtures" / "espn_profile_austin_anlezark_heading.html"
+        fixture = Path(__file__).parent / "fixtures" / "espn_profile_austin_anlezark_heading_synthetic.html"
         parser = ProfileIdentityParser()
         parser.feed(fixture.read_text(encoding="utf-8"))
         self.assertTrue(profile_identity_matches(parser, "Austin Anlezark"))
