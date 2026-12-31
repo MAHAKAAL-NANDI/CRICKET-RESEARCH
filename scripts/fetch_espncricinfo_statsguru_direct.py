@@ -382,26 +382,23 @@ def store_statsguru_diagnostics(player, rows):
 
 
 def finalize_history_rows(records, before_date=None):
-    """Fill discipline statuses and count only sourced pre-fixture T20 records."""
-    eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
-    ordered=sorted(eligible,key=lambda x:x.get("date") or "",reverse=True)[:10]
+    """Normalize candidate rows but count only rows accepted by shared provenance."""
+    from scripts.history_provenance import is_complete_history_provenance
+
+    eligible = [row for row in records if not before_date or str(row.get("date") or "") < str(before_date)]
+    ordered = sorted(eligible, key=lambda row: row.get("date") or "", reverse=True)[:10]
     for record in ordered:
-        record.setdefault("gender","male")
-        record.setdefault("format","T20")
-        if not isinstance(record.get("batting"),dict) or not record.get("batting"):
-            record["batting"]={"status":"did_not_bat"}
-        if not isinstance(record.get("bowling"),dict) or not record.get("bowling"):
-            record["bowling"]={"status":"did_not_bowl"}
-        record.setdefault("sources",[])
+        record.setdefault("gender", "male")
+        record.setdefault("format", "T20")
+        if not isinstance(record.get("batting"), dict) or not record.get("batting"):
+            record["batting"] = {"status": "did_not_bat"}
+        if not isinstance(record.get("bowling"), dict) or not record.get("bowling"):
+            record["bowling"] = {"status": "did_not_bowl"}
+        record.setdefault("sources", [])
         if record.get("source") and record["source"] not in record["sources"]:
             record["sources"].append(record["source"])
-    verified=[r for r in ordered if re.fullmatch(r"espn_scorecard:\d+",str(r.get("match_id") or ""))
-              and "full-scorecard" in str(r.get("source") or "").casefold()
-              and isinstance(r.get("batting"),dict) and r["batting"]
-              and isinstance(r.get("bowling"),dict) and r["bowling"]
-              and any(str(u).startswith("https://") for u in
-                      (list(r.get("sources") or [])+[r.get("source")]))]
-    return ordered,len(verified)
+    verified = sum(1 for row in ordered if is_complete_history_provenance(row))
+    return ordered, verified
 
 
 def main():
