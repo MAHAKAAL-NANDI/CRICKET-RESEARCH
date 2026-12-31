@@ -364,6 +364,7 @@ def main():
     )
     failures=[]; fixtures_checked=0
     ca_player_ids={}
+    ca_player_id_conflicts=set()
     def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
     for offset in range(0,len(fixtures_ordered),4):
         batch=fixtures_ordered[offset:offset+4]
@@ -378,12 +379,14 @@ def main():
                         pid=str(first(roster_player,["id","playerId","cricketerId"]) or "").strip()
                         pname=str(roster_player.get("displayName") or roster_player.get("name") or "")
                         key=wanted_key(pname,wanted)
-                        if pid and key in players and canonical_player_name(pname)==canonical_player_name(players[key].get("name")):
+                        if (pid and key in players and key not in ca_player_id_conflicts
+                                and canonical_player_name(pname)==canonical_player_name(players[key].get("name"))):
                             prior=ca_player_ids.get(key)
                             if prior is None:
                                 ca_player_ids[key]=pid
                             elif prior != pid:
                                 ca_player_ids.pop(key,None)
+                                ca_player_id_conflicts.add(key)
                                 players[key]["cricket_australia_player_id_status"]="conflicting_scorecard_ids"
                     for k,row in parse(f,card,wanted,target_date).items():
                         merge(players[k],[row])
