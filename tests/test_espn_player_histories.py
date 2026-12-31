@@ -1,3 +1,4 @@
+import re
 import unittest
 
 from scripts.fetch_espn_player_histories import (
@@ -133,7 +134,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(rows[0]["date"], "24-Nov-2026")
         self.assertEqual(rows[0]["ground"], "Adelaide")
         self.assertEqual(rows[0]["format"], "FC")
-        self.assertEqual(rows[0]["scorecard_url"].rsplit("/", 2)[-2], "1544878")
+        match_id = re.search(r"-(\\d+)/full-scorecard$", rows[0]["scorecard_url"])\n        self.assertIsNotNone(match_id)\n        self.assertEqual(match_id.group(1), "1544878")
 
     def test_womens_t20i_record_uses_verified_target_gender(self):
         row = {
