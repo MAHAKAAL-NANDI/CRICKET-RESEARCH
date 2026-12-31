@@ -435,15 +435,15 @@ def main():
                 fixture=jobs[future]
                 try:
                     f,card=future.result()
-                    fixtures_checked += 1
                     collect_official_player_ids(card,wanted,players,ca_player_ids,ca_player_id_conflicts)
                     parsed_rows = parse(f,card,wanted,target_date)
                     for k,row in parsed_rows.items():
                         merge(players[k],[row])
                     fixtures_succeeded += 1
                 except Exception as exc:
-                    fixtures_checked += 1
                     failures.append(str(fixture.get("id"))+": "+str(exc)[:150])
+                finally:
+                    fixtures_checked += 1
         histories_complete=all(history_coverage_satisfied(player) for player in players.values())
         identity_ids_complete=identity_target_keys.issubset(ca_player_ids)
         if histories_complete and (identity_ids_complete or fixtures_checked>=identity_scan_limit):
