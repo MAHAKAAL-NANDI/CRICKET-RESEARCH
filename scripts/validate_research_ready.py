@@ -195,6 +195,28 @@ def _normalized_audit_host(host):
         return ""
 
 
+def _has_identity_corroboration(player):
+    """Require stable ID plus DOB/team/country corroboration from two HTTPS sources."""
+    identity = player.get("history_identity_corroboration")
+    if not isinstance(identity, dict):
+        return False
+    stable_id = str(identity.get("stable_player_id") or "").strip()
+    required_fields = ("date_of_birth", "team", "country")
+    if not stable_id or any(not str(identity.get(field) or "").strip() for field in required_fields):
+        return False
+    urls = identity.get("source_urls")
+    if not isinstance(urls, list) or len(urls) < 2:
+        return False
+    hosts = set()
+    for value in urls:
+        parsed = urlparse(str(value or ""))
+        host = _normalized_audit_host(parsed.hostname)
+        if parsed.scheme != "https" or not host:
+            return False
+        hosts.add(host.removeprefix("www."))
+    return len(hosts) >= 2
+
+
 def validate_player_history_coverage(player):
     """Require ten verified appearances or structured, reconciled proof of a shorter career."""
     import re
@@ -251,6 +273,8 @@ def validate_player_history_coverage(player):
             seen_hosts.add(host)
         if len(seen_hosts)!=2 or not any(host in official_hosts for host in seen_hosts) or not any(host in independent_hosts for host in seen_hosts):
             return False, f"{name} zero-appearance status requires distinct official and independent source hosts."
+        if not _has_identity_corroboration(player):
+            return False, f"{name} zero-appearance audit lacks stable player ID, DOB, team and country corroboration from two sources."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} zero-appearance coverage is missing its source-check timestamp or source list."
         return True, ""
@@ -333,6 +357,8 @@ def validate_player_history_coverage(player):
             return False, f"{name} short-career coverage requires one official and one independent source."
         if len(seen_hosts)<2:
             return False, f"{name} short-career coverage requires distinct source hosts."
+        if not _has_identity_corroboration(player):
+            return False, f"{name} short-career audit lacks stable player ID, DOB, team and country corroboration from two sources."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} short-career coverage is missing its source-check timestamp or source list."
         return True, ""
