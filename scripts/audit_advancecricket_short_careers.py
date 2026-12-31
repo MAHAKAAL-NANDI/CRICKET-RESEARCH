@@ -7,6 +7,7 @@ exactly reconciles with every verified official scorecard already collected.
 """
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 import sys
 import urllib.request
@@ -468,25 +469,40 @@ def main():
         return 0
     failures = {}
     audited = 0
-    for team in data.get("teams") or []:
-        for player in team.get("players") or []:
-            name = str(player.get("name") or "Unknown player")
-            captured, capture_message = capture_identity_page_evidence(player, team.get("name") or "")
-            if not captured:
-                player["history_identity_capture_status"] = "not_verified"
-                player["history_identity_capture_note"] = capture_message
-            else:
-                player["history_identity_capture_status"] = "verified"
-                player["history_identity_capture_note"] = capture_message
-            if norm(name) not in PROFILE_URLS:
-                continue
+    capture_jobs = {}
+    squad_players = [
+        (team, player)
+        for team in data.get("teams") or []
+        for player in team.get("players") or []
+    ]
+    # Fetch independent profile pages concurrently but persist each player's
+    # evidence only after that player's own exact-name/ID/DOB checks succeed.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for team, player in squad_players:
+            future=pool.submit(capture_identity_page_evidence,player,team.get("name") or "")
+            capture_jobs[future]=(team,player)
+        for future in as_completed(capture_jobs):
+            team,player=capture_jobs[future]
+            name=str(player.get("name") or "Unknown player")
             try:
-                changed, message = audit_player(player, target_date, snapshot=snapshot)
-                audited += int(changed)
-                print(f"{name}: {message}; identity evidence: {capture_message}")
+                captured,capture_message=future.result()
             except Exception as exc:
-                failures[name] = str(exc)[:240]
-                print(f"AdvanceCricket short-career audit unavailable for {name}: {str(exc)[:240]}")
+                captured,capture_message=False,"identity capture failed: "+str(exc)[:160]
+            player["history_identity_capture_status"]="verified" if captured else "not_verified"
+            player["history_identity_capture_note"]=capture_message
+            print(f"{name}: identity evidence: {capture_message}")
+
+    for team,player in squad_players:
+        name=str(player.get("name") or "Unknown player")
+        if norm(name) not in PROFILE_URLS:
+            continue
+        try:
+            changed,message=audit_player(player,target_date,snapshot=snapshot)
+            audited+=int(changed)
+            print(f"{name}: {message}; identity evidence: {player.get('history_identity_capture_note','not verified')}")
+        except Exception as exc:
+            failures[name]=str(exc)[:240]
+            print(f"AdvanceCricket short-career audit unavailable for {name}: {str(exc)[:240]}")
     data["advancecricket_short_career_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["advancecricket_short_career_target_key"] = "|".join(
         str((data.get("target_match") or {}).get(key) or "")
