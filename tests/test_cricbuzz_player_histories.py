@@ -21,6 +21,25 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             })
         self.assertEqual(cricbuzz.verified_t20_history_count(rows, "2026-12-30", "female"), 7)
 
+
+    def test_mobile_cricbuzz_squad_urls_are_valid_profile_discovery_sources(self):
+        self.assertTrue(cricbuzz.is_cricbuzz_page_url(
+            "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls"
+        ))
+        self.assertTrue(cricbuzz.is_cricbuzz_page_url(
+            "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls"
+        ))
+        self.assertFalse(cricbuzz.is_cricbuzz_page_url(
+            "http://m.cricbuzz.com/cricket-match-squads/167557"
+        ))
+        self.assertFalse(cricbuzz.is_cricbuzz_page_url(
+            "https://m.cricbuzz.com.attacker.example/cricket-match-squads/167557"
+        ))
+        self.assertFalse(cricbuzz.is_cricbuzz_page_url(
+            "https://user:pass@m.cricbuzz.com/cricket-match-squads/167557"
+        ))
+
+
     def test_verified_profiles_include_unresolved_fixture_players(self):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["matthewgilkes"], ("14495", "matthew-gilkes"))
