@@ -23,6 +23,17 @@ def make_records(count):
     ]
 
 
+def _identity_source_evidence(urls, stable_id, dob, team, country):
+    import hashlib
+    body = f"<html>{stable_id} {dob} {team} {country}</html>"
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    return [
+        {"source_url": url, "retrieved_at": "2026-12-29T10:00:00Z",
+         "response_body": body, "content_sha256": digest}
+        for url in urls
+    ]
+
+
 class PlayerHistoryLedgerTests(unittest.TestCase):
     def test_partial_player_is_persisted_as_retry_required_on_provider_throttle(self):
         data = {
@@ -81,7 +92,7 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
                 "history_identity_corroboration": {
                     "stable_player_id": "test-player-a-123", "date_of_birth": "1998-01-01",
                     "team": "A", "country": "Example Country",
-                    "source_urls": ["https://www.cricket.com.au/players/a", "https://advancecricket.com/player/player-a/123"],
+                    "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/a", "https://advancecricket.com/player/player-a/123"], "test-player-a-123", "1998-01-01", "A", "Example Country"),
                 },
                 "recent_matches": records,
                 "history_status": "partial_verified_history",

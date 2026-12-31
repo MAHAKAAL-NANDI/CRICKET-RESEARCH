@@ -12,6 +12,17 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
+def _identity_source_evidence(urls, stable_id, dob, team, country):
+    import hashlib
+    body = f"<html>{stable_id} {dob} {team} {country}</html>"
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    return [
+        {"source_url": url, "retrieved_at": "2026-12-29T10:00:00Z",
+         "response_body": body, "content_sha256": digest}
+        for url in urls
+    ]
+
+
 class SquadPreviewValidationTests(unittest.TestCase):
     def sample(self):
         names = ["Team A", "Team B"]
@@ -253,7 +264,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         player["history_identity_corroboration"] = {
             "stable_player_id": "test-player-123", "date_of_birth": "2004-01-01",
             "team": "Example Team", "country": "Example Country",
-            "source_urls": ["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"],
+            "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"], "test-player-123", "2004-01-01", "Example Team", "Example Country"),
         }
         player["history_no_appearances_evidence"] = [
             {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board",
