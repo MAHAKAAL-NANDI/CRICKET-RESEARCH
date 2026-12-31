@@ -34,6 +34,14 @@ class VenueAliasTests(unittest.TestCase):
         self.assertEqual(ground_norm("Gabba"), "brisbane cricket ground")
         self.assertEqual(ground_norm("Brisbane Cricket Ground"), "brisbane cricket ground")
 
+    def test_mcg_aliases_match_melbourne_cricket_ground(self):
+        from scripts.venue_names import canonical_ground
+        self.assertEqual(canonical_ground("MCG"), "melbourne cricket ground")
+        self.assertEqual(canonical_ground("The MCG, Melbourne"), "melbourne cricket ground")
+        self.assertEqual(canonical_ground("Melbourne Cricket Ground, Melbourne"), "melbourne cricket ground")
+        from scripts.fetch_google_discovered_venue import venue_slug
+        self.assertEqual(venue_slug("Melbourne Cricket Ground, Melbourne"), "melbourne-cricket-ground")
+
     def test_fenstats_accepts_historical_sydney_showground_alias(self):
         row = {
             "format": "T20", "venue": "Sydney Showground Stadium",
