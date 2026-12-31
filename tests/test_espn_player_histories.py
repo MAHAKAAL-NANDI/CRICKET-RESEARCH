@@ -49,6 +49,57 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["batting"]["runs"], 31)
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
+    def test_profile_collector_does_not_rotate_hosts_after_403(self):
+        import json
+        import tempfile
+        import urllib.error
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import fetch_espn_player_histories as collector
+
+        payload = {
+            "target_match": {"format": "T20", "gender": "male", "date": "2026-12-31"},
+            "teams": [{"players": [{"name": "Hugo Burdon", "recent_matches": []}]}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            data_path = Path(tmp) / "research.json"
+            data_path.write_text(json.dumps(payload), encoding="utf-8")
+            blocked = urllib.error.HTTPError("https://www.espncricinfo.com", 403, "Forbidden", {}, None)
+            with patch.object(collector, "DATA", data_path), patch.object(collector, "fetch", side_effect=blocked) as fetcher:
+                self.assertEqual(collector.main(), 1)
+            self.assertEqual(fetcher.call_count, 1)
+            self.assertIn("BLOCKED_PROVIDER", json.loads(data_path.read_text())["espncricinfo_profile_failures"]["Hugo Burdon"])
+
+    def test_profile_collector_does_not_count_legacy_rows_as_verified(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import fetch_espn_player_histories as collector
+
+        legacy = [{
+            "date": f"2026-12-{day:02d}", "opponent": f"Opponent {day}",
+            "match_id": f"espn_scorecard:{day}",
+            "source": f"https://www.espncricinfo.com/series/example/full-scorecard/{day}",
+            "source_url": f"https://www.espncricinfo.com/series/example/full-scorecard/{day}",
+            "source_name": "ESPNcricinfo scorecard",
+            "fetched_at": "2026-12-20T12:00:00Z",
+            "batting": {"runs": 10}, "bowling": {"wickets": 1},
+        } for day in range(1, 11)]
+        payload = {
+            "target_match": {"format": "T20", "gender": "male", "date": "2026-12-31"},
+            "teams": [{"players": [{"name": "Hugo Burdon", "recent_matches": legacy}]}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            data_path = Path(tmp) / "research.json"
+            data_path.write_text(json.dumps(payload), encoding="utf-8")
+            html = '<table><tr><th>Match</th><th>Bat</th><th>Wkt</th><th>Date</th><th>Ground</th><th>Format</th></tr></table>'
+            with patch.object(collector, "DATA", data_path), patch.object(collector, "fetch", return_value=html):
+                self.assertEqual(collector.main(), 1)
+            saved = json.loads(data_path.read_text())
+            self.assertEqual(saved["teams"][0]["players"][0]["espn_profile_summary_diagnostics"], [])
+            self.assertEqual(len(saved["teams"][0]["players"][0]["recent_matches"]), 10)
+
     def test_other_t20_is_normalized_to_mens_t20(self):
         self.assertEqual(FORMAT_ALIASES["OTHERT20"], "T20")
         self.assertEqual(FORMAT_ALIASES["OTHER T20"], "T20")
