@@ -141,7 +141,7 @@ def _fetch_cricbuzz_published_squads(url, target, expected):
             html = response.read().decode("utf-8", errors="replace")
     except Exception as exc:
         raise SystemExit(f"Squad refresh: live Cricbuzz fetch failed: {exc}") from exc
-    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
+    title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S) or re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     page_identity = norm(title)
     if norm(expected[0] + " vs " + expected[1]) not in page_identity or "squads" not in page_identity:
@@ -239,7 +239,11 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     if norm(expected[0] + " v " + expected[1]) not in norm(title):
         raise SystemExit("Squad refresh: Cricket Australia article title does not match both fixture teams.")
-    if f"CRICKET_MATCH_{match_id}" not in html:
+    has_embedded_match_id = f"CRICKET_MATCH_{match_id}" in html
+    has_match_centre_link = bool(re.search(
+        rf"/matches/CA(?::|%3A){re.escape(match_id)}(?:[/?#""']|$)", html, flags=re.I
+    ))
+    if not (has_embedded_match_id or has_match_centre_link):
         raise SystemExit("Squad refresh: Cricket Australia article does not reference the configured match ID.")
 
     plain = unescape(re.sub(r"<[^>]+>", " ", html))
@@ -278,7 +282,12 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
 
     venue = str(target.get("venue") or "")
     venue_tokens = [token for token in re.findall(r"[a-z0-9]+", venue.casefold()) if len(token) > 3]
-    if venue_tokens and sum(token in norm(plain) for token in venue_tokens) < min(2, len(venue_tokens)):
+    is_mcg_alias = "melbournecricketground" in norm(venue)
+    mcg_named = bool(re.search(r"\bMCG\b|Melbourne Cricket Ground", plain, flags=re.I))
+    venue_matches = mcg_named if is_mcg_alias else (
+        not venue_tokens or sum(token in norm(plain) for token in venue_tokens) >= min(2, len(venue_tokens))
+    )
+    if not venue_matches:
         raise SystemExit("Squad refresh: Cricket Australia article venue does not match the configured fixture.")
 
     parser = CricketAustraliaSquadParser()
