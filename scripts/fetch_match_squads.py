@@ -301,7 +301,10 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
         label, names_text = match.groups()
         team = next((name for name in expected if norm(name) == norm(label)), None)
         if team:
-            names = [re.sub(r"\s+", " ", name).strip() for name in names_text.split(",")]
+            names = [
+                re.sub(r"\s+", " ", re.sub(r"\s*\((?:C|WK)\)\s*", " ", name, flags=re.I)).strip()
+                for name in names_text.split(",")
+            ]
             names = [name for name in names if name and norm(name) not in {"unchanged"}]
             if team in live:
                 raise SystemExit(f"Squad refresh: duplicate squad paragraph for {team}.")
