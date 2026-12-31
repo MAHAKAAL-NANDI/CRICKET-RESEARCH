@@ -124,7 +124,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         from pathlib import Path
         from scripts.espn_profile_registry import identity_name_matches
 
-        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_live_capture.html"
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_synthetic.html"
         html = fixture.read_text(encoding="utf-8")
         self.assertIn("<h1", html)
         self.assertTrue(identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
