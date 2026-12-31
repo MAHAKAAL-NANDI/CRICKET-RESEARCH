@@ -17,7 +17,7 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
         rows.extend([
             {
                 "source": source, "gender": "male", "format": "T20",
-                "date": "2026-01-01", "match_id": "future",
+                "date": "2027-01-01", "match_id": "future",
                 "teams": "Melbourne Renegades vs Sydney Sixers",
             },
             {
