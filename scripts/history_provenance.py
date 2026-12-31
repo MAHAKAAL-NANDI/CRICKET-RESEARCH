@@ -16,15 +16,25 @@ SOURCE_NAMES_BY_HOST = {
 }
 
 
+def _normalize_hostname(host):
+    """Normalize DNS hostnames, including trailing dots and IDNA labels."""
+    try:
+        return str(host or "").rstrip(".").encode("idna").decode("ascii").casefold()
+    except (UnicodeError, ValueError):
+        return ""
+
+
 def _host_matches_domain(host, domain):
-    """Match a provider domain and all of its subdomains without suffix ambiguity."""
-    return host == domain or host.endswith("." + domain)
+    """Match normalized provider domains and subdomains without suffix ambiguity."""
+    host = _normalize_hostname(host)
+    domain = _normalize_hostname(domain)
+    return bool(host and domain and (host == domain or host.endswith("." + domain)))
 
 
 def source_name_for_url(source_url):
     """Return the canonical provider label for known hosts and their subdomains."""
     try:
-        host = (urlsplit(str(source_url or "")).hostname or "").casefold()
+        host = _normalize_hostname(urlsplit(str(source_url or "")).hostname)
     except ValueError:
         return None
     if host == "apiv2.cricket.com.au":
@@ -75,7 +85,7 @@ def is_unverified_espn_profile_summary(record):
         return False
     source_url = str(record.get("source_url") or record.get("source") or "").strip()
     try:
-        host = (urlsplit(source_url).hostname or "").casefold()
+        host = _normalize_hostname(urlsplit(source_url).hostname)
     except ValueError:
         return False
     return any(_host_matches_domain(host, domain)
