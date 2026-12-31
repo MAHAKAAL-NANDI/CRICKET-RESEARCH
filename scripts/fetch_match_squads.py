@@ -5,6 +5,7 @@ import re
 import hashlib
 import sys
 import urllib.request
+import urllib.parse
 from html.parser import HTMLParser
 from html import unescape
 from datetime import datetime, timezone
