@@ -494,10 +494,28 @@ def main():
         team_names,
     )
     same.pop("matches", None)
+    audit_counts = same.get("coverage_by_team") or {}
+    audit_index = same.get("coverage_index") or {}
+    audit_url = urlparse(str(same.get("coverage_source_url") or ""))
+    audit_ok = (
+        same.get("coverage_complete") is True
+        and audit_index.get("complete") is True
+        and audit_url.scheme == "https" and bool(audit_url.netloc)
+        and len(team_names) == 2
+        and all(
+            isinstance(audit_counts.get(name), int)
+            and not isinstance(audit_counts.get(name), bool)
+            and 1 <= audit_counts.get(name) <= 5
+            and len(by_team.get(name) or []) == audit_counts.get(name)
+            for name in team_names
+        )
+    )
     same.update({
-        "verified": len(team_names) == 2 and all(len(by_team.get(name) or []) == 5 for name in team_names),
+        # Google-discovered scorecards can supplement an audited panel, but
+        # row counts alone can never establish exhaustive venue coverage.
+        "verified": bool(audit_ok),
         "by_team": by_team,
-        "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist.",
+        "source": "Google-discovered exact-ground rows; verification requires an independent exhaustive venue audit.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
