@@ -198,6 +198,27 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertEqual(failures["ESPNcricinfo profile collector"], "profile blocked HTTP 403")
         self.assertEqual(failures["ESPNcricinfo Statsguru"], "Statsguru maintenance page")
         self.assertNotIn("ESPNcricinfo", failures)
+    def test_urllib_http_error_403_forbidden_is_provider_blocked(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "espncricinfo_profile_failures": {"Player A": "HTTP Error 403: Forbidden"},
+            "teams": [{"name": "A", "players": [{"name": "Player A", "recent_matches": [],
+                "history_status": "no_verified_records_in_checked_sources"}]}],
+        }
+        refresh_player_history_ledger(data)
+        player = data["teams"][0]["players"][0]
+        self.assertEqual(player["history_recovery"]["status"], "BLOCKED_PROVIDER")
+
+    def test_statsguru_unauthorized_401_is_provider_blocked(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "espncricinfo_statsguru_failures": {"Player A": "ESPN Statsguru unauthorized (HTTP 401); denied"},
+            "teams": [{"name": "A", "players": [{"name": "Player A", "recent_matches": [],
+                "history_status": "no_verified_records_in_checked_sources"}]}],
+        }
+        refresh_player_history_ledger(data)
+        self.assertEqual(data["teams"][0]["players"][0]["history_recovery"]["status"], "BLOCKED_PROVIDER")
+
 
 if __name__ == "__main__":
     unittest.main()
