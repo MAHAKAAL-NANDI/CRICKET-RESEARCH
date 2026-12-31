@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail closed unless official XIs, player histories and venue panels are verified."""
 import hashlib
+import html
 import json
 import re
 from datetime import datetime, timezone
@@ -283,6 +284,12 @@ def _has_identity_corroboration(player):
                 return False
             match=re.fullmatch(r"/profiles/(\d+)/[a-z0-9-]+/?",parsed.path,re.I)
             if not match or source_id!=match.group(1):
+                return False
+            heading_match=re.search(r"<h1\b[^>]*>(.*?)</h1>",body,re.I|re.S)
+            if not heading_match:
+                return False
+            heading=html.unescape(re.sub(r"<[^>]+>"," ",heading_match.group(1)))
+            if _identity_norm(heading)!=_identity_norm(player_name):
                 return False
             normalized_body=" ".join(body.casefold().split())
             if (" ".join(team.casefold().split()) not in normalized_body
