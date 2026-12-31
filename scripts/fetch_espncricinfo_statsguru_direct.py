@@ -389,60 +389,31 @@ def main():
             player=futures[future]
             try:
                 name,pid,rows=future.result()
-                player["espncricinfo_id"]=pid
-                existing={}
-                def history_key(item):
-                    return "|".join((str(item.get("date") or ""), " ".join(str(item.get("opponent") or "").casefold().split())))
-                def merge_stat(target, incoming):
-                    for key,value in (incoming or {}).items():
-                        if value not in (None,"") and target.get(key) in (None,""):
-                            target[key]=value
-                for item in player.get("recent_matches") or []:
-                    key=history_key(item)
-                    prior=existing.setdefault(key,{})
-                    for field in ("date","opponent","venue","format","competition","source","match_id"):
-                        if item.get(field) and not prior.get(field): prior[field]=item[field]
-                    prior.setdefault("sources",[])
-                    for source in [item.get("source")]+list(item.get("sources") or []):
-                        if source and source not in prior["sources"]: prior["sources"].append(source)
-                    if prior.get("source") and prior["source"] not in prior["sources"]: prior["sources"].append(prior["source"])
-                    prior.setdefault("batting",{}); prior.setdefault("bowling",{})
-                    merge_stat(prior["batting"],item.get("batting"))
-                    merge_stat(prior["bowling"],item.get("bowling"))
-                for item in rows:
-                    key=history_key(item)
-                    prior=existing.setdefault(key,{})
-                    for field in ("date","opponent","venue","format","competition","source","match_id"):
-                        if item.get(field) and not prior.get(field): prior[field]=item[field]
-                    prior.setdefault("sources",[])
-                    for source in [item.get("source")]+list(item.get("sources") or []):
-                        if source and source not in prior["sources"]: prior["sources"].append(source)
-                    if prior.get("source") and prior["source"] not in prior["sources"]: prior["sources"].append(prior["source"])
-                    prior.setdefault("batting",{}); prior.setdefault("bowling",{})
-                    merge_stat(prior["batting"],item.get("batting"))
-                    merge_stat(prior["bowling"],item.get("bowling"))
-                ordered,_=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
-                verified_records=_provenance_complete_scorecard_records(ordered)
-                verified_count=len(verified_records)
-                # Statsguru innings logs do not carry complete independently verified scorecard provenance.
-                # Keep them in a diagnostic field; only provenance-complete records feed the report ledger.
-                player["espncricinfo_statsguru_innings_diagnostics"]=ordered
-                player["recent_matches"]=verified_records
-                player["history_required_records"]=10
-                player["history_verified_records"]=verified_count
-                player["history_status"]=("complete_last_10" if verified_count==10 else
-                                          "partial_verified_history" if verified_count else
-                                          "no_verified_records_in_checked_sources")
-                player["history_checked_at"]=datetime.now(timezone.utc).isoformat()
-                checked_sources=list(player.get("history_sources_checked") or [])
-                label="ESPNcricinfo Statsguru direct T20 innings logs"
-                if label not in checked_sources:
-                    checked_sources.append(label)
-                player["history_sources_checked"]=checked_sources
-                player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + existing verified sources"
-                player["history_coverage_note"]=f"{verified_count}/10 sourced T20 records after ESPNcricinfo supplementation."
-                successes+=1
-                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)} rows; retained {verified_count}/10 verified T20 records.")
+                # Statsguru innings logs are diagnostic research only. They are
+                # not independently fetched full scorecards and must never be
+                # merged into recent_matches or used to change readiness fields.
+                diagnostics = list(player.get("espncricinfo_statsguru_innings_diagnostics") or [])
+                seen = {
+                    (str(item.get("date") or ""), " ".join(str(item.get("opponent") or "").casefold().split()))
+                    for item in diagnostics if isinstance(item, dict)
+                }
+                for row in rows:
+                    diagnostic = dict(row)
+                    diagnostic["diagnostic_source"] = "ESPNcricinfo Statsguru innings log"
+                    diagnostic["diagnostic_reason"] = (
+                        "Innings-log summary; no independently fetched full-scorecard "
+                        "artifact or byte-verified provenance is available."
+                    )
+                    key = (
+                        str(diagnostic.get("date") or ""),
+                        " ".join(str(diagnostic.get("opponent") or "").casefold().split()),
+                    )
+                    if key not in seen:
+                        diagnostics.append(diagnostic)
+                        seen.add(key)
+                player["espncricinfo_statsguru_innings_diagnostics"] = diagnostics
+                successes += 1
+                print(f"Direct Statsguru diagnostics: {name} ({pid}) supplied {len(rows)} innings-log rows; verified history unchanged.")
             except Exception as exc:
                 player_name=str(player.get("name") or "")
                 raw_reason=str(exc)
