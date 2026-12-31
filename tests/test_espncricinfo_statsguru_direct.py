@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.fetch_espncricinfo_statsguru_direct import (
-    finalize_history_rows, merge_source_failures, load_player, resolve_player_id,
+    finalize_history_rows, load_player, resolve_player_id,
     statsguru_identity_name_matches, fetch,
 )
 from scripts.espn_failure_diagnostics import (
@@ -142,7 +142,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
 
 
     def test_live_espn_profile_heading_suffix_matches_exact_name(self):
-        # Captured current ESPN profile markup uses the H1 suffix "HOME".
+        # Synthetic exact-identity examples; not a captured live page.
         self.assertTrue(statsguru_identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
         self.assertTrue(statsguru_identity_name_matches(
             "Austin Anlezark Profile - Cricket Player Australia | Stats, Records, Video",
@@ -169,6 +169,48 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         with patch("urllib.request.urlopen", side_effect=[original, proxy]):
             with self.assertRaisesRegex(RuntimeError, "ESPNcricinfo HTTP 403 Forbidden.*Jina Reader fallback failed"):
                 fetch("https://stats.espncricinfo.com/ci/engine/player/1357425.html?class=6")
+
+    def test_direct_entrypoints_import_from_outside_repository_root(self):
+        import subprocess
+        import sys
+        import tempfile
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        scripts = root / "scripts"
+        with tempfile.TemporaryDirectory() as cwd:
+            for filename in ("fetch_espn_player_histories.py", "fetch_espncricinfo_statsguru_direct.py"):
+                script = scripts / filename
+                probe = (
+                    "import runpy,sys; "
+                    f"sys.path.insert(0,{str(scripts)!r}); "
+                    f"runpy.run_path({str(script)!r},run_name='entrypoint_import_probe')"
+                )
+                result = subprocess.run([sys.executable, "-c", probe], cwd=cwd,
+                    capture_output=True, text=True, timeout=20)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn("ModuleNotFoundError", result.stderr)
+
+    def test_verified_count_preserves_mixed_source_scorecard_records(self):
+        from scripts.history_provenance import is_complete_history_provenance
+
+        mixed = [
+            {
+                "date": "2026-12-20", "match_date": "2026-12-20", "opponent": "A",
+                "match_id": "scorecard-1", "source": "https://cricsheet.org/matches/a",
+                "source_url": "https://cricsheet.org/matches/a", "source_name": "Cricsheet T20 archive",
+                "fetched_at": "2026-12-20T12:00:00Z", "batting": {"runs": 20},
+                "bowling": {"status": "did_not_bowl"},
+            },
+            {
+                "date": "2026-12-19", "opponent": "B", "match_id": "espn:innings-b",
+                "source": "https://stats.espncricinfo.com/ci/engine/player/123.html?class=6",
+                "batting": {"runs": 12}, "bowling": {"status": "did_not_bowl"},
+            },
+        ]
+        verified = sum(1 for record in mixed if is_complete_history_provenance(record)
+            and record.get("opponent") and record.get("batting") and record.get("bowling"))
+        self.assertEqual(verified, 1)
 
 if __name__ == "__main__":
     unittest.main()
