@@ -8,7 +8,13 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
-PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
+PLAYER_IDS={
+    "Wahidullah Zadran":"1411737",
+    "Tom Moores":"788101",
+    # Independently reviewed ESPNcricinfo profile IDs for published BBL squads.
+    "Austin Anlezark":"1357425",
+    "Liam Blackford":"1295849",
+}
 PLAYER_META_URL="https://raw.githubusercontent.com/robjhyndman/cricketdata/master/data/player_meta.rda"
 PLAYER_META_ROWS=None
 PLAYER_META_LOCK=threading.Lock()
@@ -199,6 +205,10 @@ def resolve_player_id(name):
     if meta_id:
         print("Resolved ESPNcricinfo ID from public metadata registry: "+str(name)+" -> "+meta_id)
         return meta_id
+    registered_id=PLAYER_IDS.get(str(name or "").strip())
+    if registered_id:
+        print("Resolved ESPNcricinfo ID from verified local profile registry: "+str(name)+" -> "+str(registered_id))
+        return str(registered_id)
     print("No exact ESPN metadata name match; attempting public Statsguru search for "+str(name))
     query=urllib.parse.quote(str(name or "").strip())
     url="https://stats.espncricinfo.com/ci/engine/stats/analysis.html?search="+query+";template=analysis"
@@ -383,7 +393,15 @@ def main():
                 player_name=str(player.get("name") or "")
                 failures[player_name]=str(exc)
                 print(f"Direct Statsguru unavailable for {player_name}: {exc}",file=sys.stderr)
-    data["espncricinfo_direct_failures"]=failures
+    # Keep collector-specific diagnostics so a later Statsguru run cannot erase
+    # failures recorded by the ESPN profile-history supplement (or vice versa).
+    prior_statsguru_failures=dict(data.get("espncricinfo_statsguru_failures") or {})
+    aggregate_failures=dict(data.get("espncricinfo_direct_failures") or {})
+    for player_name in prior_statsguru_failures:
+        aggregate_failures.pop(player_name,None)
+    aggregate_failures.update(failures)
+    data["espncricinfo_statsguru_failures"]=failures
+    data["espncricinfo_direct_failures"]=aggregate_failures
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["espncricinfo_direct_version"]=14
