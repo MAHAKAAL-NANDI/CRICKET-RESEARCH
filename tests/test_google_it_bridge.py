@@ -67,7 +67,7 @@ class GoogleITBridgeTests(unittest.TestCase):
         for target in (
             {"venue": "The Gabba", "venue_id": "123"},
             {"venue": "The Gabba", "venue_slug": "the-gabba"},
-            {"venue": "The Gabba", "venue_id": "The-Gabba"},
+            {"venue": "The Gabba", "venue_id": "The-Gabba", "venue_slug": "Bad Slug"},
         ):
             self.assertEqual(bridge._venue_identity({"target_match": target})[1],
                              "invalid_venue_identity")
