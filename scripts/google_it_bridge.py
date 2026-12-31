@@ -524,9 +524,10 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
                     str(target.get("team_2") or "").strip()]
     audit_ok = (
         same.get("coverage_complete") is True
-        and coverage_url.startswith("https://")
-        and str(venue_identity.get("venue_slug") or "").casefold()
-            in urlsplit(coverage_url).path.casefold()
+        and urlsplit(coverage_url).scheme == "https"
+        and bool(urlsplit(coverage_url).netloc)
+        # The audit URL may be a generic archive download (for example a
+        # Cricsheet competition ZIP); individual parsed rows carry venue proof.
         and len(target_teams) == 2 and all(target_teams)
     )
     additions = {team: [] for team in target_teams}
