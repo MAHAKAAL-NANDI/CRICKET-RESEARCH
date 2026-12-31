@@ -313,6 +313,8 @@ def load_player(player, before_date=None):
     batting_url=stats_url(pid,"batting")
     bowling_url=stats_url(pid,"bowling")
     batting_html=fetch(batting_url)
+    if "this page is under maintenance" in str(batting_html or "").casefold():
+        raise RuntimeError("ESPN Statsguru source returned its maintenance page; player innings rows are unavailable.")
     identity=PlayerIdentityParser()
     identity.feed(str(batting_html or ""))
     if not any(statsguru_identity_name_matches(value,name) for value in identity.identity_text):
