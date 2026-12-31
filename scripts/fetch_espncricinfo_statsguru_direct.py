@@ -113,7 +113,7 @@ def statsguru_identity_name_matches(identity_value, requested_name):
     wanted=registry_name_key(requested_name)
     value=str(identity_value or "").strip()
     # ESPN titles commonly separate the player identity from site/page labels.
-    leading=re.split(r"\\s*[|–—:]\\s*|\\s+-\\s+",value,maxsplit=1)[0]
+    leading=re.split(r"\s*[|–—:]\s*|\s+-\s+",value,maxsplit=1)[0]
     normalized=registry_name_key(leading)
     if normalized==wanted:
         return True
@@ -449,7 +449,7 @@ def main():
             except Exception as exc:
                 player_name=str(player.get("name") or "")
                 raw_reason=str(exc)
-                status_match=re.search(r"HTTP\\s+(401|403|429|503)\\b",raw_reason,re.I)
+                status_match=re.search(r"HTTP\s+(401|403|429|503)\b",raw_reason,re.I)
                 if status_match:
                     status=int(status_match.group(1))
                     label={401:"unauthorized",403:"provider access blocked",429:"rate limited",503:"provider unavailable"}[status]
