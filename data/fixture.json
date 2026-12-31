@@ -1,63 +1,33 @@
 {
   "target_match": {
-    "team_1": "Brisbane Heat",
-    "team_2": "Adelaide Strikers",
-    "date": "2026-12-28",
+    "team_1": "Adelaide Strikers",
+    "team_2": "Melbourne Stars",
+    "date": "2026-12-31",
     "time": "1:45 PM IST",
-    "venue": "The Gabba, Brisbane, Australia",
+    "venue": "Adelaide Oval, Adelaide, Australia",
     "format": "T20",
-    "competition": "KFC Big Bash League 2026/27 — Match 15"
+    "competition": "KFC Big Bash League 2026/27 — Match 18"
   },
   "squad_source": "",
   "squad_sources": {},
   "squads": {
-    "Brisbane Heat": [
-      "Hugh Weibgen",
-      "Jack Wildermuth",
-      "Tim Robinson",
-      "Nathan McSweeney",
-      "Bevon Jacobs",
-      "Marnus Labuschagne",
-      "Max Bryant",
-      "Tom Curran",
-      "Thomas Balkin",
-      "Spencer Johnson",
-      "Xavier Bartlett",
-      "Jimmy Peirson",
-      "Oli Patterson",
-      "Callum Vidler"
-    ],
-    "Adelaide Strikers": [
-      "Matthew Short",
-      "Ben Stokes",
-      "Mackenzie Harvey",
-      "Liam Scott",
-      "Mark Chapman",
-      "Jason Sangha",
-      "Jerrssis Wadia",
-      "Lachlan Bangs",
-      "Nathan McAndrew",
-      "Haris Rauf",
-      "Lloyd Pope",
-      "Harry Nielsen",
-      "Mitchell Perry",
-      "Connor Carroll"
-    ]
+    "Adelaide Strikers": [],
+    "Melbourne Stars": []
   },
   "player_roles": {
-    "Brisbane Heat": {},
-    "Adelaide Strikers": {}
+    "Adelaide Strikers": {},
+    "Melbourne Stars": {}
   },
   "official_playing_xi": {
     "status": "pending",
-    "target_match_key": "Brisbane Heat|Adelaide Strikers|2026-12-28",
+    "target_match_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
     "source": "",
     "source_type": "",
     "announced_at": null,
     "observed_at": null,
     "teams": {
-      "Brisbane Heat": [],
-      "Adelaide Strikers": []
+      "Adelaide Strikers": [],
+      "Melbourne Stars": []
     }
   },
   "squad_status": "unverified_google_search_pending"
