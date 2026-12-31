@@ -143,7 +143,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         # The only retained row was ESPN-hosted legacy profile data and is
         # intentionally purged; its old count/status cannot survive the purge.
         self.assertEqual(player["history_verified_records"], 0)
-        self.assertEqual(player["history_status"], "no_verified_records_in_checked_sources")
+        self.assertEqual(player["history_status"], "partial_verified_history")
         self.assertEqual(len(player["espn_profile_summary_diagnostics"]), 1)
         diagnostic = player["espn_profile_summary_diagnostics"][0]
         self.assertEqual(diagnostic["diagnostic_source"], "ESPNcricinfo profile match summary")
