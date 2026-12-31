@@ -5,7 +5,7 @@ from scripts.fetch_espncricinfo_statsguru_direct import GooglePlayerSearchParser
 
 
 class GooglePlayerDiscoveryTests(unittest.TestCase):
-    def test_verified_registry_profile_is_checked_even_when_google_has_candidates(self):
+    def test_registry_profile_candidate_is_checked_even_when_google_has_candidates(self):
         from scripts.fetch_google_player_histories import resolve_google_profile
 
         discovered = [
