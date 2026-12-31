@@ -1,6 +1,11 @@
 import unittest
 
-from scripts.fetch_espncricinfo_statsguru_direct import finalize_history_rows, merge_source_failures
+from scripts.fetch_espncricinfo_statsguru_direct import (
+    finalize_history_rows, merge_source_failures, load_player, resolve_player_id,
+)
+from scripts.espn_failure_diagnostics import (
+    PROFILE_FAILURES_KEY, STATSGURU_FAILURES_KEY, build_espn_failure_view,
+)
 
 
 class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
