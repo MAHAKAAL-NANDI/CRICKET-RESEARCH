@@ -44,7 +44,20 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "test-debutant-123", "date_of_birth": "2004-01-01",
                 "team": "Example Team", "country": "Example Country",
-                "source_urls": ["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"],
+                "source_evidence": [
+                    {"source_url": "https://www.cricket.com.au/players/example",
+                     "retrieved_at": "2026-12-24T08:00:00Z",
+                     "response_body": "<html>test-debutant-123 2004-01-01 Example Team Example Country</html>",
+                     "content_sha256": __import__("hashlib").sha256(
+                         b"<html>test-debutant-123 2004-01-01 Example Team Example Country</html>"
+                     ).hexdigest()},
+                    {"source_url": "https://cricsheet.org/players/example",
+                     "retrieved_at": "2026-12-24T08:01:00Z",
+                     "response_body": "<html>test-debutant-123 2004-01-01 Example Team Example Country</html>",
+                     "content_sha256": __import__("hashlib").sha256(
+                         b"<html>test-debutant-123 2004-01-01 Example Team Example Country</html>"
+                     ).hexdigest()},
+                ],
             },
             "history_no_appearances_evidence": [
                 {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board player profile",
@@ -75,32 +88,45 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
                 self.assertNotIn("return 0\n    target = data.get(\"target_match\")", source)
 
 
-    def test_identity_corroboration_requires_trusted_independent_source_roots(self):
+    def test_identity_corroboration_requires_source_bound_page_evidence(self):
+        import hashlib
         from validate_research_ready import _has_identity_corroboration
 
+        body = "<html>player-123 2000-01-01 Example Team Example Country</html>"
+        digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
         base = {
             "stable_player_id": "player-123",
             "date_of_birth": "2000-01-01",
             "team": "Example Team",
             "country": "Example Country",
         }
-        cases = [
-            (["https://www.cricket.com.au/player", "https://cricsheet.org/player"], True),
-            (["https://cricclubs.com/NTD/player", "https://advancecricket.com/player"], True),
-            (["https://attacker.example/player", "https://cricsheet.org/player"], False),
-            (["https://cricket.com.au/player", "https://sub.cricket.com.au/player"], False),
-            (["https://cricket.com.au./player", "https://cricsheet.org/player"], True),
-            (["https://cricket.com.au.attacker.example./player", "https://cricsheet.org/player"], False),
-            (["https://user:pass@cricket.com.au/player", "https://cricsheet.org/player"], False),
-            (["https://cricket.com.au:bad/player", "https://cricsheet.org/player"], False),
+        official = {
+            "source_url": "https://www.cricket.com.au/player",
+            "retrieved_at": "2026-12-24T08:00:00Z",
+            "response_body": body,
+            "content_sha256": digest,
+        }
+        independent = {
+            "source_url": "https://cricsheet.org/player",
+            "retrieved_at": "2026-12-24T08:01:00Z",
+            "response_body": body,
+            "content_sha256": digest,
+        }
+        good = {**base, "source_evidence": [official, independent]}
+        self.assertTrue(_has_identity_corroboration({"history_identity_corroboration": good}))
+
+        bad_cases = [
+            {**good, "source_evidence": [{**official, "content_sha256": "a" * 64}, independent]},
+            {**good, "source_evidence": [{**official, "response_body": "<html>unrelated</html>"}, independent]},
+            {**good, "source_evidence": [official, {**independent, "source_url": "https://attacker.example/player"}]},
+            {**good, "source_evidence": [official, {**independent, "source_url": "https://sub.cricket.com.au/player"}]},
+            {**good, "source_evidence": [official, {**independent, "retrieved_at": "not-a-time"}]},
+            {**base, "source_urls": [official["source_url"], independent["source_url"]]},
         ]
-        for urls, expected in cases:
-            with self.subTest(urls=urls):
-                identity = {**base, "source_urls": urls}
-                self.assertEqual(
-                    _has_identity_corroboration({"history_identity_corroboration": identity}),
-                    expected,
-                )
+        for identity in bad_cases:
+            with self.subTest(identity=identity):
+                self.assertFalse(_has_identity_corroboration({"history_identity_corroboration": identity}))
+
 
 if __name__ == "__main__":
     unittest.main()

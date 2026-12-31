@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Fail closed unless official XIs, player histories and venue panels are verified."""
+import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 from pathlib import Path
 try:
@@ -196,44 +198,71 @@ def _normalized_audit_host(host):
 
 
 def _has_identity_corroboration(player):
-    """Require stable identity fields backed by distinct official and independent hosts."""
+    """Require two captured source-page bodies that independently support identity claims.
+
+    Each evidence item carries the exact fetched response body and its SHA-256.
+    This binds the claimed identity fields to retained source material rather than
+    accepting a list of URLs plus caller-asserted DOB/team/country metadata.
+    """
     identity = player.get("history_identity_corroboration")
     if not isinstance(identity, dict):
         return False
-    stable_id = str(identity.get("stable_player_id") or "").strip()
-    required_fields = ("date_of_birth", "team", "country")
-    if not stable_id or any(not str(identity.get(field) or "").strip() for field in required_fields):
-        return False
-    urls = identity.get("source_urls")
-    if not isinstance(urls, list) or len(urls) < 2:
+    claims = {
+        "stable_player_id": str(identity.get("stable_player_id") or "").strip(),
+        "date_of_birth": str(identity.get("date_of_birth") or "").strip(),
+        "team": str(identity.get("team") or "").strip(),
+        "country": str(identity.get("country") or "").strip(),
+    }
+    if any(not value for value in claims.values()):
         return False
 
-    # Do not let arbitrary HTTPS sites, attacker-controlled subdomains, or
-    # multiple subdomains of one publisher masquerade as independent identity
-    # corroboration. These roots are the sources used by the audited collectors.
+    evidence = identity.get("source_evidence")
+    if not isinstance(evidence, list) or len(evidence) < 2:
+        return False
+
     official_hosts = {"cricket.com.au", "icc-cricket.com", "cricclubs.com"}
     independent_hosts = {
         "cricsheet.org", "cricbuzz.com", "cricketarchive.com", "advancecricket.com",
     }
-    hosts = set()
-    for value in urls:
+    verified_hosts = set()
+    for item in evidence:
+        if not isinstance(item, dict):
+            return False
+        source_url = str(item.get("source_url") or "").strip()
+        body = item.get("response_body")
+        digest = str(item.get("content_sha256") or "").strip().casefold()
+        retrieved_at = str(item.get("retrieved_at") or "").strip()
+        if not isinstance(body, str) or not body or len(body) > 2_000_000:
+            return False
         try:
-            parsed = urlparse(str(value or ""))
+            parsed = urlparse(source_url)
             _ = parsed.port
-            host = _normalized_audit_host(parsed.hostname)
-        except ValueError:
+            host = _normalized_audit_host(parsed.hostname).removeprefix("www.")
+            timestamp = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+        except (TypeError, ValueError):
             return False
         if (parsed.scheme != "https" or not host or parsed.username is not None
-                or parsed.password is not None):
+                or parsed.password is not None or timestamp.tzinfo is None
+                or timestamp > datetime.now(timezone.utc)):
             return False
-        host = host.removeprefix("www.")
         if host not in official_hosts | independent_hosts:
             return False
-        hosts.add(host)
+        actual_digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        if not re.fullmatch(r"[0-9a-f]{64}", digest) or digest != actual_digest:
+            return False
+        normalized_body = " ".join(body.casefold().split())
+        # Require every claimed identity attribute to be present in the captured
+        # page response. This is intentionally conservative: ambiguous or
+        # differently formatted identity data remains not-ready for manual review.
+        if any(" ".join(value.casefold().split()) not in normalized_body
+               for value in claims.values()):
+            return False
+        verified_hosts.add(host)
+
     return (
-        len(hosts) >= 2
-        and bool(hosts & official_hosts)
-        and bool(hosts & independent_hosts)
+        len(verified_hosts) >= 2
+        and bool(verified_hosts & official_hosts)
+        and bool(verified_hosts & independent_hosts)
     )
 
 
