@@ -158,6 +158,32 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("ledger is incomplete", reason)
 
+    def test_ledger_purges_legacy_espn_profile_summary_rows(self):
+        summary = {
+            "date": "2026-12-20", "match_date": "2026-12-20",
+            "opponent": "Summary Opponent", "format": "T20", "gender": "male",
+            "match_id": "espn_scorecard:98765",
+            "source": "https://www.espncricinfo.com/series/example/scorecard/98765/full-scorecard",
+            "source_url": "https://www.espncricinfo.com/series/example/scorecard/98765/full-scorecard",
+            "source_name": "ESPNcricinfo scorecard",
+            "fetched_at": "2026-12-20T12:00:00Z",
+            "batting": {"runs": 34}, "bowling": {"status": "did_not_bowl"},
+        }
+        player = {
+            "name": "Player A", "recent_matches": make_records(10) + [summary],
+            "history_status": "complete_last_10", "history_required_records": 10,
+        }
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "teams": [{"name": "A", "players": [player]}],
+        }
+        refresh_player_history_ledger(data, "2026-12-29T00:00:00Z")
+        self.assertEqual(len(player["recent_matches"]), 10)
+        self.assertFalse(any(
+            "espncricinfo.com" in str(row.get("source_url") or row.get("source") or "")
+            for row in player["recent_matches"]
+        ))
+
     def test_partial_records_are_never_promoted_to_complete(self):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
