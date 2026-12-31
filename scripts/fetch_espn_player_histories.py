@@ -18,39 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SOURCE_LABEL = "ESPNcricinfo player match-history and scorecard links"
-PROFILE_IDS = {
-    # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
-    # exact player-name search and profile-page identity.
-    "hugoburdon": ("1292752", "hugo-burdon"),
-    "matthewgilkes": ("1081730", "matthew-gilkes"),
-    "albertesterhuysen": ("1499151", "albert-esterhuysen"),
-    "willmalajczuk": ("1503855", "will-malajczuk"),
-    # Verified ESPNcricinfo profile ID; Google search is not required for this player.
-    "calvinharrison": ("859899", "calvin-harrison"),
-    "joelcurtis": ("1334874", "joel-curtis"),
-    "reileymark": ("1446917", "reiley-mark"),
-    "aidanoconnor": ("1415033", "aidan-o-connor"),
-    "harrydixon": ("1357423", "harry-dixon"),
-    "samelliott": ("1219974", "sam-elliott"),
-    "matthennig": ("1446921", "matt-hennig"),
-    "callumstow": ("1446918", "callum-stow"),
-    "rileykingsell": ("1451790", "riley-kingsell"),
-    "brycejackson": ("1337529", "bryce-jackson"),
-    "fergusoneill": ("1304286", "fergus-o-neill"),
-    "coreyrocchiccioli": ("1205981", "corey-rocchiccioli"),
-    "jakescott": ("1512023", "jake-scott"),
-    "lachlanhearne": ("1170468", "lachlan-hearne"),
-    "callumvidler": ("1357426", "callum-vidler"),
-    "olipatterson": ("1451793", "oli-patterson"),
-    "thomasbalkin": ("1356604", "thomas-balkin"),
-    # Verified ESPNcricinfo profile identities for the current Strikers/Stars squads.
-    "tomstraker": ("1356606", "tom-straker"),
-    "matthewspoors": ("1062334", "matthew-spoors"),
-    "mitchperry": ("1088619", "mitchell-perry"),
-    # Verified BBL|16 Melbourne Stars published-squad player identities.
-    "austinanlezark": ("1357425", "austin-anlezark"),
-    "liamblackford": ("1295849", "liam-blackford"),
-}
+from scripts.espn_profile_registry import PROFILE_IDS, norm
+from scripts.espn_failure_diagnostics import build_espn_failure_view, PROFILE_FAILURES_KEY
+
+
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
     "LIST A": "ODI", "ODI": "ODI", "YODI": "ODI",
@@ -289,11 +260,11 @@ def main():
                     last_error = exc
             if not rows:
                 failures += 1
-                failure_map = data.setdefault("espncricinfo_direct_failures", {})
+                failure_map = data.setdefault(PROFILE_FAILURES_KEY, {})
                 failure_map[name] = str(last_error or "profile page returned no parseable match-history rows")[:300]
                 print(f"ESPNcricinfo history unavailable for {name}: {str(last_error)[:180]}")
                 continue
-            failure_map = data.setdefault("espncricinfo_direct_failures", {})
+            failure_map = data.setdefault(PROFILE_FAILURES_KEY, {})
             failure_map.pop(name, None)
             fresh = []
             for row in rows:
@@ -331,8 +302,9 @@ def main():
             if len(ordered) < 10:
                 failures += 1
     print(f"ESPNcricinfo history supplement updated {changed} players; unresolved players: {failures}.")
-    if changed:
-        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    data["espncricinfo_direct_failures"] = build_espn_failure_view(data)
+    # Persist diagnostic changes even when no player-history rows changed.
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 1 if failures else 0
 
 
