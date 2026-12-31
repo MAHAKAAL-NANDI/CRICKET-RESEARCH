@@ -102,6 +102,7 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
             "match_id": "cricsheet:123", "date": "2026-12-01", "opponent": "Team A vs Team B",
             "format": "T20", "gender": "male", "source": "https://cricsheet.org/downloads/all_json.zip",
             "source_name": "Cricket Australia official scorecard",
+            "fetched_at": "2026-12-25T00:00:00Z",
             "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
         }
         invalid = {
