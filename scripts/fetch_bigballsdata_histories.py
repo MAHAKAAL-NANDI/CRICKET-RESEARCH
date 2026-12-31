@@ -550,12 +550,14 @@ def main():
     ]))
     matches_by_id = {}
     series_failures = []
+    series_scanned = 0
     for candidate_series in series_names:
         # Keep the target league deeper while scanning enough of each other
         # men's T20 competition to recover a player's latest cross-league ten.
         series_limit = max_matches if candidate_series in {series_name, "Big Bash League"} else min(max_matches, 60)
         try:
             rows = fetch_series_matches(api_key, candidate_series, max_rows=series_limit)
+            series_scanned += 1
             print(f"BigBallsData series {candidate_series}: {len(rows)} match rows indexed (limit {series_limit}).", flush=True)
         except ProviderRateLimitError as exc:
             series_failures.append(candidate_series + ": " + str(exc))
@@ -593,6 +595,7 @@ def main():
 
     incoming_by_player = {id(player): [] for player in players_by_name.values()}
     fetched = unavailable = invalid = 0
+    scorecards_attempted = 0
     for index, match in enumerate(eligible):
         if index:
             time.sleep(0.66)  # stay below the documented 100 requests/minute ceiling
@@ -601,6 +604,7 @@ def main():
         path = "/v1/cricket/matches/" + urllib.parse.quote(match_id, safe="") + "/scorecard"
         try:
             scorecard = request_json(path, api_key)
+            scorecards_attempted += 1
         except ProviderRateLimitError as exc:
             series_failures.append("scorecard " + match_id + ": " + str(exc))
             print("BigBallsData breaker opened during scorecard retrieval; preserving records already collected.", flush=True)
@@ -655,14 +659,15 @@ def main():
         data.pop("bigballsdata_player_history_rate_limited", None)
         data.pop("bigballsdata_player_history_retry_after", None)
     data["bigballsdata_player_history_series"] = series_names
-    data["bigballsdata_player_history_matches_checked"] = len(eligible)
+    data["bigballsdata_player_history_matches_checked"] = scorecards_attempted
+    data["bigballsdata_player_history_series_scanned"] = series_scanned
     data["bigballsdata_player_history_series_failures"] = series_failures
     data["bigballsdata_player_history_scorecards_fetched"] = fetched
     data["bigballsdata_player_history_unavailable_scorecards"] = unavailable
     data["bigballsdata_player_history_invalid_scorecards"] = invalid
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("BigBallsData T20 series checked=" + str(len(series_names)) +
-          "; scorecards checked=" + str(len(eligible)) + "; fetched=" + str(fetched) +
+    print("BigBallsData T20 series checked=" + str(series_scanned) +
+          "; scorecards checked=" + str(scorecards_attempted) + "; eligible=" + str(len(eligible)) + "; fetched=" + str(fetched) +
           "; unavailable=" + str(unavailable) + "; invalid=" + str(invalid) +
           "; player histories supplemented=" + str(updated) + ".")
     if series_failures:
