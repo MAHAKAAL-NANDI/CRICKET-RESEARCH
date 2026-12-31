@@ -43,6 +43,35 @@ def _identity_source_evidence(urls, stable_id, dob, team, country, player_name="
 
 
 class PlayerHistoryLedgerTests(unittest.TestCase):
+    def test_cricsheet_records_get_canonical_source_name_before_ledger_validation(self):
+        records = make_records(10)
+        for row in records:
+            row["source"] = "https://cricsheet.org/downloads/all_json.zip"
+            row["source_url"] = row["source"]
+            # A merged row may carry a conflicting source label from another provider.
+            row["source_name"] = "Cricket Australia official scorecard"
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "teams": [{"name": "A", "players": [{
+                "name": "Player A", "recent_matches": records,
+                "history_status": "complete_last_10",
+                "history_required_records": 10,
+                "history_verified_records": 10,
+                "history_checked_at": "2026-12-29T00:00:00Z",
+                "history_sources_checked": ["Cricsheet T20 archive"],
+            }]}],
+        }
+        refresh_player_history_ledger(data, "2026-12-29T00:00:00+00:00")
+        player = data["teams"][0]["players"][0]
+        self.assertEqual(player["history_recovery"]["status"], "COMPLETE")
+        self.assertEqual(player["history_recovery"]["verified_records"], 10)
+        self.assertTrue(all(
+            row["source_name"] == "Cricsheet T20 archive"
+            and row["source_url"] == "https://cricsheet.org/downloads/all_json.zip"
+            for row in player["recent_matches"]
+        ))
+        self.assertTrue(data["player_history_ledger"]["complete"])
+
     def test_partial_player_is_persisted_as_retry_required_on_provider_throttle(self):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
