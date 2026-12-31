@@ -14,8 +14,10 @@ class HistoryProvenanceTests(unittest.TestCase):
         self.assertEqual(row["source_name"], "Cricsheet T20 archive")
         self.assertEqual(row["source_url"], row["source"])
         self.assertEqual(row["match_date"], row["date"])
-        self.assertEqual(row["fetched_at"], "2026-12-25T00:00:00Z")
-        self.assertTrue(is_complete_history_provenance(row))
+        # A player-level verification timestamp is not evidence that this
+        # individual scorecard was retrieved at that time.
+        self.assertNotIn("fetched_at", row)
+        self.assertFalse(is_complete_history_provenance(row))
 
     def test_known_provider_hosts_get_canonical_source_names(self):
         cases = [
