@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SOURCE_LABEL = "ESPNcricinfo player match-history and scorecard links"
 from scripts.espn_profile_registry import PROFILE_IDS, norm
+from scripts.history_provenance import is_complete_history_provenance
 from scripts.espn_failure_diagnostics import build_espn_failure_view, PROFILE_FAILURES_KEY
 
 
@@ -253,17 +254,18 @@ def main():
             profile_path = f"/cricketers/{slug}-{player_id}/matches"
             rows = []
             last_error = None
-            # ESPN's legacy hostname can return 403 from hosted CI runners.
-            # The canonical Cricinfo host serves the same profile/match-history
-            # page and is tried first, with ESPN's hostname as a fallback.
-            for host in ("www.cricinfo.com", "www.espncricinfo.com", "espncricinfo.com"):
-                profile_url = f"https://{host}{profile_path}"
-                try:
-                    rows = rows_from_html(fetch(profile_url))
-                    if rows:
-                        break
+            # Use one canonical provider host. Never rotate hostnames after an
+            # authentication/authorization denial; a 401/403 is a provider block.
+            profile_url = f"https://www.espncricinfo.com{profile_path}"
+            try:
+                rows = rows_from_html(fetch(profile_url))
+                if not rows:
                     last_error = RuntimeError("profile page returned no parseable match-history rows")
-                except Exception as exc:
+            except Exception as exc:
+                code = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+                if code in (401, 403):
+                    last_error = RuntimeError(f"BLOCKED_PROVIDER: ESPNcricinfo HTTP {code}; host fallback is disabled.")
+                else:
                     last_error = exc
             if not rows:
                 failures += 1
@@ -295,7 +297,13 @@ def main():
                     )
                     fresh.append(diagnostic)
             player["espn_profile_summary_diagnostics"] = fresh
-            retained_count = len(existing)
+            retained_count = sum(
+                1 for record in existing
+                if is_complete_history_provenance(record)
+                and str(record.get("opponent") or "").strip()
+                and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+                and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
+            )
             changed += 1
             if retained_count < 10:
                 failures += 1
