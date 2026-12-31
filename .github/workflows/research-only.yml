@@ -42,6 +42,8 @@ on:
       - tests/test_google_it_bridge.py
       - tests/test_delivery_policy.py
       - scripts/fetch_cricsheet_histories.py
+      - scripts/history_provenance.py
+      - tests/test_cricsheet_bbl_coverage.py
       - scripts/fetch_cricket_australia_histories.py
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
