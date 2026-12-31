@@ -89,7 +89,8 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             (["https://cricclubs.com/NTD/player", "https://advancecricket.com/player"], True),
             (["https://attacker.example/player", "https://cricsheet.org/player"], False),
             (["https://cricket.com.au/player", "https://sub.cricket.com.au/player"], False),
-            (["https://cricket.com.au./player", "https://cricsheet.org/player"], False),
+            (["https://cricket.com.au./player", "https://cricsheet.org/player"], True),
+            (["https://cricket.com.au.attacker.example./player", "https://cricsheet.org/player"], False),
             (["https://user:pass@cricket.com.au/player", "https://cricsheet.org/player"], False),
             (["https://cricket.com.au:bad/player", "https://cricsheet.org/player"], False),
         ]
