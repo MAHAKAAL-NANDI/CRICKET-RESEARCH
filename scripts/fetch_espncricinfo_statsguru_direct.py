@@ -425,7 +425,15 @@ def main():
                     and str(record.get("opponent") or "").strip()
                     and isinstance(record.get("batting"),dict) and bool(record.get("batting"))
                     and isinstance(record.get("bowling"),dict) and bool(record.get("bowling")))
-                player["recent_matches"]=ordered
+                # Statsguru innings logs do not carry complete independently verified scorecard provenance.
+                # Keep them in a diagnostic field; only provenance-complete records feed the report ledger.
+                player["espncricinfo_statsguru_innings_diagnostics"]=ordered
+                verified_records=[record for record in ordered
+                    if is_complete_history_provenance(record)
+                    and str(record.get("opponent") or "").strip()
+                    and isinstance(record.get("batting"),dict) and bool(record.get("batting"))
+                    and isinstance(record.get("bowling"),dict) and bool(record.get("bowling"))]
+                player["recent_matches"]=verified_records
                 player["history_required_records"]=10
                 player["history_verified_records"]=verified_count
                 player["history_status"]=("complete_last_10" if verified_count==10 else
@@ -448,7 +456,7 @@ def main():
                 if status_match:
                     status=int(status_match.group(1))
                     label={401:"unauthorized",403:"provider access blocked",429:"rate limited",503:"provider unavailable"}[status]
-                    failures[player_name]=f"ESPN Statsguru {label} (HTTP {status}); fallback outcome: {raw_reason[:240]}"
+                    failures[player_name]=f"ESPN Statsguru {label} (HTTP {status}); {raw_reason[:240]}"
                 else:
                     failures[player_name]=raw_reason[:400]
                 print(f"Direct Statsguru unavailable for {player_name}: {failures[player_name]}",file=sys.stderr)
