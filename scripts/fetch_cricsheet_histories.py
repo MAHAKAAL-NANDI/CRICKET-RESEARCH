@@ -275,6 +275,13 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                         if name:
                             participants.setdefault(norm(name), (name, team_name))
 
+    archive_slug = next((slug for label, slug in ARCHIVES if label == archive_name), "")
+    mirror_used = archive_name == "Cricsheet Big Bash League archive" and bool(CRICSHEET_MIRROR_AUDIT)
+    original_archive_url = BASE_URL + archive_slug
+    retrieved_source_url = (
+        CRICSHEET_MIRROR_ROOT + "bbl_json/" + filename
+        if mirror_used else original_archive_url
+    )
     output = {}
     for wanted_key, wanted_name in wanted.items():
         participant = participants.get(wanted_key)
@@ -366,11 +373,13 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "venue": info.get("venue") or "",
             "format": ("T20I" if TARGET_GENDER == "female" and str(info.get("match_type") or "").upper() == "T20" else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")),
             "gender": TARGET_GENDER,
-            "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
+            "source": retrieved_source_url,
             **({
+                "source_name": "Cricsheet data mirror (Hugging Face; original dataset attributed to Cricsheet)",
+                "original_source_url": original_archive_url,
                 "retrieved_via": CRICSHEET_MIRROR_AUDIT.get("source_url"),
                 "retrieval_snapshot_revision": CRICSHEET_MIRROR_AUDIT.get("revision"),
-            } if archive_name == "Cricsheet Big Bash League archive" and CRICSHEET_MIRROR_AUDIT else {}),
+            } if mirror_used else {}),
             "fetched_at": datetime.now(timezone.utc).isoformat(),
             "match_id": Path(filename).stem,
             "batting": batting_data,
