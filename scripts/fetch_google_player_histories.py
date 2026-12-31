@@ -177,7 +177,7 @@ class DuckDuckGoResultParser(HTMLParser):
             href = urllib.parse.unquote(target)
             parsed = urllib.parse.urlsplit(href)
         if parsed.scheme == "https" and parsed.hostname:
-            self.urls.append(urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, ""))
+            self.urls.append(urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, "")))
 
 
 def duckduckgo_search_links(query, searcher=None):
