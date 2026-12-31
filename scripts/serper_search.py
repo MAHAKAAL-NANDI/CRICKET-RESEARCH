@@ -23,7 +23,7 @@ class SerperSearchError(RuntimeError):
 
 def _normalize_organic(items: Any) -> list[dict[str, str]]:
     if not isinstance(items, list):
-        raise SerperSearchError("Google search provider returned an unexpected result format.")
+        raise SerperSearchError("Google search provider returned an unexpected format.")
     results = []
     for item in items:
         if not isinstance(item, dict):
