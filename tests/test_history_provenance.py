@@ -62,6 +62,20 @@ class HistoryProvenanceTests(unittest.TestCase):
             with self.subTest(timestamp=timestamp):
                 self.assertFalse(is_complete_history_provenance({**base, "fetched_at": timestamp}))
 
+    def test_trailing_dot_and_idna_espn_hosts_are_rejected(self):
+        urls = (
+            "https://www.espncricinfo.com./series/example/scorecard/123",
+            "https://ｅｓｐｎｃｒｉｃｉｎｆｏ.com/series/example/scorecard/123",
+        )
+        for url in urls:
+            with self.subTest(url=url):
+                row = canonicalize_history_record({
+                    "match_id": "espn_scorecard:123", "date": "2026-12-01",
+                    "source": url, "fetched_at": "2026-12-25T00:00:00Z",
+                    "batting": {"runs": 4}, "bowling": {"wickets": 0},
+                })
+                self.assertFalse(is_complete_history_provenance(row))
+
     def test_rejects_insecure_or_credential_bearing_source_urls(self):
         base = {
             "match_id": "match-1", "source_name": "Example scorecard",
