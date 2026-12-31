@@ -186,7 +186,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ca-player-will-malajczuk-23592928",
                 "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
-                "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia"),
+                "source_evidence": _identity_source_evidence([], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia", "Will Malajczuk"),
             },
             "recent_matches": [
                 {
