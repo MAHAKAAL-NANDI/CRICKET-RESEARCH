@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Fetch all-T20 innings logs directly from public ESPNcricinfo Statsguru pages."""
+"""Fetch all-T20 innings logs directly from public ESPNcricinfo Statsguru pages.
+
+The collector deliberately does not route requests through proxies: a provider
+403 can reduce coverage in hosted runners, but proxying would obscure source
+access provenance and risk circumventing provider controls. Treat that trade-off
+as a provider-blocked state and keep report readiness fail-closed.
+"""
 import json, os, re, sys, tempfile, threading, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
