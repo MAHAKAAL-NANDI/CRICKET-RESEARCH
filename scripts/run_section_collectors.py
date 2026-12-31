@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 55 * 60
-GOOGLE_RESERVE_SECONDS = 1500  # 900s player gap fill + 180s scorecards + 420s identity/short-career audit
+GOOGLE_RESERVE_SECONDS = 1680  # 900s player gap fill + 180s scorecards + 600s identity/short-career audit
 
 # Collect match-level report panels first. Long player-history providers must
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
