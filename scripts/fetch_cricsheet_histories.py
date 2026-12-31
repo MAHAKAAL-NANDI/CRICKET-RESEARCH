@@ -330,6 +330,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "format": ("T20I" if TARGET_GENDER == "female" and str(info.get("match_type") or "").upper() == "T20" else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")),
             "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
             "match_id": Path(filename).stem,
             "batting": batting_data,
             "bowling": bowling_data,
