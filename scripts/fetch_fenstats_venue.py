@@ -303,14 +303,14 @@ def select_t20_family_match_panels(html, gender):
     score filter and leaves the venue sample empty.
     """
     starts = list(re.finditer(
-        r"""<div\\b(?=[^>]*class=["'][^"']*\\bvpane\\b)[^>]*>""",
+        r"""<div\b(?=[^>]*class=["'][^"']*\bvpane\b)[^>]*>""",
         str(html or ""), re.I | re.S,
     ))
     selected = []
     for index, match in enumerate(starts):
         tag = match.group(0)
-        pane_gender = re.search(r"""\\bdata-g=["']([^"']+)["']""", tag, re.I)
-        pane_format = re.search(r"""\\bdata-f=["']([^"']+)["']""", tag, re.I)
+        pane_gender = re.search(r"""\bdata-g=["']([^"']+)["']""", tag, re.I)
+        pane_format = re.search(r"""\bdata-f=["']([^"']+)["']""", tag, re.I)
         if not pane_gender or not pane_format or pane_gender.group(1).casefold() != gender:
             continue
         format_name = pane_format.group(1)
@@ -319,7 +319,7 @@ def select_t20_family_match_panels(html, gender):
         end = starts[index + 1].start() if index + 1 < len(starts) else len(html)
         pane_html = html[match.end():end]
         panels = re.findall(
-            r"""<section\\b(?=[^>]*data-sec=["']matches["'])[^>]*>(.*?)</section>""",
+            r"""<section\b(?=[^>]*data-sec=["']matches["'])[^>]*>(.*?)</section>""",
             pane_html, re.I | re.S,
         )
         panel = select_matches_panel(panels)
@@ -331,18 +331,18 @@ def select_t20_family_match_panels(html, gender):
 def exhaustive_match_index(panel):
     """Return an audit only when all rows reconcile with FenStats' declared total."""
     plain = _plain(panel)
-    match = re.search(r"\\bshow\\s+all\\s+(\\d+)\\s+matches\\b", plain, re.I)
+    match = re.search(r"\bshow\s+all\s+(\d+)\s+matches\b", plain, re.I)
     if not match:
-        match = re.search(r"\\ball\\s+(\\d+)\\s*[·•]\\s*(?:T20s|T20I)\\b", plain, re.I)
+        match = re.search(r"\ball\s+(\d+)\s*[·•]\s*(?:T20s|T20I)\b", plain, re.I)
     if not match:
         match = re.search(
-            r"\\bevery\\s+(?:T20s|T20I)\\s+match\\b.*?\\((\\d+)\\s+matches\\)",
+            r"\bevery\s+(?:T20s|T20I)\s+match\b.*?\((\d+)\s+matches\)",
             plain, re.I,
         )
     if not match:
         return None
     declared_total = int(match.group(1))
-    rows = re.findall(r"<tr\\b[^>]*>(.*?)</tr>", panel, re.I | re.S)
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", panel, re.I | re.S)
     observed_total = sum(1 for row in rows if _cell(row, "Date"))
     if declared_total < 1 or observed_total != declared_total:
         return None
@@ -391,7 +391,7 @@ def main():
                 )
             declared_total+=index_audit["declared_total"]
             observed_total+=index_audit["observed_total"]
-            rows=re.findall(r"<tr\\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
+            rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
             canonical_format="T20I" if panel_format=="T20I" else "T20"
             for row in rows:
                 date_text=_plain(_cell(row,"Date"))
@@ -407,7 +407,7 @@ def main():
                 # Do not mix rain/DLS/revised-target fixtures into the regulation
                 # T20-family ground sample, even when a provider displays a winner label.
                 excluded_text=" ".join((match_cell,result))
-                if re.search(r"\\b(DLS|Duckworth|revised target|rain[- ]cut|abandoned|no result)\\b",excluded_text,re.I):
+                if re.search(r"\b(DLS|Duckworth|revised target|rain[- ]cut|abandoned|no result)\b",excluded_text,re.I):
                     continue
                 if not first or not second or second in {"–","-"} or not result or "result not recorded" in result.casefold():
                     continue
