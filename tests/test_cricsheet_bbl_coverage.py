@@ -2,6 +2,8 @@ import unittest
 import urllib.error
 from unittest.mock import MagicMock, patch
 
+from scripts.history_provenance import source_name_for_url
+
 from scripts.fetch_cricsheet_histories import (
     build_same_ground_coverage_index,
     fetch_archive,
@@ -90,6 +92,17 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
         )
         self.assertFalse(index["complete"])
         self.assertEqual(index["venue_match_count"], 0)
+
+
+    def test_huggingface_cricsheet_mirror_has_explicit_mirror_provenance(self):
+        url = (
+            "https://huggingface.co/datasets/jeyasuryaur/cricket-data-by-cricsheet/"
+            "resolve/0fe0db8cfea7d9106367fd850c01484356cf9712/bbl_json/1493281.json"
+        )
+        self.assertEqual(
+            source_name_for_url(url),
+            "Cricsheet data mirror (Hugging Face; original dataset attributed to Cricsheet)",
+        )
 
     def test_stale_bbl_archive_cannot_prove_current_venue_coverage(self):
         source = "https://cricsheet.org/downloads/bbl_male_json.zip"
