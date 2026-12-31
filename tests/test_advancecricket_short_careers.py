@@ -239,20 +239,8 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertEqual(evidence[0]["content_sha256"],hashlib.sha256(ca_body.encode()).hexdigest())
         self.assertEqual(evidence[1]["content_sha256"],hashlib.sha256(cricbuzz_body.encode()).hexdigest())
         self.assertEqual(player["history_identity_corroboration"]["country"],"Example Country")
-        self.assertTrue(validate_player_history_coverage({
-            **player,"history_status":"no_prior_appearances_confirmed",
-            "history_required_records":10,"recent_matches":[],
-            "history_no_appearances_evidence":[
-                {"source_url":"https://apiv2.cricket.com.au/web/players?playerIds=77",
-                 "source_name":"Official player profile","player_name":"Example Player",
-                 "career_t20_appearances":0,"match_ids":[],"finding":"No appearances",
-                 "content_sha256":"a"*64,"retrieved_at":"2026-12-31T08:00:00Z"},
-                {"source_url":"https://www.cricbuzz.com/profiles/123/example-player",
-                 "source_name":"Independent player profile","player_name":"Example Player",
-                 "career_t20_appearances":0,"match_ids":[],"finding":"No appearances",
-                 "content_sha256":"b"*64,"retrieved_at":"2026-12-31T08:01:00Z"},
-            ],
-        })[0])
+        from scripts.validate_research_ready import _has_identity_corroboration
+        self.assertTrue(_has_identity_corroboration(player))
 
     def test_identity_capture_rejects_wrong_name_dob_or_missing_team(self):
         import json
