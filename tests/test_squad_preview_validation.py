@@ -12,14 +12,22 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
-def _identity_source_evidence(urls, stable_id, dob, team, country):
-    import hashlib
-    body = f"<html>{stable_id} {dob} {team} {country}</html>"
-    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+def _identity_source_evidence(urls, stable_id, dob, team, country, player_name="Example Player"):
+    import hashlib, json
+    day=__import__("datetime").date.fromisoformat(dob)
+    official_body=json.dumps({"players":[{"id":stable_id,"displayName":player_name,"dob":dob}]})
+    independent_body=(
+        f"<html><h1>{player_name}</h1><img alt='{country}'>"
+        f"<div>Born {day.strftime('%B %d, %Y')}</div>"
+        f"<div>Teams {team}</div><h3>ICC RANKINGS</h3></html>"
+    )
+    official_url="https://apiv2.cricket.com.au/web/players?playerIds="+stable_id
+    independent_url="https://www.cricbuzz.com/profiles/123/"+__import__("re").sub(r"[^a-z0-9]+","-",player_name.casefold()).strip("-")
     return [
-        {"source_url": url, "retrieved_at": "2026-12-29T10:00:00Z",
-         "response_body": body, "content_sha256": digest}
-        for url in urls
+        {"source_url":official_url,"source_player_id":stable_id,"retrieved_at":"2026-12-29T10:00:00Z",
+         "response_body":official_body,"content_sha256":hashlib.sha256(official_body.encode()).hexdigest()},
+        {"source_url":independent_url,"source_player_id":"123","retrieved_at":"2026-12-29T10:01:00Z",
+         "response_body":independent_body,"content_sha256":hashlib.sha256(independent_body.encode()).hexdigest()},
     ]
 
 
@@ -264,7 +272,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         player["history_identity_corroboration"] = {
             "stable_player_id": "test-player-123", "date_of_birth": "2004-01-01",
             "team": "Example Team", "country": "Example Country",
-            "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"], "test-player-123", "2004-01-01", "Example Team", "Example Country"),
+            "source_evidence": _identity_source_evidence([], "test-player-123", "2004-01-01", "Example Team", "Example Country", player["name"]),
         }
         player["history_no_appearances_evidence"] = [
             {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board",
