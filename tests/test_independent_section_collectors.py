@@ -110,6 +110,10 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         run.return_value = type("Result", (), {"returncode": 0})()
         runner.run_collectors()
         called = [Path(call.args[0][-1]).name for call in run.call_args_list]
+        collector_calls = run.call_args_list[2:]
+        self.assertTrue(all(call.args[0][1] == "-u" for call in collector_calls))
+        self.assertTrue(all(call.kwargs["env"]["PYTHONUNBUFFERED"] == "1"
+                            for call in collector_calls))
         primary_count = len(runner.PRIMARY_COLLECTORS)
         google_count = len(runner.GOOGLE_GAP_FILL)
         audit_count = len(runner.SHORT_CAREER_AUDITS)
