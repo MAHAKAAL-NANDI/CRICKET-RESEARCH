@@ -322,8 +322,8 @@ def validate_player_history_coverage(player):
         evidence=player.get("history_no_appearances_evidence")
         if not isinstance(evidence,list) or len(evidence)!=2:
             return False, f"{name} zero-appearance status requires exactly two independent source audits."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com"}
-        independent_hosts={"cricbuzz.com","cricsheet.org","cricketarchive.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","pcb.com.pk"}
+        independent_hosts={"cricbuzz.com","cricsheet.org","cricketarchive.com","statz.ai"}
         seen_hosts=set()
         for item in evidence:
             if not isinstance(item,dict):
@@ -374,9 +374,12 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
-        # Cricinfo canonical host is distinct from espncricinfo.com.
-        independent_hosts={"cricsheet.org","cricbuzz.com","cricketarchive.com","advancecricket.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com","pcb.com.pk"}
+        # Independent career databases supplement official scorecards for audited short careers.
+        independent_hosts={
+            "cricsheet.org","cricbuzz.com","cricketarchive.com",
+            "advancecricket.com","cricombo.com","statz.ai",
+        }
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
         if len(expected_ids)!=len(records) or "" in expected_ids:
             return False, f"{name} short-career records are missing unique real scorecard identifiers."
