@@ -1,5 +1,5 @@
 {
-  "official_league_sources_checked_at": "2026-12-31T11:46:18.105428+00:00",
+  "official_league_sources_checked_at": "2026-12-31T19:03:22.183178+00:00",
   "google_discovered_scorecard_urls": [],
   "venue_last_10_matches": [
     {
@@ -150,7 +150,7 @@
     "canonical_import_complete": false,
     "candidate_url_count": 0,
     "retrieved_scorecard_count": 0,
-    "checked_at": "2026-12-31T11:57:09.410649+00:00"
+    "checked_at": "2026-12-31T19:10:29.440825+00:00"
   },
   "northern_territory_cricket_history_target_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
   "h2h_last_5": [
@@ -225,7 +225,7 @@
   "google_scorecard_records_missing_identifiers": [],
   "opencricket_profiles_updated": 0,
   "opencricket_profile_status": "partial",
-  "northern_territory_cricket_history_checked_at": "2026-12-31T11:46:51.235559+00:00",
+  "northern_territory_cricket_history_checked_at": "2026-12-31T19:03:46.917554+00:00",
   "player_history_ledger": {
     "target_match_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
     "published_squad_player_count": 22,
@@ -237,13 +237,13 @@
       "IDENTITY_UNVERIFIED": 0
     },
     "complete": false,
-    "checked_at": "2026-12-31T11:57:28.771314+00:00"
+    "checked_at": "2026-12-31T19:11:00.983173+00:00"
   },
   "google_player_history_updated_count": 0,
   "cricket_australia_player_history_target_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
   "advancecricket_short_career_target_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
   "cricsheet_history_target_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
-  "espncricinfo_direct_checked_at": "2026-12-31T11:57:20.465631+00:00",
+  "espncricinfo_direct_checked_at": "2026-12-31T19:10:50.119918+00:00",
   "team_last_5_source": "https://cricsheet.org/downloads/all_json.zip",
   "team_last_5": {
     "Adelaide Strikers": [
@@ -361,7 +361,7 @@
       }
     ]
   },
-  "team_last_5_checked_at": "2026-12-31T11:46:10.905905+00:00",
+  "team_last_5_checked_at": "2026-12-31T19:03:14.431610+00:00",
   "google_scorecard_records": [],
   "official_league_sources_status": "no_structured_fixture_data",
   "teams": [
@@ -687,13 +687,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 21,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 42,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "MW Short",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1038,13 +1038,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "BA Stokes",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1358,12 +1358,12 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -1705,13 +1705,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "L Scott",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2021,13 +2021,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "MS Chapman",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2378,13 +2378,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "J Wadia",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2687,13 +2687,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "JJS Sangha",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -2724,7 +2724,7 @@
             "sources_checked": [],
             "provider_failures": {},
             "attempt_count": 2,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "discover_and_verify_additional_scorecards"
           }
         },
@@ -3041,13 +3041,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "N McAndrew",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3361,13 +3361,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "Haris Rauf",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3688,13 +3688,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "L Pope",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -3706,7 +3706,25 @@
           "role_verified_at": null
         }
       ],
-      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
+      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
+      "squad_snapshot_loaded_at": "2026-12-31T19:11:00.871553+00:00",
+      "squad_refresh_verified": true,
+      "squad_snapshot_verified": false,
+      "live_evidence": {
+        "provider": "Cricket Australia",
+        "source_url": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+        "page_title": "Adelaide Strikers v Melbourne Stars: match preview | cricket.com.au",
+        "match_id": "40736",
+        "fetched_at": "2026-12-31T19:11:00.869807+00:00",
+        "article_date_text": "Thursday 31 January. Bat flip at 6pm ACST (6:30pm AEDT), first ball at 6:45pm ACST (7:15pm AEDT)",
+        "article_date_conflict": true,
+        "team_counts": {
+          "Adelaide Strikers": 14,
+          "Melbourne Stars": 14
+        },
+        "live_refresh_verified": true,
+        "snapshot_verified": false
+      }
     },
     {
       "name": "Melbourne Stars",
@@ -4042,13 +4060,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "GJ Maxwell",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4363,11 +4381,11 @@
               "Cricbuzz scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -4699,13 +4717,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 21,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 42,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "TS Rogers",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5022,13 +5040,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 21,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 42,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "M Wright",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5334,13 +5352,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "HWR Cartwright",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5651,13 +5669,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "BD Macdonald",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -5688,7 +5706,7 @@
             "sources_checked": [],
             "provider_failures": {},
             "attempt_count": 2,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "discover_and_verify_additional_scorecards"
           }
         },
@@ -6014,12 +6032,12 @@
               "Cricbuzz scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "J Overton",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6355,13 +6373,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "J Overton",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -6704,13 +6722,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "LC Hatcher",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7029,13 +7047,13 @@
               "Cricket Australia official scorecard"
             ],
             "provider_failures": {},
-            "attempt_count": 147,
-            "last_checked_at": "2026-12-31T11:57:28.771314+00:00",
+            "attempt_count": 168,
+            "last_checked_at": "2026-12-31T19:11:00.983173+00:00",
             "next_action": "none"
           },
           "cricsheet_canonical_name": "PM Siddle",
           "history_status": "complete_last_10",
-          "history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+          "history_checked_at": "2026-12-31T19:03:46.756339+00:00",
           "history_sources_checked": [
             "Cricsheet T20 archive",
             "Cricket Australia official scorecards",
@@ -7047,13 +7065,31 @@
           "role_verified_at": null
         }
       ],
-      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
+      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
+      "squad_snapshot_loaded_at": "2026-12-31T19:11:00.871553+00:00",
+      "squad_refresh_verified": true,
+      "squad_snapshot_verified": false,
+      "live_evidence": {
+        "provider": "Cricket Australia",
+        "source_url": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+        "page_title": "Adelaide Strikers v Melbourne Stars: match preview | cricket.com.au",
+        "match_id": "40736",
+        "fetched_at": "2026-12-31T19:11:00.869807+00:00",
+        "article_date_text": "Thursday 31 January. Bat flip at 6pm ACST (6:30pm AEDT), first ball at 6:45pm ACST (7:15pm AEDT)",
+        "article_date_conflict": true,
+        "team_counts": {
+          "Adelaide Strikers": 14,
+          "Melbourne Stars": 14
+        },
+        "live_refresh_verified": true,
+        "snapshot_verified": false
+      }
     }
   ],
   "cricsheet_history_full_squad": true,
-  "bigballsdata_player_history_attempted_at": "2026-12-31T11:52:54.182178+00:00",
-  "google_player_history_checked_at": "2026-12-31T11:57:18.231817+00:00",
-  "cricket_australia_player_history_checked_at": "2026-12-31T11:52:38.077144+00:00",
+  "bigballsdata_player_history_attempted_at": "2026-12-31T19:10:25.931175+00:00",
+  "google_player_history_checked_at": "2026-12-31T19:10:48.039175+00:00",
+  "cricket_australia_player_history_checked_at": "2026-12-31T19:10:04.686662+00:00",
   "espncricinfo_direct_version": 14,
   "pcb_top_end_history_version": 1,
   "published_squads": {
@@ -7064,7 +7100,7 @@
     },
     "status": "published_match_squads",
     "fixture_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
-    "snapshot_loaded_at": "2026-12-31T11:57:28.652779+00:00",
+    "snapshot_loaded_at": "2026-12-31T19:11:00.871553+00:00",
     "refresh_verified": true,
     "snapshot_verified": false,
     "live_refresh_error": "",
@@ -7073,7 +7109,7 @@
       "source_url": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Adelaide Strikers v Melbourne Stars: match preview | cricket.com.au",
       "match_id": "40736",
-      "fetched_at": "2026-12-31T11:57:28.650627+00:00",
+      "fetched_at": "2026-12-31T19:11:00.869807+00:00",
       "article_date_text": "Thursday 31 January. Bat flip at 6pm ACST (6:30pm AEDT), first ball at 6:45pm ACST (7:15pm AEDT)",
       "article_date_conflict": true,
       "team_counts": {
@@ -7130,23 +7166,23 @@
       "skipped_reason": "missing_venue_identity"
     },
     "candidate_url_count": 0,
-    "checked_at": "2026-12-31T11:57:09.410852+00:00"
+    "checked_at": "2026-12-31T19:10:29.440969+00:00"
   },
   "opencricket_profile_batch": {
     "version": 2,
     "target_match_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
     "player_names": [],
     "requested_players": 0,
-    "checked_at": "2026-12-31T11:50:17.283591+00:00",
-    "request_count": 21
+    "checked_at": "2026-12-31T19:07:14.994699+00:00",
+    "request_count": 24
   },
   "northern_territory_cricket_history_failures": {},
-  "pcb_top_end_history_checked_at": "2026-12-31T11:52:42.319457+00:00",
+  "pcb_top_end_history_checked_at": "2026-12-31T19:10:08.529903+00:00",
   "bigballsdata_player_history_target_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
   "opencricket_profile_errors": [
     "Lachlan Bangs: HTTP 429"
   ],
-  "bigballsdata_player_history_matches_checked": 297,
+  "bigballsdata_player_history_matches_checked": 0,
   "official_league_records": [],
   "selected_fixture": {
     "fixture_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
@@ -7167,9 +7203,9 @@
     "source": "",
     "match_id": ""
   },
-  "cricsheet_history_checked_at": "2026-12-31T11:46:51.069977+00:00",
+  "cricsheet_history_checked_at": "2026-12-31T19:03:46.756339+00:00",
   "fenstats_venue_version": 5,
-  "opencricket_profiles_checked_at": "2026-12-31T11:50:17.283595+00:00",
+  "opencricket_profiles_checked_at": "2026-12-31T19:07:14.994702+00:00",
   "squad_source": {
     "source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
     "sources": {
@@ -7178,7 +7214,7 @@
     },
     "status": "official_playing_xi",
     "fixture_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
-    "snapshot_loaded_at": "2026-12-31T11:57:28.652779+00:00",
+    "snapshot_loaded_at": "2026-12-31T19:11:00.871553+00:00",
     "refresh_verified": true,
     "snapshot_verified": false,
     "live_refresh_error": "",
@@ -7187,7 +7223,7 @@
       "source_url": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
       "page_title": "Adelaide Strikers v Melbourne Stars: match preview | cricket.com.au",
       "match_id": "40736",
-      "fetched_at": "2026-12-31T11:57:28.650627+00:00",
+      "fetched_at": "2026-12-31T19:11:00.869807+00:00",
       "article_date_text": "Thursday 31 January. Bat flip at 6pm ACST (6:30pm AEDT), first ball at 6:45pm ACST (7:15pm AEDT)",
       "article_date_conflict": true,
       "team_counts": {
@@ -7197,21 +7233,20 @@
       "live_refresh_verified": true,
       "snapshot_verified": false
     },
-    "note": "Verified XI for this exact fixture; squad extras removed.",
-    "checked_at": "2026-12-31T19:01:51.906801+00:00"
+    "note": "Verified official XI applied after full-squad history collection; non-playing squad members removed."
   },
-  "advancecricket_short_career_checked_at": "2026-12-31T11:57:18.377500+00:00",
+  "advancecricket_short_career_checked_at": "2026-12-31T19:10:48.171914+00:00",
   "research_refresh": {
     "target_match_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
-    "refreshed_at": "2026-12-31T11:57:28.931127+00:00"
+    "refreshed_at": "2026-12-31T19:11:01.132681+00:00"
   },
   "advancecricket_short_career_failures": {},
   "espncricinfo_direct_failures": {
-    "Tom Straker": "HTTP Error 403: Forbidden",
     "Mitch Perry": "HTTP Error 403: Forbidden",
+    "Tom Straker": "HTTP Error 403: Forbidden",
+    "Hamish McKenzie": "HTTP Error 403: Forbidden",
     "Lachlan Bangs": "Google did not identify one unambiguous ESPN player profile for Lachlan Bangs.",
     "Austin Anlezark": "Google did not identify one unambiguous ESPN player profile for Austin Anlezark.",
-    "Hamish McKenzie": "HTTP Error 403: Forbidden",
     "Liam Blackford": "Google did not identify one unambiguous ESPN player profile for Liam Blackford."
   },
   "cricsheet_history_version": 16,
@@ -7245,12 +7280,12 @@
       "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
     ]
   },
-  "fenstats_venue_checked_at": "2026-12-31T11:46:14.812199+00:00",
+  "fenstats_venue_checked_at": "2026-12-31T19:03:19.416584+00:00",
   "sections_refresh_source": {
     "player_history": {
       "primary": "Cricsheet match archives",
       "supplement": "Cricket Australia official match-centre scorecards",
-      "checked_at": "2026-12-31T11:52:38.077144+00:00",
+      "checked_at": "2026-12-31T19:10:04.686662+00:00",
       "competition_ids": [
         "2407",
         "2673",
@@ -7309,11 +7344,11 @@
         "match 35656: https://www.pcb.com.pk/match_detail.php?match_id=35656: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35656.html: HTTP Error 403: Forbidden",
         "match 35657: https://www.pcb.com.pk/match_detail.php?match_id=35657: HTTP Error 403: Forbidden | https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35657.html: HTTP Error 403: Forbidden"
       ],
-      "checked_at": "2026-12-31T11:52:42.319457+00:00"
+      "checked_at": "2026-12-31T19:10:08.529903+00:00"
     },
     "pavilion_t20_max": {
       "source": "Pavilion Toombul official club archive",
-      "checked_at": "2026-12-31T11:52:54.018868+00:00",
+      "checked_at": "2026-12-31T19:10:25.807325+00:00",
       "players_matched": 1,
       "player_match_counts": {
         "Mitch Perry": 3
@@ -7357,7 +7392,7 @@
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40736&jsconfig=eccn%3Atrue&format=json",
     "source_type": "official_live_scorecard",
     "announced_at": null,
-    "observed_at": "2026-12-31T19:01:54.963811+00:00",
+    "observed_at": "2026-12-31T19:02:51.316546+00:00",
     "teams": {
       "Adelaide Strikers": [
         "Matt Short",
@@ -7388,7 +7423,7 @@
     },
     "verification_method": "Cricket Australia official scorecard API; exact fixture date and both team identities matched; twelfth men and designated fielders excluded; exactly 11 playing players verified per team."
   },
-  "pavilion_t20_max_checked_at": "2026-12-31T11:52:54.018868+00:00",
+  "pavilion_t20_max_checked_at": "2026-12-31T19:10:25.807325+00:00",
   "same_ground_last_5": {
     "verified": true,
     "by_team": {
@@ -7589,9 +7624,9 @@
     "last_dispatched_at": "2026-12-31T19:01:55.060586+00:00",
     "status": "initial_final_xi_send_requested"
   },
-  "bigballsdata_player_history_checked_at": "2026-12-31T11:57:08.498107+00:00",
   "bigballsdata_player_history_series_failures": [],
   "bigballsdata_player_history_scorecards_fetched": 239,
   "bigballsdata_player_history_unavailable_scorecards": 58,
-  "bigballsdata_player_history_invalid_scorecards": 0
+  "bigballsdata_player_history_invalid_scorecards": 0,
+  "bigballsdata_player_history_checked_at": "2026-12-31T19:10:27.891278+00:00"
 }
