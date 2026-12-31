@@ -225,7 +225,7 @@ def _has_identity_corroboration(player):
     if not isinstance(identity,dict):
         return False
     stable_id=str(identity.get("stable_player_id") or "").strip()
-    player_name=str(identity.get("player_name") or "").strip()
+    player_name=str(identity.get("player_name") or player.get("name") or "").strip()
     dob=str(identity.get("date_of_birth") or "").strip()
     team=str(identity.get("team") or "").strip()
     country=str(identity.get("country") or "").strip()
