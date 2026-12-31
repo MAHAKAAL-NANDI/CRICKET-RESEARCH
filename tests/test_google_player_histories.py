@@ -345,6 +345,17 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         )
         self.assertEqual([x["match_id"] for x in found], ["159243"])
 
+    def test_alternate_cricbuzz_scorecard_url_family_is_parsed(self):
+        from scripts.fetch_google_player_histories import GoogleCricbuzzPerformanceParser
+
+        parser = GoogleCricbuzzPerformanceParser()
+        parser.feed(
+            '<a href="https://m.cricbuzz.com/cricket-match/12345/example-match">'
+            'scorecard</a>'
+        )
+        self.assertEqual(parser.matches[0]["match_id"], "12345")
+        self.assertIsNone(parser.matches[0]["player_id"])
+
     def test_google_search_keeps_generic_scorecard_candidate_with_known_player_id(self):
         html = (
             '<a href="https://www.cricbuzz.com/cricket-match-facts/159245/sample-t20-match">'
