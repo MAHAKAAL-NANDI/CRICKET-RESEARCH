@@ -196,7 +196,7 @@ def _normalized_audit_host(host):
 
 
 def _has_identity_corroboration(player):
-    """Require stable ID plus DOB/team/country corroboration from two HTTPS sources."""
+    """Require stable identity fields backed by distinct official and independent hosts."""
     identity = player.get("history_identity_corroboration")
     if not isinstance(identity, dict):
         return False
@@ -207,14 +207,34 @@ def _has_identity_corroboration(player):
     urls = identity.get("source_urls")
     if not isinstance(urls, list) or len(urls) < 2:
         return False
+
+    # Do not let arbitrary HTTPS sites, attacker-controlled subdomains, or
+    # multiple subdomains of one publisher masquerade as independent identity
+    # corroboration. These roots are the sources used by the audited collectors.
+    official_hosts = {"cricket.com.au", "icc-cricket.com", "cricclubs.com"}
+    independent_hosts = {
+        "cricsheet.org", "cricbuzz.com", "cricketarchive.com", "advancecricket.com",
+    }
     hosts = set()
     for value in urls:
-        parsed = urlparse(str(value or ""))
-        host = _normalized_audit_host(parsed.hostname)
-        if parsed.scheme != "https" or not host:
+        try:
+            parsed = urlparse(str(value or ""))
+            _ = parsed.port
+            host = _normalized_audit_host(parsed.hostname)
+        except ValueError:
             return False
-        hosts.add(host.removeprefix("www."))
-    return len(hosts) >= 2
+        if (parsed.scheme != "https" or not host or parsed.username is not None
+                or parsed.password is not None):
+            return False
+        host = host.removeprefix("www.")
+        if host not in official_hosts | independent_hosts:
+            return False
+        hosts.add(host)
+    return (
+        len(hosts) >= 2
+        and bool(hosts & official_hosts)
+        and bool(hosts & independent_hosts)
+    )
 
 
 def validate_player_history_coverage(player):

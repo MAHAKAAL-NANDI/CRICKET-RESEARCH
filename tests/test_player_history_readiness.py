@@ -74,5 +74,32 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
                 self.assertNotIn("deferred_until_official_xi", source.casefold())
                 self.assertNotIn("return 0\n    target = data.get(\"target_match\")", source)
 
+
+    def test_identity_corroboration_requires_trusted_independent_source_roots(self):
+        from validate_research_ready import _has_identity_corroboration
+
+        base = {
+            "stable_player_id": "player-123",
+            "date_of_birth": "2000-01-01",
+            "team": "Example Team",
+            "country": "Example Country",
+        }
+        cases = [
+            (["https://www.cricket.com.au/player", "https://cricsheet.org/player"], True),
+            (["https://cricclubs.com/NTD/player", "https://advancecricket.com/player"], True),
+            (["https://attacker.example/player", "https://cricsheet.org/player"], False),
+            (["https://cricket.com.au/player", "https://sub.cricket.com.au/player"], False),
+            (["https://cricket.com.au./player", "https://cricsheet.org/player"], False),
+            (["https://user:pass@cricket.com.au/player", "https://cricsheet.org/player"], False),
+            (["https://cricket.com.au:bad/player", "https://cricsheet.org/player"], False),
+        ]
+        for urls, expected in cases:
+            with self.subTest(urls=urls):
+                identity = {**base, "source_urls": urls}
+                self.assertEqual(
+                    _has_identity_corroboration({"history_identity_corroboration": identity}),
+                    expected,
+                )
+
 if __name__ == "__main__":
     unittest.main()
