@@ -56,7 +56,8 @@ def canonicalize_history_record(record, verified_at=None):
     match_date = str(row.get("match_date") or row.get("date") or "").strip()
     if match_date:
         row["match_date"] = match_date
-    # A player-level verification time is not a retrieval time for this record.\n    fetched_at = str(row.get("fetched_at") or row.get("retrieved_at") or "").strip()
+    # A player-level verification time is not a retrieval time for this record.
+    fetched_at = str(row.get("fetched_at") or row.get("retrieved_at") or "").strip()
     if fetched_at:
         row["fetched_at"] = fetched_at
     return row
@@ -103,7 +104,9 @@ def is_complete_history_provenance(record):
         canonical_name = source_name_for_url(source_url)
         if canonical_name and source_name != canonical_name:
             return False
-        # ESPN-hosted rows remain diagnostic-only until raw scorecard bytes\n        # can be independently tied to a persisted content artifact.\n        if is_unverified_espn_profile_summary(record):
+        # ESPN-hosted rows remain diagnostic-only until raw scorecard bytes
+        # can be independently tied to a persisted content artifact.
+        if is_unverified_espn_profile_summary(record):
             return False
         date.fromisoformat(match_date[:10])
         timestamp = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
