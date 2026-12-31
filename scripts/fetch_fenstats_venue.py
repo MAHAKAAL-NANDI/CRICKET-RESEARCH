@@ -188,6 +188,11 @@ def apply_filtered_rows(data, venue, fresh_records, coverage_audit=None):
     data["venue_last_10_matches"]=ordered
     data["venue_last_10_source"]=f"Filtered exact-ground T20-family records ({gender}); deduplicated by date and innings runs"
     same=data.get("same_ground_last_5") or {}
+    # A failed/empty FenStats request is not evidence that an independently
+    # audited Cricsheet or other provider coverage index is invalid. Preserve
+    # that audit and its rows instead of clearing it during provider failure.
+    if not fresh_records and coverage_audit is None:
+        return ordered
     target=data.get("target_match") or {}
     team_names=[target.get("team_1"), target.get("team_2")]
     # Preserve independently collected team-specific history when a provider's
