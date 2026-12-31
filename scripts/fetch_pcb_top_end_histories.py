@@ -175,7 +175,7 @@ def parse_scorecard(html, url, wanted, target_date):
     if not all(team_names) or norm(team_names[0]) == norm(team_names[1]):
         return {}
     found = {}
-    match_id_match = re.search(r"/(?:match/|match_detail\\.php\\?match_id=)(\\d+)", url)
+    match_id_match = re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url)
     if not match_id_match:
         return {}
     retrieved_at = datetime.now(timezone.utc).isoformat()
