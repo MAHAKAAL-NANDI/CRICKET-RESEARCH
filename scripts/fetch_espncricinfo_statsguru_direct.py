@@ -321,6 +321,20 @@ def load_player(player, before_date=None):
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
+def merge_source_failures(*failure_maps):
+    """Merge legacy collector failure maps by player name.
+
+    Current collectors maintain separate ownership maps and derive the aggregate.
+    This helper remains for backward compatibility with older callers/tests.
+    """
+    merged={}
+    for failures in failure_maps:
+        for name,reason in (failures or {}).items():
+            if reason not in (None,""):
+                merged[str(name)]=str(reason)
+    return merged
+
+
 def finalize_history_rows(records, before_date=None):
     """Fill discipline statuses and count only sourced pre-fixture T20 records."""
     eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
