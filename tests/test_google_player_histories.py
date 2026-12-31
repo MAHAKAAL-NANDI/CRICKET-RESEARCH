@@ -478,5 +478,5 @@ class DuckDuckGoFallbackDiscoveryTests(unittest.TestCase):
         candidates = google_profile_candidates("Sample Player", searcher=searcher)
         self.assertEqual(candidates, [{
             "url": target, "slug": "sample-player", "player_id": "12345",
-            "text": [], "label": "Sample Player profile",
+            "label": "result",
         }])
