@@ -73,6 +73,16 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
             self.assertEqual(profile["player_id"], profile_slug.rsplit("-", 1)[-1])
             self.assertTrue(profile.get("registry_fallback"))
 
+    def test_registry_profile_does_not_hide_google_403(self):
+        import urllib.error
+        error = urllib.error.HTTPError("https://www.google.com/search", 403, "blocked", {}, None)
+        with self.assertRaisesRegex(RuntimeError, "search_blocked_403"):
+            resolve_google_profile(
+                "Hugo Burdon",
+                searcher=lambda _url: (_ for _ in ()).throw(error),
+                fetcher=lambda _url: '<title>Hugo Burdon Profile - ESPNcricinfo</title>',
+            )
+
     def test_google_profile_discovery_repeats_distinct_queries_and_deduplicates(self):
         calls = []
         google_html = (
@@ -265,6 +275,17 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         parser.feed(html)
         self.assertEqual({(x["match_id"], x["player_id"]) for x in parser.matches},
                          {("159243", "18415"), ("159244", "18415"), ("159245", None), ("159246", None)})
+
+    def test_cricbuzz_google_403_is_preserved_when_no_fallback_exists(self):
+        from unittest.mock import patch
+        with patch("scripts.fetch_google_player_histories.google_cricbuzz_match_candidates",
+                   side_effect=RuntimeError("search_blocked_403: Google refused discovery")):
+            with self.assertRaisesRegex(RuntimeError, "search_blocked_403"):
+                collect_google_cricbuzz_scorecards(
+                    {"name": "Player Without Registry Candidate"},
+                    "2026-12-31", searcher=lambda _url: None,
+                    fetcher=lambda _url: None,
+                )
 
     def test_verified_calvin_fallback_ids_are_used_when_google_returns_no_candidates(self):
         candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2026-12-30")
