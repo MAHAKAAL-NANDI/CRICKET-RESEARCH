@@ -239,7 +239,6 @@ def belongs_to_series(match, series_name):
         "top end t20 series": ("top end t20 series", "top end t20"),
         "global super league": ("global super league",),
         "mackay t20 championship": ("mackay t20 championship",),
-        "the hundred": ("the hundred",),
         "ipl": ("ipl", "indian premier league"),
         "pakistan super league": ("pakistan super league", "psl"),
         "sa20": ("sa20",),
@@ -518,7 +517,7 @@ def main():
     series_names = list(dict.fromkeys([
         series_name, "Big Bash League", "Vitality Blast", "T20 Max",
         "Top End T20 Series", "Top End T20", "Global Super League",
-        "Mackay T20 Championship", "The Hundred", "IPL",
+        "Mackay T20 Championship", "IPL",
         "Pakistan Super League", "SA20", "Caribbean Premier League",
         "ILT20", "Major League Cricket",
     ]))
