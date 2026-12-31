@@ -28,7 +28,7 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
             "google_player_history_failures": {"Player A": "Google returned no usable candidates"},
-            "espncricinfo_direct_failures": {"Player A": "HTTP Error 403: Forbidden"},
+            "espncricinfo_direct_failures": {"Player A": "HTTP Error 429: Too Many Requests"},
             "teams": [{"name": "A", "players": [{
                 "name": "Player A", "recent_matches": make_records(4),
                 "history_status": "partial_verified_history",
