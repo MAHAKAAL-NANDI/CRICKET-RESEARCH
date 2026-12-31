@@ -131,7 +131,7 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
         response = MagicMock()
         response.__enter__.return_value = response
         response.read.return_value = (
-            b"identifier,name,unique_name\\nabc123,Michael Archer,Michael Archer\\n"
+            b"identifier,name,unique_name\nabc123,Michael Archer,Michael Archer\n"
         )
         with patch(
             "scripts.fetch_cricsheet_histories.urllib.request.urlopen",
