@@ -226,6 +226,7 @@ def record_key(record):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    original_payload = json.dumps(data, sort_keys=True, ensure_ascii=False)
     target = data.get("target_match") or {}
     if not is_t20_fixture_format(target.get("format")):
         print("ESPNcricinfo history supplement skipped: target is not T20-family.")
@@ -302,8 +303,10 @@ def main():
                   f"existing verified history retained at {retained_count}/10. Summary rows do not count.")
     print(f"ESPNcricinfo history supplement updated {changed} players; unresolved players: {failures}.")
     data["espncricinfo_direct_failures"] = build_espn_failure_view(data)
-    # Persist diagnostic changes even when no player-history rows changed.
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Persist only real diagnostic/failure-map changes; avoid rewriting the
+    # research snapshot on a no-op collector run.
+    if json.dumps(data, sort_keys=True, ensure_ascii=False) != original_payload:
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 1 if failures else 0
 
 
