@@ -24,6 +24,12 @@ PROFILE_URLS = {
     "hugoburdon": "https://advancecricket.com/player/hugo-burdon/89721753",
     "aidanoconnor": "https://advancecricket.com/player/aidan-oconnor/79944001",
     "albertesterhuysen": "https://advancecricket.com/player/albert-esterhuysen/64278686",
+    "matthennig": "https://cricombo.com/player/matt-hennig-1001446921",
+    "michaelarcher": "https://advancecricket.com/player/michael-archer/32103753",
+    "oliverpeake": "https://advancecricket.com/player/ollie-peake/78096088",
+    "coreyrocchiccioli": "https://advancecricket.com/player/corey-rocchiccioli/91469137",
+    "brycejackson": "https://advancecricket.com/cricket-player/bryce-jackson/37547368",
+    "jakescott": "https://statz.ai/cricket/players/jake-scott/t20",
 }
 T20_FORMATS = {
     "BBL", "T20L", "BLAST", "T20I", "T20", "IPL", "SA20", "PSL",
@@ -76,7 +82,15 @@ def profile_t20_total(html, player_name):
         label = match.group(1).upper()
         counts[label] = max(counts.get(label, 0), int(match.group(3)))
     if not counts:
-        raise ValueError("AdvanceCricket profile has no parseable T20-family career totals")
+        cricombo = re.search(r"\\bT20\\s+since\\s+20\\d{2}\\s*[|:]?\\s*(\\d+)\\b", visible, re.I)
+        if cricombo:
+            counts["T20"] = int(cricombo.group(1))
+    if not counts:
+        statz = re.search(r"\\b(\\d+)\\s+T20\\s+matches?\\s+on\\s+record\\b", visible, re.I)
+        if statz:
+            counts["T20"] = int(statz.group(1))
+    if not counts:
+        raise ValueError("Profile has no parseable T20-family career totals")
     return sum(counts.values()), counts
 
 
@@ -86,7 +100,7 @@ def official_source_url(record):
         url = str(value or "").strip()
         parsed = urlsplit(url)
         host = (parsed.hostname or "").casefold()
-        if host.endswith(".cricket.com.au") or host == "cricket.com.au":
+        if host.endswith(".cricket.com.au") or host == "cricket.com.au" or host == "pcb.com.pk":
             return url
         if host == "cricclubs.com" and parsed.path.startswith("/NTD/"):
             return url
