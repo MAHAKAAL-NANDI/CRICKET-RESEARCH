@@ -110,9 +110,10 @@ def refresh_player_history_ledger(data, checked_at=None):
                 # profile/Statsguru summaries. Recompute it from retained evidence
                 # and force a fresh audit instead of preserving stale readiness.
                 player["history_verified_records"] = len(verified)
-                if player.get("history_status") in {
-                    "complete_last_10", "complete_career_under_10",
-                    "no_prior_appearances_confirmed",
+                if (
+                    player.get("history_status") == "complete_last_10" and len(verified) < 10
+                ) or player.get("history_status") in {
+                    "complete_career_under_10", "no_prior_appearances_confirmed",
                 }:
                     player["history_status"] = (
                         "partial_verified_history" if verified
