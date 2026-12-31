@@ -7,7 +7,6 @@ on:
       - main
       - fix/google-it-independent-collectors-report-gaps
       - fix/run-490-research-gaps
-      - fix/google-independent-section-search
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -152,6 +151,8 @@ jobs:
         env:
           FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
           OPENCRICKET_MAX_PLAYERS: "5"
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
