@@ -242,6 +242,20 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         from scripts.validate_research_ready import _has_identity_corroboration
         self.assertTrue(_has_identity_corroboration(player))
 
+        # A national-team player's country and current team can be identical.
+        same_country_team_body=(
+            "<html><h1>Example Player</h1><img alt='Example Country'>"
+            "<div>Born January 01, 2000</div><div>Teams Example Country</div>"
+            "<h3>ICC RANKINGS</h3></html>"
+        )
+        same_player=dict(player)
+        same_player["cricbuzz_profile_url"]="https://www.cricbuzz.com/profiles/123/example-player"
+        captured,message=capture_identity_page_evidence(
+            same_player,"Example Country",fetcher=lambda _:same_country_team_body.encode()
+        )
+        self.assertTrue(captured,message)
+        self.assertEqual(same_player["history_identity_corroboration"]["country"],"Example Country")
+
     def test_identity_capture_rejects_wrong_name_dob_or_missing_team(self):
         import json
         from unittest.mock import Mock
