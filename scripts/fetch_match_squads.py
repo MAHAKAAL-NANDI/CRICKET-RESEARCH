@@ -235,9 +235,10 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     except Exception as exc:
         raise SystemExit(f"Squad refresh: live Cricket Australia fetch failed: {exc}") from exc
 
-    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
+    title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S) or re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
-    if norm(expected[0] + " v " + expected[1]) not in norm(title):
+    page_identity = norm(title)
+    if norm(expected[0] + " vs " + expected[1]) not in page_identity:
         raise SystemExit("Squad refresh: Cricket Australia article title does not match both fixture teams.")
     has_embedded_match_id = f"CRICKET_MATCH_{match_id}" in html
     has_match_centre_link = (
