@@ -563,7 +563,7 @@ def fetch_cricsheet_bbl_mirror_archive():
         item for item in listing
         if isinstance(item, dict)
         and item.get("type") == "file"
-        and re.fullmatch(r"bbl_json/[0-9]+\\.json", str(item.get("path") or ""))
+        and re.fullmatch(r"bbl_json/[0-9]+\.json", str(item.get("path") or ""))
         and isinstance(item.get("size"), int)
         and 1024 <= item["size"] <= 250000
     ]
