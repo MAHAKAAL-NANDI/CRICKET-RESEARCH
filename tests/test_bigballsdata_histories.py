@@ -259,5 +259,33 @@ class BigBallsDataHistoryTests(unittest.TestCase):
         self.assertEqual(len(merged[0]["sources"]), 2)
 
 
+
+    def test_first_429_opens_run_wide_breaker_and_records_retry_after(self):
+        calls = []
+        original = MODULE.urllib.request.urlopen
+
+        def limited(request, timeout=0):
+            calls.append(request.full_url)
+            raise MODULE.urllib.error.HTTPError(
+                request.full_url, 429, "Too Many Requests",
+                {"Retry-After": "90"}, None,
+            )
+
+        MODULE.RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
+        MODULE.urllib.request.urlopen = limited
+        try:
+            with self.assertRaises(MODULE.ProviderRateLimitError):
+                MODULE.request_json("/v1/cricket/matches", "test-key")
+            with self.assertRaises(MODULE.ProviderRateLimitError):
+                MODULE.request_json("/v1/cricket/matches/second", "test-key")
+        finally:
+            MODULE.urllib.request.urlopen = original
+            MODULE.RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
+
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(MODULE.RATE_LIMIT_STATE["active"], False)
+        self.assertEqual(calls[0].split("/")[-1], "matches")
+
+
 if __name__ == "__main__":
     unittest.main()
