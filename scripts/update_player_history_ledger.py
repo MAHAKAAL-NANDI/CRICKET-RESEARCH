@@ -101,11 +101,12 @@ def refresh_player_history_ledger(data, checked_at=None):
             retained_records = [
                 row for row in records if not is_unverified_espn_profile_summary(row)
             ]
-            if len(retained_records) != len(records):
+            legacy_rows_purged = len(retained_records) != len(records)
+            if legacy_rows_purged:
                 player["recent_matches"] = retained_records
             records = retained_records
             verified = [row for row in records if _record_is_verified(row)]
-            if len(retained_records) != len(records):
+            if legacy_rows_purged:
                 # A previously complete count may have included legacy ESPN
                 # profile/Statsguru summaries. Recompute it from retained evidence
                 # and force a fresh audit instead of preserving stale readiness.
