@@ -29,6 +29,11 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
     def test_audit_requires_independent_total_to_match_all_official_scorecards(self):
         player = {
             "name": "Will Malajczuk",
+            "history_identity_corroboration": {
+                "stable_player_id": "ca-player-will-malajczuk-23592928",
+                "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
+                "source_urls": ["https://www.cricket.com.au/players/will-malajczuk", "https://cricsheet.org/players/will-malajczuk"],
+            },
             "history_required_records": 10,
             "recent_matches": [
                 {
@@ -63,6 +68,11 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
     def test_audit_accepts_ntd_official_scorecards_for_albert_short_career(self):
         player = {
             "name": "Albert Esterhuysen",
+            "history_identity_corroboration": {
+                "stable_player_id": "ntd-player-albert-esterhuysen-64278686",
+                "date_of_birth": "1998-01-01", "team": "Northern Territory", "country": "South Africa",
+                "source_urls": ["https://cricclubs.com/NTD/players/albert-esterhuysen", "https://advancecricket.com/player/albert-esterhuysen/64278686"],
+            },
             "recent_matches": [
                 {
                     "date": date, "opponent": opponent, "format": "T20",
