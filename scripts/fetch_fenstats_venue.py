@@ -311,7 +311,8 @@ def select_t20_family_match_panels(html, gender):
         tag = match.group(0)
         pane_gender = re.search(r"""\bdata-g=["']([^"']+)["']""", tag, re.I)
         pane_format = re.search(r"""\bdata-f=["']([^"']+)["']""", tag, re.I)
-        if not pane_gender or not pane_format or pane_gender.group(1).casefold() != gender:
+        wanted_pane_gender = "womens" if gender == "female" else "mens"
+        if not pane_gender or not pane_format or pane_gender.group(1).casefold() != wanted_pane_gender:
             continue
         format_name = pane_format.group(1)
         if format_name not in {"T20s", "T20I"}:
