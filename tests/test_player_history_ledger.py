@@ -169,5 +169,35 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertFalse(data["player_history_ledger"]["complete"])
 
 
+    def test_explicit_provider_access_blocked_is_not_classified_as_retryable(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "espncricinfo_statsguru_failures": {
+                "Player A": "ESPN Statsguru provider access blocked (HTTP 403); fallback outcome: denied"
+            },
+            "teams": [{"name": "A", "players": [{"name": "Player A", "recent_matches": [],
+                "history_status": "no_verified_records_in_checked_sources"}]}],
+        }
+        refresh_player_history_ledger(data)
+        player = data["teams"][0]["players"][0]
+        self.assertEqual(player["history_recovery"]["status"], "BLOCKED_PROVIDER")
+        self.assertEqual(player["history_recovery"]["next_action"], "use_an_alternative_source_or_request_provider_access")
+        self.assertFalse(data["player_history_ledger"]["complete"])
+
+    def test_ledger_keeps_profile_and_statsguru_failures_separately(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "espncricinfo_profile_failures": {"Player A": "profile blocked HTTP 403"},
+            "espncricinfo_statsguru_failures": {"Player A": "Statsguru maintenance page"},
+            "espncricinfo_direct_failures": {"Player A": "aggregate should not hide ownership"},
+            "teams": [{"name": "A", "players": [{"name": "Player A", "recent_matches": [],
+                "history_status": "no_verified_records_in_checked_sources"}]}],
+        }
+        refresh_player_history_ledger(data)
+        failures = data["teams"][0]["players"][0]["history_recovery"]["provider_failures"]
+        self.assertEqual(failures["ESPNcricinfo profile collector"], "profile blocked HTTP 403")
+        self.assertEqual(failures["ESPNcricinfo Statsguru"], "Statsguru maintenance page")
+        self.assertNotIn("ESPNcricinfo", failures)
+
 if __name__ == "__main__":
     unittest.main()
