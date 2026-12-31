@@ -240,6 +240,26 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertEqual(player["history_status"],"complete_career_under_10")
         self.assertTrue(validate_player_history_coverage(player)[0])
 
+    def test_history_normalizer_flags_records_missing_row_level_fetched_at(self):
+        player = self.player(1)
+        player["recent_matches"] = [{
+            "date": "2026-12-01", "opponent": "Opponent", "format": "T20",
+            "gender": "male", "match_id": "legacy-1",
+            "source": "https://cricsheet.org/matches/legacy-1",
+            "source_name": "Cricsheet T20 archive",
+            "batting": {"runs": 10}, "bowling": {"wickets": 1},
+        }]
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-26", "format": "T20"},
+            "teams": [{"name": "A", "players": [player]}],
+        }
+        normalize_histories(data, full_published_squads=True)
+        self.assertEqual(player["recent_matches"], [])
+        self.assertEqual(
+            player["history_provenance_rejected_diagnostics"][0]["reason"],
+            "missing_record_level_retrieval_timestamp",
+        )
+
     def test_history_normalizer_downgrades_unsubstantiated_short_career(self):
         key="Team A|Team B|2026-12-26"
         player=self.player(3,"complete_career_under_10")
