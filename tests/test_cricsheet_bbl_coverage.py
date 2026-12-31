@@ -1,8 +1,9 @@
 import unittest
+from datetime import datetime, timezone
 import urllib.error
 from unittest.mock import MagicMock, patch
 
-from scripts.history_provenance import source_name_for_url
+from scripts.history_provenance import is_complete_history_provenance, source_name_for_url
 
 from scripts.fetch_cricsheet_histories import (
     build_same_ground_coverage_index,
@@ -95,6 +96,26 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
         self.assertEqual(index["venue_match_count"], 0)
 
 
+
+
+    def test_stale_archive_rows_fail_shared_provenance_readiness_gate(self):
+        record = {
+            "match_id": "bbl-1",
+            "source": (
+                "https://huggingface.co/datasets/jeyasuryaur/cricket-data-by-cricsheet/"
+                "resolve/0fe0db8cfea7d9106367fd850c01484356cf9712/bbl_json/1493281.json"
+            ),
+            "source_name": (
+                "Cricsheet data mirror (Hugging Face; original dataset attributed to Cricsheet)"
+            ),
+            "date": "2025-12-01",
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
+            "source_snapshot_latest_match_date": "2026-01-25",
+            "target_match_date": "2027-01-01",
+        }
+        self.assertFalse(is_complete_history_provenance(record))
+        record["target_match_date"] = "2026-02-01"
+        self.assertTrue(is_complete_history_provenance(record))
 
     def test_stale_mirror_snapshot_rows_do_not_count_toward_current_history_readiness(self):
         player = {
