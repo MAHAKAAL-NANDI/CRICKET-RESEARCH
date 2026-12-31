@@ -8,8 +8,11 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0,str(ROOT))
 from scripts.espn_profile_registry import PLAYER_IDS, norm as registry_name_key
 from scripts.espn_failure_diagnostics import build_espn_failure_view, STATSGURU_FAILURES_KEY
+from scripts.history_provenance import is_complete_history_provenance
 
 # Legacy direct-name aliases remain for historical records not in the shared registry.
 LEGACY_PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
@@ -339,20 +342,6 @@ def load_player(player, before_date=None):
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
-def merge_source_failures(*failure_maps):
-    """Merge legacy collector failure maps by player name.
-
-    Current collectors maintain separate ownership maps and derive the aggregate.
-    This helper remains for backward compatibility with older callers/tests.
-    """
-    merged={}
-    for failures in failure_maps:
-        for name,reason in (failures or {}).items():
-            if reason not in (None,""):
-                merged[str(name)]=str(reason)
-    return merged
-
-
 def finalize_history_rows(records, before_date=None):
     """Fill discipline statuses and count only sourced pre-fixture T20 records."""
     eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
@@ -390,6 +379,11 @@ def main():
              if unique_history_count(p)<int(p.get("history_required_records",10))]
     if not players:
         print("No mapped player history gaps for direct Statsguru; skipped.")
+        data[STATSGURU_FAILURES_KEY]={}
+        data["espncricinfo_direct_failures"]=build_espn_failure_view(data)
+        data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
+        data["espncricinfo_direct_version"]=14
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         return
     successes=0
     failures={}
@@ -431,7 +425,12 @@ def main():
                     prior.setdefault("batting",{}); prior.setdefault("bowling",{})
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
-                ordered,verified_count=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
+                ordered,_=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
+                verified_count=sum(1 for record in ordered
+                    if is_complete_history_provenance(record)
+                    and str(record.get("opponent") or "").strip()
+                    and isinstance(record.get("batting"),dict) and bool(record.get("batting"))
+                    and isinstance(record.get("bowling"),dict) and bool(record.get("bowling")))
                 player["recent_matches"]=ordered
                 player["history_required_records"]=10
                 player["history_verified_records"]=verified_count
