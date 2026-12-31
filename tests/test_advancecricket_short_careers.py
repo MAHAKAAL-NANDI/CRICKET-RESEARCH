@@ -49,6 +49,16 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertEqual(total, 3)
         self.assertEqual(formats, {"BBL": 3})
 
+    def test_profile_total_accepts_singular_bbl_match_count(self):
+        html = """
+        <h1>Michael Archer</h1>
+        <p>In T20L, Michael Archer has played 9 matches.</p>
+        <p>In BBL, Michael Archer has played 1 match.</p>
+        """
+        total, formats = profile_t20_total(html, "Michael Archer")
+        self.assertEqual(total, 10)
+        self.assertEqual(formats, {"T20L": 9, "BBL": 1})
+
     def test_profile_total_parses_cricombo_career_table(self):
         html = """
         <h1>Matt Hennig</h1>
