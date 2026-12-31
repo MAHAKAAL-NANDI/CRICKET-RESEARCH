@@ -237,8 +237,13 @@ def belongs_to_series(match, series_name):
         "t20 max": ("t20 max",),
         "top end t20": ("top end t20",),
         "top end t20 series": ("top end t20 series", "top end t20"),
+        "top end t20 series 2024": ("top end t20 series 2024", "top end t20 2024"),
+        "top end t20 series 2025": ("top end t20 series 2025", "top end t20 2025"),
+        "top end t20 series 2026": ("top end t20 series 2026", "top end t20 2026"),
         "global super league": ("global super league",),
+        "global super league 2026": ("global super league 2026", "global super league"),
         "mackay t20 championship": ("mackay t20 championship",),
+        "mackay t20 championship 2025": ("mackay t20 championship 2025", "mackay t20 championship"),
         "ipl": ("ipl", "indian premier league"),
         "pakistan super league": ("pakistan super league", "psl"),
         "sa20": ("sa20",),
@@ -516,8 +521,10 @@ def main():
     # (for example, an English T20 Blast player selected for a BBL squad).
     series_names = list(dict.fromkeys([
         series_name, "Big Bash League", "Vitality Blast", "T20 Max",
-        "Top End T20 Series", "Top End T20", "Global Super League",
-        "Mackay T20 Championship", "IPL",
+        "Top End T20 Series", "Top End T20 Series 2024",
+        "Top End T20 Series 2025", "Top End T20 Series 2026",
+        "Top End T20", "Global Super League", "Global Super League 2026",
+        "Mackay T20 Championship", "Mackay T20 Championship 2025", "IPL",
         "Pakistan Super League", "SA20", "Caribbean Premier League",
         "ILT20", "Major League Cricket",
     ]))
