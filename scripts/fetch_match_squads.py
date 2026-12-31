@@ -454,6 +454,8 @@ def load_configured_squad_candidate(fixture, target, expected, live_error):
     return normalized, {
         "provider": "Cricbuzz fixture-configured candidate",
         "source_url": source,
+        "fixture_key": key,
+        "fixture_match_id": match_id,
         "configured_at": datetime.now(timezone.utc).isoformat(),
         "verification_status": "unverified_candidate",
         "configured_candidate": True,
