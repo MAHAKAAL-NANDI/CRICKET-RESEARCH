@@ -42,28 +42,30 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
             "history_checked_at": "2026-12-24T08:00:00+00:00",
             "history_sources_checked": ["Official board player profile", "Independent career statistics"],
             "history_identity_corroboration": {
-                "stable_player_id": "test-debutant-123", "date_of_birth": "2004-01-01",
-                "team": "Example Team", "country": "Example Country",
+                "stable_player_id": "ca-debutant-123", "player_name": "Debutant",
+                "date_of_birth": "2004-01-01", "team": "Example Team", "country": "Example Country",
                 "source_evidence": [
-                    {"source_url": "https://www.cricket.com.au/players/example",
+                    {"source_url": "https://apiv2.cricket.com.au/web/players?playerIds=ca-debutant-123",
+                     "source_player_id": "ca-debutant-123",
                      "retrieved_at": "2026-12-24T08:00:00Z",
-                     "response_body": "<html>test-debutant-123 2004-01-01 Example Team Example Country</html>",
+                     "response_body": '{"players":[{"id":"ca-debutant-123","displayName":"Debutant","dob":"2004-01-01"}]}',
                      "content_sha256": __import__("hashlib").sha256(
-                         b"<html>test-debutant-123 2004-01-01 Example Team Example Country</html>"
+                         b'{"players":[{"id":"ca-debutant-123","displayName":"Debutant","dob":"2004-01-01"}]}'
                      ).hexdigest()},
-                    {"source_url": "https://cricsheet.org/players/example",
+                    {"source_url": "https://www.cricbuzz.com/profiles/456/debutant",
+                     "source_player_id": "456",
                      "retrieved_at": "2026-12-24T08:01:00Z",
-                     "response_body": "<html>test-debutant-123 2004-01-01 Example Team Example Country</html>",
+                     "response_body": "<html>Debutant Born January 01, 2004 Example Team Example Country</html>",
                      "content_sha256": __import__("hashlib").sha256(
-                         b"<html>test-debutant-123 2004-01-01 Example Team Example Country</html>"
+                         b"<html>Debutant Born January 01, 2004 Example Team Example Country</html>"
                      ).hexdigest()},
                 ],
             },
             "history_no_appearances_evidence": [
-                {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board player profile",
+                {"source_url":"https://apiv2.cricket.com.au/web/players?playerIds=ca-debutant-123","source_name":"Official board player profile",
                  "player_name":"Debutant","career_t20_appearances":0,"match_ids":[],
                  "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,"retrieved_at":"2026-12-24T08:00:00Z"},
-                {"source_url":"https://cricsheet.org/players/example","source_name":"Independent career statistics",
+                {"source_url":"https://www.cricbuzz.com/profiles/456/debutant","source_name":"Independent career statistics",
                  "player_name":"Debutant","career_t20_appearances":0,"match_ids":[],
                  "finding":"No senior T20 appearances recorded","content_sha256":"b"*64,"retrieved_at":"2026-12-24T08:01:00Z"},
             ],
