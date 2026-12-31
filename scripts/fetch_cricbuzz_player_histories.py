@@ -8,6 +8,7 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     from scripts.player_name_aliases import canonical_player_name
@@ -239,6 +240,22 @@ def fetch(url):
         if response.status != 200:
             raise RuntimeError("HTTP " + str(response.status) + " for " + url)
         return response.read().decode("utf-8", errors="replace")
+
+
+
+def is_cricbuzz_page_url(value):
+    """Accept only HTTPS pages on Cricbuzz's canonical or mobile host."""
+    try:
+        parsed=urlsplit(str(value or "").strip())
+        _=parsed.port
+        return (
+            parsed.scheme=="https"
+            and parsed.hostname is not None
+            and parsed.hostname.casefold().rstrip(".") in {"www.cricbuzz.com","m.cricbuzz.com","cricbuzz.com"}
+            and parsed.username is None and parsed.password is None
+        )
+    except (TypeError,ValueError):
+        return False
 
 
 def profile_map(profile_source_urls):
@@ -514,12 +531,12 @@ def main():
         squad_url = next(
             (str(url) for url in fixture_sources
              if "/cricket-match-squads/" in str(url)
-             and str(url).startswith("https://www.cricbuzz.com/")),
+             and is_cricbuzz_page_url(url)),
             "",
         )
     profile_sources = [
         url for url in (squad_url, scorecard_url)
-        if url.startswith("https://www.cricbuzz.com/")
+        if is_cricbuzz_page_url(url)
     ]
     if not profile_sources:
         print("Cricbuzz player-history supplement skipped: fixture-bound squad/scorecard URLs are unavailable.")
