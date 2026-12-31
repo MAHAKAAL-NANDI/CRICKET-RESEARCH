@@ -78,6 +78,11 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
             "google_player_history_failures": {"Player A": "No uniquely identity-verified ESPNcricinfo profile"},
             "teams": [{"name": "A", "players": [{
                 "name": "Player A",
+                "history_identity_corroboration": {
+                    "stable_player_id": "test-player-a-123", "date_of_birth": "1998-01-01",
+                    "team": "A", "country": "Example Country",
+                    "source_urls": ["https://www.cricket.com.au/players/a", "https://advancecricket.com/player/player-a/123"],
+                },
                 "recent_matches": records,
                 "history_status": "partial_verified_history",
                 "history_required_records": 10,
