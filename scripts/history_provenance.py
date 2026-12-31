@@ -36,7 +36,7 @@ def source_name_for_url(source_url):
 
 
 def canonicalize_history_record(record, verified_at=None):
-    """Fill canonical aliases from row evidence and its player-level verification time."""
+    """Fill canonical aliases using only timestamps attached to the individual record."""
     if not isinstance(record, dict):
         return None
     row = dict(record)
@@ -56,7 +56,7 @@ def canonicalize_history_record(record, verified_at=None):
     match_date = str(row.get("match_date") or row.get("date") or "").strip()
     if match_date:
         row["match_date"] = match_date
-    fetched_at = str(row.get("fetched_at") or row.get("retrieved_at") or verified_at or "").strip()
+    # A player-level verification time is not a retrieval time for this record.\n    fetched_at = str(row.get("fetched_at") or row.get("retrieved_at") or "").strip()
     if fetched_at:
         row["fetched_at"] = fetched_at
     return row
@@ -103,15 +103,7 @@ def is_complete_history_provenance(record):
         canonical_name = source_name_for_url(source_url)
         if canonical_name and source_name != canonical_name:
             return False
-        host = (parsed_url.hostname or "").casefold()
-        if host.startswith("www."):
-            host = host[4:]
-        if host.startswith("m."):
-            host = host[2:]
-        # ESPN profile match tables are summaries, not fetched scorecards.
-        # Require a content hash from the independently retrieved scorecard
-        # before an ESPN-hosted row can satisfy provenance/readiness.
-        if is_unverified_espn_profile_summary(record):
+        # ESPN-hosted rows remain diagnostic-only until raw scorecard bytes\n        # can be independently tied to a persisted content artifact.\n        if is_unverified_espn_profile_summary(record):
             return False
         date.fromisoformat(match_date[:10])
         timestamp = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
