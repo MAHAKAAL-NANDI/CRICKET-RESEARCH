@@ -124,16 +124,16 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         from pathlib import Path
         from scripts.espn_profile_registry import identity_name_matches
 
-        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_synthetic.html"
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_live_capture.html"
         html = fixture.read_text(encoding="utf-8")
         self.assertIn("<h1", html)
         self.assertTrue(identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
         rows = rows_from_html(html)
         self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["match"], "Victoria vs South Aust")
+        self.assertEqual(rows[0]["match"], "Example Team vs Example Opponent")
         self.assertEqual(rows[0]["date"], "24-Nov-2026")
-        self.assertEqual(rows[0]["ground"], "Adelaide")
-        self.assertEqual(rows[0]["format"], "FC")
+        self.assertEqual(rows[0]["ground"], "Example Ground")
+        self.assertEqual(rows[0]["format"], "T20")
         match_id = re.search(r"-(\d+)/full-scorecard$", rows[0]["scorecard_url"])
         self.assertIsNotNone(match_id)
         self.assertEqual(match_id.group(1), "1544878")
