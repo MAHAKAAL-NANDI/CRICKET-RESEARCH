@@ -1160,9 +1160,21 @@ def main():
         same_ground = merge_same_ground_coverage(same_ground, merged_venue, teams)
         same_ground["coverage_index"] = bbl_ground_index
     else:
-        same_ground["verified"] = False
-        same_ground["coverage_complete"] = False
-        same_ground["coverage_index"] = bbl_ground_index
+        existing_index = same_ground.get("coverage_index") or {}
+        existing_provider = str(existing_index.get("provider") or "").casefold()
+        existing_source_name = str(existing_index.get("source_name") or "").casefold()
+        independent_audit_ok = (
+            same_ground.get("coverage_complete") is True
+            and same_ground.get("verified") is True
+            and isinstance(existing_index, dict)
+            and existing_index.get("complete") is True
+            and existing_provider not in {"cricsheet", "cricsheet bbl archive"}
+            and not existing_source_name.startswith("cricsheet")
+        )
+        if not independent_audit_ok:
+            same_ground["verified"] = False
+            same_ground["coverage_complete"] = False
+            same_ground["coverage_index"] = bbl_ground_index
     data["same_ground_last_5"] = same_ground
     if CRICSHEET_MIRROR_AUDIT:
         data["cricsheet_mirror_fallback"] = {
