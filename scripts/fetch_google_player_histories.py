@@ -713,6 +713,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     # A verified registry entry must not be ignored merely because Google
     # returned unrelated or ambiguous candidates. Check the registered profile
     # directly; its visible title/name must still corroborate the requested player.
+    attempted_profile_ids = set()
     if registry_entry:
         player_id, slug = registry_entry
         registered = {
@@ -722,6 +723,7 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             "label": str(player_name),
             "registry_fallback": True,
         }
+        attempted_profile_ids.add(str(player_id))
         try:
             html = fetcher(registered["url"])
             identity = ProfileIdentityParser()
@@ -729,12 +731,13 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             if profile_identity_matches(identity, player_name):
                 return registered
         except Exception:
-            # Fall through to discovered candidates; a registry ID is not
-            # accepted without a successful page fetch and visible identity.
+            # Do not fetch the same profile again through a Google candidate.
             pass
 
     matches = []
     for candidate in candidates:
+        if str(candidate.get("player_id") or "") in attempted_profile_ids:
+            continue
         try:
             html = fetcher(candidate["url"])
         except Exception:
