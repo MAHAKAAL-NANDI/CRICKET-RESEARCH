@@ -139,6 +139,7 @@ class PlayerSearchParser(HTMLParser):
             self.anchors.append(self.current); self.current=None
 
 def fetch(url):
+    """Fetch ESPN directly; do not proxy or circumvent provider access/rate limits."""
     req=urllib.request.Request(url,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept":"text/html,application/xhtml+xml",
@@ -149,26 +150,19 @@ def fetch(url):
         with urllib.request.urlopen(req,timeout=90) as response:
             return response.read().decode("utf-8","replace")
     except urllib.error.HTTPError as exc:
-        if exc.code not in (401,403,429,503): raise
-        # ESPN blocks some cloud-runner IPs. Retry the same public Statsguru
-        # page through Jina Reader, preserving ESPN as the underlying source.
-        target=url.removeprefix("https://").removeprefix("http://")
-        proxy="https://r.jina.ai/http://"+target
-        proxy_req=urllib.request.Request(proxy,headers={
-            "User-Agent":"Mozilla/5.0",
-            "X-Return-Format":"html",
-            "Accept":"text/html",
-        })
-        try:
-            with urllib.request.urlopen(proxy_req,timeout=90) as response:
-                body=response.read().decode("utf-8","replace")
-        except Exception as proxy_exc:
-            raise RuntimeError(
-                f"ESPNcricinfo HTTP {exc.code} {exc.reason}; Jina Reader fallback failed: "
-                f"{type(proxy_exc).__name__}: {proxy_exc}"
-            ) from proxy_exc
-        print("Jina Statsguru fallback succeeded after ESPN HTTP "+str(exc.code)+".")
-        return body
+        if exc.code == 401:
+            reason="unauthorized"
+        elif exc.code == 403:
+            reason="provider access blocked"
+        elif exc.code == 429:
+            reason="rate limited"
+        elif exc.code == 503:
+            reason="provider unavailable"
+        else:
+            raise
+        raise RuntimeError(
+            f"ESPN Statsguru {reason} (HTTP {exc.code}); direct request stopped without proxy fallback."
+        ) from exc
 
 def stats_guru_name_match(query_name,candidate_name):
     """Match ESPN's abbreviated initials only when the surname and initials align."""
