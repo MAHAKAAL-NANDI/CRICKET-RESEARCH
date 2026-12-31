@@ -415,7 +415,7 @@ def main():
             break
     # Resolve the official player IDs obtained from exact-name scorecard rosters
     # into Cricket Australia's own profile records, retaining the exact API body.
-    if ca_player_ids and identity_target_keys:
+    if ca_player_ids and identity_target_keys and any(key in ca_player_ids for key in identity_target_keys):
         ids=sorted({ca_player_ids[key] for key in identity_target_keys if key in ca_player_ids})
         try:
             profile_payload,profile_url,profile_body=get_with_body("/players",{"playerIds":",".join(ids)})
