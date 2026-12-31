@@ -6,9 +6,9 @@ from pathlib import Path
 
 DATA = Path("data/research.json")
 try:
-    from scripts.history_provenance import is_complete_history_provenance, is_unverified_espn_profile_summary
+    from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance, is_unverified_espn_profile_summary
 except ModuleNotFoundError:
-    from history_provenance import is_complete_history_provenance, is_unverified_espn_profile_summary
+    from history_provenance import canonicalize_history_record, is_complete_history_provenance, is_unverified_espn_profile_summary
 
 
 def fixture_key(data):
@@ -17,12 +17,13 @@ def fixture_key(data):
 
 
 def _record_is_verified(record):
-    if not is_complete_history_provenance(record):
+    normalized = canonicalize_history_record(record)
+    if not is_complete_history_provenance(normalized):
         return False
-    if not str(record.get("opponent") or "").strip():
+    if not str(normalized.get("opponent") or "").strip():
         return False
-    return (isinstance(record.get("batting"), dict) and bool(record.get("batting"))
-            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling")))
+    return (isinstance(normalized.get("batting"), dict) and bool(normalized.get("batting"))
+            and isinstance(normalized.get("bowling"), dict) and bool(normalized.get("bowling")))
 
 
 def _player_failures(data, player):
@@ -97,41 +98,48 @@ def refresh_player_history_ledger(data, checked_at=None):
                 continue
             squad_total += 1
             records = player.get("recent_matches") or []
-            # Scrub legacy ESPN profile summaries from persisted history, even
-            # when the Google fallback is not otherwise needed for this player.
-            retained_records = [
-                row for row in records if not is_unverified_espn_profile_summary(row)
-            ]
-            legacy_rows_purged = len(retained_records) != len(records)
-            if legacy_rows_purged:
+            # Canonicalize provider labels from each record's own source URL,
+            # then retain only full, provenance-complete scorecard records.
+            # This repairs Cricsheet rows whose writer omitted source_name or
+            # inherited a conflicting label from a merged Cricket Australia row.
+            retained_records = []
+            for row in records:
+                if is_unverified_espn_profile_summary(row):
+                    continue
+                normalized = canonicalize_history_record(row)
+                if _record_is_verified(normalized):
+                    retained_records.append(normalized)
+            rows_reconciled = len(retained_records) != len(records) or retained_records != records
+            if rows_reconciled:
                 player["recent_matches"] = retained_records
             records = retained_records
-            verified = [row for row in records if _record_is_verified(row)]
-            if legacy_rows_purged:
-                # A previously complete count may have included legacy ESPN
-                # profile/Statsguru summaries. Recompute it from retained evidence
-                # and force a fresh audit instead of preserving stale readiness.
+            verified = records
+            if rows_reconciled:
+                # Recompute counts from retained scorecard evidence and never
+                # preserve a stale complete status after invalid rows are purged.
                 player["history_verified_records"] = len(verified)
-                # The old audit timestamp must not imply that the reduced
-                # post-purge record set was freshly checked.
-                player.pop("history_checked_at", None)
-                player["history_sources_checked"] = []
-                if (
-                    player.get("history_status") == "complete_last_10" and len(verified) < 10
-                ) or player.get("history_status") in {
+                if len(verified) < 10 and player.get("history_status") == "complete_last_10":
+                    player["history_status"] = (
+                        "partial_verified_history" if verified
+                        else "no_verified_records_in_checked_sources"
+                    )
+                if player.get("history_status") in {
                     "complete_career_under_10", "no_prior_appearances_confirmed",
                 }:
                     player["history_status"] = (
                         "partial_verified_history" if verified
                         else "no_verified_records_in_checked_sources"
                     )
-                    player["history_coverage_note"] = (
-                        f"{len(verified)}/10 independently sourced records remain after "
-                        "legacy ESPN rows were removed; coverage must be re-verified."
-                    )
                     career = player.get("history_career_coverage")
                     if isinstance(career, dict):
                         career["coverage_complete"] = False
+                if len(verified) < 10:
+                    player.pop("history_checked_at", None)
+                    player["history_sources_checked"] = []
+                    player["history_coverage_note"] = (
+                        f"{len(verified)}/10 fully sourced scorecard records remain after "
+                        "provenance reconciliation; missing records must be recovered."
+                    )
             # A fully reconciled short T20 career can arrive from the independent
             # career-audit collector with a provisional partial status. Let the
             # strict coverage validator decide whether the evidence is sufficient;
