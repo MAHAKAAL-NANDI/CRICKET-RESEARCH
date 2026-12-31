@@ -7,7 +7,6 @@ from scripts.fetch_espn_player_histories import (
     rows_from_html,
 )
 
-
 class ESPNPlayerHistoryTests(unittest.TestCase):
     def test_current_bbl_squad_players_have_verified_profile_ids(self):
         expected = {
@@ -89,7 +88,6 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertEqual(record["batting"], {"status": "did_not_bat"})
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
-
 
     def test_captured_live_six_column_player_matches_table_is_parsed(self):
         from pathlib import Path
