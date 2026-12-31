@@ -446,13 +446,7 @@ def main():
             except Exception as exc:
                 player_name=str(player.get("name") or "")
                 raw_reason=str(exc)
-                status_match=re.search(r"HTTP\s+(401|403|429|503)\b",raw_reason,re.I)
-                if status_match:
-                    status=int(status_match.group(1))
-                    label={401:"unauthorized",403:"provider access blocked",429:"rate limited",503:"provider unavailable"}[status]
-                    failures[player_name]=raw_reason[:400]
-                else:
-                    failures[player_name]=raw_reason[:400]
+                failures[player_name]=raw_reason[:400]
                 print(f"Direct Statsguru unavailable for {player_name}: {failures[player_name]}",file=sys.stderr)
     # Full replacement clears this collector's stale failures on success;
     # the aggregate is derived from independently owned collector maps.
