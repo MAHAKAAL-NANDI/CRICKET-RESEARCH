@@ -1,64 +1,69 @@
 {
   "target_match": {
-    "team_1": "Adelaide Strikers",
-    "team_2": "Melbourne Stars",
-    "date": "2026-12-31",
-    "time": "13:45 IST",
-    "venue": "Adelaide Oval, Adelaide",
+    "team_1": "Melbourne Renegades",
+    "team_2": "Sydney Sixers",
+    "date": "2027-01-01",
+    "time": "10:30 IST",
+    "venue": "Melbourne Cricket Ground, Melbourne",
     "format": "T20",
     "competition": "Big Bash League 2026-27",
-    "cricket_australia_match_id": "40736",
-    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA%3A40736/adelaide-strikers-men-melbourne-stars-men-match-18",
-    "cricbuzz_match_id": "167557",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-    "cricbuzz_squad_url": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-    "squad_fallback_sources": [
-      "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
-    ],
+    "cricket_australia_match_id": "40737",
+    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA%3A40737/melbourne-renegades-men-sydney-sixers-men-match-19",
+    "cricbuzz_match_id": "167567",
+    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scorecard/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
+    "cricbuzz_squad_url": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
+    "squad_fallback_sources": [],
     "sources": [
-      "https://www.cricket.com.au/matches/CA%3A40736/adelaide-strikers-men-melbourne-stars-men-match-18",
-      "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-      "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
+      "https://www.cricket.com.au/matches/CA%3A40737/melbourne-renegades-men-sydney-sixers-men-match-19",
+      "https://www.cricbuzz.com/live-cricket-scorecard/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
+      "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27"
     ]
   },
-  "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
+  "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
   "squad_sources": {
-    "Adelaide Strikers": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-    "Melbourne Stars": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
+    "Melbourne Renegades": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27",
+    "Sydney Sixers": "https://m.cricbuzz.com/cricket-match-squads/167567/mlr-vs-sys-19th-match-big-bash-league-2026-27"
   },
   "squads": {
-    "Adelaide Strikers": [
-      "Matthew Short",
-      "Harry Nielsen",
-      "Ben Stokes",
-      "Mackenzie Harvey",
-      "Liam Scott",
-      "Mark Chapman",
-      "Jason Sangha",
-      "Jerrssis Wadia",
-      "Lachlan Bangs",
-      "Nathan McAndrew",
-      "Haris Rauf",
-      "Lloyd Pope",
-      "Mitchell Perry",
-      "Tom Straker"
+    "Melbourne Renegades": [
+      "Michael Bracewell",
+      "Josh Brown",
+      "Brendan Doggett",
+      "Jake Fraser-McGurk",
+      "Ben Manenti",
+      "Will Sutherland",
+      "Mustafizur Rahman",
+      "Matt Hennig",
+      "Michael Archer",
+      "Sam Elliott",
+      "Jason Behrendorff",
+      "Jonny Bairstow",
+      "Harry Dixon",
+      "Caleb Jewell",
+      "Thomas Stewart Rogers",
+      "Oliver Peake",
+      "Callum Stow",
+      "Chris Lynn"
     ],
-    "Melbourne Stars": [
-      "Peter Siddle",
-      "Liam Blackford",
-      "Thomas Fraser Rogers",
-      "Finn Allen",
-      "Macalister Wright",
-      "Hilton Cartwright",
-      "Glenn Maxwell",
-      "Matthew Spoors",
-      "Blake Macdonald",
-      "Jamie Overton",
-      "Craig Overton",
-      "Liam Hatcher",
-      "Austin Anlezark",
-      "Hamish McKenzie"
+    "Sydney Sixers": [
+      "Oliver Davies",
+      "Riley Kingsell",
+      "Jordan Silk",
+      "Lachlan Shaw",
+      "Steven Smith",
+      "Josh Philippe",
+      "Tim Seifert",
+      "Joel Davies",
+      "Jack Edwards",
+      "Hayden Kerr",
+      "Chris Jordan",
+      "Jake Scott",
+      "Sean Abbott",
+      "Ben Dwarshuis",
+      "Fergus O'Neill",
+      "Corey Rocchiccioli",
+      "Jafer Chohan",
+      "Bryce Jackson"
     ]
   }
 }
