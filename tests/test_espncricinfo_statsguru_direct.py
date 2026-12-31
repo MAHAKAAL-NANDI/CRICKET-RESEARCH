@@ -106,23 +106,32 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
 
     def test_verified_local_registry_resolves_anlezark_without_google(self):
         from unittest.mock import patch
-        from scripts.fetch_espncricinfo_statsguru_direct import resolve_player_id
 
         with patch("scripts.fetch_espncricinfo_statsguru_direct.load_player_meta_rows", return_value=[]):
-            self.assertEqual(resolve_player_id("Austin Anlezark"), "1357425")
-            self.assertEqual(resolve_player_id("Liam Blackford"), "1295849")
+            with patch("scripts.fetch_espncricinfo_statsguru_direct.resolve_player_id_google", side_effect=AssertionError("Google fallback must not run")):
+                self.assertEqual(resolve_player_id("Austin Anlezark"), "1357425")
+                self.assertEqual(resolve_player_id("Liam Blackford"), "1295849")
 
-    def test_statsguru_failure_merge_preserves_other_espn_collector_failures(self):
-        existing = {
-            "Mitch Perry": "ESPN profile collector: HTTP 403",
-            "Hamish McKenzie": "Google profile resolution unavailable",
+    def test_statsguru_owned_failure_clear_preserves_profile_owned_failure(self):
+        data = {
+            PROFILE_FAILURES_KEY: {"Hamish McKenzie": "ESPN profile collector HTTP 403", "Mitch Perry": "profile blocked"},
+            STATSGURU_FAILURES_KEY: {"Hamish McKenzie": "old Statsguru failure", "Tom Straker": "batting table missing"},
         }
-        previous_statsguru = {"Hamish McKenzie": "old Statsguru failure"}
-        current_statsguru = {"Tom Straker": "Statsguru batting table missing"}
-        merged = merge_source_failures(existing, previous_statsguru, current_statsguru)
-        self.assertEqual(merged["Mitch Perry"], "ESPN profile collector: HTTP 403")
-        self.assertNotIn("Hamish McKenzie", merged)
-        self.assertEqual(merged["Tom Straker"], "Statsguru batting table missing")
+        data[STATSGURU_FAILURES_KEY] = {"Austin Anlezark": "current Statsguru failure"}
+        merged = build_espn_failure_view(data)
+        self.assertEqual(merged["Hamish McKenzie"], "ESPN profile collector HTTP 403")
+        self.assertEqual(merged["Mitch Perry"], "profile blocked")
+        self.assertNotIn("Tom Straker", merged)
+        self.assertEqual(merged["Austin Anlezark"], "current Statsguru failure")
+
+    def test_statsguru_page_identity_mismatch_fails_closed(self):
+        from unittest.mock import patch
+
+        player = {"name": "Austin Anlezark", "espncricinfo_id": "1357425"}
+        synthetic = "<html><head><title>Different Player | ESPNcricinfo</title></head></html>"
+        with patch("scripts.fetch_espncricinfo_statsguru_direct.fetch", return_value=synthetic):
+            with self.assertRaisesRegex(RuntimeError, "page identity did not verify"):
+                load_player(player, before_date="2026-12-31")
 
 if __name__ == "__main__":
     unittest.main()
