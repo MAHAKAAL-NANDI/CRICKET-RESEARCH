@@ -11,7 +11,7 @@ def identity_name_matches(identity_value, requested_name):
     value = str(identity_value or "").strip()
     if not wanted or not value:
         return False
-    leading = re.split(r"\\s*[|–—:]\\s*|\\s+-\\s+", value, maxsplit=1)[0]
+    leading = re.split(r"\s*[|–—:]\s*|\s+-\s+", value, maxsplit=1)[0]
     normalized = norm(leading)
     return normalized in {wanted, wanted + "profile", wanted + "home", wanted + "statsguru"}
 
