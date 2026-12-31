@@ -331,12 +331,12 @@ def capture_identity_page_evidence(player, team_name, fetcher=None):
         if norm(team_name) not in norm(teams):
             return False, "Cricbuzz profile does not list the player's current squad team"
         country=""
-        for index,value in enumerate(parts):
-            if norm(value)==norm(player.get("name")):
-                country=next((candidate for candidate in parts[index+1:index+5]
-                              if norm(candidate) not in {"personal information","born"}), "")
-                if country:
-                    break
+        personal_index=next((index for index,value in enumerate(parts)
+                             if norm(value)=="personal information"),None)
+        if personal_index is not None:
+            before_personal=parts[max(0,personal_index-6):personal_index]
+            country=next((candidate for candidate in reversed(before_personal)
+                          if norm(candidate) not in {norm(player.get("name")),"born","menu"}), "")
         if not country or norm(country)==norm(player.get("name")):
             return False, "Cricbuzz profile country label could not be verified"
         retrieved=datetime.now(timezone.utc).isoformat()
