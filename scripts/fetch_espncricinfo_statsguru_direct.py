@@ -8,13 +8,11 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
-PLAYER_IDS={
-    "Wahidullah Zadran":"1411737",
-    "Tom Moores":"788101",
-    # Independently reviewed ESPNcricinfo profile IDs for published BBL squads.
-    "Austin Anlezark":"1357425",
-    "Liam Blackford":"1295849",
-}
+from scripts.espn_profile_registry import PLAYER_IDS, norm as registry_name_key
+from scripts.espn_failure_diagnostics import build_espn_failure_view, STATSGURU_FAILURES_KEY
+
+# Legacy direct-name aliases remain for historical records not in the shared registry.
+LEGACY_PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
 PLAYER_META_URL="https://raw.githubusercontent.com/robjhyndman/cricketdata/master/data/player_meta.rda"
 PLAYER_META_ROWS=None
 PLAYER_META_LOCK=threading.Lock()
@@ -205,7 +203,7 @@ def resolve_player_id(name):
     if meta_id:
         print("Resolved ESPNcricinfo ID from public metadata registry: "+str(name)+" -> "+meta_id)
         return meta_id
-    registered_id=PLAYER_IDS.get(str(name or "").strip())
+    registered_id=PLAYER_IDS.get(registry_name_key(name)) or LEGACY_PLAYER_IDS.get(str(name or "").strip())
     if registered_id:
         print("Resolved ESPNcricinfo ID from verified local profile registry: "+str(name)+" -> "+str(registered_id))
         return str(registered_id)
@@ -272,7 +270,7 @@ def get_rows(html,source_url,kind):
 
 def load_player(player, before_date=None):
     name=player.get("name") or ""
-    pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
+    pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(registry_name_key(name)) or LEGACY_PLAYER_IDS.get(name) or "")
     if not pid:
         pid=resolve_player_id(name)
     batting_url=stats_url(pid,"batting")
@@ -320,13 +318,7 @@ def finalize_history_rows(records, before_date=None):
     return ordered,len(verified)
 
 
-def merge_source_failures(existing_failures, previous_statsguru_failures, current_statsguru_failures):
-    """Merge Statsguru diagnostics without clobbering other ESPN collectors."""
-    aggregate=dict(existing_failures or {})
-    for player_name in (previous_statsguru_failures or {}):
-        aggregate.pop(player_name,None)
-    aggregate.update(current_statsguru_failures or {})
-    return aggregate
+
 
 
 def main():
@@ -402,13 +394,10 @@ def main():
                 player_name=str(player.get("name") or "")
                 failures[player_name]=str(exc)
                 print(f"Direct Statsguru unavailable for {player_name}: {exc}",file=sys.stderr)
-    # Keep collector-specific diagnostics so a later Statsguru run cannot erase
-    # failures recorded by the ESPN profile-history supplement (or vice versa).
-    prior_statsguru_failures=dict(data.get("espncricinfo_statsguru_failures") or {})
-    data["espncricinfo_statsguru_failures"]=failures
-    data["espncricinfo_direct_failures"]=merge_source_failures(
-        data.get("espncricinfo_direct_failures"), prior_statsguru_failures, failures
-    )
+    # Full replacement clears this collector's stale failures on success;
+    # the aggregate is derived from independently owned collector maps.
+    data[STATSGURU_FAILURES_KEY]=failures
+    data["espncricinfo_direct_failures"]=build_espn_failure_view(data)
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["espncricinfo_direct_version"]=14
