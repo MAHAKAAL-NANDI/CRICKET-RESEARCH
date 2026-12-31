@@ -457,7 +457,9 @@ def main():
     # T20 scorecard in the discovered Cricket Australia competition index was
     # fetched and parsed successfully. This is evidence, not a timeout fallback.
     scan_complete = (
-        fixtures_checked == len(fixtures_ordered)
+        bool(comp_ids)
+        and bool(fixtures_ordered)
+        and fixtures_checked == len(fixtures_ordered)
         and fixtures_succeeded == len(fixtures_ordered)
         and not failures
     )
