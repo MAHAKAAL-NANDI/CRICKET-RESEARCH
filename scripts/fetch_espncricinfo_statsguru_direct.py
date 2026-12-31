@@ -89,6 +89,25 @@ class StatsTables(HTMLParser):
             table=self.table_stack.pop(); self.row_stack.pop(); self.cell_stack.pop()
             if table: self.tables.append(table)
 
+class PlayerIdentityParser(HTMLParser):
+    """Capture visible title/heading identity before accepting Statsguru rows."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.identity_text=[]
+        self._capture=None
+    def handle_starttag(self,tag,attrs):
+        if tag in ("title","h1"):
+            self._capture=tag
+    def handle_data(self,data):
+        if self._capture:
+            value=" ".join(str(data or "").split())
+            if value:
+                self.identity_text.append(value)
+    def handle_endtag(self,tag):
+        if tag==self._capture:
+            self._capture=None
+
+
 class PlayerSearchParser(HTMLParser):
     def __init__(self):
         super().__init__(); self.current=None; self.anchors=[]
@@ -275,7 +294,14 @@ def load_player(player, before_date=None):
         pid=resolve_player_id(name)
     batting_url=stats_url(pid,"batting")
     bowling_url=stats_url(pid,"bowling")
-    batting=get_rows(fetch(batting_url),batting_url,"batting")
+    batting_html=fetch(batting_url)
+    identity=PlayerIdentityParser()
+    identity.feed(str(batting_html or ""))
+    wanted=registry_name_key(name)
+    visible=[registry_name_key(value) for value in identity.identity_text]
+    if not wanted or not any(wanted in value for value in visible):
+        raise RuntimeError("Statsguru page identity did not verify requested player "+str(name))
+    batting=get_rows(batting_html,batting_url,"batting")
     bowling=get_rows(fetch(bowling_url),bowling_url,"bowling")
     if before_date:
         batting=[row for row in batting if str(row.get("date") or "") < str(before_date)]
