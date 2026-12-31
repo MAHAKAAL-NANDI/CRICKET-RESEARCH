@@ -8,7 +8,6 @@ from scripts.espn_failure_diagnostics import (
     PROFILE_FAILURES_KEY, STATSGURU_FAILURES_KEY, build_espn_failure_view,
 )
 
-
 class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
     def test_batting_only_rows_get_explicit_did_not_bowl_status(self):
         rows = [{
@@ -109,7 +108,6 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertEqual(count, 0)
         self.assertEqual(normalized[0]["date"], "2026-12-12")
 
-
     def test_verified_local_registry_resolves_anlezark_without_google(self):
         from unittest.mock import patch
 
@@ -139,8 +137,6 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "page identity did not verify"):
                 load_player(player, before_date="2026-12-31")
 
-
-
     def test_live_espn_profile_heading_suffix_matches_exact_name(self):
         # Synthetic exact-identity examples; not a captured live page.
         self.assertTrue(statsguru_identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
@@ -150,7 +146,6 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         ))
         self.assertFalse(statsguru_identity_name_matches("Austin Anlezarkson HOME", "Austin Anlezark"))
         self.assertFalse(statsguru_identity_name_matches("Different Player | ESPNcricinfo", "Austin Anlezark"))
-
 
     def test_statsguru_maintenance_page_is_diagnosed(self):
         from unittest.mock import patch
@@ -178,7 +173,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
                 self.assertIn("HTTP " + str(status), str(raised.exception))
                 self.assertEqual(urlopen.call_count, 1, "must not issue proxy fallback request")
 
-    def test_captured_live_espn_profile_heading_fixture_verifies_identity(self):
+    def test_synthetic_espn_profile_heading_fixture_verifies_identity(self):
         from pathlib import Path
         from scripts.fetch_espncricinfo_statsguru_direct import PlayerIdentityParser
 
