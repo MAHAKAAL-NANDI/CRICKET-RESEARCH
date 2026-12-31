@@ -201,7 +201,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         from pathlib import Path
         from scripts.fetch_espncricinfo_statsguru_direct import PlayerIdentityParser
 
-        fixture = Path(__file__).parent / "fixtures" / "espn_profile_austin_anlezark_heading.html"
+        fixture = Path(__file__).parent / "fixtures" / "espn_profile_austin_anlezark_heading_synthetic.html"
         parser = PlayerIdentityParser()
         parser.feed(fixture.read_text(encoding="utf-8"))
         self.assertEqual(parser.identity_text, ["Austin Anlezark HOME"])
@@ -270,7 +270,12 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertEqual(store_statsguru_diagnostics(player, rows), 1)
         self.assertEqual({key: player[key] for key in before}, before)
         self.assertEqual(len(player["espncricinfo_statsguru_innings_diagnostics"]), 1)
-        self.assertIn("diagnostic_reason", player["espncricinfo_statsguru_innings_diagnostics"][0])
+        diagnostic = player["espncricinfo_statsguru_innings_diagnostics"][0]
+        self.assertIn("diagnostic_reason", diagnostic)
+        self.assertEqual(diagnostic["identity_status"], "name_match_only_unverified")
+        self.assertNotIn("match_id", diagnostic)
+        self.assertNotIn("source_url", diagnostic)
+        self.assertNotIn("fetched_at", diagnostic)
 
     def test_verified_count_preserves_mixed_source_scorecard_records(self):
         from scripts.history_provenance import is_complete_history_provenance
