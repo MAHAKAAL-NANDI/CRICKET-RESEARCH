@@ -8,6 +8,7 @@ from scripts.fetch_google_player_histories import (
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
     merge_known_scorecard_candidates, collection_failure_reason,
+    classify_google_search_error, validate_google_search_page,
 )
 
 
@@ -101,7 +102,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
                 fetcher=lambda _url: '<title>Sample Player Profile - ESPNcricinfo</title>',
             )
 
-    def test_google_discovered_history_requires_real_scorecard_id(self):
+    def test_google_profile_summary_rows_are_diagnostic_only(self):
         google_html = (
             '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'
         )
@@ -119,16 +120,60 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
             if url.endswith("/matches"):
                 return matches_html
             return profile_html
-        player = {"name": "Sample Player", "recent_matches": []}
+        player = {
+            "name": "Sample Player", "recent_matches": [],
+            "history_verified_records": 2, "history_status": "partial_verified_history",
+        }
         count = collect_player_history(
             player, "2026-12-28",
             searcher=lambda _url: google_html,
             fetcher=fetcher,
         )
-        self.assertEqual(count, 1)
-        self.assertEqual(player["recent_matches"][0]["match_id"], "espn_scorecard:98765")
-        self.assertTrue(player["recent_matches"][0]["source"].startswith("https://"))
-        self.assertEqual(player["history_verified_records"], 1)
+        self.assertEqual(count, 0)
+        self.assertEqual(player["recent_matches"], [])
+        self.assertEqual(player["history_verified_records"], 2)
+        self.assertEqual(player["history_status"], "partial_verified_history")
+        self.assertEqual(len(player["espn_profile_summary_diagnostics"]), 1)
+        diagnostic = player["espn_profile_summary_diagnostics"][0]
+        self.assertEqual(diagnostic["diagnostic_source"], "ESPNcricinfo profile match summary")
+        self.assertNotIn("match_id", diagnostic)
+        self.assertNotIn("source_url", diagnostic)
+        self.assertEqual(verified_t20_history_count(player["recent_matches"], "2026-12-28", "male"), 0)
+
+    def test_ten_google_profile_summary_rows_never_complete_history(self):
+        google_html = '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'
+        profile_html = '<title>Sample Player Profile - ESPNcricinfo</title>'
+        rows = "".join(
+            f'<tr><td><a href="https://www.espncricinfo.com/series/example/scorecard/{90000+i}/full-scorecard">Team A vs Team B</a></td>'
+            f'<td>34</td><td>1/20</td><td>{i:02d}-Dec-2026</td><td>Ground</td><td>T20</td></tr>'
+            for i in range(1, 11)
+        )
+        matches_html = '<table><tr><th>Match</th><th>Bat</th><th>Bowl</th><th>Date</th><th>Ground</th><th>Format</th></tr>' + rows + '</table>'
+        def fetcher(url):
+            return matches_html if url.endswith("/matches") else profile_html
+        player = {"name": "Sample Player", "recent_matches": [], "history_verified_records": 0}
+        count = collect_player_history(player, "2026-12-28",
+            searcher=lambda _url: google_html, fetcher=fetcher)
+        self.assertEqual(count, 0)
+        self.assertEqual(player["recent_matches"], [])
+        self.assertNotEqual(player.get("history_status"), "complete_last_10")
+        self.assertEqual(player["history_verified_records"], 0)
+        self.assertEqual(len(player["espn_profile_summary_diagnostics"]), 10)
+
+    def test_google_401_403_and_challenges_are_classified_as_blocked(self):
+        import urllib.error
+        for status in (401, 403):
+            with self.subTest(status=status):
+                error = urllib.error.HTTPError("https://www.google.com/search", status, "blocked", {}, None)
+                reason = classify_google_search_error(error, "Google profile discovery")
+                self.assertIn(f"search_blocked_{status}", reason)
+        self.assertIn("search_challenge", classify_google_search_error(RuntimeError("CAPTCHA recaptcha challenge")))
+        self.assertIn("search_challenge_consent", classify_google_search_error(RuntimeError("consent.google.com before you continue")))
+        for status in (401, 403):
+            with self.subTest(page_status=status):
+                page = type("Response", (), {"status_code": status, "text": "blocked"})()
+                with self.assertRaisesRegex(RuntimeError, f"search_blocked_{status}"):
+                    validate_google_search_page(page)
 
 
     def test_google_discovered_womens_history_is_tagged_female(self):
@@ -144,7 +189,8 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         player = {"name": "Sample Player", "recent_matches": []}
         collect_player_history(player, "2026-12-28", target_gender="female",
             searcher=lambda _url: google_html, fetcher=fetcher)
-        self.assertEqual(player["recent_matches"][0]["gender"], "female")
+        self.assertEqual(player["recent_matches"], [])
+        self.assertEqual(player["espn_profile_summary_diagnostics"][0]["gender"], "female")
 
 
 class GoogleCricbuzzScorecardTests(unittest.TestCase):
