@@ -1,6 +1,10 @@
 import unittest
+from unittest.mock import patch
 
-from scripts.fetch_cricsheet_histories import build_same_ground_coverage_index
+from scripts.fetch_cricsheet_histories import (
+    build_same_ground_coverage_index,
+    fetch_archive,
+)
 
 
 class CricsheetBBLCoverageTests(unittest.TestCase):
@@ -38,6 +42,7 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
             source,
             archive_json_files=670,
             archive_matches_read=670,
+            archive_latest_match_date="2026-12-20",
         )
         self.assertTrue(index["complete"])
         self.assertEqual(index["team_appearances_before_fixture"], {
@@ -60,6 +65,7 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
             source,
             archive_json_files=670,
             archive_matches_read=669,
+            archive_latest_match_date="2026-12-20",
         )
         self.assertFalse(index["complete"])
 
@@ -77,9 +83,61 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
             "https://cricsheet.org/downloads/bbl_male_json.zip",
             archive_json_files=670,
             archive_matches_read=670,
+            archive_latest_match_date="2026-12-20",
         )
         self.assertFalse(index["complete"])
         self.assertEqual(index["venue_match_count"], 0)
+
+    def test_stale_bbl_archive_cannot_prove_current_venue_coverage(self):
+        source = "https://cricsheet.org/downloads/bbl_male_json.zip"
+        rows = [{
+            "source": source, "gender": "male", "format": "T20",
+            "date": "2025-01-01", "match_id": "bbl-1",
+            "teams": "Melbourne Renegades vs Sydney Sixers",
+        }]
+        index = build_same_ground_coverage_index(
+            rows,
+            ["Melbourne Renegades", "Sydney Sixers"],
+            "2027-01-01",
+            source,
+            archive_json_files=670,
+            archive_matches_read=670,
+            archive_latest_match_date="2026-01-25",
+        )
+        self.assertFalse(index["complete"])
+        self.assertFalse(index["freshness_ok"])
+
+    def test_bbl_archive_uses_pinned_mirror_when_official_host_returns_html(self):
+        response = type("Response", (), {
+            "status": 200,
+            "headers": {"get": lambda self, key, default=None: "text/html"},
+            "read": lambda self: b"<html>challenge</html>",
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: False,
+        })()
+        with patch("scripts.fetch_cricsheet_histories.urllib.request.urlopen", return_value=response):
+            with patch(
+                "scripts.fetch_cricsheet_histories.fetch_cricsheet_bbl_mirror_archive",
+                return_value=b"validated-mirror-zip",
+            ) as mirror:
+                self.assertEqual(fetch_archive("bbl_male_json.zip"), b"validated-mirror-zip")
+                mirror.assert_called_once()
+
+    def test_non_bbl_archive_does_not_use_bbl_mirror_fallback(self):
+        response = type("Response", (), {
+            "status": 200,
+            "headers": {"get": lambda self, key, default=None: "text/html"},
+            "read": lambda self: b"<html>challenge</html>",
+            "__enter__": lambda self: self,
+            "__exit__": lambda self, *args: False,
+        })()
+        with patch("scripts.fetch_cricsheet_histories.urllib.request.urlopen", return_value=response):
+            with patch(
+                "scripts.fetch_cricsheet_histories.fetch_cricsheet_bbl_mirror_archive"
+            ) as mirror:
+                with self.assertRaises(RuntimeError):
+                    fetch_archive("all_json.zip")
+                mirror.assert_not_called()
 
 
 if __name__ == "__main__":
