@@ -337,7 +337,7 @@ def capture_identity_page_evidence(player, team_name, fetcher=None):
                               if norm(candidate) not in {"personal information","born"}), "")
                 if country:
                     break
-        if not country or norm(country) in {norm(team_name),norm(player.get("name"))}:
+        if not country or norm(country)==norm(player.get("name")):
             return False, "Cricbuzz profile country label could not be verified"
         retrieved=datetime.now(timezone.utc).isoformat()
     except Exception as exc:
