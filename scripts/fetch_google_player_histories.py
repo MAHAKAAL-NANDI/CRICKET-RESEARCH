@@ -619,6 +619,8 @@ def classify_google_search_error(exc, provider="Google"):
     message = str(exc).casefold()
     if code == 429 or "429" in message:
         return f"search_blocked_429: {provider} rate limited discovery."
+    if code == 401 or "401" in message:
+        return f"search_blocked_401: {provider} refused discovery (unauthorized)."
     if code == 403 or "403" in message:
         return f"search_blocked_403: {provider} refused discovery."
     if "consent" in message or "before you continue" in message:
@@ -633,6 +635,8 @@ def validate_google_search_page(page, provider="Google"):
     status_code = getattr(page, "status_code", None)
     if status_code == 429:
         raise RuntimeError(f"search_blocked_429: {provider} rate limited this query.")
+    if status_code == 401:
+        raise RuntimeError(f"search_blocked_401: {provider} refused this query (unauthorized).")
     if status_code == 403:
         raise RuntimeError(f"search_blocked_403: {provider} refused this query.")
     body = getattr(page, "text", page)
@@ -753,6 +757,12 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
 
 
 def collect_player_history(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
+    """Collect ESPN profile-table summaries as diagnostics, never as scorecard evidence.
+
+    The /matches profile table is an abbreviated summary and is not a full,
+    independently verified scorecard. It must not be merged into recent_matches,
+    used to update verified counts, or change history readiness.
+    """
     name = str(player.get("name") or "").strip()
     if not name:
         return 0
@@ -760,35 +770,41 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     fetcher = fetcher or fetch
     matches_url = profile["url"].rstrip("/") + "/matches"
     rows = rows_from_html(fetcher(matches_url))
-    fresh = []
+    diagnostics = []
     for row in rows:
         record = to_record(row, target_date, name, profile["player_id"], target_gender)
-        if record and record.get("format") in {"T20", "T20I"}:
-            fresh.append(record)
+        if not record or record.get("format") not in {"T20", "T20I", "IT20"}:
+            continue
+        diagnostic = dict(record)
+        # Remove fields that could make an abbreviated profile row look like
+        # a full-scorecard evidence record if it is inspected or reused later.
+        for field in (
+            "match_id", "source", "source_url", "source_name", "fetched_at",
+            "retrieved_at", "content_sha256",
+        ):
+            diagnostic.pop(field, None)
+        diagnostic["profile_id"] = str(profile["player_id"])
+        diagnostic["profile_url"] = profile["url"]
+        diagnostic["diagnostic_source"] = "ESPNcricinfo profile match summary"
+        diagnostic["diagnostic_reason"] = "Abbreviated profile summary; full scorecard not independently fetched and verified."
+        diagnostics.append(diagnostic)
 
-    fetched_at = datetime.now(timezone.utc).isoformat()
-    ordered = merge_history_records(
-        player.get("recent_matches") or [], fresh,
-        verified_at=player.get("history_checked_at") or fetched_at,
-    )
-    if not ordered:
-        raise RuntimeError("Google-discovered profile yielded no eligible sourced T20/T20I scorecards.")
-
-    player["recent_matches"] = ordered
-    player["history_required_records"] = 10
-    verified_count = verified_t20_history_count(ordered, target_date, target_gender)
-    player["history_verified_records"] = verified_count
-    if verified_count == 10:
-        player["history_status"] = "complete_last_10"
-    elif player.get("history_status") != "complete_career_under_10":
-        player["history_status"] = "partial_verified_history"
-    player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    checked = list(player.get("history_sources_checked") or [])
-    if GOOGLE_LABEL not in checked:
-        checked.append(GOOGLE_LABEL)
-    player["history_sources_checked"] = checked
-    player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google profile discovery."
-    return len(fresh)
+    existing = list(player.get("espn_profile_summary_diagnostics") or [])
+    seen = {
+        (str(item.get("date") or ""), str(item.get("opponent") or "").casefold())
+        for item in existing if isinstance(item, dict)
+    }
+    for item in diagnostics:
+        key = (str(item.get("date") or ""), str(item.get("opponent") or "").casefold())
+        if key not in seen:
+            existing.append(item)
+            seen.add(key)
+    player["espn_profile_summary_diagnostics"] = existing
+    # Deliberately do not touch recent_matches, history_verified_records,
+    # history_status, history_checked_at, or the coverage note here.
+    if not diagnostics:
+        raise RuntimeError("Google-discovered ESPN profile contained no T20-family rows for diagnostics.")
+    return 0
 
 
 def collection_failure_reason(final_count, source_errors, history_status=None):
