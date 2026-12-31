@@ -150,9 +150,32 @@ def fetch_register_rows(url):
         "Accept": "text/csv,*/*",
         "Referer": "https://cricsheet.org/register/",
     })
-    with urllib.request.urlopen(request, timeout=60) as response:
-        payload = response.read().decode("utf-8-sig", "replace")
-    return list(csv.DictReader(io.StringIO(payload)))
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            payload = response.read().decode("utf-8-sig", "replace")
+    except Exception as exc:
+        filename = (
+            "people.csv" if url == PEOPLE_REGISTER_URL
+            else "names.csv" if url == NAMES_REGISTER_URL
+            else ""
+        )
+        if not filename:
+            raise
+        mirror_url = CRICSHEET_MIRROR_ROOT + filename
+        mirror_request = urllib.request.Request(mirror_url, headers={
+            "User-Agent": "MAHAKAAL-CRICKET-RESEARCH/1.0 (Cricsheet register mirror fallback)",
+            "Accept": "text/csv,*/*",
+        })
+        with urllib.request.urlopen(mirror_request, timeout=60) as response:
+            payload = response.read().decode("utf-8-sig", "replace")
+        print(
+            f"Official Cricsheet register unavailable ({exc}); using pinned mirror {filename}.",
+            file=sys.stderr,
+        )
+    rows = list(csv.DictReader(io.StringIO(payload)))
+    if not rows or not any(row.get("identifier") for row in rows):
+        raise RuntimeError(f"Cricsheet register contained no usable rows: {url}")
+    return rows
 
 
 def build_wanted_players(players, people_rows, names_rows):
