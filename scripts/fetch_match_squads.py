@@ -640,6 +640,7 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
                  if apply_verified_xi else "Verified official XI retained; squad extras removed."
                  if filter_to_xi else
+                 "Configured squad candidates retained for history research only; roster verification is still pending." if live_evidence.get("configured_candidate") else
                  "Full published squads retained for independent player-history collection; official XI filtering is deferred." if preserve_published_squads else
                  "Published squads for this fixture; not the official playing XI.")
     }
