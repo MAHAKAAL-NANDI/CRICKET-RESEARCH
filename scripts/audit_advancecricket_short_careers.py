@@ -208,80 +208,146 @@ def snapshot_scorecard(snapshot, player_name, record):
 
 
 
-def capture_identity_page_evidence(player, fetcher=None):
-    """Fetch and retain two real identity pages before identity readiness is evaluated.
 
-    Candidate URLs must already be attached to the player by a source-specific
-    collector. This function never manufactures URLs or identity claims.
-    """
-    from urllib.parse import urlsplit
+class IdentityPageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
 
-    identity = player.get("history_identity_corroboration")
-    if not isinstance(identity, dict):
-        return False, "identity claims/source URLs are not configured"
-    claims = {
-        "stable_player_id": str(identity.get("stable_player_id") or "").strip(),
-        "date_of_birth": str(identity.get("date_of_birth") or "").strip(),
-        "team": str(identity.get("team") or "").strip(),
-        "country": str(identity.get("country") or "").strip(),
-    }
-    if any(not value for value in claims.values()):
-        return False, "one or more required identity claims are missing"
+    def handle_data(self, data):
+        value = " ".join(str(data or "").split())
+        if value:
+            self.parts.append(value)
 
-    official_hosts = {"cricket.com.au", "icc-cricket.com", "cricclubs.com"}
-    independent_hosts = {
-        "cricsheet.org", "cricbuzz.com", "cricketarchive.com", "advancecricket.com",
-    }
-    candidates = list(identity.get("source_urls") or [])
-    for item in identity.get("source_evidence") or []:
-        if isinstance(item, dict):
-            candidates.append(item.get("source_url"))
-    fetcher = fetcher or fetch
-    evidence = []
-    seen_hosts = set()
-    for candidate in candidates:
-        url = str(candidate or "").strip()
+    def handle_starttag(self, tag, attrs):
+        attrs=dict(attrs)
+        if tag == "img" and attrs.get("alt"):
+            value=" ".join(str(attrs["alt"]).split())
+            if value:
+                self.parts.append(value)
+
+
+def normalized_date(value):
+    raw=str(value or "").strip()
+    for fmt in ("%Y-%m-%d","%Y-%m-%dT%H:%M:%S","%B %d, %Y","%b %d, %Y",
+                "%d %B %Y","%d %b %Y","%d/%m/%Y","%m/%d/%Y"):
         try:
-            parsed = urlsplit(url)
-            _ = parsed.port
-            host = (parsed.hostname or "").casefold().removeprefix("www.").rstrip(".")
+            return datetime.strptime(raw[:19],fmt).date().isoformat()
         except ValueError:
             continue
-        if parsed.scheme != "https" or parsed.username is not None or parsed.password is not None:
-            continue
-        if host not in official_hosts | independent_hosts or host in seen_hosts:
-            continue
-        try:
-            raw = fetcher(url)
-            if isinstance(raw, str):
-                body = raw
-            elif isinstance(raw, bytes):
-                body = raw.decode("utf-8", "replace")
-            else:
-                continue
-            if not body or len(body.encode("utf-8")) > 2_000_000:
-                continue
-            normalized = " ".join(body.casefold().split())
-            if any(" ".join(value.casefold().split()) not in normalized for value in claims.values()):
-                continue
-        except Exception:
-            continue
-        evidence.append({
-            "source_url": url,
-            "response_body": body,
-            "content_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
-            "retrieved_at": datetime.now(timezone.utc).isoformat(),
-        })
-        seen_hosts.add(host)
-        if len(seen_hosts & official_hosts) and len(seen_hosts & independent_hosts):
-            break
+    return ""
 
-    if not (seen_hosts & official_hosts and seen_hosts & independent_hosts):
-        identity.pop("source_evidence", None)
-        return False, "could not fetch matching identity claims from both approved official and independent pages"
-    identity["source_evidence"] = evidence
-    identity["source_evidence_captured_at"] = datetime.now(timezone.utc).isoformat()
-    return True, "captured and hashed official plus independent identity-page response bodies"
+
+def date_is_in_body(body, iso_date):
+    if not iso_date:
+        return False
+    try:
+        day=datetime.strptime(iso_date,"%Y-%m-%d").date()
+    except ValueError:
+        return False
+    candidates={
+        day.isoformat(),
+        day.strftime("%B %d, %Y"),
+        day.strftime("%b %d, %Y"),
+        day.strftime("%d %B %Y"),
+        day.strftime("%d %b %Y"),
+        day.strftime("%d/%m/%Y"),
+    }
+    text=" ".join(str(body or "").casefold().split())
+    return any(value.casefold() in text for value in candidates)
+
+
+def capture_identity_page_evidence(player, team_name, fetcher=None):
+    """Join an official CA profile to the exact independent Cricbuzz profile.
+
+    The two providers have different player IDs. The official CA ID is verified
+    against the CA profile payload; the Cricbuzz ID is verified against the
+    canonical profile URL. Shared name and DOB plus Cricbuzz country/team fields
+    are used for the cross-provider identity check.
+    """
+    ca=player.get("cricket_australia_identity_profile") or {}
+    ca_id=str(ca.get("player_id") or player.get("cricket_australia_player_id") or "").strip()
+    ca_url=str(ca.get("source_url") or "").strip()
+    ca_body=ca.get("response_body")
+    ca_retrieved=str(ca.get("retrieved_at") or "").strip()
+    cricbuzz_url=str(player.get("cricbuzz_profile_url") or "").strip()
+    if not ca_id or not ca_url or not isinstance(ca_body,str) or not cricbuzz_url:
+        return False, "missing official Cricket Australia profile or exact Cricbuzz profile mapping"
+
+    try:
+        ca_parsed=urlsplit(ca_url)
+        ca_host=(ca_parsed.hostname or "").casefold().removeprefix("www.").rstrip(".")
+        ca_payload=json.loads(ca_body)
+        ca_rows=ca_payload.get("players") or []
+        ca_row=next((row for row in ca_rows if isinstance(row,dict)
+                     and str(row.get("id") or "")==ca_id),None)
+        if ca_host!="apiv2.cricket.com.au" or not ca_row:
+            return False, "official Cricket Australia profile ID not present in retained API response"
+        ca_name=str(ca_row.get("displayName") or "").strip()
+        ca_dob=normalized_date(ca_row.get("dob"))
+        if norm(ca_name)!=norm(player.get("name")) or not ca_dob:
+            return False, "official Cricket Australia profile name/date-of-birth mismatch"
+        datetime.fromisoformat(ca_retrieved.replace("Z","+00:00"))
+    except Exception:
+        return False, "official Cricket Australia profile evidence is malformed"
+
+    try:
+        parsed=urlsplit(cricbuzz_url)
+        _=parsed.port
+        host=(parsed.hostname or "").casefold().removeprefix("www.").rstrip(".")
+        match=re.fullmatch(r"/profiles/(\d+)/[a-z0-9-]+/?",parsed.path, re.I)
+        if parsed.scheme!="https" or host!="cricbuzz.com" or not match or parsed.username or parsed.password:
+            return False, "Cricbuzz profile URL is not canonical or approved"
+        cricbuzz_id=match.group(1)
+        fetcher=fetcher or fetch
+        raw=fetcher(cricbuzz_url)
+        body=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
+        if not body or len(body.encode("utf-8"))>2_000_000:
+            return False, "Cricbuzz profile response is empty or exceeds size limit"
+        parser=IdentityPageParser()
+        parser.feed(body)
+        parts=parser.parts
+        visible=" ".join(parts)
+        if norm(player.get("name")) not in norm(visible):
+            return False, "Cricbuzz profile does not identify the exact player"
+        born=re.search(r"\bBorn\s+([A-Za-z]+\s+\d{1,2},\s+\d{4})",visible,re.I)
+        cricbuzz_dob=normalized_date(born.group(1)) if born else ""
+        if not cricbuzz_dob or cricbuzz_dob!=ca_dob:
+            return False, "Cricbuzz and Cricket Australia dates of birth do not match"
+        team_match=re.search(r"\bTeams\s+(.+?)\s+(?:ICC RANKINGS|RECENT FORM|SUMMARY)\b",visible,re.I)
+        teams=team_match.group(1) if team_match else ""
+        if norm(team_name) not in norm(teams):
+            return False, "Cricbuzz profile does not list the player's current squad team"
+        country=""
+        for index,value in enumerate(parts):
+            if norm(value)==norm(player.get("name")):
+                country=next((candidate for candidate in parts[index+1:index+5]
+                              if norm(candidate) not in {"personal information","born"}), "")
+                if country:
+                    break
+        if not country or norm(country) in {norm(team_name),norm(player.get("name"))}:
+            return False, "Cricbuzz profile country label could not be verified"
+        retrieved=datetime.now(timezone.utc).isoformat()
+    except Exception as exc:
+        return False, "Cricbuzz profile capture failed: "+str(exc)[:160]
+
+    identity={
+        "stable_player_id":ca_id,
+        "player_name":str(player.get("name") or "").strip(),
+        "date_of_birth":ca_dob,
+        "team":str(team_name).strip(),
+        "country":str(country).strip(),
+        "source_evidence":[
+            {"source_url":ca_url,"source_player_id":ca_id,"response_body":ca_body,
+             "content_sha256":hashlib.sha256(ca_body.encode("utf-8")).hexdigest(),
+             "retrieved_at":ca_retrieved,"source_role":"official"},
+            {"source_url":cricbuzz_url,"source_player_id":cricbuzz_id,"response_body":body,
+             "content_sha256":hashlib.sha256(body.encode("utf-8")).hexdigest(),
+             "retrieved_at":retrieved,"source_role":"independent"},
+        ],
+    }
+    player["history_identity_corroboration"]=identity
+    return True, "captured matching Cricket Australia and Cricbuzz profile identity evidence"
 
 def audit_player(player, target_date, snapshot=None):
     name = str(player.get("name") or "").strip()
@@ -405,7 +471,7 @@ def main():
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             name = str(player.get("name") or "Unknown player")
-            captured, capture_message = capture_identity_page_evidence(player)
+            captured, capture_message = capture_identity_page_evidence(player, team.get("name") or "")
             if not captured:
                 player["history_identity_capture_status"] = "not_verified"
                 player["history_identity_capture_note"] = capture_message
