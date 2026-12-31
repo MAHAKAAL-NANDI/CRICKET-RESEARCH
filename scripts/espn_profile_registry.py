@@ -1,0 +1,43 @@
+"""Canonical reviewed ESPNcricinfo profile ID registry shared by collectors."""
+import re
+
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+PROFILE_IDS = {
+    # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
+    # exact player-name search and profile-page identity.
+    "hugoburdon": ("1292752", "hugo-burdon"),
+    "matthewgilkes": ("1081730", "matthew-gilkes"),
+    "albertesterhuysen": ("1499151", "albert-esterhuysen"),
+    "willmalajczuk": ("1503855", "will-malajczuk"),
+    # Verified ESPNcricinfo profile ID; Google search is not required for this player.
+    "calvinharrison": ("859899", "calvin-harrison"),
+    "joelcurtis": ("1334874", "joel-curtis"),
+    "reileymark": ("1446917", "reiley-mark"),
+    "aidanoconnor": ("1415033", "aidan-o-connor"),
+    "harrydixon": ("1357423", "harry-dixon"),
+    "samelliott": ("1219974", "sam-elliott"),
+    "matthennig": ("1446921", "matt-hennig"),
+    "callumstow": ("1446918", "callum-stow"),
+    "rileykingsell": ("1451790", "riley-kingsell"),
+    "brycejackson": ("1337529", "bryce-jackson"),
+    "fergusoneill": ("1304286", "fergus-o-neill"),
+    "coreyrocchiccioli": ("1205981", "corey-rocchiccioli"),
+    "jakescott": ("1512023", "jake-scott"),
+    "lachlanhearne": ("1170468", "lachlan-hearne"),
+    "callumvidler": ("1357426", "callum-vidler"),
+    "olipatterson": ("1451793", "oli-patterson"),
+    "thomasbalkin": ("1356604", "thomas-balkin"),
+    # Verified ESPNcricinfo profile identities for the current Strikers/Stars squads.
+    "tomstraker": ("1356606", "tom-straker"),
+    "matthewspoors": ("1062334", "matthew-spoors"),
+    "mitchperry": ("1088619", "mitchell-perry"),
+    # Verified BBL|16 Melbourne Stars published-squad player identities.
+    "austinanlezark": ("1357425", "austin-anlezark"),
+    "liamblackford": ("1295849", "liam-blackford"),
+}
+
+# Statsguru player IDs correspond to the ESPN profile IDs in the registry.
+PLAYER_IDS = {name: profile[0] for name, profile in PROFILE_IDS.items()}
