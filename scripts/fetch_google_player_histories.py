@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
+from scripts.espn_profile_registry import identity_name_matches
 
 from scripts.fetch_espn_player_histories import (
     DATA, FORMAT_ALIASES, PROFILE_IDS, fetch, norm, rows_from_html, to_record,
@@ -683,19 +684,10 @@ def google_profile_candidates(player_name, searcher=None):
 
 
 def profile_identity_matches(identity, player_name):
-    """Require an exact visible heading or exact leading title identity."""
-    wanted = norm(player_name)
-    if not wanted:
-        return False
-    if any(norm(value) == wanted for value in identity.heading_text):
+    """Use the shared exact identity matcher for visible ESPN headings/titles."""
+    if any(identity_name_matches(value, player_name) for value in identity.heading_text):
         return True
-    for value in identity.identity_text:
-        leading = re.split(r"\s*[|–—:\-]\s*", str(value or ""), maxsplit=1)[0]
-        normalized_leading = norm(leading)
-        # Permit ESPN's exact player identity with the literal Profile suffix.
-        if normalized_leading in {wanted, wanted + "profile"}:
-            return True
-    return False
+    return any(identity_name_matches(value, player_name) for value in identity.identity_text)
 
 
 def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
