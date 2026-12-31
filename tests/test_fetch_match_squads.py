@@ -188,13 +188,13 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
 
     def test_cricket_australia_live_preview_accepts_match_centre_link_and_h1_title(self):
         renegades = [
-            "Will Sutherland", "Michael Archer", "Jonny Bairstow", "Michael Bracewell",
+            "Will Sutherland (c)", "Michael Archer", "Jonny Bairstow", "Michael Bracewell",
             "Josh Brown", "Harry Dixon", "Sam Elliott", "Jake Fraser-McGurk",
             "Matt Hennig", "Ben Manenti", "Harry Manenti", "Mustafizur Rahman",
             "Tom Rogers", "Callum Stow",
         ]
         sixers = [
-            "Jack Edwards", "Sean Abbott", "Joel Davies", "Ollie Davies",
+            "Jack Edwards (c)", "Sean Abbott", "Joel Davies", "Ollie Davies",
             "Ben Dwarshuis", "Bryce Jackson", "Chris Jordan", "Hayden Kerr",
             "Fergus O'Neill", "Josh Philippe", "Jake Scott", "Tim Seifert",
             "Lachy Shaw", "Jordan Silk",
