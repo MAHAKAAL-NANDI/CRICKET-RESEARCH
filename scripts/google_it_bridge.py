@@ -173,12 +173,20 @@ def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
             "venue_id": "", "venue_slug": "", "venue_name": venue_name,
             "numeric_venue_id": False, "identity_source": "fixture_name_only",
         }, ""
-    if (not re.fullmatch(r"[1-9][0-9]*", venue_id)
-            or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug)):
+    if not venue_id or not venue_slug:
         return None, "invalid_venue_identity"
+    if re.fullmatch(r"[1-9][0-9]*", venue_id):
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", venue_slug):
+            return None, "invalid_venue_identity"
+        return {
+            "venue_id": venue_id, "venue_slug": venue_slug, "venue_name": venue_name,
+            "numeric_venue_id": True, "identity_source": "fixture_provider_identity",
+        }, ""
+    # Legacy human-readable fixture aliases are not provider IDs. Discard both
+    # values and use only the fixture's canonical ground name for matching.
     return {
-        "venue_id": venue_id, "venue_slug": venue_slug, "venue_name": venue_name,
-        "numeric_venue_id": True, "identity_source": "fixture_provider_identity",
+        "venue_id": "", "venue_slug": "", "venue_name": venue_name,
+        "numeric_venue_id": False, "identity_source": "fixture_name_only",
     }, ""
 
 
