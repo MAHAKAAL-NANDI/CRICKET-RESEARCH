@@ -2,7 +2,7 @@ import unittest
 
 from scripts.fetch_espncricinfo_statsguru_direct import (
     finalize_history_rows, load_player, resolve_player_id,
-    statsguru_identity_name_matches, fetch, _verified_history_records,
+    statsguru_identity_name_matches, fetch, _provenance_complete_scorecard_records,
 )
 from scripts.espn_failure_diagnostics import (
     PROFILE_FAILURES_KEY, STATSGURU_FAILURES_KEY, build_espn_failure_view,
@@ -95,7 +95,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         }
         incomplete = dict(complete, source_url="", source_name="", fetched_at="")
         no_opponent = dict(complete, opponent="")
-        filtered = _verified_history_records([complete, incomplete, no_opponent])
+        filtered = _provenance_complete_scorecard_records([complete, incomplete, no_opponent])
         self.assertEqual(filtered, [complete])
         self.assertEqual(len(filtered), 1)
 
