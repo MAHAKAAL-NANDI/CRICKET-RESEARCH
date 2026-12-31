@@ -12,6 +12,28 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/research.json"
 BASE="https://apiv2.cricket.com.au/web"
+
+# Stable identities from Cricket Australia's own public player profiles. These
+# prevent young/rarely selected squad members from remaining unresolved merely
+# because they have not appeared in enough recent scorecards to expose their IDs.
+KNOWN_CA_PLAYER_IDS = {
+    "matthennig": "22260",
+    "michaelarcher": "21226",
+    "oliverpeake": "14838",
+    "rileykingsell": "15459",
+    "jakescott": "16840",
+    "coreyrocchiccioli": "7110",
+    "brycejackson": "11621",
+}
+KNOWN_CRICBUZZ_PROFILES = {
+    "matthennig": "https://www.cricbuzz.com/profiles/1481312/matt-hennig",
+    "michaelarcher": "https://www.cricbuzz.com/profiles/1468542/michael-archer",
+    "oliverpeake": "https://www.cricbuzz.com/profiles/55281/oliver-peake",
+    "rileykingsell": "https://www.cricbuzz.com/profiles/1431003/riley-kingsell",
+    "jakescott": "https://www.cricbuzz.com/profiles/1464717/jake-scott",
+    "coreyrocchiccioli": "https://www.cricbuzz.com/profiles/18480/corey-rocchiccioli",
+    "brycejackson": "https://www.cricbuzz.com/profiles/55587/bryce-jackson",
+}
 # Official BBL fixture API IDs retained when the public catalogue omits completed series.
 KNOWN_MENS_T20_COMPETITIONS={
     "2407":"KFC Big Bash League 2023-24 (BBL|13)",
@@ -353,8 +375,13 @@ def main():
                 key=canonical_player_name(p["name"])
                 wanted[key]=p["name"]
                 players[key]=p
+                if key in KNOWN_CRICBUZZ_PROFILES and not p.get("cricbuzz_profile_url"):
+                    p["cricbuzz_profile_url"] = KNOWN_CRICBUZZ_PROFILES[key]
     if not wanted: raise SystemExit("No squad players.")
-    identity_target_keys={key for key,p in players.items() if p.get("cricbuzz_profile_url")}
+    identity_target_keys={
+        key for key,p in players.items()
+        if p.get("cricbuzz_profile_url") or key in KNOWN_CA_PLAYER_IDS
+    }
     # The /fixtures?year=... parameter is not a reliable historical filter.
     # Use Cricket Australia's full competition catalogue, then query each
     # discovered men's T20 competition by its official competition ID.
@@ -390,7 +417,14 @@ def main():
     # Continue beyond history completion long enough to resolve roster IDs for
     # the full squad, but cap the identity-only scan to protect the public API.
     identity_scan_limit=32
-    ca_player_ids={}
+    ca_player_ids={
+        key: KNOWN_CA_PLAYER_IDS[key]
+        for key in identity_target_keys
+        if key in KNOWN_CA_PLAYER_IDS
+    }
+    for key, pid in ca_player_ids.items():
+        players[key]["cricket_australia_player_id"] = str(pid)
+        players[key]["cricket_australia_player_id_status"] = "known_official_profile_id"
     ca_player_id_conflicts=set()
     def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
     for offset in range(0,len(fixtures_ordered),4):
