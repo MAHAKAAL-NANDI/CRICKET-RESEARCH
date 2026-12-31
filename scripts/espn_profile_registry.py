@@ -1,4 +1,10 @@
-"""Canonical reviewed ESPNcricinfo profile ID registry shared by collectors."""
+"""Candidate ESPNcricinfo profile IDs shared by diagnostic-only collectors.
+
+These IDs are lookup candidates, not independently corroborated player identities.
+Visible-name matching is only sufficient to attach diagnostic observations; no
+ESPN-derived record may be promoted to verified history without separate
+identity corroboration and independently fetched full-scorecard evidence.
+"""
 import re
 import unicodedata
 
@@ -37,13 +43,12 @@ def identity_name_matches(identity_value, requested_name):
     return actual in (wanted, wanted + ["profile"], wanted + ["home"], wanted + ["statsguru"])
 
 PROFILE_IDS = {
-    # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
-    # exact player-name search and profile-page identity.
+    # Current BBL|16 published-squad profile ID candidates; not identity proof.
     "hugoburdon": ("1292752", "hugo-burdon"),
     "matthewgilkes": ("1081730", "matthew-gilkes"),
     "albertesterhuysen": ("1499151", "albert-esterhuysen"),
     "willmalajczuk": ("1503855", "will-malajczuk"),
-    # Verified ESPNcricinfo profile ID; Google search is not required for this player.
+    # Candidate ESPNcricinfo profile ID; visible identity is checked when fetched.
     "calvinharrison": ("859899", "calvin-harrison"),
     "joelcurtis": ("1334874", "joel-curtis"),
     "reileymark": ("1446917", "reiley-mark"),
@@ -61,11 +66,11 @@ PROFILE_IDS = {
     "callumvidler": ("1357426", "callum-vidler"),
     "olipatterson": ("1451793", "oli-patterson"),
     "thomasbalkin": ("1356604", "thomas-balkin"),
-    # Verified ESPNcricinfo profile identities for the current Strikers/Stars squads.
+    # Candidate ESPNcricinfo profile IDs for current Strikers/Stars squads.
     "tomstraker": ("1356606", "tom-straker"),
     "matthewspoors": ("1062334", "matthew-spoors"),
     "mitchperry": ("1088619", "mitchell-perry"),
-    # Verified BBL|16 Melbourne Stars published-squad player identities.
+    # Candidate profile IDs for BBL|16 Melbourne Stars published-squad players.
     "austinanlezark": ("1357425", "austin-anlezark"),
     "liamblackford": ("1295849", "liam-blackford"),
 }
