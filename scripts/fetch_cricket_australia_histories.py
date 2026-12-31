@@ -329,6 +329,10 @@ def main():
     )
     identity_profile_gaps=any(
         p.get("cricbuzz_profile_url") and not p.get("cricket_australia_identity_profile")
+        and not (
+            p.get("cricket_australia_player_id_status")=="unresolved_after_identity_scan"
+            and p.get("cricket_australia_identity_scan_target_key")==target_key
+        )
         for team in data.get("teams",[])[:2] for p in team.get("players",[])
     )
     if data.get("cricket_australia_player_history_version")==3 and last_key==target_key and last_check:
@@ -439,6 +443,12 @@ def main():
                 players[key]["cricket_australia_player_id_status"]="profile_verified"
         except Exception as exc:
             failures.append("CA player-profile batch: "+str(exc)[:180])
+    for key in identity_target_keys:
+        if not players[key].get("cricket_australia_identity_profile"):
+            players[key]["cricket_australia_player_id_status"]="unresolved_after_identity_scan"
+            players[key]["cricket_australia_identity_scan_target_key"]=target_key
+        else:
+            players[key].pop("cricket_australia_identity_scan_target_key",None)
     counts={}
     for k,p in players.items():
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))
