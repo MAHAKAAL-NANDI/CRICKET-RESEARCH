@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
+from scripts.history_provenance import (canonicalize_history_record, is_complete_history_provenance,\n                                        is_unverified_espn_profile_summary)
 from scripts.espn_profile_registry import identity_name_matches
 
 from scripts.fetch_espn_player_histories import (
@@ -777,18 +777,36 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     # failed provider request cannot leave old unverified rows in recent_matches.
     # Remove legacy ESPN profile-summary rows persisted by earlier collector
     # versions. Such rows have no independently fetched scorecard content hash.
-    retained = []
-    for existing in player.get("recent_matches") or []:
-        source = str((existing or {}).get("source_url") or (existing or {}).get("source") or "")
-        host = (urllib.parse.urlsplit(source).hostname or "").casefold()
-        if host.startswith("www."):
-            host = host[4:]
-        if host in {"espncricinfo.com", "cricinfo.com"} and not re.fullmatch(
-            r"[0-9a-f]{64}", str((existing or {}).get("content_sha256") or "").casefold()
-        ):
-            continue
-        retained.append(existing)
+    original_records = list(player.get("recent_matches") or [])
+    retained = [
+        existing for existing in original_records
+        if not is_unverified_espn_profile_summary(existing)
+    ]
     player["recent_matches"] = retained
+    if len(retained) != len(original_records):
+        verified_count = sum(
+            1 for record in retained
+            if is_complete_history_provenance(record)
+            and str(record.get("opponent") or "").strip()
+            and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
+        )
+        player["history_verified_records"] = verified_count
+        if player.get("history_status") in {
+            "complete_last_10", "complete_career_under_10",
+            "no_prior_appearances_confirmed",
+        }:
+            player["history_status"] = (
+                "partial_verified_history" if verified_count
+                else "no_verified_records_in_checked_sources"
+            )
+            player["history_coverage_note"] = (
+                f"{verified_count}/10 independently sourced records remain after "
+                "legacy ESPN rows were removed; coverage must be re-verified."
+            )
+            career = player.get("history_career_coverage")
+            if isinstance(career, dict):
+                career["coverage_complete"] = False
     profile = resolve_google_profile(name, searcher=searcher, fetcher=fetcher)
     fetcher = fetcher or fetch
     matches_url = profile["url"].rstrip("/") + "/matches"
