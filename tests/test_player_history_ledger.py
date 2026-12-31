@@ -64,7 +64,7 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
                 "finding": "All official scorecards for this player's retained T20-family career were audited.",
             },
             {
-                "source_url": "https://www.cricinfo.com/cricketers/player-a-123",
+                "source_url": "https://advancecricket.com/player/player-a/123",
                 "content_sha256": "b" * 64,
                 "retrieved_at": "2026-12-29T20:01:00Z",
                 "player_name": "Player A",
