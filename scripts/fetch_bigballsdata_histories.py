@@ -531,9 +531,12 @@ def main():
     matches_by_id = {}
     series_failures = []
     for candidate_series in series_names:
+        # Keep the target league deeper while scanning enough of each other
+        # men's T20 competition to recover a player's latest cross-league ten.
+        series_limit = max_matches if candidate_series in {series_name, "Big Bash League"} else min(max_matches, 60)
         try:
-            rows = fetch_series_matches(api_key, candidate_series, max_rows=max_matches)
-            print(f"BigBallsData series {candidate_series}: {len(rows)} match rows indexed.", flush=True)
+            rows = fetch_series_matches(api_key, candidate_series, max_rows=series_limit)
+            print(f"BigBallsData series {candidate_series}: {len(rows)} match rows indexed (limit {series_limit}).", flush=True)
         except ProviderError as exc:
             series_failures.append(candidate_series + ": " + str(exc))
             continue
