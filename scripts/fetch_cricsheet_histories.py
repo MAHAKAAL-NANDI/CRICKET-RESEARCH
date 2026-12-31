@@ -883,6 +883,18 @@ def verified_t20_appearances(player, target_date):
     verified = {}
     for row in player.get("recent_matches") or []:
         day = str(row.get("date") or "").strip()
+        snapshot_latest = str(row.get("source_snapshot_latest_match_date") or "").strip()
+        if snapshot_latest:
+            try:
+                target_day = date.fromisoformat(str(target_date)[:10])
+                snapshot_day = date.fromisoformat(snapshot_latest[:10])
+            except (TypeError, ValueError):
+                continue
+            # A historical archive snapshot cannot certify a player's latest
+            # appearances for a fixture almost a year later. Keep its rows for
+            # research context, but exclude them from the readiness count.
+            if (target_day - snapshot_day).days > 45:
+                continue
         opponent = norm(row.get("opponent"))
         fmt = canonical_t20_format(row.get("format"))
         gender = canonical_gender(row.get("gender"))
@@ -1105,6 +1117,13 @@ def main():
             except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, OSError, RuntimeError,
                     http.client.HTTPException) as exc:
                 print("Cricsheet archive unavailable (" + archive_name + "): " + str(exc), file=sys.stderr)
+
+    if bbl_archive_latest_match_date:
+        for player_rows in found.values():
+            for record in player_rows:
+                if (record.get("source") == bbl_archive_url
+                        or record.get("original_source_url") == bbl_archive_url):
+                    record["source_snapshot_latest_match_date"] = bbl_archive_latest_match_date
 
     for key, player in player_by_key.items():
         combined = merge_records(player.get("recent_matches") or [], found.get(key) or [])
