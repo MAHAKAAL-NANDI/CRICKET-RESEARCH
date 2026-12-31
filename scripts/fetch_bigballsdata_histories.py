@@ -362,6 +362,7 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
             "competition": item["competition"], "venue": item["venue"],
             "format": item["format"], "gender": gender,
             "source": item["source"], "source_name": SOURCE_NAME,
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
             "match_id": item["match_id"],
             "batting": item["batting"] or {"status": "did_not_bat"},
             "bowling": item["bowling"] or {"status": "did_not_bowl"},
