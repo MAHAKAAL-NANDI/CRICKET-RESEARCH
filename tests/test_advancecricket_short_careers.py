@@ -8,6 +8,17 @@ from scripts.audit_advancecricket_short_careers import (
 from scripts.validate_research_ready import validate_player_history_coverage
 
 
+def _identity_source_evidence(urls, stable_id, dob, team, country):
+    import hashlib
+    body = f"<html>{stable_id} {dob} {team} {country}</html>"
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    return [
+        {"source_url": url, "retrieved_at": "2026-12-29T10:00:00Z",
+         "response_body": body, "content_sha256": digest}
+        for url in urls
+    ]
+
+
 class AdvanceCricketShortCareerTests(unittest.TestCase):
     def test_profile_total_counts_t20_families_and_excludes_hundred(self):
         html = """
@@ -32,7 +43,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ca-player-will-malajczuk-23592928",
                 "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
-                "source_urls": ["https://www.cricket.com.au/players/will-malajczuk", "https://cricsheet.org/players/will-malajczuk"],
+                "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/will-malajczuk", "https://cricsheet.org/players/will-malajczuk"], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia"),
             },
             "history_required_records": 10,
             "recent_matches": [
@@ -71,7 +82,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ntd-player-albert-esterhuysen-64278686",
                 "date_of_birth": "1998-01-01", "team": "Northern Territory", "country": "South Africa",
-                "source_urls": ["https://cricclubs.com/NTD/players/albert-esterhuysen", "https://advancecricket.com/player/albert-esterhuysen/64278686"],
+                "source_evidence": _identity_source_evidence(["https://cricclubs.com/NTD/players/albert-esterhuysen", "https://advancecricket.com/player/albert-esterhuysen/64278686"], "ntd-player-albert-esterhuysen-64278686", "1998-01-01", "Northern Territory", "South Africa"),
             },
             "recent_matches": [
                 {
@@ -143,7 +154,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ca-player-will-malajczuk-23592928",
                 "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
-                "source_urls": ["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"],
+                "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia"),
             },
             "recent_matches": records,
         }
@@ -160,7 +171,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             "history_identity_corroboration": {
                 "stable_player_id": "ca-player-will-malajczuk-23592928",
                 "date_of_birth": "2006-01-01", "team": "Melbourne Stars", "country": "Australia",
-                "source_urls": ["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"],
+                "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/will-malajczuk", "https://advancecricket.com/player/will-malajczuk/23592928"], "ca-player-will-malajczuk-23592928", "2006-01-01", "Melbourne Stars", "Australia"),
             },
             "recent_matches": [
                 {

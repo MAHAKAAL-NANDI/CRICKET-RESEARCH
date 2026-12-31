@@ -7,6 +7,17 @@ from scripts.enforce_t20_histories import normalize_histories
 from scripts.fetch_cricket_australia_histories import competitions, is_supported_mens_t20_competition, KNOWN_MENS_T20_COMPETITIONS
 from scripts.fetch_espn_player_histories import to_record
 
+def _identity_source_evidence(urls, stable_id, dob, team, country):
+    import hashlib
+    body = f"<html>{stable_id} {dob} {team} {country}</html>"
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    return [
+        {"source_url": url, "retrieved_at": "2026-12-29T10:00:00Z",
+         "response_body": body, "content_sha256": digest}
+        for url in urls
+    ]
+
+
 class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_official_catalogue_discovers_historical_mens_t20_competitions(self):
         payload={"competitions":[
@@ -53,7 +64,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["history_identity_corroboration"] = {
             "stable_player_id": "test-player-123", "date_of_birth": "1998-01-01",
             "team": "Example Team", "country": "Example Country",
-            "source_urls": ["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"],
+            "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/example", "https://cricsheet.org/players/example"], "test-player-123", "1998-01-01", "Example Team", "Example Country"),
         }
         player["history_no_appearances_evidence"]=[
             {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board",
@@ -230,7 +241,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         player["history_identity_corroboration"] = {
             "stable_player_id": "test-player-123", "date_of_birth": "1998-01-01",
             "team": "Example Team", "country": "Example Country",
-            "source_urls": ["https://www.cricket.com.au/players/example", "https://advancecricket.com/player/example/123"],
+            "source_evidence": _identity_source_evidence(["https://www.cricket.com.au/players/example", "https://advancecricket.com/player/example/123"], "test-player-123", "1998-01-01", "Example Team", "Example Country"),
         }
         player["history_career_coverage"]={
             "career_t20_appearances":3,"verified_match_records":3,"coverage_complete":True,
