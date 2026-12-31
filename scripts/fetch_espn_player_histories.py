@@ -34,10 +34,6 @@ FORMAT_ALIASES = {
 }
 
 
-def norm(value):
-    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
-
-
 def is_t20_fixture_format(value):
     """Accept T20 fixture labels with explicit men's/women's prefixes."""
     normalized = str(value or "").strip().upper().replace("’", "'")
