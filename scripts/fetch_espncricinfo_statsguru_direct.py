@@ -332,7 +332,7 @@ def load_player(player, before_date=None):
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
-def _verified_history_records(records):
+def _provenance_complete_scorecard_records(records):
     """Return only rows with complete scorecard provenance and both discipline panels."""
     return [record for record in records
             if is_complete_history_provenance(record)
@@ -422,7 +422,7 @@ def main():
                     merge_stat(prior["batting"],item.get("batting"))
                     merge_stat(prior["bowling"],item.get("bowling"))
                 ordered,_=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
-                verified_records=_verified_history_records(ordered)
+                verified_records=_provenance_complete_scorecard_records(ordered)
                 verified_count=len(verified_records)
                 # Statsguru innings logs do not carry complete independently verified scorecard provenance.
                 # Keep them in a diagnostic field; only provenance-complete records feed the report ledger.
