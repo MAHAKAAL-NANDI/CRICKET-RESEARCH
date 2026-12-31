@@ -28,7 +28,6 @@ PROFILE_URLS = {
     "michaelarcher": "https://advancecricket.com/player/michael-archer/32103753",
     "oliverpeake": "https://advancecricket.com/player/ollie-peake/78096088",
     "coreyrocchiccioli": "https://advancecricket.com/player/corey-rocchiccioli/91469137",
-    "brycejackson": "https://advancecricket.com/cricket-player/bryce-jackson/37547368",
     "jakescott": "https://statz.ai/cricket/players/jake-scott/t20",
 }
 T20_FORMATS = {
@@ -375,6 +374,91 @@ def capture_identity_page_evidence(player, team_name, fetcher=None):
     player["history_identity_corroboration"]=identity
     return True, "captured matching Cricket Australia and Cricbuzz profile identity evidence"
 
+NO_T20_PROFILE_URLS = {
+    "rileykingsell": "https://statz.ai/cricket/players/riley-kingsell/t20",
+}
+
+
+def profile_confirms_no_t20(html, player_name):
+    parser = VisibleTextParser()
+    parser.feed(html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html))
+    visible = " ".join(parser.parts).casefold()
+    if norm(player_name) not in norm(visible):
+        return False
+    if re.search(r"\\b\\d+\\s+T20\\s+matches?\\s+on\\s+record\\b", visible, re.I):
+        return False
+    # Statz.ai describes this table as its complete format index. A listed
+    # career-format table with no T20/T20I/IT20 row is explicit zero coverage.
+    has_complete_index = (
+        "every format on our scorecards" in visible
+        and re.search(r"\\bformat\\s+match(?:es)?\\b", visible, re.I)
+    )
+    if not has_complete_index:
+        return False
+    format_rows = re.findall(
+        r"\\b(first[- ]class|list a|t10|t20i|it20|t20l|t20|bbl|ipl|psl|sa20)\\s+(\\d+)\\b",
+        visible,
+        re.I,
+    )
+    if not format_rows:
+        return False
+    t20_formats = {"t20i", "it20", "t20l", "t20", "bbl", "ipl", "psl", "sa20"}
+    return not any(fmt.casefold() in t20_formats and int(count) > 0 for fmt, count in format_rows)
+
+
+def audit_no_prior_player(player):
+    name = str(player.get("name") or "").strip()
+    profile_url = NO_T20_PROFILE_URLS.get(norm(name))
+    if not profile_url or player.get("recent_matches"):
+        return False, "no zero-appearance profile configured or scorecards already exist"
+    official = list(player.get("history_no_appearances_evidence") or [])
+    if len(official) != 1:
+        return False, "complete official Cricket Australia zero-match scan is not available"
+    official_item = official[0]
+    if (
+        official_item.get("source_role") != "official"
+        or int(official_item.get("career_t20_appearances", -1)) != 0
+        or official_item.get("match_ids") != []
+        or not official_item.get("content_sha256")
+        or not official_item.get("source_url", "").startswith("https://apiv2.cricket.com.au/")
+    ):
+        return False, "official zero-match evidence is incomplete or invalid"
+    try:
+        body = fetch(profile_url)
+        if not profile_confirms_no_t20(body, name):
+            return False, "independent profile does not explicitly show a complete format index with zero T20 appearances"
+    except Exception as exc:
+        return False, "independent zero-T20 profile fetch failed: " + str(exc)[:160]
+    retrieved = datetime.now(timezone.utc).isoformat()
+    body_text = body.decode("utf-8", "replace") if isinstance(body, bytes) else str(body)
+    independent = {
+        "source_url": profile_url,
+        "source_name": "Statz.ai complete player-format index",
+        "source_role": "independent",
+        "content_sha256": hashlib.sha256(body_text.encode("utf-8")).hexdigest(),
+        "retrieved_at": retrieved,
+        "player_name": name,
+        "career_t20_appearances": 0,
+        "match_ids": [],
+        "finding": "no senior men's T20 appearances listed in the independent complete player-format scorecard index",
+    }
+    player["history_no_appearances_evidence"] = [official_item, independent]
+    player["history_status"] = "no_prior_appearances_confirmed"
+    player["history_required_records"] = 10
+    player["history_verified_records"] = 0
+    player["history_checked_at"] = retrieved
+    sources = list(player.get("history_sources_checked") or [])
+    for label in ("Cricket Australia complete men's T20 fixture index", "Statz.ai complete player-format index"):
+        if label not in sources:
+            sources.append(label)
+    player["history_sources_checked"] = sources
+    player["history_coverage_note"] = (
+        "No prior senior men's T20 appearances confirmed by a complete official Cricket Australia "
+        "fixture scan and an independent complete-format player index."
+    )
+    return True, "no prior senior men's T20 appearances independently confirmed"
+
+
 def audit_player(player, target_date, snapshot=None):
     name = str(player.get("name") or "").strip()
     profile_url = PROFILE_URLS.get(norm(name))
@@ -519,15 +603,18 @@ def main():
 
     for team,player in squad_players:
         name=str(player.get("name") or "Unknown player")
-        if norm(name) not in PROFILE_URLS:
-            continue
         try:
-            changed,message=audit_player(player,target_date,snapshot=snapshot)
+            if norm(name) in NO_T20_PROFILE_URLS:
+                changed,message=audit_no_prior_player(player)
+            elif norm(name) in PROFILE_URLS:
+                changed,message=audit_player(player,target_date,snapshot=snapshot)
+            else:
+                continue
             audited+=int(changed)
             print(f"{name}: {message}; identity evidence: {player.get('history_identity_capture_note','not verified')}")
         except Exception as exc:
             failures[name]=str(exc)[:240]
-            print(f"AdvanceCricket short-career audit unavailable for {name}: {str(exc)[:240]}")
+            print(f"Player-history career audit unavailable for {name}: {str(exc)[:240]}")
     data["advancecricket_short_career_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["advancecricket_short_career_target_key"] = "|".join(
         str((data.get("target_match") or {}).get(key) or "")
