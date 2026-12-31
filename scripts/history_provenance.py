@@ -100,6 +100,7 @@ checks collector-supplied source identity and record-level retrieval time, but
 does not independently refetch or hash the remote body. Callers must therefore
 only pass records created from successful provider responses. ESPN is stricter
 and remains blocked until a persisted byte-verifiable scorecard artifact exists.
+    """
     if not isinstance(record, dict):
         return False
     match_id = str(record.get("match_id") or "").strip()
