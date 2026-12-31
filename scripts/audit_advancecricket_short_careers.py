@@ -71,7 +71,7 @@ def profile_t20_total(html, player_name):
         raise ValueError("AdvanceCricket profile does not identify the exact player")
     formats = "|".join(sorted(T20_FORMATS, key=len, reverse=True))
     pattern = re.compile(
-        r"\bIn\s+(" + formats + r")\s*,\s*(.*?)\s+has\s+played\s+(\d+)\s+matches\b",
+        r"\bIn\s+(" + formats + r")\s*,\s*(.*?)\s+has\s+played\s+(\d+)\s+matches?\b",
         re.I,
     )
     counts = {}
