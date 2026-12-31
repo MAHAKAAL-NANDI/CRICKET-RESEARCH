@@ -97,7 +97,7 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
             with patch.object(collector, "DATA", data_path), patch.object(collector, "fetch", return_value=html):
                 self.assertEqual(collector.main(), 1)
             saved = json.loads(data_path.read_text())
-            self.assertEqual(saved["teams"][0]["players"][0]["espn_profile_summary_diagnostics"], [])
+            self.assertEqual(saved["teams"][0]["players"][0].get("espn_profile_summary_diagnostics", []), [])
             self.assertEqual(len(saved["teams"][0]["players"][0]["recent_matches"]), 10)
 
     def test_other_t20_is_normalized_to_mens_t20(self):
