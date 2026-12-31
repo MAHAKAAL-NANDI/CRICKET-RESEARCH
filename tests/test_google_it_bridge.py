@@ -56,7 +56,7 @@ class GoogleITBridgeTests(unittest.TestCase):
             root = Path(directory)
             fixture = root / "fixture.json"
             research = root / "research.json"
-            fixture.write_text(json.dumps({"target_match": {"venue": "ENGIE Stadium"}}))
+            fixture.write_text(json.dumps({"target_match": {}}))
             original = {"target_match": {"team_1": "Side A", "team_2": "Side B", "date": "2026-12-27"}}
             research.write_text(json.dumps(original))
             with patch.object(bridge, "discover_scorecard_urls", side_effect=AssertionError("network called")):
