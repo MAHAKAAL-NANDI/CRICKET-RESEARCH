@@ -58,6 +58,27 @@ def canonicalize_history_record(record, verified_at=None):
     return row
 
 
+def is_unverified_espn_profile_summary(record):
+    """Identify ESPN-hosted rows lacking proof that the full scorecard was fetched."""
+    if not isinstance(record, dict):
+        return False
+    source_url = str(record.get("source_url") or record.get("source") or "").strip()
+    try:
+        host = (urlsplit(source_url).hostname or "").casefold()
+    except ValueError:
+        return False
+    if host.startswith("www."):
+        host = host[4:]
+    if host.startswith("m."):
+        host = host[2:]
+    return (
+        host in {"espncricinfo.com", "cricinfo.com"}
+        and not re.fullmatch(
+            r"[0-9a-f]{64}", str(record.get("content_sha256") or "").casefold()
+        )
+    )
+
+
 def is_complete_history_provenance(record):
     """Require match ID, source URL/name, match date and aware non-future retrieval timestamp."""
     if not isinstance(record, dict):
@@ -88,9 +109,8 @@ def is_complete_history_provenance(record):
         # ESPN profile match tables are summaries, not fetched scorecards.
         # Require a content hash from the independently retrieved scorecard
         # before an ESPN-hosted row can satisfy provenance/readiness.
-        if host in {"espncricinfo.com", "cricinfo.com"}:
-            if not re.fullmatch(r"[0-9a-f]{64}", str(record.get("content_sha256") or "").casefold()):
-                return False
+        if is_unverified_espn_profile_summary(record):
+            return False
         date.fromisoformat(match_date[:10])
         timestamp = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
         if timestamp.tzinfo is None or timestamp > datetime.now(timezone.utc) + timedelta(minutes=5):
