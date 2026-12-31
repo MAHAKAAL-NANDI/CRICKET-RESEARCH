@@ -2,9 +2,9 @@
 
 All fixtures below are **synthetic test fixtures**, not archived/captured live ESPNcricinfo responses. They exercise parser layouts and identity matching; illustrative player names and match records are not evidence that those records were fetched or independently verified.
 
-- `espn_player_matches_harry_dixon_five_column.html`: hand-authored example of a profile match table without a bowling column.
-- `espn_player_matches_jake_scott_six_column.html`: hand-authored example of a profile match table with a bowling column.
-- `espn_profile_austin_anlezark_heading.html`: hand-authored identity matcher sample (not a live capture).
+- `espn_player_matches_harry_dixon_five_column_synthetic.html`: hand-authored example of a profile match table without a bowling column.
+- `espn_player_matches_jake_scott_six_column_synthetic.html`: hand-authored example of a profile match table with a bowling column.
+- `espn_profile_austin_anlezark_heading_synthetic.html`: hand-authored identity matcher sample (not a live capture).
 
 ## Synthetic identity and parser example
 
