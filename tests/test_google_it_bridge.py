@@ -67,10 +67,20 @@ class GoogleITBridgeTests(unittest.TestCase):
         for target in (
             {"venue": "The Gabba", "venue_id": "123"},
             {"venue": "The Gabba", "venue_slug": "the-gabba"},
-            {"venue": "The Gabba", "venue_id": "The-Gabba", "venue_slug": "the-gabba"},
+            {"venue": "The Gabba", "venue_id": "The-Gabba"},
         ):
             self.assertEqual(bridge._venue_identity({"target_match": target})[1],
                              "invalid_venue_identity")
+
+    def test_legacy_human_readable_fixture_alias_is_discarded(self):
+        identity, error = bridge._venue_identity({"target_match": {
+            "venue": "The Gabba, Brisbane, Australia",
+            "venue_id": "The-Gabba", "venue_slug": "the-gabba-brisbane",
+        }})
+        self.assertEqual(error, "")
+        self.assertEqual(identity["venue_id"], "")
+        self.assertEqual(identity["venue_slug"], "")
+        self.assertEqual(identity["identity_source"], "fixture_name_only")
 
     def test_missing_venue_name_still_fails_closed(self):
         identity, error = bridge._venue_identity({"target_match": {}})
