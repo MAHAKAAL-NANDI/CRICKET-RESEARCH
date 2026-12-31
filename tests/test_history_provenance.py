@@ -25,6 +25,7 @@ class HistoryProvenanceTests(unittest.TestCase):
             ("https://m.cricbuzz.com/live-cricket-scorecard/123/test", "Cricbuzz scorecard"),
             ("https://www.espncricinfo.com/series/example/scorecard/123", "ESPNcricinfo scorecard"),
             ("https://stats.espncricinfo.com/ci/engine/player/123.html", "ESPNcricinfo scorecard"),
+            ("https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35669.html", "Pakistan Cricket Board official scorecard"),
             ("https://core.espncricinfo.com/series/example/scorecard/123", "ESPNcricinfo scorecard"),
         ]
         for url, expected in cases:
