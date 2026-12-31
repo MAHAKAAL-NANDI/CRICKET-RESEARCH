@@ -198,6 +198,10 @@ def _normalized_audit_host(host):
 
 
 
+def _identity_norm(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
 def _identity_date_in_body(body, iso_date):
     try:
         day=datetime.strptime(str(iso_date),"%Y-%m-%d").date()
@@ -259,7 +263,7 @@ def _has_identity_corroboration(player):
             return False
         if not re.fullmatch(r"[0-9a-f]{64}",digest) or hashlib.sha256(body.encode("utf-8")).hexdigest()!=digest:
             return False
-        if norm(player_name) not in norm(body) or not _identity_date_in_body(body,dob):
+        if _identity_norm(player_name) not in _identity_norm(body) or not _identity_date_in_body(body,dob):
             return False
         if host in official_hosts:
             if found_official or source_id!=stable_id or stable_id not in body:
@@ -271,7 +275,7 @@ def _has_identity_corroboration(player):
                           and str(entry.get("id") or "")==stable_id),None)
             except (TypeError,ValueError):
                 return False
-            if not row or norm(row.get("displayName"))!=norm(player_name):
+            if not row or _identity_norm(row.get("displayName"))!=_identity_norm(player_name):
                 return False
             found_official=True
         else:
