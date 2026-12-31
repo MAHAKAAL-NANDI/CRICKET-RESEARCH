@@ -131,6 +131,15 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
         self.assertEqual(candidates[0]["match_id"], "12345")
         self.assertEqual(candidates[0]["player_id"], "678")
 
+    def test_google_identity_matcher_accepts_shared_austin_home_fixture(self):
+        from pathlib import Path
+        from scripts.fetch_google_player_histories import ProfileIdentityParser, profile_identity_matches
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_profile_austin_anlezark_heading.html"
+        parser = ProfileIdentityParser()
+        parser.feed(fixture.read_text(encoding="utf-8"))
+        self.assertTrue(profile_identity_matches(parser, "Austin Anlezark"))
+
 
 if __name__ == "__main__":
     unittest.main()
