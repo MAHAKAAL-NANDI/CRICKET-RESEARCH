@@ -261,7 +261,7 @@ jobs:
         run: python scripts/apply_jb_marks_womens_venue_evidence.py
       - name: Run independent section collectors
         if: steps.refresh.outputs.refresh == 'true'
-        timeout-minutes: 50
+        timeout-minutes: 60
         env:
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
