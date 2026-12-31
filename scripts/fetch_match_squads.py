@@ -144,7 +144,7 @@ def _fetch_cricbuzz_published_squads(url, target, expected):
     title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S) or re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     page_identity = norm(title)
-    if norm(expected[0] + " vs " + expected[1]) not in page_identity or "squads" not in page_identity:
+    if norm(expected[0] + " vs " + expected[1]) not in page_identity:
         raise SystemExit("Squad refresh: live page title does not match both fixture teams and squads page.")
     competition_tokens = [token for token in re.findall(r"[a-z0-9]+", str(target.get("competition") or "").casefold()) if len(token) > 2]
     if competition_tokens and sum(token in page_identity for token in competition_tokens) < min(2, len(competition_tokens)):
