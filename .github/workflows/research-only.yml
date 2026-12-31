@@ -169,7 +169,7 @@ jobs:
         run: python scripts/poll_official_xi.py --timeout-seconds 0
       - name: Run independent section collectors; Google fills remaining gaps last
         # Each collector owns source access, fallback, validation and direct evidence writes.
-        timeout-minutes: 50
+        timeout-minutes: 60
         env:
           FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
           OPENCRICKET_API_KEY: ${{ secrets.OPENCRICKET_API_KEY }}
