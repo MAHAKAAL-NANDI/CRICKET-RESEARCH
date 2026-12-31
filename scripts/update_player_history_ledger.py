@@ -30,7 +30,8 @@ def _player_failures(data, player):
     failures = {}
     for field, provider in (
         ("google_player_history_failures", "Google discovery"),
-        ("espncricinfo_direct_failures", "ESPNcricinfo"),
+        ("espncricinfo_profile_failures", "ESPNcricinfo profile collector"),
+        ("espncricinfo_statsguru_failures", "ESPNcricinfo Statsguru"),
     ):
         value = data.get(field) or {}
         if isinstance(value, dict) and value.get(name):
@@ -54,6 +55,8 @@ def _classify(status, failures):
     if status == "COMPLETE" or status == "AUDITED_SHORT_CAREER":
         return status
     messages = " ".join(failures.values()).casefold()
+    if any(term in messages for term in ("provider access blocked", "provider denied access", "access forbidden")):
+        return "BLOCKED_PROVIDER"
     if any(term in messages for term in ("http 403", "error 403", "http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
         return "RETRY_REQUIRED"
     if any(term in messages for term in ("ambiguous", "exact-name", "identity", "profile link not found", "no unique")):
@@ -71,7 +74,7 @@ def refresh_player_history_ledger(data, checked_at=None):
     checked_at = checked_at or datetime.now(timezone.utc).isoformat()
     key = fixture_key(data)
     squad_total = 0
-    counts = {name: 0 for name in ("COMPLETE", "AUDITED_SHORT_CAREER", "INCOMPLETE", "RETRY_REQUIRED", "IDENTITY_UNVERIFIED")}
+    counts = {name: 0 for name in ("COMPLETE", "AUDITED_SHORT_CAREER", "INCOMPLETE", "RETRY_REQUIRED", "IDENTITY_UNVERIFIED", "BLOCKED_PROVIDER")}
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             if not isinstance(player, dict) or not str(player.get("name") or "").strip():
@@ -110,6 +113,8 @@ def refresh_player_history_ledger(data, checked_at=None):
                 next_action = "retry_failed_provider_or_use_another_source"
             elif state == "IDENTITY_UNVERIFIED":
                 next_action = "resolve_exact_player_identity_before_importing_records"
+            elif state == "BLOCKED_PROVIDER":
+                next_action = "use_an_alternative_source_or_request_provider_access"
             else:
                 next_action = "discover_and_verify_additional_scorecards"
             sources = list(dict.fromkeys(
@@ -132,7 +137,7 @@ def refresh_player_history_ledger(data, checked_at=None):
         "target_match_key": key,
         "published_squad_player_count": squad_total,
         "status_counts": counts,
-        "complete": squad_total > 0 and counts["INCOMPLETE"] == 0 and counts["RETRY_REQUIRED"] == 0 and counts["IDENTITY_UNVERIFIED"] == 0,
+        "complete": squad_total > 0 and counts["INCOMPLETE"] == 0 and counts["RETRY_REQUIRED"] == 0 and counts["IDENTITY_UNVERIFIED"] == 0 and counts["BLOCKED_PROVIDER"] == 0,
         "checked_at": checked_at,
     }
     return data
