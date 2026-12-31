@@ -494,10 +494,34 @@ def main():
         team_names,
     )
     same.pop("matches", None)
+    audit_counts = same.get("coverage_by_team") or {}
+    audit_index = same.get("coverage_index") or {}
+    audit_url = urlparse(str(same.get("coverage_source_url") or ""))
+    audited_by_team = {}
+    for name in team_names:
+        count = audit_counts.get(name)
+        if isinstance(count, int) and not isinstance(count, bool) and 1 <= count <= 5:
+            audited_by_team[name] = (by_team.get(name) or [])[:count]
+    audit_ok = (
+        same.get("coverage_complete") is True
+        and audit_index.get("complete") is True
+        and audit_url.scheme == "https" and bool(audit_url.netloc)
+        and len(team_names) == 2
+        and all(
+            isinstance(audit_counts.get(name), int)
+            and not isinstance(audit_counts.get(name), bool)
+            and 1 <= audit_counts.get(name) <= 5
+            and len(audited_by_team.get(name) or []) == audit_counts.get(name)
+            for name in team_names
+        )
+    )
     same.update({
-        "verified": len(team_names) == 2 and all(len(by_team.get(name) or []) == 5 for name in team_names),
-        "by_team": by_team,
-        "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist.",
+        # Google-discovered scorecards can supplement an audited panel, but
+        # row counts alone can never establish exhaustive venue coverage.
+        # Retain audited shortfalls exactly when the index proves fewer than five.
+        "verified": bool(audit_ok),
+        "by_team": audited_by_team if audit_ok else by_team,
+        "source": "Google-discovered exact-ground rows; verification requires an independent exhaustive venue audit.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
