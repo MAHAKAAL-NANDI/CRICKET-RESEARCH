@@ -819,6 +819,9 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
             career = player.get("history_career_coverage")
             if isinstance(career, dict):
                 career["coverage_complete"] = False
+            # A prior check cannot certify the smaller post-purge history set.
+            player.pop("history_checked_at", None)
+            player["history_sources_checked"] = []
     profile = resolve_google_profile(name, searcher=searcher, fetcher=fetcher)
     fetcher = fetcher or fetch
     matches_url = profile["url"].rstrip("/") + "/matches"
