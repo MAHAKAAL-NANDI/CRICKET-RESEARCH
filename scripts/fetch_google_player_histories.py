@@ -34,6 +34,7 @@ from scripts.fetch_espn_player_histories import (
 
 GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
+_DDG_BREAKER = {"open": False, "reason": ""}
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 
 # Verified current-squad fallback candidates. Google discovery still runs first;
@@ -180,16 +181,41 @@ class DuckDuckGoResultParser(HTMLParser):
             self.urls.append(urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, "")))
 
 
+class DuckDuckGoChallengeError(RuntimeError):
+    pass
+
+
 def duckduckgo_search_links(query, searcher=None):
-    """Run a secondary public search-engine query after Google discovery fails."""
+    """Run DDG only until its first explicit challenge/deferred response."""
+    if _DDG_BREAKER["open"]:
+        return []
     search = searcher or fetch
     url = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": query})
-    page = search(url)
+    try:
+        page = search(url)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 202:
+            _DDG_BREAKER.update({"open": True, "reason": "HTTP 202 challenge/deferred"})
+            raise DuckDuckGoChallengeError(_DDG_BREAKER["reason"]) from None
+        raise
+    status = getattr(page, "status_code", getattr(page, "status", 200))
+    if status == 202:
+        _DDG_BREAKER.update({"open": True, "reason": "HTTP 202 challenge/deferred"})
+        raise DuckDuckGoChallengeError(_DDG_BREAKER["reason"])
     body = getattr(page, "text", page)
     if isinstance(body, bytes):
         body = body.decode("utf-8", errors="replace")
+    text_body = str(body or "")
+    lowered = text_body.casefold()
+    challenge_markers = (
+        "anomaly-modal", "bot challenge", "automated requests", "captcha",
+        "unusual traffic", "challenge-platform",
+    )
+    if any(marker in lowered for marker in challenge_markers):
+        _DDG_BREAKER.update({"open": True, "reason": "HTTP 200 challenge HTML"})
+        raise DuckDuckGoChallengeError(_DDG_BREAKER["reason"])
     parser = DuckDuckGoResultParser()
-    parser.feed(str(body or ""))
+    parser.feed(text_body)
     return parser.urls
 
 
@@ -204,6 +230,9 @@ def duckduckgo_cricbuzz_candidates(player_name, target_date, player_id=None, sea
     for query in queries:
         try:
             urls = duckduckgo_search_links(query, searcher=searcher)
+        except DuckDuckGoChallengeError as exc:
+            print(f"DuckDuckGo breaker opened during Cricbuzz fallback: {exc}")
+            break
         except Exception as exc:
             print(f"DuckDuckGo Cricbuzz fallback query failed for {name}: {exc}")
             continue
@@ -229,6 +258,9 @@ def duckduckgo_espn_profile_candidates(player_name, searcher=None):
     for query in queries:
         try:
             urls = duckduckgo_search_links(query, searcher=searcher)
+        except DuckDuckGoChallengeError as exc:
+            print(f"DuckDuckGo breaker opened during ESPN profile fallback: {exc}")
+            break
         except Exception as exc:
             print(f"DuckDuckGo ESPN profile fallback query failed for {name}: {exc}")
             continue
@@ -982,6 +1014,7 @@ def collection_failure_reason(final_count, source_errors, history_status=None):
 
 
 def main(searcher=None, fetcher=None):
+    _DDG_BREAKER.update({"open": False, "reason": ""})
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
     target_date = str(target.get("date") or "")
