@@ -9,7 +9,7 @@ from scripts.fetch_espn_player_histories import (
 )
 
 class ESPNPlayerHistoryTests(unittest.TestCase):
-    def test_current_bbl_squad_players_have_verified_profile_ids(self):
+    def test_current_bbl_squad_players_have_candidate_profile_ids(self):
         expected = {
             "hugoburdon": "1292752",
             "matthewgilkes": "1081730",
@@ -43,6 +43,9 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertEqual(record["match_id"], "espn_scorecard:1545498")
         self.assertEqual(record["format"], "T20")
+        self.assertNotIn("fetched_at", record)
+        from scripts.history_provenance import is_complete_history_provenance
+        self.assertFalse(is_complete_history_provenance(record))
         self.assertEqual(record["batting"]["runs"], 31)
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
