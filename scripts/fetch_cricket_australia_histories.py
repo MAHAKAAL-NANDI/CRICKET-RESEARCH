@@ -121,6 +121,25 @@ def player_id(row):
     return str(first(dict(row or {}), ["playerId", "batsmanId", "batterId", "bowlerId", "cricketerId"]) or "")
 
 
+
+def collect_official_player_ids(card,wanted,players,player_ids,conflicts):
+    """Join CA scorecard roster IDs only on exact canonical player names."""
+    for roster_player in card.get("players") or []:
+        pid=str(first(roster_player,["id","playerId","cricketerId"]) or "").strip()
+        pname=str(roster_player.get("displayName") or roster_player.get("name") or "")
+        key=wanted_key(pname,wanted)
+        if (not pid or key not in players or key in conflicts
+                or canonical_player_name(pname)!=canonical_player_name(players[key].get("name"))):
+            continue
+        prior=player_ids.get(key)
+        if prior is None:
+            player_ids[key]=pid
+        elif prior!=pid:
+            player_ids.pop(key,None)
+            conflicts.add(key)
+            players[key]["cricket_australia_player_id_status"]="conflicting_scorecard_ids"
+
+
 def batting(row, player_names):
     row=dict(row or {}); player=player_names.get(player_id(row),"")
     runs=integer(first(row,["runsScored","runs","score"]))
@@ -375,19 +394,7 @@ def main():
                 try:
                     f,card=future.result()
                     fixtures_checked += 1
-                    for roster_player in card.get("players") or []:
-                        pid=str(first(roster_player,["id","playerId","cricketerId"]) or "").strip()
-                        pname=str(roster_player.get("displayName") or roster_player.get("name") or "")
-                        key=wanted_key(pname,wanted)
-                        if (pid and key in players and key not in ca_player_id_conflicts
-                                and canonical_player_name(pname)==canonical_player_name(players[key].get("name"))):
-                            prior=ca_player_ids.get(key)
-                            if prior is None:
-                                ca_player_ids[key]=pid
-                            elif prior != pid:
-                                ca_player_ids.pop(key,None)
-                                ca_player_id_conflicts.add(key)
-                                players[key]["cricket_australia_player_id_status"]="conflicting_scorecard_ids"
+                    collect_official_player_ids(card,wanted,players,ca_player_ids,ca_player_id_conflicts)
                     for k,row in parse(f,card,wanted,target_date).items():
                         merge(players[k],[row])
                 except Exception as exc:
