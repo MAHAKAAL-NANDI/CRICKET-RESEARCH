@@ -9,6 +9,10 @@ from scripts.espn_failure_diagnostics import (
 )
 
 class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
+    def test_unicode_name_normalization_does_not_collapse_accented_names(self):
+        from scripts.espn_profile_registry import norm
+        self.assertNotEqual(norm("Mohammad Nabí"), norm("Mohammad Nabi"))
+
     def test_batting_only_rows_get_explicit_did_not_bowl_status(self):
         rows = [{
             "date": "2026-12-20",
