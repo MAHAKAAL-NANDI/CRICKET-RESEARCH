@@ -439,5 +439,23 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         )
 
 
+    def test_fixture_title_team_separator_variants_and_order_are_validated(self):
+        expected = ["Perth Scorchers", "Sydney Thunder"]
+        for title in (
+            "Perth Scorchers v Sydney Thunder: match preview",
+            "Perth Scorchers vs Sydney Thunder: match preview",
+            "Perth Scorchers vs. Sydney Thunder: match preview",
+            "Perth Scorchers versus Sydney Thunder: match preview",
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(loader.title_matches_fixture_teams(title, expected))
+        self.assertFalse(loader.title_matches_fixture_teams(
+            "Sydney Thunder v Perth Scorchers: match preview", expected
+        ))
+        self.assertFalse(loader.title_matches_fixture_teams(
+            "Perth Scorchers v Brisbane Heat: match preview", expected
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()
