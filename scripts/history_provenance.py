@@ -135,6 +135,18 @@ and remains blocked until a persisted byte-verifiable scorecard artifact exists.
         if is_unverified_espn_profile_summary(record):
             return False
         date.fromisoformat(match_date[:10])
+        snapshot_latest = str(record.get("source_snapshot_latest_match_date") or "").strip()
+        if snapshot_latest:
+            target_match_date = str(record.get("target_match_date") or "").strip()
+            if not target_match_date:
+                return False
+            target_day = date.fromisoformat(target_match_date[:10])
+            snapshot_day = date.fromisoformat(snapshot_latest[:10])
+            # Historical mirror/archive rows remain useful research evidence,
+            # but cannot certify the latest ten appearances when the archive
+            # snapshot is more than 45 days behind the target fixture.
+            if (target_day - snapshot_day).days > 45:
+                return False
         timestamp = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
         if timestamp.tzinfo is None or timestamp > datetime.now(timezone.utc) + timedelta(minutes=5):
             return False
