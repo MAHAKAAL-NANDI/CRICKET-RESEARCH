@@ -16,7 +16,8 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         nfd = unicodedata.normalize("NFD", nfc)
         self.assertEqual(norm(nfc), norm(nfd))
         self.assertNotEqual(norm("Mohammad Nabí"), norm("Mohammad Nabi"))
-        self.assertNotEqual(norm("Mitch Perry"), norm("Mitchperry"))
+        from scripts.espn_profile_registry import identity_name_matches
+        self.assertFalse(identity_name_matches("Mitchperry HOME", "Mitch Perry"))
 
     def test_batting_only_rows_get_explicit_did_not_bowl_status(self):
         rows = [{
