@@ -162,6 +162,31 @@ class SquadPreviewValidationTests(unittest.TestCase):
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
 
+    def test_unverified_configured_squad_candidate_cannot_pass_preview_gate(self):
+        data = self.sample()
+        data["squad_source"] = {
+            "source": "https://www.cricbuzz.com/cricket-match-squads/12345/test",
+            "status": "configured_squad_candidate",
+            "fixture_key": "Team A|Team B|2099-12-20",
+            "refresh_verified": False,
+            "snapshot_verified": False,
+            "note": "Configured names are unverified candidates only.",
+        }
+        with self.assertRaisesRegex(SystemExit, "no fixture-bound published squad"):
+            self.validate(data)
+
+    def test_published_match_squad_without_live_or_snapshot_verification_is_rejected(self):
+        data = self.sample()
+        data["squad_source"] = {
+            "source": "https://www.cricbuzz.com/cricket-match-squads/12345/test",
+            "status": "published_match_squads",
+            "fixture_key": "Team A|Team B|2099-12-20",
+            "refresh_verified": False,
+            "snapshot_verified": False,
+        }
+        with self.assertRaisesRegex(SystemExit, "no fixture-bound published squad"):
+            self.validate(data)
+
     def test_rejects_player_history_missing_row_level_provenance(self):
         cases = {
             "source_name": ("source_name",),
