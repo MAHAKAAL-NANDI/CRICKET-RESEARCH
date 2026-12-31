@@ -178,6 +178,17 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
                 self.assertIn("HTTP " + str(status), str(raised.exception))
                 self.assertEqual(urlopen.call_count, 1, "must not issue proxy fallback request")
 
+    def test_captured_live_espn_profile_heading_fixture_verifies_identity(self):
+        from pathlib import Path
+        from scripts.fetch_espncricinfo_statsguru_direct import PlayerIdentityParser
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_profile_austin_anlezark_heading.html"
+        parser = PlayerIdentityParser()
+        parser.feed(fixture.read_text(encoding="utf-8"))
+        self.assertEqual(parser.identity_text, ["Austin Anlezark HOME"])
+        self.assertTrue(any(statsguru_identity_name_matches(value, "Austin Anlezark")
+                            for value in parser.identity_text))
+
     def test_direct_entrypoints_import_from_outside_repository_root(self):
         import subprocess
         import sys
