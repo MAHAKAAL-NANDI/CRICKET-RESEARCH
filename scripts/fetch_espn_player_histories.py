@@ -133,27 +133,36 @@ def parse_bowling(value):
 def rows_from_html(html):
     parser = MatchTableParser()
     parser.feed(html)
-    expected = ["match", "bat", "bowl", "date", "ground", "format"]
-    # Cricinfo has deployed both legacy "Bowl" and current "Wkt" headings.
-    # The position of the field remains the third column; accept either label.
-    expected_wkt = ["match", "bat", "wkt", "date", "ground", "format"]
+    required = {"match", "bat", "date", "ground", "format"}
     for table in parser.tables:
         for index, row in enumerate(table):
-            header = [norm(cell.get("value")) for cell in row]
-            if header[:6] not in (expected, expected_wkt):
+            headers = [norm(cell.get("value")) for cell in row]
+            # ESPN omits the bowling column entirely for players with no
+            # bowling entries. Other pages label that column "Wkt" instead
+            # of "Bowl". Accept both observed live layouts.
+            if len(headers) not in (5, 6) or not required.issubset(set(headers)):
                 continue
+            if headers[0] != "match" or headers[1] != "bat":
+                continue
+            bowling_index = next((i for i, value in enumerate(headers)
+                                  if value in {"bowl", "wkt"}), None)
+            if len(headers) == 6 and bowling_index is None:
+                continue
+            if len(headers) == 5 and bowling_index is not None:
+                continue
+            positions = {name: headers.index(name) for name in required}
             result = []
             for cells in table[index + 1:]:
-                if len(cells) < 6:
+                if len(cells) < len(headers):
                     continue
                 result.append({
-                    "match": cells[0].get("value", ""),
-                    "scorecard_url": cells[0].get("href", ""),
-                    "bat": cells[1].get("value", ""),
-                    "bowl": cells[2].get("value", ""),
-                    "date": cells[3].get("value", ""),
-                    "ground": cells[4].get("value", ""),
-                    "format": cells[5].get("value", ""),
+                    "match": cells[positions["match"]].get("value", ""),
+                    "scorecard_url": cells[positions["match"]].get("href", ""),
+                    "bat": cells[positions["bat"]].get("value", ""),
+                    "bowl": cells[bowling_index].get("value", "") if bowling_index is not None else "",
+                    "date": cells[positions["date"]].get("value", ""),
+                    "ground": cells[positions["ground"]].get("value", ""),
+                    "format": cells[positions["format"]].get("value", ""),
                 })
             return result
     return []
