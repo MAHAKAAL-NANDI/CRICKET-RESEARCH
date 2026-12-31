@@ -639,7 +639,7 @@ def build_same_ground_coverage_index(rows, team_names, target_date, source_url,
             for row in eligible
             if str(row.get("match_id") or "")
             and norm(team) in [norm(side) for side in re.split(
-                r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I
+                r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I
             )]
         }
         counts[team] = len(ids)
