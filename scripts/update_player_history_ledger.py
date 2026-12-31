@@ -105,6 +105,26 @@ def refresh_player_history_ledger(data, checked_at=None):
                 player["recent_matches"] = retained_records
             records = retained_records
             verified = [row for row in records if _record_is_verified(row)]
+            if len(retained_records) != len(records):
+                # A previously complete count may have included legacy ESPN
+                # profile/Statsguru summaries. Recompute it from retained evidence
+                # and force a fresh audit instead of preserving stale readiness.
+                player["history_verified_records"] = len(verified)
+                if player.get("history_status") in {
+                    "complete_last_10", "complete_career_under_10",
+                    "no_prior_appearances_confirmed",
+                }:
+                    player["history_status"] = (
+                        "partial_verified_history" if verified
+                        else "no_verified_records_in_checked_sources"
+                    )
+                    player["history_coverage_note"] = (
+                        f"{len(verified)}/10 independently sourced records remain after "
+                        "legacy ESPN rows were removed; coverage must be re-verified."
+                    )
+                    career = player.get("history_career_coverage")
+                    if isinstance(career, dict):
+                        career["coverage_complete"] = False
             # A fully reconciled short T20 career can arrive from the independent
             # career-audit collector with a provisional partial status. Let the
             # strict coverage validator decide whether the evidence is sufficient;
