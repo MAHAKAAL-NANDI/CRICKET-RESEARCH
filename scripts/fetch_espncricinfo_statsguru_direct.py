@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
-from scripts.espn_profile_registry import PLAYER_IDS, norm as registry_name_key
+from scripts.espn_profile_registry import PLAYER_IDS, norm as registry_name_key, identity_name_matches
 from scripts.espn_failure_diagnostics import build_espn_failure_view, STATSGURU_FAILURES_KEY
 from scripts.history_provenance import is_complete_history_provenance
 
@@ -112,15 +112,8 @@ class PlayerIdentityParser(HTMLParser):
 
 
 def statsguru_identity_name_matches(identity_value, requested_name):
-    """Match the exact leading player name plus a small known page-label suffix."""
-    wanted=registry_name_key(requested_name)
-    value=str(identity_value or "").strip()
-    # ESPN titles commonly separate the player identity from site/page labels.
-    leading=re.split(r"\s*[|–—:]\s*|\s+-\s+",value,maxsplit=1)[0]
-    normalized=registry_name_key(leading)
-    if normalized==wanted:
-        return True
-    return normalized in {wanted+"profile",wanted+"home",wanted+"statsguru"}
+    """Use the canonical shared exact ESPN profile identity matcher."""
+    return identity_name_matches(identity_value, requested_name)
 
 
 class PlayerSearchParser(HTMLParser):
