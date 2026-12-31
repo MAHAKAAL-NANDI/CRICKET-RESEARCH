@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from scripts.audit_advancecricket_short_careers import (
     audit_player,
+    capture_identity_page_evidence,
     profile_t20_total,
 )
 from scripts.validate_research_ready import validate_player_history_coverage
@@ -193,6 +194,72 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertFalse(changed)
         self.assertIn("only 1 verified scorecards", message)
         self.assertNotIn("history_career_coverage", player)
+
+
+    def test_identity_capture_fetches_and_hashes_real_source_bodies(self):
+        import hashlib
+        from unittest.mock import Mock
+
+        body = "<html>player-77 2000-02-03 Example Club Example Country</html>"
+        player = {"name": "Example Player", "history_identity_corroboration": {
+            "stable_player_id": "player-77", "date_of_birth": "2000-02-03",
+            "team": "Example Club", "country": "Example Country",
+            "source_urls": [
+                "https://www.cricket.com.au/player/example",
+                "https://advancecricket.com/player/example",
+            ],
+        }}
+        fetcher = Mock(return_value=body.encode("utf-8"))
+        captured, message = capture_identity_page_evidence(player, fetcher=fetcher)
+        self.assertTrue(captured, message)
+        evidence = player["history_identity_corroboration"]["source_evidence"]
+        self.assertEqual(len(evidence), 2)
+        self.assertEqual({item["content_sha256"] for item in evidence},
+                         {hashlib.sha256(body.encode("utf-8")).hexdigest()})
+        self.assertTrue(all(item["response_body"] == body for item in evidence))
+        self.assertTrue(all(item["retrieved_at"] for item in evidence))
+
+    def test_identity_capture_rejects_unapproved_hosts_and_missing_claims(self):
+        from unittest.mock import Mock
+
+        player = {"name": "Example Player", "history_identity_corroboration": {
+            "stable_player_id": "player-77", "date_of_birth": "2000-02-03",
+            "team": "Example Club", "country": "Example Country",
+            "source_urls": [
+                "https://attacker.example/player",
+                "https://another-attacker.example/player",
+            ],
+        }}
+        captured, message = capture_identity_page_evidence(
+            player, fetcher=Mock(return_value=(
+                b"<html>player-77 2000-02-03 Example Club Example Country</html>"
+            )),
+        )
+        self.assertFalse(captured)
+        self.assertIn("both approved", message)
+        self.assertNotIn("source_evidence", player["history_identity_corroboration"])
+
+        player["history_identity_corroboration"]["source_urls"] = [
+            "https://www.cricket.com.au/player/example",
+            "https://advancecricket.com/player/example",
+        ]
+        captured, message = capture_identity_page_evidence(
+            player, fetcher=Mock(return_value=b"<html>Example Player only</html>"),
+        )
+        self.assertFalse(captured)
+        self.assertIn("both approved", message)
+        self.assertNotIn("source_evidence", player["history_identity_corroboration"])
+
+    def test_identity_capture_requires_all_claims(self):
+        player = {"name": "Example Player", "history_identity_corroboration": {
+            "stable_player_id": "player-77", "date_of_birth": "2000-02-03",
+            "team": "Example Club", "country": "",
+            "source_urls": ["https://www.cricket.com.au/player/example",
+                            "https://advancecricket.com/player/example"],
+        }}
+        captured, message = capture_identity_page_evidence(player, fetcher=lambda _: b"")
+        self.assertFalse(captured)
+        self.assertIn("claims are missing", message)
 
 
 if __name__ == "__main__":
