@@ -311,18 +311,31 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             loader.load_verified_fixture_squad_snapshot(fixture, fixture["target_match"],
                                                         self.team_names, SystemExit("blocked"))
 
-    def test_preserve_mode_reports_live_source_failures_when_snapshot_is_absent(self):
+    def test_preserve_mode_keeps_configured_rosters_as_unverified_candidates_when_sources_fail(self):
         live_failure = (
             "Squad refresh: all live exact-fixture sources failed: "
             "Cricbuzz HTTP 403 | Cricket Australia HTTP 401"
         )
         with patch.object(loader, "fetch_live_published_squads",
                           side_effect=SystemExit(live_failure)):
-            with self.assertRaisesRegex(
-                SystemExit,
-                r"no verified official snapshot exists.*Cricbuzz HTTP 403.*Cricket Australia HTTP 401",
-            ):
-                loader.main(preserve_published_squads=True)
+            loader.main(preserve_published_squads=True)
+        data = self.read_research()
+        self.assertEqual([len(team["players"]) for team in data["teams"]], [12, 12])
+        self.assertEqual(data["squad_source"]["status"], "configured_squad_candidate")
+        self.assertFalse(data["squad_source"]["refresh_verified"])
+        self.assertFalse(data["squad_source"]["snapshot_verified"])
+        self.assertTrue(data["squad_source"]["live_evidence"]["configured_candidate"])
+        self.assertEqual(data["published_squads"]["status"], "configured_squad_candidate")
+        self.assertIn("HTTP 403", data["squad_source"]["live_refresh_error"])
+
+    def test_configured_candidate_is_never_promoted_to_verified_squad_snapshot(self):
+        live_failure = SystemExit("Cricbuzz HTTP 403")
+        with patch.object(loader, "fetch_live_published_squads", side_effect=live_failure):
+            loader.main(preserve_published_squads=True)
+        data = self.read_research()
+        self.assertNotEqual(data["squad_source"]["status"], "published_match_squads")
+        self.assertFalse(data["squad_source"]["snapshot_verified"])
+        self.assertFalse(data["squad_source"]["refresh_verified"])
 
     def test_squad_refresh_never_uses_cached_names_when_all_live_sources_fail(self):
         with patch.object(loader, "_fetch_cricket_australia_published_squads",
