@@ -412,6 +412,16 @@ def audit_no_prior_player(player):
     profile_url = NO_T20_PROFILE_URLS.get(norm(name))
     if not profile_url or player.get("recent_matches"):
         return False, "no zero-appearance profile configured or scorecards already exist"
+    identity = player.get("history_identity_corroboration") or {}
+    identity_sources = identity.get("source_evidence") or []
+    if not (
+        identity.get("stable_player_id")
+        and identity.get("date_of_birth")
+        and norm(identity.get("team")) 
+        and norm(identity.get("country"))
+        and len(identity_sources) >= 2
+    ):
+        return False, "exact cross-provider player identity has not been corroborated"
     official = list(player.get("history_no_appearances_evidence") or [])
     if len(official) != 1:
         return False, "complete official Cricket Australia zero-match scan is not available"
