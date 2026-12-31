@@ -21,7 +21,7 @@ def name_key(value):
 
 
 def norm(value):
-    # Registry keys are stored compactly; identity matching below uses tokens
+    # Registry keys are stored compactly; identity_name_matches uses tokens
     # so a missing token boundary cannot make two different names equivalent.
     return name_key(value).replace(" ", "")
 
