@@ -273,9 +273,11 @@ class BigBallsDataHistoryTests(unittest.TestCase):
 
         MODULE.RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
         MODULE.urllib.request.urlopen = limited
+        observed_state = {}
         try:
             with self.assertRaises(MODULE.ProviderRateLimitError):
                 MODULE.request_json("/v1/cricket/matches", "test-key")
+            observed_state = dict(MODULE.RATE_LIMIT_STATE)
             with self.assertRaises(MODULE.ProviderRateLimitError):
                 MODULE.request_json("/v1/cricket/matches/second", "test-key")
         finally:
@@ -283,8 +285,9 @@ class BigBallsDataHistoryTests(unittest.TestCase):
             MODULE.RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
 
         self.assertEqual(len(calls), 1)
-        self.assertEqual(MODULE.RATE_LIMIT_STATE["active"], False)
-        self.assertEqual(calls[0].split("/")[-1], "matches")
+        self.assertTrue(observed_state["active"])
+        self.assertEqual(observed_state["retry_after"], "90")
+        self.assertTrue(calls[0].split("?")[0].endswith("/v1/cricket/matches"))
 
 
 if __name__ == "__main__":
