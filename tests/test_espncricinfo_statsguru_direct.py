@@ -2,6 +2,7 @@ import unittest
 
 from scripts.fetch_espncricinfo_statsguru_direct import (
     finalize_history_rows, merge_source_failures, load_player, resolve_player_id,
+    statsguru_identity_name_matches, fetch,
 )
 from scripts.espn_failure_diagnostics import (
     PROFILE_FAILURES_KEY, STATSGURU_FAILURES_KEY, build_espn_failure_view,
@@ -137,6 +138,28 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         with patch("scripts.fetch_espncricinfo_statsguru_direct.fetch", return_value=synthetic):
             with self.assertRaisesRegex(RuntimeError, "page identity did not verify"):
                 load_player(player, before_date="2026-12-31")
+
+
+
+    def test_live_espn_profile_heading_suffix_matches_exact_name(self):
+        # Captured current ESPN profile markup uses the H1 suffix "HOME".
+        self.assertTrue(statsguru_identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
+        self.assertTrue(statsguru_identity_name_matches(
+            "Austin Anlezark Profile - Cricket Player Australia | Stats, Records, Video",
+            "Austin Anlezark",
+        ))
+        self.assertFalse(statsguru_identity_name_matches("Austin Anlezarkson HOME", "Austin Anlezark"))
+        self.assertFalse(statsguru_identity_name_matches("Different Player | ESPNcricinfo", "Austin Anlezark"))
+
+    def test_statsguru_403_diagnostic_preserves_proxy_failure(self):
+        from unittest.mock import patch
+        import urllib.error
+
+        original = urllib.error.HTTPError("https://stats.espncricinfo.com/page", 403, "Forbidden", {}, None)
+        proxy = urllib.error.HTTPError("https://r.jina.ai/page", 403, "Forbidden", {}, None)
+        with patch("urllib.request.urlopen", side_effect=[original, proxy]):
+            with self.assertRaisesRegex(RuntimeError, "ESPNcricinfo HTTP 403 Forbidden.*Jina Reader fallback failed"):
+                fetch("https://stats.espncricinfo.com/ci/engine/player/1357425.html?class=6")
 
 if __name__ == "__main__":
     unittest.main()
