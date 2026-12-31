@@ -65,7 +65,12 @@ def _classify(status, failures):
     if status == "COMPLETE" or status == "AUDITED_SHORT_CAREER":
         return status
     messages = " ".join(failures.values()).casefold()
-    if any(term in messages for term in ("provider access blocked", "provider denied access", "access forbidden", "http error 403", "403: forbidden", "forbidden", "unauthorized", "http error 401", "401: unauthorized")):
+    if any(term in messages for term in (
+        "provider access blocked", "provider denied access", "access forbidden",
+        "http error 403", "403: forbidden", "search_blocked_403", "forbidden",
+        "unauthorized", "http error 401", "401: unauthorized", "search_blocked_401",
+        "search_challenge", "captcha", "recaptcha", "unusual traffic",
+    )):
         return "BLOCKED_PROVIDER"
     if any(term in messages for term in ("http 403", "error 403", "http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit", "unauthorized", "http 401", "error 401")):
         return "RETRY_REQUIRED"
