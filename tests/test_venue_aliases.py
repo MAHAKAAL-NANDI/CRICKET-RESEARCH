@@ -109,5 +109,31 @@ class VenueAliasTests(unittest.TestCase):
         self.assertEqual(selected_page_gender("<button>Men's Women's</button>"), "unknown")
 
 
+
+    def test_fenstats_empty_failure_preserves_independent_same_ground_audit(self):
+        from scripts.fetch_fenstats_venue import apply_filtered_rows
+        audit = {
+            "verified": True,
+            "coverage_complete": True,
+            "coverage_source_url": "https://cricsheet.org/downloads/bbl_male_json.zip",
+            "coverage_by_team": {"Sydney Sixers": 5, "Melbourne Renegades": 5},
+            "coverage_index": {"complete": True},
+            "by_team": {"Sydney Sixers": [{"date": "2026-01-01"}],
+                        "Melbourne Renegades": [{"date": "2026-01-02"}]},
+        }
+        data = {
+            "target_match": {
+                "team_1": "Sydney Sixers", "team_2": "Melbourne Renegades",
+                "venue": "Melbourne Cricket Ground", "gender": "male",
+            },
+            "venue_last_10_matches": [],
+            "same_ground_last_5": audit,
+        }
+        apply_filtered_rows(data, "Melbourne Cricket Ground", [], None)
+        self.assertIs(data["same_ground_last_5"], audit)
+        self.assertTrue(data["same_ground_last_5"]["verified"])
+        self.assertTrue(data["same_ground_last_5"]["coverage_complete"])
+
+
 if __name__ == "__main__":
     unittest.main()
