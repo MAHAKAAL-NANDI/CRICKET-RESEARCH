@@ -1175,10 +1175,9 @@ def main():
         bbl_ground_index["historical_snapshot_only"] = True
         bbl_ground_index["mirror_revision"] = CRICSHEET_MIRROR_AUDIT.get("revision")
         bbl_ground_index["mirror_latest_match_date"] = CRICSHEET_MIRROR_AUDIT.get("latest_match_date")
-        same_ground["coverage_complete"] = False
-        same_ground["verified"] = False
-        same_ground["coverage_index"] = bbl_ground_index
-        data["same_ground_last_5"] = same_ground
+        # Do not overwrite same_ground_last_5 here: FenStats may already
+        # have supplied an independent exhaustive current-venue audit. The
+        # historical mirror is excluded from venue/H2H collection entirely.
     else:
         data.pop("cricsheet_mirror_fallback", None)
     print(f"Exact-ground Cricsheet records found: {len(ground_found)}; merged venue sample: {len(merged_venue)}.")
