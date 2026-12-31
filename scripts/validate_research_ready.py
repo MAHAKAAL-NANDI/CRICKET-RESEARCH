@@ -218,7 +218,7 @@ def validate_player_history_coverage(player):
                 return False, f"{name} zero-appearance evidence has an invalid structure."
             url=str(item.get("source_url") or "").strip()
             parsed=urlparse(url)
-            host=(parsed.hostname or "").casefold()
+            host=(parsed.hostname or "").rstrip(".").encode("idna").decode("ascii").casefold()
             if host.startswith("www."): host=host[4:]
             digest=str(item.get("content_sha256") or "").casefold()
             retrieved=str(item.get("retrieved_at") or "")
@@ -298,7 +298,7 @@ def validate_player_history_coverage(player):
                     return False, f"{name} official scorecard evidence contains duplicate URLs."
                 for source_value in source_urls:
                     source_parsed = urlparse(str(source_value or ""))
-                    source_host = (source_parsed.hostname or "").casefold()
+                    source_host = (source_parsed.hostname or "").rstrip(".").encode("idna").decode("ascii").casefold()
                     if source_host.startswith("www."):
                         source_host = source_host[4:]
                     source_is_official = (
