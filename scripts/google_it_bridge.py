@@ -175,9 +175,9 @@ def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
     venue_id = str(target.get("venue_id") or "").strip()
     venue_slug = str(target.get("venue_slug") or "").strip()
     venue_name = str(target.get("venue") or "").strip()
-    if not venue_name:
-        return None, "missing_venue_name"
     if not venue_id and not venue_slug:
+        if not venue_name:
+            return None, "missing_venue_identity"
         return {"venue_id": "", "venue_slug": "", "venue_name": venue_name,
                 "numeric_venue_id": False, "identity_source": "fixture_name_only"}, ""
     if not venue_id or not venue_slug:
@@ -188,6 +188,8 @@ def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
         return {"venue_id": venue_id, "venue_slug": venue_slug,
                 "venue_name": venue_name, "numeric_venue_id": True,
                 "identity_source": "fixture_provider_identity"}, ""
+    if not venue_name:
+        return None, "missing_venue_identity"
     # Legacy text IDs/slugs are aliases, never provider identity. Match only
     # against the canonical ground name and learn provider IDs from verified rows.
     return {"venue_id": "", "venue_slug": "", "venue_name": venue_name,
