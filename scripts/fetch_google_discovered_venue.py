@@ -497,6 +497,11 @@ def main():
     audit_counts = same.get("coverage_by_team") or {}
     audit_index = same.get("coverage_index") or {}
     audit_url = urlparse(str(same.get("coverage_source_url") or ""))
+    audited_by_team = {}
+    for name in team_names:
+        count = audit_counts.get(name)
+        if isinstance(count, int) and not isinstance(count, bool) and 1 <= count <= 5:
+            audited_by_team[name] = (by_team.get(name) or [])[:count]
     audit_ok = (
         same.get("coverage_complete") is True
         and audit_index.get("complete") is True
@@ -506,15 +511,16 @@ def main():
             isinstance(audit_counts.get(name), int)
             and not isinstance(audit_counts.get(name), bool)
             and 1 <= audit_counts.get(name) <= 5
-            and len(by_team.get(name) or []) == audit_counts.get(name)
+            and len(audited_by_team.get(name) or []) == audit_counts.get(name)
             for name in team_names
         )
     )
     same.update({
         # Google-discovered scorecards can supplement an audited panel, but
         # row counts alone can never establish exhaustive venue coverage.
+        # Retain audited shortfalls exactly when the index proves fewer than five.
         "verified": bool(audit_ok),
-        "by_team": by_team,
+        "by_team": audited_by_team if audit_ok else by_team,
         "source": "Google-discovered exact-ground rows; verification requires an independent exhaustive venue audit.",
     })
     data["same_ground_last_5"] = same
