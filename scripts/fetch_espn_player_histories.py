@@ -288,13 +288,11 @@ def main():
                     fresh.append(record)
             player["espn_profile_summary_diagnostics"] = fresh
             verified_existing = len(existing)
+            changed += 1
             if verified_existing < 10:
                 failures += 1
             print(f"{name}: ESPNcricinfo profile summary produced {len(fresh)} diagnostic rows; "
                   f"existing verified history retained at {verified_existing}/10. Summary rows do not count.")
-            print(f"{name}: ESPNcricinfo supplied {len(fresh)} rows; retained {len(ordered)}/10 verified records.")
-            if len(ordered) < 10:
-                failures += 1
     print(f"ESPNcricinfo history supplement updated {changed} players; unresolved players: {failures}.")
     data["espncricinfo_direct_failures"] = build_espn_failure_view(data)
     # Persist diagnostic changes even when no player-history rows changed.
