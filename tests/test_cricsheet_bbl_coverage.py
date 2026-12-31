@@ -8,6 +8,7 @@ from scripts.fetch_cricsheet_histories import (
     build_same_ground_coverage_index,
     fetch_archive,
     fetch_register_rows,
+    verified_t20_appearances,
     PEOPLE_REGISTER_URL,
 )
 
@@ -93,6 +94,27 @@ class CricsheetBBLCoverageTests(unittest.TestCase):
         self.assertFalse(index["complete"])
         self.assertEqual(index["venue_match_count"], 0)
 
+
+
+    def test_stale_mirror_snapshot_rows_do_not_count_toward_current_history_readiness(self):
+        player = {
+            "recent_matches": [{
+                "date": "2025-12-01",
+                "opponent": "Sydney Sixers",
+                "format": "T20",
+                "gender": "male",
+                "match_id": "bbl-1",
+                "source": (
+                    "https://huggingface.co/datasets/jeyasuryaur/cricket-data-by-cricsheet/"
+                    "resolve/0fe0db8cfea7d9106367fd850c01484356cf9712/bbl_json/1493281.json"
+                ),
+                "source_snapshot_latest_match_date": "2026-01-25",
+                "batting": {"runs": 10},
+                "bowling": {"wickets": 0},
+            }],
+        }
+        self.assertEqual(verified_t20_appearances(player, "2027-01-01"), 0)
+        self.assertEqual(verified_t20_appearances(player, "2026-02-01"), 1)
 
     def test_huggingface_cricsheet_mirror_has_explicit_mirror_provenance(self):
         url = (
