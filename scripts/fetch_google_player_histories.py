@@ -805,6 +805,9 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
             and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
         )
         player["history_verified_records"] = verified_count
+        # A prior check cannot certify the smaller post-purge history set.
+        player.pop("history_checked_at", None)
+        player["history_sources_checked"] = []
         if (
             player.get("history_status") == "complete_last_10" and verified_count < 10
         ) or player.get("history_status") in {
@@ -821,8 +824,6 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
             career = player.get("history_career_coverage")
             if isinstance(career, dict):
                 career["coverage_complete"] = False
-            # A prior check cannot certify the smaller post-purge history set.
-            player.pop("history_checked_at", None)
             player["history_sources_checked"] = []
     profile = resolve_google_profile(name, searcher=searcher, fetcher=fetcher)
     fetcher = fetcher or fetch
