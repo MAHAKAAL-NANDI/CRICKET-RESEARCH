@@ -1,5 +1,6 @@
 """Canonical scorecard-row provenance shared by collectors and report gates."""
 from datetime import date, datetime, timedelta, timezone
+import re
 from urllib.parse import urlsplit
 
 SOURCE_NAMES_BY_HOST = {
@@ -8,6 +9,7 @@ SOURCE_NAMES_BY_HOST = {
     "cricket.com.au": "Cricket Australia official scorecard",
     "cricbuzz.com": "Cricbuzz scorecard",
     "espncricinfo.com": "ESPNcricinfo scorecard",
+    "cricinfo.com": "ESPNcricinfo scorecard",
     "cricketarchive.com": "CricketArchive scorecard",
     "bigballsdata.com": "BigBallsData scorecard",
     "opencricket.org": "OpenCricket scorecard",
@@ -78,6 +80,17 @@ def is_complete_history_provenance(record):
         canonical_name = source_name_for_url(source_url)
         if canonical_name and source_name != canonical_name:
             return False
+        host = (parsed_url.hostname or "").casefold()
+        if host.startswith("www."):
+            host = host[4:]
+        if host.startswith("m."):
+            host = host[2:]
+        # ESPN profile match tables are summaries, not fetched scorecards.
+        # Require a content hash from the independently retrieved scorecard
+        # before an ESPN-hosted row can satisfy provenance/readiness.
+        if host in {"espncricinfo.com", "cricinfo.com"}:
+            if not re.fullmatch(r"[0-9a-f]{64}", str(record.get("content_sha256") or "").casefold()):
+                return False
         date.fromisoformat(match_date[:10])
         timestamp = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
         if timestamp.tzinfo is None or timestamp > datetime.now(timezone.utc) + timedelta(minutes=5):
