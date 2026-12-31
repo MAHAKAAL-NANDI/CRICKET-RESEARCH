@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SOURCE_LABEL = "ESPNcricinfo player match-history and scorecard links"
 from scripts.espn_profile_registry import PROFILE_IDS, norm
