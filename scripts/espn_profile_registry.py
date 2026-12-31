@@ -2,8 +2,13 @@
 import re
 
 
+def name_key(value):
+    """Normalize names into Unicode-aware word tokens without accent collisions."""
+    return " ".join(re.findall(r"[^\\W_]+", str(value or "").casefold(), flags=re.UNICODE))
+
+
 def norm(value):
-    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+    return name_key(value).replace(" ", "")
 
 def identity_name_matches(identity_value, requested_name):
     """Shared exact-leading-identity matcher for ESPN profile and Statsguru pages."""
