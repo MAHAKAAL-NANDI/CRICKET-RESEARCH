@@ -216,7 +216,7 @@ def scorecard_is_valid(html, player_name):
     if norm(player_name) not in norm(text):
         return False
     is_top_end = "top end t20" in folded or "2024 top end series" in folded
-    is_t20 = "t20" in folded or bool(re.search(r"\\b20\\s+overs?\\s+maximum\\b", folded))
+    is_t20 = "t20" in folded or bool(re.search(r"\b20\s+overs?\s+maximum\b", folded))
     if not (is_top_end and is_t20):
         return False
     if (any(term in folded for term in ("no result", "abandoned", "match abandoned", "cancelled"))
