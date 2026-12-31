@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.fetch_espncricinfo_statsguru_direct import finalize_history_rows
+from scripts.fetch_espncricinfo_statsguru_direct import finalize_history_rows, merge_source_failures
 
 
 class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
@@ -103,6 +103,26 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertEqual(count, 0)
         self.assertEqual(normalized[0]["date"], "2026-12-12")
 
+
+    def test_verified_local_registry_resolves_anlezark_without_google(self):
+        from unittest.mock import patch
+        from scripts.fetch_espncricinfo_statsguru_direct import resolve_player_id
+
+        with patch("scripts.fetch_espncricinfo_statsguru_direct.load_player_meta_rows", return_value=[]):
+            self.assertEqual(resolve_player_id("Austin Anlezark"), "1357425")
+            self.assertEqual(resolve_player_id("Liam Blackford"), "1295849")
+
+    def test_statsguru_failure_merge_preserves_other_espn_collector_failures(self):
+        existing = {
+            "Mitch Perry": "ESPN profile collector: HTTP 403",
+            "Hamish McKenzie": "Google profile resolution unavailable",
+        }
+        previous_statsguru = {"Hamish McKenzie": "old Statsguru failure"}
+        current_statsguru = {"Tom Straker": "Statsguru batting table missing"}
+        merged = merge_source_failures(existing, previous_statsguru, current_statsguru)
+        self.assertEqual(merged["Mitch Perry"], "ESPN profile collector: HTTP 403")
+        self.assertNotIn("Hamish McKenzie", merged)
+        self.assertEqual(merged["Tom Straker"], "Statsguru batting table missing")
 
 if __name__ == "__main__":
     unittest.main()
