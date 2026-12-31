@@ -831,8 +831,13 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
             diagnostic.pop(field, None)
         diagnostic["profile_id"] = str(profile["player_id"])
         diagnostic["profile_url"] = profile["url"]
+        diagnostic["identity_status"] = "name_match_only_unverified"
+        diagnostic["verification_status"] = "unverified_profile_summary"
         diagnostic["diagnostic_source"] = "ESPNcricinfo profile match summary"
-        diagnostic["diagnostic_reason"] = "Abbreviated profile summary; full scorecard not independently fetched and verified."
+        diagnostic["diagnostic_reason"] = (
+            "Abbreviated profile summary only; no independent identity corroboration "
+            "or fetched and validated full scorecard."
+        )
         diagnostics.append(diagnostic)
 
     existing = list(player.get("espn_profile_summary_diagnostics") or [])
