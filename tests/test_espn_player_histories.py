@@ -119,6 +119,22 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["batting"]["runs"], 16)
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
+    def test_live_austin_anlezark_profile_heading_and_match_table_parse(self):
+        from pathlib import Path
+        from scripts.espn_profile_registry import identity_name_matches
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_live_capture.html"
+        html = fixture.read_text(encoding="utf-8")
+        self.assertIn("<h1", html)
+        self.assertTrue(identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
+        rows = rows_from_html(html)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["match"], "Victoria vs South Aust")
+        self.assertEqual(rows[0]["date"], "24-Nov-2026")
+        self.assertEqual(rows[0]["ground"], "Adelaide")
+        self.assertEqual(rows[0]["format"], "FC")
+        self.assertEqual(rows[0]["scorecard_url"].rsplit("/", 2)[-2], "1544878")
+
     def test_womens_t20i_record_uses_verified_target_gender(self):
         row = {
             "match": "South Africa Women vs India Women",
