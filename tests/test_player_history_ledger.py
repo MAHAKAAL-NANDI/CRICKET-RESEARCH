@@ -184,6 +184,33 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
             for row in player["recent_matches"]
         ))
 
+    def test_legacy_espn_purge_downgrades_stale_complete_status_below_ten(self):
+        summary = {
+            "date": "2026-12-20", "match_date": "2026-12-20",
+            "opponent": "Summary Opponent", "format": "T20", "gender": "male",
+            "match_id": "espn_scorecard:98765",
+            "source": "https://stats.espncricinfo.com/ci/engine/player/123.html",
+            "source_url": "https://stats.espncricinfo.com/ci/engine/player/123.html",
+            "source_name": "ESPNcricinfo scorecard",
+            "fetched_at": "2026-12-20T12:00:00Z",
+            "content_sha256": "a" * 64,
+            "batting": {"runs": 34}, "bowling": {"status": "did_not_bowl"},
+        }
+        player = {
+            "name": "Player A", "recent_matches": make_records(6) + [summary],
+            "history_status": "complete_last_10", "history_verified_records": 10,
+            "history_required_records": 10,
+        }
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "teams": [{"name": "A", "players": [player]}],
+        }
+        refresh_player_history_ledger(data, "2026-12-29T00:00:00Z")
+        self.assertEqual(len(player["recent_matches"]), 6)
+        self.assertEqual(player["history_verified_records"], 6)
+        self.assertEqual(player["history_status"], "partial_verified_history")
+        self.assertFalse(data["player_history_ledger"]["complete"])
+
     def test_partial_records_are_never_promoted_to_complete(self):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
