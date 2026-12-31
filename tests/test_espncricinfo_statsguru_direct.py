@@ -2,7 +2,7 @@ import unittest
 
 from scripts.fetch_espncricinfo_statsguru_direct import (
     finalize_history_rows, load_player, resolve_player_id,
-    statsguru_identity_name_matches, fetch,
+    statsguru_identity_name_matches, fetch, _verified_history_records,
 )
 from scripts.espn_failure_diagnostics import (
     PROFILE_FAILURES_KEY, STATSGURU_FAILURES_KEY, build_espn_failure_view,
@@ -76,6 +76,19 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("partial histories block report readiness", reason)
 
+    def test_verified_record_filter_retains_only_provenance_complete_scorecards(self):
+        complete = {
+            "date": "2026-12-20", "opponent": "A", "match_id": "scorecard-1",
+            "source": "https://cricsheet.org/matches/a", "source_url": "https://cricsheet.org/matches/a",
+            "source_name": "Cricsheet T20 archive", "fetched_at": "2026-12-20T12:00:00Z",
+            "batting": {"runs": 20}, "bowling": {"status": "did_not_bowl"},
+        }
+        incomplete = dict(complete, source_url="", source_name="", fetched_at="")
+        no_opponent = dict(complete, opponent="")
+        filtered = _verified_history_records([complete, incomplete, no_opponent])
+        self.assertEqual(filtered, [complete])
+        self.assertEqual(len(filtered), 1)
+
     def test_zero_records_never_become_complete(self):
         normalized, count = finalize_history_rows([])
         self.assertEqual(normalized, [])
@@ -137,7 +150,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "page identity did not verify"):
                 load_player(player, before_date="2026-12-31")
 
-    def test_live_espn_profile_heading_suffix_matches_exact_name(self):
+    def test_synthetic_espn_profile_heading_suffix_matches_exact_name(self):
         # Synthetic exact-identity examples; not a captured live page.
         self.assertTrue(statsguru_identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
         self.assertTrue(statsguru_identity_name_matches(
