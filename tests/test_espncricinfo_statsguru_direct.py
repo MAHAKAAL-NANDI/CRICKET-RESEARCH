@@ -151,6 +151,15 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertFalse(statsguru_identity_name_matches("Austin Anlezarkson HOME", "Austin Anlezark"))
         self.assertFalse(statsguru_identity_name_matches("Different Player | ESPNcricinfo", "Austin Anlezark"))
 
+
+    def test_statsguru_maintenance_page_is_diagnosed(self):
+        from unittest.mock import patch
+
+        player = {"name": "Austin Anlezark", "espncricinfo_id": "1357425"}
+        with patch("scripts.fetch_espncricinfo_statsguru_direct.fetch", return_value="<html><body>This Page is under maintenance</body></html>"):
+            with self.assertRaisesRegex(RuntimeError, "maintenance page"):
+                load_player(player, before_date="2026-12-31")
+
     def test_statsguru_403_diagnostic_preserves_proxy_failure(self):
         from unittest.mock import patch
         import urllib.error
