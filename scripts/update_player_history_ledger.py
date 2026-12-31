@@ -67,7 +67,7 @@ def _classify(status, failures):
     messages = " ".join(failures.values()).casefold()
     if any(term in messages for term in ("provider access blocked", "provider denied access", "access forbidden")):
         return "BLOCKED_PROVIDER"
-    if any(term in messages for term in ("http 403", "error 403", "http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
+    if any(term in messages for term in ("http 403", "error 403", "http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit", "unauthorized", "http 401", "error 401")):
         return "RETRY_REQUIRED"
     if any(term in messages for term in ("ambiguous", "exact-name", "identity", "profile link not found", "no unique")):
         return "IDENTITY_UNVERIFIED"
