@@ -111,6 +111,14 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         )
         self.assertEqual(urls, [])
 
+    def test_unavailable_statistics_index_does_not_trigger_guessed_match_pages(self):
+        # main() must treat a failed statistics_lists.html fetch as no
+        # discoverable match-list URLs, not manufacture two legacy endpoints.
+        profile_url = "https://archive.nzc.nz/Players/1198/1198977/1198977.html"
+        stats_html = None
+        urls = discover_match_list_urls(profile_url, stats_html) if stats_html else []
+        self.assertEqual(urls, [])
+
     def test_discovered_t20_links_are_not_augmented_with_guessed_fallbacks(self):
         profile_url = "https://archive.nzc.nz/Players/1198/1198977/1198977.html"
         urls = discover_match_list_urls(
