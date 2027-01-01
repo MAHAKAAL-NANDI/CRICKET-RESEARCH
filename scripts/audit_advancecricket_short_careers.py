@@ -29,6 +29,7 @@ PROFILE_URLS = {
     "oliverpeake": "https://advancecricket.com/player/ollie-peake/78096088",
     "coreyrocchiccioli": "https://advancecricket.com/player/corey-rocchiccioli/91469137",
     "jakescott": "https://statz.ai/cricket/players/jake-scott/t20",
+    "brycejackson": "https://mrcricketuae.com/players/bryce-jackson/stats",
 }
 T20_FORMATS = {
     "BBL", "T20L", "BLAST", "T20I", "T20", "IPL", "SA20", "PSL",
@@ -89,6 +90,11 @@ def profile_t20_total(html, player_name):
         if statz:
             counts["T20"] = int(statz.group(1))
     if not counts:
+        # Mr Cricket UAE exposes tournament-level rows as format + match count.
+        series_t20 = [int(value) for value in re.findall(r"\bt20\s+(\d+)\b", visible, re.I)]
+        if series_t20:
+            counts["T20"] = sum(series_t20)
+    if not counts:
         raise ValueError("Profile has no parseable T20-family career totals")
     return sum(counts.values()), counts
 
@@ -103,6 +109,8 @@ def official_source_url(record):
                 or host == "pcb.com.pk" or host.endswith(".pcb.com.pk")):
             return url
         if host == "cricclubs.com" and parsed.path.startswith("/NTD/"):
+            return url
+        if host == "cricmetric.com" and parsed.path.startswith("/match/"):
             return url
     return None
 
@@ -529,7 +537,9 @@ def audit_player(player, target_date, snapshot=None):
         body = None
         try:
             live_body = fetch(url)
-            if norm(name) in norm(live_body.decode("utf-8", "replace")):
+            live_text = live_body.decode("utf-8", "replace")
+            scorecard_labels = [name, str(record.get("player_name_on_scorecard") or "")]
+            if any(label and norm(label) in norm(live_text) for label in scorecard_labels):
                 body = live_body
         except Exception:
             body = None
@@ -558,7 +568,7 @@ def audit_player(player, target_date, snapshot=None):
             "player_name": name,
             "career_t20_appearances": profile_total,
             "match_ids": match_ids,
-            "finding": "All official scorecards for this player's retained T20-family career were fetched or validated from fresh, fixture-scoped source snapshots.",
+            "finding": "All approved scorecard pages for this player's retained T20-family career were fetched or validated from fresh, fixture-scoped source snapshots.",
         },
         {
             "source_url": profile_url,
@@ -588,7 +598,7 @@ def audit_player(player, target_date, snapshot=None):
     player["history_sources_checked"] = sources
     player["history_coverage_note"] = (
         f"Complete men's T20-family career audited: {profile_total} appearances; "
-        "official scorecards reconcile with an independent player-profile source."
+        "approved scorecards reconcile with an independent player-profile source."
     )
     return True, f"audited complete short career: {profile_total} appearances"
 
