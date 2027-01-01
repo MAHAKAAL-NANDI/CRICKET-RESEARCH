@@ -28,13 +28,24 @@ def _record_is_verified(record):
 def _player_failures(data, player):
     name = str(player.get("name") or "")
     failures = {}
+    identity_verified = bool(
+        player.get("nzc_archive_profile_verified")
+        or player.get("cricbuzz_profile_verified")
+    )
     for field, provider in (
         ("google_player_history_failures", "Google discovery"),
         ("espncricinfo_direct_failures", "ESPNcricinfo"),
     ):
         value = data.get(field) or {}
         if isinstance(value, dict) and value.get(name):
-            failures[provider] = str(value[name])
+            message = str(value[name])
+            identity_only = any(
+                term in message.casefold()
+                for term in ("profile", "identity", "no parseable", "no usable candidate", "not found")
+            )
+            if identity_verified and identity_only:
+                continue
+            failures[provider] = message
     recovery = player.get("opencricket_history_recovery") or {}
     if recovery.get("last_error"):
         failures["OpenCricket"] = str(recovery["last_error"])
@@ -43,6 +54,7 @@ def _player_failures(data, player):
         ("cricket_australia_player_history_failures", "Cricket Australia"),
         ("northern_territory_cricket_history_failures", "Northern Territory Cricket"),
         ("advancecricket_short_career_failures", "AdvanceCricket career audit"),
+        ("nzc_archive_player_history_failures", "New Zealand Cricket archive"),
     ):
         value = data.get(field) or {}
         if isinstance(value, dict) and value.get(name):
