@@ -554,18 +554,24 @@ def main(fetcher=None):
 
     configured = target.get("nzc_archive_player_profiles") or {}
     configured_profile_names = target.get("nzc_archive_player_profile_names") or {}
-    if not configured:
-        fixture_path = ROOT / "data" / "fixture.json"
-        if fixture_path.exists():
-            fixture_data = json.loads(fixture_path.read_text(encoding="utf-8"))
-            fixture_target = fixture_data.get("target_match") or {}
-            configured = fixture_target.get("nzc_archive_player_profiles") or {}
-            configured_profile_names = fixture_target.get("nzc_archive_player_profile_names") or {}
+    configured_alias_sources = target.get("nzc_archive_player_profile_alias_sources") or {}
+    fixture_path = ROOT / "data" / "fixture.json"
+    if fixture_path.exists():
+        fixture_data = json.loads(fixture_path.read_text(encoding="utf-8"))
+        fixture_target = fixture_data.get("target_match") or {}
+        configured = configured or fixture_target.get("nzc_archive_player_profiles") or {}
+        configured_profile_names = configured_profile_names or fixture_target.get("nzc_archive_player_profile_names") or {}
+        configured_alias_sources = configured_alias_sources or fixture_target.get("nzc_archive_player_profile_alias_sources") or {}
     configured_by_name = {norm(name): str(url).strip() for name, url in configured.items()}
     profile_name_by_name = {
         norm(name): str(profile_name).strip()
         for name, profile_name in configured_profile_names.items()
         if str(profile_name).strip()
+    }
+    alias_source_by_name = {
+        norm(name): str(source_url).strip()
+        for name, source_url in configured_alias_sources.items()
+        if str(source_url).strip()
     }
     players = []
     target_profiles = {}
@@ -579,13 +585,16 @@ def main(fetcher=None):
             if not player_id:
                 continue
             profile_name = profile_name_by_name.get(norm(name), name)
+            identity_source_url = alias_source_by_name.get(norm(name), "")
             entry = {
-                "name": name, "profile_name": profile_name, "player": player,
+                "name": name, "profile_name": profile_name,
+                "identity_source_url": identity_source_url, "player": player,
                 "profile_url": profile_url, "player_id": player_id,
             }
             players.append(entry)
             target_profiles[player_id] = {
                 "name": name, "profile_name": profile_name,
+                "identity_source_url": identity_source_url,
                 "profile_url": profile_url, "player": player,
             }
 
@@ -604,7 +613,13 @@ def main(fetcher=None):
         if not html:
             failures[name] = profile_failures.get(profile_url, "official NZC archive profile page unavailable")
             continue
-        if not profile_heading_matches(html, entry.get("profile_name") or name):
+        expected_profile_name = entry.get("profile_name") or name
+        if norm(expected_profile_name) != norm(name):
+            alias_source = entry.get("identity_source_url") or ""
+            if not alias_source.startswith("https://www.sporty.co.nz/cricketwellington/"):
+                failures[name] = "profile-name alias lacks an official Cricket Wellington identity source"
+                continue
+        if not profile_heading_matches(html, expected_profile_name):
             failures[name] = "official NZC archive profile heading did not exactly confirm the requested player identity"
             continue
         verified_profiles.add(player_id)
@@ -665,6 +680,8 @@ def main(fetcher=None):
         player["nzc_archive_profile_verified"] = player_id in verified_profiles
         if player_id in verified_profiles:
             data_changed = True
+            if entry.get("identity_source_url"):
+                player["nzc_archive_profile_identity_source_url"] = entry["identity_source_url"]
             # A verified official profile resolves identity even when Google
             # could not discover an ESPN profile for this domestic player.
             sources = list(player.get("history_sources_checked") or [])
