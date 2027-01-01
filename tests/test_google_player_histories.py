@@ -303,6 +303,36 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2027-01-10")
         self.assertEqual(candidates, [])
 
+    def test_womens_google_search_uses_fixture_competition_and_both_teams(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        queries = []
+        html = (
+            '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">'
+            'Player scorecard</a>'
+        )
+
+        def searcher(url):
+            queries.append(parse_qs(urlsplit(url).query)["q"][0])
+            return html
+
+        found = google_cricbuzz_match_candidates(
+            "Sample Women Player",
+            "2027-01-02",
+            searcher=searcher,
+            target_gender="female",
+            target_match={
+                "competition": "Women's Super Smash 2026-27",
+                "team_1": "Wellington Blaze Women",
+                "team_2": "Otago Sparks Women",
+            },
+        )
+        self.assertTrue(found)
+        self.assertTrue(any("Women's Super Smash 2026-27" in query for query in queries))
+        self.assertTrue(any("Wellington Blaze Women" in query for query in queries))
+        self.assertTrue(any("Otago Sparks Women" in query for query in queries))
+        self.assertFalse(any("T20 Blast" in query or "T20 Max" in query for query in queries))
+
     def test_google_search_returns_deduplicated_match_candidates(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
         found = google_cricbuzz_match_candidates(
