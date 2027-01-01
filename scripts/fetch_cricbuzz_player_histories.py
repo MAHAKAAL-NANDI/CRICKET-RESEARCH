@@ -86,6 +86,13 @@ KNOWN_EYESCORES_T20_RECORDS = {
 }
 
 KNOWN_PROFILE_LINKS = {
+    # Exact profile IDs independently verified against Cricbuzz profile pages for the Wellington/Otago fixture.
+    "meliekerr": ("11855", "melie-kerr"),
+    "jesskerr": ("16557", "jess-kerr"),
+    "rebeccaburns": ("35677", "rebecca-burns"),
+    "antoniahamilton": ("36851", "antonia-hamilton"),
+    "lauraharris": ("12047", "laura-harris"),
+    "bellajames": ("1449049", "bella-james"),
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
     # Exact Cricbuzz profile identities independently matched to the current
@@ -522,10 +529,12 @@ def main():
         if url.startswith("https://www.cricbuzz.com/")
     ]
     if not profile_sources:
-        print("Cricbuzz player-history supplement skipped: fixture-bound squad/scorecard URLs are unavailable.")
-        return 0
+        print("Cricbuzz has no fixture-bound squad/scorecard URL; using the independently verified player-profile registry.")
     try:
         profiles = profile_map(profile_sources)
+        if not profiles:
+            print("Cricbuzz player-history supplement skipped: no verified profile identities are available.")
+            return 0
     except Exception as exc:
         print("Cricbuzz profile-link discovery unavailable: " + str(exc))
         return 0
