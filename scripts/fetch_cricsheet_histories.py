@@ -327,7 +327,12 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "opponent": opponent,
             "competition": (info.get("event") or {}).get("name") or archive_name,
             "venue": info.get("venue") or "",
-            "format": canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI"),
+            "format": (
+                "T20I" if TARGET_GENDER == "female"
+                and str(info.get("match_type") or "").upper() == "T20"
+                and re.search(r"\b(t20i|international|world cup)\b", str((info.get("event") or {}).get("name") or ""), re.I)
+                else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")
+            ),
             "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
             "match_id": Path(filename).stem,
