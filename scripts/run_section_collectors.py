@@ -20,10 +20,12 @@ GOOGLE_RESERVE_SECONDS = 780  # 420s player gap fill + 180s scorecards + 180s sh
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
 # These remain sequential because each provider writes to shared research.json.
 PRIMARY_COLLECTORS = (
-    ("team last-five / Cricsheet", "fetch_team_last_5_cricsheet.py", 180),
     ("head-to-head / Cricsheet", "fetch_h2h_cricsheet.py", 300),
     ("match research / OpenCricket", "fetch_opencricket_research.py", 360),
     ("venue section / Fenstats", "fetch_fenstats_venue.py", 180),
+    # Run Cricsheet after FenStats so its fully scanned archive venue coverage
+    # and team-specific same-ground index are the final primary-source writes.
+    ("team last-five and Cricsheet venue coverage", "fetch_team_last_5_cricsheet.py", 180),
     ("official league fixture research", "fetch_official_league_sources.py", 180),
     ("player histories / Cricsheet", "fetch_cricsheet_histories.py", 240),
     ("player histories / Northern Territory Top End", "fetch_northern_territory_top_end_histories.py", 300),
