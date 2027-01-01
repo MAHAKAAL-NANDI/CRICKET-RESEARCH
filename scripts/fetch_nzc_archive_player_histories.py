@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import html as html_lib
 import json
 import re
 import sys
@@ -221,7 +222,7 @@ def parse_match_list_rows(list_url, html, target_date):
             if re.search(r"won by|match tied|tied|no result|abandoned|cancelled|dls", part, re.I):
                 result = part.strip()
                 break
-        format_name = "T20I" if re.search(r"international|t20i", list_url + " " + text, re.I) else "T20"
+        format_name = "T20I" if re.search(r"international|t20i|world cup", list_url + " " + text, re.I) else "T20"
         for scorecard_url in links:
             found[scorecard_url] = {
                 "scorecard_url": scorecard_url,
@@ -543,7 +544,7 @@ def main(fetcher=None):
         if not html:
             failures[name] = profile_failures.get(profile_url, "official NZC archive profile page unavailable")
             continue
-        visible = norm(re.sub(r"<[^>]+>", " ", html))
+        visible = norm(re.sub(r"<[^>]+>", " ", html_lib.unescape(html)))
         if norm(name) not in visible:
             failures[name] = "official NZC archive profile did not visibly confirm the exact player identity"
             continue
