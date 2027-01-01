@@ -455,7 +455,9 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
         "result":result,"venue":str(info.get("venue") or ""),
         "format":str(info.get("match_type") or "T20"),
         "competition":(info.get("event") or {}).get("name") or "International League T20",
-        "source":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),"match_id":Path(filename).stem,
+        "source":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),
+        "source_url":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),
+        "match_id":Path(filename).stem,"gender":TARGET_GENDER,
     }
 
 
