@@ -106,6 +106,31 @@ class ReportPlayerSelectionTests(unittest.TestCase):
             workbook.close()
             return left, right
 
+    def test_rendered_dismissal_status_says_history_rows_are_retained(self):
+        left, right = self._render_player_names(xi_verified=False)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source = Path(temp_dir) / "research.json"
+            destination = Path(temp_dir) / "report.xlsx"
+            data = {
+                "target_match": {
+                    "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+                    "date": "2020-01-02", "time": "10:00", "venue": "Test Ground",
+                    "competition": "Test T20", "cricbuzz_match_id": "12345",
+                },
+                "teams": [{"name": "Wellington Blaze", "players": [{"name": "Player 1"}]},
+                          {"name": "Otago Sparks", "players": [{"name": "Player 2"}]}],
+                "live_state": {"dismissed_players": ["Player 1"]},
+            }
+            source.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(build_report, "SOURCE", source), patch.object(build_report, "DEST", destination):
+                build_report.main()
+            workbook = load_workbook(destination, read_only=True, data_only=True)
+            status = workbook["Complete Comparison"]["A3"].value
+            workbook.close()
+        self.assertIn("history", status.casefold())
+        self.assertIn("retained", status.casefold())
+        self.assertNotIn("dismissed players removed", status.casefold())
+
     def test_rendered_pre_xi_report_contains_full_squads_including_dismissed_players(self):
         left, right = self._render_player_names(xi_verified=False)
         self.assertEqual(len(left), 15)
