@@ -30,6 +30,27 @@ GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 
+# Google is queried one domain at a time. Results remain discovery hints;
+# only scorecards independently parsed by the existing Cricbuzz/ESPN adapters
+# can enter the verified history ledger.
+GOOGLE_RESEARCH_DOMAINS = (
+    "espncricinfo.com", "cricbuzz.com", "cricket.com", "cricketarchive.com",
+    "cricket.com.au", "icc-cricket.com", "bcci.tv", "ecb.co.uk", "nzc.nz",
+    "blackcaps.co.nz", "cricket.co.za", "windiescricket.com", "pcb.com.pk",
+    "srilankacricket.lk", "tigercricket.com.bd", "acb.af", "cricketireland.ie",
+    "cricket.scotland.org", "cricketnamibia.com", "cricketzimbabwe.com",
+    "cricketwestindies.org", "cricketusa.com", "cricketcanada.org",
+    "cricketnepal.org.np", "cricket.com.np", "cricketoman.com",
+    "emiratescricket.com", "cricketkenya.or.ke", "cricketuganda.com",
+    "cricketnigeria.com", "cricketgermany.de", "cricketnetherlands.nl",
+    "cricketbelgium.com", "cricketfinland.com", "cricketnorway.com",
+    "cricketfrance.com", "cricketportugal.com", "cricketspain.es",
+    "cricketargentina.com", "cricketbrazil.org", "cricketjapan.org",
+    "cricket.com.sg", "cricketmalaysia.com", "cricketthailand.org",
+    "cricketindonesia.or.id", "cricket.hk", "cricket.com.hk",
+    "bigbash.com.au", "thehundred.com", "wplt20.com",
+)
+
 # Verified current-squad fallback candidates. Google discovery still runs first;
 # each ID is only a candidate: live Cricbuzz scorecard JSON must independently
 # verify exact player ID, men's T20 format, completed result, date and scorecard rows.
@@ -310,6 +331,31 @@ def google_cricbuzz_match_candidates(
         # were found, so Google does not repeatedly search an already complete player.
         if len(unique) >= 15:
             break
+
+    # If provider-specific queries do not produce enough candidates, widen
+    # discovery across the 50-domain cricket research set sequentially.
+    # Search results are discovery hints only; scorecard API validation below
+    # remains the sole route for accepting Cricbuzz records as evidence.
+    if len(unique) < 15:
+        for domain in GOOGLE_RESEARCH_DOMAINS:
+            query = f'"{name}" T20 scorecard cricket "{domain}"'
+            url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "30"})
+            try:
+                page = search(url)
+            except Exception as exc:
+                classified = classify_google_search_error(exc, "Google domain sweep")
+                failures.append(f"{domain}: {classified or exc}")
+                continue
+            body = validate_google_search_page(page, f"Google domain sweep ({domain})")
+            parser = GoogleCricbuzzPerformanceParser()
+            parser.feed(body)
+            print(f"Google domain sweep for {name!r}: {domain} returned {len(parser.matches)} recognized scorecard candidates.")
+            for item in parser.matches:
+                if player_id and item["player_id"] is not None and item["player_id"] != str(player_id):
+                    continue
+                unique[item["match_id"]] = item
+            if len(unique) >= 15:
+                break
     if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable Cricbuzz performance links across all query variants."
         raise RuntimeError("Google Cricbuzz match-history discovery produced no usable candidates: " + details)
