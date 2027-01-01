@@ -803,6 +803,17 @@ def collection_failure_reason(final_count, source_errors, history_status=None):
     return f"Only {int(final_count or 0)}/10 verified T20-family records after Cricbuzz and ESPN Google searches."
 
 
+def save_research_data(data):
+    """Atomically checkpoint recovered player evidence to research.json."""
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    temporary = DATA.with_name(DATA.name + ".google-player-history.tmp")
+    temporary.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(DATA)
+
+
 def main(searcher=None, fetcher=None):
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
@@ -836,6 +847,10 @@ def main(searcher=None, fetcher=None):
                 )
             except Exception as exc:
                 source_errors.append("Cricbuzz: " + str(exc))
+            # Persist each provider's verified additions before starting the next
+            # provider. A later timeout or process cancellation must not discard
+            # evidence already recovered for this player.
+            save_research_data(data)
             current_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if current_count < 10:
                 try:
@@ -845,6 +860,7 @@ def main(searcher=None, fetcher=None):
                     )
                 except Exception as exc:
                     source_errors.append("ESPNcricinfo: " + str(exc))
+                save_research_data(data)
             count = cricbuzz_count + espn_count
             final_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if count:
@@ -868,7 +884,7 @@ def main(searcher=None, fetcher=None):
     data["google_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["google_player_history_updated_count"] = updated
     data["google_player_history_failures"] = failures
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    save_research_data(data)
     print(f"Google player-history discovery updated {updated} players; failures: {len(failures)}.")
     # A collector that leaves any player below ten verified appearances (and
     # without an independently audited shorter-career status) is not a
