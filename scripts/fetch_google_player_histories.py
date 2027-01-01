@@ -456,9 +456,9 @@ class CricmetricScorecardParser(HTMLParser):
 
 
 CRICMETRIC_PLAYER_ALIASES = {
-    "michaelarcher": {"aliases": {"mwarcher", "michaelarcher"}, "teams": {"melbournerenegadesacademy", "victoriacaxi"}},
-    "matthennig": {"aliases": {"mhennig", "matthennig", "matthewhennig"}, "teams": {"melbournerenegades"}},
-    "brycejackson": {"aliases": {"bajackson", "brycejackson"}, "teams": {"perthscorchersacademy"}},
+    "michaelarcher": {"aliases": {"mwarcher", "michaelarcher"}, "search_terms": ["Michael Archer", "MW Archer"], "teams": {"melbournerenegadesacademy", "victoriacaxi"}},
+    "matthennig": {"aliases": {"mhennig", "matthennig", "matthewhennig"}, "search_terms": ["Matt Hennig", "Matthew Hennig", "M Hennig"], "teams": {"melbournerenegades"}},
+    "brycejackson": {"aliases": {"bajackson", "brycejackson"}, "search_terms": ["Bryce Jackson", "BA Jackson"], "teams": {"perthscorchersacademy"}},
 }
 
 # These scorecard IDs were discovered and checked against the exact player row
@@ -483,12 +483,13 @@ def google_cricmetric_match_candidates(player_name, searcher=None):
     if not config:
         return []
     search = searcher or fetch
-    aliases = sorted(config["aliases"])
-    # Use both the full name and the exact short scorecard form; snippets remain
-    # discovery-only and never become report evidence.
-    queries = []
-    for alias in aliases:
-        queries.append(f'site:cricmetric.com/match/ "{alias}" T20')
+    search_terms = list(config.get("search_terms") or [str(player_name or "")])
+    # Search readable full names and exact scorecard abbreviations; snippets
+    # remain discovery-only and never become report evidence.
+    queries = [
+        f'site:cricmetric.com/match/ "{term}" T20'
+        for term in search_terms if str(term).strip()
+    ]
     unique = []
     failures = []
     for query in queries:
@@ -624,7 +625,7 @@ def collect_google_cricmetric_scorecards(player, target_date, *, target_gender="
     name = str(player.get("name") or "").strip()
     key = norm(name)
     config = CRICMETRIC_PLAYER_ALIASES.get(key)
-    if not name or not config:
+    if not name or not config or str(target_gender or "").casefold() != "male":
         return 0
     discovered, search_errors = google_cricmetric_match_candidates(name, searcher=searcher)
     known = KNOWN_CRICMETRIC_MATCHES.get(key, {})
