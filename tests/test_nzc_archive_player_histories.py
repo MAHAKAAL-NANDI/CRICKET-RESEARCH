@@ -6,6 +6,7 @@ from scripts.fetch_nzc_archive_player_histories import (
     discover_match_list_urls,
     fetch_many,
     parse_match_list_rows,
+    profile_match_list_urls,
     parse_scorecard,
     profile_id_from_href,
 )
@@ -115,8 +116,7 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         # main() must treat a failed statistics_lists.html fetch as no
         # discoverable match-list URLs, not manufacture two legacy endpoints.
         profile_url = "https://archive.nzc.nz/Players/1198/1198977/1198977.html"
-        stats_html = None
-        urls = discover_match_list_urls(profile_url, stats_html) if stats_html else []
+        urls = profile_match_list_urls(profile_url, None)
         self.assertEqual(urls, [])
 
     def test_discovered_t20_links_are_not_augmented_with_guessed_fallbacks(self):
