@@ -97,6 +97,14 @@ def refresh_player_history_ledger(data, checked_at=None):
             coverage_ok, _ = validate_player_history_coverage(player)
             prior = player.get("history_recovery") or {}
             failures = _player_failures(data, player)
+            # A verified official NZC profile resolves player identity. Ignore
+            # stale Google/ESPN profile-discovery failures, but preserve all
+            # collection/transport failures and keep history coverage strict.
+            if player.get("nzc_archive_profile_verified") is True:
+                for provider in ("Google discovery", "ESPNcricinfo"):
+                    message = failures.get(provider, "").casefold()
+                    if any(term in message for term in ("identity", "exact-name", "profile link", "no unique", "ambiguous")):
+                        failures.pop(provider, None)
             if coverage_ok and player.get("history_status") == "complete_last_10" and len(verified) == 10:
                 state = "COMPLETE"
             elif coverage_ok and player.get("history_status") in {"complete_career_under_10", "no_prior_appearances_confirmed"}:
