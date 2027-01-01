@@ -16,6 +16,10 @@ try:
 except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
 from validate_research_ready import derive_ground_stats
+try:
+    from report_player_selection import select_report_players
+except ModuleNotFoundError:
+    from scripts.report_player_selection import select_report_players
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "research.json"
@@ -282,11 +286,19 @@ def main():
 
         grouped = []
         for team in teams:
+            # Dismissals belong to the live-match strip, never to the player
+            # history list. Keep every published-squad member until both exact-
+            # fixture XIs are verified; after that, the XI filter above leaves
+            # the eleven official players for this section.
+            report_players = select_report_players(
+                team.get("players", []),
+                partial_squad_report=not xi_is_verified,
+                live_dismissed_players=dismissed_names,
+            )
             players = [
-                p for p in team.get("players", [])
+                p for p in report_players
                 if p.get("name")
                 and role_group(p.get("role"), p.get("role_verified", True)) == group
-                and not is_dismissed(p, dismissed_names)
             ]
             grouped.append(players)
 
