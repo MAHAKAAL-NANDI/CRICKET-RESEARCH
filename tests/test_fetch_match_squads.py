@@ -5,6 +5,7 @@ import sys
 import tempfile
 import types
 import unittest
+from urllib.error import HTTPError
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -259,10 +260,14 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             "venue": "Cello Basin Reserve, Wellington",
         }
         url = "https://scoring.nzc.nz/match/" + target["nzc_match_id"]
-        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+        rate_limited = HTTPError(url, 429, "Too Many Requests", {"Retry-After": "0"}, None)
+        with patch.object(loader.urllib.request, "urlopen", side_effect=[rate_limited, response]) as open_url, \
+             patch.object(loader.time, "sleep") as sleep:
             squads, evidence = loader._fetch_nzc_match_centre_squads(
                 url, target, ["Wellington Blaze", "Otago Sparks"]
             )
+        self.assertEqual(open_url.call_count, 2)
+        sleep.assert_called_once()
         self.assertEqual(squads["Wellington Blaze"], blaze)
         self.assertEqual(squads["Otago Sparks"], sparks)
         self.assertEqual(evidence["provider"], "New Zealand Cricket (NZC)")
