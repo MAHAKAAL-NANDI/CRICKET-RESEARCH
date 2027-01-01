@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "research.json"
-SOURCE_LABEL = "New Zealand Cricket official archive scorecard"
-SOURCE_CHECK_LABEL = "New Zealand Cricket official archive"
+SOURCE_LABEL = "CricketArchive scorecard"
+SOURCE_CHECK_LABEL = "CricketArchive NZC archive mirror"
 MAX_WORKERS = 5
 MAX_SCORECARDS_PER_PLAYER = 10
 TIMEOUT_SECONDS = 18
