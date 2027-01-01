@@ -15,7 +15,12 @@
       "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
       "https://www.nzc.nz/chance-to-extend-the-lead/",
       "https://bdcrictime.com/team/15335/otago-sparks/fixture",
-      "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+      "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+      "https://www.cricketwellington.co.nz/newsarticle/169397",
+      "https://www.cricketwellington.co.nz/newsarticle/168616",
+      "https://www.cricketwellington.co.nz/newsarticle/173377",
+      "https://www.otagocricket.co.nz/newsarticle/169428",
+      "https://www.nzc.nz/sparks-name-overseas-recruits/"
     ],
     "nzc_match_id": "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
     "local_timezone": "Pacific/Auckland",
@@ -179,7 +184,12 @@
     "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
     "https://www.nzc.nz/chance-to-extend-the-lead/",
     "https://bdcrictime.com/team/15335/otago-sparks/fixture",
-    "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+    "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+    "https://www.cricketwellington.co.nz/newsarticle/169397",
+    "https://www.cricketwellington.co.nz/newsarticle/168616",
+    "https://www.cricketwellington.co.nz/newsarticle/173377",
+    "https://www.otagocricket.co.nz/newsarticle/169428",
+    "https://www.nzc.nz/sparks-name-overseas-recruits/"
   ],
   "squad_source_status": "pending_exact_fixture_published_squad",
   "squad_source": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
