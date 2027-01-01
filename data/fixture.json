@@ -34,10 +34,18 @@
       "Abby Fookes": "https://archive.nzc.nz/Players/2613/2613112/2613112.html",
       "Georgie McEwan": "https://archive.nzc.nz/Players/2613/2613113/2613113.html",
       "Gemma Burleigh": "https://archive.nzc.nz/Players/2416/2416144/2416144.html",
-      "Jess Kerr": "https://archive.nzc.nz/Players/1759/1759688/1759688.html"
+      "Jess Kerr": "https://archive.nzc.nz/Players/1759/1759688/1759688.html",
+      "Ellyse Perry": "https://archive.nzc.nz/Players/187/187173/187173.html",
+      "Melie Kerr": "https://archive.nzc.nz/Players/1753/1753217/1753217.html"
     },
     "local_timezone": "Pacific/Auckland",
-    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+    "nzc_archive_player_profile_names": {
+      "Melie Kerr": "Amelia Kerr"
+    },
+    "nzc_archive_player_profile_alias_sources": {
+      "Melie Kerr": "https://www.sporty.co.nz/cricketwellington/squads/blaze-player-profiles/amelia-kerr"
+    }
   },
   "sources": [
     "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
