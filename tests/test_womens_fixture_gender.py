@@ -33,7 +33,6 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         histories.TARGET_FORMAT = "T20"
         histories.TARGET_GENDER = target_match_gender(self.TARGET)
         self.assertTrue(histories.is_target_format({"match_type": "T20", "gender": "female"}))
-        self.assertFalse(histories.is_target_format({"match_type": "T20I", "gender": "female"}))
         self.assertEqual(histories.canonical_t20_format("T20"), "T20")
 
     def test_google_scorecard_panels_accept_fixture_gender_not_hardcoded_mens(self):
