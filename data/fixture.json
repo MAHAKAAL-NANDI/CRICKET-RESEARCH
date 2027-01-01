@@ -1,64 +1,28 @@
 {
   "target_match": {
-    "team_1": "Adelaide Strikers",
-    "team_2": "Melbourne Stars",
-    "date": "2026-12-31",
-    "time": "13:45 IST",
-    "venue": "Adelaide Oval, Adelaide",
+    "team_1": "Wellington Blaze",
+    "team_2": "Otago Sparks",
+    "date": "2027-01-02",
+    "time": "05:00 IST",
+    "local_time": "12:30 NZDT",
+    "timezone": "Asia/Kolkata",
+    "venue": "Cello Basin Reserve, Wellington",
     "format": "T20",
-    "competition": "Big Bash League 2026-27",
-    "cricket_australia_match_id": "40736",
-    "cricket_australia_match_url": "https://www.cricket.com.au/matches/CA%3A40736/adelaide-strikers-men-melbourne-stars-men-match-18",
-    "cricbuzz_match_id": "167557",
-    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-    "cricbuzz_squad_url": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-    "squad_fallback_sources": [
-      "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets"
-    ],
+    "gender": "women",
+    "competition": "Women's Super Smash 2026-27",
+    "match_number": "9th Match",
     "sources": [
-      "https://www.cricket.com.au/matches/CA%3A40736/adelaide-strikers-men-melbourne-stars-men-match-18",
-      "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-      "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-      "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
+      "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
+      "https://www.nzc.nz/chance-to-extend-the-lead/",
+      "https://www.nzc.nz/super-smash-squad-news-round-one/",
+      "https://bdcrictime.com/team/15335/otago-sparks/fixture"
     ]
   },
-  "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-  "squad_sources": {
-    "Adelaide Strikers": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-    "Melbourne Stars": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
-  },
-  "squads": {
-    "Adelaide Strikers": [
-      "Matthew Short",
-      "Harry Nielsen",
-      "Ben Stokes",
-      "Mackenzie Harvey",
-      "Liam Scott",
-      "Mark Chapman",
-      "Jason Sangha",
-      "Jerrssis Wadia",
-      "Lachlan Bangs",
-      "Nathan McAndrew",
-      "Haris Rauf",
-      "Lloyd Pope",
-      "Mitchell Perry",
-      "Tom Straker"
-    ],
-    "Melbourne Stars": [
-      "Peter Siddle",
-      "Liam Blackford",
-      "Thomas Fraser Rogers",
-      "Finn Allen",
-      "Macalister Wright",
-      "Hilton Cartwright",
-      "Glenn Maxwell",
-      "Matthew Spoors",
-      "Blake Macdonald",
-      "Jamie Overton",
-      "Craig Overton",
-      "Liam Hatcher",
-      "Austin Anlezark",
-      "Hamish McKenzie"
-    ]
-  }
+  "sources": [
+    "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
+    "https://www.nzc.nz/chance-to-extend-the-lead/",
+    "https://www.nzc.nz/super-smash-squad-news-round-one/",
+    "https://bdcrictime.com/team/15335/otago-sparks/fixture"
+  ],
+  "squad_source_status": "pending_exact_fixture_published_squad"
 }

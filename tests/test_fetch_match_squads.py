@@ -378,6 +378,16 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
         source = fixture.get("squad_source")
         expected = [fixture["target_match"]["team_1"], fixture["target_match"]["team_2"]]
+        if not source:
+            # Some newly configured fixtures do not yet have a verified,
+            # exact-fixture published-squad page. Keep that state explicit:
+            # never substitute a season contract list or generic squad page.
+            self.assertEqual(
+                fixture.get("squad_source_status"),
+                "pending_exact_fixture_published_squad",
+            )
+            self.assertEqual(fixture.get("squad_sources", {}), {})
+            return
         self.assertTrue(source.startswith("https://"))
         self.assertEqual(
             {team: fixture.get("squad_sources", {}).get(team) for team in expected},
