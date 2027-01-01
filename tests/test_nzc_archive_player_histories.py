@@ -69,6 +69,25 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         )
         self.assertFalse(any("List_A" in url for url in urls))
 
+    def test_statistics_page_always_includes_legacy_womens_t20_fallback_indexes(self):
+        profile_url = "https://archive.nzc.nz/Players/1198/1198977/1198977.html"
+        urls = discover_match_list_urls(
+            profile_url,
+            '<a href="statistics_lists.html">Statistics lists</a>',
+        )
+        self.assertIn(
+            "https://archive.nzc.nz/Players/1198/1198977/Womens_Twenty20_Matches.html",
+            urls,
+        )
+        self.assertIn(
+            "https://archive.nzc.nz/Players/1198/1198977/Womens_Super_Smash_Matches.html",
+            urls,
+        )
+        self.assertIn(
+            "https://archive.nzc.nz/Players/1198/1198977/Womens_Under-19_International_Twenty20_Matches.html",
+            urls,
+        )
+
     def test_match_list_rows_extract_date_teams_and_scorecard_url(self):
         list_url = "https://archive.nzc.nz/Players/1198/1198977/Womens_Twenty20_Matches.html"
         html = """
