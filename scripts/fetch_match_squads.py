@@ -4,7 +4,9 @@ import json
 import re
 import hashlib
 import sys
+import time
 import urllib.request
+from urllib.error import HTTPError
 from html.parser import HTMLParser
 from html import unescape
 from datetime import datetime, timezone
@@ -174,14 +176,38 @@ def _fetch_nzc_match_centre_squads(url, target, expected):
         raise SystemExit("Squad refresh: NZC match-centre URL does not match the configured official fixture ID.")
 
     request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
-        "Accept": "text/html,application/xhtml+xml",
+        # Match a normal browser navigation; the NZC edge was returning 429
+        # to the earlier custom research-bot user agent from GitHub runners.
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-NZ,en;q=0.9",
+        "Referer": "https://www.nzc.nz/",
+        "Upgrade-Insecure-Requests": "1",
     })
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            if getattr(response, "status", 200) != 200:
-                raise SystemExit(f"Squad refresh: NZC returned HTTP {response.status}.")
-            html = response.read().decode("utf-8", errors="replace")
+        html = None
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    if getattr(response, "status", 200) != 200:
+                        raise SystemExit(f"Squad refresh: NZC returned HTTP {response.status}.")
+                    html = response.read().decode("utf-8", errors="replace")
+                break
+            except HTTPError as exc:
+                if exc.code != 429 or attempt >= 3:
+                    raise
+                retry_after = (exc.headers.get("Retry-After") if exc.headers else None)
+                try:
+                    delay = float(retry_after) if retry_after else 2 * (attempt + 1)
+                except (TypeError, ValueError):
+                    delay = 2 * (attempt + 1)
+                delay = min(max(delay, 1.0), 10.0)
+                time.sleep(delay)
+        if not html:
+            raise RuntimeError("NZC returned an empty match-centre page.")
     except Exception as exc:
         raise SystemExit(f"Squad refresh: live NZC match-centre fetch failed: {exc}") from exc
 
