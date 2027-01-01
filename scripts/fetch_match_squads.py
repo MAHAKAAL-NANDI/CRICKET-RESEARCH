@@ -231,8 +231,8 @@ def _fetch_nzc_match_centre_squads(url, target, expected):
             )
             source_header = "\n".join(reader_text.splitlines()[:12])
             if not re.search(
-                r"(?:URL Source|Final URL):\s*https?://scoring\.nzc\.nz/match/
-                + re.escape(match_id) + r"(?:\b|/),
+                r"(?:URL Source|Final URL):\s*https?://scoring\.nzc\.nz/match/"
+                + re.escape(match_id) + r"(?:\b|/)",
                 source_header, flags=re.I,
             ):
                 raise RuntimeError("Jina Reader did not identify the exact official NZC match-centre URL.")
