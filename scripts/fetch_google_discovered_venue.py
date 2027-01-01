@@ -502,7 +502,7 @@ def main():
     same.update({
         "verified": len(team_names) == 2 and all(len(by_team.get(name) or []) == 5 for name in team_names),
         "by_team": by_team,
-        "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist.",
+        "source": f"Verified {target_gender} T20-family exact-ground scorecards; five latest venue appearances per finalist.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
@@ -510,7 +510,7 @@ def main():
         row for row in fresh if row.get("google_discovered") is True
         and row.get("source") in google_discovered_urls
         and row.get("source_url") in google_discovered_urls
-        and is_eligible_mens_t20_venue_row(row, venue, target_date)
+        and is_eligible_t20_venue_row(row, venue, target_date, target_gender)
     ]
     canonical_google_urls = sorted(set(google_discovered_urls))
     discovery_status = resolve_discovery_status(
