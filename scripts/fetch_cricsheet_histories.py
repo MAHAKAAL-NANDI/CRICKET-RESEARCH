@@ -502,7 +502,7 @@ def merge_h2h_rows(stored, found, target_teams=None, gender=None):
             len(wanted) == 2 and sides == wanted
             and str(row.get("gender") or "").casefold() == target_gender
             and is_completed_result(str(row.get("result") or ""))
-            and bool(canonical_t20_format(row.get("format")))
+            and canonical_t20_format(row.get("format")) == canonical_t20_format(TARGET_FORMAT)
         )
 
     merged={}

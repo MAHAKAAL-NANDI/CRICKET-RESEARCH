@@ -32,6 +32,7 @@ def has_complete_h2h(data):
         return False
     expected = {team_norm(team_a), team_norm(team_b)}
     target_gender = target_match_gender(match)
+    target_format = str(match.get("format") or "T20").strip().upper()
     if len(expected) != 2:
         return False
     expected_key = "|".join((team_a, team_b, target_date))
@@ -51,6 +52,7 @@ def has_complete_h2h(data):
         if (
             len(sides) != 2 or set(sides) != expected
             or str(row.get("gender") or "").casefold() != target_gender
+            or str(row.get("format") or "").strip().upper() != target_format
             or not is_completed_result(str(row.get("result") or ""))
             or not row.get("date") or str(row.get("date")) >= target_date
             or len(scores) != 2 or not all(re.match(r"^\s*\d+", part) for part in scores)
