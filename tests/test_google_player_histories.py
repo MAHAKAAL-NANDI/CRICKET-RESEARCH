@@ -9,6 +9,7 @@ from scripts.fetch_google_player_histories import (
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
     merge_known_scorecard_candidates, collection_failure_reason,
     classify_google_search_error, validate_google_search_page,
+    parse_cricmetric_scorecard, google_cricmetric_match_candidates,
 )
 
 
@@ -447,6 +448,63 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         self.assertEqual(len(player["recent_matches"][0]["content_sha256"]), 64)
         self.assertEqual(player["recent_matches"][0]["source_name"], "Cricbuzz scorecard")
 
+
+
+    def test_parses_full_cricmetric_t20_scorecard_for_exact_player_row(self):
+        html = """
+        <div class="panel panel-default">
+          <div class="panel-heading"><b>
+            <a href="https://cricmetric.com/team.py?team=Melbourne%20Renegades%20Academy">Melbourne Renegades Academy</a>
+            vs <a href="https://cricmetric.com/team.py?team=Adelaide%20Strikers%20Academy">Adelaide Strikers Academy</a>
+          </b><br>Aug 22, 2025 |
+          <a href="https://cricmetric.com/venue.py?venue=Cazalys%20Arena&amp;format=OTHER_T20&amp;category=Men">Cazalys Arena</a>
+          </div>
+          <div class="panel-body"><div>Melbourne Renegades Academy won the match</div></div>
+          <div class="panel-heading">Melbourne Renegades Academy Inning : 134/9 (20.0 ov)</div>
+          <table class="table"><tbody>
+            <tr><th>Batter</th><th>R</th><th>B</th><th>SR</th><th>4s</th><th>6s</th><th>WPA</th></tr>
+            <tr><td class="player"><a href="https://cricmetric.com/playerstats.py?player=MW%20Archer">MW Archer</a><br><div>not out</div></td>
+              <td class="number">24</td><td class="number">14</td><td class="number">171.4</td>
+              <td class="number">4</td><td class="number">0</td><td class="number">0.083</td></tr>
+          </tbody></table>
+        </div>
+        """
+        record = parse_cricmetric_scorecard(
+            html, "Michael Archer", "2027-01-01", "male", "tet2025_22"
+        )
+        self.assertIsNotNone(record)
+        self.assertEqual(record["date"], "2025-08-22")
+        self.assertEqual(record["opponent"], "Adelaide Strikers Academy")
+        self.assertEqual(record["batting"]["runs"], 24)
+        self.assertEqual(record["batting"]["balls"], 14)
+        self.assertEqual(record["bowling"]["status"], "did_not_bowl")
+        self.assertEqual(record["source_name"], "Cricmetric scorecard")
+        self.assertEqual(record["match_id"], "cricmetric_tet2025_22")
+
+    def test_rejects_cricmetric_no_result_scorecard(self):
+        html = """
+        <div class="panel-heading">
+          <a href="https://cricmetric.com/team.py?team=Melbourne%20Renegades%20Academy">Melbourne Renegades Academy</a>
+          vs <a href="https://cricmetric.com/team.py?team=Adelaide%20Strikers%20Academy">Adelaide Strikers Academy</a>
+          Aug 22, 2025 |
+          <a href="https://cricmetric.com/venue.py?venue=Cazalys&amp;format=OTHER_T20&amp;category=Men">Cazalys</a>
+        </div>
+        <div>No result</div>
+        """
+        self.assertIsNone(parse_cricmetric_scorecard(
+            html, "Michael Archer", "2027-01-01", "male", "tet2025_22"
+        ))
+
+    def test_google_cricmetric_discovery_unwraps_result_urls(self):
+        html = (
+            '<a href="/url?q=https%3A%2F%2Fcricmetric.com%2Fmatch%2Ftet2025_22">'
+            'Top End T20 scorecard</a>'
+        )
+        candidates, errors = google_cricmetric_match_candidates(
+            "Michael Archer", searcher=lambda _url: html
+        )
+        self.assertIn("tet2025_22", candidates)
+        self.assertEqual(errors, [])
 
 
 if __name__ == "__main__":
