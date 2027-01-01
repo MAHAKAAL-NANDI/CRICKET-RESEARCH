@@ -1,5 +1,8 @@
+import json
 import unittest
+from pathlib import Path
 
+from scripts import fetch_match_squads as squad_loader
 from scripts import fetch_team_last_5_cricsheet as team_form
 from scripts.fetch_team_last_5_cricsheet import team_norm
 from scripts import fetch_cricsheet_histories as histories
@@ -79,6 +82,59 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         self.assertEqual(team_norm("Northern Brave Women"), team_norm("Northern Districts Women"))
         self.assertEqual(team_norm("Canterbury Magicians"), team_norm("Canterbury Women"))
         self.assertEqual(team_norm("Auckland Hearts"), team_norm("Auckland Women"))
+
+    def test_official_roster_bundle_verifies_all_37_players_from_official_pages(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        target = fixture["target_match"]
+        bundle = target["official_roster_bundle"]
+        expected = [target["team_1"], target["team_2"]]
+
+        def fake_fetch(url):
+            source = next(item for item in bundle["sources"] if item["url"] == url)
+            text = " ".join(source["required_text"] + source["players"])
+            return text, url
+
+        rosters, evidence = squad_loader.verify_official_roster_bundle(
+            bundle, target, expected, fetch_page=fake_fetch
+        )
+        self.assertEqual(len(rosters["Wellington Blaze"]), 19)
+        self.assertEqual(len(rosters["Otago Sparks"]), 18)
+        self.assertTrue(evidence["bundle_verified"])
+        self.assertTrue(evidence["fixture_verified"])
+        self.assertEqual(len(evidence["source_urls"]), 5)
+        self.assertEqual(evidence["team_counts"], {"Wellington Blaze": 19, "Otago Sparks": 18})
+
+    def test_official_roster_bundle_rejects_missing_player_evidence(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        target = fixture["target_match"]
+        bundle = target["official_roster_bundle"]
+        expected = [target["team_1"], target["team_2"]]
+
+        def fake_fetch(url):
+            source = next(item for item in bundle["sources"] if item["url"] == url)
+            names = list(source["players"])
+            if url.endswith("/169397"):
+                names.remove("Neha Ramanathan")
+            return " ".join(source["required_text"] + names), url
+
+        with self.assertRaises(SystemExit):
+            squad_loader.verify_official_roster_bundle(
+                bundle, target, expected, fetch_page=fake_fetch
+            )
+
+    def test_official_roster_bundle_rejects_another_fixture_key(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        target = fixture["target_match"]
+        bundle = dict(target["official_roster_bundle"])
+        bundle["fixture_key"] = "Another Team|Other Team|2027-01-02"
+        with self.assertRaises(SystemExit):
+            squad_loader.verify_official_roster_bundle(
+                bundle, target, [target["team_1"], target["team_2"]],
+                fetch_page=lambda url: ("irrelevant", url),
+            )
 
     def test_cricsheet_venue_scorecard_builds_womens_ground_row(self):
         team_form.TARGET_FORMAT = "T20"
