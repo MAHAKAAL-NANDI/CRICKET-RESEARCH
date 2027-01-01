@@ -15,6 +15,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "research.json"
 SOURCE_LABEL = "New Zealand Cricket official archive scorecard"
 SOURCE_CHECK_LABEL = "New Zealand Cricket official archive"
@@ -513,6 +515,11 @@ def main(fetcher=None):
         return 0
 
     configured = target.get("nzc_archive_player_profiles") or {}
+    if not configured:
+        fixture_path = ROOT / "data" / "fixture.json"
+        if fixture_path.exists():
+            fixture_data = json.loads(fixture_path.read_text(encoding="utf-8"))
+            configured = (fixture_data.get("target_match") or {}).get("nzc_archive_player_profiles") or {}
     configured_by_name = {norm(name): str(url).strip() for name, url in configured.items()}
     players = []
     target_profiles = {}
