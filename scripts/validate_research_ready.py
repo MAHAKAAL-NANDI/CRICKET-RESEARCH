@@ -5,6 +5,11 @@ import re
 from urllib.parse import urlparse
 from pathlib import Path
 try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
+
+try:
     from xi_validation import validate_official_xi
 except ModuleNotFoundError:
     # Also support importing this validator as scripts.validate_research_ready
@@ -16,6 +21,11 @@ DATA=Path("data/research.json")
 def norm_team(value):
     value = " ".join(str(value or "").casefold().split())
     return re.sub(r"\s+(?:women|womens|men|mens)$", "", value)
+
+
+def same_ground_venue_matches(record_venue, target_venue):
+    """Compare sponsor and canonical ground aliases without city-label drift."""
+    return bool(canonical_ground(record_venue) and canonical_ground(record_venue) == canonical_ground(target_venue))
 
 
 def normalize_fixture_format(value):
@@ -522,7 +532,7 @@ def main():
                 raise SystemExit(f"Report blocked: {name} same-ground sample contains a DLS, no-result or abandoned match.")
             if norm_team(record.get("team"))!=norm_team(name) or not norm_team(record.get("opponent")):
                 raise SystemExit(f"Report blocked: same-ground record is not bound to {name} and its opponent.")
-            if norm_team(str(record.get("venue")).split(",")[0])!=norm_team(str(target_match.get("venue") or "").split(",")[0]):
+            if not same_ground_venue_matches(record.get("venue"), target_match.get("venue")):
                 raise SystemExit(f"Report blocked: same-ground record for {name} is from another venue.")
             key=(str(record.get("date")), tuple(sorted(norm_team(x) for x in re.split(r"\s+vs\s+",str(record.get("teams") or ""),flags=re.I))))
             if key in keys: raise SystemExit(f"Report blocked: duplicate same-ground fixture for {name}.")
