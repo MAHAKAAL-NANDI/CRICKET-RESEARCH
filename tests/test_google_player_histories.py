@@ -8,10 +8,28 @@ from scripts.fetch_google_player_histories import (
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
     merge_known_scorecard_candidates, collection_failure_reason,
+    GOOGLE_RESEARCH_DOMAINS, save_research_data,
 )
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
+    def test_google_domain_sweep_covers_50_unique_domains(self):
+        self.assertEqual(len(GOOGLE_RESEARCH_DOMAINS), 50)
+        self.assertEqual(len(set(GOOGLE_RESEARCH_DOMAINS)), 50)
+
+    def test_google_history_checkpoint_is_atomic_and_preserves_player_update(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "research.json"
+            data = {"teams": [{"players": [{"name": "Example", "recent_matches": [{"match_id": "m1"}]}]}]}
+            with patch("scripts.fetch_google_player_histories.DATA", target):
+                save_research_data(data)
+            self.assertTrue(target.exists())
+            self.assertFalse(target.with_name(target.name + ".google-player-history.tmp").exists())
+            saved = json.loads(target.read_text(encoding="utf-8"))
+            self.assertEqual(saved["teams"][0]["players"][0]["recent_matches"][0]["match_id"], "m1")
+
     def test_source_failure_does_not_block_when_verified_history_is_complete(self):
         reason = collection_failure_reason(10, ["ESPNcricinfo: HTTP 403"], "complete_last_10")
         self.assertIsNone(reason)
