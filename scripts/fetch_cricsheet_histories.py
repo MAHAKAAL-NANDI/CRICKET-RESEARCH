@@ -921,7 +921,7 @@ def main():
         print(player.get("name", key) + ": " + str(len(eligible)) + "/10 eligible verified T20-family records after Cricsheet.")
 
     # Replace duplicate and stale H2H rows with one row per match.
-    h2h_ordered=merge_h2h_rows(data.get("h2h_last_5") or [], h2h_found, target_teams)
+    h2h_ordered=merge_h2h_rows(data.get("h2h_last_5") or [], h2h_found, target_teams, gender=TARGET_GENDER)
     # Save even a short sample, otherwise stale rows would stay in the file.
     data["h2h_last_5"]=h2h_ordered[:5]
     print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
