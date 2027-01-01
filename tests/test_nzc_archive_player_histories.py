@@ -6,6 +6,7 @@ from scripts.fetch_nzc_archive_player_histories import (
     parse_scorecard,
     profile_id_from_href,
     profile_heading_matches,
+    canonical_archive_url,
 )
 from scripts.history_provenance import source_name_for_url
 from scripts.fetch_google_player_histories import competition_search_terms
@@ -47,6 +48,16 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
             )
             self.assertTrue(profile_id_from_href(url), name)
 
+    def test_nzc_archive_urls_use_the_accessible_blackcaps_mirror(self):
+        self.assertEqual(
+            canonical_archive_url("https://archive.nzc.nz/Players/2328/2328883/2328883.html"),
+            "https://archive.blackcaps.co.nz/Players/2328/2328883/2328883.html",
+        )
+        self.assertEqual(
+            canonical_archive_url("https://archive.blackcaps.co.nz/Scorecards/1469/1469515.html"),
+            "https://archive.blackcaps.co.nz/Scorecards/1469/1469515.html",
+        )
+
     def test_profile_identity_requires_exact_heading_not_related_player_body_text(self):
         self.assertTrue(profile_heading_matches(
             "<html><h1>Rebecca Burns</h1><p>Related players: Rachel Bryant</p></html>",
@@ -73,6 +84,10 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertEqual(
             source_name_for_url("https://archive.nzc.nz/Scorecards/1415/1415471.html"),
             "New Zealand Cricket official archive scorecard",
+        )
+        self.assertEqual(
+            source_name_for_url("https://archive.blackcaps.co.nz/Scorecards/1415/1415471.html"),
+            "CricketArchive scorecard",
         )
 
     def test_profile_id_is_extracted_from_official_archive_path(self):
@@ -167,7 +182,7 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["bowling"]["status"], "did_not_bowl")
         self.assertEqual(record["gender"], "female")
         self.assertEqual(record["match_id"], "nzc_archive_scorecard:1415471")
-        self.assertEqual(record["source_name"], "New Zealand Cricket official archive scorecard")
+        self.assertEqual(record["source_name"], "CricketArchive scorecard")
 
 
     def test_fixture_registers_seven_additional_verified_nzc_profiles(self):
