@@ -49,6 +49,41 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
 
+class ProfileHeadingParser(HTMLParser):
+    """Extract identity-bearing headings only; ignore related-player/page body text."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.heading = None
+        self.current_tag = None
+        self.current_text = []
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.casefold()
+        if tag in {"h1", "h2"} and self.current_tag is None:
+            self.current_tag = tag
+            self.current_text = []
+
+    def handle_data(self, data):
+        if self.current_tag:
+            self.current_text.append(data)
+
+    def handle_endtag(self, tag):
+        if self.current_tag and tag.casefold() == self.current_tag:
+            value = re.sub(r"\\s+", " ", " ".join(self.current_text)).strip()
+            if value and self.heading is None:
+                self.heading = value
+            self.current_tag = None
+            self.current_text = []
+
+
+def profile_heading_matches(html, player_name):
+    """Require the exact requested name in an h1/h2 profile heading."""
+    parser = ProfileHeadingParser()
+    parser.feed(str(html or ""))
+    return bool(parser.heading and norm(parser.heading) == norm(player_name))
+
+
 def fetch(url):
     request = urllib.request.Request(
         url,
@@ -551,9 +586,8 @@ def main(fetcher=None):
         if not html:
             failures[name] = profile_failures.get(profile_url, "official NZC archive profile page unavailable")
             continue
-        visible = norm(re.sub(r"<[^>]+>", " ", html_lib.unescape(html)))
-        if norm(name) not in visible:
-            failures[name] = "official NZC archive profile did not visibly confirm the exact player identity"
+        if not profile_heading_matches(html, name):
+            failures[name] = "official NZC archive profile heading did not exactly confirm the requested player identity"
             continue
         verified_profiles.add(player_id)
         stats_urls[profile_url] = urllib.parse.urljoin(profile_url, "statistics_lists.html")
