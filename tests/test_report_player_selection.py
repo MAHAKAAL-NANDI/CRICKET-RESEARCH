@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from report_player_selection import select_report_players
+from build_report import players_for_report
 
 
 class ReportPlayerSelectionTests(unittest.TestCase):
@@ -25,6 +26,16 @@ class ReportPlayerSelectionTests(unittest.TestCase):
 
     def test_empty_or_missing_squad_is_safe(self):
         self.assertEqual(select_report_players(None, True), [])
+
+    def test_report_builder_keeps_dismissed_players_in_full_squad_history(self):
+        squad = [{"name": f"Player {i}"} for i in range(15)]
+        selected = players_for_report(squad, False, {"Player 3", "Player 8"})
+        self.assertEqual(selected, squad)
+
+    def test_report_builder_keeps_dismissed_players_in_verified_xi_history(self):
+        xi = [{"name": f"Player {i}"} for i in range(11)]
+        selected = players_for_report(xi, True, {"Player 3", "Player 8"})
+        self.assertEqual(selected, xi)
 
 
 if __name__ == "__main__":
