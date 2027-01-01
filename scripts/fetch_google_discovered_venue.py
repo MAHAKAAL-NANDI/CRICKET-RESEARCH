@@ -312,6 +312,12 @@ def normalize_team_name(value):
         "stars": "melbourne stars", "renegades": "melbourne renegades",
         "scorchers": "perth scorchers", "strikers": "adelaide strikers",
         "hurricanes": "hobart hurricanes", "thunder": "sydney thunder",
+        "wellington women": "wellington blaze", "wellington blaze women": "wellington blaze",
+        "otago women": "otago sparks", "otago sparks women": "otago sparks",
+        "canterbury women": "canterbury magicians", "canterbury magicians women": "canterbury magicians",
+        "central districts women": "central hinds", "central hinds women": "central hinds",
+        "northern districts women": "northern brave women", "northern brave": "northern brave women",
+        "auckland women": "auckland hearts", "auckland hearts women": "auckland hearts",
     }
     return aliases.get(normalized, normalized)
 
@@ -338,8 +344,8 @@ def is_eligible_t20_venue_row(record, venue, target_date, gender="male"):
         return False
     if not str(record.get("date") or "") or str(record.get("date")) >= target_date:
         return False
-    if any(tag in str(record.get("result") or "").casefold()
-           for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned", "cancelled")):
+    result_text = str(record.get("result") or "")
+    if re.search(r"\\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?|revised target|no result|abandoned|cancelled)\\b", result_text, re.I):
         return False
     wanted_ground = normalize_venue_name(venue)
     actual_ground = normalize_venue_name(record.get("venue"))
