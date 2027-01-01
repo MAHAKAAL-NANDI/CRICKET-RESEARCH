@@ -1,7 +1,10 @@
 import unittest
+import urllib.error
 
 from scripts.fetch_nzc_archive_player_histories import (
+    archive_mirror_url,
     discover_match_list_urls,
+    fetch_many,
     parse_match_list_rows,
     parse_scorecard,
     profile_id_from_href,
@@ -48,6 +51,37 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertEqual(
             profile_id_from_href("../Players/1198/1198977/1198977.html"),
             "1198977",
+        )
+
+    def test_blocked_nzc_archive_urls_retry_equivalent_blackcaps_archive_host(self):
+        original = "https://archive.nzc.nz/Scorecards/1415/1415471.html"
+        calls = []
+
+        def fetcher(url):
+            calls.append(url)
+            if "archive.nzc.nz" in url:
+                raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+            return "official scorecard html"
+
+        results, failures = fetch_many([original], fetcher)
+        self.assertEqual(results[original], "official scorecard html")
+        self.assertEqual(failures, {})
+        self.assertEqual(
+            calls,
+            [
+                original,
+                "https://archive.blackcaps.co.nz/Scorecards/1415/1415471.html",
+            ],
+        )
+
+    def test_cricketarchive_nz_scorecard_403_can_fall_back_to_official_nzc_mirror(self):
+        self.assertEqual(
+            archive_mirror_url("https://cricketarchive.com/Archive/Scorecards/1456/1456767.html"),
+            "https://archive.blackcaps.co.nz/Scorecards/1456/1456767.html",
+        )
+        self.assertEqual(
+            archive_mirror_url("https://cricketarchive.com/Archive/Players/1/2/2.html"),
+            "",
         )
 
     def test_statistics_list_links_discover_t20_match_pages(self):
