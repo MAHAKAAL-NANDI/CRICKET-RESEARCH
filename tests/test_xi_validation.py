@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from scripts.xi_validation import valid_source_url, valid_announcement_timestamp, validate_official_xi
 
 class OfficialXIValidationTests(unittest.TestCase):
@@ -71,7 +71,8 @@ class OfficialXIValidationTests(unittest.TestCase):
         xi=data["official_playing_xi"]
         xi["source_type"]="official_live_scorecard"
         xi["announced_at"]=None
-        xi["observed_at"]="2027-01-01T00:00:00+00:00"
+        future=(datetime.now(timezone.utc)+timedelta(minutes=5)).isoformat()
+        xi["observed_at"]=future
         xi["verification_method"]="Exact fixture verified on an official live scorecard; explicit Playing XI section, exactly 11 names per side."
         self.assertFalse(validate_official_xi(data)[0])
 
