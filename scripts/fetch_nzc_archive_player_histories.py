@@ -282,19 +282,11 @@ def discover_match_list_urls(profile_url, stats_html):
         if host.casefold() not in {"archive.nzc.nz", "archive.blackcaps.co.nz"}:
             continue
         urls.append(url)
-    # NZC's legacy archive does not expose every domestic competition link
-    # consistently from statistics_lists.html. Always supplement discovered
-    # links with the known women's T20 index pages; the downstream parser still
-    # validates date, teams, result, scorecard identity and exact player ID.
-    fallback_pages = (
-        "Womens_Twenty20_Matches.html",
-        "Womens_Super_Smash_Matches.html",
-        "Womens_Under-19_International_Twenty20_Matches.html",
-        "Womens_International_Twenty20_Matches.html",
-        "Womens_T20_Matches.html",
-    )
-    for page in fallback_pages:
-        urls.append(urllib.parse.urljoin(profile_url, page))
+    # The archive's statistics_lists.html is the authoritative index of
+    # match-list pages for this exact player. Do not guess legacy filenames:
+    # those per-player URLs commonly return 404 and create unnecessary retries
+    # and connection pressure. A missing T20 link is recorded as no discovered
+    # T20 match list, not silently replaced with speculative endpoints.
     return list(dict.fromkeys(urls))
 
 
