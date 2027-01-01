@@ -491,7 +491,7 @@ def merge_h2h_rows(stored, found, target_teams=None):
     def matches_target_pair(row):
         if target_teams is None:
             return True
-        sides = tuple(sorted(norm(side) for side in str(row.get("teams") or "").split(" vs ")))
+        sides = tuple(sorted(team_norm(side) for side in str(row.get("teams") or "").split(" vs ")))
         wanted = tuple(sorted(team_norm(team) for team in target_teams))
         return len(wanted) == 2 and sides == wanted
 
