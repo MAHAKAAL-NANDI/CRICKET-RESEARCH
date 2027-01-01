@@ -26,6 +26,7 @@ PRIMARY_COLLECTORS = (
     ("venue section / Fenstats", "fetch_fenstats_venue.py", 180),
     ("official league fixture research", "fetch_official_league_sources.py", 180),
     ("player histories / Cricsheet", "fetch_cricsheet_histories.py", 240),
+    ("player histories / NZC official archive", "fetch_nzc_archive_player_histories.py", 480),
     ("player histories / Northern Territory Top End", "fetch_northern_territory_top_end_histories.py", 300),
     ("player histories / Cricbuzz", "fetch_cricbuzz_player_histories.py", 420),
     ("player histories / ESPN", "fetch_espn_player_histories.py", 240),

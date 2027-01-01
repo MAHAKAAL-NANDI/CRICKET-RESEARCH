@@ -18,8 +18,41 @@
       "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
     ],
     "nzc_match_id": "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+    "nzc_archive_player_profiles": {
+      "Rebecca Burns": "https://archive.nzc.nz/Players/1198/1198977/1198977.html",
+      "Rachel Bryant": "https://archive.nzc.nz/Players/2332/2332874/2332874.html",
+      "Hannah Francis": "https://archive.nzc.nz/Players/2437/2437479/2437479.html",
+      "Isy Parry": "https://archive.nzc.nz/Players/2194/2194647/2194647.html",
+      "Neha Ramanathan": "https://archive.nzc.nz/Players/2612/2612894/2612894.html",
+      "Anvi Verma": "https://archive.nzc.nz/Players/2849/2849935/2849935.html",
+      "Laura Harris": "https://archive.nzc.nz/Players/1951/1951821/1951821.html",
+      "Bella James": "https://archive.nzc.nz/Players/1760/1760421/1760421.html",
+      "Saffron Wilson": "https://archive.nzc.nz/Players/2209/2209793/2209793.html",
+      "Anika Todd": "https://archive.nzc.nz/Players/2328/2328883/2328883.html",
+      "Harriett Cuttance": "https://archive.nzc.nz/Players/2194/2194769/2194769.html",
+      "Hannah O'Connor": "https://archive.nzc.nz/Players/2421/2421925/2421925.html",
+      "Abby Fookes": "https://archive.nzc.nz/Players/2613/2613112/2613112.html",
+      "Georgie McEwan": "https://archive.nzc.nz/Players/2613/2613113/2613113.html",
+      "Gemma Burleigh": "https://archive.nzc.nz/Players/2416/2416144/2416144.html",
+      "Jess Kerr": "https://archive.nzc.nz/Players/1759/1759688/1759688.html",
+      "Ellyse Perry": "https://archive.nzc.nz/Players/187/187173/187173.html",
+      "Melie Kerr": "https://archive.nzc.nz/Players/1753/1753217/1753217.html",
+      "Xara Jetly": "https://archive.nzc.nz/Players/2151/2151508/2151508.html",
+      "Georgia Plimmer": "https://archive.nzc.nz/Players/2194/2194803/2194803.html",
+      "Suzie Bates": "https://archive.nzc.nz/Players/45/45878/45878.html",
+      "Eden Carson": "https://archive.nzc.nz/Players/1950/1950677/1950677.html",
+      "Nicole Baird": "https://archive.nzc.nz/Players/2616/2616768/2616768.html",
+      "Emma Black": "https://archive.nzc.nz/Players/1950/1950676/1950676.html",
+      "Polly Inglis": "https://archive.nzc.nz/Players/1202/1202158/1202158.html"
+    },
     "local_timezone": "Pacific/Auckland",
-    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+    "nzc_archive_player_profile_names": {
+      "Melie Kerr": "Amelia Kerr"
+    },
+    "nzc_archive_player_profile_alias_sources": {
+      "Melie Kerr": "https://www.sporty.co.nz/cricketwellington/squads/blaze-player-profiles/amelia-kerr"
+    }
   },
   "sources": [
     "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
