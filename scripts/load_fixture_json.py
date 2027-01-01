@@ -25,13 +25,19 @@ def main():
     squads=fixture.get("squads") or {}; source=str(fixture.get("squad_source") or "").strip(); squad_sources=fixture.get("squad_sources") or {}
     if not all(names) or names[0]==names[1] or not date or not time or not venue: raise SystemExit("Fixture loader: target_match is missing team/date/time/venue fields.")
     if not source.startswith("https://"): raise SystemExit("Fixture loader: squad_source must be an HTTPS source URL.")
+    nzc_match_id=str(target.get("nzc_match_id") or "").strip()
+    nzc_live_source=(source.startswith("https://scoring.nzc.nz/match/") and bool(nzc_match_id)
+                     and source.rstrip("/").endswith(nzc_match_id)
+                     and fixture.get("squad_source_status")=="pending_exact_fixture_published_squad")
     team_sources={team:str(squad_sources.get(team) or source).strip() for team in names}
     if any(not value.startswith("https://") for value in team_sources.values()): raise SystemExit("Fixture loader: each team squad source must be HTTPS.")
     key="|".join([names[0],names[1],date]); squad_names={}
     data=json.loads(DATA.read_text(encoding="utf-8"))
     for name in names:
         roster=[str(x).strip() for x in squads.get(name,[]) if str(x).strip()]
-        if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)): raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
+        if len(roster)<11 or len(roster)!=len(set(x.casefold() for x in roster)):
+            if not (nzc_live_source and not roster):
+                raise SystemExit(f"Fixture loader: {name} needs at least 11 unique published squad names.")
         squad_names[name]=roster
     try:
         from fetch_match_squads import build_role_info
@@ -85,7 +91,7 @@ def main():
             "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
             "cricbuzz_match_id":new_match_id,"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
             "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
-            "icc_match_url":str(target.get("icc_match_url") or ""),
+            "icc_match_url":str(target.get("icc_match_url") or ""), "nzc_match_id":nzc_match_id, "nzc_match_url":source if nzc_live_source else "",
             "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
         # Import a fixture XI only if the payload itself passes the strict
         # official-XI validator. A pending placeholder must never erase an
@@ -142,8 +148,8 @@ def main():
             if xi_confirmed and (len(roster)!=11 or len({norm(n) for n in roster})!=11):
                 raise SystemExit(f"Fixture loader: confirmed XI for {name} is not exactly 11 unique names.")
             data["teams"].append({"name":name,"players":[player_record(player,None,role_maps[name].get(norm(player))) for player in roster]})
-        data["squad_source"]={"status":"official_playing_xi" if xi_confirmed else "published_match_squads","fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
-            "note":"Verified XI for this exact fixture; squad extras removed." if xi_confirmed else "Published match squads for this exact fixture; preview only, not the official playing XI."}
+        data["squad_source"]={"status":"official_playing_xi" if xi_confirmed else ("pending_published_squad_fetch" if nzc_live_source else "published_match_squads"),"fixture_key":key,"source":source,"checked_at":datetime.now(timezone.utc).isoformat(),"sources":team_sources,
+            "note":"Verified XI for this exact fixture; squad extras removed." if xi_confirmed else ("Official NZC match-centre refresh will populate the published player pools next; no player names are assumed." if nzc_live_source else "Published match squads for this exact fixture; preview only, not the official playing XI.")}
         for field in ("h2h_last_5","venue_last_10_matches","team_last_5","same_ground_last_5","ground_stats"):
             data[field]=[] if field in ("h2h_last_5","venue_last_10_matches") else ({} if field in ("team_last_5","ground_stats") else {"verified":False,"matches":[]})
         if not xi_confirmed:
