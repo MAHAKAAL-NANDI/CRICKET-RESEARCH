@@ -674,6 +674,12 @@ def main(fetcher=None):
         f"{len(failures)} player gaps; "
         f"{len(scorecard_metadata_by_url)} distinct official scorecards fetched."
     )
+    # Keep per-player and per-stage failure details in the Actions log so a
+    # failed archive lookup can be repaired from evidence rather than guessed.
+    for player_name, reason in sorted(failures.items()):
+        print(f"NZC archive gap [{player_name}]: {reason}")
+    for url, reason in sorted(data["nzc_archive_player_history_fetch_failures"].items()):
+        print(f"NZC archive fetch failure [{url}]: {reason}")
     return 1 if failures else 0
 
 
