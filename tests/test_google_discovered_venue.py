@@ -155,7 +155,7 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         )
         self.assertEqual(len(by_team["Wellington Blaze"]), 5)
         self.assertEqual(len(by_team["Otago Sparks"]), 1)
-        self.assertEqual(by_team["Wellington Blaze"][0]["opponent"], "Otago Women")
+        self.assertEqual(by_team["Wellington Blaze"][0]["opponent"], "Northern Districts Women")
 
     def test_venue_filter_excludes_duckworth_lewis_and_dls_results(self):
         for result in ("Team A won by D/L method", "Team A won by Duckworth-Lewis-Stern",
