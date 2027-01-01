@@ -106,6 +106,15 @@ jobs:
               summary.write(f"- Date: {staged['date']}\n")
               summary.write(f"- Venue: {staged['venue']}\n")
           PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test dismissal logic
+        run: python -m unittest discover -s tests -v
       - name: Load active fixture from data/fixture.json
         run: python scripts/load_fixture_json.py
       - name: Bind Cricbuzz match ID when available (optional source)
@@ -122,15 +131,6 @@ jobs:
           else:
               print("::warning::No Cricbuzz ID for this fixture. Skipping Cricbuzz-only polling; independent official-board and shared-source collectors will continue.")
           PY
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt
-      - name: Test dismissal logic
-        run: python -m unittest discover -s tests -v
       - name: Verify optional BigBallsData API key and cricket coverage
         env:
           BIGBALLSDATA_API_KEY: ${{ secrets.BIGBALLSDATA_API_KEY }}
