@@ -9,7 +9,7 @@ import urllib.request
 from urllib.error import HTTPError
 from html.parser import HTMLParser
 from html import unescape
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -648,7 +648,7 @@ class VisibleTextParser(HTMLParser):
 
 
 def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_official_roster_page):
-    """Assemble the full published pool only from fresh, cross-checked official sources."""
+    """Assemble the full published pool from live official pages or recent, hash-verified official-page excerpts."""
     from urllib.parse import urlparse
 
     bundle = bundle if isinstance(bundle, dict) else {}
@@ -664,9 +664,57 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
     if not isinstance(sources, list) or not sources:
         raise SystemExit("Official roster bundle has no independently sourced evidence pages.")
 
+    def validate_page_text(page_text, url, required_text, players):
+        page_norm = norm(page_text)
+        for marker in required_text:
+            if norm(marker) not in page_norm:
+                raise ValueError(
+                    f"Official roster source {url} is missing required fixture/season evidence: {marker}"
+                )
+        for player_name in players:
+            if norm(player_name) not in page_norm:
+                raise ValueError(
+                    f"Official roster source {url} does not verify listed player {player_name}."
+                )
+        return page_norm
+
+    def cached_page(item, url, expected_host):
+        cached = item.get("cached_evidence") or {}
+        if not isinstance(cached, dict):
+            return None
+        page_text = str(cached.get("page_text") or "")
+        digest = str(cached.get("source_sha256") or "").casefold()
+        retrieved_at = str(cached.get("retrieved_at") or "").strip()
+        provider = str(cached.get("provider") or "").casefold()
+        scope = str(cached.get("content_scope") or "").casefold()
+        final_url = str(cached.get("final_url") or url).strip()
+        citation_ref = str(cached.get("citation_ref") or "").strip()
+        if len(page_text) < 200 or scope != "verified_text_excerpt" or provider not in {"web", "firecrawl"}:
+            return None
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            return None
+        if hashlib.sha256(page_text.encode("utf-8")).hexdigest() != digest:
+            return None
+        try:
+            timestamp = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            return None
+        now = datetime.now(timezone.utc)
+        if timestamp.tzinfo is None or timestamp > now or now - timestamp > timedelta(days=14):
+            return None
+        parsed_final = urlparse(final_url)
+        if parsed_final.scheme != "https" or (parsed_final.hostname or "").casefold() != expected_host:
+            return None
+        if not citation_ref:
+            return None
+        return page_text, final_url, retrieved_at, digest, provider, citation_ref
+
     verified_by_team = {team: set() for team in expected}
     pages = []
     source_urls = []
+    live_pages_used = 0
+    cached_pages_used = 0
+    live_errors = {}
     for item in sources:
         if not isinstance(item, dict):
             raise SystemExit("Official roster bundle contains a malformed source entry.")
@@ -681,29 +729,55 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
         }
         if parsed_host not in team_hosts.get(team, set()):
             raise SystemExit("Official roster bundle source is not from the relevant team's association or NZC.")
-        page_text, final_url = fetch_page(url)
-        page_norm = norm(page_text)
-        required_text = item.get("required_text") or []
-        for marker in required_text:
-            if norm(marker) not in page_norm:
-                raise SystemExit(f"Official roster source {url} is missing required fixture/season evidence: {marker}")
         players = [re.sub(r"\s+", " ", str(name or "")).strip() for name in (item.get("players") or [])]
         if not players or len({norm(name) for name in players}) != len(players):
             raise SystemExit("Official roster bundle source contains an empty or duplicated player list.")
-        for player in players:
-            if norm(player) not in page_norm:
-                raise SystemExit(f"Official roster source {url} does not verify listed player {player}.")
-            verified_by_team[team].add(norm(player))
-        retrieved_at = datetime.now(timezone.utc).isoformat()
+        required_text = item.get("required_text") or []
+
+        page_text = ""
+        final_url = url
+        retrieved_at = ""
+        digest = ""
+        evidence_mode = "live"
+        evidence_provider = "live_http"
+        citation_ref = ""
+        live_error = ""
+        try:
+            page_text, final_url = fetch_page(url)
+            page_text = str(page_text or "")
+            validate_page_text(page_text, url, required_text, players)
+            retrieved_at = datetime.now(timezone.utc).isoformat()
+            digest = hashlib.sha256(page_text.encode("utf-8")).hexdigest()
+            live_pages_used += 1
+        except (SystemExit, Exception) as exc:
+            live_error = str(exc)[:500]
+            cached = cached_page(item, url, parsed_host)
+            if not cached:
+                raise SystemExit(
+                    f"Official roster source {url} could not be freshly fetched and has no valid recent cached evidence: "
+                    + live_error
+                ) from exc
+            page_text, final_url, retrieved_at, digest, evidence_provider, citation_ref = cached
+            validate_page_text(page_text, url, required_text, players)
+            evidence_mode = "cached_verified_excerpt"
+            cached_pages_used += 1
+            live_errors[url] = live_error
+
+        for player_name in players:
+            verified_by_team[team].add(norm(player_name))
         pages.append({
             "team": team,
             "url": url,
             "final_url": final_url,
             "source_name": "Official cricket association/NZC published roster page",
             "retrieved_at": retrieved_at,
-            "source_sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
+            "source_sha256": digest,
             "source_excerpt": page_text[:8000],
             "verified_players": players,
+            "evidence_mode": evidence_mode,
+            "evidence_provider": evidence_provider,
+            "citation_ref": citation_ref or None,
+            "live_fetch_error": live_error or None,
         })
         source_urls.append(url)
 
@@ -750,10 +824,13 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
         "roster_basis": "Official 2026/27 contracted squads plus officially announced centrally contracted, wider-squad and overseas availability; not an official playing XI.",
         "retrieved_at": retrieved_at,
         "team_counts": {team: len(normalized[team]) for team in expected},
-        "live_refresh_verified": True,
+        "live_refresh_verified": live_pages_used == len(sources),
+        "evidence_mode": "live" if cached_pages_used == 0 else "mixed_cached_verified",
+        "live_pages_used": live_pages_used,
+        "cached_pages_used": cached_pages_used,
+        "live_refresh_errors": live_errors,
         "snapshot_verified": False,
     }
-
 
 def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
     """Use only an explicit, fixture-bound, integrity-checked official squad snapshot."""
