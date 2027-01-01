@@ -194,6 +194,31 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         self.assertEqual(rows_before_2024[0]["date"], "2023-01-07")
 
 
+    def test_collect_rows_preserves_womens_t20i_provenance(self):
+        results = """
+        <table><tr><th>Team 1</th><th>Team 2</th><th>Winner</th><th>Margin</th><th>Ground</th><th>Match Date</th></tr>
+        <tr><td>New Zealand Women</td><td>England Women</td><td>New Zealand Women</td><td>5 wickets</td><td>Wellington</td><td>Jan 7, 2024</td></tr>
+        </table>
+        """
+        totals = """
+        <table><tr><th>Team</th><th>Score</th><th>Overs</th><th>Inns</th><th>Opposition</th><th>Match Date</th></tr>
+        <tr><td>New Zealand Women</td><td>130/5</td><td>20.0</td><td>1</td><td>v England Women</td><td>Jan 7, 2024</td></tr>
+        <tr><td>England Women</td><td>125/8</td><td>20.0</td><td>2</td><td>v New Zealand Women</td><td>Jan 7, 2024</td></tr>
+        </table>
+        """
+        with patch.object(google_venue, "fetch", side_effect=[results, totals]):
+            rows = google_venue.collect_rows(
+                "https://primecaptain.com/results", "https://primecaptain.com/totals",
+                "Cello Basin Reserve, Wellington", "2026-12-31",
+                "T20I", "female", "Women's Twenty20 Internationals",
+            )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["gender"], "female")
+        self.assertEqual(rows[0]["competition"], "Women's Twenty20 Internationals")
+        self.assertTrue(google_venue.is_eligible_t20_venue_row(
+            rows[0], "Basin Reserve, Wellington", "2026-12-31", "female"
+        ))
+
     def test_google_is_skipped_only_for_ten_verified_primary_scorecards(self):
         rows = []
         for index in range(10):
