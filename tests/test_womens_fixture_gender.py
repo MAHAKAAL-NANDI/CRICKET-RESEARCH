@@ -5,6 +5,7 @@ from scripts.fetch_team_last_5_cricsheet import team_norm
 from scripts import fetch_cricsheet_histories as histories
 from scripts import fetch_fenstats_venue as fenstats
 from scripts import google_it_bridge as bridge
+from scripts import validate_research_ready as readiness
 from scripts.venue_names import canonical_ground, target_match_gender
 
 
@@ -78,6 +79,72 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         self.assertEqual(team_norm("Northern Brave Women"), team_norm("Northern Districts Women"))
         self.assertEqual(team_norm("Canterbury Magicians"), team_norm("Canterbury Women"))
         self.assertEqual(team_norm("Auckland Hearts"), team_norm("Auckland Women"))
+
+    def test_cricsheet_venue_scorecard_builds_womens_ground_row(self):
+        team_form.TARGET_FORMAT = "T20"
+        team_form.TARGET_GENDER = "female"
+        payload = {
+            "info": {
+                "dates": ["2026-01-09"], "match_type": "T20", "gender": "female",
+                "teams": ["Otago Women", "Wellington Women"],
+                "venue": "Basin Reserve",
+                "event": {"name": "Women's Super Smash"},
+                "outcome": {"winner": "Wellington Women", "by": {"wickets": 6}},
+            },
+            "innings": [
+                {"team": "Otago Women", "overs": [{"over": 0, "deliveries": [
+                    {"batter": "A", "bowler": "B", "runs": {"batter": 1, "total": 1}, "wickets": []}
+                ]}]},
+                {"team": "Wellington Women", "overs": [{"over": 0, "deliveries": [
+                    {"batter": "B", "bowler": "A", "runs": {"batter": 2, "total": 2}, "wickets": []}
+                ]}]},
+            ],
+        }
+        parsed = team_form.parse_match(payload)
+        row = team_form.build_venue_record(
+            payload, parsed, team_form.ARCHIVE_URL, "match-123.json",
+            "Cello Basin Reserve, Wellington", "2027-01-02",
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["gender"], "female")
+        self.assertEqual(row["format"], "T20")
+        self.assertEqual(row["teams"], "Otago Women vs Wellington Women")
+        self.assertEqual(row["source_url"], team_form.ARCHIVE_URL)
+        self.assertEqual(row["validation_status"], "verified")
+
+    def test_cricsheet_venue_coverage_tracks_team_appearances_and_canonical_ground(self):
+        team_form.TARGET_GENDER = "female"
+        rows = []
+        for day in range(1, 7):
+            rows.append({
+                "date": f"2026-01-{day:02d}",
+                "teams": "Wellington Women vs Otago Women",
+                "score": "150/5 (20.0) vs 140/8 (20.0)",
+                "result": "Wellington Women won by 10 runs",
+                "venue": "Basin Reserve", "format": "T20", "gender": "female",
+                "source": team_form.ARCHIVE_URL, "source_url": team_form.ARCHIVE_URL,
+                "match_id": f"match-{day}", "validation_status": "verified",
+                "scorecard_verified": True,
+            })
+        data = {}
+        team_form.apply_cricsheet_venue_panels(
+            data, rows, ["Wellington Blaze", "Otago Sparks"],
+            "Cello Basin Reserve, Wellington", "2027-01-02", team_form.ARCHIVE_URL,
+        )
+        self.assertEqual(len(data["venue_last_10_matches"]), 6)
+        same = data["same_ground_last_5"]
+        self.assertTrue(same["coverage_complete"])
+        self.assertEqual(same["coverage_by_team"]["Wellington Blaze"], 5)
+        self.assertEqual(len(same["by_team"]["Wellington Blaze"]), 5)
+        self.assertEqual(len(same["by_team"]["Otago Sparks"]), 5)
+        self.assertTrue(readiness.same_ground_venue_matches(
+            "Basin Reserve", "Cello Basin Reserve, Wellington"
+        ))
+
+    def test_same_ground_validator_rejects_different_canonical_venue(self):
+        self.assertFalse(readiness.same_ground_venue_matches(
+            "Hagley Oval", "Cello Basin Reserve, Wellington"
+        ))
 
     def test_cello_sponsor_name_normalizes_to_basin_reserve(self):
         self.assertEqual(canonical_ground("Cello Basin Reserve, Wellington"), "basin reserve")
