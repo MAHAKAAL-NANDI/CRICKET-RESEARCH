@@ -752,6 +752,27 @@ def google_profile_candidates(player_name, searcher=None):
         parser.feed(body)
         for item in parser.profiles:
             unique[item["player_id"]] = item
+    # If the standard ESPN-only queries do not yield a unique profile,
+    # widen discovery sequentially across the same 50 cricket domains. The
+    # returned links remain candidates until the profile page visibly confirms
+    # the exact player identity in resolve_google_profile().
+    if not unique:
+        for domain in GOOGLE_RESEARCH_DOMAINS:
+            query = f'"{name}" cricket player profile T20 "{domain}"'
+            url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
+            try:
+                page = search(url)
+            except Exception as exc:
+                classified = classify_google_search_error(exc, "Google player-profile domain sweep")
+                failures.append(f"{domain}: {classified or exc}")
+                continue
+            body = validate_google_search_page(page, f"Google player-profile domain sweep ({domain})")
+            parser = GooglePlayerProfileParser()
+            parser.feed(body)
+            for item in parser.profiles:
+                unique[item["player_id"]] = item
+            # Continue the complete sweep to detect duplicate/ambiguous IDs;
+            # never accept the first ranked candidate without conflict checks.
     if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable ESPNcricinfo profile links across all query variants."
         raise RuntimeError("Google player-profile discovery produced no usable candidates: " + details)
