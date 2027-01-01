@@ -551,12 +551,20 @@ def main(fetcher=None):
         return 0
 
     configured = target.get("nzc_archive_player_profiles") or {}
+    configured_profile_names = target.get("nzc_archive_player_profile_names") or {}
     if not configured:
         fixture_path = ROOT / "data" / "fixture.json"
         if fixture_path.exists():
             fixture_data = json.loads(fixture_path.read_text(encoding="utf-8"))
-            configured = (fixture_data.get("target_match") or {}).get("nzc_archive_player_profiles") or {}
+            fixture_target = fixture_data.get("target_match") or {}
+            configured = fixture_target.get("nzc_archive_player_profiles") or {}
+            configured_profile_names = fixture_target.get("nzc_archive_player_profile_names") or {}
     configured_by_name = {norm(name): str(url).strip() for name, url in configured.items()}
+    profile_name_by_name = {
+        norm(name): str(profile_name).strip()
+        for name, profile_name in configured_profile_names.items()
+        if str(profile_name).strip()
+    }
     players = []
     target_profiles = {}
     for team in data.get("teams") or []:
@@ -568,9 +576,16 @@ def main(fetcher=None):
             player_id = profile_id_from_href(profile_url)
             if not player_id:
                 continue
-            entry = {"name": name, "player": player, "profile_url": profile_url, "player_id": player_id}
+            profile_name = profile_name_by_name.get(norm(name), name)
+            entry = {
+                "name": name, "profile_name": profile_name, "player": player,
+                "profile_url": profile_url, "player_id": player_id,
+            }
             players.append(entry)
-            target_profiles[player_id] = {"name": name, "profile_url": profile_url, "player": player}
+            target_profiles[player_id] = {
+                "name": name, "profile_name": profile_name,
+                "profile_url": profile_url, "player": player,
+            }
 
     if not players:
         print("NZC archive player histories: no exact published-squad profile URLs are configured.")
@@ -587,7 +602,7 @@ def main(fetcher=None):
         if not html:
             failures[name] = profile_failures.get(profile_url, "official NZC archive profile page unavailable")
             continue
-        if not profile_heading_matches(html, name):
+        if not profile_heading_matches(html, entry.get("profile_name") or name):
             failures[name] = "official NZC archive profile heading did not exactly confirm the requested player identity"
             continue
         verified_profiles.add(player_id)
