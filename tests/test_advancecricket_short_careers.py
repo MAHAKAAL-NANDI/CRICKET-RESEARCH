@@ -391,5 +391,25 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertEqual(player["history_identity_corroboration"]["country"],"Example Country")
 
 
+    def test_profile_total_parses_mr_cricket_uae_t20_series_table(self):
+        html = """
+        <h1>Bryce Jackson</h1>
+        <table>
+          <tr><th>Tournament</th><th>Format</th><th>Mat</th></tr>
+          <tr><td>Top End T20 Series</td><td>t20</td><td>5</td></tr>
+        </table>
+        """
+        total, formats = profile_t20_total(html, "Bryce Jackson")
+        self.assertEqual(total, 5)
+        self.assertEqual(formats, {"T20": 5})
+
+    def test_cricmetric_full_scorecard_is_an_approved_short_career_source(self):
+        row = {
+            "source": "https://cricmetric.com/match/tet2025_08",
+            "sources": [],
+        }
+        self.assertEqual(official_source_url(row), row["source"])
+
+
 if __name__ == "__main__":
     unittest.main()
