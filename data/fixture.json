@@ -178,7 +178,9 @@
           ]
         }
       ]
-    }
+    },
+    "venue_id": "58895",
+    "venue_slug": "basin-reserve-wellington"
   },
   "sources": [
     "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
