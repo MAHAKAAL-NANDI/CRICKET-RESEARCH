@@ -538,9 +538,9 @@ def main():
     ws.merge_cells("A3:X3")
     if dismissed_names:
         removed = ", ".join(sorted(dismissed_names))
-        status = f"LIVE ACTIVE LIST — dismissed players removed: {removed}. Remaining players retain their supplied best-to-next-best order."
+        status = f"LIVE DISMISSAL STATUS — {removed}. Dismissed players remain in the player-history list; only live active-list state is affected."
     else:
-        status = "LIVE ACTIVE LIST — no dismissed players recorded. Confirmed dismissal names in live_state.dismissed_players are removed from this list; historical records remain preserved."
+        status = "LIVE DISMISSAL STATUS — no dismissed players recorded. Player-history rows are retained regardless of live dismissal state."
     ws["A3"] = status
     ws["A3"].font = Font(name="Arial", size=8, bold=True, color="9C0006" if dismissed_names else GREY)
     ws["A3"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
