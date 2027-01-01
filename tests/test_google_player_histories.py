@@ -103,9 +103,21 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         from scripts.fetch_google_player_histories import google_profile_candidates
         candidates = google_profile_candidates("Sample Player", searcher=searcher)
         queries = [parse_qs(urlsplit(url).query)["q"][0] for url in calls]
-        self.assertEqual(len(calls), 53)
+        self.assertEqual(len(calls), 3)
         self.assertEqual(len(set(queries)), 3)
         self.assertEqual([item["player_id"] for item in candidates], ["12345"])
+
+    def test_profile_discovery_falls_back_to_sequential_domain_sweep_when_empty(self):
+        calls = []
+        profile = '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'
+        def searcher(url):
+            calls.append(url)
+            return '<html><body>No profile links</body></html>' if len(calls) <= 3 else profile
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        found = google_profile_candidates("Sample Player", searcher=searcher)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["player_id"], "12345")
+        self.assertEqual(len(calls), 3 + len(GOOGLE_RESEARCH_DOMAINS))
 
     def test_rejects_ambiguous_google_profile_candidates(self):
         google_html = (
