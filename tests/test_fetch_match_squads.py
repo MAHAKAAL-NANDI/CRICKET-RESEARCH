@@ -274,6 +274,66 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(evidence["source_fixture_date"], "2027-01-01")
         self.assertEqual(evidence["playing_xi_status"], "not_announced")
 
+
+    def test_nzc_match_centre_falls_back_to_jina_reader_after_direct_429(self):
+        blaze = ["Ellyse Perry", "Melie Kerr", "Tahlia Wilson", "Jess Kerr", "Jess McFadyen",
+                 "Georgia Plimmer", "Rebecca Burns", "Xara Jetly", "Nicole Baird", "Antonia Hamilton",
+                 "Natasha Codyre", "Jess Simmons", "Rachel Bryant", "Sam Mackinder", "Hannah Francis",
+                 "Isy Parry", "Isla McKenzie", "Neha Ramanathan", "Anvi Verma"]
+        sparks = ["Suzie Bates", "Laura Harris", "Hannah Darlington", "PJ Watkins", "Eden Carson",
+                  "Polly Inglis", "Bella James", "Emma Black", "Anna Browning", "Louisa Kotkamp",
+                  "Saffron Wilson", "Chloe Deerness", "Anika Todd", "Harriett Cuttance",
+                  "Hannah O'Connor", "Abby Fookes", "Georgie McEwan", "Gemma Burleigh"]
+        match_id = "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+        source_url = "https://scoring.nzc.nz/match/" + match_id
+        lines = [
+            "Title: Super Smash Women Round 3", "",
+            "URL Source: " + source_url, "",
+            "Final URL: " + source_url, "",
+            "Markdown Content:", "Super Smash Women, Round 3",
+            "Cello Basin Reserve, Wellington", "Fri 1 Jan 2027",
+            "Toss", "Teams will be announced at the toss.",
+            "Squads Recent Matches", "![Image 7: Team Flag 2934]", "Wellington Blaze",
+        ]
+        for index, name in enumerate(blaze, 8):
+            lines.extend([f"![Image {index}: {name}]", "", name, ""])
+        lines.extend(["![Image 27: Team Flag 2933]", "Sparks"])
+        for index, name in enumerate(sparks, 28):
+            alt = "Hannah Darlington" if name == "Laura Harris" else name
+            lines.extend([f"![Image {index}: {alt}]", "", name, ""])
+        lines.extend(["Match Info", "Competition", "Super Smash Women",
+                      "Venue", "Cello Basin Reserve, Wellington",
+                      "Date", "Fri 1 Jan 2027", "Toss",
+                      "Teams will be announced at the toss."])
+        reader_text = "\\n".join(lines)
+        reader_response = MagicMock()
+        reader_response.status = 200
+        reader_response.read.return_value = reader_text.encode("utf-8")
+        reader_response.__enter__.return_value = reader_response
+        target = {
+            "nzc_match_id": match_id, "date": "2027-01-02",
+            "local_time": "12:30 NZDT", "local_timezone": "Pacific/Auckland",
+            "competition": "Women's Super Smash 2026-27",
+            "venue": "Cello Basin Reserve, Wellington",
+        }
+        direct_errors = [
+            HTTPError(source_url, 429, "Too Many Requests", {"Retry-After": "0"}, None)
+            for _ in range(4)
+        ]
+        with patch.object(loader.urllib.request, "urlopen",
+                          side_effect=direct_errors + [reader_response]) as open_url, \\
+             patch.object(loader.time, "sleep"):
+            squads, evidence = loader._fetch_nzc_match_centre_squads(
+                source_url, target, ["Wellington Blaze", "Otago Sparks"]
+            )
+        self.assertEqual(open_url.call_count, 5)
+        self.assertEqual(squads["Wellington Blaze"], blaze)
+        self.assertEqual(squads["Otago Sparks"], sparks)
+        self.assertEqual(evidence["source_url"], source_url)
+        self.assertEqual(evidence["transport_url"],
+                         "https://r.jina.ai/https://scoring.nzc.nz/match/" + match_id)
+        self.assertIn("Jina Reader", evidence["transport_provider"])
+
     def test_nzc_match_centre_rejects_wrong_fixture_id(self):
         target = {
             "nzc_match_id": "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
