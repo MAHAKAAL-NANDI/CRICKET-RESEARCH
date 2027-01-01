@@ -12,6 +12,7 @@ SOURCE_NAMES_BY_HOST = {
     "bigballsdata.com": "BigBallsData scorecard",
     "opencricket.org": "OpenCricket scorecard",
     "archive.nzc.nz": "New Zealand Cricket official archive scorecard",
+    "archive.blackcaps.co.nz": "New Zealand Cricket official archive scorecard",
 }
 
 
