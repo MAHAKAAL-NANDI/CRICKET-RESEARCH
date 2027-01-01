@@ -129,6 +129,8 @@ MANUAL_ARCHIVE_ALIASES = {
     "afy fletcher": ("A Fletcher", "ASS Fletcher"),
     "nashra sundhu": ("Nashra Sandhu", "N Sandhu", "N Sundhu"),
     "sidra amin": ("Sidra Ameen", "S Amin", "S Ameen"),
+    # Official Cricbuzz/scorecard display name differs from Cricsheet register name.
+    "melie kerr": ("Amelia Kerr",),
     "lachy shaw": ("Lachlan Shaw",),
     "oli patterson": ("Oliver Patterson",),
 }
@@ -146,9 +148,10 @@ def fetch_register_rows(url):
 
 
 def build_wanted_players(players, people_rows, names_rows):
-    """Resolve full squad names to Cricsheet's canonical short names via its register."""
+    """Resolve squad names and every registered scorecard alias to one canonical player."""
     aliases = {}
     people_by_id = {}
+    aliases_by_identifier = {}
     for row in people_rows:
         identifier = str(row.get("identifier") or "").strip()
         if not identifier:
@@ -158,11 +161,14 @@ def build_wanted_players(players, people_rows, names_rows):
             key = norm(value)
             if key:
                 aliases.setdefault(key, set()).add(identifier)
+                aliases_by_identifier.setdefault(identifier, set()).add(str(value).strip())
     for row in names_rows:
         identifier = str(row.get("identifier") or "").strip()
-        key = norm(row.get("name"))
+        name = str(row.get("name") or "").strip()
+        key = norm(name)
         if identifier and key:
             aliases.setdefault(key, set()).add(identifier)
+            aliases_by_identifier.setdefault(identifier, set()).add(name)
 
     wanted = {}
     player_by_key = {}
@@ -184,34 +190,43 @@ def build_wanted_players(players, people_rows, names_rows):
                             candidates.add(identifier)
                 if len(candidates) == 1:
                     matches = candidates
-        canonical = ""
-        if len(matches) == 1:
-            person = people_by_id.get(next(iter(matches)), {})
-            canonical = str(person.get("name") or person.get("unique_name") or "").strip()
+
+        identifier = next(iter(matches)) if len(matches) == 1 else ""
+        person = people_by_id.get(identifier, {})
+        canonical = str(person.get("name") or person.get("unique_name") or "").strip()
         key = norm(canonical or name)
         if not key:
             continue
         if key in player_by_key and player_by_key[key] is not player:
             # Never merge two squad members onto one ambiguous canonical name.
             key = norm(name)
-            if key in player_by_key:
+            if key in player_by_key and player_by_key[key] is not player:
                 continue
-        aliases_for_player = MANUAL_ARCHIVE_ALIASES.get(norm(name), ())
+
+        manual_aliases = MANUAL_ARCHIVE_ALIASES.get(norm(name), ())
         if canonical:
             player["cricsheet_canonical_name"] = canonical
             resolved += 1
-        elif aliases_for_player:
-            player["cricsheet_canonical_name"] = aliases_for_player[0]
+        elif manual_aliases:
+            player["cricsheet_canonical_name"] = manual_aliases[0]
             resolved += 1
-        wanted[key] = name
-        player_by_key[key] = player
-        for alias in aliases_for_player:
-            alias_key = norm(alias)
-            if alias_key and alias_key not in player_by_key:
-                wanted[alias_key] = name
-                player_by_key[alias_key] = player
-    return wanted, player_by_key, resolved
 
+        # Cricsheet's people.csv canonical name and names.csv scorecard aliases
+        # can differ. Match every verified alias used by info.players, not only
+        # the canonical display name, while refusing cross-player collisions.
+        alias_values = {name, canonical}
+        alias_values.update(aliases_by_identifier.get(identifier, set()))
+        alias_values.update(manual_aliases)
+        for alias in alias_values:
+            alias_key = norm(alias)
+            if not alias_key:
+                continue
+            existing_player = player_by_key.get(alias_key)
+            if existing_player is not None and existing_player is not player:
+                continue
+            wanted[alias_key] = name
+            player_by_key[alias_key] = player
+    return wanted, player_by_key, resolved
 
 def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
     info = payload.get("info") or {}
