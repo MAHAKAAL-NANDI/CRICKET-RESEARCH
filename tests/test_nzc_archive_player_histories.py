@@ -37,7 +37,7 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
             (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
         )
         profiles = fixture["target_match"]["nzc_archive_player_profiles"]
-        self.assertEqual(len(profiles), 16)
+        self.assertEqual(len(profiles), 18)
         self.assertIn("Jess Kerr", profiles)
         for name, url in profiles.items():
             self.assertTrue(name.strip())
@@ -169,6 +169,26 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["match_id"], "nzc_archive_scorecard:1415471")
         self.assertEqual(record["source_name"], "New Zealand Cricket official archive scorecard")
 
+
+    def test_fixture_registers_verified_ellyse_and_melie_archive_profiles(self):
+        import json
+        from pathlib import Path
+
+        target = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
+        )["target_match"]
+        profiles = target["nzc_archive_player_profiles"]
+        self.assertEqual(
+            profiles["Ellyse Perry"],
+            "https://archive.nzc.nz/Players/187/187173/187173.html",
+        )
+        self.assertEqual(
+            profiles["Melie Kerr"],
+            "https://archive.nzc.nz/Players/1753/1753217/1753217.html",
+        )
+        self.assertEqual(target["nzc_archive_player_profile_names"]["Melie Kerr"], "Amelia Kerr")
+        self.assertIn("cricketwellington", target["nzc_archive_player_profile_alias_sources"]["Melie Kerr"])
+        self.assertTrue(profile_heading_matches("<h1>Amelia Kerr</h1>", "Amelia Kerr"))
 
     def test_fixture_registers_verified_jess_kerr_archive_profile(self):
         import json
