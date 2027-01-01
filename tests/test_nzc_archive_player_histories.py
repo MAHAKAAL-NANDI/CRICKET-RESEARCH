@@ -37,7 +37,7 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
             (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
         )
         profiles = fixture["target_match"]["nzc_archive_player_profiles"]
-        self.assertEqual(len(profiles), 18)
+        self.assertEqual(len(profiles), 25)
         self.assertIn("Jess Kerr", profiles)
         for name, url in profiles.items():
             self.assertTrue(name.strip())
@@ -169,6 +169,27 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["match_id"], "nzc_archive_scorecard:1415471")
         self.assertEqual(record["source_name"], "New Zealand Cricket official archive scorecard")
 
+
+    def test_fixture_registers_seven_additional_verified_nzc_profiles(self):
+        import json
+        from pathlib import Path
+
+        profiles = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
+        )["target_match"]["nzc_archive_player_profiles"]
+        expected = {
+            "Xara Jetly": "https://archive.nzc.nz/Players/2151/2151508/2151508.html",
+            "Georgia Plimmer": "https://archive.nzc.nz/Players/2194/2194803/2194803.html",
+            "Suzie Bates": "https://archive.nzc.nz/Players/45/45878/45878.html",
+            "Eden Carson": "https://archive.nzc.nz/Players/1950/1950677/1950677.html",
+            "Nicole Baird": "https://archive.nzc.nz/Players/2616/2616768/2616768.html",
+            "Emma Black": "https://archive.nzc.nz/Players/1950/1950676/1950676.html",
+            "Polly Inglis": "https://archive.nzc.nz/Players/1202/1202158/1202158.html",
+        }
+        for name, url in expected.items():
+            with self.subTest(player=name):
+                self.assertEqual(profiles[name], url)
+                self.assertEqual(profile_id_from_href(url), url.rsplit("/", 1)[-1].removesuffix(".html"))
 
     def test_fixture_registers_verified_ellyse_and_melie_archive_profiles(self):
         import json
