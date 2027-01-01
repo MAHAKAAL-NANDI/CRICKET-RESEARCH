@@ -120,6 +120,32 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         row.pop("gender")
         self.assertFalse(google_venue.is_eligible_mens_t20_venue_row(row, "Sydney Cricket Ground", "2025-12-31"))
 
+    def test_venue_filter_accepts_only_target_gender_for_t20_family(self):
+        female = {
+            "date": "2025-01-01", "teams": "Wellington Women vs Otago Women",
+            "score": "150/5 vs 140/8", "result": "Wellington Women won by 10 runs",
+            "venue": "Cello Basin Reserve, Wellington", "format": "T20",
+            "gender": "female", "source": "https://scores.example/match",
+            "source_url": "https://scores.example/scorecard",
+        }
+        self.assertTrue(google_venue.is_eligible_t20_venue_row(
+            female, "Basin Reserve, Wellington", "2025-12-31", "female"
+        ))
+        self.assertFalse(google_venue.is_eligible_t20_venue_row(
+            female, "Basin Reserve, Wellington", "2025-12-31", "male"
+        ))
+        missing_gender = dict(female)
+        missing_gender.pop("gender")
+        self.assertFalse(google_venue.is_eligible_t20_venue_row(
+            missing_gender, "Basin Reserve, Wellington", "2025-12-31", "female"
+        ))
+
+    def test_basin_sponsor_alias_resolves_to_primecaptain_ground_slug(self):
+        self.assertEqual(
+            google_venue.venue_slug("Cello Basin Reserve, Wellington"),
+            "nz-basin-reserve-wellington",
+        )
+
     def test_barabati_stadium_resolves_to_known_exact_ground_records(self):
         self.assertEqual(
             google_venue.venue_slug("Barabati Stadium, Cuttack, India"),
