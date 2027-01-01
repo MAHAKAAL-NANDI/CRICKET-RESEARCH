@@ -1,5 +1,6 @@
 import unittest
 import json
+from unittest.mock import patch
 from pathlib import Path
 
 from scripts.fetch_google_player_histories import (
@@ -416,6 +417,28 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
              "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
         ]
         self.assertEqual(verified_t20_history_count(rows, "2026-12-30", "male"), 1)
+
+    def test_google_candidates_that_fail_scorecard_verification_are_reported(self):
+        player = {"name": "Unregistered Test Player", "recent_matches": []}
+        with (
+            patch(
+                "scripts.fetch_google_player_histories.google_cricbuzz_match_candidates",
+                return_value=[{"match_id": "12345"}],
+            ),
+            patch(
+                "scripts.fetch_google_player_histories.fetch_cricbuzz_scorecard_json",
+                return_value=("{}", {}),
+            ),
+            patch(
+                "scripts.fetch_google_player_histories.cricbuzz_scorecard_record",
+                return_value=None,
+            ),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "none passed exact player-identity"):
+                collect_google_cricbuzz_scorecards(
+                    player, "2026-12-30", target_gender="female",
+                    target_match={"competition": "Women's Super Smash"},
+                )
 
     def test_google_discovery_failure_is_raised_when_no_verified_fallback_history_exists(self):
         def blocked_search(_url):
