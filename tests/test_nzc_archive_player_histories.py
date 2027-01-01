@@ -8,8 +8,6 @@ from scripts.fetch_nzc_archive_player_histories import (
 )
 from scripts.history_provenance import source_name_for_url
 from scripts.fetch_google_player_histories import competition_search_terms
-from scripts.fetch_espn_player_histories import PROFILE_IDS as ESPN_PROFILE_IDS
-from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
 
 
 class NZCArchivePlayerHistoryTests(unittest.TestCase):
@@ -30,13 +28,23 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertNotIn("T20 Blast", terms)
         self.assertNotIn("T20 Max", terms)
 
-    def test_verified_womens_espn_and_cricbuzz_profiles_are_registered(self):
-        self.assertEqual(ESPN_PROFILE_IDS["isyparry"], ("1466451", "isy-parry"))
-        self.assertEqual(ESPN_PROFILE_IDS["anikatodd"], ("1417196", "anika-todd"))
-        self.assertEqual(ESPN_PROFILE_IDS["harriettcuttance"], ("1300021", "harriett-cuttance"))
-        self.assertEqual(ESPN_PROFILE_IDS["hannahoconnor"], ("1469037", "hannah-o-connor"))
-        self.assertEqual(ESPN_PROFILE_IDS["saffronwilson"], ("1239674", "saffron-wilson"))
-        self.assertEqual(KNOWN_PROFILE_LINKS["hannahfrancis"], ("1450170", "hannah-francis"))
+    def test_fixture_registers_exact_official_nzc_profiles_for_published_squad(self):
+        import json
+        from pathlib import Path
+
+        fixture = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
+        )
+        profiles = fixture["target_match"]["nzc_archive_player_profiles"]
+        self.assertEqual(len(profiles), 16)
+        self.assertIn("Jess Kerr", profiles)
+        for name, url in profiles.items():
+            self.assertTrue(name.strip())
+            self.assertEqual(
+                __import__("urllib.parse", fromlist=["urlsplit"]).urlsplit(url).hostname,
+                "archive.nzc.nz",
+            )
+            self.assertTrue(profile_id_from_href(url), name)
 
     def test_official_archive_host_has_canonical_provenance(self):
         self.assertEqual(
