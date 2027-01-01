@@ -16,11 +16,7 @@ class CurrentResearchProvenanceTests(unittest.TestCase):
             for player in team.get("players") or []
             for record in player.get("recent_matches") or []
         ]
-        if not rows:
-            self.skipTest(
-                "The checked-in research snapshot has no retained player-history rows; "
-                "the report-readiness gate must keep this report blocked until histories are populated."
-            )
+        self.assertGreater(len(rows), 0)
         incomplete = [
             (name, record.get("match_id"), record.get("source_name"), record.get("match_date"), record.get("fetched_at"))
             for name, record in rows

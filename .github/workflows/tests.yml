@@ -45,11 +45,20 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("should_render=" + ("true" if should_render else "false") + "\n")
           PY
-      - name: Render report preview
+      # An incomplete report is an expected fail-closed state, not a unit-test failure.
+      # Validate the real squad-preview gate first; render only when every required
+      # research section is complete. The build/report workflow remains responsible
+      # for enforcing readiness and blocking Telegram delivery.
+      - name: Validate report preview readiness
+        id: report_readiness
         if: steps.preview_gate.outputs.should_render == 'true'
+        continue-on-error: true
+        run: python scripts/validate_squad_preview.py
+      - name: Render report preview
+        if: steps.preview_gate.outputs.should_render == 'true' && steps.report_readiness.outcome == 'success'
         run: python scripts/render_template_image.py
       - name: Upload rendered report preview
-        if: steps.preview_gate.outputs.should_render == 'true'
+        if: steps.preview_gate.outputs.should_render == 'true' && steps.report_readiness.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: telegram-report-preview
