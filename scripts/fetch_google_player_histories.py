@@ -600,16 +600,17 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         player_id = str(known[0]) if known else None
     except Exception:
         player_id = None
+    errors = []
     try:
         discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
     except Exception as exc:
         discovered = []
+        errors.append("Google discovery: " + str(exc)[:300])
         print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
     candidates = merge_known_scorecard_candidates(name, discovered, target_date)
     print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
           f"{len(candidates) - len(discovered)} verified fallback IDs.")
     fresh = []
-    errors = []
     for candidate in candidates:
         match_id = candidate["match_id"]
         try:
