@@ -42,9 +42,13 @@ def norm(value):
     return " ".join(value.split())
 
 try:
-    from venue_names import canonical_ground
+    from venue_names import canonical_ground, target_match_gender
 except ModuleNotFoundError:
-    from scripts.venue_names import canonical_ground
+    from scripts.venue_names import canonical_ground, target_match_gender
+try:
+    from fetch_team_last_5_cricsheet import team_norm, is_completed_result
+except ModuleNotFoundError:
+    from scripts.fetch_team_last_5_cricsheet import team_norm, is_completed_result
 def ground_norm(value):
     """Normalize sponsor, short and city-qualified names for grounds."""
     return canonical_ground(value)
@@ -327,7 +331,12 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "opponent": opponent,
             "competition": (info.get("event") or {}).get("name") or archive_name,
             "venue": info.get("venue") or "",
-            "format": ("T20I" if TARGET_GENDER == "female" and str(info.get("match_type") or "").upper() == "T20" else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")),
+            "format": (
+                "T20I" if TARGET_GENDER == "female"
+                and str(info.get("match_type") or "").upper() == "T20"
+                and re.search(r"\b(t20i|international|world cup)\b", str((info.get("event") or {}).get("name") or ""), re.I)
+                else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")
+            ),
             "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
             "match_id": Path(filename).stem,
@@ -350,7 +359,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
-    if not date or date >= target_date:
+    if not date or date >= target_date or not is_completed_result(info):
         return None
     venue = str(info.get("venue") or "")
     target_venue_key=ground_norm(target_venue)
@@ -412,9 +421,9 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
     info=payload.get("info") or {}
     dates=info.get("dates") or []
     date=str(dates[0]) if dates else ""
-    if not is_t20_match(info) or not date or date>=target_date: return None
+    if not is_t20_match(info) or not date or date>=target_date or not is_completed_result(info): return None
     teams=info.get("teams") or []
-    if len(teams)!=2 or sorted(norm(t) for t in teams)!=sorted(norm(t) for t in target_teams):
+    if len(teams)!=2 or sorted(team_norm(t) for t in teams)!=sorted(team_norm(t) for t in target_teams):
         return None
     scores={}
     for innings in payload.get("innings") or []:
@@ -446,13 +455,15 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
         "result":result,"venue":str(info.get("venue") or ""),
         "format":str(info.get("match_type") or "T20"),
         "competition":(info.get("event") or {}).get("name") or "International League T20",
-        "source":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),"match_id":Path(filename).stem,
+        "source":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),
+        "source_url":BASE_URL+next((slug for label,slug in ARCHIVES if label==archive_name),"all_json.zip"),
+        "match_id":Path(filename).stem,"gender":TARGET_GENDER,
     }
 
 
 
 
-def merge_h2h_rows(stored, found, target_teams=None):
+def merge_h2h_rows(stored, found, target_teams=None, gender=None):
     """Merge H2H rows by match identity (date and team pair), never by score.
 
     Rows parsed in this run replace every stored row for the same date and teams.
@@ -467,7 +478,7 @@ def merge_h2h_rows(stored, found, target_teams=None):
         return numbers
 
     def identity(row):
-        sides=tuple(sorted(norm(side) for side in str(row.get("teams") or "").split(" vs ")))
+        sides=tuple(sorted(team_norm(side) for side in str(row.get("teams") or "").split(" vs ")))
         if not row.get("date") or len(sides)!=2 or len(score_numbers(row))!=2:
             return None
         return str(row.get("date")),sides
@@ -477,12 +488,22 @@ def merge_h2h_rows(stored, found, target_teams=None):
             return ""
         return str(row.get("match_id") or "")
 
+    target_gender = str(gender or target_match_gender({
+        "team_1": (target_teams or ["", ""])[0],
+        "team_2": (target_teams or ["", ""])[1],
+    })).casefold()
+
     def matches_target_pair(row):
         if target_teams is None:
             return True
-        sides = tuple(sorted(norm(side) for side in str(row.get("teams") or "").split(" vs ")))
-        wanted = tuple(sorted(norm(team) for team in target_teams))
-        return len(wanted) == 2 and sides == wanted
+        sides = tuple(sorted(team_norm(side) for side in str(row.get("teams") or "").split(" vs ")))
+        wanted = tuple(sorted(team_norm(team) for team in target_teams))
+        return (
+            len(wanted) == 2 and sides == wanted
+            and str(row.get("gender") or "").casefold() == target_gender
+            and is_completed_result(str(row.get("result") or ""))
+            and canonical_t20_format(row.get("format")) == canonical_t20_format(TARGET_FORMAT)
+        )
 
     merged={}
     for row in found:
@@ -600,12 +621,12 @@ def build_same_ground_by_team(rows, team_names):
         appearances = []
         for item in rows:
             sides = re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I)
-            normalized = [norm(side) for side in sides]
-            if len(sides) != 2 or norm(team) not in normalized:
+            normalized = [team_norm(side) for side in sides]
+            if len(sides) != 2 or team_norm(team) not in normalized:
                 continue
-            opponent_index = 1 if normalized[0] == norm(team) else 0
+            opponent_index = 1 if normalized[0] == team_norm(team) else 0
             opponent = sides[opponent_index].strip()
-            if not opponent or norm(opponent) == norm(team):
+            if not opponent or team_norm(opponent) == team_norm(team):
                 continue
             appearances.append({**item, "team": team, "opponent": opponent})
         result[team] = sorted(
@@ -635,14 +656,14 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
     for team in team_names:
         candidates = []
         for row in list(old_by_team.get(team) or []) + list(discovered_by_team.get(team) or []):
-            if not isinstance(row, dict) or norm(row.get("team")) != norm(team):
+            if not isinstance(row, dict) or team_norm(row.get("team")) != team_norm(team):
                 continue
             candidates.append(dict(row))
         unique = {}
         for row in sorted(candidates, key=lambda item: str(item.get("date") or ""), reverse=True):
             match_id = str(row.get("match_id") or "").strip()
             key = ("id", match_id) if match_id else (
-                "score", str(row.get("date") or ""), norm(row.get("teams")),
+                "score", str(row.get("date") or ""), "|".join(sorted(team_norm(side) for side in str(row.get("teams") or "").split(" vs "))),
                 norm(row.get("score")),
             )
             prior = unique.setdefault(key, row)
@@ -731,7 +752,7 @@ def main():
     global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = normalize_target_format(target.get("format") or "T20")
-    TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
+    TARGET_GENDER = target_match_gender(target)
     # Try the dedicated ODI archive first when the fixture is an ODI; keep the
     # all-match archive as fallback and filter every parsed record by format/gender.
     if TARGET_FORMAT in {"ODI", "WODI"}:

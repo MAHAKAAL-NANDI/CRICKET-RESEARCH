@@ -8,7 +8,14 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_team_last_5_cricsheet import norm, parse_match
+try:
+    from fetch_team_last_5_cricsheet import norm, team_norm, parse_match, is_completed_result
+except ModuleNotFoundError:
+    from scripts.fetch_team_last_5_cricsheet import norm, team_norm, parse_match, is_completed_result
+try:
+    from venue_names import target_match_gender
+except ModuleNotFoundError:
+    from scripts.venue_names import target_match_gender
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
@@ -23,7 +30,9 @@ def has_complete_h2h(data):
     target_date = str(match.get("date") or "")
     if not team_a or not team_b or not target_date:
         return False
-    expected = {norm(team_a), norm(team_b)}
+    expected = {team_norm(team_a), team_norm(team_b)}
+    target_gender = target_match_gender(match)
+    target_format = str(match.get("format") or "T20").strip().upper()
     if len(expected) != 2:
         return False
     expected_key = "|".join((team_a, team_b, target_date))
@@ -36,12 +45,15 @@ def has_complete_h2h(data):
         return False
     seen = set()
     for row in rows[:5]:
-        sides = [norm(side) for side in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
+        sides = [team_norm(side) for side in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
         scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
         match_id = str(row.get("match_id") or "").strip()
         source = str(row.get("source_url") or row.get("source") or "")
         if (
             len(sides) != 2 or set(sides) != expected
+            or str(row.get("gender") or "").casefold() != target_gender
+            or str(row.get("format") or "").strip().upper() != target_format
+            or not is_completed_result(str(row.get("result") or ""))
             or not row.get("date") or str(row.get("date")) >= target_date
             or len(scores) != 2 or not all(re.match(r"^\s*\d+", part) for part in scores)
             or not row.get("result") or not source.startswith("https://")
@@ -61,7 +73,11 @@ def collect_h2h(data, archive_bytes):
         raise ValueError("Target fixture teams/date are incomplete or invalid.")
 
     fmt = str(match.get("format") or "T20").upper()
-    gender = "female" if "women" in team_a.casefold() else "male"
+    try:
+        from venue_names import target_match_gender
+    except ModuleNotFoundError:
+        from scripts.venue_names import target_match_gender
+    gender = target_match_gender(match)
     # Reuse the strict Cricsheet format/gender parser used by the team-form collector.
     import fetch_team_last_5_cricsheet as team_form
     team_form.TARGET_FORMAT = fmt
@@ -77,11 +93,12 @@ def collect_h2h(data, archive_bytes):
             except (UnicodeDecodeError, json.JSONDecodeError):
                 continue
             parsed = parse_match(payload)
-            if not parsed or parsed["date"] >= target_date:
+            if (not parsed or parsed["date"] >= target_date
+                    or not is_completed_result(payload.get("info") or {})):
                 continue
             sides = parsed["teams"]
-            actual_a = next((s for s in sides if norm(s) == norm(team_a)), None)
-            actual_b = next((s for s in sides if norm(s) == norm(team_b)), None)
+            actual_a = next((s for s in sides if team_norm(s) == team_norm(team_a)), None)
+            actual_b = next((s for s in sides if team_norm(s) == team_norm(team_b)), None)
             if not actual_a or not actual_b:
                 continue
             score_a, score_b = parsed["scores"][actual_a], parsed["scores"][actual_b]

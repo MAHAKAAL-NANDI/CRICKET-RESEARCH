@@ -5,12 +5,51 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+try:
+    from venue_names import target_match_gender
+except ModuleNotFoundError:
+    from scripts.venue_names import target_match_gender
 DATA=ROOT/"data"/"research.json"
 ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 
 def norm(value):
     value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", str(value or "").casefold().strip())
     return " ".join(re.sub(r"[^a-z0-9]+"," ",value).split())
+
+
+# Cricsheet records often use governing-association names, while Super Smash
+# fixtures use franchise names. These are explicit competition aliases.
+TEAM_ALIASES = {
+    "wellington blaze": "wellington",
+    "otago sparks": "otago",
+    "canterbury magicians": "canterbury",
+    "central hinds": "central districts",
+    "northern brave": "northern districts",
+    "northern brave women": "northern districts",
+    "auckland hearts": "auckland",
+}
+
+
+def team_norm(value):
+    key = norm(value)
+    return TEAM_ALIASES.get(key, key)
+
+
+def is_completed_result(info):
+    """Reject abandoned/no-result and DLS-decided matches from recent-result panels."""
+    if isinstance(info, str):
+        result = info.casefold()
+        method = ""
+    else:
+        info = info if isinstance(info, dict) else {}
+        outcome = info.get("outcome") if isinstance(info.get("outcome"), dict) else {}
+        result = str(outcome.get("result") or "").casefold()
+        method = str(outcome.get("method") or info.get("method") or "").casefold()
+    if re.search(r"no result|abandoned|cancelled|canceled", result):
+        return False
+    if re.search(r"\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?)\b", method + " " + result):
+        return False
+    return True
 
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
@@ -63,7 +102,7 @@ def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     match=data.get("target_match") or {}
     TARGET_FORMAT=str(match.get("format") or "T20").upper()
-    TARGET_GENDER="female" if "women" in str(match.get("team_1") or "").casefold() else "male"
+    TARGET_GENDER=target_match_gender(match)
     archive_url=ARCHIVE_URL
     if TARGET_FORMAT in {"ODI","WODI"} and TARGET_GENDER=="female":
         archive_url="https://cricsheet.org/downloads/odis_female_json.zip"
@@ -88,9 +127,11 @@ def main():
             try: payload=json.loads(archive.read(filename).decode("utf-8"))
             except (UnicodeDecodeError,json.JSONDecodeError): continue
             parsed=parse_match(payload)
-            if not parsed or parsed["date"]>=str(match.get("date") or ""): continue
+            if (not parsed or parsed["date"]>=str(match.get("date") or "")
+                    or not is_completed_result(payload.get("info") or {})):
+                continue
             for team in targets:
-                actual=next((side for side in parsed["teams"] if norm(side)==norm(team)),None)
+                actual=next((side for side in parsed["teams"] if team_norm(side)==team_norm(team)),None)
                 if not actual: continue
                 opponent=next(side for side in parsed["teams"] if side!=actual)
                 own=parsed["scores"][actual]; opp=parsed["scores"][opponent]

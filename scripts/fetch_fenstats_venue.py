@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 try:
-    from venue_names import canonical_ground
+    from venue_names import canonical_ground, target_match_gender
 except ModuleNotFoundError:
-    from scripts.venue_names import canonical_ground
+    from scripts.venue_names import canonical_ground, target_match_gender
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
@@ -80,11 +80,7 @@ def infer_gender(text):
     return "unknown"
 
 def target_gender(target):
-    teams=" ".join(str(target.get(key) or "") for key in ("team_1","team_2","team1","team2","team_a","team_b"))
-    labels = teams.casefold()
-    if re.search(r"\b(women|woman|womens|female)\b", labels):
-        return "female"
-    return "male"
+    return target_match_gender(target)
 
 def selected_page_gender(html):
     """Read the active FenStats gender tab, not both tab labels in page text."""
@@ -322,6 +318,11 @@ def main():
         page_gender=selected_page_gender(html)
         if page_gender == "unknown":
             raise RuntimeError("FenStats page did not expose an explicitly selected Men's/Women's gender tab.")
+        expected_gender = target_gender(target)
+        if page_gender != expected_gender:
+            raise RuntimeError(
+                f"FenStats selected {page_gender} data but fixture requires {expected_gender}; refusing mixed-gender venue rows."
+            )
         # FenStats renders recent-match panels as HTML tables inside
         # section[data-sec=matches]. Read the Last 20 panel and select the
         # ten newest completed scorecards before the target fixture.
