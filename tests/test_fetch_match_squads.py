@@ -305,7 +305,7 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
                       "Venue", "Cello Basin Reserve, Wellington",
                       "Date", "Fri 1 Jan 2027", "Toss",
                       "Teams will be announced at the toss."])
-        reader_text = "\\n".join(lines)
+        reader_text = "\n".join(lines)
         reader_response = MagicMock()
         reader_response.status = 200
         reader_response.read.return_value = reader_text.encode("utf-8")
