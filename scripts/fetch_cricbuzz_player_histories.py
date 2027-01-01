@@ -93,6 +93,7 @@ KNOWN_PROFILE_LINKS = {
     "antoniahamilton": ("36851", "antonia-hamilton"),
     "lauraharris": ("12047", "laura-harris"),
     "bellajames": ("1449049", "bella-james"),
+    "hannahfrancis": ("1450170", "hannah-francis"),
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
     # Exact Cricbuzz profile identities independently matched to the current
@@ -569,6 +570,9 @@ def main():
             extra_records = KNOWN_EYESCORES_T20_RECORDS.get(profile_norm(name), [])
             profile = profiles.get(profile_norm(name))
             fresh = []
+            if profile:
+                player["cricbuzz_profile_verified"] = True
+                data_changed = True
             if profile:
                 # The exact Cricbuzz profile ID verifies identity even when
                 # Google/ESPN profile discovery failed or was challenged.
