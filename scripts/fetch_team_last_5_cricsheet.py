@@ -43,7 +43,7 @@ def is_completed_result(info):
     method = str(outcome.get("method") or info.get("method") or "").casefold()
     if re.search(r"no result|abandoned|cancelled|canceled", result):
         return False
-    if re.search(r"\\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?)\\b", method + " " + result):
+    if re.search(r"\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?)\b", method + " " + result):
         return False
     return True
 
