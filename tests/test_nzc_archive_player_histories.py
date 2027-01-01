@@ -103,23 +103,23 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         )
         self.assertFalse(any("List_A" in url for url in urls))
 
-    def test_statistics_page_always_includes_legacy_womens_t20_fallback_indexes(self):
+    def test_missing_t20_link_does_not_guess_nonexistent_player_match_pages(self):
         profile_url = "https://archive.nzc.nz/Players/1198/1198977/1198977.html"
         urls = discover_match_list_urls(
             profile_url,
             '<a href="statistics_lists.html">Statistics lists</a>',
         )
-        self.assertIn(
-            "https://archive.nzc.nz/Players/1198/1198977/Womens_Twenty20_Matches.html",
-            urls,
+        self.assertEqual(urls, [])
+
+    def test_discovered_t20_links_are_not_augmented_with_guessed_fallbacks(self):
+        profile_url = "https://archive.nzc.nz/Players/1198/1198977/1198977.html"
+        urls = discover_match_list_urls(
+            profile_url,
+            '<a href="Womens_Twenty20_Matches.html">Women\'s Twenty20 Matches</a>',
         )
-        self.assertIn(
-            "https://archive.nzc.nz/Players/1198/1198977/Womens_Super_Smash_Matches.html",
+        self.assertEqual(
             urls,
-        )
-        self.assertIn(
-            "https://archive.nzc.nz/Players/1198/1198977/Womens_Under-19_International_Twenty20_Matches.html",
-            urls,
+            ["https://archive.nzc.nz/Players/1198/1198977/Womens_Twenty20_Matches.html"],
         )
 
     def test_match_list_rows_extract_date_teams_and_scorecard_url(self):
