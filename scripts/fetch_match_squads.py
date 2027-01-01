@@ -175,9 +175,7 @@ def _fetch_nzc_match_centre_squads(url, target, expected):
             or not match or not match_id or match.group(1).casefold() != match_id.casefold()):
         raise SystemExit("Squad refresh: NZC match-centre URL does not match the configured official fixture ID.")
 
-    request = urllib.request.Request(url, headers={
-        # Match a normal browser navigation; the NZC edge was returning 429
-        # to the earlier custom research-bot user agent from GitHub runners.
+    browser_headers = {
         "User-Agent": (
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -186,35 +184,111 @@ def _fetch_nzc_match_centre_squads(url, target, expected):
         "Accept-Language": "en-NZ,en;q=0.9",
         "Referer": "https://www.nzc.nz/",
         "Upgrade-Insecure-Requests": "1",
-    })
-    try:
-        html = None
+    }
+
+    def fetch_with_bounded_429_retry(fetch_url, headers):
+        request = urllib.request.Request(fetch_url, headers=headers)
+        last_error = None
         for attempt in range(4):
             try:
                 with urllib.request.urlopen(request, timeout=30) as response:
                     if getattr(response, "status", 200) != 200:
-                        raise SystemExit(f"Squad refresh: NZC returned HTTP {response.status}.")
-                    html = response.read().decode("utf-8", errors="replace")
-                break
+                        raise RuntimeError(f"HTTP {response.status}")
+                    return response.read().decode("utf-8", errors="replace")
             except HTTPError as exc:
+                last_error = exc
                 if exc.code != 429 or attempt >= 3:
                     raise
-                retry_after = (exc.headers.get("Retry-After") if exc.headers else None)
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
                 try:
                     delay = float(retry_after) if retry_after else 2 * (attempt + 1)
                 except (TypeError, ValueError):
                     delay = 2 * (attempt + 1)
-                delay = min(max(delay, 1.0), 10.0)
-                time.sleep(delay)
+                time.sleep(min(max(delay, 1.0), 10.0))
+        raise RuntimeError(f"HTTP 429 after four bounded attempts: {last_error}")
+
+    html = None
+    markdown = None
+    transport_url = url
+    transport_provider = "direct NZC match-centre request"
+    try:
+        html = fetch_with_bounded_429_retry(url, browser_headers)
         if not html:
             raise RuntimeError("NZC returned an empty match-centre page.")
-    except Exception as exc:
-        raise SystemExit(f"Squad refresh: live NZC match-centre fetch failed: {exc}") from exc
+    except Exception as direct_error:
+        # GitHub-hosted runners can be rate-limited by the NZC edge. Jina
+        # Reader is transport only: require its source URL to resolve to this
+        # exact official NZC match ID before accepting any extracted names.
+        reader_url = "https://r.jina.ai/https://scoring.nzc.nz/match/" + match_id
+        try:
+            reader_text = fetch_with_bounded_429_retry(
+                reader_url,
+                {
+                    "User-Agent": browser_headers["User-Agent"],
+                    "Accept": "text/plain,*/*;q=0.8",
+                    "Accept-Language": "en-NZ,en;q=0.9",
+                },
+            )
+            source_header = "\\n".join(reader_text.splitlines()[:12])
+            if not re.search(
+                r"(?:URL Source|Final URL):\\s*https?://scoring\\.nzc\\.nz/match/"
+                + re.escape(match_id) + r"(?:\\b|/)",
+                source_header, flags=re.I,
+            ):
+                raise RuntimeError("Jina Reader did not identify the exact official NZC match-centre URL.")
 
-    parser = NZCMatchCentreParser()
-    parser.feed(html)
-    leaves = parser.leaf_texts()
-    page_text = " ".join(leaves)
+            lines = [line.strip() for line in reader_text.splitlines()]
+            squad_tab = next((i for i, line in enumerate(lines)
+                              if norm(line) == norm("Squads Recent Matches")), None)
+            team_one = next((i for i, line in enumerate(lines)
+                             if squad_tab is not None and i > squad_tab and norm(line) == norm(expected[0])), None)
+            team_two = next((i for i, line in enumerate(lines)
+                             if team_one is not None and i > team_one
+                             and (norm(line) == norm(expected[1])
+                                  or (norm(expected[1]).endswith("sparks") and norm(line) == "sparks"))), None)
+            info = next((i for i, line in enumerate(lines)
+                         if team_two is not None and i > team_two and norm(line) == norm("Match Info")), None)
+            if team_one is None or team_two is None or info is None:
+                raise RuntimeError("Jina Reader did not expose both exact team squad sections.")
+
+            def names_from_markdown(start, stop, team):
+                names = []
+                for index in range(start + 1, stop):
+                    line = lines[index]
+                    if not line.startswith("![Image") or "Team Flag" in line:
+                        continue
+                    following = index + 1
+                    while following < stop and not lines[following]:
+                        following += 1
+                    if following >= stop:
+                        continue
+                    name = lines[following]
+                    if name.upper() in {"WK", "AR", "BAT", "BOWL", "C", "VC"}:
+                        continue
+                    names.append(re.sub(r"\\s+", " ", name).strip())
+                if (len(names) < 11 or len(names) > 30
+                        or len({norm(name) for name in names}) != len(names)):
+                    raise RuntimeError(f"Jina Reader squad list for {team} is incomplete or duplicated.")
+                return names
+
+            team_one_names = names_from_markdown(team_one, team_two, expected[0])
+            team_two_names = names_from_markdown(team_two, info, expected[1])
+            leaves = [expected[0]] + team_one_names + [lines[team_two]] + team_two_names + ["Match Info"]
+            page_text = reader_text
+            markdown = reader_text
+            transport_url = reader_url
+            transport_provider = "Jina Reader transport of the official NZC match centre"
+        except Exception as reader_error:
+            raise SystemExit(
+                "Squad refresh: direct NZC fetch failed (" + str(direct_error)
+                + "); official-source reader fallback failed (" + str(reader_error) + ")."
+            ) from reader_error
+
+    if html is not None:
+        parser = NZCMatchCentreParser()
+        parser.feed(html)
+        leaves = parser.leaf_texts()
+        page_text = " ".join(leaves)
     if not leaves:
         raise SystemExit("Squad refresh: NZC match centre returned no readable team data.")
 
@@ -276,12 +350,14 @@ def _fetch_nzc_match_centre_squads(url, target, expected):
     if source_date not in allowed_dates:
         raise SystemExit("Squad refresh: NZC match-centre date does not match the fixture's local or UTC date.")
 
-    if not any("teamswillbeannouncedatthetoss" in norm(value) for value in leaves):
+    if "teamswillbeannouncedatthetoss" not in norm(page_text):
         raise SystemExit("Squad refresh: NZC page lacks the expected pre-toss team-announcement status.")
 
     return live, {
         "provider": "New Zealand Cricket (NZC)",
         "source_url": url,
+        "transport_url": transport_url,
+        "transport_provider": transport_provider,
         "match_id": match_id,
         "page_title": "NZC official match centre — " + expected[0] + " vs " + expected[1],
         "fetched_at": datetime.now(timezone.utc).isoformat(),
