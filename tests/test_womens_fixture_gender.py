@@ -155,14 +155,18 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
         target = fixture["target_match"]
-        bundle = target["official_roster_bundle"]
+        bundle = json.loads(json.dumps(target["official_roster_bundle"]))
+        missing_player = bundle["teams"]["Wellington Blaze"][0]
+        affected_sources = [
+            item for item in bundle["sources"] if missing_player in item["players"]
+        ]
+        for item in affected_sources:
+            item.pop("cached_evidence", None)
         expected = [target["team_1"], target["team_2"]]
 
         def fake_fetch(url):
             source = next(item for item in bundle["sources"] if item["url"] == url)
-            names = list(source["players"])
-            if url.endswith("/169397"):
-                names.remove("Neha Ramanathan")
+            names = [name for name in source["players"] if name != missing_player]
             return " ".join(source["required_text"] + names), url
 
         with self.assertRaises(SystemExit):
