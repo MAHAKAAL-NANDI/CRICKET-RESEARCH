@@ -737,9 +737,12 @@ def main(fetcher=None):
     print(
         "NZC archive player-history collector: "
         f"{updated}/{len(players)} players updated; "
+        f"{len(verified_profiles)}/{len(players)} official profile identities verified; "
         f"{len(failures)} player gaps; "
         f"{len(scorecard_metadata_by_url)} distinct official scorecards fetched."
     )
+    for player_name, reason in sorted(failures.items()):
+        print(f"NZC archive player-history gap — {player_name}: {reason}")
     return 1 if failures else 0
 
 
