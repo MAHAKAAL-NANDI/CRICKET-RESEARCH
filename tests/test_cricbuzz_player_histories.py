@@ -113,6 +113,8 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
 
     def test_verified_womens_squad_profiles_are_seeded_without_google_search(self):
         expected = {
+            "antoniahamilton": ("36851", "antonia-hamilton"),
+            "meliekerr": ("11855", "melie-kerr-c"),
             "laurawolvaardt": ("11374", "laura-wolvaardt"),
             "annekebosch": ("11918", "anneke-bosch"),
             "tazminbrits": ("13684", "tazmin-brits"),
