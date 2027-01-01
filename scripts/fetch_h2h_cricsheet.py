@@ -8,7 +8,10 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_team_last_5_cricsheet import norm, team_norm, parse_match, is_completed_result
+try:
+    from fetch_team_last_5_cricsheet import norm, team_norm, parse_match, is_completed_result
+except ModuleNotFoundError:
+    from scripts.fetch_team_last_5_cricsheet import norm, team_norm, parse_match, is_completed_result
 try:
     from venue_names import target_match_gender
 except ModuleNotFoundError:
