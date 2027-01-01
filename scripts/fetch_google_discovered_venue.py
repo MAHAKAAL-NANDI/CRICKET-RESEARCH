@@ -227,10 +227,12 @@ def venue_slug(venue):
         "barabati stadium": "ind-barabati-stadium-cuttack",
         "sharjah cricket stadium": "uae-sharjah-cricket-stadium-sharjah",
     }
+    if base in {"cello basin reserve", "basin reserve"}:
+        return "nz-basin-reserve-wellington"
     return aliases.get(base, re.sub(r"[^a-z0-9]+", "-", base).strip("-"))
 
 
-def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I"):
+def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I", gender="male", competition_label=None):
     results_html, totals_html = fetch(results_url), fetch(totals_url)
     rp, tp = PageParser(), PageParser()
     rp.feed(results_html)
@@ -291,7 +293,7 @@ def collect_rows(results_url, totals_url, venue, target_date, match_format="T20I
         output.append({
             "date": date, "teams": batting_first + " vs " + batting_second,
             "score": score1 + " vs " + score2, "result": result,
-            "format": match_format, "gender": "male", "competition": "Men's Twenty20 Internationals",
+            "format": match_format, "gender": gender, "competition": competition_label or ("Women's Twenty20 Internationals" if gender == "female" else "Men's Twenty20 Internationals"),
             "venue": venue, "source": results_url, "source_url": totals_url,
             "match_id": ("cricinfo" if "cricinfo.com" in results_url else "primecaptain") + ":" + date + ":" + team1 + ":" + team2,
             "record_type": "aggregate_venue_summary",
@@ -323,27 +325,34 @@ def normalize_venue_name(value):
     return canonical_ground(value)
 
 
-def is_eligible_mens_t20_venue_row(record, venue, target_date):
+def is_eligible_t20_venue_row(record, venue, target_date, gender="male"):
+    """Accept only completed, sourced T20-family records for the target gender."""
     fmt = str(record.get("format") or "").upper()
     if fmt not in {"T20", "T20I", "IT20"}:
         return False
-    if str(record.get("gender") or "").casefold() != "male":
+    target_gender = str(gender or "").casefold()
+    if target_gender not in {"male", "female"} or str(record.get("gender") or "").casefold() != target_gender:
         return False
     source = str(record.get("source_url") or record.get("source") or "").casefold()
-    if "fenstats.in" in source and record.get("gender_evidence") != "male":
+    if "fenstats.in" in source and record.get("gender_evidence") != target_gender:
         return False
     if not str(record.get("date") or "") or str(record.get("date")) >= target_date:
         return False
     if any(tag in str(record.get("result") or "").casefold()
-           for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned")):
+           for tag in ("dls", "revised target", "no result", "abandoned", "match abandoned", "cancelled")):
         return False
     wanted_ground = normalize_venue_name(venue)
     actual_ground = normalize_venue_name(record.get("venue"))
     return bool(wanted_ground and actual_ground == wanted_ground and valid_source(record.get("source_url") or record.get("source")))
 
 
+def is_eligible_mens_t20_venue_row(record, venue, target_date):
+    """Backward-compatible men's-only filter for existing callers and tests."""
+    return is_eligible_t20_venue_row(record, venue, target_date, "male")
 
-def primary_venue_sample_complete(rows, venue, target_date):
+
+
+def primary_venue_sample_complete(rows, venue, target_date, gender="male"):
     """Return true only for ten unique, explicitly verified primary scorecards."""
     accepted = []
     for row in rows or []:
@@ -351,7 +360,7 @@ def primary_venue_sample_complete(rows, venue, target_date):
             continue
         if not row.get("match_id") or not row.get("scorecard_verified", True):
             continue
-        if is_eligible_mens_t20_venue_row(row, venue, target_date):
+        if is_eligible_t20_venue_row(row, venue, target_date, gender):
             accepted.append(row)
     keys = set()
     for row in accepted:
@@ -399,7 +408,9 @@ def main():
 
     # This step runs after every primary/alternative collector. Search with
     # Google only if those collectors still leave a verified exact-ground gap.
-    if primary_venue_sample_complete(data.get("venue_last_10_matches") or [], venue, target_date):
+    target_gender = str(match.get("gender") or match.get("match_gender") or "male").casefold()
+    target_gender = "female" if target_gender in {"women", "womens", "female", "f"} else "male"
+    if primary_venue_sample_complete(data.get("venue_last_10_matches") or [], venue, target_date, target_gender):
         data["google_discovered_venue_status"] = "skipped_primary_sources_complete"
         data["google_discovered_venue_source_urls"] = []
         data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
@@ -412,11 +423,11 @@ def main():
     google_discovery_attempts = []
     google_discovered_urls = []
     discovery_block_status = ""
-    # Only men's T20-family scorecards belong in the venue panel.
-    # ODI and Test records are never fallback samples for a T20 fixture.
-    formats = [
-        ("T20I", "Men's Twenty20 Internationals"),
-    ]
+    # Use the active fixture's gender for every T20-family source query.
+    # PrimeCaptain exposes international T20 records; domestic T20 records are
+    # supplied by the primary Cricsheet/scorecard collectors, never relabelled.
+    competition_label = "Women's Twenty20 Internationals" if target_gender == "female" else "Men's Twenty20 Internationals"
+    formats = [("T20I", competition_label)]
     for match_format, label in formats:
         try:
             known_pages = KNOWN_VENUE_RECORD_PAGES.get(slug, {}).get(match_format)
@@ -437,12 +448,12 @@ def main():
                     attempts=google_discovery_attempts,
                 )
                 google_discovered_urls.append(totals_url)
-            rows = collect_rows(results_url, totals_url, venue, target_date, match_format)
+            rows = collect_rows(results_url, totals_url, venue, target_date, match_format, target_gender, label)
             if results_url in google_discovered_urls and totals_url in google_discovered_urls:
                 for row in rows:
                     row["google_discovered"] = True
             fresh.extend(rows)
-            print(f"PrimeCaptain {match_format}: collected {len(rows)} exact-ground aggregate venue summaries (not batter/bowler-reconciled scorecards).")
+            print(f"PrimeCaptain {match_format} ({target_gender}): collected {len(rows)} exact-ground aggregate venue summaries (not batter/bowler-reconciled scorecards).")
         except DiscoveryError as exc:
             discovery_block_status = exc.status
             failures.append(f"{match_format}: {exc}")
@@ -454,7 +465,7 @@ def main():
     merged = list(data.get("venue_last_10_matches") or []) + fresh
     unique = {}
     for item in merged:
-        if not is_eligible_mens_t20_venue_row(item, venue, target_date):
+        if not is_eligible_t20_venue_row(item, venue, target_date, target_gender):
             continue
         date = str(item.get("date") or "")
         teams = frozenset(x.strip().casefold() for x in re.split(r"\s+vs\s+", str(item.get("teams") or ""), flags=re.I))
@@ -474,7 +485,7 @@ def main():
     same_candidates = []
     for rows in prior_by_team.values():
         same_candidates.extend(row for row in (rows or [])
-                              if is_eligible_mens_t20_venue_row(row, venue, target_date))
+                              if is_eligible_t20_venue_row(row, venue, target_date, target_gender))
     same_candidates.extend(unique.values())
     same_unique = {}
     for item in same_candidates:
@@ -491,7 +502,7 @@ def main():
     same.update({
         "verified": len(team_names) == 2 and all(len(by_team.get(name) or []) == 5 for name in team_names),
         "by_team": by_team,
-        "source": "Verified men's T20-family exact-ground scorecards; five latest venue appearances per finalist.",
+        "source": f"Verified {target_gender} T20-family exact-ground scorecards; five latest venue appearances per finalist.",
     })
     data["same_ground_last_5"] = same
     data["google_discovered_venue_checked_at"] = datetime.now(timezone.utc).isoformat()
@@ -499,7 +510,7 @@ def main():
         row for row in fresh if row.get("google_discovered") is True
         and row.get("source") in google_discovered_urls
         and row.get("source_url") in google_discovered_urls
-        and is_eligible_mens_t20_venue_row(row, venue, target_date)
+        and is_eligible_t20_venue_row(row, venue, target_date, target_gender)
     ]
     canonical_google_urls = sorted(set(google_discovered_urls))
     discovery_status = resolve_discovery_status(
