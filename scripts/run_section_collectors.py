@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 780  # 420s player gap fill + 180s scorecards + 180s short-career audit
+GOOGLE_RESERVE_SECONDS = 1260  # 180s scorecards + 900s sequential 50-domain player sweep + 180s short-career audit
 
 # Collect match-level report panels first. Long player-history providers must
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
@@ -43,7 +43,7 @@ PRIMARY_COLLECTORS = (
 # sweep, while all evidence still passes the exact-ground and format validators.
 GOOGLE_GAP_FILL = (
     ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),
-    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 420),
+    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 900),
 )
 
 # Optional player-history supplementation only. It runs after Google and all
