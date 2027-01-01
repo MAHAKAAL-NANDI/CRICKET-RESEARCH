@@ -170,7 +170,7 @@ def apply_cricsheet_venue_panels(data, records, target_teams, target_venue, targ
 
     def identity(row):
         sides = tuple(sorted(norm(part) for part in str(row.get("teams") or "").split(" vs ")))
-        scores = tuple(sorted(re.findall(r"^\\s*(\\d+)", part)[0] for part in str(row.get("score") or "").split(" vs ") if re.match(r"^\\s*\\d+", part)))
+        scores = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in str(row.get("score") or "").split(" vs ") if re.match(r"^\s*\d+", part)))
         return (str(row.get("date") or ""), sides, scores)
 
     merged = eligible + [
@@ -208,7 +208,7 @@ def apply_cricsheet_venue_panels(data, records, target_teams, target_venue, targ
             appearances.append({**row, "team": target, "opponent": sides[opponent_index]})
         appearances.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
         by_team[target] = appearances[:5]
-        coverage[target] = len(appearances)
+        coverage[target] = min(5, len(appearances))
         audited[target] = len(appearances)
     data["same_ground_last_5"] = {
         "verified": all(coverage.get(team, 0) > 0 for team in target_teams),
