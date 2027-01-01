@@ -53,6 +53,44 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             "cricket_australia_h2h_records_found":20,"fenstats_venue_status":"unavailable","espncricinfo_direct_success_count":0,
             "image_delivery":{"target_match_key":"Team A|Team B|2099-12-20","sent_at":"2026-12-20T10:00:00+00:00"}}
 
+
+    def test_pending_nzc_match_centre_fixture_can_initialize_before_live_squad_fetch(self):
+        match_id = "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+        source = "https://scoring.nzc.nz/match/" + match_id
+        fixture = {
+            "target_match": {
+                "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+                "date": "2027-01-02", "time": "05:00 IST",
+                "local_time": "12:30 NZDT", "local_timezone": "Pacific/Auckland",
+                "venue": "Cello Basin Reserve, Wellington", "format": "T20",
+                "competition": "Women's Super Smash 2026-27", "nzc_match_id": match_id,
+            },
+            "squad_source": source,
+            "squad_sources": {"Wellington Blaze": source, "Otago Sparks": source},
+            "squad_source_status": "pending_exact_fixture_published_squad",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.prepare(root, fixture, {})
+            loaded = self.run_loader(root)
+            self.assertEqual([len(team["players"]) for team in loaded["teams"]], [0, 0])
+            self.assertEqual(loaded["squad_source"]["status"], "pending_published_squad_fetch")
+            self.assertEqual(loaded["target_match"]["nzc_match_id"], match_id)
+            self.assertEqual(loaded["selected_fixture"]["source"], source)
+
+    def test_missing_squads_without_explicit_official_nzc_source_still_fail(self):
+        fixture = self.fixture()
+        fixture["squads"] = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.prepare(root, fixture, {})
+            result = subprocess.run(
+                ["python", str(root/"scripts"/"load_fixture_json.py")],
+                cwd=root, capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("needs at least 11 unique published squad names", result.stderr)
+
     def test_pending_fixture_xi_cannot_overwrite_verified_research_xi(self):
         fixture=self.fixture()
         fixture["official_playing_xi"]={
