@@ -9,6 +9,7 @@ import json
 import hashlib
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -29,6 +30,34 @@ from scripts.fetch_espn_player_histories import (
 GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
+
+
+def google_search_fetch(url, fetcher=None, sleep=None, max_attempts=3):
+    """Retry transient Google 429 responses a bounded number of times.
+
+    A persistent block is raised after the bounded attempts so callers record
+    the failure instead of hammering Google across every query.
+    """
+    fetcher = fetcher or fetch
+    sleeper = sleep or time.sleep
+    attempts = max(1, int(max_attempts))
+    for attempt in range(attempts):
+        try:
+            return fetcher(url)
+        except Exception as exc:
+            code = getattr(exc, "code", None) or getattr(
+                getattr(exc, "response", None), "status_code", None
+            )
+            if code != 429 or attempt + 1 >= attempts:
+                raise
+            headers = getattr(exc, "headers", None)
+            retry_after = headers.get("Retry-After") if headers is not None else None
+            try:
+                delay = min(30, max(1, int(retry_after)))
+            except (TypeError, ValueError):
+                delay = min(8, 2 ** (attempt + 1))
+            sleeper(delay)
+
 
 # Verified current-squad fallback candidates. Google discovery still runs first;
 # each ID is only a candidate: live Cricbuzz scorecard JSON must independently
@@ -244,7 +273,7 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
             f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20 {year}'
         )
 
-    search = searcher or fetch
+    search = searcher or google_search_fetch
     unique = {}
     failures = []
     for query in queries:
