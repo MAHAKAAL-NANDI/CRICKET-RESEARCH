@@ -24,7 +24,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
 
     def test_low_record_count_without_source_error_remains_a_readiness_failure(self):
         reason = collection_failure_reason(8, [], "partial_verified_history")
-        self.assertEqual(reason, "Only 8/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
+        self.assertEqual(reason, "Only 8/10 verified T20-family records after Cricbuzz, Cricmetric and ESPN Google searches.")
 
     def test_direct_script_bootstraps_repository_root_before_package_import(self):
         source = (Path(__file__).resolve().parents[1] / "scripts" /
