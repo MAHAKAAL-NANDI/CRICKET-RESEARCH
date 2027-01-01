@@ -8,7 +8,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_team_last_5_cricsheet import norm, parse_match
+from fetch_team_last_5_cricsheet import norm, team_norm, parse_match
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
@@ -23,7 +23,7 @@ def has_complete_h2h(data):
     target_date = str(match.get("date") or "")
     if not team_a or not team_b or not target_date:
         return False
-    expected = {norm(team_a), norm(team_b)}
+    expected = {team_norm(team_a), team_norm(team_b)}
     if len(expected) != 2:
         return False
     expected_key = "|".join((team_a, team_b, target_date))
@@ -36,7 +36,7 @@ def has_complete_h2h(data):
         return False
     seen = set()
     for row in rows[:5]:
-        sides = [norm(side) for side in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
+        sides = [team_norm(side) for side in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
         scores = re.split(r"\s+vs\s+", str(row.get("score") or ""), maxsplit=1, flags=re.I)
         match_id = str(row.get("match_id") or "").strip()
         source = str(row.get("source_url") or row.get("source") or "")
@@ -84,8 +84,8 @@ def collect_h2h(data, archive_bytes):
             if not parsed or parsed["date"] >= target_date:
                 continue
             sides = parsed["teams"]
-            actual_a = next((s for s in sides if norm(s) == norm(team_a)), None)
-            actual_b = next((s for s in sides if norm(s) == norm(team_b)), None)
+            actual_a = next((s for s in sides if team_norm(s) == team_norm(team_a)), None)
+            actual_b = next((s for s in sides if team_norm(s) == team_norm(team_b)), None)
             if not actual_a or not actual_b:
                 continue
             score_a, score_b = parsed["scores"][actual_a], parsed["scores"][actual_b]

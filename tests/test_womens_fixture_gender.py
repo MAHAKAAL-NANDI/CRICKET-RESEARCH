@@ -1,6 +1,7 @@
 import unittest
 
 from scripts import fetch_team_last_5_cricsheet as team_form
+from scripts.fetch_team_last_5_cricsheet import team_norm
 from scripts import fetch_cricsheet_histories as histories
 from scripts import fetch_fenstats_venue as fenstats
 from scripts import google_it_bridge as bridge
@@ -18,6 +19,14 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
     def test_explicit_fixture_gender_wins_over_team_names(self):
         self.assertEqual(target_match_gender(self.TARGET), "female")
         self.assertEqual(fenstats.target_gender(self.TARGET), "female")
+
+    def test_super_smash_franchise_names_match_cricsheet_team_names(self):
+        self.assertEqual(team_norm("Wellington Blaze"), team_norm("Wellington Women"))
+        self.assertEqual(team_norm("Otago Sparks"), team_norm("Otago Women"))
+        self.assertEqual(team_norm("Central Hinds"), team_norm("Central Districts Women"))
+        self.assertEqual(team_norm("Northern Brave Women"), team_norm("Northern Districts Women"))
+        self.assertEqual(team_norm("Canterbury Magicians"), team_norm("Canterbury Women"))
+        self.assertEqual(team_norm("Auckland Hearts"), team_norm("Auckland Women"))
 
     def test_cello_sponsor_name_normalizes_to_basin_reserve(self):
         self.assertEqual(canonical_ground("Cello Basin Reserve, Wellington"), "basin reserve")

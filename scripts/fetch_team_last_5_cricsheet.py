@@ -16,6 +16,24 @@ def norm(value):
     value = re.sub(r"\s+(women|womens|female|men|mens|male)$", "", str(value or "").casefold().strip())
     return " ".join(re.sub(r"[^a-z0-9]+"," ",value).split())
 
+
+# Cricsheet records often use governing-association names, while Super Smash
+# fixtures use franchise names. These are explicit competition aliases.
+TEAM_ALIASES = {
+    "wellington blaze": "wellington",
+    "otago sparks": "otago",
+    "canterbury magicians": "canterbury",
+    "central hinds": "central districts",
+    "northern brave": "northern districts",
+    "northern brave women": "northern districts",
+    "auckland hearts": "auckland",
+}
+
+
+def team_norm(value):
+    key = norm(value)
+    return TEAM_ALIASES.get(key, key)
+
 TARGET_FORMAT="T20"
 TARGET_GENDER="male"
 def is_t20(info):
@@ -94,7 +112,7 @@ def main():
             parsed=parse_match(payload)
             if not parsed or parsed["date"]>=str(match.get("date") or ""): continue
             for team in targets:
-                actual=next((side for side in parsed["teams"] if norm(side)==norm(team)),None)
+                actual=next((side for side in parsed["teams"] if team_norm(side)==team_norm(team)),None)
                 if not actual: continue
                 opponent=next(side for side in parsed["teams"] if side!=actual)
                 own=parsed["scores"][actual]; opp=parsed["scores"][opponent]
