@@ -20,6 +20,32 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         self.assertEqual(target_match_gender(self.TARGET), "female")
         self.assertEqual(fenstats.target_gender(self.TARGET), "female")
 
+    def test_cricsheet_same_ground_and_h2h_match_franchise_aliases(self):
+        row = {
+            "date": "2026-01-09", "teams": "Otago Women vs Wellington Women",
+            "score": "143/7 (20.0) vs 147/4 (19.2)", "result": "Wellington Women won by 6 wickets",
+            "venue": "Basin Reserve", "match_id": "sample-1", "source": "https://cricsheet.org/downloads/all_json.zip",
+        }
+        by_team = histories.build_same_ground_by_team([row], ["Wellington Blaze", "Otago Sparks"])
+        self.assertEqual(len(by_team["Wellington Blaze"]), 1)
+        self.assertEqual(len(by_team["Otago Sparks"]), 1)
+        histories.TARGET_FORMAT = "T20"
+        histories.TARGET_GENDER = "female"
+        payload = {
+            "info": {
+                "dates": ["2026-01-09"], "match_type": "T20", "gender": "female",
+                "teams": ["Otago Women", "Wellington Women"],
+                "outcome": {"winner": "Wellington Women", "by": {"wickets": 6}},
+            },
+            "innings": [
+                {"team": "Otago Women", "overs": [{"over": 0, "deliveries": [{"batter": "Player A", "bowler": "Player B", "runs": {"batter": 1, "total": 1}}]}]},
+                {"team": "Wellington Women", "overs": [{"over": 0, "deliveries": [{"batter": "Player B", "bowler": "Player A", "runs": {"batter": 1, "total": 1}}]}]},
+            ],
+        }
+        h2h = histories.parse_h2h_match(payload, "sample-1.json", "All Cricsheet matches (target format filtered)", "2027-01-02", ["Wellington Blaze", "Otago Sparks"])
+        self.assertIsNotNone(h2h)
+        self.assertEqual(h2h["gender"], "female")
+
     def test_super_smash_franchise_names_match_cricsheet_team_names(self):
         self.assertEqual(team_norm("Wellington Blaze"), team_norm("Wellington Women"))
         self.assertEqual(team_norm("Otago Sparks"), team_norm("Otago Women"))
