@@ -43,6 +43,7 @@ def _player_failures(data, player):
         ("cricket_australia_player_history_failures", "Cricket Australia"),
         ("northern_territory_cricket_history_failures", "Northern Territory Cricket"),
         ("advancecricket_short_career_failures", "AdvanceCricket career audit"),
+        ("nzc_archive_player_history_failures", "New Zealand Cricket official archive"),
     ):
         value = data.get(field) or {}
         if isinstance(value, dict) and value.get(name):
