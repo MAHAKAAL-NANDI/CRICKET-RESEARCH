@@ -8,10 +8,56 @@ from scripts.fetch_google_player_histories import (
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
     merge_known_scorecard_candidates, collection_failure_reason,
+    google_search_fetch,
 )
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
+    def test_google_429_uses_bounded_retry_after_then_recovers(self):
+        calls = []
+        waits = []
+
+        class RateLimited(Exception):
+            code = 429
+            headers = {"Retry-After": "3"}
+
+        def fetcher(_url):
+            calls.append(_url)
+            if len(calls) == 1:
+                raise RateLimited("rate limited")
+            return "<html>recovered</html>"
+
+        result = google_search_fetch(
+            "https://www.google.com/search?q=player",
+            fetcher=fetcher,
+            sleep=waits.append,
+            max_attempts=3,
+        )
+        self.assertEqual(result, "<html>recovered</html>")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(waits, [3])
+
+    def test_google_429_stops_after_bounded_attempts(self):
+        calls = []
+        waits = []
+
+        class RateLimited(Exception):
+            code = 429
+
+        def fetcher(_url):
+            calls.append(_url)
+            raise RateLimited("rate limited")
+
+        with self.assertRaises(RateLimited):
+            google_search_fetch(
+                "https://www.google.com/search?q=player",
+                fetcher=fetcher,
+                sleep=waits.append,
+                max_attempts=3,
+            )
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(waits, [2, 4])
+
     def test_source_failure_does_not_block_when_verified_history_is_complete(self):
         reason = collection_failure_reason(10, ["ESPNcricinfo: HTTP 403"], "complete_last_10")
         self.assertIsNone(reason)
