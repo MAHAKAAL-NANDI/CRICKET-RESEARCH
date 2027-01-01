@@ -54,7 +54,7 @@ def _to_venue_row(record):
 
 
 def collect_last_ten(records, *, venue_id, venue_slug, target_date,
-                     google_discovered_source_urls):
+                     google_discovered_source_urls, gender="male"):
     """Apply every exclusion before slicing; never backfill excluded records."""
     if not venue_id or not venue_slug:
         return {"status": "invalid_venue_identity", "records": [], "ground_stats": None}
@@ -87,7 +87,7 @@ def collect_last_ten(records, *, venue_id, venue_slug, target_date,
             continue
         if str(record.get("match_format") or "").upper() not in QUALIFYING_FORMATS:
             continue
-        if str(record.get("match_gender") or "").casefold() != "male":
+        if str(record.get("match_gender") or "").casefold() != str(gender or "").casefold():
             continue
         if str(record.get("venue_id") or "") != str(venue_id):
             continue
@@ -143,7 +143,7 @@ def _fetch_scorecard_html(url):
 
 def collect_from_discovered_urls(discovered_scorecard_urls, *, venue_id,
                                  venue_slug, target_date, cache: ScorecardCache,
-                                 fetcher=None):
+                                 fetcher=None, gender="male"):
     """Retrieve Google-discovered ESPN scorecards, validate, cache, then gate sample.
 
     Search results are URL candidates only. The parser validates every fetched
@@ -175,6 +175,7 @@ def collect_from_discovered_urls(discovered_scorecard_urls, *, venue_id,
     result = collect_last_ten(
         records, venue_id=venue_id, venue_slug=venue_slug,
         target_date=target_date, google_discovered_source_urls=canonical_urls,
+        gender=gender,
     )
     result["candidate_url_count"] = len(canonical_urls)
     result["retrieved_scorecard_count"] = len(records)

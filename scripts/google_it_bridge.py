@@ -170,7 +170,7 @@ def _fixture_key(target: dict) -> str:
     )
 
 
-def _importable_records(records, identity: dict, target_date: str) -> list[dict]:
+def _importable_records(records, identity: dict, target_date: str, gender_target="male") -> list[dict]:
     try:
         cutoff = date.fromisoformat(str(target_date)[:10])
     except (TypeError, ValueError):
@@ -184,8 +184,8 @@ def _importable_records(records, identity: dict, target_date: str) -> list[dict]
         if str(row.get("venue_slug") or "") != identity["venue_slug"]:
             continue
         match_format = str(row.get("match_format") or row.get("format") or "").upper()
-        gender = str(row.get("match_gender") or row.get("gender") or "").casefold()
-        if match_format not in QUALIFYING_FORMATS or gender != "male":
+        row_gender = str(row.get("match_gender") or row.get("gender") or "").casefold()
+        if match_format not in QUALIFYING_FORMATS or row_gender != str(gender_target or "").casefold():
             continue
         if row.get("dls_applied") is True:
             continue
@@ -240,7 +240,7 @@ def _append_unique_records(existing, incoming):
     return merged
 
 
-def _revalidate_existing_canonical(existing_rows, provenance_records, identity, target_date):
+def _revalidate_existing_canonical(existing_rows, provenance_records, identity, target_date, gender="male"):
     provenance_by_key = {
         key: row for row in (provenance_records or [])
         if isinstance(row, dict) and (key := _record_key(row))
@@ -252,7 +252,7 @@ def _revalidate_existing_canonical(existing_rows, provenance_records, identity, 
         key = _record_key(row)
         provenance = provenance_by_key.get(key) if key else None
         candidate = provenance if provenance is not None else row
-        if _importable_records([candidate], identity, target_date):
+        if _importable_records([candidate], identity, target_date, gender):
             retained.append(row)
     return retained[:10]
 
@@ -260,7 +260,9 @@ def _revalidate_existing_canonical(existing_rows, provenance_records, identity, 
 def _verified_primary_venue_rows(existing_rows, target):
     """Keep independently sourced scorecards; Google discovery must never erase them."""
     from scripts.fetch_fenstats_venue import is_exact_ground_t20, innings_within_t20_limit
+    from scripts.venue_names import target_match_gender
 
+    gender = target_match_gender(target)
     target_date = str(target.get("date") or "")
     target_venue = str(target.get("venue") or "")
     retained = []
@@ -281,11 +283,11 @@ def _verified_primary_venue_rows(existing_rows, target):
             continue
         if str(row.get("format") or "").upper() not in QUALIFYING_FORMATS:
             continue
-        if str(row.get("gender") or "").casefold() != "male":
+        if str(row.get("gender") or "").casefold() != gender:
             continue
         if EXCLUDED_RESULT.search(str(row.get("result") or "")):
             continue
-        if not is_exact_ground_t20(row, target_venue, "male"):
+        if not is_exact_ground_t20(row, target_venue, gender):
             continue
         if not innings_within_t20_limit(row.get("score")):
             continue
@@ -336,7 +338,7 @@ def _atomic_write_json(path: Path, payload: dict) -> None:
             temp_path.unlink(missing_ok=True)
 
 
-def _scorecard_panel_row(record: dict) -> dict | None:
+def _scorecard_panel_row(record: dict, gender="male") -> dict | None:
     """Convert a validated two-innings scorecard into shared panel evidence."""
     if not isinstance(record, dict) or record.get("validation_status") != "verified":
         return None
@@ -344,7 +346,7 @@ def _scorecard_panel_row(record: dict) -> dict | None:
         return None
     if str(record.get("match_format") or "").upper() not in QUALIFYING_FORMATS:
         return None
-    if str(record.get("match_gender") or "").casefold() != "male":
+    if str(record.get("match_gender") or "").casefold() != str(gender or "").casefold():
         return None
     try:
         match_date = date.fromisoformat(str(record.get("match_date") or "")[:10])
@@ -381,7 +383,7 @@ def _scorecard_panel_row(record: dict) -> dict | None:
         "score": " vs ".join(scores), "result": result,
         "venue": str(record.get("venue_name") or ""),
         "format": str(record.get("match_format") or "").upper(),
-        "gender": "male", "source": source_url, "source_url": source_url,
+        "gender": str(gender).casefold(), "source": source_url, "source_url": source_url,
         "match_id": match_id,
     }
 
@@ -423,7 +425,7 @@ def _merge_recent_rows(existing, incoming, limit=5):
     return sorted(unique.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:limit]
 
 
-def _team_form_row(row: dict, team: str) -> dict | None:
+def _team_form_row(row: dict, team: str, gender="male") -> dict | None:
     sides = [part.strip() for part in re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)]
     if len(sides) != 2:
         return None
@@ -459,13 +461,15 @@ def _team_form_row(row: dict, team: str) -> dict | None:
         "date": row["date"], "team": team, "opponent": sides[other_index],
         "score": scores[own_index], "opponent_score": scores[other_index],
         "result": result, "venue": row.get("venue") or "",
-        "format": row.get("format") or "", "gender": "male",
+        "format": row.get("format") or "", "gender": str(gender).casefold(),
         "source": row["source"], "source_url": row["source"],
         "match_id": row["match_id"],
     }
 
 
 def _merge_google_panels(research: dict, raw_records, target: dict) -> dict:
+    from scripts.venue_names import target_match_gender
+    gender = target_match_gender(target)
     target_date = str(target.get("date") or "")
     try:
         cutoff = date.fromisoformat(target_date[:10])
@@ -475,7 +479,7 @@ def _merge_google_panels(research: dict, raw_records, target: dict) -> dict:
                     str(target.get("team_2") or "").strip()]
     candidates = []
     for raw in raw_records or []:
-        row = _scorecard_panel_row(raw)
+        row = _scorecard_panel_row(raw, gender)
         if not row:
             continue
         if date.fromisoformat(row["date"]) >= cutoff:
@@ -500,7 +504,7 @@ def _merge_google_panels(research: dict, raw_records, target: dict) -> dict:
         if not team:
             continue
         additions = [item for row in candidates
-                     if (item := _team_form_row(row, team)) is not None]
+                     if (item := _team_form_row(row, team, gender)) is not None]
         forms[team] = _merge_recent_rows(forms.get(team) or [], additions, 5)
         counts[team] = len(forms[team])
     research["team_last_5"] = forms
@@ -516,6 +520,8 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
     the independent ground-index audit and marks the panel verified only when
     its per-team audited counts exactly reconcile with retained scorecards.
     """
+    from scripts.venue_names import target_match_gender
+    gender = target_match_gender(target)
     same = dict(research.get("same_ground_last_5") or {})
     existing = same.get("by_team") or {}
     coverage = same.get("coverage_by_team") or {}
@@ -534,7 +540,7 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
         if (str(raw.get("venue_id") or "") != str(venue_identity.get("venue_id") or "")
                 or str(raw.get("venue_slug") or "") != str(venue_identity.get("venue_slug") or "")):
             continue
-        row = _scorecard_panel_row(raw)
+        row = _scorecard_panel_row(raw, gender)
         if not row:
             continue
         sides = [part.strip() for part in re.split(r"\s+vs\s+", row["teams"], flags=re.I)]
@@ -590,6 +596,8 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     identity, identity_error = _venue_identity(fixture)
 
     target = fixture.get("target_match") or {}
+    from scripts.venue_names import target_match_gender
+    gender = target_match_gender(target)
     try:
         date.fromisoformat(str(target.get("date") or "")[:10])
     except (TypeError, ValueError):
@@ -614,12 +622,13 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
             urls, venue_id=(identity or {}).get("venue_id"),
             venue_slug=(identity or {}).get("venue_slug"),
             target_date=str(target.get("date") or ""), cache=cache, fetcher=fetcher,
+            gender=gender,
         )
     except Exception as exc:
         return {"status": "google_or_collection_failure", "error": str(exc), "exit_code": 2}
 
     raw_records = collected.get("scorecard_records") or []
-    accepted = (_importable_records(raw_records, identity, str(target.get("date") or ""))
+    accepted = (_importable_records(raw_records, identity, str(target.get("date") or ""), gender)
                 if identity else [])
     accepted_keys = {key for row in accepted if (key := _record_key(row))}
     accepted_missing_id = [row for row in accepted if _record_key(row) is None]
@@ -635,7 +644,7 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
     # Google-attributed rows require the Google provenance revalidation below.
     primary_existing = _verified_primary_venue_rows(existing_venue_rows, target)
     canonical_existing = (_revalidate_existing_canonical(
-        existing_venue_rows, prior_raw, identity, str(target.get("date") or ""),
+        existing_venue_rows, prior_raw, identity, str(target.get("date") or ""), gender,
     ) if identity else [])
     new_venue_rows = ([
         row for row in (collected.get("records") or [])

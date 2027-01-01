@@ -1,0 +1,72 @@
+import unittest
+
+from scripts import fetch_team_last_5_cricsheet as team_form
+from scripts import fetch_cricsheet_histories as histories
+from scripts import fetch_fenstats_venue as fenstats
+from scripts import google_it_bridge as bridge
+from scripts.venue_names import canonical_ground, target_match_gender
+
+
+class WomensFixtureGenderRegressionTests(unittest.TestCase):
+    TARGET = {
+        "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+        "date": "2027-01-02", "venue": "Cello Basin Reserve, Wellington",
+        "format": "T20", "gender": "women",
+        "competition": "Women's Super Smash 2026-27",
+    }
+
+    def test_explicit_fixture_gender_wins_over_team_names(self):
+        self.assertEqual(target_match_gender(self.TARGET), "female")
+        self.assertEqual(fenstats.target_gender(self.TARGET), "female")
+
+    def test_cello_sponsor_name_normalizes_to_basin_reserve(self):
+        self.assertEqual(canonical_ground("Cello Basin Reserve, Wellington"), "basin reserve")
+        self.assertEqual(canonical_ground("Basin Reserve, Wellington"), "basin reserve")
+
+    def test_cricsheet_team_form_accepts_womens_domestic_t20(self):
+        team_form.TARGET_FORMAT = "T20"
+        team_form.TARGET_GENDER = target_match_gender(self.TARGET)
+        self.assertTrue(team_form.is_t20({"match_type": "T20", "gender": "female"}))
+        self.assertFalse(team_form.is_t20({"match_type": "T20", "gender": "male"}))
+
+    def test_player_history_keeps_domestic_womens_t20_as_t20(self):
+        histories.TARGET_FORMAT = "T20"
+        histories.TARGET_GENDER = target_match_gender(self.TARGET)
+        self.assertTrue(histories.is_target_format({"match_type": "T20", "gender": "female"}))
+        self.assertFalse(histories.is_target_format({"match_type": "T20I", "gender": "female"}))
+        self.assertEqual(histories.canonical_t20_format("T20"), "T20")
+
+    def test_google_scorecard_panels_accept_fixture_gender_not_hardcoded_mens(self):
+        record = {
+            "validation_status": "verified", "dls_applied": False,
+            "match_format": "T20", "match_gender": "female",
+            "match_date": "2026-12-20", "match_result": "Wellington won by 10 runs",
+            "source_url": "https://www.espncricinfo.com/series/example/match/123/full-scorecard",
+            "match_id": "123", "venue_name": "Basin Reserve",
+            "innings": [
+                {"team": "Wellington", "total_runs": 150, "wickets": 5, "legal_balls": 120},
+                {"team": "Otago", "total_runs": 140, "wickets": 8, "legal_balls": 120},
+            ],
+        }
+        self.assertIsNone(bridge._scorecard_panel_row(record, "male"))
+        row = bridge._scorecard_panel_row(record, "female")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["gender"], "female")
+
+    def test_google_import_gate_accepts_only_target_womens_gender(self):
+        identity = {"venue_id": "12345", "venue_slug": "basin-reserve-wellington"}
+        base = {
+            "validation_status": "verified", "venue_id": "12345",
+            "venue_slug": "basin-reserve-wellington", "match_format": "T20",
+            "match_gender": "female", "dls_applied": False,
+            "source_url": "https://www.espncricinfo.com/series/example/match/123/full-scorecard",
+            "source": "https://www.espncricinfo.com/series/example/match/123/full-scorecard",
+            "match_result": "Wellington won by 10 runs", "match_date": "2026-12-20",
+            "match_id": "123",
+        }
+        self.assertEqual(len(bridge._importable_records([base], identity, "2027-01-02", "female")), 1)
+        self.assertEqual(bridge._importable_records([dict(base, match_gender="male")], identity, "2027-01-02", "female"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

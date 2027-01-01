@@ -26,7 +26,28 @@ ALIASES = {
     "senwes park": "jb marks oval",
     "jb marks cricket oval": "jb marks oval",
     "jb marks oval": "jb marks oval",
+    # Cello is the naming-rights sponsor for Basin Reserve, Wellington.
+    "cello basin reserve": "basin reserve",
+    "basin reserve wellington": "basin reserve",
+    "cello basin reserve wellington": "basin reserve",
+    "basin reserve": "basin reserve",
 }
+
+
+def target_match_gender(target):
+    """Resolve fixture gender from explicit metadata before any name fallback."""
+    target = target if isinstance(target, dict) else {}
+    explicit = str(target.get("gender") or target.get("match_gender") or "").casefold()
+    if re.search(r"\b(women|womens|woman|female|f)\b", explicit):
+        return "female"
+    if re.search(r"\b(men|mens|man|male|m)\b", explicit):
+        return "male"
+    labels = " ".join(str(target.get(key) or "") for key in ("team_1", "team_2", "competition", "series", "format")).casefold()
+    if re.search(r"\b(women|womens|woman|female|wbb|wt20)\b", labels):
+        return "female"
+    if re.search(r"\b(men|mens|man|male|mbb)\b", labels):
+        return "male"
+    return "male"
 
 
 def canonical_ground(value):

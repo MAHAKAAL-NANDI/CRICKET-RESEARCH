@@ -5,6 +5,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+try:
+    from venue_names import target_match_gender
+except ModuleNotFoundError:
+    from scripts.venue_names import target_match_gender
 DATA=ROOT/"data"/"research.json"
 ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 
@@ -63,7 +67,7 @@ def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     match=data.get("target_match") or {}
     TARGET_FORMAT=str(match.get("format") or "T20").upper()
-    TARGET_GENDER="female" if "women" in str(match.get("team_1") or "").casefold() else "male"
+    TARGET_GENDER=target_match_gender(match)
     archive_url=ARCHIVE_URL
     if TARGET_FORMAT in {"ODI","WODI"} and TARGET_GENDER=="female":
         archive_url="https://cricsheet.org/downloads/odis_female_json.zip"

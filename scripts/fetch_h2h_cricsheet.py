@@ -61,7 +61,11 @@ def collect_h2h(data, archive_bytes):
         raise ValueError("Target fixture teams/date are incomplete or invalid.")
 
     fmt = str(match.get("format") or "T20").upper()
-    gender = "female" if "women" in team_a.casefold() else "male"
+    try:
+        from venue_names import target_match_gender
+    except ModuleNotFoundError:
+        from scripts.venue_names import target_match_gender
+    gender = target_match_gender(match)
     # Reuse the strict Cricsheet format/gender parser used by the team-form collector.
     import fetch_team_last_5_cricsheet as team_form
     team_form.TARGET_FORMAT = fmt

@@ -42,9 +42,9 @@ def norm(value):
     return " ".join(value.split())
 
 try:
-    from venue_names import canonical_ground
+    from venue_names import canonical_ground, target_match_gender
 except ModuleNotFoundError:
-    from scripts.venue_names import canonical_ground
+    from scripts.venue_names import canonical_ground, target_match_gender
 def ground_norm(value):
     """Normalize sponsor, short and city-qualified names for grounds."""
     return canonical_ground(value)
@@ -327,7 +327,7 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
             "opponent": opponent,
             "competition": (info.get("event") or {}).get("name") or archive_name,
             "venue": info.get("venue") or "",
-            "format": ("T20I" if TARGET_GENDER == "female" and str(info.get("match_type") or "").upper() == "T20" else canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI")),
+            "format": canonical_t20_format(info.get("match_type")) or str(info.get("match_type") or "ODI"),
             "gender": TARGET_GENDER,
             "source": BASE_URL + next((slug for label, slug in ARCHIVES if label == archive_name), ""),
             "match_id": Path(filename).stem,
@@ -731,7 +731,7 @@ def main():
     global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = normalize_target_format(target.get("format") or "T20")
-    TARGET_GENDER = "female" if "women" in str(target.get("team_1") or "").casefold() else "male"
+    TARGET_GENDER = target_match_gender(target)
     # Try the dedicated ODI archive first when the fixture is an ODI; keep the
     # all-match archive as fallback and filter every parsed record by format/gender.
     if TARGET_FORMAT in {"ODI", "WODI"}:
