@@ -646,8 +646,10 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     if not fresh:
         if errors:
             raise RuntimeError("Google Cricbuzz scorecard retrieval failed: " + " | ".join(errors[:3]))
-        print(f"Google Cricbuzz scorecard discovery for {name}: 0 verified T20 scorecards from {len(candidates)} candidates.")
-        return 0
+        raise RuntimeError(
+            f"Google Cricbuzz discovery returned {len(candidates)} candidates for {name}, "
+            "but none passed exact player-identity, completed-result, and T20-family verification."
+        )
     print(f"Google Cricbuzz scorecard discovery for {name}: accepted {len(fresh)} scorecards; rejected {len(candidates) - len(fresh)} candidates.")
 
     checked_at = datetime.now(timezone.utc).isoformat()
