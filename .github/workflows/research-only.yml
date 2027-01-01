@@ -54,6 +54,7 @@ on:
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
       - tests/test_nzc_archive_player_histories.py
+      - tests/test_womens_fixture_gender.py
       - tests/test_official_roster_cached_evidence.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_bigballsdata_histories.py
