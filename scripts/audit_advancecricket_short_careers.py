@@ -225,32 +225,38 @@ def snapshot_scorecard(snapshot, player_name, record):
 
 
 class IdentityPageParser(HTMLParser):
+    """Capture player identity headings from legacy and current Cricbuzz layouts."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
         self.headings = []
-        self.in_h1 = False
+        self.in_identity_heading = False
 
     def handle_data(self, data):
         value = " ".join(str(data or "").split())
         if value:
             self.parts.append(value)
-            if self.in_h1:
+            if self.in_identity_heading:
                 self.headings.append(value)
 
     def handle_starttag(self, tag, attrs):
-        attrs=dict(attrs)
-        if tag == "h1":
-            self.in_h1 = True
+        attrs = dict(attrs)
+        classes = set(str(attrs.get("class") or "").split())
+        if tag == "h1" or (tag == "span" and {"text-xl", "font-bold"}.issubset(classes)):
+            self.in_identity_heading = True
+        if tag == "meta" and attrs.get("property") in {"og:title", "twitter:title"}:
+            value = " ".join(str(attrs.get("content") or "").split())
+            if value:
+                self.headings.append(value)
+                self.parts.append(value)
         if tag == "img" and attrs.get("alt"):
-            value=" ".join(str(attrs["alt"]).split())
+            value = " ".join(str(attrs["alt"]).split())
             if value:
                 self.parts.append(value)
 
     def handle_endtag(self, tag):
-        if tag == "h1":
-            self.in_h1 = False
-
+        if tag in {"h1", "span"} and self.in_identity_heading:
+            self.in_identity_heading = False
 
 def normalized_date(value):
     raw=str(value or "").strip()
@@ -340,9 +346,16 @@ def capture_identity_page_evidence(player, team_name, fetcher=None):
         cricbuzz_dob=normalized_date(born.group(1)) if born else ""
         if not cricbuzz_dob or cricbuzz_dob!=ca_dob:
             return False, "Cricbuzz and Cricket Australia dates of birth do not match"
-        team_match=re.search(r"\bTeams\s+(.+?)\s+(?:ICC RANKINGS|RECENT FORM|SUMMARY)\b",visible,re.I)
-        teams=team_match.group(1) if team_match else ""
-        if norm(team_name) not in norm(teams):
+        # Current Cricbuzz pages render team membership as adjacent text nodes
+        # and no longer expose the old ICC-RANKINGS/RECENT-FORM delimiter.
+        # Require the exact team token sequence after exact name/DOB checks.
+        team_tokens = re.sub(r"[^a-z0-9]+", " ", str(team_name).casefold()).split()
+        visible_tokens = re.sub(r"[^a-z0-9]+", " ", visible.casefold()).split()
+        team_present = bool(team_tokens) and any(
+            visible_tokens[index:index + len(team_tokens)] == team_tokens
+            for index in range(len(visible_tokens) - len(team_tokens) + 1)
+        )
+        if not team_present:
             return False, "Cricbuzz profile does not list the player's current squad team"
         country=""
         personal_index=next((index for index,value in enumerate(parts)
