@@ -122,6 +122,150 @@ class CricbuzzSquadParser(HTMLParser):
             self.anchor_text.append(data)
 
 
+class NZCMatchCentreParser(HTMLParser):
+    """Extract the two team player pools from an exact NZC match-centre page."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.roots = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "div":
+            node = {"parts": [], "children": []}
+            if self.stack:
+                self.stack[-1]["children"].append(node)
+            else:
+                self.roots.append(node)
+            self.stack.append(node)
+
+    def handle_data(self, data):
+        if self.stack:
+            self.stack[-1]["parts"].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.stack:
+            self.stack.pop()
+
+    def leaf_texts(self):
+        result = []
+        def visit(node):
+            if node["children"]:
+                for child in node["children"]:
+                    visit(child)
+            else:
+                value = re.sub(r"\s+", " ", unescape(" ".join(node["parts"]))).strip()
+                if value:
+                    result.append(value)
+        for root in self.roots:
+            visit(root)
+        return result
+
+
+def _fetch_nzc_match_centre_squads(url, target, expected):
+    """Fetch the official NZC match centre and extract its published player pools."""
+    from urllib.parse import urlparse
+    from zoneinfo import ZoneInfo
+
+    parsed = urlparse(url)
+    match = re.fullmatch(r"/match/([0-9a-fA-F-]{36})/?", parsed.path or "")
+    match_id = str(target.get("nzc_match_id") or "").strip()
+    if (parsed.scheme != "https" or parsed.hostname != "scoring.nzc.nz"
+            or not match or not match_id or match.group(1).casefold() != match_id.casefold()):
+        raise SystemExit("Squad refresh: NZC match-centre URL does not match the configured official fixture ID.")
+
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if getattr(response, "status", 200) != 200:
+                raise SystemExit(f"Squad refresh: NZC returned HTTP {response.status}.")
+            html = response.read().decode("utf-8", errors="replace")
+    except Exception as exc:
+        raise SystemExit(f"Squad refresh: live NZC match-centre fetch failed: {exc}") from exc
+
+    parser = NZCMatchCentreParser()
+    parser.feed(html)
+    leaves = parser.leaf_texts()
+    page_text = " ".join(leaves)
+    if not leaves:
+        raise SystemExit("Squad refresh: NZC match centre returned no readable team data.")
+
+    team_one = next((i for i, value in enumerate(leaves) if norm(value) == norm(expected[0])), None)
+    team_two = next((i for i, value in enumerate(leaves)
+                     if norm(value) == norm(expected[1])
+                     or (norm(expected[1]).endswith("sparks") and norm(value) == "sparks")), None)
+    info = next((i for i, value in enumerate(leaves) if norm(value) == "matchinfo"), None)
+    if team_one is None or team_two is None or info is None or not (team_one < team_two < info):
+        raise SystemExit("Squad refresh: NZC match centre does not show both configured teams in the expected order.")
+
+    ignored = {"wk", "c", "captain", "vice captain", "vc", "wicket keeper"}
+    def clean_pool(values, team):
+        names = [re.sub(r"\s+", " ", value).strip() for value in values
+                 if norm(value) not in {norm(item) for item in ignored}]
+        if len(names) < 11 or len(names) > 30 or len({norm(name) for name in names}) != len(names):
+            raise SystemExit(f"Squad refresh: NZC player pool for {team} is incomplete or contains duplicate names.")
+        return names
+
+    live = {
+        expected[0]: clean_pool(leaves[team_one + 1:team_two], expected[0]),
+        expected[1]: clean_pool(leaves[team_two + 1:info], expected[1]),
+    }
+    normalized_page = norm(page_text)
+    if "supersmash" not in normalized_page or "women" not in normalized_page:
+        raise SystemExit("Squad refresh: NZC match centre competition is not the configured Women's Super Smash.")
+    venue_tokens = [norm(token) for token in re.findall(r"[A-Za-z0-9]+", str(target.get("venue") or ""))
+                    if len(token) > 3]
+    if venue_tokens and sum(token in normalized_page for token in venue_tokens) < min(2, len(venue_tokens)):
+        raise SystemExit("Squad refresh: NZC match-centre venue does not match the configured fixture.")
+
+    date_match = re.search(
+        r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s*(\d{1,2})\s*([A-Za-z]{3,9})\s*(\d{4})\b",
+        page_text, flags=re.I,
+    )
+    if not date_match:
+        raise SystemExit("Squad refresh: NZC match centre has no readable fixture date.")
+    try:
+        source_date = datetime.strptime(
+            f"{date_match.group(1)} {date_match.group(2)} {date_match.group(3)}", "%d %b %Y"
+        ).date()
+        target_date = datetime.strptime(str(target.get("date") or ""), "%Y-%m-%d").date()
+    except ValueError as exc:
+        raise SystemExit("Squad refresh: NZC match-centre or configured fixture date is invalid.") from exc
+
+    allowed_dates = {target_date}
+    local_time_match = re.search(r"(\d{1,2}):(\d{2})", str(target.get("local_time") or ""))
+    local_timezone = str(target.get("local_timezone") or "").strip()
+    if local_time_match and local_timezone:
+        try:
+            local_dt = datetime(
+                target_date.year, target_date.month, target_date.day,
+                int(local_time_match.group(1)), int(local_time_match.group(2)),
+                tzinfo=ZoneInfo(local_timezone),
+            )
+            allowed_dates.add(local_dt.astimezone(timezone.utc).date())
+        except (ValueError, KeyError):
+            raise SystemExit("Squad refresh: configured local timezone/time cannot validate the NZC match-centre date.")
+    if source_date not in allowed_dates:
+        raise SystemExit("Squad refresh: NZC match-centre date does not match the fixture's local or UTC date.")
+
+    if not any("teamswillbeannouncedatthetoss" in norm(value) for value in leaves):
+        raise SystemExit("Squad refresh: NZC page lacks the expected pre-toss team-announcement status.")
+
+    return live, {
+        "provider": "New Zealand Cricket (NZC)",
+        "source_url": url,
+        "match_id": match_id,
+        "page_title": "NZC official match centre — " + expected[0] + " vs " + expected[1],
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+        "source_fixture_date": source_date.isoformat(),
+        "playing_xi_status": "not_announced",
+        "playing_xi_note": "NZC states teams will be announced at the toss; these are published player pools only.",
+        "team_counts": {team: len(names) for team, names in live.items()},
+    }
+
+
 def _fetch_cricbuzz_published_squads(url, target, expected):
     """Fetch and validate live Cricbuzz squad evidence for the exact fixture."""
     if not url.startswith(("https://www.cricbuzz.com/cricket-match-squads/", "https://m.cricbuzz.com/cricket-match-squads/")):
@@ -325,6 +469,8 @@ def fetch_live_published_squads(url, target, expected):
     failures = []
     for candidate in candidates:
         try:
+            if candidate.startswith("https://scoring.nzc.nz/match/"):
+                return _fetch_nzc_match_centre_squads(candidate, target, expected)
             if candidate.startswith("https://www.cricket.com.au/news/"):
                 return _fetch_cricket_australia_published_squads(candidate, target, expected)
             if candidate.startswith(("https://www.cricbuzz.com/cricket-match-squads/", "https://m.cricbuzz.com/cricket-match-squads/")):
