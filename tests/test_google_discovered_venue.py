@@ -140,6 +140,37 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
             missing_gender, "Basin Reserve, Wellington", "2025-12-31", "female"
         ))
 
+    def test_womens_team_aliases_match_same_ground_appearances(self):
+        rows = [
+            {"date": f"2025-01-{i:02d}", "teams": teams, "score": "150/5 vs 140/8"}
+            for i, teams in enumerate(
+                ["Wellington Women vs Otago Women", "Wellington Blaze Women vs Auckland Women",
+                 "Wellington Women vs Canterbury Women", "Wellington Blaze Women vs Central Districts Women",
+                 "Wellington Women vs Northern Districts Women"],
+                1,
+            )
+        ]
+        by_team = google_venue.build_same_ground_by_team(
+            rows, ["Wellington Blaze", "Otago Sparks"]
+        )
+        self.assertEqual(len(by_team["Wellington Blaze"]), 5)
+        self.assertEqual(len(by_team["Otago Sparks"]), 1)
+        self.assertEqual(by_team["Wellington Blaze"][0]["opponent"], "Otago Women")
+
+    def test_venue_filter_excludes_duckworth_lewis_and_dls_results(self):
+        for result in ("Team A won by D/L method", "Team A won by Duckworth-Lewis-Stern",
+                       "Team A won by DLS revised target"):
+            row = {
+                "date": "2025-01-01", "teams": "Team A vs Team B",
+                "score": "150/5 vs 140/8", "result": result,
+                "venue": "Basin Reserve", "format": "T20", "gender": "female",
+                "source": "https://scores.example/results",
+                "source_url": "https://scores.example/scorecard",
+            }
+            self.assertFalse(google_venue.is_eligible_t20_venue_row(
+                row, "Basin Reserve", "2025-12-31", "female"
+            ))
+
     def test_basin_sponsor_alias_resolves_to_primecaptain_ground_slug(self):
         self.assertEqual(
             google_venue.venue_slug("Cello Basin Reserve, Wellington"),
