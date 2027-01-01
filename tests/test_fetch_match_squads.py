@@ -320,9 +320,7 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             HTTPError(source_url, 429, "Too Many Requests", {"Retry-After": "0"}, None)
             for _ in range(4)
         ]
-        with patch.object(loader.urllib.request, "urlopen",
-                          side_effect=direct_errors + [reader_response]) as open_url, \\
-             patch.object(loader.time, "sleep"):
+        with patch.object(loader.urllib.request, "urlopen", side_effect=direct_errors + [reader_response]) as open_url, patch.object(loader.time, "sleep"):
             squads, evidence = loader._fetch_nzc_match_centre_squads(
                 source_url, target, ["Wellington Blaze", "Otago Sparks"]
             )
