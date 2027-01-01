@@ -268,6 +268,13 @@ def parse_match_list_rows(list_url, html, target_date):
     return sorted(found.values(), key=lambda item: item["date"], reverse=True)
 
 
+def profile_match_list_urls(profile_url, stats_html):
+    """Return only match-list links discovered from an available official index."""
+    if not stats_html:
+        return []
+    return discover_match_list_urls(profile_url, stats_html)
+
+
 def discover_match_list_urls(profile_url, stats_html):
     parser = AnchorParser()
     parser.feed(str(stats_html or ""))
@@ -600,7 +607,7 @@ def main(fetcher=None):
         # statistics_lists.html page. If that index cannot be fetched, record
         # the outage and do not probe guessed legacy filenames (which are
         # commonly 404 and can amplify archive throttling).
-        list_urls = discover_match_list_urls(entry["profile_url"], html) if html else []
+        list_urls = profile_match_list_urls(entry["profile_url"], html)
         list_urls_by_player[entry["player_id"]] = list_urls
 
     all_list_urls = [url for urls in list_urls_by_player.values() for url in urls]
