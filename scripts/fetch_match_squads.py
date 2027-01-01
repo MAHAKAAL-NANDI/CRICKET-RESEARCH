@@ -616,7 +616,7 @@ def fetch_official_roster_page(url):
                 raw = response.read().decode("utf-8", errors="replace")
             parser = VisibleTextParser()
             parser.feed(raw)
-            page_text = re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+            page_text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
             if len(page_text) < 300:
                 raise RuntimeError("official roster page returned insufficient readable content")
             return page_text, final_url
@@ -642,7 +642,7 @@ class VisibleTextParser(HTMLParser):
         self.parts = []
 
     def handle_data(self, data):
-        value = re.sub(r"\\s+", " ", str(data or "")).strip()
+        value = re.sub(r"\s+", " ", str(data or "")).strip()
         if value:
             self.parts.append(value)
 
@@ -680,7 +680,7 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
         for marker in required_text:
             if norm(marker) not in page_norm:
                 raise SystemExit(f"Official roster source {url} is missing required fixture/season evidence: {marker}")
-        players = [re.sub(r"\\s+", " ", str(name or "")).strip() for name in (item.get("players") or [])]
+        players = [re.sub(r"\s+", " ", str(name or "")).strip() for name in (item.get("players") or [])]
         if not players or len({norm(name) for name in players}) != len(players):
             raise SystemExit("Official roster bundle source contains an empty or duplicated player list.")
         for player in players:
@@ -690,14 +690,15 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
         retrieved_at = datetime.now(timezone.utc).isoformat()
         pages.append({
             "team": team,
-            "url": final_url,
+            "url": url,
+            "final_url": final_url,
             "source_name": "Official cricket association/NZC published roster page",
             "retrieved_at": retrieved_at,
             "source_sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
             "source_excerpt": page_text[:8000],
             "verified_players": players,
         })
-        source_urls.append(final_url)
+        source_urls.append(url)
 
     fixture_source = str(bundle.get("fixture_source_url") or "").strip()
     if fixture_source not in source_urls:
@@ -713,7 +714,7 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
     normalized = {}
     team_source_urls = {}
     for team in expected:
-        names = [re.sub(r"\\s+", " ", str(name or "")).strip() for name in (configured_teams.get(team) or [])]
+        names = [re.sub(r"\s+", " ", str(name or "")).strip() for name in (configured_teams.get(team) or [])]
         expected_count = counts.get(team)
         if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
                 or len(names) != expected_count or len({norm(name) for name in names}) != len(names)):
@@ -867,7 +868,7 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         bundle = target_for_squad.get("official_roster_bundle") or fixture.get("official_roster_bundle") or {}
         try:
             live_squads, live_evidence = verify_official_roster_bundle(bundle, target, expected)
-            live_evidence["live_fetch_error"] = str(live_error)
+            live_evidence["primary_match_centre_error"] = str(live_error)
             live_evidence["snapshot_verified"] = False
             source = str(live_evidence["source_url"])
             team_sources = {
