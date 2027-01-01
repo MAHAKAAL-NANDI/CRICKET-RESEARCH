@@ -230,6 +230,59 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             self.run_loader(apply_verified_xi=True, valid=False)
 
 
+
+    def test_nzc_match_centre_extracts_exact_fixture_player_pools(self):
+        blaze = ["Ellyse Perry", "Melie Kerr", "Tahlia Wilson", "Jess Kerr", "Jess McFadyen",
+                 "Georgia Plimmer", "Rebecca Burns", "Xara Jetly", "Nicole Baird", "Antonia Hamilton",
+                 "Natasha Codyre", "Jess Simmons", "Rachel Bryant", "Sam Mackinder", "Hannah Francis",
+                 "Isy Parry", "Isla McKenzie", "Neha Ramanathan", "Anvi Verma"]
+        sparks = ["Suzie Bates", "Laura Harris", "Hannah Darlington", "PJ Watkins", "Eden Carson",
+                  "Polly Inglis", "Bella James", "Emma Black", "Anna Browning", "Louisa Kotkamp",
+                  "Saffron Wilson", "Chloe Deerness", "Anika Todd", "Harriett Cuttance",
+                  "Hannah O'Connor", "Abby Fookes", "Georgie McEwan", "Gemma Burleigh"]
+        html = ("<div><div>Wellington Blaze</div>" +
+                "".join(f"<div><div>{name}</div></div>" for name in blaze) +
+                "<div>Sparks</div>" +
+                "".join(f"<div><div>{name}</div></div>" for name in sparks) +
+                "<div>Match Info</div><div>Super Smash Women</div>"
+                "<div>Cello Basin Reserve, Wellington</div><div>Fri</div><div>1</div>"
+                "<div>Jan</div><div>2027</div><div>Teams will be announced at the toss.</div></div>")
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
+        response.__enter__.return_value = response
+        target = {
+            "nzc_match_id": "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+            "date": "2027-01-02", "local_time": "12:30 NZDT",
+            "local_timezone": "Pacific/Auckland",
+            "competition": "Women's Super Smash 2026-27",
+            "venue": "Cello Basin Reserve, Wellington",
+        }
+        url = "https://scoring.nzc.nz/match/" + target["nzc_match_id"]
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader._fetch_nzc_match_centre_squads(
+                url, target, ["Wellington Blaze", "Otago Sparks"]
+            )
+        self.assertEqual(squads["Wellington Blaze"], blaze)
+        self.assertEqual(squads["Otago Sparks"], sparks)
+        self.assertEqual(evidence["provider"], "New Zealand Cricket (NZC)")
+        self.assertEqual(evidence["source_fixture_date"], "2027-01-01")
+        self.assertEqual(evidence["playing_xi_status"], "not_announced")
+
+    def test_nzc_match_centre_rejects_wrong_fixture_id(self):
+        target = {
+            "nzc_match_id": "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+            "date": "2027-01-02", "local_time": "12:30 NZDT",
+            "local_timezone": "Pacific/Auckland",
+            "competition": "Women's Super Smash 2026-27",
+            "venue": "Cello Basin Reserve, Wellington",
+        }
+        with self.assertRaisesRegex(SystemExit, "does not match the configured official fixture ID"):
+            loader._fetch_nzc_match_centre_squads(
+                "https://scoring.nzc.nz/match/00000000-0000-0000-0000-000000000000",
+                target, ["Wellington Blaze", "Otago Sparks"]
+            )
+
     def test_primary_squad_source_failure_uses_verified_live_cricbuzz_fallback(self):
         fallback = "https://www.cricbuzz.com/cricket-match-squads/209912/test"
         expected_squads = {team: list(names) for team, names in self.squads.items()}
@@ -378,17 +431,8 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
         source = fixture.get("squad_source")
         expected = [fixture["target_match"]["team_1"], fixture["target_match"]["team_2"]]
-        if not source:
-            # Some newly configured fixtures do not yet have a verified,
-            # exact-fixture published-squad page. Keep that state explicit:
-            # never substitute a season contract list or generic squad page.
-            self.assertEqual(
-                fixture.get("squad_source_status"),
-                "pending_exact_fixture_published_squad",
-            )
-            self.assertEqual(fixture.get("squad_sources", {}), {})
-            return
-        self.assertTrue(source.startswith("https://"))
+        self.assertTrue(source.startswith("https://scoring.nzc.nz/match/"))
+        self.assertEqual(fixture["target_match"]["nzc_match_id"], source.rsplit("/", 1)[-1])
         self.assertEqual(
             {team: fixture.get("squad_sources", {}).get(team) for team in expected},
             {team: source for team in expected},
