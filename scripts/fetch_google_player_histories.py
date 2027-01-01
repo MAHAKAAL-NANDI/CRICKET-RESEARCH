@@ -756,7 +756,7 @@ def google_profile_candidates(player_name, searcher=None):
     # widen discovery sequentially across the same 50 cricket domains. The
     # returned links remain candidates until the profile page visibly confirms
     # the exact player identity in resolve_google_profile().
-    if not unique:
+    if len(unique) < 2:
         for domain in GOOGLE_RESEARCH_DOMAINS:
             query = f'"{name}" cricket player profile T20 "{domain}"'
             url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
