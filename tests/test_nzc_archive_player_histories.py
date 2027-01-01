@@ -7,9 +7,37 @@ from scripts.fetch_nzc_archive_player_histories import (
     profile_id_from_href,
 )
 from scripts.history_provenance import source_name_for_url
+from scripts.fetch_google_player_histories import competition_search_terms
+from scripts.fetch_espn_player_histories import PROFILE_IDS as ESPN_PROFILE_IDS
+from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
 
 
 class NZCArchivePlayerHistoryTests(unittest.TestCase):
+
+    def test_womens_google_search_targets_actual_competition_and_teams(self):
+        terms = competition_search_terms(
+            {
+                "competition": "Women's Super Smash 2026-27",
+                "team_1": "Wellington Blaze Women",
+                "team_2": "Otago Sparks Women",
+            },
+            "female",
+        )
+        self.assertIn("Women's Super Smash 2026-27", terms)
+        self.assertIn("Wellington Blaze Women", terms)
+        self.assertIn("Otago Sparks Women", terms)
+        self.assertIn("Women's Big Bash League", terms)
+        self.assertNotIn("T20 Blast", terms)
+        self.assertNotIn("T20 Max", terms)
+
+    def test_verified_womens_espn_and_cricbuzz_profiles_are_registered(self):
+        self.assertEqual(ESPN_PROFILE_IDS["isyparry"], ("1466451", "isy-parry"))
+        self.assertEqual(ESPN_PROFILE_IDS["anikatodd"], ("1417196", "anika-todd"))
+        self.assertEqual(ESPN_PROFILE_IDS["harriettcuttance"], ("1300021", "harriett-cuttance"))
+        self.assertEqual(ESPN_PROFILE_IDS["hannahoconnor"], ("1469037", "hannah-o-connor"))
+        self.assertEqual(ESPN_PROFILE_IDS["saffronwilson"], ("1239674", "saffron-wilson"))
+        self.assertEqual(KNOWN_PROFILE_LINKS["hannahfrancis"], ("1450170", "hannah-francis"))
+
     def test_official_archive_host_has_canonical_provenance(self):
         self.assertEqual(
             source_name_for_url("https://archive.nzc.nz/Scorecards/1415/1415471.html"),
