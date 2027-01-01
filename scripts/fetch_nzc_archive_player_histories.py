@@ -50,11 +50,11 @@ def norm(value):
 
 
 class ProfileHeadingParser(HTMLParser):
-    """Extract identity-bearing headings only; ignore related-player/page body text."""
+    """Collect all h1/h2 headings, excluding unrelated page body text."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.heading = None
+        self.headings = []
         self.current_tag = None
         self.current_text = []
 
@@ -70,18 +70,19 @@ class ProfileHeadingParser(HTMLParser):
 
     def handle_endtag(self, tag):
         if self.current_tag and tag.casefold() == self.current_tag:
-            value = re.sub(r"\\s+", " ", " ".join(self.current_text)).strip()
-            if value and self.heading is None:
-                self.heading = value
+            value = re.sub(r"\s+", " ", " ".join(self.current_text)).strip()
+            if value:
+                self.headings.append(value)
             self.current_tag = None
             self.current_text = []
 
 
 def profile_heading_matches(html, player_name):
-    """Require the exact requested name in an h1/h2 profile heading."""
+    """Require an exact requested name in any h1/h2 profile heading."""
     parser = ProfileHeadingParser()
     parser.feed(str(html or ""))
-    return bool(parser.heading and norm(parser.heading) == norm(player_name))
+    wanted = norm(player_name)
+    return bool(wanted and any(norm(heading) == wanted for heading in parser.headings))
 
 
 def fetch(url):
