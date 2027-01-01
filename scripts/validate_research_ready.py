@@ -5,6 +5,11 @@ import re
 from urllib.parse import urlparse
 from pathlib import Path
 try:
+    from venue_names import canonical_ground
+except ModuleNotFoundError:
+    from scripts.venue_names import canonical_ground
+
+try:
     from xi_validation import validate_official_xi
 except ModuleNotFoundError:
     # Also support importing this validator as scripts.validate_research_ready
@@ -16,6 +21,11 @@ DATA=Path("data/research.json")
 def norm_team(value):
     value = " ".join(str(value or "").casefold().split())
     return re.sub(r"\s+(?:women|womens|men|mens)$", "", value)
+
+
+def same_ground_venue_matches(record_venue, target_venue):
+    """Compare sponsor and canonical ground aliases without city-label drift."""
+    return bool(canonical_ground(record_venue) and canonical_ground(record_venue) == canonical_ground(target_venue))
 
 
 def normalize_fixture_format(value):
@@ -210,7 +220,7 @@ def validate_player_history_coverage(player):
         evidence=player.get("history_no_appearances_evidence")
         if not isinstance(evidence,list) or len(evidence)!=2:
             return False, f"{name} zero-appearance status requires exactly two independent source audits."
-        official_hosts={"cricket.com.au","icc-cricket.com"}
+        official_hosts={"cricket.com.au","icc-cricket.com","archive.nzc.nz","archive.blackcaps.co.nz"}
         independent_hosts={"espncricinfo.com","cricbuzz.com","cricsheet.org","cricketarchive.com"}
         seen_hosts=set()
         for item in evidence:
@@ -260,7 +270,7 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com","archive.nzc.nz","archive.blackcaps.co.nz"}
         # Cricinfo canonical host is distinct from espncricinfo.com.
         independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","advancecricket.com"}
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
@@ -522,7 +532,7 @@ def main():
                 raise SystemExit(f"Report blocked: {name} same-ground sample contains a DLS, no-result or abandoned match.")
             if norm_team(record.get("team"))!=norm_team(name) or not norm_team(record.get("opponent")):
                 raise SystemExit(f"Report blocked: same-ground record is not bound to {name} and its opponent.")
-            if norm_team(str(record.get("venue")).split(",")[0])!=norm_team(str(target_match.get("venue") or "").split(",")[0]):
+            if not same_ground_venue_matches(record.get("venue"), target_match.get("venue")):
                 raise SystemExit(f"Report blocked: same-ground record for {name} is from another venue.")
             key=(str(record.get("date")), tuple(sorted(norm_team(x) for x in re.split(r"\s+vs\s+",str(record.get("teams") or ""),flags=re.I))))
             if key in keys: raise SystemExit(f"Report blocked: duplicate same-ground fixture for {name}.")

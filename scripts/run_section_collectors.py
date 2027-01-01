@@ -14,18 +14,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 780  # 420s player gap fill + 180s scorecards + 180s short-career audit
+GOOGLE_RESERVE_SECONDS = 1260  # 180s scorecards + 900s sequential 50-domain player sweep + 180s short-career audit
 
 # Collect match-level report panels first. Long player-history providers must
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
 # These remain sequential because each provider writes to shared research.json.
 PRIMARY_COLLECTORS = (
-    ("team last-five / Cricsheet", "fetch_team_last_5_cricsheet.py", 180),
     ("head-to-head / Cricsheet", "fetch_h2h_cricsheet.py", 300),
     ("match research / OpenCricket", "fetch_opencricket_research.py", 360),
     ("venue section / Fenstats", "fetch_fenstats_venue.py", 180),
+    # Run Cricsheet after FenStats so its fully scanned archive venue coverage
+    # and team-specific same-ground index are the final primary-source writes.
+    ("team last-five and Cricsheet venue coverage", "fetch_team_last_5_cricsheet.py", 180),
     ("official league fixture research", "fetch_official_league_sources.py", 180),
     ("player histories / Cricsheet", "fetch_cricsheet_histories.py", 240),
+    ("player histories / NZC official archive", "fetch_nzc_archive_player_histories.py", 480),
     ("player histories / Northern Territory Top End", "fetch_northern_territory_top_end_histories.py", 300),
     ("player histories / Cricbuzz", "fetch_cricbuzz_player_histories.py", 420),
     ("player histories / ESPN", "fetch_espn_player_histories.py", 240),
@@ -40,7 +43,7 @@ PRIMARY_COLLECTORS = (
 # sweep, while all evidence still passes the exact-ground and format validators.
 GOOGLE_GAP_FILL = (
     ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),
-    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 420),
+    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 900),
 )
 
 # Optional player-history supplementation only. It runs after Google and all

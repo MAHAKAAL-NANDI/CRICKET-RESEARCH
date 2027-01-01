@@ -11,6 +11,7 @@ on:
       - fix/cricbuzz-scorecard-fallback
       - fix/bosisto-gilkes-cricbuzz-profile-fallback
       - fix/google-player-scorecard-discovery
+      - fix/continue-independent-research-on-squad-source-outage
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -27,6 +28,7 @@ on:
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
+      - scripts/fetch_nzc_archive_player_histories.py
       - scripts/build_report.py
       - scripts/render_template_image.py
       - scripts/fixture_time.py
@@ -51,6 +53,9 @@ on:
       - scripts/fetch_espn_player_histories.py
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
+      - tests/test_nzc_archive_player_histories.py
+      - tests/test_womens_fixture_gender.py
+      - tests/test_official_roster_cached_evidence.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_bigballsdata_histories.py
       - tests/test_bigballsdata_histories.py
@@ -68,6 +73,7 @@ on:
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
       - scripts/load_fixture_json.py
+      - data/fixture.json
       - scripts/validate_research_ready.py
       - tests/test_player_history_readiness.py
       - tests/test_player_history_coverage.py
@@ -158,9 +164,13 @@ jobs:
         run: python scripts/match_slot.py stage
       - name: Load exact active fixture and published squads
         run: |
+          # Fixture staging remains fail-closed: never collect against a stale or
+          # mismatched target. A squad-source outage must not block independent
+          # team-form, H2H and venue collectors for this exact fixture.
           python scripts/load_fixture_json.py
-          # Never continue with stale fixture squads after a failed refresh.
-          python scripts/fetch_match_squads.py --preserve-published-squads
+          if ! python scripts/fetch_match_squads.py --preserve-published-squads; then
+            echo "::warning::Exact-fixture published-squad refresh failed. Continue independent shared-panel research only; player-history and report readiness gates remain blocked until the squad is recovered."
+          fi
       - name: Attempt official-XI discovery (step success does not mean XI verified)
         # The dedicated scheduled watcher owns the five-minute cadence. This
         # research workflow may make one exact-fixture check, never a retry loop.
@@ -185,6 +195,9 @@ jobs:
         continue-on-error: true
         run: python scripts/enforce_t20_histories.py --mark --full-published-squads
       - name: Persist full published-squad player-history recovery ledger
+        # A missing roster may prevent ledger construction, but must not stop
+        # the remaining independent validation gates from recording blockers.
+        continue-on-error: true
         run: python scripts/update_player_history_ledger.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize

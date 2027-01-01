@@ -30,6 +30,27 @@ GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 
+# Google is queried one domain at a time. Results remain discovery hints;
+# only scorecards independently parsed by the existing Cricbuzz/ESPN adapters
+# can enter the verified history ledger.
+GOOGLE_RESEARCH_DOMAINS = (
+    "espncricinfo.com", "cricbuzz.com", "cricket.com", "cricketarchive.com",
+    "cricket.com.au", "icc-cricket.com", "bcci.tv", "ecb.co.uk", "nzc.nz",
+    "blackcaps.co.nz", "cricket.co.za", "windiescricket.com", "pcb.com.pk",
+    "srilankacricket.lk", "tigercricket.com.bd", "acb.af", "cricketireland.ie",
+    "cricket.scotland.org", "cricketnamibia.com", "cricketzimbabwe.com",
+    "cricketwestindies.org", "cricketusa.com", "cricketcanada.org",
+    "cricketnepal.org.np", "cricket.com.np", "cricketoman.com",
+    "emiratescricket.com", "cricketkenya.or.ke", "cricketuganda.com",
+    "cricketnigeria.com", "cricketgermany.de", "cricketnetherlands.nl",
+    "cricketbelgium.com", "cricketfinland.com", "cricketnorway.com",
+    "cricketfrance.com", "cricketportugal.com", "cricketspain.es",
+    "cricketargentina.com", "cricketbrazil.org", "cricketjapan.org",
+    "cricket.com.sg", "cricketmalaysia.com", "cricketthailand.org",
+    "cricketindonesia.or.id", "cricket.hk", "cricket.com.hk",
+    "bigbash.com.au", "thehundred.com", "wplt20.com",
+)
+
 # Verified current-squad fallback candidates. Google discovery still runs first;
 # each ID is only a candidate: live Cricbuzz scorecard JSON must independently
 # verify exact player ID, men's T20 format, completed result, date and scorecard rows.
@@ -203,8 +224,40 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
             self.matches.append(item)
 
 
-def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, searcher=None):
-    """Search Cricbuzz player-performance pages one query at a time, newest years first."""
+def competition_search_terms(target_match=None, target_gender="male"):
+    target_match = target_match or {}
+    gender = str(target_gender or "").casefold()
+    terms = [str(target_match.get("competition") or "").strip()]
+    if gender == "female":
+        terms.extend([
+            "Women's Super Smash",
+            "Super Smash Women",
+            "Women's Big Bash League",
+            "Women's T20 World Cup",
+            "Women's Premier League",
+            "Women's T20 Challenge",
+        ])
+    else:
+        terms.extend(["Big Bash League", "T20 Blast", "T20 Max"])
+    terms.extend([
+        str(target_match.get("team_1") or "").strip(),
+        str(target_match.get("team_2") or "").strip(),
+    ])
+    unique = []
+    seen = set()
+    for term in terms:
+        key = norm(term)
+        if term and key and key not in seen:
+            seen.add(key)
+            unique.append(term)
+    return unique
+
+
+def google_cricbuzz_match_candidates(
+    player_name, target_date, player_id=None, searcher=None,
+    target_match=None, target_gender="male",
+):
+    """Search Cricbuzz player-performance pages using the fixture's real competition and teams."""
     name = str(player_name or "").strip()
     if not name:
         return []
@@ -212,15 +265,20 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         target_year = int(str(target_date)[:4])
     except (TypeError, ValueError):
         target_year = datetime.now(timezone.utc).year
-    queries = [
-        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "Big Bash League"',
-        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Blast"',
-        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Max"',
+    competition_terms = competition_search_terms(target_match, target_gender)
+    queries = []
+    for term in competition_terms:
+        queries.append(
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" "{term}"'
+        )
+        queries.append(
+            f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "{term}"'
+        )
+    queries.extend([
         f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20',
         # Broader scorecard pages are useful when Google does not index the
         # player-performance endpoint. The scorecard API still verifies identity.
         f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20',
-        f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "Big Bash League"',
         f'site:cricbuzz.com/live-cricket-score/ "{name}" T20',
         # Google indexes Cricbuzz scorecards under multiple URL families. Search
         # match-facts and live-score pages too; all candidate IDs are still
@@ -228,7 +286,7 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 scorecard',
         f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 scorecard',
         f'site:cricbuzz.com "{name}" "T20 scorecard" match',
-    ]
+    ])
     if player_id:
         queries.append(
             f'site:cricbuzz.com/player-match-performance/match/ "{name}" "{player_id}" T20'
@@ -273,6 +331,31 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         # were found, so Google does not repeatedly search an already complete player.
         if len(unique) >= 15:
             break
+
+    # If provider-specific queries do not produce enough candidates, widen
+    # discovery across the 50-domain cricket research set sequentially.
+    # Search results are discovery hints only; scorecard API validation below
+    # remains the sole route for accepting Cricbuzz records as evidence.
+    if len(unique) < 15:
+        for domain in GOOGLE_RESEARCH_DOMAINS:
+            query = f'"{name}" T20 scorecard cricket "{domain}"'
+            url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "30"})
+            try:
+                page = search(url)
+            except Exception as exc:
+                classified = classify_google_search_error(exc, "Google domain sweep")
+                failures.append(f"{domain}: {classified or exc}")
+                continue
+            body = validate_google_search_page(page, f"Google domain sweep ({domain})")
+            parser = GoogleCricbuzzPerformanceParser()
+            parser.feed(body)
+            print(f"Google domain sweep for {name!r}: {domain} returned {len(parser.matches)} recognized scorecard candidates.")
+            for item in parser.matches:
+                if player_id and item["player_id"] is not None and item["player_id"] != str(player_id):
+                    continue
+                unique[item["match_id"]] = item
+            if len(unique) >= 15:
+                break
     if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable Cricbuzz performance links across all query variants."
         raise RuntimeError("Google Cricbuzz match-history discovery produced no usable candidates: " + details)
@@ -531,7 +614,7 @@ def merge_history_records(existing, incoming, verified_at=None):
     return sorted(merged.values(), key=lambda row: str(row.get("match_date") or row.get("date") or ""), reverse=True)[:10]
 
 
-def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
+def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="male", target_match=None, searcher=None, fetcher=None):
     name = str(player.get("name") or "").strip()
     if not name:
         return 0
@@ -542,7 +625,7 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     except Exception:
         player_id = None
     try:
-        discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
+        discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher, target_match=target_match, target_gender=target_gender)
     except Exception as exc:
         discovered = []
         print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
@@ -669,6 +752,27 @@ def google_profile_candidates(player_name, searcher=None):
         parser.feed(body)
         for item in parser.profiles:
             unique[item["player_id"]] = item
+    # If the standard ESPN-only queries do not yield a unique profile,
+    # widen discovery sequentially across the same 50 cricket domains. The
+    # returned links remain candidates until the profile page visibly confirms
+    # the exact player identity in resolve_google_profile().
+    if not unique:
+        for domain in GOOGLE_RESEARCH_DOMAINS:
+            query = f'"{name}" cricket player profile T20 "{domain}"'
+            url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
+            try:
+                page = search(url)
+            except Exception as exc:
+                classified = classify_google_search_error(exc, "Google player-profile domain sweep")
+                failures.append(f"{domain}: {classified or exc}")
+                continue
+            body = validate_google_search_page(page, f"Google player-profile domain sweep ({domain})")
+            parser = GooglePlayerProfileParser()
+            parser.feed(body)
+            for item in parser.profiles:
+                unique[item["player_id"]] = item
+            # Continue the complete sweep to detect duplicate/ambiguous IDs;
+            # never accept the first ranked candidate without conflict checks.
     if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable ESPNcricinfo profile links across all query variants."
         raise RuntimeError("Google player-profile discovery produced no usable candidates: " + details)
@@ -766,6 +870,17 @@ def collection_failure_reason(final_count, source_errors, history_status=None):
     return f"Only {int(final_count or 0)}/10 verified T20-family records after Cricbuzz and ESPN Google searches."
 
 
+def save_research_data(data):
+    """Atomically checkpoint recovered player evidence to research.json."""
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    temporary = DATA.with_name(DATA.name + ".google-player-history.tmp")
+    temporary.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(DATA)
+
+
 def main(searcher=None, fetcher=None):
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
@@ -794,11 +909,15 @@ def main(searcher=None, fetcher=None):
             espn_count = 0
             try:
                 cricbuzz_count = collect_google_cricbuzz_scorecards(
-                    player, target_date, target_gender=target_gender,
+                    player, target_date, target_gender=target_gender, target_match=target,
                     searcher=searcher, fetcher=fetcher,
                 )
             except Exception as exc:
                 source_errors.append("Cricbuzz: " + str(exc))
+            # Persist each provider's verified additions before starting the next
+            # provider. A later timeout or process cancellation must not discard
+            # evidence already recovered for this player.
+            save_research_data(data)
             current_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if current_count < 10:
                 try:
@@ -808,6 +927,7 @@ def main(searcher=None, fetcher=None):
                     )
                 except Exception as exc:
                     source_errors.append("ESPNcricinfo: " + str(exc))
+                save_research_data(data)
             count = cricbuzz_count + espn_count
             final_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if count:
@@ -831,7 +951,7 @@ def main(searcher=None, fetcher=None):
     data["google_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
     data["google_player_history_updated_count"] = updated
     data["google_player_history_failures"] = failures
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    save_research_data(data)
     print(f"Google player-history discovery updated {updated} players; failures: {len(failures)}.")
     # A collector that leaves any player below ten verified appearances (and
     # without an independently audited shorter-career status) is not a

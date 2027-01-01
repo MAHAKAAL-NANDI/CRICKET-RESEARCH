@@ -25,14 +25,15 @@ class IndependentSectionCollectorTests(unittest.TestCase):
     def test_match_level_report_sections_run_before_long_player_history_sources(self):
         scripts = [item[1] for item in runner.PRIMARY_COLLECTORS]
         panel_sources = [
-            "fetch_team_last_5_cricsheet.py",
             "fetch_h2h_cricsheet.py",
             "fetch_opencricket_research.py",
             "fetch_fenstats_venue.py",
+            "fetch_team_last_5_cricsheet.py",
             "fetch_official_league_sources.py",
         ]
         player_sources = [
             "fetch_cricsheet_histories.py",
+            "fetch_nzc_archive_player_histories.py",
             "fetch_northern_territory_top_end_histories.py",
             "fetch_cricbuzz_player_histories.py",
             "fetch_espn_player_histories.py",
@@ -88,6 +89,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertIn("fetch_team_last_5_cricsheet.py", scripts)
         self.assertIn("fetch_fenstats_venue.py", scripts)
         self.assertIn("fetch_cricsheet_histories.py", scripts)
+        self.assertIn("fetch_nzc_archive_player_histories.py", scripts)
         self.assertIn("fetch_cricbuzz_player_histories.py", scripts)
         self.assertNotIn("fetch_espncricinfo_statsguru_direct.py", scripts)
 

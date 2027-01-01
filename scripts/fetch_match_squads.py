@@ -9,7 +9,7 @@ import urllib.request
 from urllib.error import HTTPError
 from html.parser import HTMLParser
 from html import unescape
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -582,6 +582,256 @@ def fetch_live_published_squads(url, target, expected):
             failures.append(f"{candidate}: {exc}")
     raise SystemExit("Squad refresh: all live exact-fixture sources failed: " + " | ".join(failures))
 
+def fetch_official_roster_page(url):
+    """Fetch one official association/NZC roster page with bounded 429 retries."""
+    from urllib.parse import urlparse
+
+    parsed = urlparse(str(url or ""))
+    host = (parsed.hostname or "").casefold()
+    allowed = {
+        "cricketwellington.co.nz", "www.cricketwellington.co.nz",
+        "otagocricket.co.nz", "www.otagocricket.co.nz",
+        "nzc.nz", "www.nzc.nz",
+    }
+    if parsed.scheme != "https" or host not in allowed or parsed.username or parsed.password:
+        raise SystemExit("Official roster bundle contains a non-approved publisher URL: " + str(url))
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-NZ,en;q=0.9",
+        "Referer": "https://www.nzc.nz/",
+    }
+    last_error = None
+    for attempt in range(4):
+        try:
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=30) as response:
+                final_url = response.geturl()
+                final_host = (urlparse(final_url).hostname or "").casefold()
+                if getattr(response, "status", 200) != 200 or final_host not in allowed:
+                    raise RuntimeError("official publisher redirected outside the approved host set")
+                raw = response.read().decode("utf-8", errors="replace")
+            parser = VisibleTextParser()
+            parser.feed(raw)
+            page_text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+            if len(page_text) < 300:
+                raise RuntimeError("official roster page returned insufficient readable content")
+            return page_text, final_url
+        except HTTPError as exc:
+            last_error = exc
+            if exc.code != 429 or attempt >= 3:
+                raise SystemExit(f"Official roster page fetch failed for {url}: HTTP {exc.code}") from exc
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                delay = float(retry_after) if retry_after else 2 * (attempt + 1)
+            except (TypeError, ValueError):
+                delay = 2 * (attempt + 1)
+            time.sleep(min(max(delay, 1.0), 10.0))
+        except Exception as exc:
+            raise SystemExit(f"Official roster page fetch failed for {url}: {exc}") from exc
+    raise SystemExit(f"Official roster page fetch failed for {url}: {last_error}")
+
+
+class VisibleTextParser(HTMLParser):
+    """Extract readable text from official HTML pages without trusting markup."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        value = re.sub(r"\s+", " ", str(data or "")).strip()
+        if value:
+            self.parts.append(value)
+
+
+def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_official_roster_page):
+    """Assemble the full published pool from live official pages or recent, hash-verified official-page excerpts."""
+    from urllib.parse import urlparse
+
+    bundle = bundle if isinstance(bundle, dict) else {}
+    date = str(target.get("date") or "").strip()
+    key = "|".join([str(expected[0]), str(expected[1]), date])
+    if not date or bundle.get("fixture_key") != key:
+        raise SystemExit("Official roster bundle is not bound to the exact configured fixture.")
+    configured_teams = bundle.get("teams") or {}
+    if set(configured_teams) != set(expected):
+        raise SystemExit("Official roster bundle does not contain the exact two fixture teams.")
+    counts = bundle.get("expected_counts") or {}
+    sources = bundle.get("sources") or []
+    if not isinstance(sources, list) or not sources:
+        raise SystemExit("Official roster bundle has no independently sourced evidence pages.")
+
+    def validate_page_text(page_text, url, required_text, players):
+        page_norm = norm(page_text)
+        for marker in required_text:
+            if norm(marker) not in page_norm:
+                raise ValueError(
+                    f"Official roster source {url} is missing required fixture/season evidence: {marker}"
+                )
+        for player_name in players:
+            if norm(player_name) not in page_norm:
+                raise ValueError(
+                    f"Official roster source {url} does not verify listed player {player_name}."
+                )
+        return page_norm
+
+    def cached_page(item, url, expected_host):
+        cached = item.get("cached_evidence") or {}
+        if not isinstance(cached, dict):
+            return None
+        page_text = str(cached.get("page_text") or "")
+        digest = str(cached.get("source_sha256") or "").casefold()
+        retrieved_at = str(cached.get("retrieved_at") or "").strip()
+        provider = str(cached.get("provider") or "").casefold()
+        scope = str(cached.get("content_scope") or "").casefold()
+        final_url = str(cached.get("final_url") or url).strip()
+        citation_ref = str(cached.get("citation_ref") or "").strip()
+        if len(page_text) < 200 or scope != "verified_text_excerpt" or provider not in {"web", "firecrawl"}:
+            return None
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            return None
+        if hashlib.sha256(page_text.encode("utf-8")).hexdigest() != digest:
+            return None
+        try:
+            timestamp = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            return None
+        now = datetime.now(timezone.utc)
+        if timestamp.tzinfo is None or timestamp > now or now - timestamp > timedelta(days=14):
+            return None
+        parsed_final = urlparse(final_url)
+        if parsed_final.scheme != "https" or (parsed_final.hostname or "").casefold() != expected_host:
+            return None
+        if not citation_ref:
+            return None
+        return page_text, final_url, retrieved_at, digest, provider, citation_ref
+
+    verified_by_team = {team: set() for team in expected}
+    pages = []
+    source_urls = []
+    live_pages_used = 0
+    cached_pages_used = 0
+    live_errors = {}
+    for item in sources:
+        if not isinstance(item, dict):
+            raise SystemExit("Official roster bundle contains a malformed source entry.")
+        team = str(item.get("team") or "").strip()
+        url = str(item.get("url") or "").strip()
+        if team not in expected or not url:
+            raise SystemExit("Official roster bundle source is not assigned to an exact fixture team.")
+        parsed_host = (urlparse(url).hostname or "").casefold()
+        team_hosts = {
+            "Wellington Blaze": {"cricketwellington.co.nz", "www.cricketwellington.co.nz", "nzc.nz", "www.nzc.nz"},
+            "Otago Sparks": {"otagocricket.co.nz", "www.otagocricket.co.nz", "nzc.nz", "www.nzc.nz"},
+        }
+        if parsed_host not in team_hosts.get(team, set()):
+            raise SystemExit("Official roster bundle source is not from the relevant team's association or NZC.")
+        players = [re.sub(r"\s+", " ", str(name or "")).strip() for name in (item.get("players") or [])]
+        if not players or len({norm(name) for name in players}) != len(players):
+            raise SystemExit("Official roster bundle source contains an empty or duplicated player list.")
+        required_text = item.get("required_text") or []
+
+        page_text = ""
+        final_url = url
+        retrieved_at = ""
+        digest = ""
+        evidence_mode = "live"
+        evidence_provider = "live_http"
+        citation_ref = ""
+        live_error = ""
+        try:
+            page_text, final_url = fetch_page(url)
+            page_text = str(page_text or "")
+            validate_page_text(page_text, url, required_text, players)
+            retrieved_at = datetime.now(timezone.utc).isoformat()
+            digest = hashlib.sha256(page_text.encode("utf-8")).hexdigest()
+            live_pages_used += 1
+        except (SystemExit, Exception) as exc:
+            live_error = str(exc)[:500]
+            cached = cached_page(item, url, parsed_host)
+            if not cached:
+                raise SystemExit(
+                    f"Official roster source {url} could not be freshly fetched and has no valid recent cached evidence: "
+                    + live_error
+                ) from exc
+            page_text, final_url, retrieved_at, digest, evidence_provider, citation_ref = cached
+            validate_page_text(page_text, url, required_text, players)
+            evidence_mode = "cached_verified_excerpt"
+            cached_pages_used += 1
+            live_errors[url] = live_error
+
+        for player_name in players:
+            verified_by_team[team].add(norm(player_name))
+        pages.append({
+            "team": team,
+            "url": url,
+            "final_url": final_url,
+            "source_name": "Official cricket association/NZC published roster page",
+            "retrieved_at": retrieved_at,
+            "source_sha256": digest,
+            "source_excerpt": page_text[:8000],
+            "verified_players": players,
+            "evidence_mode": evidence_mode,
+            "evidence_provider": evidence_provider,
+            "citation_ref": citation_ref or None,
+            "live_fetch_error": live_error or None,
+        })
+        source_urls.append(url)
+
+    fixture_source = str(bundle.get("fixture_source_url") or "").strip()
+    if fixture_source not in source_urls:
+        raise SystemExit("Official roster bundle does not include its exact-fixture announcement source.")
+    fixture_page = next((page for page in pages if page["url"] == fixture_source), None)
+    if not fixture_page:
+        raise SystemExit("Official roster bundle fixture announcement was not fetched.")
+    fixture_text = norm(fixture_page.get("source_excerpt") or "")
+    for marker in ("Super Smash 2026/27", "Saturday 2 January", "Cello Basin Reserve", "Otago Sparks"):
+        if norm(marker) not in fixture_text:
+            raise SystemExit("Official roster bundle fixture announcement does not verify the exact match: " + marker)
+
+    normalized = {}
+    team_source_urls = {}
+    for team in expected:
+        names = [re.sub(r"\s+", " ", str(name or "")).strip() for name in (configured_teams.get(team) or [])]
+        expected_count = counts.get(team)
+        if (not isinstance(expected_count, int) or isinstance(expected_count, bool)
+                or len(names) != expected_count or len({norm(name) for name in names}) != len(names)):
+            raise SystemExit("Official roster bundle has an invalid expected player count for " + team + ".")
+        missing = [name for name in names if norm(name) not in verified_by_team[team]]
+        if missing:
+            raise SystemExit("Official roster bundle lacks official-source evidence for " + team + ": " + ", ".join(missing))
+        normalized[team] = names
+        team_source_urls[team] = [page["url"] for page in pages if page["team"] == team]
+
+    all_names = [norm(name) for names in normalized.values() for name in names]
+    if len(all_names) != sum(counts.values()) or len(set(all_names)) != len(all_names):
+        raise SystemExit("Official roster bundle contains duplicate player identities across the two teams.")
+
+    retrieved_at = datetime.now(timezone.utc).isoformat()
+    return normalized, {
+        "provider": "Official association roster bundle (Cricket Wellington, Otago Cricket and New Zealand Cricket)",
+        "source_name": "Official 2026/27 published squad pool and exact-fixture announcement",
+        "source_url": fixture_source,
+        "source_urls": source_urls,
+        "source_pages": pages,
+        "team_source_urls": team_source_urls,
+        "fixture_key": key,
+        "fixture_verified": True,
+        "bundle_verified": True,
+        "roster_basis": "Official 2026/27 contracted squads plus officially announced centrally contracted, wider-squad and overseas availability; not an official playing XI.",
+        "retrieved_at": retrieved_at,
+        "team_counts": {team: len(normalized[team]) for team in expected},
+        "live_refresh_verified": live_pages_used == len(sources),
+        "evidence_mode": "live" if cached_pages_used == 0 else "mixed_cached_verified",
+        "live_pages_used": live_pages_used,
+        "cached_pages_used": cached_pages_used,
+        "live_refresh_errors": live_errors,
+        "snapshot_verified": False,
+    }
+
 def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
     """Use only an explicit, fixture-bound, integrity-checked official squad snapshot."""
     snapshot = fixture.get("squad_snapshot") or {}
@@ -696,14 +946,34 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         live_evidence["live_refresh_verified"] = True
         live_evidence["snapshot_verified"] = False
     except SystemExit as live_error:
-        # The explicit snapshot fallback is restricted to the pre-research
-        # published-squad staging pass. Post-XI filtering never substitutes a
-        # cached squad snapshot for a live, exact-fixture refresh.
-        if not preserve_published_squads:
-            raise
-        live_squads, live_evidence = load_verified_fixture_squad_snapshot(
-            fixture, target, expected, live_error
-        )
+        # A live bundle of official association/NZC roster announcements is a
+        # fresh evidence path, not a cached roster. It may support both the
+        # pre-XI history pass and later exact-XI filtering.
+        bundle = target_for_squad.get("official_roster_bundle") or fixture.get("official_roster_bundle") or {}
+        try:
+            live_squads, live_evidence = verify_official_roster_bundle(bundle, target, expected)
+            live_evidence["primary_match_centre_error"] = str(live_error)
+            live_evidence["snapshot_verified"] = False
+            source = str(live_evidence["source_url"])
+            team_sources = {
+                team: ((live_evidence.get("team_source_urls") or {}).get(team) or [source])[0]
+                for team in expected
+            }
+        except SystemExit as bundle_error:
+            if not preserve_published_squads:
+                raise SystemExit(
+                    "Squad refresh failed for the live exact-fixture page and official roster bundle. "
+                    + str(live_error) + " | " + str(bundle_error)
+                ) from bundle_error
+            try:
+                live_squads, live_evidence = load_verified_fixture_squad_snapshot(
+                    fixture, target, expected, live_error
+                )
+            except SystemExit as snapshot_error:
+                raise SystemExit(
+                    "Squad refresh failed for live page, official roster bundle and verified snapshot. "
+                    + str(live_error) + " | " + str(bundle_error) + " | " + str(snapshot_error)
+                ) from snapshot_error
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -821,6 +1091,7 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         })
 
     data["teams"] = output
+    data["published_squad_evidence"] = live_evidence
     data["squad_source"] = {
         "source": source, "sources": team_sources,
         "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
@@ -833,6 +1104,8 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
                  if apply_verified_xi else "Verified official XI retained; squad extras removed."
                  if filter_to_xi else
+                 "Official 2026/27 published squad pool assembled from current association and NZC roster/availability announcements; not the official playing XI. Full player-history research runs before XI filtering."
+                 if live_evidence.get("bundle_verified") else
                  "Full published squads retained for independent player-history collection; official XI filtering is deferred." if preserve_published_squads else
                  "Published squads for this fixture; not the official playing XI.")
     }

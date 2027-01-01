@@ -6,9 +6,9 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 try:
-    from venue_names import target_match_gender
+    from venue_names import target_match_gender, canonical_ground
 except ModuleNotFoundError:
-    from scripts.venue_names import target_match_gender
+    from scripts.venue_names import target_match_gender, canonical_ground
 DATA=ROOT/"data"/"research.json"
 ARCHIVE_URL="https://cricsheet.org/downloads/all_json.zip"
 
@@ -97,6 +97,136 @@ def parse_match(payload):
     venue=str(info.get("venue") or "")
     return {"date":date,"teams":sides,"scores":scores,"winner":winner,"result":result,"competition":event,"venue":venue}
 
+def cricsheet_format(info):
+    """Return the explicit T20-family format label from Cricsheet metadata."""
+    raw = norm((info or {}).get("match_type"))
+    if raw.startswith("it20"):
+        return "IT20"
+    if raw.startswith("t20i"):
+        return "T20I"
+    return "T20" if raw.startswith("t20") else ""
+
+
+def build_venue_record(payload, parsed, archive_url, filename, target_venue, target_date):
+    """Build a fully sourced, exact-ground row from one Cricsheet scorecard."""
+    info = payload.get("info") or {}
+    if not parsed or not is_completed_result(info):
+        return None
+    if str(parsed.get("date") or "") >= str(target_date or ""):
+        return None
+    wanted_ground = canonical_ground(target_venue)
+    actual_ground = canonical_ground(parsed.get("venue"))
+    if not wanted_ground or actual_ground != wanted_ground:
+        return None
+    match_format = cricsheet_format(info)
+    if match_format not in {"T20", "T20I", "IT20"}:
+        return None
+    innings_order = []
+    for innings in payload.get("innings") or []:
+        if innings.get("super_over") is True:
+            continue
+        team = str(innings.get("team") or "")
+        if team in parsed.get("scores", {}) and team not in innings_order:
+            innings_order.append(team)
+    if len(innings_order) != 2:
+        return None
+    first, second = innings_order
+    first_score, second_score = parsed["scores"][first], parsed["scores"][second]
+    return {
+        "date": parsed["date"],
+        "teams": first + " vs " + second,
+        "score": (
+            f'{first_score["runs"]}/{first_score["wickets"]} ({first_score["overs"]}) vs '
+            f'{second_score["runs"]}/{second_score["wickets"]} ({second_score["overs"]})'
+        ),
+        "result": parsed["result"],
+        "venue": parsed["venue"],
+        "format": match_format,
+        "gender": TARGET_GENDER,
+        "competition": parsed["competition"],
+        "source": archive_url,
+        "source_url": archive_url,
+        "match_id": Path(filename).stem,
+        "record_type": "cricsheet_scorecard",
+        "source_tier": "primary_ball_by_ball_archive",
+        "validation_status": "verified",
+        "scorecard_verified": True,
+    }
+
+
+def apply_cricsheet_venue_panels(data, records, target_teams, target_venue, target_date, archive_url):
+    """Persist the latest ten venue matches and exhaustive in-archive team appearances."""
+    ground = canonical_ground(target_venue)
+    eligible = [
+        dict(row) for row in records
+        if isinstance(row, dict)
+        and canonical_ground(row.get("venue")) == ground
+        and str(row.get("date") or "") < str(target_date or "")
+        and row.get("gender") == TARGET_GENDER
+        and str(row.get("format") or "").upper() in {"T20", "T20I", "IT20"}
+        and is_completed_result(str(row.get("result") or ""))
+    ]
+    eligible.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
+
+    def identity(row):
+        sides = tuple(sorted(norm(part) for part in str(row.get("teams") or "").split(" vs ")))
+        scores = tuple(sorted(re.findall(r"^\s*(\d+)", part)[0] for part in str(row.get("score") or "").split(" vs ") if re.match(r"^\s*\d+", part)))
+        return (str(row.get("date") or ""), sides, scores)
+
+    merged = eligible + [
+        dict(row) for row in (data.get("venue_last_10_matches") or [])
+        if isinstance(row, dict)
+        and canonical_ground(row.get("venue")) == ground
+        and str(row.get("date") or "") < str(target_date or "")
+        and str(row.get("gender") or "").casefold() == TARGET_GENDER
+        and str(row.get("format") or "").upper() in {"T20", "T20I", "IT20"}
+        and row.get("validation_status") == "verified"
+        and is_completed_result(str(row.get("result") or ""))
+    ]
+    unique = {}
+    for row in merged:
+        key = identity(row)
+        if key[0] and len(key[1]) == 2 and len(key[2]) == 2:
+            unique.setdefault(key, row)
+    ordered = sorted(unique.values(), key=lambda row: str(row.get("date") or ""), reverse=True)
+    data["venue_last_10_matches"] = ordered[:10]
+    data["venue_last_10_source"] = archive_url
+    data["venue_last_10_checked_at"] = datetime.now(timezone.utc).isoformat()
+
+    by_team = {}
+    coverage = {}
+    audited = {}
+    for target in target_teams:
+        wanted = team_norm(target)
+        appearances = []
+        for row in eligible:
+            sides = [part.strip() for part in str(row.get("teams") or "").split(" vs ")]
+            normalized = [team_norm(side) for side in sides]
+            if len(sides) != 2 or wanted not in normalized:
+                continue
+            opponent_index = 1 if normalized[0] == wanted else 0
+            appearances.append({**row, "team": target, "opponent": sides[opponent_index]})
+        appearances.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
+        by_team[target] = appearances[:5]
+        coverage[target] = min(5, len(appearances))
+        audited[target] = len(appearances)
+    data["same_ground_last_5"] = {
+        "verified": all(coverage.get(team, 0) > 0 for team in target_teams),
+        "coverage_complete": True,
+        "by_team": by_team,
+        "coverage_by_team": coverage,
+        "coverage_source_url": archive_url,
+        "coverage_index": {
+            "complete": True,
+            "provider": "Cricsheet all_json.zip",
+            "scope": "all qualifying target-gender T20-family records present in the fully scanned Cricsheet archive",
+            "team_appearances_before_fixture": audited,
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+        },
+        "source": "Cricsheet exact-ground scorecards; complete within the scanned archive coverage.",
+    }
+
+
 def main():
     global TARGET_FORMAT, TARGET_GENDER
     data=json.loads(DATA.read_text(encoding="utf-8"))
@@ -118,6 +248,8 @@ def main():
         })
     with urllib.request.urlopen(req,timeout=90) as response: raw=response.read()
     collected={team:[] for team in targets}
+    # Accumulate exact-ground rows before writing the shared venue and form panels.
+    venue_records=[]
     if not raw.startswith(b"PK\x03\x04"):
         preview=raw[:160].decode("utf-8","replace").replace("\n"," ")
         raise SystemExit("Cricsheet archive response was not a ZIP (endpoint/proxy issue): "+preview)
@@ -130,6 +262,12 @@ def main():
             if (not parsed or parsed["date"]>=str(match.get("date") or "")
                     or not is_completed_result(payload.get("info") or {})):
                 continue
+            venue_record = build_venue_record(
+                payload, parsed, archive_url, filename,
+                str(match.get("venue") or ""), str(match.get("date") or ""),
+            )
+            if venue_record:
+                venue_records.append(venue_record)
             for team in targets:
                 actual=next((side for side in parsed["teams"] if team_norm(side)==team_norm(team)),None)
                 if not actual: continue
@@ -145,6 +283,11 @@ def main():
                     "result":result,"venue":parsed["venue"],"competition":parsed["competition"],
                     "source":archive_url,"match_id":Path(filename).stem
                 })
+    apply_cricsheet_venue_panels(
+        data, venue_records, targets, str(match.get("venue") or ""),
+        str(match.get("date") or ""), archive_url,
+    )
+    print(f"Cricsheet venue coverage: {len(venue_records)} qualifying {TARGET_GENDER} T20-family matches at {match.get('venue')}.")
     for team in targets:
         unique={}
         for record in sorted(collected[team],key=lambda x:x["date"],reverse=True):

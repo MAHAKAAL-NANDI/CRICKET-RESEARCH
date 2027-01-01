@@ -1,10 +1,15 @@
+import json
 import unittest
+from pathlib import Path
 
+from scripts import fetch_match_squads as squad_loader
 from scripts import fetch_team_last_5_cricsheet as team_form
 from scripts.fetch_team_last_5_cricsheet import team_norm
 from scripts import fetch_cricsheet_histories as histories
+from scripts import fetch_cricbuzz_player_histories as cricbuzz
 from scripts import fetch_fenstats_venue as fenstats
 from scripts import google_it_bridge as bridge
+from scripts import validate_research_ready as readiness
 from scripts.venue_names import canonical_ground, target_match_gender
 
 
@@ -38,6 +43,48 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         self.assertTrue(has_complete_h2h({"target_match": target, "h2h_last_5": rows}))
         self.assertFalse(has_complete_h2h({"target_match": target, "h2h_last_5": [dict(row, gender="male") for row in rows]}))
         self.assertFalse(has_complete_h2h({"target_match": target, "h2h_last_5": [dict(row, result="No result") for row in rows]}))
+
+    def test_h2h_merge_keeps_female_rows_when_franchise_names_omit_gender(self):
+        row = {
+            "date": "2026-01-09", "teams": "Otago Women vs Wellington Women",
+            "score": "143/7 (20.0) vs 147/4 (19.2)",
+            "result": "Wellington Women won by 6 wickets",
+            "source": "https://cricsheet.org/downloads/all_json.zip",
+            "match_id": "women-h2h-1", "gender": "female", "format": "T20",
+        }
+        merged = histories.merge_h2h_rows(
+            [row], [], ["Wellington Blaze", "Otago Sparks"], gender="female",
+        )
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["gender"], "female")
+
+    def test_cricsheet_register_aliases_match_scorecard_names(self):
+        player = {"name": "Published Name"}
+        wanted, player_by_key, resolved = histories.build_wanted_players(
+            [player],
+            [{"identifier": "person-1", "name": "Canonical Name", "unique_name": "Canonical Name"}],
+            [
+                {"identifier": "person-1", "name": "Published Name"},
+                {"identifier": "person-1", "name": "Scorecard Alias"},
+            ],
+        )
+        self.assertEqual(resolved, 1)
+        self.assertEqual(wanted, {histories.norm("Canonical Name"): "Published Name"})
+        self.assertIn(histories.norm("Scorecard Alias"), player_by_key)
+        self.assertIs(player_by_key[histories.norm("Scorecard Alias")], player)
+
+    def test_cricbuzz_verified_profiles_are_available_without_fixture_match_url(self):
+        profiles = cricbuzz.profile_map([])
+        expected = {
+            "meliekerr": ("11855", "melie-kerr"),
+            "jesskerr": ("16557", "jess-kerr"),
+            "rebeccaburns": ("35677", "rebecca-burns"),
+            "antoniahamilton": ("36851", "antonia-hamilton"),
+            "lauraharris": ("12047", "laura-harris"),
+            "bellajames": ("1449049", "bella-james"),
+        }
+        for name, profile in expected.items():
+            self.assertEqual(profiles[name], profile)
 
     def test_cricsheet_recent_result_filters_reject_dls_and_no_result(self):
         self.assertTrue(team_form.is_completed_result({"outcome": {"winner": "Wellington"}}))
@@ -78,6 +125,132 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         self.assertEqual(team_norm("Northern Brave Women"), team_norm("Northern Districts Women"))
         self.assertEqual(team_norm("Canterbury Magicians"), team_norm("Canterbury Women"))
         self.assertEqual(team_norm("Auckland Hearts"), team_norm("Auckland Women"))
+
+    def test_official_roster_bundle_verifies_all_37_players_from_official_pages(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        target = fixture["target_match"]
+        bundle = json.loads(json.dumps(target["official_roster_bundle"]))
+        # Disable the cached fallback for this test so the altered live page
+        # cannot be rescued by the previously verified excerpt.
+        bundle["sources"][0].pop("cached_evidence", None)
+        expected = [target["team_1"], target["team_2"]]
+
+        def fake_fetch(url):
+            source = next(item for item in bundle["sources"] if item["url"] == url)
+            text = " ".join(source["required_text"] + source["players"])
+            return text, url
+
+        rosters, evidence = squad_loader.verify_official_roster_bundle(
+            bundle, target, expected, fetch_page=fake_fetch
+        )
+        self.assertEqual(len(rosters["Wellington Blaze"]), 19)
+        self.assertEqual(len(rosters["Otago Sparks"]), 18)
+        self.assertTrue(evidence["bundle_verified"])
+        self.assertTrue(evidence["fixture_verified"])
+        self.assertEqual(len(evidence["source_urls"]), 5)
+        self.assertEqual(evidence["team_counts"], {"Wellington Blaze": 19, "Otago Sparks": 18})
+
+    def test_official_roster_bundle_rejects_missing_player_evidence(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        target = fixture["target_match"]
+        bundle = json.loads(json.dumps(target["official_roster_bundle"]))
+        missing_player = bundle["teams"]["Wellington Blaze"][0]
+        affected_sources = [
+            item for item in bundle["sources"] if missing_player in item["players"]
+        ]
+        for item in affected_sources:
+            item.pop("cached_evidence", None)
+        expected = [target["team_1"], target["team_2"]]
+
+        def fake_fetch(url):
+            source = next(item for item in bundle["sources"] if item["url"] == url)
+            names = [name for name in source["players"] if name != missing_player]
+            return " ".join(source["required_text"] + names), url
+
+        with self.assertRaises(SystemExit):
+            squad_loader.verify_official_roster_bundle(
+                bundle, target, expected, fetch_page=fake_fetch
+            )
+
+    def test_official_roster_bundle_rejects_another_fixture_key(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        target = fixture["target_match"]
+        bundle = dict(target["official_roster_bundle"])
+        bundle["fixture_key"] = "Another Team|Other Team|2027-01-02"
+        with self.assertRaises(SystemExit):
+            squad_loader.verify_official_roster_bundle(
+                bundle, target, [target["team_1"], target["team_2"]],
+                fetch_page=lambda url: ("irrelevant", url),
+            )
+
+    def test_cricsheet_venue_scorecard_builds_womens_ground_row(self):
+        team_form.TARGET_FORMAT = "T20"
+        team_form.TARGET_GENDER = "female"
+        payload = {
+            "info": {
+                "dates": ["2026-01-09"], "match_type": "T20", "gender": "female",
+                "teams": ["Otago Women", "Wellington Women"],
+                "venue": "Basin Reserve",
+                "event": {"name": "Women's Super Smash"},
+                "outcome": {"winner": "Wellington Women", "by": {"wickets": 6}},
+            },
+            "innings": [
+                {"team": "Otago Women", "overs": [{"over": 0, "deliveries": [
+                    {"batter": "A", "bowler": "B", "runs": {"batter": 1, "total": 1}, "wickets": []}
+                ]}]},
+                {"team": "Wellington Women", "overs": [{"over": 0, "deliveries": [
+                    {"batter": "B", "bowler": "A", "runs": {"batter": 2, "total": 2}, "wickets": []}
+                ]}]},
+            ],
+        }
+        parsed = team_form.parse_match(payload)
+        row = team_form.build_venue_record(
+            payload, parsed, team_form.ARCHIVE_URL, "match-123.json",
+            "Cello Basin Reserve, Wellington", "2027-01-02",
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["gender"], "female")
+        self.assertEqual(row["format"], "T20")
+        self.assertEqual(row["teams"], "Otago Women vs Wellington Women")
+        self.assertEqual(row["source_url"], team_form.ARCHIVE_URL)
+        self.assertEqual(row["validation_status"], "verified")
+
+    def test_cricsheet_venue_coverage_tracks_team_appearances_and_canonical_ground(self):
+        team_form.TARGET_GENDER = "female"
+        rows = []
+        for day in range(1, 7):
+            rows.append({
+                "date": f"2026-01-{day:02d}",
+                "teams": "Wellington Women vs Otago Women",
+                "score": "150/5 (20.0) vs 140/8 (20.0)",
+                "result": "Wellington Women won by 10 runs",
+                "venue": "Basin Reserve", "format": "T20", "gender": "female",
+                "source": team_form.ARCHIVE_URL, "source_url": team_form.ARCHIVE_URL,
+                "match_id": f"match-{day}", "validation_status": "verified",
+                "scorecard_verified": True,
+            })
+        data = {}
+        team_form.apply_cricsheet_venue_panels(
+            data, rows, ["Wellington Blaze", "Otago Sparks"],
+            "Cello Basin Reserve, Wellington", "2027-01-02", team_form.ARCHIVE_URL,
+        )
+        self.assertEqual(len(data["venue_last_10_matches"]), 6)
+        same = data["same_ground_last_5"]
+        self.assertTrue(same["coverage_complete"])
+        self.assertEqual(same["coverage_by_team"]["Wellington Blaze"], 5)
+        self.assertEqual(len(same["by_team"]["Wellington Blaze"]), 5)
+        self.assertEqual(len(same["by_team"]["Otago Sparks"]), 5)
+        self.assertTrue(readiness.same_ground_venue_matches(
+            "Basin Reserve", "Cello Basin Reserve, Wellington"
+        ))
+
+    def test_same_ground_validator_rejects_different_canonical_venue(self):
+        self.assertFalse(readiness.same_ground_venue_matches(
+            "Hagley Oval", "Cello Basin Reserve, Wellington"
+        ))
 
     def test_cello_sponsor_name_normalizes_to_basin_reserve(self):
         self.assertEqual(canonical_ground("Cello Basin Reserve, Wellington"), "basin reserve")

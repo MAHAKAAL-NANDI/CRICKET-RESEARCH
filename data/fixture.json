@@ -15,17 +15,246 @@
       "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
       "https://www.nzc.nz/chance-to-extend-the-lead/",
       "https://bdcrictime.com/team/15335/otago-sparks/fixture",
-      "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+      "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+      "https://www.cricketwellington.co.nz/newsarticle/169397",
+      "https://www.cricketwellington.co.nz/newsarticle/168616",
+      "https://www.cricketwellington.co.nz/newsarticle/173377",
+      "https://www.otagocricket.co.nz/newsarticle/169428",
+      "https://www.nzc.nz/sparks-name-overseas-recruits/"
     ],
     "nzc_match_id": "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
     "local_timezone": "Pacific/Auckland",
-    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+    "official_roster_bundle": {
+      "fixture_key": "Wellington Blaze|Otago Sparks|2027-01-02",
+      "fixture_source_url": "https://www.cricketwellington.co.nz/newsarticle/173377",
+      "expected_counts": {
+        "Wellington Blaze": 19,
+        "Otago Sparks": 18
+      },
+      "teams": {
+        "Wellington Blaze": [
+          "Hannah Francis",
+          "Isla McKenzie",
+          "Isy Parry",
+          "Jess McFadyen",
+          "Jess Simmons",
+          "Natasha Codyre",
+          "Neha Ramanathan",
+          "Nicole Baird",
+          "Rachel Bryant",
+          "Rebecca Burns",
+          "Sam Mackinder",
+          "Anvi Verma",
+          "Xara Jetly",
+          "Georgia Plimmer",
+          "Jess Kerr",
+          "Melie Kerr",
+          "Antonia Hamilton",
+          "Ellyse Perry",
+          "Tahlia Wilson"
+        ],
+        "Otago Sparks": [
+          "Suzie Bates",
+          "Emma Black",
+          "Anna Browning",
+          "Gemma Burleigh",
+          "Harriett Cuttance",
+          "Chloe Deerness",
+          "Abby Fookes",
+          "Louisa Kotkamp",
+          "Georgie McEwan",
+          "Hannah O'Connor",
+          "Anika Todd",
+          "PJ Watkins",
+          "Saffron Wilson",
+          "Eden Carson",
+          "Bella James",
+          "Polly Inglis",
+          "Laura Harris",
+          "Hannah Darlington"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.cricketwellington.co.nz/newsarticle/169397",
+          "team": "Wellington Blaze",
+          "players": [
+            "Hannah Francis",
+            "Isla McKenzie",
+            "Isy Parry",
+            "Jess McFadyen",
+            "Jess Simmons",
+            "Natasha Codyre",
+            "Neha Ramanathan",
+            "Nicole Baird",
+            "Rachel Bryant",
+            "Rebecca Burns",
+            "Sam Mackinder",
+            "Anvi Verma",
+            "Xara Jetly",
+            "Georgia Plimmer",
+            "Jess Kerr",
+            "Melie Kerr"
+          ],
+          "required_text": [
+            "2026/27 Blaze Squad",
+            "Georgia Plimmer",
+            "Jess Kerr",
+            "Melie Kerr"
+          ],
+          "cached_evidence": {
+            "page_text": "Anvi Verma Awarded 13th Wellington Blaze Contract for 2026/27\nThe Wellington Blaze have completed their contracted squad for the 2026/27 domestic season, with young all-rounder Anvi Verma awarded the side's 13th and final contract.\nThe 2026/27 Blaze Squad:\nHannah Francis\nIsla McKenzie\nIsy Parry\nJess McFadyen\nJess Simmons\nNatasha Codyre\nNeha Ramanathan\nNicole Baird\nRachel Bryant\nRebecca Burns\nSam Mackinder\nAnvi Verma\nXara Jetly\nThe Blaze will benefit from the availability of centrally contracted WHITE FERNS Georgia Plimmer, Jess Kerr and Melie Kerr throughout the domestic season when not on international duty.\nArticle added: Tuesday 25 August 2026",
+            "source_sha256": "94658a9189c72aa877f886c21991dedc80ea51498b05c44fb54311a2a891a940",
+            "retrieved_at": "2027-01-01T16:52:44.152818+00:00",
+            "final_url": "https://www.cricketwellington.co.nz/newsarticle/169397",
+            "provider": "web",
+            "content_scope": "verified_text_excerpt",
+            "citation_ref": "turn851361view0"
+          }
+        },
+        {
+          "url": "https://www.cricketwellington.co.nz/newsarticle/168616",
+          "team": "Wellington Blaze",
+          "players": [
+            "Antonia Hamilton"
+          ],
+          "required_text": [
+            "2026/27",
+            "Antonia Hamilton",
+            "wider Blaze squad"
+          ],
+          "cached_evidence": {
+            "page_text": "Wellington Blaze confirm first round of contracts for 2026/27 season\nThe Wellington Blaze have confirmed their first round of women's domestic contracts for the 2026/27 season, retaining the core of last season's successful squad.\nThe first 12 contracted Wellington Blaze players for the 2026/27 season are:\nHannah Francis\nIsla McKenzie\nIsy Parry\nJess McFadyen\nJess Simmons\nNatasha Codyre\nNeha Ramanathan\nNicole Baird\nRachel Bryant\nRebecca Burns\nSam Mackinder\nXara Jetly\nAntonia Hamilton comes off contract but will remain part of the wider Blaze squad.\nArticle added: Wednesday 05 August 2026",
+            "source_sha256": "3709f93d89a30d72d59f66bc08996a6716c1ed71785eb0fb7fad9c1235e84354",
+            "retrieved_at": "2027-01-01T16:52:44.152818+00:00",
+            "final_url": "https://www.cricketwellington.co.nz/newsarticle/168616",
+            "provider": "web",
+            "content_scope": "verified_text_excerpt",
+            "citation_ref": "turn104671view1"
+          }
+        },
+        {
+          "url": "https://www.cricketwellington.co.nz/newsarticle/173377",
+          "team": "Wellington Blaze",
+          "players": [
+            "Ellyse Perry",
+            "Tahlia Wilson"
+          ],
+          "required_text": [
+            "Super Smash 2026/27",
+            "Saturday 2 January",
+            "Cello Basin Reserve",
+            "Otago Sparks",
+            "Article added: Thursday 24 December 2026",
+            "Wellington Blaze",
+            "12.30pm"
+          ],
+          "cached_evidence": {
+            "page_text": "Aussie Stars Boost Blaze as Firebirds and Blaze Gear Up for Super Smash\nThe Wellington Blaze and Wellington Firebirds are set to launch their Super Smash 2026/27 campaigns, with another summer of action-packed T20 cricket returning to Wellington and the Cello Basin Reserve.\nThe Blaze will welcome back Australian superstar Ellyse Perry for the opening two matches of the campaign, with fellow Australian Tahlia Wilson also joining the side for the majority of the season.\nThe first of five home double-headers is on Saturday 2 January, with the Blaze hosting the Otago Sparks from 12.30pm.\nHome Fixtures – Cello Basin Reserve, Wellington\nSaturday 2 January – Blaze vs Otago Sparks – 12.30pm / Firebirds vs Otago Volts – 4.15pm\nArticle added: Thursday 24 December 2026\nWellington Blaze\nOtago Sparks\nEllyse Perry\nTahlia Wilson\n12.30pm",
+            "source_sha256": "851824bac5ff10c802b193cf8aee1822343b08eb26a89ab5054bca5ffcace804",
+            "retrieved_at": "2027-01-01T16:52:44.152818+00:00",
+            "final_url": "https://www.cricketwellington.co.nz/newsarticle/173377",
+            "provider": "web",
+            "content_scope": "verified_text_excerpt",
+            "citation_ref": "turn104671view2"
+          }
+        },
+        {
+          "url": "https://www.otagocricket.co.nz/newsarticle/169428",
+          "team": "Otago Sparks",
+          "players": [
+            "Suzie Bates",
+            "Emma Black",
+            "Anna Browning",
+            "Gemma Burleigh",
+            "Harriett Cuttance",
+            "Chloe Deerness",
+            "Abby Fookes",
+            "Louisa Kotkamp",
+            "Georgie McEwan",
+            "Hannah O'Connor",
+            "Anika Todd",
+            "PJ Watkins",
+            "Saffron Wilson",
+            "Eden Carson",
+            "Bella James",
+            "Polly Inglis"
+          ],
+          "required_text": [
+            "Sparks Complete 2026/27 Squad",
+            "Otago Sparks Contracted Players",
+            "Eden Carson",
+            "Bella James",
+            "Polly Inglis"
+          ],
+          "cached_evidence": {
+            "page_text": "Sparks Complete 2026/27 Squad with Maiden Contracts for Burleigh and McEwan\nOtago Cricket Association has completed its Sparks squad for the 2026/27 domestic season, with emerging all-round talent Gemma Burleigh and batter Georgie McEwan earning their maiden domestic contracts.\nOtago Sparks Contracted Players – 2026/27\nSuzie Bates\nEmma Black\nAnna Browning\nGemma Burleigh\nHarriett Cuttance\nChloe Deerness\nAbby Fookes\nLouisa Kotkamp\nGeorgie McEwan\nHannah O'Connor\nAnika Todd\nPJ Watkins\nSaffron Wilson\nEden Carson\nBella James\nPolly Inglis\nArticle added: Tuesday 25 August 2026",
+            "source_sha256": "a3d8b1c1cf46fdd68ff87f2cb068b59d66ce3025a0bcb506339ead1bac16701d",
+            "retrieved_at": "2027-01-01T16:52:44.152818+00:00",
+            "final_url": "https://www.otagocricket.co.nz/newsarticle/169428",
+            "provider": "web",
+            "content_scope": "verified_text_excerpt",
+            "citation_ref": "turn851361view1"
+          }
+        },
+        {
+          "url": "https://www.nzc.nz/sparks-name-overseas-recruits/",
+          "team": "Otago Sparks",
+          "players": [
+            "Laura Harris",
+            "Hannah Darlington"
+          ],
+          "required_text": [
+            "Sparks name overseas recruits",
+            "Laura Harris",
+            "Hannah Darlington",
+            "upcoming Super Smash",
+            "December 23, 2026"
+          ],
+          "cached_evidence": {
+            "page_text": "Sparks name overseas recruits\nPosted Wednesday, December 23, 2026 in Domestic News\nThe overseas player signings continue to roll in. Power hitter Laura Harris is returning to the Sparks for the upcoming Super Smash, alongside fellow Australian international Hannah Darlington.\nHarris returns to the southerners after an impressive first campaign with the team last summer.\nHannah Darlington represented the Sparks in their 2019/20 Super Smash campaign.\nLaura Harris\nHannah Darlington\nupcoming Super Smash\nDecember 23, 2026",
+            "source_sha256": "389362ec3633edb5f0bb1078277f3333ea372bf225747a7ad1fe4063a5d13321",
+            "retrieved_at": "2027-01-01T16:52:44.152818+00:00",
+            "final_url": "https://www.nzc.nz/sparks-name-overseas-recruits/",
+            "provider": "web",
+            "content_scope": "verified_text_excerpt",
+            "citation_ref": "turn104671view4"
+          }
+        }
+      ]
+    },
+    "venue_id": "58895",
+    "venue_slug": "basin-reserve-wellington",
+    "nzc_archive_player_profiles": {
+      "Rebecca Burns": "https://archive.nzc.nz/Players/1198/1198977/1198977.html",
+      "Rachel Bryant": "https://archive.nzc.nz/Players/2332/2332874/2332874.html",
+      "Hannah Francis": "https://archive.nzc.nz/Players/2437/2437479/2437479.html",
+      "Isy Parry": "https://archive.nzc.nz/Players/2194/2194647/2194647.html",
+      "Neha Ramanathan": "https://archive.nzc.nz/Players/2612/2612894/2612894.html",
+      "Anvi Verma": "https://archive.nzc.nz/Players/2849/2849935/2849935.html",
+      "Laura Harris": "https://archive.nzc.nz/Players/1951/1951821/1951821.html",
+      "Bella James": "https://archive.nzc.nz/Players/1760/1760421/1760421.html",
+      "Saffron Wilson": "https://archive.nzc.nz/Players/2209/2209793/2209793.html",
+      "Anika Todd": "https://archive.nzc.nz/Players/2328/2328883/2328883.html",
+      "Harriett Cuttance": "https://archive.nzc.nz/Players/2194/2194769/2194769.html",
+      "Hannah O'Connor": "https://archive.nzc.nz/Players/2421/2421925/2421925.html",
+      "Abby Fookes": "https://archive.nzc.nz/Players/2613/2613112/2613112.html",
+      "Georgie McEwan": "https://archive.nzc.nz/Players/2613/2613113/2613113.html",
+      "Gemma Burleigh": "https://archive.nzc.nz/Players/2416/2416144/2416144.html",
+      "Jess Kerr": "https://archive.nzc.nz/Players/1759/1759688/1759688.html"
+    }
   },
   "sources": [
     "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
     "https://www.nzc.nz/chance-to-extend-the-lead/",
     "https://bdcrictime.com/team/15335/otago-sparks/fixture",
-    "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+    "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+    "https://www.cricketwellington.co.nz/newsarticle/169397",
+    "https://www.cricketwellington.co.nz/newsarticle/168616",
+    "https://www.cricketwellington.co.nz/newsarticle/173377",
+    "https://www.otagocricket.co.nz/newsarticle/169428",
+    "https://www.nzc.nz/sparks-name-overseas-recruits/"
   ],
   "squad_source_status": "pending_exact_fixture_published_squad",
   "squad_source": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",

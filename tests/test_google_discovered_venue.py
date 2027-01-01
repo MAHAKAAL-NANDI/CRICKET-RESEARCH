@@ -120,6 +120,63 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         row.pop("gender")
         self.assertFalse(google_venue.is_eligible_mens_t20_venue_row(row, "Sydney Cricket Ground", "2025-12-31"))
 
+    def test_venue_filter_accepts_only_target_gender_for_t20_family(self):
+        female = {
+            "date": "2025-01-01", "teams": "Wellington Women vs Otago Women",
+            "score": "150/5 vs 140/8", "result": "Wellington Women won by 10 runs",
+            "venue": "Cello Basin Reserve, Wellington", "format": "T20",
+            "gender": "female", "source": "https://scores.example/match",
+            "source_url": "https://scores.example/scorecard",
+        }
+        self.assertTrue(google_venue.is_eligible_t20_venue_row(
+            female, "Basin Reserve, Wellington", "2025-12-31", "female"
+        ))
+        self.assertFalse(google_venue.is_eligible_t20_venue_row(
+            female, "Basin Reserve, Wellington", "2025-12-31", "male"
+        ))
+        missing_gender = dict(female)
+        missing_gender.pop("gender")
+        self.assertFalse(google_venue.is_eligible_t20_venue_row(
+            missing_gender, "Basin Reserve, Wellington", "2025-12-31", "female"
+        ))
+
+    def test_womens_team_aliases_match_same_ground_appearances(self):
+        rows = [
+            {"date": f"2025-01-{i:02d}", "teams": teams, "score": "150/5 vs 140/8"}
+            for i, teams in enumerate(
+                ["Wellington Women vs Otago Women", "Wellington Blaze Women vs Auckland Women",
+                 "Wellington Women vs Canterbury Women", "Wellington Blaze Women vs Central Districts Women",
+                 "Wellington Women vs Northern Districts Women"],
+                1,
+            )
+        ]
+        by_team = google_venue.build_same_ground_by_team(
+            rows, ["Wellington Blaze", "Otago Sparks"]
+        )
+        self.assertEqual(len(by_team["Wellington Blaze"]), 5)
+        self.assertEqual(len(by_team["Otago Sparks"]), 1)
+        self.assertEqual(by_team["Wellington Blaze"][0]["opponent"], "Northern Districts Women")
+
+    def test_venue_filter_excludes_duckworth_lewis_and_dls_results(self):
+        for result in ("Team A won by D/L method", "Team A won by Duckworth-Lewis-Stern",
+                       "Team A won by DLS revised target"):
+            row = {
+                "date": "2025-01-01", "teams": "Team A vs Team B",
+                "score": "150/5 vs 140/8", "result": result,
+                "venue": "Basin Reserve", "format": "T20", "gender": "female",
+                "source": "https://scores.example/results",
+                "source_url": "https://scores.example/scorecard",
+            }
+            self.assertFalse(google_venue.is_eligible_t20_venue_row(
+                row, "Basin Reserve", "2025-12-31", "female"
+            ))
+
+    def test_basin_sponsor_alias_resolves_to_primecaptain_ground_slug(self):
+        self.assertEqual(
+            google_venue.venue_slug("Cello Basin Reserve, Wellington"),
+            "nz-basin-reserve-wellington",
+        )
+
     def test_barabati_stadium_resolves_to_known_exact_ground_records(self):
         self.assertEqual(
             google_venue.venue_slug("Barabati Stadium, Cuttack, India"),
@@ -167,6 +224,31 @@ class GoogleDiscoveredVenueTests(unittest.TestCase):
         self.assertEqual(len(rows_before_2024), 1)
         self.assertEqual(rows_before_2024[0]["date"], "2023-01-07")
 
+
+    def test_collect_rows_preserves_womens_t20i_provenance(self):
+        results = """
+        <table><tr><th>Team 1</th><th>Team 2</th><th>Winner</th><th>Margin</th><th>Ground</th><th>Match Date</th></tr>
+        <tr><td>New Zealand Women</td><td>England Women</td><td>New Zealand Women</td><td>5 wickets</td><td>Wellington</td><td>Jan 7, 2024</td></tr>
+        </table>
+        """
+        totals = """
+        <table><tr><th>Team</th><th>Score</th><th>Overs</th><th>Inns</th><th>Opposition</th><th>Match Date</th></tr>
+        <tr><td>New Zealand Women</td><td>130/5</td><td>20.0</td><td>1</td><td>v England Women</td><td>Jan 7, 2024</td></tr>
+        <tr><td>England Women</td><td>125/8</td><td>20.0</td><td>2</td><td>v New Zealand Women</td><td>Jan 7, 2024</td></tr>
+        </table>
+        """
+        with patch.object(google_venue, "fetch", side_effect=[results, totals]):
+            rows = google_venue.collect_rows(
+                "https://primecaptain.com/results", "https://primecaptain.com/totals",
+                "Cello Basin Reserve, Wellington", "2026-12-31",
+                "T20I", "female", "Women's Twenty20 Internationals",
+            )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["gender"], "female")
+        self.assertEqual(rows[0]["competition"], "Women's Twenty20 Internationals")
+        self.assertTrue(google_venue.is_eligible_t20_venue_row(
+            rows[0], "Basin Reserve, Wellington", "2026-12-31", "female"
+        ))
 
     def test_google_is_skipped_only_for_ten_verified_primary_scorecards(self):
         rows = []

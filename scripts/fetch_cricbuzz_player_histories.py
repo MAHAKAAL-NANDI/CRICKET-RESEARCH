@@ -86,6 +86,14 @@ KNOWN_EYESCORES_T20_RECORDS = {
 }
 
 KNOWN_PROFILE_LINKS = {
+    # Exact profile IDs independently verified against Cricbuzz profile pages for the Wellington/Otago fixture.
+    "meliekerr": ("11855", "melie-kerr"),
+    "jesskerr": ("16557", "jess-kerr"),
+    "rebeccaburns": ("35677", "rebecca-burns"),
+    "antoniahamilton": ("36851", "antonia-hamilton"),
+    "lauraharris": ("12047", "laura-harris"),
+    "bellajames": ("1449049", "bella-james"),
+    "hannahfrancis": ("1450170", "hannah-francis"),
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
     # Exact Cricbuzz profile identities independently matched to the current
@@ -522,10 +530,12 @@ def main():
         if url.startswith("https://www.cricbuzz.com/")
     ]
     if not profile_sources:
-        print("Cricbuzz player-history supplement skipped: fixture-bound squad/scorecard URLs are unavailable.")
-        return 0
+        print("Cricbuzz has no fixture-bound squad/scorecard URL; using the independently verified player-profile registry.")
     try:
         profiles = profile_map(profile_sources)
+        if not profiles:
+            print("Cricbuzz player-history supplement skipped: no verified profile identities are available.")
+            return 0
     except Exception as exc:
         print("Cricbuzz profile-link discovery unavailable: " + str(exc))
         return 0
@@ -535,6 +545,7 @@ def main():
     changed = 0
     failures = 0
     missing_profiles = []
+    data_changed = False
     for team in data.get("teams") or []:
         team_name = str(team.get("name") or "")
         canonical_xi = collection_player_names(
@@ -560,16 +571,35 @@ def main():
             profile = profiles.get(profile_norm(name))
             fresh = []
             if profile:
+                player["cricbuzz_profile_verified"] = True
+                data_changed = True
+            if profile:
+                # The exact Cricbuzz profile ID verifies identity even when
+                # Google/ESPN profile discovery failed or was challenged.
+                for field in ("google_player_history_failures", "espncricinfo_direct_failures"):
+                    failure_map = data.get(field) or {}
+                    if isinstance(failure_map, dict) and failure_map.pop(name, None) is not None:
+                        data_changed = True
                 player_id, slug = profile
                 try:
                     fresh = make_profile_records(player_id, slug, name, before_date, [], target_gender)
+                    failure_map = data.setdefault("cricbuzz_player_history_failures", {})
+                    if failure_map.pop(name, None) is not None:
+                        data_changed = True
                 except Exception as exc:
-                    print("Cricbuzz profile history unavailable for " + name + ": " + str(exc))
+                    error = str(exc)[:300]
+                    data.setdefault("cricbuzz_player_history_failures", {})[name] = error
+                    data_changed = True
+                    print("Cricbuzz profile history unavailable for " + name + ": " + error)
                     if not extra_records:
                         failures += 1
                         continue
             elif not extra_records:
                 missing_profiles.append(name)
+                data.setdefault("cricbuzz_player_history_failures", {})[name] = (
+                    "Cricbuzz profile link not found; no verified profile identity."
+                )
+                data_changed = True
                 continue
             fresh.extend(extra_records)
             ordered = merge_t20_records(fresh, existing, target_gender, before_date)
@@ -597,7 +627,7 @@ def main():
     if missing_profiles:
         failures += len(set(missing_profiles))
         print("Cricbuzz profile link not found for: " + ", ".join(sorted(set(missing_profiles))))
-    if changed:
+    if changed or data_changed:
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Cricbuzz player-history supplement updated {changed} player records; unresolved players: {failures}.")
     return 1 if failures else 0
