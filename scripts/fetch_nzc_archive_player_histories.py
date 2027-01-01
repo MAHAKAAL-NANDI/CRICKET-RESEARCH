@@ -61,6 +61,23 @@ def fetch(url):
         return response.read().decode("utf-8", "replace")
 
 
+def archive_mirror_url(url):
+    """Return the equivalent NZC-hosted archive URL for blocked legacy hosts."""
+    parts = urllib.parse.urlsplit(str(url or ""))
+    host = (parts.hostname or "").casefold()
+    path = parts.path
+    if host == "archive.nzc.nz":
+        host = "archive.blackcaps.co.nz"
+    elif host == "archive.blackcaps.co.nz":
+        host = "archive.nzc.nz"
+    elif host == "cricketarchive.com" and path.startswith("/Archive/Scorecards/"):
+        host = "archive.blackcaps.co.nz"
+        path = path.removeprefix("/Archive")
+    else:
+        return ""
+    return urllib.parse.urlunsplit((parts.scheme or "https", host, path, parts.query, parts.fragment))
+
+
 def fetch_many(urls, fetcher):
     unique = list(dict.fromkeys(str(url) for url in urls if str(url).startswith("https://")))
     results, failures = {}, {}
@@ -72,8 +89,20 @@ def fetch_many(urls, fetcher):
             url = futures[future]
             try:
                 results[url] = future.result()
+                continue
             except Exception as exc:
-                failures[url] = str(exc)[:300]
+                primary_error = exc
+            mirror_url = archive_mirror_url(url)
+            if mirror_url and mirror_url != url:
+                try:
+                    results[url] = fetcher(mirror_url)
+                    continue
+                except Exception as mirror_exc:
+                    failures[url] = (
+                        f"{primary_error}; archive mirror {mirror_url}: {mirror_exc}"
+                    )[:500]
+            else:
+                failures[url] = str(primary_error)[:300]
     return results, failures
 
 
