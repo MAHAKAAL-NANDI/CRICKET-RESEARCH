@@ -139,5 +139,18 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["source_name"], "New Zealand Cricket official archive scorecard")
 
 
+    def test_fixture_registers_verified_jess_kerr_archive_profile(self):
+        import json
+        from pathlib import Path
+
+        fixture = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            fixture["target_match"]["nzc_archive_player_profiles"]["Jess Kerr"],
+            "https://archive.nzc.nz/Players/1759/1759688/1759688.html",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
