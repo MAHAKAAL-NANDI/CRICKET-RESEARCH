@@ -33,6 +33,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         ]
         player_sources = [
             "fetch_cricsheet_histories.py",
+            "fetch_nzc_archive_player_histories.py",
             "fetch_northern_territory_top_end_histories.py",
             "fetch_cricbuzz_player_histories.py",
             "fetch_espn_player_histories.py",
@@ -88,6 +89,7 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertIn("fetch_team_last_5_cricsheet.py", scripts)
         self.assertIn("fetch_fenstats_venue.py", scripts)
         self.assertIn("fetch_cricsheet_histories.py", scripts)
+        self.assertIn("fetch_nzc_archive_player_histories.py", scripts)
         self.assertIn("fetch_cricbuzz_player_histories.py", scripts)
         self.assertNotIn("fetch_espncricinfo_statsguru_direct.py", scripts)
 
