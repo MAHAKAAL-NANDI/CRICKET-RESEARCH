@@ -220,7 +220,7 @@ def validate_player_history_coverage(player):
         evidence=player.get("history_no_appearances_evidence")
         if not isinstance(evidence,list) or len(evidence)!=2:
             return False, f"{name} zero-appearance status requires exactly two independent source audits."
-        official_hosts={"cricket.com.au","icc-cricket.com"}
+        official_hosts={"cricket.com.au","icc-cricket.com","archive.nzc.nz","archive.blackcaps.co.nz"}
         independent_hosts={"espncricinfo.com","cricbuzz.com","cricsheet.org","cricketarchive.com"}
         seen_hosts=set()
         for item in evidence:
@@ -270,7 +270,7 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com","archive.nzc.nz","archive.blackcaps.co.nz"}
         # Cricinfo canonical host is distinct from espncricinfo.com.
         independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","advancecricket.com"}
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
