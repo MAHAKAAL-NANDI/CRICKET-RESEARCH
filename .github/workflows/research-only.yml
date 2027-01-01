@@ -158,9 +158,13 @@ jobs:
         run: python scripts/match_slot.py stage
       - name: Load exact active fixture and published squads
         run: |
+          # Fixture staging remains fail-closed: never collect against a stale or
+          # mismatched target. A squad-source outage must not block independent
+          # team-form, H2H and venue collectors for this exact fixture.
           python scripts/load_fixture_json.py
-          # Never continue with stale fixture squads after a failed refresh.
-          python scripts/fetch_match_squads.py --preserve-published-squads
+          if ! python scripts/fetch_match_squads.py --preserve-published-squads; then
+            echo "::warning::Exact-fixture published-squad refresh failed. Continue independent shared-panel research only; player-history and report readiness gates remain blocked until the squad is recovered."
+          fi
       - name: Attempt official-XI discovery (step success does not mean XI verified)
         # The dedicated scheduled watcher owns the five-minute cadence. This
         # research workflow may make one exact-fixture check, never a retry loop.
@@ -185,6 +189,9 @@ jobs:
         continue-on-error: true
         run: python scripts/enforce_t20_histories.py --mark --full-published-squads
       - name: Persist full published-squad player-history recovery ledger
+        # A missing roster may prevent ledger construction, but must not stop
+        # the remaining independent validation gates from recording blockers.
+        continue-on-error: true
         run: python scripts/update_player_history_ledger.py
       - name: Recheck official XI from Cricket Australia scorecard before final validation
         id: xi_finalize
