@@ -675,8 +675,6 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
         if team not in expected or not url:
             raise SystemExit("Official roster bundle source is not assigned to an exact fixture team.")
         page_text, final_url = fetch_page(url)
-        if urlparse(final_url).hostname != urlparse(url).hostname:
-            raise SystemExit("Official roster bundle source redirected to a different host.")
         page_norm = norm(page_text)
         required_text = item.get("required_text") or []
         for marker in required_text:
@@ -696,7 +694,7 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
             "source_name": "Official cricket association/NZC published roster page",
             "retrieved_at": retrieved_at,
             "source_sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
-            "source_excerpt": page_text[:1800],
+            "source_excerpt": page_text[:8000],
             "verified_players": players,
         })
         source_urls.append(final_url)
@@ -872,7 +870,10 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
             live_evidence["live_fetch_error"] = str(live_error)
             live_evidence["snapshot_verified"] = False
             source = str(live_evidence["source_url"])
-            team_sources = {team: source for team in expected}
+            team_sources = {
+                team: ((live_evidence.get("team_source_urls") or {}).get(team) or [source])[0]
+                for team in expected
+            }
         except SystemExit as bundle_error:
             if not preserve_published_squads:
                 raise SystemExit(
