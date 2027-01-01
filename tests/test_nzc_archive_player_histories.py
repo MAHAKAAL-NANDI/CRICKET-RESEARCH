@@ -46,6 +46,20 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
             )
             self.assertTrue(profile_id_from_href(url), name)
 
+    def test_profile_identity_requires_exact_heading_not_related_player_body_text(self):
+        self.assertTrue(profile_heading_matches(
+            "<html><h1>Rebecca Burns</h1><p>Related players: Rachel Bryant</p></html>",
+            "Rebecca Burns",
+        ))
+        self.assertFalse(profile_heading_matches(
+            "<html><h1>Rachel Bryant</h1><p>Related players: Rebecca Burns</p></html>",
+            "Rebecca Burns",
+        ))
+        self.assertFalse(profile_heading_matches(
+            "<html><p>Rebecca Burns appears in the page body only</p></html>",
+            "Rebecca Burns",
+        ))
+
     def test_official_archive_host_has_canonical_provenance(self):
         self.assertEqual(
             source_name_for_url("https://archive.nzc.nz/Scorecards/1415/1415471.html"),
