@@ -54,6 +54,47 @@ class FenStatsVenueTests(unittest.TestCase):
             "https://fenstats.in/venue/bellerive-oval-hobart",
         )
 
+
+    def test_selects_mens_t20_family_panes_not_larger_odi_or_womens_tables(self):
+        def pane(gender, fmt, count=1):
+            rows = "".join(
+                f'<tr><td data-l="Date">{day} Jan 2026</td></tr>'
+                for day in range(1, count + 1)
+            )
+            panel = (
+                f'<section data-sec="matches"><h2>Recent Matches All {count} · {fmt}</h2>'
+                f'<button>Show all {count} matches</button><table><tr><th>Date</th></tr>'
+                f'{rows}</table></section>'
+            )
+            return f'<div class="vpane" data-g="{gender}" data-f="{fmt}">{panel}</div>'
+
+        html = (
+            pane("mens", "T20s", 2)
+            + pane("mens", "T20I", 1)
+            + pane("mens", "ODI", 8)
+            + pane("womens", "T20s", 7)
+        )
+        selected = MODULE.select_t20_family_match_panels(html, "male")
+        self.assertEqual({fmt for fmt, _ in selected}, {"T20s", "T20I"})
+        self.assertEqual(
+            {fmt: MODULE.exhaustive_match_index(panel)["observed_total"] for fmt, panel in selected},
+            {"T20s": 2, "T20I": 1},
+        )
+
+    def test_exhaustive_index_accepts_current_all_t20i_label(self):
+        panel = """
+        <section data-sec="matches">
+          <h2>Recent Matches at Melbourne Cricket Ground All 1 · T20I</h2>
+          <table><tr><th>Date</th></tr>
+            <tr><td data-l="Date">31 Oct 2025</td></tr>
+          </table>
+          <p>Every T20I match at Melbourne Cricket Ground since 2008 (1 matches).</p>
+        </section>
+        """
+        self.assertEqual(MODULE.exhaustive_match_index(panel), {
+            "declared_total": 1, "observed_total": 1,
+        })
+
     def test_expanded_all_matches_panel_wins_over_last20_preview(self):
         preview = """
         <section data-sec="matches">

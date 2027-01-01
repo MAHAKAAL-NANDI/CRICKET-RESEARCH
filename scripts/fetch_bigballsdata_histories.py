@@ -28,6 +28,18 @@ class ProviderError(RuntimeError):
     pass
 
 
+class ProviderRateLimitError(ProviderError):
+    def __init__(self, retry_after=None):
+        self.retry_after = str(retry_after or "").strip()
+        message = "BigBallsData rate limit reached (429); provider requests stopped for this run."
+        if self.retry_after:
+            message += " Retry-After=" + self.retry_after
+        super().__init__(message)
+
+
+RATE_LIMIT_STATE = {"active": False, "retry_after": ""}
+
+
 def norm(value):
     value = re.sub(r"\s+(men|women|mens|womens|male|female)$", "", str(value or "").casefold().strip())
     return " ".join(re.sub(r"[^a-z0-9]+", " ", value).split())
@@ -45,6 +57,10 @@ def response_data(payload):
 
 
 def request_json(path, api_key):
+    # A 429 is a run-wide circuit breaker: do not spend more requests against
+    # the same exhausted provider during this workflow execution.
+    if RATE_LIMIT_STATE["active"]:
+        raise ProviderRateLimitError(RATE_LIMIT_STATE.get("retry_after"))
     request = urllib.request.Request(
         BASE + path,
         headers={
@@ -63,7 +79,10 @@ def request_json(path, api_key):
         if exc.code == 403:
             raise ProviderError("BigBallsData denied a scorecard endpoint for this plan (403).") from None
         if exc.code == 429:
-            raise ProviderError("BigBallsData rate limit reached (429); retry on the next scheduled run.") from None
+            retry_after = exc.headers.get("Retry-After") if exc.headers else ""
+            RATE_LIMIT_STATE["active"] = True
+            RATE_LIMIT_STATE["retry_after"] = str(retry_after or "").strip()
+            raise ProviderRateLimitError(retry_after) from None
         raise ProviderError("BigBallsData request failed with HTTP " + str(exc.code) + ".") from None
     except (urllib.error.URLError, TimeoutError):
         raise ProviderError("BigBallsData API could not be reached.") from None
@@ -109,6 +128,30 @@ def competition_series(competition):
     # Unknown labels must not be treated as a verified T20 league.
     return ""
 
+
+
+def fetch_series_matches(api_key, series_name, max_rows=120, page_size=200):
+    """Fetch a bounded series index using the provider's documented offset pagination."""
+    collected = []
+    offset = 0
+    max_rows = max(1, int(max_rows))
+    page_size = min(200, max(1, int(page_size)))
+    while offset < max_rows:
+        limit = min(page_size, max_rows - offset)
+        query = urllib.parse.urlencode({
+            "series": series_name,
+            "limit": limit,
+            "offset": offset,
+        })
+        payload = request_json("/v1/cricket/matches?" + query, api_key)
+        page = extract_rows(payload, "matches", "items")
+        if not page:
+            break
+        collected.extend(row for row in page if isinstance(row, dict))
+        offset += len(page)
+        if len(page) < limit:
+            break
+    return collected
 
 
 def build_players_by_name(players):
@@ -212,6 +255,14 @@ def belongs_to_series(match, series_name):
         "vitality blast": ("vitality blast", "t20 blast"),
         "t20 max": ("t20 max",),
         "top end t20": ("top end t20",),
+        "top end t20 series": ("top end t20 series", "top end t20"),
+        "top end t20 series 2024": ("top end t20 series 2024", "top end t20 2024"),
+        "top end t20 series 2025": ("top end t20 series 2025", "top end t20 2025"),
+        "top end t20 series 2026": ("top end t20 series 2026", "top end t20 2026"),
+        "global super league": ("global super league",),
+        "global super league 2026": ("global super league 2026", "global super league"),
+        "mackay t20 championship": ("mackay t20 championship",),
+        "mackay t20 championship 2025": ("mackay t20 championship 2025", "mackay t20 championship"),
         "ipl": ("ipl", "indian premier league"),
         "pakistan super league": ("pakistan super league", "psl"),
         "sa20": ("sa20",),
@@ -362,6 +413,7 @@ def build_match_records(match, scorecard, players_by_name, target_date, series_n
             "competition": item["competition"], "venue": item["venue"],
             "format": item["format"], "gender": gender,
             "source": item["source"], "source_name": SOURCE_NAME,
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
             "match_id": item["match_id"],
             "batting": item["batting"] or {"status": "did_not_bat"},
             "bowling": item["bowling"] or {"status": "did_not_bowl"},
@@ -430,6 +482,7 @@ def merge_history(existing, incoming, required):
 
 
 def main():
+    RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
     api_key = os.environ.get("BIGBALLSDATA_API_KEY", "").strip()
     if not api_key:
         print("BIGBALLSDATA_API_KEY is not configured; scorecard collector skipped.")
@@ -447,15 +500,23 @@ def main():
         return 0
     target_key = "|".join(str(target.get(key) or "") for key in ("team_1", "team_2", "date"))
     force = os.environ.get("FORCE_HISTORY_REFRESH", "").casefold() == "true"
-    history_gaps=any(
-        sum(1 for row in (p.get("recent_matches") or [])[:10]
+    complete_history_statuses = {
+        "complete_last_10", "complete_career_under_10", "no_prior_appearances_confirmed",
+    }
+    history_gaps = any(
+        str(player.get("history_status") or "") not in complete_history_statuses
+        and sum(
+            1 for row in (player.get("recent_matches") or [])[:10]
             if row.get("match_id")
-            and any(str(src).startswith("https://") for src in (list(row.get("sources") or [])+[row.get("source")]))
-            and isinstance(row.get("batting"),dict) and row.get("batting")
-            and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
-        for team in data.get("teams",[])[:2] for p in team.get("players",[]) if p.get("name")
+            and any(str(src).startswith("https://") for src in (list(row.get("sources") or []) + [row.get("source")]))
+            and isinstance(row.get("batting"), dict) and row.get("batting")
+            and isinstance(row.get("bowling"), dict) and row.get("bowling")
+        ) < int(player.get("history_required_records", 10) or 10)
+        for team in data.get("teams", [])[:2]
+        for player in team.get("players", [])
+        if player.get("name")
     )
-    if data.get("bigballsdata_player_history_version") == 3 and cooldown_active(data, target_key, force=force) and not history_gaps:
+    if data.get("bigballsdata_player_history_version") == 4 and cooldown_active(data, target_key, force=force) and not history_gaps:
         print("BigBallsData scorecard histories are complete; six-hour cooldown applies.")
         return 0
     if history_gaps and cooldown_active(data, target_key, force=force):
@@ -474,23 +535,34 @@ def main():
         print("No unambiguous squad names are available for BigBallsData matching.")
         return 0
 
-    max_matches = min(max(int(os.environ.get("BIGBALLSDATA_MAX_MATCHES", DEFAULT_MAX_MATCHES)), 1), 200)
+    max_matches = min(max(int(os.environ.get("BIGBALLSDATA_MAX_MATCHES", DEFAULT_MAX_MATCHES)), 1), 1000)
     # Search the target league and other credible men's T20 competitions. A
     # player's history must not be restricted to the target match's league
     # (for example, an English T20 Blast player selected for a BBL squad).
     series_names = list(dict.fromkeys([
         series_name, "Big Bash League", "Vitality Blast", "T20 Max",
-        "Top End T20", "IPL", "Pakistan Super League", "SA20",
-        "Caribbean Premier League", "ILT20", "Major League Cricket",
+        "Top End T20 Series", "Top End T20 Series 2024",
+        "Top End T20 Series 2025", "Top End T20 Series 2026",
+        "Top End T20", "Global Super League", "Global Super League 2026",
+        "Mackay T20 Championship", "Mackay T20 Championship 2025", "IPL",
+        "Pakistan Super League", "SA20", "Caribbean Premier League",
+        "ILT20", "Major League Cricket",
     ]))
     matches_by_id = {}
     series_failures = []
+    series_scanned = 0
     for candidate_series in series_names:
-        limit = max_matches if candidate_series == series_name else min(max_matches, 50)
-        query = urllib.parse.urlencode({"series": candidate_series, "limit": limit})
+        # Keep the target league deeper while scanning enough of each other
+        # men's T20 competition to recover a player's latest cross-league ten.
+        series_limit = max_matches if candidate_series in {series_name, "Big Bash League"} else min(max_matches, 60)
         try:
-            match_payload = request_json("/v1/cricket/matches?" + query, api_key)
-            rows = extract_rows(match_payload, "matches", "items")
+            rows = fetch_series_matches(api_key, candidate_series, max_rows=series_limit)
+            series_scanned += 1
+            print(f"BigBallsData series {candidate_series}: {len(rows)} match rows indexed (limit {series_limit}).", flush=True)
+        except ProviderRateLimitError as exc:
+            series_failures.append(candidate_series + ": " + str(exc))
+            print("BigBallsData breaker opened during series discovery; remaining series requests skipped.", flush=True)
+            break
         except ProviderError as exc:
             series_failures.append(candidate_series + ": " + str(exc))
             continue
@@ -506,10 +578,16 @@ def main():
 
     eligible = sorted(matches_by_id.values(), key=lambda row: match_date(row), reverse=True)
     if not eligible:
-        data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
+        if RATE_LIMIT_STATE["active"]:
+            data["bigballsdata_player_history_rate_limited"] = True
+            data["bigballsdata_player_history_retry_after"] = RATE_LIMIT_STATE.get("retry_after") or None
+        else:
+            data["bigballsdata_player_history_checked_at"] = datetime.now(timezone.utc).isoformat()
+            data["bigballsdata_player_history_version"] = 4
+            data.pop("bigballsdata_player_history_rate_limited", None)
+            data.pop("bigballsdata_player_history_retry_after", None)
         data["bigballsdata_player_history_series"] = series_names
         data["bigballsdata_player_history_matches_checked"] = 0
-        data["bigballsdata_player_history_version"] = 3
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         details = " | ".join(series_failures[:4])
         print("BigBallsData returned no completed men's T20 matches across configured series." + ((" " + details) if details else ""))
@@ -517,13 +595,20 @@ def main():
 
     incoming_by_player = {id(player): [] for player in players_by_name.values()}
     fetched = unavailable = invalid = 0
+    scorecards_attempted = 0
     for index, match in enumerate(eligible):
         if index:
             time.sleep(0.66)  # stay below the documented 100 requests/minute ceiling
         match_id = str(match.get("id") or match.get("match_id"))
         candidate_series = str(match.get("_history_series") or series_name)
         path = "/v1/cricket/matches/" + urllib.parse.quote(match_id, safe="") + "/scorecard"
-        scorecard = request_json(path, api_key)
+        try:
+            scorecard = request_json(path, api_key)
+            scorecards_attempted += 1
+        except ProviderRateLimitError as exc:
+            series_failures.append("scorecard " + match_id + ": " + str(exc))
+            print("BigBallsData breaker opened during scorecard retrieval; preserving records already collected.", flush=True)
+            break
         records, status = build_match_records(match, scorecard, players_by_name, target_date, candidate_series)
         if status == "unavailable":
             unavailable += 1
@@ -563,17 +648,26 @@ def main():
         player["history_sources_checked"] = sources_checked
         updated += 1
 
-    data["bigballsdata_player_history_checked_at"] = checked_at
+    if RATE_LIMIT_STATE["active"]:
+        data["bigballsdata_player_history_rate_limited"] = True
+        data["bigballsdata_player_history_retry_after"] = RATE_LIMIT_STATE.get("retry_after") or None
+        data.pop("bigballsdata_player_history_checked_at", None)
+        data.pop("bigballsdata_player_history_version", None)
+    else:
+        data["bigballsdata_player_history_checked_at"] = checked_at
+        data["bigballsdata_player_history_version"] = 4
+        data.pop("bigballsdata_player_history_rate_limited", None)
+        data.pop("bigballsdata_player_history_retry_after", None)
     data["bigballsdata_player_history_series"] = series_names
-    data["bigballsdata_player_history_matches_checked"] = len(eligible)
+    data["bigballsdata_player_history_matches_checked"] = scorecards_attempted
+    data["bigballsdata_player_history_series_scanned"] = series_scanned
     data["bigballsdata_player_history_series_failures"] = series_failures
     data["bigballsdata_player_history_scorecards_fetched"] = fetched
     data["bigballsdata_player_history_unavailable_scorecards"] = unavailable
     data["bigballsdata_player_history_invalid_scorecards"] = invalid
-    data["bigballsdata_player_history_version"] = 3
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("BigBallsData T20 series checked=" + str(len(series_names)) +
-          "; scorecards checked=" + str(len(eligible)) + "; fetched=" + str(fetched) +
+    print("BigBallsData T20 series checked=" + str(series_scanned) +
+          "; scorecards checked=" + str(scorecards_attempted) + "; eligible=" + str(len(eligible)) + "; fetched=" + str(fetched) +
           "; unavailable=" + str(unavailable) + "; invalid=" + str(invalid) +
           "; player histories supplemented=" + str(updated) + ".")
     if series_failures:

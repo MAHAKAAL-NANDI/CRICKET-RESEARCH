@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from html import escape
 from pathlib import Path
 
 # Direct script execution places scripts/ on sys.path; add the repository root.
@@ -20,14 +21,20 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
+from scripts.history_provenance import (
+    canonicalize_history_record,
+    is_complete_history_provenance,
+    is_unverified_espn_profile_summary,
+)
+from scripts.espn_profile_registry import identity_name_matches
 
 from scripts.fetch_espn_player_histories import (
     DATA, FORMAT_ALIASES, PROFILE_IDS, fetch, norm, rows_from_html, to_record,
 )
 
-GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
+GOOGLE_LABEL = "Google-discovered Cricbuzz, Cricmetric and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
+_DDG_BREAKER = {"open": False, "reason": ""}
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 
 # Verified current-squad fallback candidates. Google discovery still runs first;
@@ -127,7 +134,9 @@ class ProfileIdentityParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.identity_text = []
+        self.heading_text = []
         self.in_title = False
+        self.in_heading = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -137,14 +146,129 @@ class ProfileIdentityParser(HTMLParser):
             self.identity_text.append(attrs.get("content") or "")
         if tag == "h1":
             self.in_title = True
+            self.in_heading = True
 
     def handle_data(self, data):
         if self.in_title and data.strip():
             self.identity_text.append(data.strip())
+            if self.in_heading:
+                self.heading_text.append(data.strip())
 
     def handle_endtag(self, tag):
         if tag in {"title", "h1"}:
             self.in_title = False
+        if tag == "h1":
+            self.in_heading = False
+
+
+class DuckDuckGoResultParser(HTMLParser):
+    """Unwrap DDG redirect links into direct URLs for strict source-specific parsing."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        href = dict(attrs).get("href") or ""
+        parsed = urllib.parse.urlsplit(href)
+        params = urllib.parse.parse_qs(parsed.query)
+        target = (params.get("uddg") or params.get("url") or params.get("q") or [""])[0]
+        if target:
+            href = urllib.parse.unquote(target)
+            parsed = urllib.parse.urlsplit(href)
+        if parsed.scheme == "https" and parsed.hostname:
+            self.urls.append(urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, "")))
+
+
+class DuckDuckGoChallengeError(RuntimeError):
+    pass
+
+
+def duckduckgo_search_links(query, searcher=None):
+    """Run DDG only until its first explicit challenge/deferred response."""
+    if _DDG_BREAKER["open"]:
+        return []
+    search = searcher or fetch
+    url = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": query})
+    try:
+        page = search(url)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 202:
+            _DDG_BREAKER.update({"open": True, "reason": "HTTP 202 challenge/deferred"})
+            raise DuckDuckGoChallengeError(_DDG_BREAKER["reason"]) from None
+        raise
+    status = getattr(page, "status_code", getattr(page, "status", 200))
+    if status == 202:
+        _DDG_BREAKER.update({"open": True, "reason": "HTTP 202 challenge/deferred"})
+        raise DuckDuckGoChallengeError(_DDG_BREAKER["reason"])
+    body = getattr(page, "text", page)
+    if isinstance(body, bytes):
+        body = body.decode("utf-8", errors="replace")
+    text_body = str(body or "")
+    lowered = text_body.casefold()
+    challenge_markers = (
+        "anomaly-modal", "bot challenge", "automated requests", "captcha",
+        "unusual traffic", "challenge-platform",
+    )
+    if any(marker in lowered for marker in challenge_markers):
+        _DDG_BREAKER.update({"open": True, "reason": "HTTP 200 challenge HTML"})
+        raise DuckDuckGoChallengeError(_DDG_BREAKER["reason"])
+    parser = DuckDuckGoResultParser()
+    parser.feed(text_body)
+    return parser.urls
+
+
+def duckduckgo_cricbuzz_candidates(player_name, target_date, player_id=None, searcher=None):
+    name = str(player_name or "").strip()
+    queries = (
+        f'"{name}" site:cricbuzz.com/player-match-performance/match T20',
+        f'"{name}" site:cricbuzz.com/live-cricket-scorecard T20 scorecard',
+        f'"{name}" site:cricbuzz.com/cricket-match-facts T20 scorecard',
+    )
+    unique = {}
+    for query in queries:
+        try:
+            urls = duckduckgo_search_links(query, searcher=searcher)
+        except DuckDuckGoChallengeError as exc:
+            print(f"DuckDuckGo breaker opened during Cricbuzz fallback: {exc}")
+            break
+        except Exception as exc:
+            print(f"DuckDuckGo Cricbuzz fallback query failed for {name}: {exc}")
+            continue
+        # Existing parser applies Cricbuzz host and endpoint allowlists to URLs.
+        parser = GoogleCricbuzzPerformanceParser()
+        parser.feed("".join(f'<a href="{escape(url, quote=True)}">result</a>' for url in urls))
+        for item in parser.matches:
+            if player_id and item.get("player_id") and str(item["player_id"]) != str(player_id):
+                continue
+            unique[item["match_id"]] = item
+        if len(unique) >= 15:
+            break
+    return list(unique.values())
+
+
+def duckduckgo_espn_profile_candidates(player_name, searcher=None):
+    name = str(player_name or "").strip()
+    queries = (
+        f'"{name}" site:espncricinfo.com/cricketers profile',
+        f'"{name}" ESPNcricinfo cricketer T20',
+    )
+    unique = {}
+    for query in queries:
+        try:
+            urls = duckduckgo_search_links(query, searcher=searcher)
+        except DuckDuckGoChallengeError as exc:
+            print(f"DuckDuckGo breaker opened during ESPN profile fallback: {exc}")
+            break
+        except Exception as exc:
+            print(f"DuckDuckGo ESPN profile fallback query failed for {name}: {exc}")
+            continue
+        parser = GooglePlayerProfileParser()
+        parser.feed("".join(f'<a href="{escape(url, quote=True)}">result</a>' for url in urls))
+        for item in parser.profiles:
+            unique[item["player_id"]] = item
+    return list(unique.values())
 
 
 class GoogleCricbuzzPerformanceParser(HTMLParser):
@@ -158,8 +282,12 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
         r"^/player-match-performance/match/(\d+)/player/(\d+)/(?:batting|bowling)/?$",
         re.I,
     )
+    # Google sometimes indexes Cricbuzz scorecards under older/alternate URL
+    # families. These remain candidates only; scorecard JSON identity checks
+    # below determine whether a URL actually belongs to the requested player.
     SCORECARD_RE = re.compile(
-        r"^/(?:live-cricket-scorecard|live-cricket-score|live-cricket-scores|cricket-match-facts)/(\d+)(?:/[^/]*)*/?$",
+        r"^/(?:live-cricket-scorecard|live-cricket-score|live-cricket-scores|"
+        r"cricket-match-facts|cricket-match|match/scorecard)/(\d+)(?:/[^/]*)*/?$",
         re.I,
     )
     GOOGLE_HOSTS = {"", "google.com", "www.google.com"}
@@ -203,6 +331,347 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
             self.matches.append(item)
 
 
+class GoogleCricmetricMatchParser(HTMLParser):
+    """Extract Cricmetric match-scorecard URLs from Google result links."""
+    MATCH_RE = re.compile(r"^/match/([a-z0-9_]+)/?$", re.I)
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.matches = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        href = dict(attrs).get("href") or ""
+        parsed = urllib.parse.urlsplit(href)
+        host = (parsed.hostname or "").casefold()
+        if parsed.path == "/url" and host in {"", "google.com", "www.google.com"}:
+            params = urllib.parse.parse_qs(parsed.query)
+            href = urllib.parse.unquote((params.get("q") or params.get("url") or [""])[0])
+            parsed = urllib.parse.urlsplit(href)
+            host = (parsed.hostname or "").casefold()
+        match = self.MATCH_RE.match(parsed.path)
+        if parsed.scheme == "https" and host in {"cricmetric.com", "www.cricmetric.com"} and match:
+            match_id = match.group(1)
+            if match_id not in self.matches:
+                self.matches.append(match_id)
+
+
+class CricmetricScorecardParser(HTMLParser):
+    """Parse full Cricmetric innings tables, not search snippets or career summaries."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.page_text = []
+        self.in_panel = False
+        self.panel_text = []
+        self.panel_links = []
+        self.header_text = ""
+        self.header_links = []
+        self.innings_team = ""
+        self.in_table = False
+        self.table_rows = []
+        self.row = None
+        self.cell_text = None
+        self.cell_anchor = ""
+        self.in_anchor = False
+        self.anchor_href = ""
+        self.anchor_text = []
+        self.tables = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set(str(attrs.get("class") or "").split())
+        if tag == "div" and "panel-heading" in classes:
+            self.in_panel = True
+            self.panel_text = []
+            self.panel_links = []
+        elif tag == "table":
+            self.in_table = True
+            self.table_rows = []
+        elif tag == "tr" and self.in_table:
+            self.row = []
+        elif tag in {"td", "th"} and self.in_table:
+            self.cell_text = []
+            self.cell_anchor = ""
+        elif tag == "a":
+            self.in_anchor = True
+            self.anchor_href = str(attrs.get("href") or "")
+            self.anchor_text = []
+
+    def handle_data(self, data):
+        value = str(data or "")
+        if not value:
+            return
+        self.page_text.append(value)
+        if self.in_panel:
+            self.panel_text.append(value)
+        if self.cell_text is not None:
+            self.cell_text.append(value)
+        if self.in_anchor:
+            self.anchor_text.append(value)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.in_anchor:
+            label = " ".join(" ".join(self.anchor_text).split())
+            if self.in_panel and label:
+                self.panel_links.append((self.anchor_href, label))
+            if self.cell_text is not None and label:
+                self.cell_anchor = label
+            self.in_anchor = False
+            self.anchor_href = ""
+            self.anchor_text = []
+        elif tag in {"td", "th"} and self.cell_text is not None:
+            if self.row is not None:
+                self.row.append({
+                    "text": " ".join(" ".join(self.cell_text).split()),
+                    "anchor": self.cell_anchor,
+                })
+            self.cell_text = None
+            self.cell_anchor = ""
+        elif tag == "tr" and self.in_table and self.row is not None:
+            self.table_rows.append(self.row)
+            self.row = None
+        elif tag == "table" and self.in_table:
+            if self.table_rows:
+                headers = [norm(cell.get("text")) for cell in self.table_rows[0]]
+                kind = headers[0] if headers else ""
+                if kind in {"batter", "bowler"}:
+                    self.tables.append({
+                        "kind": kind,
+                        "innings_team": self.innings_team,
+                        "rows": self.table_rows[1:],
+                    })
+            self.in_table = False
+            self.table_rows = []
+        elif tag == "div" and self.in_panel:
+            heading = " ".join(" ".join(self.panel_text).split())
+            if re.search(r"\bInning\s*:", heading, re.I):
+                self.innings_team = re.split(r"\bInning\s*:", heading, maxsplit=1, flags=re.I)[0].strip()
+            elif not self.header_text:
+                self.header_text = heading
+                self.header_links = list(self.panel_links)
+            self.in_panel = False
+            self.panel_text = []
+            self.panel_links = []
+
+
+CRICMETRIC_PLAYER_ALIASES = {
+    "michaelarcher": {"aliases": {"mwarcher", "michaelarcher"}, "search_terms": ["Michael Archer", "MW Archer"], "teams": {"melbournerenegadesacademy", "victoriacaxi"}},
+    "matthennig": {"aliases": {"mhennig", "matthennig", "matthewhennig"}, "search_terms": ["Matt Hennig", "Matthew Hennig", "M Hennig"], "teams": {"melbournerenegades"}},
+    "brycejackson": {"aliases": {"bajackson", "brycejackson"}, "search_terms": ["Bryce Jackson", "BA Jackson"], "teams": {"perthscorchersacademy"}},
+}
+
+# These scorecard IDs were discovered and checked against the exact player row
+# for the 1 January 2027 Melbourne Renegades v Sydney Sixers fixture. They are
+# date-scoped candidates only; every page is fetched and parsed again at runtime.
+KNOWN_CRICMETRIC_MATCHES = {
+    "michaelarcher": {"target_date": "2027-01-01", "match_ids": [
+        "tet2025_06", "tet2025_15", "tet2025_22", "tet2025_24", "tet2025_28",
+    ]},
+    "matthennig": {"target_date": "2027-01-01", "match_ids": [
+        "tet2024_05", "tet2024_12", "tet2024_15", "tet2024_17", "tet2024_21",
+    ]},
+    "brycejackson": {"target_date": "2027-01-01", "match_ids": [
+        "tet2025_08", "tet2025_12", "tet2025_21", "tet2025_29", "tet2025_34",
+    ]},
+}
+
+
+def google_cricmetric_match_candidates(player_name, searcher=None):
+    key = norm(player_name)
+    config = CRICMETRIC_PLAYER_ALIASES.get(key)
+    if not config:
+        return []
+    search = searcher or fetch
+    search_terms = list(config.get("search_terms") or [str(player_name or "")])
+    # Search readable full names and exact scorecard abbreviations; snippets
+    # remain discovery-only and never become report evidence.
+    queries = [
+        f'site:cricmetric.com/match/ "{term}" T20'
+        for term in search_terms if str(term).strip()
+    ]
+    unique = []
+    failures = []
+    for query in queries:
+        url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
+        try:
+            page = search(url)
+            body = validate_google_search_page(page, "Google Cricmetric discovery")
+            parser = GoogleCricmetricMatchParser()
+            parser.feed(body)
+            for match_id in parser.matches:
+                if match_id not in unique:
+                    unique.append(match_id)
+        except Exception as exc:
+            failures.append(str(exc))
+    return unique, failures
+
+
+def parse_cricmetric_scorecard(body, player_name, target_date, target_gender, match_id):
+    """Return a player record only when the fetched full scorecard proves the row."""
+    key = norm(player_name)
+    config = CRICMETRIC_PLAYER_ALIASES.get(key)
+    if not config:
+        return None
+    raw = body if isinstance(body, bytes) else str(body or "").encode("utf-8")
+    html = raw.decode("utf-8", "replace")
+    parser = CricmetricScorecardParser()
+    parser.feed(html)
+    header = parser.header_text
+    if not header:
+        return None
+    date_match = re.search(r"\b([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})\b", header)
+    if not date_match:
+        return None
+    try:
+        match_date = datetime.strptime(date_match.group(1), "%b %d, %Y").date().isoformat()
+        if match_date >= str(target_date):
+            return None
+    except ValueError:
+        return None
+    teams = [label for href, label in parser.header_links if "team.py" in href]
+    venue_link = next(((href, label) for href, label in parser.header_links if "venue.py" in href), None)
+    if len(teams) != 2 or not venue_link:
+        return None
+    venue_query = urllib.parse.parse_qs(urllib.parse.urlsplit(venue_link[0]).query)
+    match_format = " ".join(venue_query.get("format", [])).upper()
+    category = " ".join(venue_query.get("category", [])).casefold()
+    if "T20" not in match_format or category not in {"men", "male", "mens"}:
+        return None
+    page_text = " ".join(parser.page_text).casefold()
+    if any(term in page_text for term in ("no result", "abandoned", "cancelled", "cancelled match", "dls")):
+        return None
+    if not re.search(r"\bwon\s+(?:the\s+match|by)\b", page_text):
+        return None
+
+    aliases = config["aliases"]
+    allowed_teams = config["teams"]
+    batting = None
+    bowling = None
+    player_team = ""
+    player_label = ""
+    for table in parser.tables:
+        innings_team = table.get("innings_team") or ""
+        if norm(innings_team) not in {norm(team) for team in teams}:
+            continue
+        for row in table.get("rows") or []:
+            cells = row.get("cells") if isinstance(row, dict) else row
+            if not cells or not isinstance(cells, list):
+                continue
+            label = str(cells[0].get("anchor") or cells[0].get("text") or "").strip()
+            if norm(label) not in aliases:
+                continue
+            player_label = label
+            if table["kind"] == "batter":
+                player_team = innings_team
+                def number(index):
+                    try:
+                        value = str(cells[index].get("text") or "").replace(",", "").strip()
+                        return float(value) if value not in {"", "-"} else None
+                    except (IndexError, TypeError, ValueError):
+                        return None
+                runs, balls = number(1), number(2)
+                if runs is None or balls is None:
+                    return None
+                batting = {
+                    "runs": int(runs), "balls": int(balls),
+                    "strike_rate": number(3), "fours": int(number(4) or 0),
+                    "sixes": int(number(5) or 0),
+                    "dismissal": str(cells[0].get("text") or "").strip(),
+                }
+            else:
+                other = next((team for team in teams if norm(team) != norm(innings_team)), "")
+                player_team = other
+                def bowling_number(index):
+                    try:
+                        value = str(cells[index].get("text") or "").replace(",", "").strip()
+                        return float(value) if value not in {"", "-"} else None
+                    except (IndexError, TypeError, ValueError):
+                        return None
+                overs, conceded, wickets = bowling_number(1), bowling_number(2), bowling_number(3)
+                if overs is None or conceded is None or wickets is None:
+                    return None
+                bowling = {
+                    "overs": str(cells[1].get("text") or "").strip(),
+                    "runs": int(conceded), "wickets": int(wickets),
+                    "economy": bowling_number(4),
+                }
+    if not player_team or norm(player_team) not in allowed_teams:
+        return None
+    opponent = next((team for team in teams if norm(team) != norm(player_team)), "")
+    if not opponent or not player_label:
+        return None
+    source = "https://cricmetric.com/match/" + str(match_id)
+    if not batting and not bowling:
+        return None
+    return {
+        "date": match_date, "match_date": match_date, "opponent": opponent,
+        "competition": ("Top End T20 Series 2025" if str(match_id).startswith("tet2025_")
+                        else "Top End T20 Series 2024" if str(match_id).startswith("tet2024_")
+                        else "Big Bash League 2026-27" if str(match_id).startswith("bbl2026_")
+                        else "Men's T20"),
+        "venue": venue_link[1], "format": "T20", "gender": "male",
+        "source": source, "source_url": source, "sources": [source],
+        "source_name": "Cricmetric scorecard", "match_id": "cricmetric_" + str(match_id),
+        "player_name_on_scorecard": player_label,
+        "batting": batting or {"status": "did_not_bat"},
+        "bowling": bowling or {"status": "did_not_bowl"},
+        "content_sha256": hashlib.sha256(raw).hexdigest(),
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def collect_google_cricmetric_scorecards(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
+    name = str(player.get("name") or "").strip()
+    key = norm(name)
+    config = CRICMETRIC_PLAYER_ALIASES.get(key)
+    if not name or not config or str(target_gender or "").casefold() != "male":
+        return 0
+    discovered, search_errors = google_cricmetric_match_candidates(name, searcher=searcher)
+    known = KNOWN_CRICMETRIC_MATCHES.get(key, {})
+    candidates = []
+    if str(target_date) == known.get("target_date"):
+        candidates.extend(known.get("match_ids") or [])
+    for match_id in discovered:
+        if match_id not in candidates:
+            candidates.append(match_id)
+    fetch = fetcher or globals()["fetch"]
+    fresh = []
+    errors = list(search_errors)
+    for match_id in candidates:
+        url = "https://cricmetric.com/match/" + str(match_id)
+        try:
+            body = fetch(url)
+            record = parse_cricmetric_scorecard(body, name, target_date, target_gender, match_id)
+            if record:
+                fresh.append(record)
+        except Exception as exc:
+            errors.append(str(match_id) + ": " + str(exc)[:160])
+    if not fresh:
+        if errors:
+            raise RuntimeError("Cricmetric scorecard recovery failed: " + " | ".join(errors[:3]))
+        return 0
+    player["recent_matches"] = merge_history_records(
+        player.get("recent_matches") or [], fresh,
+        verified_at=player.get("history_checked_at") or datetime.now(timezone.utc).isoformat(),
+    )
+    count = verified_t20_history_count(player["recent_matches"], target_date, target_gender)
+    player["history_required_records"] = 10
+    player["history_verified_records"] = count
+    if count >= 10:
+        player["history_status"] = "complete_last_10"
+    elif player.get("history_status") != "complete_career_under_10":
+        player["history_status"] = "partial_verified_history"
+    player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
+    checked = list(player.get("history_sources_checked") or [])
+    if "Cricmetric scorecards" not in checked:
+        checked.append("Cricmetric scorecards")
+    player["history_sources_checked"] = checked
+    player["history_coverage_note"] = f"{count}/10 verified T20-family scorecards after Cricmetric scorecard recovery."
+    print(f"Cricmetric scorecard recovery for {name}: {len(fresh)} verified scorecards; retained {count}/10.")
+    return len(fresh)
+
+
 def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, searcher=None):
     """Search Cricbuzz player-performance pages one query at a time, newest years first."""
     name = str(player_name or "").strip()
@@ -228,6 +697,12 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 scorecard',
         f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 scorecard',
         f'site:cricbuzz.com "{name}" "T20 scorecard" match',
+        # Alternate index phrasing used by Cricbuzz's older scorecard pages.
+        f'site:cricbuzz.com "{name}" "match scorecard" T20',
+        f'site:cricbuzz.com "{name}" "batting" "bowling" "Big Bash League"',
+        f'site:cricbuzz.com "{name}" "scorecard" "T20 Blast"',
+        f'site:cricbuzz.com/cricket-match/ "{name}" T20 scorecard',
+        f'site:cricbuzz.com/match/scorecard/ "{name}" T20',
     ]
     if player_id:
         queries.append(
@@ -253,9 +728,8 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
             page = search(url)
         except Exception as exc:
             classified = classify_google_search_error(exc, "Google Cricbuzz scorecard discovery")
-            if classified:
-                raise RuntimeError(classified) from exc
-            failures.append(f"{query}: {exc}")
+            failures.append(f"{query}: {classified or exc}")
+            continue
             continue
         body = validate_google_search_page(page, "Google Cricbuzz scorecard discovery")
         parser = GoogleCricbuzzPerformanceParser()
@@ -274,8 +748,12 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         if len(unique) >= 15:
             break
     if not unique:
+        fallback = duckduckgo_cricbuzz_candidates(name, target_date, player_id, searcher=search)
+        for item in fallback:
+            unique[item["match_id"]] = item
+    if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable Cricbuzz performance links across all query variants."
-        raise RuntimeError("Google Cricbuzz match-history discovery produced no usable candidates: " + details)
+        raise RuntimeError("Google/DuckDuckGo Cricbuzz match-history discovery produced no usable candidates: " + details)
     return list(unique.values())
 
 
@@ -480,6 +958,13 @@ def verified_t20_history_count(records, target_date, target_gender):
         if not (isinstance(row.get("batting"), dict) and row.get("batting")
                 and isinstance(row.get("bowling"), dict) and row.get("bowling")):
             continue
+        host = (urllib.parse.urlsplit(source).hostname or "").casefold()
+        if host.startswith("www."):
+            host = host[4:]
+        if host in {"espncricinfo.com", "cricinfo.com"} and not re.fullmatch(
+            r"[0-9a-f]{64}", str(row.get("content_sha256") or "").casefold()
+        ):
+            continue
         seen.add(match_id)
     return len(seen)
 
@@ -541,16 +1026,18 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         player_id = str(known[0]) if known else None
     except Exception:
         player_id = None
+    discovery_error = None
     try:
         discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
     except Exception as exc:
+        discovery_error = exc
         discovered = []
         print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
     candidates = merge_known_scorecard_candidates(name, discovered, target_date)
     print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
           f"{len(candidates) - len(discovered)} verified fallback IDs.")
     fresh = []
-    errors = []
+    errors = [f"Google discovery: {discovery_error}"] if discovery_error else []
     for candidate in candidates:
         match_id = candidate["match_id"]
         try:
@@ -594,6 +1081,8 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         checked.append(GOOGLE_LABEL)
     player["history_sources_checked"] = checked
     player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google Cricbuzz scorecard discovery."
+    if discovery_error and verified_count < 10:
+        raise RuntimeError(f"Google Cricbuzz discovery provider failure: {discovery_error}")
     return len(fresh)
 
 
@@ -611,6 +1100,8 @@ def classify_google_search_error(exc, provider="Google"):
     message = str(exc).casefold()
     if code == 429 or "429" in message:
         return f"search_blocked_429: {provider} rate limited discovery."
+    if code == 401 or "401" in message:
+        return f"search_blocked_401: {provider} refused discovery (unauthorized)."
     if code == 403 or "403" in message:
         return f"search_blocked_403: {provider} refused discovery."
     if "consent" in message or "before you continue" in message:
@@ -625,6 +1116,8 @@ def validate_google_search_page(page, provider="Google"):
     status_code = getattr(page, "status_code", None)
     if status_code == 429:
         raise RuntimeError(f"search_blocked_429: {provider} rate limited this query.")
+    if status_code == 401:
+        raise RuntimeError(f"search_blocked_401: {provider} refused this query (unauthorized).")
     if status_code == 403:
         raise RuntimeError(f"search_blocked_403: {provider} refused this query.")
     body = getattr(page, "text", page)
@@ -660,9 +1153,8 @@ def google_profile_candidates(player_name, searcher=None):
             page = search(url)
         except Exception as exc:
             classified = classify_google_search_error(exc, "Google player-profile discovery")
-            if classified:
-                raise RuntimeError(classified) from exc
-            failures.append(f"{query}: {exc}")
+            failures.append(f"{query}: {classified or exc}")
+            continue
             continue
         body = validate_google_search_page(page, "Google player-profile discovery")
         parser = GooglePlayerProfileParser()
@@ -670,23 +1162,34 @@ def google_profile_candidates(player_name, searcher=None):
         for item in parser.profiles:
             unique[item["player_id"]] = item
     if not unique:
+        fallback = duckduckgo_espn_profile_candidates(name, searcher=search)
+        for item in fallback:
+            unique[item["player_id"]] = item
+    if not unique:
         details = " | ".join(failures) if failures else "Google returned no parseable ESPNcricinfo profile links across all query variants."
-        raise RuntimeError("Google player-profile discovery produced no usable candidates: " + details)
+        raise RuntimeError("Google/DuckDuckGo player-profile discovery produced no usable candidates: " + details)
     return list(unique.values())
+
+
+def profile_identity_matches(identity, player_name):
+    """Use the shared exact identity matcher for visible ESPN headings/titles."""
+    if any(identity_name_matches(value, player_name) for value in identity.heading_text):
+        return True
+    return any(identity_name_matches(value, player_name) for value in identity.identity_text)
 
 
 def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     fetcher = fetcher or fetch
     wanted = norm(player_name)
+    registry_entry = PROFILE_IDS.get(wanted)
     try:
         candidates = google_profile_candidates(player_name, searcher=searcher)
-    except RuntimeError as discovery_error:
-        # Google may return no parseable links even when an independently
-        # reviewed ESPNcricinfo profile ID exists in the shared verified registry.
-        # Treat registry entries as candidates only; fetch the page and verify
-        # its visible identity before accepting the profile.
-        registry_entry = PROFILE_IDS.get(wanted)
-        if not registry_entry:
+    except RuntimeError as exc:
+        # Preserve provider blocks: a registry fallback must not hide a Google
+        # 401/403 or challenge response in the recovery ledger.
+        if not registry_entry or any(token in str(exc).casefold() for token in (
+            "search_blocked_401", "search_blocked_403", "search_challenge",
+        )):
             raise
         player_id, slug = registry_entry
         candidates = [{
@@ -696,60 +1199,145 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
             "label": str(player_name),
             "registry_fallback": True,
         }]
+
+    # A registered candidate must not be ignored merely because Google
+    # returned unrelated or ambiguous candidates. Check the registered profile
+    # directly; its visible title/name must still corroborate the requested player.
+    attempted_profile_ids = set()
+    if registry_entry:
+        player_id, slug = registry_entry
+        registered = {
+            "url": f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}",
+            "slug": slug,
+            "player_id": str(player_id),
+            "label": str(player_name),
+            "registry_fallback": True,
+        }
+        attempted_profile_ids.add(str(player_id))
+        try:
+            html = fetcher(registered["url"])
+            identity = ProfileIdentityParser()
+            identity.feed(str(html or ""))
+            if profile_identity_matches(identity, player_name):
+                return registered
+        except Exception as exc:
+            code = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+            if code in (401, 403):
+                raise RuntimeError(f"BLOCKED_PROVIDER: ESPNcricinfo profile HTTP {code}") from exc
+            # Do not fetch the same profile again through a Google candidate.
+            pass
+
     matches = []
     for candidate in candidates:
+        if str(candidate.get("player_id") or "") in attempted_profile_ids:
+            continue
         try:
             html = fetcher(candidate["url"])
         except Exception:
             continue
         identity = ProfileIdentityParser()
         identity.feed(str(html or ""))
-        visible = norm(" ".join(identity.identity_text))
-        if wanted and wanted in visible:
+        if profile_identity_matches(identity, player_name):
             matches.append(candidate)
     ids = {item["player_id"] for item in matches}
     if len(ids) != 1:
-        raise RuntimeError("No uniquely identity-verified ESPNcricinfo profile for " + str(player_name))
+        raise RuntimeError("No uniquely name-matched ESPNcricinfo profile candidate for " + str(player_name))
     return matches[0]
 
 
 def collect_player_history(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
+    """Collect ESPN profile-table summaries as diagnostics, never as scorecard evidence.
+
+    The /matches profile table is an abbreviated summary and is not a full,
+    independently verified scorecard. It must not be merged into recent_matches,
+    used to update verified counts, or change history readiness.
+    """
     name = str(player.get("name") or "").strip()
     if not name:
         return 0
+    # Remove legacy ESPN profile-summary rows before network discovery, so a
+    # failed provider request cannot leave old unverified rows in recent_matches.
+    # Remove legacy ESPN profile-summary rows persisted by earlier collector
+    # versions. ESPN-hosted records are currently ineligible without a byte-verifiable scorecard artifact.
+    original_records = list(player.get("recent_matches") or [])
+    retained = [
+        existing for existing in original_records
+        if not is_unverified_espn_profile_summary(existing)
+    ]
+    player["recent_matches"] = retained
+    if len(retained) != len(original_records):
+        verified_count = sum(
+            1 for record in retained
+            if is_complete_history_provenance(record)
+            and str(record.get("opponent") or "").strip()
+            and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
+        )
+        player["history_verified_records"] = verified_count
+        # A prior check cannot certify the smaller post-purge history set.
+        player.pop("history_checked_at", None)
+        player["history_sources_checked"] = []
+        if (
+            player.get("history_status") == "complete_last_10" and verified_count < 10
+        ) or player.get("history_status") in {
+            "complete_career_under_10", "no_prior_appearances_confirmed",
+        }:
+            player["history_status"] = (
+                "partial_verified_history" if verified_count
+                else "no_verified_records_in_checked_sources"
+            )
+            player["history_coverage_note"] = (
+                f"{verified_count}/10 independently sourced records remain after "
+                "legacy ESPN rows were removed; coverage must be re-verified."
+            )
+            career = player.get("history_career_coverage")
+            if isinstance(career, dict):
+                career["coverage_complete"] = False
+            player["history_sources_checked"] = []
     profile = resolve_google_profile(name, searcher=searcher, fetcher=fetcher)
     fetcher = fetcher or fetch
     matches_url = profile["url"].rstrip("/") + "/matches"
     rows = rows_from_html(fetcher(matches_url))
-    fresh = []
+    diagnostics = []
     for row in rows:
         record = to_record(row, target_date, name, profile["player_id"], target_gender)
-        if record and record.get("format") in {"T20", "T20I"}:
-            fresh.append(record)
+        if not record or record.get("format") not in {"T20", "T20I", "IT20"}:
+            continue
+        diagnostic = dict(record)
+        # Remove fields that could make an abbreviated profile row look like
+        # a full-scorecard evidence record if it is inspected or reused later.
+        for field in (
+            "match_id", "source", "source_url", "source_name", "fetched_at",
+            "retrieved_at", "content_sha256",
+        ):
+            diagnostic.pop(field, None)
+        diagnostic["profile_id"] = str(profile["player_id"])
+        diagnostic["profile_url"] = profile["url"]
+        diagnostic["identity_status"] = "name_match_only_unverified"
+        diagnostic["verification_status"] = "unverified_profile_summary"
+        diagnostic["diagnostic_source"] = "ESPNcricinfo profile match summary"
+        diagnostic["diagnostic_reason"] = (
+            "Abbreviated profile summary only; no independent identity corroboration "
+            "or fetched and validated full scorecard."
+        )
+        diagnostics.append(diagnostic)
 
-    fetched_at = datetime.now(timezone.utc).isoformat()
-    ordered = merge_history_records(
-        player.get("recent_matches") or [], fresh,
-        verified_at=player.get("history_checked_at") or fetched_at,
-    )
-    if not ordered:
-        raise RuntimeError("Google-discovered profile yielded no eligible sourced T20/T20I scorecards.")
-
-    player["recent_matches"] = ordered
-    player["history_required_records"] = 10
-    verified_count = verified_t20_history_count(ordered, target_date, target_gender)
-    player["history_verified_records"] = verified_count
-    if verified_count == 10:
-        player["history_status"] = "complete_last_10"
-    elif player.get("history_status") != "complete_career_under_10":
-        player["history_status"] = "partial_verified_history"
-    player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
-    checked = list(player.get("history_sources_checked") or [])
-    if GOOGLE_LABEL not in checked:
-        checked.append(GOOGLE_LABEL)
-    player["history_sources_checked"] = checked
-    player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google profile discovery."
-    return len(fresh)
+    existing = list(player.get("espn_profile_summary_diagnostics") or [])
+    seen = {
+        (str(item.get("date") or ""), str(item.get("opponent") or "").casefold())
+        for item in existing if isinstance(item, dict)
+    }
+    for item in diagnostics:
+        key = (str(item.get("date") or ""), str(item.get("opponent") or "").casefold())
+        if key not in seen:
+            existing.append(item)
+            seen.add(key)
+    player["espn_profile_summary_diagnostics"] = existing
+    # Deliberately do not touch recent_matches, history_verified_records,
+    # history_status, history_checked_at, or the coverage note here.
+    if not diagnostics:
+        raise RuntimeError("Google-discovered ESPN profile contained no T20-family rows for diagnostics.")
+    return 0
 
 
 def collection_failure_reason(final_count, source_errors, history_status=None):
@@ -763,10 +1351,11 @@ def collection_failure_reason(final_count, source_errors, history_status=None):
         return None
     if source_errors:
         return " | ".join(str(error) for error in source_errors)
-    return f"Only {int(final_count or 0)}/10 verified T20-family records after Cricbuzz and ESPN Google searches."
+    return f"Only {int(final_count or 0)}/10 verified T20-family records after Cricbuzz, Cricmetric and ESPN Google searches."
 
 
 def main(searcher=None, fetcher=None):
+    _DDG_BREAKER.update({"open": False, "reason": ""})
     data = json.loads(DATA.read_text(encoding="utf-8"))
     target = data.get("target_match") or {}
     target_date = str(target.get("date") or "")
@@ -800,6 +1389,16 @@ def main(searcher=None, fetcher=None):
             except Exception as exc:
                 source_errors.append("Cricbuzz: " + str(exc))
             current_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
+            cricmetric_count = 0
+            if current_count < 10:
+                try:
+                    cricmetric_count = collect_google_cricmetric_scorecards(
+                        player, target_date, target_gender=target_gender,
+                        searcher=searcher, fetcher=fetcher,
+                    )
+                except Exception as exc:
+                    source_errors.append("Cricmetric: " + str(exc))
+            current_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if current_count < 10:
                 try:
                     espn_count = collect_player_history(
@@ -808,7 +1407,7 @@ def main(searcher=None, fetcher=None):
                     )
                 except Exception as exc:
                     source_errors.append("ESPNcricinfo: " + str(exc))
-            count = cricbuzz_count + espn_count
+            count = cricbuzz_count + cricmetric_count + espn_count
             final_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
             if count:
                 updated += 1

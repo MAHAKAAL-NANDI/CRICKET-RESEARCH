@@ -175,27 +175,38 @@ def parse_scorecard(html, url, wanted, target_date):
     if not all(team_names) or norm(team_names[0]) == norm(team_names[1]):
         return {}
     found = {}
+    match_id_match = re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url)
+    if not match_id_match:
+        return {}
+    retrieved_at = datetime.now(timezone.utc).isoformat()
     for batting_innings in innings:
         batting_team = batting_innings["team"]
         opponent = next(team for team in team_names if norm(team) != norm(batting_team))
-        for key, player in batting_innings["batting"].items():
+        other_innings = next(entry for entry in innings if norm(entry["team"]) == norm(opponent))
+        # A bowler can appear without batting. Union both scorecard tables so
+        # bowling-only appearances are not silently lost from player histories.
+        player_keys = set(batting_innings["batting"]) | set(other_innings["bowling"])
+        for key in player_keys:
             if key not in wanted:
                 continue
-            other_innings = next(entry for entry in innings if norm(entry["team"]) == norm(opponent))
-            bowling_stats = other_innings["bowling"].get(key, {}).get("stats", {"status": "did_not_bowl"})
+            batting_player = batting_innings["batting"].get(key, {})
+            bowling_player = other_innings["bowling"].get(key, {})
             found[key] = {
                 "date": match_date,
+                "match_date": match_date,
                 "opponent": opponent,
                 "competition": "Top End T20 Series",
                 "venue": venue,
                 "format": "T20",
                 "gender": "male",
                 "source": url,
+                "source_url": url,
                 "sources": [url],
                 "source_name": "Pakistan Cricket Board official scorecard",
-                "match_id": "pcb_top_end_" + re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url).group(1),
-                "batting": player["stats"],
-                "bowling": bowling_stats,
+                "match_id": "pcb_top_end_" + match_id_match.group(1),
+                "fetched_at": retrieved_at,
+                "batting": batting_player.get("stats", {"status": "did_not_bat"}),
+                "bowling": bowling_player.get("stats", {"status": "did_not_bowl"}),
             }
     return found
 
@@ -249,7 +260,8 @@ def merge_player(player, incoming):
         for source in (old.get("source"), fresh.get("source")):
             if source and source not in sources:
                 sources.append(source)
-        for field in ("competition", "venue", "format", "gender", "source_name", "match_id"):
+        for field in ("competition", "venue", "format", "gender", "source_name", "match_id",
+                      "source_url", "match_date", "fetched_at"):
             if not old.get(field) and fresh.get(field):
                 old[field] = fresh[field]
         for field in ("batting", "bowling"):

@@ -186,6 +186,47 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertTrue(evidence["article_date_conflict"])
         self.assertIn("31 January", evidence["article_date_text"])
 
+    def test_cricket_australia_live_preview_accepts_match_centre_link_and_h1_title(self):
+        renegades = [
+            "Will Sutherland", "Michael Archer", "Jonny Bairstow", "Michael Bracewell",
+            "Josh Brown", "Harry Dixon", "Sam Elliott", "Jake Fraser-McGurk",
+            "Matt Hennig", "Ben Manenti", "Harry Manenti", "Mustafizur Rahman",
+            "Tom Rogers", "Callum Stow",
+        ]
+        sixers = [
+            "Jack Edwards", "Sean Abbott", "Joel Davies", "Ollie Davies",
+            "Ben Dwarshuis", "Bryce Jackson", "Chris Jordan", "Hayden Kerr",
+            "Fergus O'Neill", "Josh Philippe", "Jake Scott", "Tim Seifert",
+            "Lachy Shaw", "Jordan Silk",
+        ]
+        html = (
+            "<html><head><title>The Surge | Big Bash Podcast</title></head><body>"
+            "<h1>Melbourne Renegades v Sydney Sixers: match preview</h1>"
+            '<a href="https://www.cricket.com.au/matches/CA:40737">Match Centre</a>'
+            "KFC Big Bash League BBL|16 Match 19 MCG Melbourne Friday 1 January, 2027"
+            "<blockquote><p><strong>Melbourne Renegades: </strong>" + ", ".join(["Will Sutherland (c)", *renegades[1:]]) + "</p></blockquote>"
+            "<blockquote><p><strong>Sydney Sixers: </strong>" + ", ".join(["Jack Edwards (c)", *sixers[1:]]) + "</p></blockquote>"
+            "</body></html>"
+        )
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = html.encode("utf-8")
+        response.__enter__.return_value = response
+        with patch.object(loader.urllib.request, "urlopen", return_value=response):
+            squads, evidence = loader._fetch_cricket_australia_published_squads(
+                "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview",
+                {
+                    "cricket_australia_match_id": "40737",
+                    "competition": "Big Bash League 2026-27 — 19th Match",
+                    "date": "2027-01-01",
+                    "venue": "Melbourne Cricket Ground, Melbourne",
+                },
+                ["Melbourne Renegades", "Sydney Sixers"],
+            )
+        self.assertEqual(squads["Melbourne Renegades"], renegades)
+        self.assertEqual(squads["Sydney Sixers"], sixers)
+        self.assertEqual(evidence["match_id"], "40737")
+
     def test_verified_xi_does_not_trim_squads_before_history_collection(self):
         self.run_loader(preserve_published_squads=True)
         data = self.read_research()
@@ -311,18 +352,31 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             loader.load_verified_fixture_squad_snapshot(fixture, fixture["target_match"],
                                                         self.team_names, SystemExit("blocked"))
 
-    def test_preserve_mode_reports_live_source_failures_when_snapshot_is_absent(self):
+    def test_preserve_mode_keeps_configured_rosters_as_unverified_candidates_when_sources_fail(self):
         live_failure = (
             "Squad refresh: all live exact-fixture sources failed: "
             "Cricbuzz HTTP 403 | Cricket Australia HTTP 401"
         )
         with patch.object(loader, "fetch_live_published_squads",
                           side_effect=SystemExit(live_failure)):
-            with self.assertRaisesRegex(
-                SystemExit,
-                r"no verified official snapshot exists.*Cricbuzz HTTP 403.*Cricket Australia HTTP 401",
-            ):
-                loader.main(preserve_published_squads=True)
+            loader.main(preserve_published_squads=True)
+        data = self.read_research()
+        self.assertEqual([len(team["players"]) for team in data["teams"]], [12, 12])
+        self.assertEqual(data["squad_source"]["status"], "configured_squad_candidate")
+        self.assertFalse(data["squad_source"]["refresh_verified"])
+        self.assertFalse(data["squad_source"]["snapshot_verified"])
+        self.assertTrue(data["squad_source"]["live_evidence"]["configured_candidate"])
+        self.assertEqual(data["published_squads"]["status"], "configured_squad_candidate")
+        self.assertIn("HTTP 403", data["squad_source"]["live_refresh_error"])
+
+    def test_configured_candidate_is_never_promoted_to_verified_squad_snapshot(self):
+        live_failure = SystemExit("Cricbuzz HTTP 403")
+        with patch.object(loader, "fetch_live_published_squads", side_effect=live_failure):
+            loader.main(preserve_published_squads=True)
+        data = self.read_research()
+        self.assertNotEqual(data["squad_source"]["status"], "published_match_squads")
+        self.assertFalse(data["squad_source"]["snapshot_verified"])
+        self.assertFalse(data["squad_source"]["refresh_verified"])
 
     def test_squad_refresh_never_uses_cached_names_when_all_live_sources_fail(self):
         with patch.object(loader, "_fetch_cricket_australia_published_squads",
@@ -383,6 +437,24 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             {team: fixture.get("squad_sources", {}).get(team) for team in expected},
             {team: source for team in expected},
         )
+
+
+    def test_fixture_title_team_separator_variants_and_order_are_validated(self):
+        expected = ["Perth Scorchers", "Sydney Thunder"]
+        for title in (
+            "Perth Scorchers v Sydney Thunder: match preview",
+            "Perth Scorchers vs Sydney Thunder: match preview",
+            "Perth Scorchers vs. Sydney Thunder: match preview",
+            "Perth Scorchers versus Sydney Thunder: match preview",
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(loader.title_matches_fixture_teams(title, expected))
+        self.assertFalse(loader.title_matches_fixture_teams(
+            "Sydney Thunder v Perth Scorchers: match preview", expected
+        ))
+        self.assertFalse(loader.title_matches_fixture_teams(
+            "Perth Scorchers v Brisbane Heat: match preview", expected
+        ))
 
 
 if __name__ == "__main__":

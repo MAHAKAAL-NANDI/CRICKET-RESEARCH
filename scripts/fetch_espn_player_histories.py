@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Supplement incomplete squad histories from ESPNcricinfo's player match-history tables.
+"""Collect ESPNcricinfo profile-match summaries as diagnostics only.
 
-The player table links to individual scorecards and exposes match date, format,
-ground, batting summary and bowling figures. The collector never fabricates
-balls/overs that the profile table does not publish, and only accepts exact
-player-profile IDs maintained in the verified registry below.
+Profile tables expose abbreviated match summaries, not independently validated
+full scorecards. Rows are retained under espn_profile_summary_diagnostics and
+must not be counted in recent_matches or the ten-record readiness gate.
 """
 import json
 import re
@@ -16,41 +15,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SOURCE_LABEL = "ESPNcricinfo player match-history and scorecard links"
-PROFILE_IDS = {
-    # Current BBL|16 published squads; ESPNcricinfo profile IDs verified by
-    # exact player-name search and profile-page identity.
-    "hugoburdon": ("1292752", "hugo-burdon"),
-    "matthewgilkes": ("1081730", "matthew-gilkes"),
-    "albertesterhuysen": ("1499151", "albert-esterhuysen"),
-    "willmalajczuk": ("1503855", "will-malajczuk"),
-    # Verified ESPNcricinfo profile ID; Google search is not required for this player.
-    "calvinharrison": ("859899", "calvin-harrison"),
-    "joelcurtis": ("1334874", "joel-curtis"),
-    "reileymark": ("1446917", "reiley-mark"),
-    "aidanoconnor": ("1415033", "aidan-o-connor"),
-    "harrydixon": ("1357423", "harry-dixon"),
-    "samelliott": ("1219974", "sam-elliott"),
-    "matthennig": ("1446921", "matt-hennig"),
-    "callumstow": ("1446918", "callum-stow"),
-    "rileykingsell": ("1451790", "riley-kingsell"),
-    "brycejackson": ("1337529", "bryce-jackson"),
-    "fergusoneill": ("1304286", "fergus-o-neill"),
-    "coreyrocchiccioli": ("1205981", "corey-rocchiccioli"),
-    "jakescott": ("1512023", "jake-scott"),
-    "lachlanhearne": ("1170468", "lachlan-hearne"),
-    "callumvidler": ("1357426", "callum-vidler"),
-    "olipatterson": ("1451793", "oli-patterson"),
-    "thomasbalkin": ("1356604", "thomas-balkin"),
-    # Verified ESPNcricinfo profile identities for the current Strikers/Stars squads.
-    "tomstraker": ("1356606", "tom-straker"),
-    "matthewspoors": ("1062334", "matthew-spoors"),
-    "mitchperry": ("1088619", "mitchell-perry"),
-    # Verified BBL|16 Melbourne Stars published-squad player identities.
-    "austinanlezark": ("1357425", "austin-anlezark"),
-    "liamblackford": ("1295849", "liam-blackford"),
-}
+from scripts.espn_profile_registry import PROFILE_IDS, norm
+from scripts.history_provenance import is_complete_history_provenance
+from scripts.espn_failure_diagnostics import build_espn_failure_view, PROFILE_FAILURES_KEY
+
+
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
     "LIST A": "ODI", "ODI": "ODI", "YODI": "ODI",
@@ -60,10 +33,6 @@ FORMAT_ALIASES = {
     "OTHERT20": "T20", "OTHER T20": "T20",
     "YTEST": "TEST",
 }
-
-
-def norm(value):
-    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
 
 
 def is_t20_fixture_format(value):
@@ -160,27 +129,36 @@ def parse_bowling(value):
 def rows_from_html(html):
     parser = MatchTableParser()
     parser.feed(html)
-    expected = ["match", "bat", "bowl", "date", "ground", "format"]
-    # Cricinfo has deployed both legacy "Bowl" and current "Wkt" headings.
-    # The position of the field remains the third column; accept either label.
-    expected_wkt = ["match", "bat", "wkt", "date", "ground", "format"]
+    required = {"match", "bat", "date", "ground", "format"}
     for table in parser.tables:
         for index, row in enumerate(table):
-            header = [norm(cell.get("value")) for cell in row]
-            if header[:6] not in (expected, expected_wkt):
+            headers = [norm(cell.get("value")) for cell in row]
+            # ESPN omits the bowling column entirely for players with no
+            # bowling entries. Other pages label that column "Wkt" instead
+            # of "Bowl". Accept both observed live layouts.
+            if len(headers) not in (5, 6) or not required.issubset(set(headers)):
                 continue
+            if headers[0] != "match" or headers[1] != "bat":
+                continue
+            bowling_index = next((i for i, value in enumerate(headers)
+                                  if value in {"bowl", "wkt"}), None)
+            if len(headers) == 6 and bowling_index is None:
+                continue
+            if len(headers) == 5 and bowling_index is not None:
+                continue
+            positions = {name: headers.index(name) for name in required}
             result = []
             for cells in table[index + 1:]:
-                if len(cells) < 6:
+                if len(cells) < len(headers):
                     continue
                 result.append({
-                    "match": cells[0].get("value", ""),
-                    "scorecard_url": cells[0].get("href", ""),
-                    "bat": cells[1].get("value", ""),
-                    "bowl": cells[2].get("value", ""),
-                    "date": cells[3].get("value", ""),
-                    "ground": cells[4].get("value", ""),
-                    "format": cells[5].get("value", ""),
+                    "match": cells[positions["match"]].get("value", ""),
+                    "scorecard_url": cells[positions["match"]].get("href", ""),
+                    "bat": cells[positions["bat"]].get("value", ""),
+                    "bowl": cells[bowling_index].get("value", "") if bowling_index is not None else "",
+                    "date": cells[positions["date"]].get("value", ""),
+                    "ground": cells[positions["ground"]].get("value", ""),
+                    "format": cells[positions["format"]].get("value", ""),
                 })
             return result
     return []
@@ -221,11 +199,11 @@ def to_record(row, target_date, player_name, player_id, target_gender="male"):
                 "runs": sum(x["runs"] for x in bowl_figures),
                 "innings_figures": bowl_figures, "status": "overs_not_reported"}
                if bowl_figures is not None else {"status": "did_not_bowl"})
-    fetched_at = datetime.now(timezone.utc).isoformat()
+    # Profile tables are diagnostic summaries, not retrieved scorecards; do not
+    # stamp them with a scorecard retrieval timestamp or provenance fields.
     return {
         "date": date,
         "match_date": date,
-        "fetched_at": fetched_at,
         "opponent": str(row.get("match") or "").strip(),
         "competition": "ESPNcricinfo player match history",
         "venue": str(row.get("ground") or "").strip(),
@@ -249,6 +227,7 @@ def record_key(record):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    original_payload = json.dumps(data, sort_keys=True, ensure_ascii=False)
     target = data.get("target_match") or {}
     if not is_t20_fixture_format(target.get("format")):
         print("ESPNcricinfo history supplement skipped: target is not T20-family.")
@@ -275,63 +254,66 @@ def main():
             profile_path = f"/cricketers/{slug}-{player_id}/matches"
             rows = []
             last_error = None
-            # ESPN's legacy hostname can return 403 from hosted CI runners.
-            # The canonical Cricinfo host serves the same profile/match-history
-            # page and is tried first, with ESPN's hostname as a fallback.
-            for host in ("www.cricinfo.com", "www.espncricinfo.com", "espncricinfo.com"):
-                profile_url = f"https://{host}{profile_path}"
-                try:
-                    rows = rows_from_html(fetch(profile_url))
-                    if rows:
-                        break
+            # Use one canonical provider host. Never rotate hostnames after an
+            # authentication/authorization denial; a 401/403 is a provider block.
+            profile_url = f"https://www.espncricinfo.com{profile_path}"
+            try:
+                rows = rows_from_html(fetch(profile_url))
+                if not rows:
                     last_error = RuntimeError("profile page returned no parseable match-history rows")
-                except Exception as exc:
+            except Exception as exc:
+                code = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+                if code in (401, 403):
+                    last_error = RuntimeError(f"BLOCKED_PROVIDER: ESPNcricinfo HTTP {code}; host fallback is disabled.")
+                else:
                     last_error = exc
             if not rows:
                 failures += 1
-                failure_map = data.setdefault("espncricinfo_direct_failures", {})
+                failure_map = data.setdefault(PROFILE_FAILURES_KEY, {})
                 failure_map[name] = str(last_error or "profile page returned no parseable match-history rows")[:300]
                 print(f"ESPNcricinfo history unavailable for {name}: {str(last_error)[:180]}")
                 continue
-            failure_map = data.setdefault("espncricinfo_direct_failures", {})
+            failure_map = data.setdefault(PROFILE_FAILURES_KEY, {})
             failure_map.pop(name, None)
+            # Profile match-history tables are summaries, not fetched/validated full scorecards.
+            # Retain extracted rows for diagnosis only; they must never enter recent_matches
+            # or count toward the ten-scorecard readiness gate.
             fresh = []
             for row in rows:
                 record = to_record(row, target_date, name, player_id, target_gender)
                 if record:
-                    fresh.append(record)
-            merged = {}
-            for record in fresh + existing:
-                key = record_key(record)
-                if key not in merged or record in existing:
-                    merged[key] = record
-            ordered = sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
-            if len(ordered) == len(existing) and {record_key(x) for x in ordered} == {record_key(x) for x in existing}:
-                if len(ordered) < 10:
-                    failures += 1
-                continue
-            player["recent_matches"] = ordered
-            player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
-            sources = list(player.get("history_sources_checked") or [])
-            if SOURCE_LABEL not in sources:
-                sources.append(SOURCE_LABEL)
-            player["history_sources_checked"] = sources
-            player["history_required_records"] = 10
-            player["history_verified_records"] = len(ordered)
-            player["history_status"] = ("complete_last_10" if len(ordered) >= 10 else
-                                        "partial_verified_history" if ordered else
-                                        "no_verified_records_in_checked_sources")
-            player["history_coverage_note"] = (
-                f"{len(ordered)} verified scorecards retained; profile summaries do not expose balls or overs for every match."
-                if len(ordered) < 10 else
-                "Latest ten verified scorecards; profile summary may omit balls/overs."
+                    diagnostic = dict(record)
+                    for field in (
+                        "match_id", "source", "source_url", "source_name", "fetched_at",
+                        "retrieved_at", "content_sha256", "sources",
+                    ):
+                        diagnostic.pop(field, None)
+                    diagnostic["profile_id"] = str(player_id)
+                    diagnostic["identity_status"] = "name_match_only_unverified"
+                    diagnostic["verification_status"] = "unverified_profile_summary"
+                    diagnostic["verification_note"] = (
+                        "Abbreviated profile row only; no independent identity corroboration "
+                        "or fetched and validated full scorecard."
+                    )
+                    fresh.append(diagnostic)
+            player["espn_profile_summary_diagnostics"] = fresh
+            retained_count = sum(
+                1 for record in existing
+                if is_complete_history_provenance(record)
+                and str(record.get("opponent") or "").strip()
+                and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+                and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
             )
             changed += 1
-            print(f"{name}: ESPNcricinfo supplied {len(fresh)} rows; retained {len(ordered)}/10 verified records.")
-            if len(ordered) < 10:
+            if retained_count < 10:
                 failures += 1
+            print(f"{name}: ESPNcricinfo profile summary produced {len(fresh)} diagnostic rows; "
+                  f"existing verified history retained at {retained_count}/10. Summary rows do not count.")
     print(f"ESPNcricinfo history supplement updated {changed} players; unresolved players: {failures}.")
-    if changed:
+    data["espncricinfo_direct_failures"] = build_espn_failure_view(data)
+    # Persist only real diagnostic/failure-map changes; avoid rewriting the
+    # research snapshot on a no-op collector run.
+    if json.dumps(data, sort_keys=True, ensure_ascii=False) != original_payload:
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 1 if failures else 0
 

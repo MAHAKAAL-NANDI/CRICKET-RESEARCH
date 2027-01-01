@@ -8,6 +8,7 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     from scripts.player_name_aliases import canonical_player_name
@@ -88,6 +89,10 @@ KNOWN_EYESCORES_T20_RECORDS = {
 KNOWN_PROFILE_LINKS = {
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
+    # Exact player identities verified against Cricbuzz and Cricket Australia/CREX profiles for this live recovery.
+    "michaelarcher": ("1468542", "michael-archer"),
+    "matthennig": ("1481312", "matt-hennig"),
+    "jakescott": ("1464717", "jake-scott"),
     # Exact Cricbuzz profile identities independently matched to the current
     # Hobart Hurricanes / Melbourne Stars published squads.
     "timward": ("17937", "tim-ward"),
@@ -239,6 +244,22 @@ def fetch(url):
         if response.status != 200:
             raise RuntimeError("HTTP " + str(response.status) + " for " + url)
         return response.read().decode("utf-8", errors="replace")
+
+
+
+def is_cricbuzz_page_url(value):
+    """Accept only HTTPS pages on Cricbuzz's canonical or mobile host."""
+    try:
+        parsed=urlsplit(str(value or "").strip())
+        _=parsed.port
+        return (
+            parsed.scheme=="https"
+            and parsed.hostname is not None
+            and parsed.hostname.casefold().rstrip(".") in {"www.cricbuzz.com","m.cricbuzz.com","cricbuzz.com"}
+            and parsed.username is None and parsed.password is None
+        )
+    except (TypeError,ValueError):
+        return False
 
 
 def profile_map(profile_source_urls):
@@ -481,6 +502,25 @@ def collection_player_names(team, xi_verified, xi_teams, full_published_squads=F
     }
 
 
+
+def fixture_profile_sources(match):
+    """Resolve fixture-bound Cricbuzz squad and scorecard pages, including mobile links."""
+    scorecard_url=str(match.get("cricbuzz_match_url") or "").strip()
+    squad_url=str(match.get("cricbuzz_squad_url") or "").strip()
+    if not squad_url:
+        fixture_sources=match.get("sources") or []
+        if isinstance(fixture_sources,str):
+            fixture_sources=[fixture_sources]
+        squad_url=next(
+            (str(url) for url in fixture_sources
+             if "/cricket-match-squads/" in str(url) and is_cricbuzz_page_url(url)),
+            "",
+        )
+    return list(dict.fromkeys(
+        url for url in (squad_url,scorecard_url) if is_cricbuzz_page_url(url)
+    ))
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     try:
@@ -505,22 +545,7 @@ def main():
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_date):
         print("Cricbuzz player-history supplement skipped: target date is invalid.")
         return 0
-    scorecard_url = str(match.get("cricbuzz_match_url") or "").strip()
-    squad_url = str(match.get("cricbuzz_squad_url") or "").strip()
-    if not squad_url:
-        fixture_sources = match.get("sources") or []
-        if isinstance(fixture_sources, str):
-            fixture_sources = [fixture_sources]
-        squad_url = next(
-            (str(url) for url in fixture_sources
-             if "/cricket-match-squads/" in str(url)
-             and str(url).startswith("https://www.cricbuzz.com/")),
-            "",
-        )
-    profile_sources = [
-        url for url in (squad_url, scorecard_url)
-        if url.startswith("https://www.cricbuzz.com/")
-    ]
+    profile_sources = fixture_profile_sources(match)
     if not profile_sources:
         print("Cricbuzz player-history supplement skipped: fixture-bound squad/scorecard URLs are unavailable.")
         return 0
@@ -546,6 +571,19 @@ def main():
             if not canonical_name:
                 continue
             player["name"] = canonical_name
+            profile = profiles.get(profile_norm(canonical_name))
+            if profile:
+                player_id, slug = profile
+                profile_url = (
+                    "https://www.cricbuzz.com/profiles/"
+                    + str(player_id) + "/" + str(slug)
+                )
+                if player.get("cricbuzz_profile_url") != profile_url:
+                    player.pop("cricket_australia_player_id_status", None)
+                    player.pop("cricket_australia_identity_scan_target_key", None)
+                    player.pop("cricket_australia_identity_profile", None)
+                player["cricbuzz_profile_url"] = profile_url
+                player["cricbuzz_profile_id"] = str(player_id)
             existing = player.get("recent_matches") or []
             coverage = player.get("history_career_coverage") or {}
             if (player.get("history_status") == "complete_career_under_10"

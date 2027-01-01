@@ -120,6 +120,11 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
             if not is_t20:
                 continue
             rows = []
+            rejected_diagnostics = list(player.get("history_provenance_rejected_diagnostics") or [])
+            rejected_seen = {
+                str(item.get("match_id") or "") for item in rejected_diagnostics
+                if isinstance(item, dict)
+            }
             player_checked_at = str(player.get("history_checked_at") or checked or "").strip()
             for source_row in player.get("recent_matches") or []:
                 record_format = canonical_t20_format(source_row.get("format"))
@@ -128,6 +133,20 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
                     continue
                 row = canonicalize_history_record(source_row, player_checked_at)
                 if not is_complete_history_provenance(row):
+                    match_id = str(source_row.get("match_id") or "").strip()
+                    if match_id and match_id not in rejected_seen:
+                        missing_timestamp = not str(
+                            source_row.get("fetched_at") or source_row.get("retrieved_at") or ""
+                        ).strip()
+                        rejected_diagnostics.append({
+                            "match_id": match_id,
+                            "source_url": str(source_row.get("source_url") or source_row.get("source") or ""),
+                            "reason": (
+                                "missing_record_level_retrieval_timestamp"
+                                if missing_timestamp else "incomplete_or_invalid_record_provenance"
+                            ),
+                        })
+                        rejected_seen.add(match_id)
                     continue
                 if not isinstance(row.get("batting"), dict) or not row.get("batting"):
                     continue
@@ -140,6 +159,8 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
                 rows.append(row)
                 if len(rows) == 10:
                     break
+            if rejected_diagnostics:
+                player["history_provenance_rejected_diagnostics"] = rejected_diagnostics[-50:]
             player["recent_matches"] = rows
             player["history_target_records"] = 10
             player["history_required_records"] = 10

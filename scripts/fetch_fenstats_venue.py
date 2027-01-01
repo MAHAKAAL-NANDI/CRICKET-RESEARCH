@@ -20,6 +20,8 @@ VENUE_SLUGS={
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "sydney cricket ground":"sydney-cricket-ground",
+    "melbourne cricket ground":"melbourne-cricket-ground",
+    "mcg":"melbourne-cricket-ground",
     # FenStats indexes the current sponsor name under Bellerive Oval.
     "ninja stadium (bellerive oval)":"bellerive-oval-hobart",
     "ninja stadium":"bellerive-oval-hobart",
@@ -186,6 +188,11 @@ def apply_filtered_rows(data, venue, fresh_records, coverage_audit=None):
     data["venue_last_10_matches"]=ordered
     data["venue_last_10_source"]=f"Filtered exact-ground T20-family records ({gender}); deduplicated by date and innings runs"
     same=data.get("same_ground_last_5") or {}
+    # A failed/empty FenStats request is not evidence that an independently
+    # audited Cricsheet or other provider coverage index is invalid. Preserve
+    # that audit and its rows instead of clearing it during provider failure.
+    if not fresh_records and coverage_audit is None:
+        return ordered
     target=data.get("target_match") or {}
     team_names=[target.get("team_1"), target.get("team_2")]
     # Preserve independently collected team-specific history when a provider's
@@ -287,10 +294,52 @@ def select_matches_panel(panels):
         candidates.append((row_count, panel))
     return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
+def select_t20_family_match_panels(html, gender):
+    """Select the exhaustive T20s and T20I match tables for the active gender only.
+
+    FenStats renders separate nested venue panes for T20s, T20I, ODI, Tests and
+    women's formats. Choosing the largest table across the whole page can pick
+    an ODI table (often much larger), which is then rejected by the 20-over
+    score filter and leaves the venue sample empty.
+    """
+    starts = list(re.finditer(
+        r"""<div\b(?=[^>]*class=["'][^"']*\bvpane\b)[^>]*>""",
+        str(html or ""), re.I | re.S,
+    ))
+    selected = []
+    for index, match in enumerate(starts):
+        tag = match.group(0)
+        pane_gender = re.search(r"""\bdata-g=["']([^"']+)["']""", tag, re.I)
+        pane_format = re.search(r"""\bdata-f=["']([^"']+)["']""", tag, re.I)
+        wanted_pane_gender = "womens" if gender == "female" else "mens"
+        if not pane_gender or not pane_format or pane_gender.group(1).casefold() != wanted_pane_gender:
+            continue
+        format_name = pane_format.group(1)
+        if format_name not in {"T20s", "T20I"}:
+            continue
+        end = starts[index + 1].start() if index + 1 < len(starts) else len(html)
+        pane_html = html[match.end():end]
+        panels = re.findall(
+            r"""<section\b(?=[^>]*data-sec=["']matches["'])[^>]*>(.*?)</section>""",
+            pane_html, re.I | re.S,
+        )
+        panel = select_matches_panel(panels)
+        if panel is not None:
+            selected.append((format_name, panel))
+    return selected
+
+
 def exhaustive_match_index(panel):
-    """Return an audit only when the expanded FenStats table matches its declared total."""
+    """Return an audit only when all rows reconcile with FenStats' declared total."""
     plain = _plain(panel)
     match = re.search(r"\bshow\s+all\s+(\d+)\s+matches\b", plain, re.I)
+    if not match:
+        match = re.search(r"\ball\s+(\d+)\s*[·•]\s*(?:T20s|T20I)\b", plain, re.I)
+    if not match:
+        match = re.search(
+            r"\bevery\s+(?:T20s|T20I)\s+match\b.*?\((\d+)\s+matches\)",
+            plain, re.I,
+        )
     if not match:
         return None
     declared_total = int(match.group(1))
@@ -325,53 +374,64 @@ def main():
         # FenStats renders recent-match panels as HTML tables inside
         # section[data-sec=matches]. Read the Last 20 panel and select the
         # ten newest completed scorecards before the target fixture.
-        panels=re.findall(r"""<section\b(?=[^>]*data-sec=["']matches["'])[^>]*>(.*?)</section>""",html,re.I|re.S)
-        selected=select_matches_panel(panels)
-        if selected is None:
-            raise RuntimeError("FenStats page did not expose a recent-matches T20 scorecard panel.")
-        rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
-        index_audit=exhaustive_match_index(selected)
-        if index_audit is None:
+        selected_panels=select_t20_family_match_panels(html,page_gender)
+        selected_formats={format_name for format_name,_ in selected_panels}
+        if selected_formats != {"T20s","T20I"}:
             raise RuntimeError(
-                "FenStats expanded venue index is not exhaustive: the declared "
-                "Show all N matches total is missing or does not match dated table rows."
+                "FenStats page must expose exhaustive T20s and T20I panels for the selected gender; "
+                f"found {sorted(selected_formats)}."
             )
+        declared_total=0
+        observed_total=0
+        for panel_format,selected in selected_panels:
+            index_audit=exhaustive_match_index(selected)
+            if index_audit is None:
+                raise RuntimeError(
+                    f"FenStats {panel_format} index is not exhaustive: declared match total "
+                    "is missing or does not match dated table rows."
+                )
+            declared_total+=index_audit["declared_total"]
+            observed_total+=index_audit["observed_total"]
+            rows=re.findall(r"<tr\b[^>]*>(.*?)</tr>",selected,re.I|re.S)
+            canonical_format="T20I" if panel_format=="T20I" else "T20"
+            for row in rows:
+                date_text=_plain(_cell(row,"Date"))
+                if not date_text: continue
+                date=parse_date(date_text)
+                if not date or (target_date and date>=target_date): continue
+                match_cell=_cell(row,"Match")
+                teams=_team_names(match_cell)
+                if len(teams)!=2: continue
+                first=_plain(_cell(row,"1st innings"))
+                second=_plain(_cell(row,"2nd innings"))
+                result=_plain(_cell(row,"Result"))
+                # Do not mix rain/DLS/revised-target fixtures into the regulation
+                # T20-family ground sample, even when a provider displays a winner label.
+                excluded_text=" ".join((match_cell,result))
+                if re.search(r"\b(DLS|Duckworth|revised target|rain[- ]cut|abandoned|no result)\b",excluded_text,re.I):
+                    continue
+                if not first or not second or second in {"–","-"} or not result or "result not recorded" in result.casefold():
+                    continue
+                score=first+" vs "+second
+                if not innings_within_t20_limit(score):
+                    continue
+                records.append({
+                    "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
+                    "venue":venue,"format":canonical_format,"gender":page_gender,"gender_evidence":page_gender,
+                    "competition":canonical_format+" at "+venue,
+                    "source":url,"source_url":url,"match_id":"fenstats:"+canonical_format+":"+date+":"+":".join(teams),
+                    "validation_status":"verified","scorecard_verified":True,
+                    "validation_method":"fenstats_exact_ground_mens_t20_family_scorecard_table"
+                })
         coverage_audit={
             "complete":True,
             "source_url":url,
-            **index_audit,
+            "declared_total":declared_total,
+            "observed_total":observed_total,
             "format":"T20",
+            "format_family":["T20","T20I"],
             "gender":page_gender,
         }
-        for row in rows:
-            date_text=_plain(_cell(row,"Date"))
-            if not date_text: continue
-            date=parse_date(date_text)
-            if not date or (target_date and date>=target_date): continue
-            match_cell=_cell(row,"Match")
-            teams=_team_names(match_cell)
-            if len(teams)!=2: continue
-            first=_plain(_cell(row,"1st innings"))
-            second=_plain(_cell(row,"2nd innings"))
-            result=_plain(_cell(row,"Result"))
-            # Do not mix rain/DLS/revised-target fixtures into the regulation
-            # T20 ground sample, even when a provider displays a winner label.
-            excluded_text=" ".join((match_cell,result))
-            if re.search(r"\b(DLS|Duckworth|revised target|rain[- ]cut|abandoned|no result)\b",excluded_text,re.I):
-                continue
-            if not first or not second or second in {"–","-"} or not result or "result not recorded" in result.casefold():
-                continue
-            score=first+" vs "+second
-            if not innings_within_t20_limit(score):
-                continue
-            records.append({
-                "date":date,"teams":teams[0]+" vs "+teams[1],"score":score,"result":result,
-                "venue":venue,"format":"T20","gender":page_gender,"gender_evidence":page_gender,
-                "competition":"T20 at "+venue,
-                "source":url,"source_url":url,"match_id":"fenstats:"+date+":"+":".join(teams),
-                "validation_status":"verified","scorecard_verified":True,
-                "validation_method":"fenstats_exact_ground_mens_t20_scorecard_table"
-            })
         if len(records)<10:
             raise RuntimeError("FenStats page yielded only "+str(len(records))+" completed pre-match T20 scorecards; ten are required.")
     except Exception as exc:

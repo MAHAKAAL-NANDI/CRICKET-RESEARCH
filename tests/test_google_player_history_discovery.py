@@ -5,6 +5,23 @@ from scripts.fetch_espncricinfo_statsguru_direct import GooglePlayerSearchParser
 
 
 class GooglePlayerDiscoveryTests(unittest.TestCase):
+    def test_registry_profile_candidate_is_checked_even_when_google_has_candidates(self):
+        from scripts.fetch_google_player_histories import resolve_google_profile
+
+        discovered = [
+            {"url": "https://www.espncricinfo.com/cricketers/unrelated-111"},
+            {"url": "https://www.espncricinfo.com/cricketers/possible-match-222"},
+        ]
+        def fetcher(url):
+            if "austin-anlezark-1357425" in url:
+                return "<html><head><title>Austin Anlezark | ESPNcricinfo</title></head></html>"
+            return "<html><head><title>Different Player | ESPNcricinfo</title></head></html>"
+
+        with patch("scripts.fetch_google_player_histories.google_profile_candidates", return_value=discovered):
+            profile = resolve_google_profile("Austin Anlezark", fetcher=fetcher)
+        self.assertEqual(profile["player_id"], "1357425")
+        self.assertTrue(profile["registry_fallback"])
+
     def test_extracts_exact_espn_profile_from_google_redirect(self):
         parser = GooglePlayerSearchParser()
         parser.feed('<a href="/url?q=https%3A%2F%2Fstats.espncricinfo.com%2Fci%2Fengine%2Fplayer%2F12345.html&sa=U">Shreyas Iyer profile</a>')
@@ -29,10 +46,6 @@ class GooglePlayerDiscoveryTests(unittest.TestCase):
         parser = GooglePlayerSearchParser()
         parser.feed('<a href="http://stats.espncricinfo.com/ci/engine/player/12345.html">Shreyas Iyer</a>')
         self.assertEqual(parser.anchors, [])
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
@@ -89,6 +102,7 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
             "match_id": "cricsheet:123", "date": "2026-12-01", "opponent": "Team A vs Team B",
             "format": "T20", "gender": "male", "source": "https://cricsheet.org/downloads/all_json.zip",
             "source_name": "Cricket Australia official scorecard",
+            "fetched_at": "2026-12-25T00:00:00Z",
             "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
         }
         invalid = {
@@ -117,3 +131,16 @@ class GoogleCricbuzzDiscoveryFailClosedTests(unittest.TestCase):
         )
         self.assertEqual(candidates[0]["match_id"], "12345")
         self.assertEqual(candidates[0]["player_id"], "678")
+
+    def test_google_identity_matcher_accepts_shared_austin_home_fixture(self):
+        from pathlib import Path
+        from scripts.fetch_google_player_histories import ProfileIdentityParser, profile_identity_matches
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_profile_austin_anlezark_heading_synthetic.html"
+        parser = ProfileIdentityParser()
+        parser.feed(fixture.read_text(encoding="utf-8"))
+        self.assertTrue(profile_identity_matches(parser, "Austin Anlezark"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -27,6 +27,19 @@ CLUB_ID = "1001105"
 KNOWN_PLAYER_IDS = {
     "joelcurtis": "4490271",
     "albertesterhuysen": "6131206",
+    "matthennig": "4490252",
+    "michaelarcher": "6131190",
+    "oliverpeake": "6131191",
+    "corerocchiccioli": "6131209",
+    "brycejackson": "4490274",
+    "fergusoneill": "3544519",
+    "joshbrown": "4490247",
+    "willsutherland": "4490245",
+    "callumstow": "4490283",
+    "harrydixon": "3544502",
+    "jordansilk": "6129332",
+    "samelliott": "4490261",
+    "jakefrasermcgurk": "3544514",
 }
 
 
@@ -202,7 +215,9 @@ def scorecard_is_valid(html, player_name):
     folded = text.casefold()
     if norm(player_name) not in norm(text):
         return False
-    if "top end t20" not in folded:
+    is_top_end = "top end t20" in folded or "2024 top end series" in folded
+    is_t20 = "t20" in folded or bool(re.search(r"\b20\s+overs?\s+maximum\b", folded))
+    if not (is_top_end and is_t20):
         return False
     if (any(term in folded for term in ("no result", "abandoned", "match abandoned", "cancelled"))
             or re.search(r"\bdls\b|duckworth|revised target|rain rule", folded)):
@@ -361,14 +376,17 @@ def collect_player(player, target_date):
             continue
         fresh.append({
             "date": date,
+            "match_date": date,
             "opponent": row.get("opponent") or "Opponent not listed",
             "competition": "Top End T20 Series",
             "format": "T20",
             "gender": "male",
             "source": scorecard_url,
+            "source_url": scorecard_url,
             "sources": [scorecard_url, batting_url, bowling_url],
             "match_id": "cricclubs_ntd:" + match_id,
             "source_name": "Northern Territory Cricket Top End T20 scorecard",
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
             "batting": batting,
             "bowling": bowling,
         })

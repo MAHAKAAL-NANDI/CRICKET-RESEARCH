@@ -14,23 +14,37 @@ class HistoryProvenanceTests(unittest.TestCase):
         self.assertEqual(row["source_name"], "Cricsheet T20 archive")
         self.assertEqual(row["source_url"], row["source"])
         self.assertEqual(row["match_date"], row["date"])
-        self.assertEqual(row["fetched_at"], "2026-12-25T00:00:00Z")
-        self.assertTrue(is_complete_history_provenance(row))
+        # A player-level verification timestamp is not evidence that this
+        # individual scorecard was retrieved at that time.
+        self.assertNotIn("fetched_at", row)
+        self.assertFalse(is_complete_history_provenance(row))
 
     def test_known_provider_hosts_get_canonical_source_names(self):
         cases = [
             ("https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40736", "Cricket Australia official scorecard"),
             ("https://m.cricbuzz.com/live-cricket-scorecard/123/test", "Cricbuzz scorecard"),
             ("https://www.espncricinfo.com/series/example/scorecard/123", "ESPNcricinfo scorecard"),
+            ("https://stats.espncricinfo.com/ci/engine/player/123.html", "ESPNcricinfo scorecard"),
+            ("https://www.pcb.com.pk/pakistan-shaheens-tour-to-australia-202425/match/35669.html", "Pakistan Cricket Board official scorecard"),
+            ("https://core.espncricinfo.com/series/example/scorecard/123", "ESPNcricinfo scorecard"),
         ]
         for url, expected in cases:
             with self.subTest(url=url):
-                row = canonicalize_history_record({
+                source_record = {
                     "match_id": "match-1", "date": "2026-12-01", "source": url,
+                    "fetched_at": "2026-12-25T00:00:00Z",
                     "batting": {"runs": 4}, "bowling": {"status": "did_not_bowl"},
-                }, "2026-12-25T00:00:00Z")
+                }
+                row = canonicalize_history_record(
+                    source_record, "2026-12-25T00:00:00Z"
+                )
                 self.assertEqual(row["source_name"], expected)
-                self.assertTrue(is_complete_history_provenance(row))
+                if "espncricinfo.com" in url:
+                    # Every ESPN subdomain is recognized, but no ESPN row is
+                    # readiness evidence until fetched bytes can be verified.
+                    self.assertFalse(is_complete_history_provenance(row))
+                else:
+                    self.assertTrue(is_complete_history_provenance(row))
 
     def test_unknown_host_requires_explicit_source_name(self):
         row = canonicalize_history_record({
@@ -48,6 +62,20 @@ class HistoryProvenanceTests(unittest.TestCase):
         for timestamp in ("", "2026-12-25T00:00:00", "2099-12-25T00:00:00Z"):
             with self.subTest(timestamp=timestamp):
                 self.assertFalse(is_complete_history_provenance({**base, "fetched_at": timestamp}))
+
+    def test_trailing_dot_and_idna_espn_hosts_are_rejected(self):
+        urls = (
+            "https://www.espncricinfo.com./series/example/scorecard/123",
+            "https://ｅｓｐｎｃｒｉｃｉｎｆｏ.com/series/example/scorecard/123",
+        )
+        for url in urls:
+            with self.subTest(url=url):
+                row = canonicalize_history_record({
+                    "match_id": "espn_scorecard:123", "date": "2026-12-01",
+                    "source": url, "fetched_at": "2026-12-25T00:00:00Z",
+                    "batting": {"runs": 4}, "bowling": {"wickets": 0},
+                })
+                self.assertFalse(is_complete_history_provenance(row))
 
     def test_rejects_insecure_or_credential_bearing_source_urls(self):
         base = {

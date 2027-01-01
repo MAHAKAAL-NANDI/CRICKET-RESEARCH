@@ -8,6 +8,8 @@ from scripts.fetch_google_player_histories import (
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
     merge_known_scorecard_candidates, collection_failure_reason,
+    classify_google_search_error, validate_google_search_page,
+    parse_cricmetric_scorecard, google_cricmetric_match_candidates,
 )
 
 
@@ -22,7 +24,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
 
     def test_low_record_count_without_source_error_remains_a_readiness_failure(self):
         reason = collection_failure_reason(8, [], "partial_verified_history")
-        self.assertEqual(reason, "Only 8/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
+        self.assertEqual(reason, "Only 8/10 verified T20-family records after Cricbuzz, Cricmetric and ESPN Google searches.")
 
     def test_direct_script_bootstraps_repository_root_before_package_import(self):
         source = (Path(__file__).resolve().parents[1] / "scripts" /
@@ -53,7 +55,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         profile = resolve_google_profile("Sample Player", searcher=searcher, fetcher=fetcher)
         self.assertEqual(profile["player_id"], "12345")
 
-    def test_verified_registry_profile_is_used_when_google_returns_no_links(self):
+    def test_registry_profile_candidate_is_used_when_google_returns_no_links(self):
         # These squad players have independently reviewed profile IDs in the
         # shared ESPN registry; Google link parsing must not be the only route.
         for name, profile_slug in (
@@ -71,6 +73,16 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
             )
             self.assertEqual(profile["player_id"], profile_slug.rsplit("-", 1)[-1])
             self.assertTrue(profile.get("registry_fallback"))
+
+    def test_registry_profile_does_not_hide_google_403(self):
+        import urllib.error
+        error = urllib.error.HTTPError("https://www.google.com/search", 403, "blocked", {}, None)
+        with self.assertRaisesRegex(RuntimeError, "search_blocked_403"):
+            resolve_google_profile(
+                "Hugo Burdon",
+                searcher=lambda _url: (_ for _ in ()).throw(error),
+                fetcher=lambda _url: '<title>Hugo Burdon Profile - ESPNcricinfo</title>',
+            )
 
     def test_google_profile_discovery_repeats_distinct_queries_and_deduplicates(self):
         calls = []
@@ -101,7 +113,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
                 fetcher=lambda _url: '<title>Sample Player Profile - ESPNcricinfo</title>',
             )
 
-    def test_google_discovered_history_requires_real_scorecard_id(self):
+    def test_google_profile_summary_rows_are_diagnostic_only(self):
         google_html = (
             '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'
         )
@@ -119,16 +131,73 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
             if url.endswith("/matches"):
                 return matches_html
             return profile_html
-        player = {"name": "Sample Player", "recent_matches": []}
+        player = {
+            "name": "Sample Player",
+            "recent_matches": [{
+                "date": "2026-12-10", "opponent": "Legacy Summary",
+                "match_id": "espn_scorecard:98764",
+                "source": "https://www.espncricinfo.com/series/example/scorecard/98764/full-scorecard",
+                "source_url": "https://www.espncricinfo.com/series/example/scorecard/98764/full-scorecard",
+                "source_name": "ESPNcricinfo scorecard",
+                "fetched_at": "2026-12-10T12:00:00Z",
+                "batting": {"runs": 12}, "bowling": {"status": "did_not_bowl"},
+            }],
+            "history_verified_records": 2, "history_status": "partial_verified_history",
+        }
         count = collect_player_history(
             player, "2026-12-28",
             searcher=lambda _url: google_html,
             fetcher=fetcher,
         )
-        self.assertEqual(count, 1)
-        self.assertEqual(player["recent_matches"][0]["match_id"], "espn_scorecard:98765")
-        self.assertTrue(player["recent_matches"][0]["source"].startswith("https://"))
-        self.assertEqual(player["history_verified_records"], 1)
+        self.assertEqual(count, 0)
+        self.assertEqual(player["recent_matches"], [])
+        # The only retained row was ESPN-hosted legacy profile data and is
+        # intentionally purged; its old count/status cannot survive the purge.
+        self.assertEqual(player["history_verified_records"], 0)
+        self.assertEqual(player["history_status"], "partial_verified_history")
+        self.assertEqual(len(player["espn_profile_summary_diagnostics"]), 1)
+        diagnostic = player["espn_profile_summary_diagnostics"][0]
+        self.assertEqual(diagnostic["diagnostic_source"], "ESPNcricinfo profile match summary")
+        self.assertNotIn("match_id", diagnostic)
+        self.assertNotIn("source_url", diagnostic)
+        self.assertNotIn("fetched_at", diagnostic)
+        self.assertEqual(diagnostic["identity_status"], "name_match_only_unverified")
+        self.assertEqual(verified_t20_history_count(player["recent_matches"], "2026-12-28", "male"), 0)
+
+    def test_ten_google_profile_summary_rows_never_complete_history(self):
+        google_html = '<a href="https://www.espncricinfo.com/cricketers/sample-player-12345">Sample Player</a>'
+        profile_html = '<title>Sample Player Profile - ESPNcricinfo</title>'
+        rows = "".join(
+            f'<tr><td><a href="https://www.espncricinfo.com/series/example/scorecard/{90000+i}/full-scorecard">Team A vs Team B</a></td>'
+            f'<td>34</td><td>1/20</td><td>{i:02d}-Dec-2026</td><td>Ground</td><td>T20</td></tr>'
+            for i in range(1, 11)
+        )
+        matches_html = '<table><tr><th>Match</th><th>Bat</th><th>Bowl</th><th>Date</th><th>Ground</th><th>Format</th></tr>' + rows + '</table>'
+        def fetcher(url):
+            return matches_html if url.endswith("/matches") else profile_html
+        player = {"name": "Sample Player", "recent_matches": [], "history_verified_records": 0}
+        count = collect_player_history(player, "2026-12-28",
+            searcher=lambda _url: google_html, fetcher=fetcher)
+        self.assertEqual(count, 0)
+        self.assertEqual(player["recent_matches"], [])
+        self.assertNotEqual(player.get("history_status"), "complete_last_10")
+        self.assertEqual(player["history_verified_records"], 0)
+        self.assertEqual(len(player["espn_profile_summary_diagnostics"]), 10)
+
+    def test_google_401_403_and_challenges_are_classified_as_blocked(self):
+        import urllib.error
+        for status in (401, 403):
+            with self.subTest(status=status):
+                error = urllib.error.HTTPError("https://www.google.com/search", status, "blocked", {}, None)
+                reason = classify_google_search_error(error, "Google profile discovery")
+                self.assertIn(f"search_blocked_{status}", reason)
+        self.assertIn("search_challenge", classify_google_search_error(RuntimeError("CAPTCHA recaptcha challenge")))
+        self.assertIn("search_challenge_consent", classify_google_search_error(RuntimeError("consent.google.com before you continue")))
+        for status in (401, 403):
+            with self.subTest(page_status=status):
+                page = type("Response", (), {"status_code": status, "text": "blocked"})()
+                with self.assertRaisesRegex(RuntimeError, f"search_blocked_{status}"):
+                    validate_google_search_page(page)
 
 
     def test_google_discovered_womens_history_is_tagged_female(self):
@@ -144,7 +213,8 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         player = {"name": "Sample Player", "recent_matches": []}
         collect_player_history(player, "2026-12-28", target_gender="female",
             searcher=lambda _url: google_html, fetcher=fetcher)
-        self.assertEqual(player["recent_matches"][0]["gender"], "female")
+        self.assertEqual(player["recent_matches"], [])
+        self.assertEqual(player["espn_profile_summary_diagnostics"][0]["gender"], "female")
 
 
 class GoogleCricbuzzScorecardTests(unittest.TestCase):
@@ -207,6 +277,17 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         self.assertEqual({(x["match_id"], x["player_id"]) for x in parser.matches},
                          {("159243", "18415"), ("159244", "18415"), ("159245", None), ("159246", None)})
 
+    def test_cricbuzz_google_403_is_preserved_when_no_fallback_exists(self):
+        from unittest.mock import patch
+        with patch("scripts.fetch_google_player_histories.google_cricbuzz_match_candidates",
+                   side_effect=RuntimeError("search_blocked_403: Google refused discovery")):
+            with self.assertRaisesRegex(RuntimeError, "search_blocked_403"):
+                collect_google_cricbuzz_scorecards(
+                    {"name": "Player Without Registry Candidate"},
+                    "2026-12-31", searcher=lambda _url: None,
+                    fetcher=lambda _url: None,
+                )
+
     def test_verified_calvin_fallback_ids_are_used_when_google_returns_no_candidates(self):
         candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2026-12-30")
         self.assertEqual(len(candidates), 9)
@@ -264,6 +345,17 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
             searcher=lambda _url: html,
         )
         self.assertEqual([x["match_id"] for x in found], ["159243"])
+
+    def test_alternate_cricbuzz_scorecard_url_family_is_parsed(self):
+        from scripts.fetch_google_player_histories import GoogleCricbuzzPerformanceParser
+
+        parser = GoogleCricbuzzPerformanceParser()
+        parser.feed(
+            '<a href="https://m.cricbuzz.com/cricket-match/12345/example-match">'
+            'scorecard</a>'
+        )
+        self.assertEqual(parser.matches[0]["match_id"], "12345")
+        self.assertIsNone(parser.matches[0]["player_id"])
 
     def test_google_search_keeps_generic_scorecard_candidate_with_known_player_id(self):
         html = (
@@ -357,5 +449,125 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         self.assertEqual(player["recent_matches"][0]["source_name"], "Cricbuzz scorecard")
 
 
+
+    def test_parses_full_cricmetric_t20_scorecard_for_exact_player_row(self):
+        html = """
+        <div class="panel panel-default">
+          <div class="panel-heading"><b>
+            <a href="https://cricmetric.com/team.py?team=Melbourne%20Renegades%20Academy">Melbourne Renegades Academy</a>
+            vs <a href="https://cricmetric.com/team.py?team=Adelaide%20Strikers%20Academy">Adelaide Strikers Academy</a>
+          </b><br>Aug 22, 2025 |
+          <a href="https://cricmetric.com/venue.py?venue=Cazalys%20Arena&amp;format=OTHER_T20&amp;category=Men">Cazalys Arena</a>
+          </div>
+          <div class="panel-body"><div>Melbourne Renegades Academy won the match</div></div>
+          <div class="panel-heading">Melbourne Renegades Academy Inning : 134/9 (20.0 ov)</div>
+          <table class="table"><tbody>
+            <tr><th>Batter</th><th>R</th><th>B</th><th>SR</th><th>4s</th><th>6s</th><th>WPA</th></tr>
+            <tr><td class="player"><a href="https://cricmetric.com/playerstats.py?player=MW%20Archer">MW Archer</a><br><div>not out</div></td>
+              <td class="number">24</td><td class="number">14</td><td class="number">171.4</td>
+              <td class="number">4</td><td class="number">0</td><td class="number">0.083</td></tr>
+          </tbody></table>
+        </div>
+        """
+        record = parse_cricmetric_scorecard(
+            html, "Michael Archer", "2027-01-01", "male", "tet2025_22"
+        )
+        self.assertIsNotNone(record)
+        self.assertEqual(record["date"], "2025-08-22")
+        self.assertEqual(record["opponent"], "Adelaide Strikers Academy")
+        self.assertEqual(record["batting"]["runs"], 24)
+        self.assertEqual(record["batting"]["balls"], 14)
+        self.assertEqual(record["bowling"]["status"], "did_not_bowl")
+        self.assertEqual(record["source_name"], "Cricmetric scorecard")
+        self.assertEqual(record["match_id"], "cricmetric_tet2025_22")
+
+    def test_rejects_cricmetric_no_result_scorecard(self):
+        html = """
+        <div class="panel-heading">
+          <a href="https://cricmetric.com/team.py?team=Melbourne%20Renegades%20Academy">Melbourne Renegades Academy</a>
+          vs <a href="https://cricmetric.com/team.py?team=Adelaide%20Strikers%20Academy">Adelaide Strikers Academy</a>
+          Aug 22, 2025 |
+          <a href="https://cricmetric.com/venue.py?venue=Cazalys&amp;format=OTHER_T20&amp;category=Men">Cazalys</a>
+        </div>
+        <div>No result</div>
+        """
+        self.assertIsNone(parse_cricmetric_scorecard(
+            html, "Michael Archer", "2027-01-01", "male", "tet2025_22"
+        ))
+
+    def test_google_cricmetric_discovery_unwraps_result_urls(self):
+        html = (
+            '<a href="/url?q=https%3A%2F%2Fcricmetric.com%2Fmatch%2Ftet2025_22">'
+            'Top End T20 scorecard</a>'
+        )
+        candidates, errors = google_cricmetric_match_candidates(
+            "Michael Archer", searcher=lambda _url: html
+        )
+        self.assertIn("tet2025_22", candidates)
+        self.assertEqual(errors, [])
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class DuckDuckGoFallbackDiscoveryTests(unittest.TestCase):
+    def test_ddg_redirect_parser_unwraps_direct_source_url(self):
+        from scripts.fetch_google_player_histories import duckduckgo_search_links
+        target = "https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting"
+        html = '<a href="https://duckduckgo.com/l/?uddg=' + __import__("urllib.parse", fromlist=["quote"]).quote(target, safe="") + '">result</a>'
+        links = duckduckgo_search_links("sample query", searcher=lambda _url: html)
+        self.assertEqual(links, [target])
+
+    def test_cricbuzz_discovery_uses_ddg_when_google_has_no_parseable_links(self):
+        from scripts.fetch_google_player_histories import google_cricbuzz_match_candidates
+        target = "https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting"
+        ddg_html = '<a href="' + target + '">Calvin Harrison</a>'
+        def searcher(url):
+            return ddg_html if "html.duckduckgo.com" in url else "<html><body>no links</body></html>"
+        candidates = google_cricbuzz_match_candidates("Calvin Harrison", "2026-12-30", "18415", searcher=searcher)
+        self.assertEqual(candidates, [{"match_id": "159243", "player_id": "18415", "url": target}])
+
+    def test_espn_profile_discovery_uses_ddg_when_google_has_no_parseable_links(self):
+        from scripts.fetch_google_player_histories import google_profile_candidates
+        target = "https://www.espncricinfo.com/cricketers/sample-player-12345"
+        ddg_html = '<a href="' + target + '">Sample Player profile</a>'
+        def searcher(url):
+            return ddg_html if "html.duckduckgo.com" in url else "<html><body>no links</body></html>"
+        candidates = google_profile_candidates("Sample Player", searcher=searcher)
+        self.assertEqual(candidates, [{
+            "url": target, "slug": "sample-player", "player_id": "12345",
+            "label": "result",
+        }])
+
+    def setUp(self):
+        from scripts import fetch_google_player_histories as module
+        module._DDG_BREAKER.update({"open": False, "reason": ""})
+
+    def test_http_202_opens_run_wide_ddg_breaker(self):
+        import urllib.error
+        from scripts import fetch_google_player_histories as module
+        calls = []
+
+        def deferred(url):
+            calls.append(url)
+            raise urllib.error.HTTPError(url, 202, "Accepted", {}, None)
+
+        with self.assertRaisesRegex(module.DuckDuckGoChallengeError, "HTTP 202"):
+            module.duckduckgo_search_links("first query", searcher=deferred)
+        self.assertEqual(module.duckduckgo_search_links("second query", searcher=deferred), [])
+        self.assertEqual(len(calls), 1)
+
+    def test_http_200_challenge_html_opens_run_wide_ddg_breaker(self):
+        from scripts import fetch_google_player_histories as module
+        calls = []
+
+        def challenged(url):
+            calls.append(url)
+            return "<html><div class='anomaly-modal'>automated requests</div></html>"
+
+        with self.assertRaisesRegex(module.DuckDuckGoChallengeError, "challenge HTML"):
+            module.duckduckgo_search_links("first query", searcher=challenged)
+        self.assertEqual(module.duckduckgo_search_links("second query", searcher=challenged), [])
+        self.assertEqual(len(calls), 1)
+

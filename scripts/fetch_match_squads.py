@@ -5,6 +5,7 @@ import re
 import hashlib
 import sys
 import urllib.request
+import urllib.parse
 from html.parser import HTMLParser
 from html import unescape
 from datetime import datetime, timezone
@@ -18,6 +19,16 @@ FIXTURE = ROOT / "data" / "fixture.json"
 def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
+
+def title_matches_fixture_teams(title, expected):
+    """Match ordered fixture team names separated by common cricket title forms."""
+    normalized_title = re.sub(r"\s+", " ", str(title or "")).strip()
+    pattern = (
+        r"^\s*" + re.escape(str(expected[0]))
+        + r"\s+(?:v|vs\.?|versus)\s+"
+        + re.escape(str(expected[1])) + r"(?:\s*[:|,-].*|\s*)$"
+    )
+    return bool(re.search(pattern, normalized_title, flags=re.I))
 
 ROLE_ALIASES = {
     "batsman": "Batsman", "batter": "Batsman", "batters": "Batsman",
@@ -140,10 +151,10 @@ def _fetch_cricbuzz_published_squads(url, target, expected):
             html = response.read().decode("utf-8", errors="replace")
     except Exception as exc:
         raise SystemExit(f"Squad refresh: live Cricbuzz fetch failed: {exc}") from exc
-    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
+    title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S) or re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     page_identity = norm(title)
-    if norm(expected[0] + " vs " + expected[1]) not in page_identity or "squads" not in page_identity:
+    if not title_matches_fixture_teams(title, expected):
         raise SystemExit("Squad refresh: live page title does not match both fixture teams and squads page.")
     competition_tokens = [token for token in re.findall(r"[a-z0-9]+", str(target.get("competition") or "").casefold()) if len(token) > 2]
     if competition_tokens and sum(token in page_identity for token in competition_tokens) < min(2, len(competition_tokens)):
@@ -234,11 +245,17 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     except Exception as exc:
         raise SystemExit(f"Squad refresh: live Cricket Australia fetch failed: {exc}") from exc
 
-    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
+    title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S) or re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
     title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
-    if norm(expected[0] + " v " + expected[1]) not in norm(title):
+    page_identity = norm(title)
+    if not title_matches_fixture_teams(title, expected):
         raise SystemExit("Squad refresh: Cricket Australia article title does not match both fixture teams.")
-    if f"CRICKET_MATCH_{match_id}" not in html:
+    has_embedded_match_id = f"CRICKET_MATCH_{match_id}" in html
+    has_match_centre_link = (
+        f"/matches/CA:{match_id}" in html
+        or f"/matches/CA%3A{match_id}" in html
+    )
+    if not (has_embedded_match_id or has_match_centre_link):
         raise SystemExit("Squad refresh: Cricket Australia article does not reference the configured match ID.")
 
     plain = unescape(re.sub(r"<[^>]+>", " ", html))
@@ -277,7 +294,12 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
 
     venue = str(target.get("venue") or "")
     venue_tokens = [token for token in re.findall(r"[a-z0-9]+", venue.casefold()) if len(token) > 3]
-    if venue_tokens and sum(token in norm(plain) for token in venue_tokens) < min(2, len(venue_tokens)):
+    is_mcg_alias = "melbournecricketground" in norm(venue)
+    mcg_named = bool(re.search(r"\bMCG\b|Melbourne Cricket Ground", plain, flags=re.I))
+    venue_matches = mcg_named if is_mcg_alias else (
+        not venue_tokens or sum(token in norm(plain) for token in venue_tokens) >= min(2, len(venue_tokens))
+    )
+    if not venue_matches:
         raise SystemExit("Squad refresh: Cricket Australia article venue does not match the configured fixture.")
 
     parser = CricketAustraliaSquadParser()
@@ -290,7 +312,10 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
         label, names_text = match.groups()
         team = next((name for name in expected if norm(name) == norm(label)), None)
         if team:
-            names = [re.sub(r"\s+", " ", name).strip() for name in names_text.split(",")]
+            names = [
+                re.sub(r"\s+", " ", re.sub(r"\s*\((?:C|WK)\)\s*", " ", name, flags=re.I)).strip()
+                for name in names_text.split(",")
+            ]
             names = [name for name in names if name and norm(name) not in {"unchanged"}]
             if team in live:
                 raise SystemExit(f"Squad refresh: duplicate squad paragraph for {team}.")
@@ -419,6 +444,52 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
     }
 
 
+def load_configured_squad_candidate(fixture, target, expected, live_error):
+    """Keep fixture-bound names available for research without calling them verified.
+
+    This fallback is only for the pre-research preserve mode. It deliberately
+    marks the roster as a candidate so the published-squad report validator and
+    Telegram readiness gate continue to reject it until a live page or a
+    separately verified official snapshot is available.
+    """
+    date = str(target.get("date") or "").strip()
+    key = "|".join([str(expected[0]), str(expected[1]), date])
+    source = str(fixture.get("squad_source") or "").strip()
+    parsed = urllib.parse.urlparse(source)
+    host = (parsed.hostname or "").casefold()
+    match_id = str(target.get("cricbuzz_match_id") or "").strip()
+    path_match = re.fullmatch(
+        r"/cricket-match-squads/" + re.escape(match_id) + r"/[^/]+/?",
+        parsed.path,
+    ) if match_id else None
+    if (parsed.scheme != "https" or host not in {"cricbuzz.com", "www.cricbuzz.com", "m.cricbuzz.com"}
+            or parsed.username or parsed.password or not path_match):
+        raise SystemExit("Squad refresh: configured candidate must use the exact HTTPS Cricbuzz fixture URL.") from live_error
+    configured = fixture.get("squads") or {}
+    if set(configured) != set(expected):
+        raise SystemExit("Squad refresh: configured candidate must contain both exact fixture teams.") from live_error
+    normalized = {}
+    for team in expected:
+        names = [re.sub(r"\\s+", " ", str(name)).strip() for name in (configured.get(team) or [])]
+        if (len(names) < 11 or len(names) > 30 or any(not name for name in names)
+                or len({norm(name) for name in names}) != len(names)):
+            raise SystemExit("Squad refresh: configured candidate roster is incomplete or has duplicate names for " + team + ".") from live_error
+        normalized[team] = names
+    return normalized, {
+        "provider": "Cricbuzz fixture-configured candidate",
+        "source_url": source,
+        "fixture_key": key,
+        "fixture_match_id": match_id,
+        "configured_at": datetime.now(timezone.utc).isoformat(),
+        "verification_status": "unverified_candidate",
+        "configured_candidate": True,
+        "live_refresh_verified": False,
+        "snapshot_verified": False,
+        "live_fetch_error": str(live_error),
+        "team_counts": {team: len(names) for team, names in normalized.items()},
+    }
+
+
 def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     target = fixture.get("target_match") or {}
@@ -453,9 +524,18 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         # cached squad snapshot for a live, exact-fixture refresh.
         if not preserve_published_squads:
             raise
-        live_squads, live_evidence = load_verified_fixture_squad_snapshot(
-            fixture, target, expected, live_error
-        )
+        try:
+            live_squads, live_evidence = load_verified_fixture_squad_snapshot(
+                fixture, target, expected, live_error
+            )
+        except SystemExit:
+            # Do not stop before player-history collection merely because the
+            # provider blocks the live roster fetch. Preserve the configured
+            # names as explicitly unverified candidates; report validation
+            # remains blocked and no Telegram delivery can occur.
+            live_squads, live_evidence = load_configured_squad_candidate(
+                fixture, target, expected, live_error
+            )
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -575,7 +655,9 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     data["teams"] = output
     data["squad_source"] = {
         "source": source, "sources": team_sources,
-        "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
+        "status": ("official_playing_xi" if filter_to_xi else
+                   "configured_squad_candidate" if live_evidence.get("configured_candidate") else
+                   "published_match_squads"),
         "fixture_key": key,
         "snapshot_loaded_at": checked,
         "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
@@ -585,11 +667,13 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
                  if apply_verified_xi else "Verified official XI retained; squad extras removed."
                  if filter_to_xi else
+                 "Configured squad candidates retained for history research only; roster verification is still pending." if live_evidence.get("configured_candidate") else
                  "Full published squads retained for independent player-history collection; official XI filtering is deferred." if preserve_published_squads else
                  "Published squads for this fixture; not the official playing XI.")
     }
     data["published_squads"] = {
-        "source": source, "sources": team_sources, "status": "published_match_squads",
+        "source": source, "sources": team_sources,
+        "status": "configured_squad_candidate" if live_evidence.get("configured_candidate") else "published_match_squads",
         "fixture_key": key, "snapshot_loaded_at": checked,
         "refresh_verified": bool(live_evidence.get("live_refresh_verified")),
         "snapshot_verified": bool(live_evidence.get("snapshot_verified")),
@@ -600,10 +684,15 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = [len(team["players"]) for team in output]
     stage = ("verified official XI after full-squad collection" if apply_verified_xi else
-             "verified official XI" if filter_to_xi else "full published squads")
+             "verified official XI" if filter_to_xi else
+             "configured unverified squad candidates" if live_evidence.get("configured_candidate") else
+             "full published squads")
     if live_evidence.get("live_refresh_verified"):
         print(f"Fetched live published squads: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
         print("Verified live source page identity, fixture ID, competition and both roster columns.")
+    elif live_evidence.get("configured_candidate"):
+        print(f"Preserved configured squad candidates: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
+        print("WARNING: live source refresh failed; names remain unverified candidates. Published-squad readiness and Telegram delivery stay blocked.")
     else:
         print(f"Loaded verified official squad snapshot: {expected[0]} {counts[0]}, {expected[1]} {counts[1]}; source={source}")
         print("Live source refresh failed; exact-fixture snapshot integrity, source, age, provider IDs and all squad names passed validation.")

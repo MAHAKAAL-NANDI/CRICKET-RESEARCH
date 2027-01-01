@@ -10,6 +10,7 @@ class T20HistoryGenderTests(unittest.TestCase):
                 "date": f"2026-12-{i:02d}", "opponent": f"Opponent {i}",
                 "source": "https://cricsheet.org/downloads/all_json.zip",
                 "source_name": "Cricket Australia official scorecard",
+                "fetched_at": "2026-12-25T00:00:00Z",
                 "batting": {"runs": 0}, "bowling": {"status": "did_not_bowl"},
             }
             for i in range(1, 13)

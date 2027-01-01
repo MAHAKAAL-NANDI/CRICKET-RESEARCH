@@ -13,8 +13,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 780  # 420s player gap fill + 180s scorecards + 180s short-career audit
+TOTAL_BUDGET_SECONDS = 55 * 60
+GOOGLE_RESERVE_SECONDS = 1680  # 900s player gap fill + 180s scorecards + 600s identity/short-career audit
 
 # Collect match-level report panels first. Long player-history providers must
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
@@ -33,14 +33,14 @@ PRIMARY_COLLECTORS = (
     ("player histories / Cricket Australia", "fetch_cricket_australia_histories.py", 600),
     ("player histories / PCB Top End", "fetch_pcb_top_end_histories.py", 300),
     ("player histories / Pavilion T20 Max", "fetch_pavilion_t20_max_histories.py", 480),
-    ("player histories / BigBallsData", "fetch_bigballsdata_histories.py", 480),
+    ("player histories / BigBallsData", "fetch_bigballsdata_histories.py", 1200),
 )
 
 # Google scorecards fill match panels before the longer Google player-history
 # sweep, while all evidence still passes the exact-ground and format validators.
 GOOGLE_GAP_FILL = (
     ("Google gap-fill / independently validated scorecards", "google_it_bridge.py", 180),
-    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 420),
+    ("Google gap-fill / player-scoped T20 histories", "fetch_google_player_histories.py", 900),
 )
 
 # Optional player-history supplementation only. It runs after Google and all
@@ -53,27 +53,35 @@ OPTIONAL_FALLBACK_COLLECTORS = (
 # gap filling; any later optional Statsguru record causes the short-career
 # reconciliation gate to fail safely.
 SHORT_CAREER_AUDITS = (
-    ("short-career audit / AdvanceCricket", "audit_advancecricket_short_careers.py", 180),
+    ("identity evidence + short-career audit / CA + Cricbuzz + career profiles", "audit_advancecricket_short_careers.py", 600),
 )
+
+
+def _readiness_command(script):
+    """Run a local readiness check with a short, explicit bound."""
+    try:
+        return subprocess.run(
+            [sys.executable, "-u", str(ROOT / "scripts" / script)],
+            cwd=ROOT, capture_output=True, text=True, timeout=20, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        print(f"Readiness checkpoint timed out: {script}; continuing collection.", flush=True)
+        return None
 
 
 def _report_is_ready():
     """Persist the latest player ledger, then stop collection only on full validation."""
-    ledger = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "update_player_history_ledger.py")],
-        cwd=ROOT, capture_output=True, text=True, timeout=60, check=False,
-    )
-    if ledger.returncode:
+    ledger = _readiness_command("update_player_history_ledger.py")
+    if ledger is None or ledger.returncode:
         print("Readiness checkpoint: player-history ledger is not yet valid; continuing.", flush=True)
-        if getattr(ledger, "stdout", ""):
+        if ledger is not None and getattr(ledger, "stdout", ""):
             print(getattr(ledger, "stdout", "")[-1500:], flush=True)
-        if getattr(ledger, "stderr", ""):
+        if ledger is not None and getattr(ledger, "stderr", ""):
             print(getattr(ledger, "stderr", "")[-1500:], flush=True)
         return False
-    check = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "validate_squad_preview.py")],
-        cwd=ROOT, capture_output=True, text=True, timeout=60, check=False,
-    )
+    check = _readiness_command("validate_squad_preview.py")
+    if check is None:
+        return False
     if check.returncode == 0:
         print("EARLY STOP: complete published-squad report passed every readiness gate.", flush=True)
         if getattr(check, "stdout", ""):
@@ -99,22 +107,27 @@ def _run_group(group, *, deadline, failures, env=None, reserve_seconds=0, label_
                 run_env["FORCE_HISTORY_REFRESH"] = "1"
             elif script == "fetch_bigballsdata_histories.py":
                 run_env["FORCE_HISTORY_REFRESH"] = "true"
+        run_env["PYTHONUNBUFFERED"] = "1"
+        collector_timeout = min(cap, max(1, int(remaining - reserve_seconds)))
+        started = time.monotonic()
         try:
             result = subprocess.run(
-                [sys.executable, str(ROOT / "scripts" / script)],
+                [sys.executable, "-u", str(ROOT / "scripts" / script)],
                 cwd=ROOT, env=run_env,
-                timeout=min(cap, max(1, int(remaining - reserve_seconds))),
+                timeout=collector_timeout,
                 check=False,
             )
         except subprocess.TimeoutExpired:
-            failures.append((label, script, "timeout"))
-            print(f"WARNING: {label} timed out; continuing.", flush=True)
+            elapsed = int(time.monotonic() - started)
+            failures.append((label, script, f"timeout after {elapsed}s (limit {collector_timeout}s)"))
+            print(f"WARNING: {label} timed out after {elapsed}s (limit {collector_timeout}s); continuing.", flush=True)
             continue
+        elapsed = int(time.monotonic() - started)
         if result.returncode:
-            failures.append((label, script, f"exit {result.returncode}"))
-            print(f"WARNING: {label} failed ({result.returncode}); continuing.", flush=True)
+            failures.append((label, script, f"exit {result.returncode} after {elapsed}s"))
+            print(f"WARNING: {label} failed ({result.returncode}) after {elapsed}s; continuing.", flush=True)
         else:
-            print(f"OK: {label} completed.", flush=True)
+            print(f"OK: {label} completed in {elapsed}s.", flush=True)
         # Each provider writes verified evidence directly. Refresh the ledger
         # and validate the complete report now; do not run later providers once
         # every required section and published-squad history is already ready.

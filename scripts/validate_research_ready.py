@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Fail closed unless official XIs, player histories and venue panels are verified."""
+import hashlib
+import html
 import json
 import re
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 from pathlib import Path
 try:
@@ -187,6 +190,115 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
     return None
 
 
+def _normalized_audit_host(host):
+    """Normalize DNS hostnames safely before evidence allowlist checks."""
+    try:
+        return str(host or "").rstrip(".").encode("idna").decode("ascii").casefold()
+    except (UnicodeError, ValueError):
+        return ""
+
+
+
+def _identity_norm(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
+def _identity_date_in_body(body, iso_date):
+    try:
+        day=datetime.strptime(str(iso_date),"%Y-%m-%d").date()
+    except ValueError:
+        return False
+    variants=(day.isoformat(),day.strftime("%B %d, %Y"),day.strftime("%b %d, %Y"),
+              day.strftime("%d %B %Y"),day.strftime("%d %b %Y"),day.strftime("%d/%m/%Y"))
+    folded=" ".join(str(body or "").casefold().split())
+    return any(value.casefold() in folded for value in variants)
+
+
+def _has_identity_corroboration(player):
+    """Validate official CA identity plus independent Cricbuzz profile evidence.
+
+    Provider IDs are provider-specific: CA's stable player ID must occur in its
+    official profile response, while Cricbuzz's distinct ID must be bound to its
+    canonical profile URL. Both sources must agree on exact player name and DOB;
+    the independent profile must also list the current team and country.
+    """
+    identity=player.get("history_identity_corroboration")
+    if not isinstance(identity,dict):
+        return False
+    stable_id=str(identity.get("stable_player_id") or "").strip()
+    player_name=str(identity.get("player_name") or player.get("name") or "").strip()
+    dob=str(identity.get("date_of_birth") or "").strip()
+    team=str(identity.get("team") or "").strip()
+    country=str(identity.get("country") or "").strip()
+    evidence=identity.get("source_evidence")
+    if not all((stable_id,player_name,dob,team,country)) or not isinstance(evidence,list) or len(evidence)!=2:
+        return False
+
+    official_hosts={"apiv2.cricket.com.au"}
+    independent_hosts={"cricbuzz.com"}
+    found_official=False
+    found_independent=False
+    verified_hosts=set()
+    for item in evidence:
+        if not isinstance(item,dict):
+            return False
+        source_url=str(item.get("source_url") or "").strip()
+        source_id=str(item.get("source_player_id") or "").strip()
+        body=item.get("response_body")
+        digest=str(item.get("content_sha256") or "").strip().casefold()
+        retrieved_at=str(item.get("retrieved_at") or "").strip()
+        if not isinstance(body,str) or not body or len(body)>2_000_000:
+            return False
+        try:
+            parsed=urlparse(source_url)
+            _=parsed.port
+            host=_normalized_audit_host(parsed.hostname).removeprefix("www.")
+            timestamp=datetime.fromisoformat(retrieved_at.replace("Z","+00:00"))
+        except (TypeError,ValueError):
+            return False
+        if (parsed.scheme!="https" or not host or parsed.username is not None
+                or parsed.password is not None or timestamp.tzinfo is None
+                or timestamp>datetime.now(timezone.utc)):
+            return False
+        if host not in official_hosts | independent_hosts:
+            return False
+        if not re.fullmatch(r"[0-9a-f]{64}",digest) or hashlib.sha256(body.encode("utf-8")).hexdigest()!=digest:
+            return False
+        if _identity_norm(player_name) not in _identity_norm(body) or not _identity_date_in_body(body,dob):
+            return False
+        if host in official_hosts:
+            if found_official or source_id!=stable_id or stable_id not in body:
+                return False
+            try:
+                payload=json.loads(body)
+                rows=payload.get("players") or []
+                row=next((entry for entry in rows if isinstance(entry,dict)
+                          and str(entry.get("id") or "")==stable_id),None)
+            except (TypeError,ValueError):
+                return False
+            if not row or _identity_norm(row.get("displayName"))!=_identity_norm(player_name):
+                return False
+            found_official=True
+        else:
+            if found_independent:
+                return False
+            match=re.fullmatch(r"/profiles/(\d+)/[a-z0-9-]+/?",parsed.path,re.I)
+            if not match or source_id!=match.group(1):
+                return False
+            heading_match=re.search(r"<h1\b[^>]*>(.*?)</h1>",body,re.I|re.S)
+            if not heading_match:
+                return False
+            heading=html.unescape(re.sub(r"<[^>]+>"," ",heading_match.group(1)))
+            if _identity_norm(heading)!=_identity_norm(player_name):
+                return False
+            normalized_body=" ".join(body.casefold().split())
+            if (" ".join(team.casefold().split()) not in normalized_body
+                    or " ".join(country.casefold().split()) not in normalized_body):
+                return False
+            found_independent=True
+        verified_hosts.add(host)
+    return found_official and found_independent and len(verified_hosts)==2
+
 def validate_player_history_coverage(player):
     """Require ten verified appearances or structured, reconciled proof of a shorter career."""
     import re
@@ -210,15 +322,15 @@ def validate_player_history_coverage(player):
         evidence=player.get("history_no_appearances_evidence")
         if not isinstance(evidence,list) or len(evidence)!=2:
             return False, f"{name} zero-appearance status requires exactly two independent source audits."
-        official_hosts={"cricket.com.au","icc-cricket.com"}
-        independent_hosts={"espncricinfo.com","cricbuzz.com","cricsheet.org","cricketarchive.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","pcb.com.pk"}
+        independent_hosts={"cricbuzz.com","cricsheet.org","cricketarchive.com","statz.ai"}
         seen_hosts=set()
         for item in evidence:
             if not isinstance(item,dict):
                 return False, f"{name} zero-appearance evidence has an invalid structure."
             url=str(item.get("source_url") or "").strip()
             parsed=urlparse(url)
-            host=(parsed.hostname or "").casefold()
+            host=_normalized_audit_host(parsed.hostname)
             if host.startswith("www."): host=host[4:]
             digest=str(item.get("content_sha256") or "").casefold()
             retrieved=str(item.get("retrieved_at") or "")
@@ -243,6 +355,8 @@ def validate_player_history_coverage(player):
             seen_hosts.add(host)
         if len(seen_hosts)!=2 or not any(host in official_hosts for host in seen_hosts) or not any(host in independent_hosts for host in seen_hosts):
             return False, f"{name} zero-appearance status requires distinct official and independent source hosts."
+        if not _has_identity_corroboration(player):
+            return False, f"{name} zero-appearance audit lacks stable player ID, DOB, team and country corroboration from two sources."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} zero-appearance coverage is missing its source-check timestamp or source list."
         return True, ""
@@ -260,9 +374,12 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
-        # Cricinfo canonical host is distinct from espncricinfo.com.
-        independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","advancecricket.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com","pcb.com.pk"}
+        # Independent career databases supplement official scorecards for audited short careers.
+        independent_hosts={
+            "cricsheet.org","cricbuzz.com","cricketarchive.com",
+            "advancecricket.com","cricombo.com","statz.ai",
+        }
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
         if len(expected_ids)!=len(records) or "" in expected_ids:
             return False, f"{name} short-career records are missing unique real scorecard identifiers."
@@ -298,7 +415,7 @@ def validate_player_history_coverage(player):
                     return False, f"{name} official scorecard evidence contains duplicate URLs."
                 for source_value in source_urls:
                     source_parsed = urlparse(str(source_value or ""))
-                    source_host = (source_parsed.hostname or "").casefold()
+                    source_host = _normalized_audit_host(source_parsed.hostname)
                     if source_host.startswith("www."):
                         source_host = source_host[4:]
                     source_is_official = (
@@ -325,6 +442,8 @@ def validate_player_history_coverage(player):
             return False, f"{name} short-career coverage requires one official and one independent source."
         if len(seen_hosts)<2:
             return False, f"{name} short-career coverage requires distinct source hosts."
+        if not _has_identity_corroboration(player):
+            return False, f"{name} short-career audit lacks stable player ID, DOB, team and country corroboration from two sources."
         if not player.get("history_checked_at") or not player.get("history_sources_checked"):
             return False, f"{name} short-career coverage is missing its source-check timestamp or source list."
         return True, ""

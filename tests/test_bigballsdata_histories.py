@@ -64,6 +64,55 @@ class BigBallsDataHistoryTests(unittest.TestCase):
         self.assertEqual(MODULE.competition_series("T20 Max"), "T20 Max")
         self.assertEqual(MODULE.competition_series("Top End T20 Series"), "Top End T20")
 
+    def test_accepts_exact_top_end_global_super_league_and_mackay_series_labels(self):
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Top End T20 Series 2025"}, "Top End T20 Series"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Top End T20 Series 2024"}, "Top End T20 Series 2024"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Global Super League 2026"}, "Global Super League 2026"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Mackay T20 Championship 2025"}, "Mackay T20 Championship 2025"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Global Super League 2026"}, "Global Super League"
+        ))
+        self.assertTrue(MODULE.belongs_to_series(
+            {"league": "Mackay T20 Championship 2025"}, "Mackay T20 Championship"
+        ))
+
+    def test_fetch_series_matches_uses_offset_pagination(self):
+        calls = []
+        original = MODULE.request_json
+
+        def fake_request(path, api_key):
+            query = MODULE.urllib.parse.parse_qs(path.split("?", 1)[1])
+            offset = int(query["offset"][0])
+            limit = int(query["limit"][0])
+            calls.append((offset, limit, query["series"][0]))
+            pages = {
+                0: [{"id": "m1"}, {"id": "m2"}],
+                2: [{"id": "m3"}],
+            }
+            return {"data": {"matches": pages.get(offset, [])}}
+
+        MODULE.request_json = fake_request
+        try:
+            rows = MODULE.fetch_series_matches(
+                "test-key", "Top End T20 Series", max_rows=5, page_size=2
+            )
+        finally:
+            MODULE.request_json = original
+
+        self.assertEqual([row["id"] for row in rows], ["m1", "m2", "m3"])
+        self.assertEqual(calls, [
+            (0, 2, "Top End T20 Series"),
+            (2, 2, "Top End T20 Series"),
+        ])
+
     def test_filters_big_bash_and_vitality_blast_series_independently(self):
         self.assertTrue(MODULE.belongs_to_series(
             {"league": "Vitality Blast Men 2025"}, "Vitality Blast"
@@ -208,6 +257,37 @@ class BigBallsDataHistoryTests(unittest.TestCase):
         self.assertEqual(merged[0]["batting"]["runs"], 40)
         self.assertEqual(merged[0]["bowling"]["wickets"], 0)
         self.assertEqual(len(merged[0]["sources"]), 2)
+
+
+
+    def test_first_429_opens_run_wide_breaker_and_records_retry_after(self):
+        calls = []
+        original = MODULE.urllib.request.urlopen
+
+        def limited(request, timeout=0):
+            calls.append(request.full_url)
+            raise MODULE.urllib.error.HTTPError(
+                request.full_url, 429, "Too Many Requests",
+                {"Retry-After": "90"}, None,
+            )
+
+        MODULE.RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
+        MODULE.urllib.request.urlopen = limited
+        observed_state = {}
+        try:
+            with self.assertRaises(MODULE.ProviderRateLimitError):
+                MODULE.request_json("/v1/cricket/matches", "test-key")
+            observed_state = dict(MODULE.RATE_LIMIT_STATE)
+            with self.assertRaises(MODULE.ProviderRateLimitError):
+                MODULE.request_json("/v1/cricket/matches/second", "test-key")
+        finally:
+            MODULE.urllib.request.urlopen = original
+            MODULE.RATE_LIMIT_STATE.update({"active": False, "retry_after": ""})
+
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(observed_state["active"])
+        self.assertEqual(observed_state["retry_after"], "90")
+        self.assertTrue(calls[0].split("?")[0].endswith("/v1/cricket/matches"))
 
 
 if __name__ == "__main__":

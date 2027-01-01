@@ -12,6 +12,25 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
+def _identity_source_evidence(urls, stable_id, dob, team, country, player_name="Example Player"):
+    import hashlib, json
+    day=__import__("datetime").date.fromisoformat(dob)
+    official_body=json.dumps({"players":[{"id":stable_id,"displayName":player_name,"dob":dob}]})
+    independent_body=(
+        f"<html><h1>{player_name}</h1><img alt='{country}'>"
+        f"<div>Born {day.strftime('%B %d, %Y')}</div>"
+        f"<div>Teams {team}</div><h3>ICC RANKINGS</h3></html>"
+    )
+    official_url="https://apiv2.cricket.com.au/web/players?playerIds="+stable_id
+    independent_url="https://www.cricbuzz.com/profiles/123/"+__import__("re").sub(r"[^a-z0-9]+","-",player_name.casefold()).strip("-")
+    return [
+        {"source_url":official_url,"source_player_id":stable_id,"retrieved_at":"2026-12-29T10:00:00Z",
+         "response_body":official_body,"content_sha256":hashlib.sha256(official_body.encode()).hexdigest()},
+        {"source_url":independent_url,"source_player_id":"123","retrieved_at":"2026-12-29T10:01:00Z",
+         "response_body":independent_body,"content_sha256":hashlib.sha256(independent_body.encode()).hexdigest()},
+    ]
+
+
 class SquadPreviewValidationTests(unittest.TestCase):
     def sample(self):
         names = ["Team A", "Team B"]
@@ -143,6 +162,31 @@ class SquadPreviewValidationTests(unittest.TestCase):
             with patch.object(MODULE, "DATA", path):
                 MODULE.main()
 
+    def test_unverified_configured_squad_candidate_cannot_pass_preview_gate(self):
+        data = self.sample()
+        data["squad_source"] = {
+            "source": "https://www.cricbuzz.com/cricket-match-squads/12345/test",
+            "status": "configured_squad_candidate",
+            "fixture_key": "Team A|Team B|2099-12-20",
+            "refresh_verified": False,
+            "snapshot_verified": False,
+            "note": "Configured names are unverified candidates only.",
+        }
+        with self.assertRaisesRegex(SystemExit, "no fixture-bound published squad"):
+            self.validate(data)
+
+    def test_published_match_squad_without_live_or_snapshot_verification_is_rejected(self):
+        data = self.sample()
+        data["squad_source"] = {
+            "source": "https://www.cricbuzz.com/cricket-match-squads/12345/test",
+            "status": "published_match_squads",
+            "fixture_key": "Team A|Team B|2099-12-20",
+            "refresh_verified": False,
+            "snapshot_verified": False,
+        }
+        with self.assertRaisesRegex(SystemExit, "no fixture-bound published squad"):
+            self.validate(data)
+
     def test_rejects_player_history_missing_row_level_provenance(self):
         cases = {
             "source_name": ("source_name",),
@@ -250,12 +294,17 @@ class SquadPreviewValidationTests(unittest.TestCase):
         player["recent_matches"] = []
         player["history_verified_records"] = 0
         player["history_status"] = "no_prior_appearances_confirmed"
+        player["history_identity_corroboration"] = {
+            "stable_player_id": "test-player-123", "date_of_birth": "2004-01-01",
+            "team": "Example Team", "country": "Example Country",
+            "source_evidence": _identity_source_evidence([], "test-player-123", "2004-01-01", "Example Team", "Example Country", player["name"]),
+        }
         player["history_no_appearances_evidence"] = [
             {"source_url":"https://www.cricket.com.au/players/example","source_name":"Official board",
              "player_name":player["name"],"career_t20_appearances":0,"match_ids":[],
              "finding":"No senior T20 appearances recorded","content_sha256":"a"*64,
              "retrieved_at":"2026-12-29T10:00:00Z"},
-            {"source_url":"https://www.espncricinfo.com/cricketers/example","source_name":"Independent archive",
+            {"source_url":"https://cricsheet.org/players/example","source_name":"Independent archive",
              "player_name":player["name"],"career_t20_appearances":0,"match_ids":[],
              "finding":"No T20 scorecards found; no senior T20 appearances","content_sha256":"b"*64,
              "retrieved_at":"2026-12-29T10:01:00Z"},

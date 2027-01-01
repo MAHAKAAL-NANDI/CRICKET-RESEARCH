@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Fetch all-T20 innings logs directly from public ESPNcricinfo Statsguru pages."""
+"""Fetch all-T20 innings logs directly from public ESPNcricinfo Statsguru pages.
+
+The collector deliberately does not route requests through proxies: a provider
+403 can reduce coverage in hosted runners, but proxying would obscure source
+access provenance and risk circumventing provider controls. Treat that trade-off
+as a provider-blocked state and keep report readiness fail-closed.
+"""
 import json, os, re, sys, tempfile, threading, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -8,13 +14,17 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"research.json"
-PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
+if str(ROOT) not in sys.path:
+    sys.path.insert(0,str(ROOT))
+from scripts.espn_profile_registry import PLAYER_IDS, norm as registry_name_key, name_key, identity_name_matches
+from scripts.espn_failure_diagnostics import build_espn_failure_view, STATSGURU_FAILURES_KEY
+from scripts.history_provenance import is_complete_history_provenance
+
+# Legacy direct-name aliases remain for historical records not in the shared registry.
+LEGACY_PLAYER_IDS={"Wahidullah Zadran":"1411737","Tom Moores":"788101"}
 PLAYER_META_URL="https://raw.githubusercontent.com/robjhyndman/cricketdata/master/data/player_meta.rda"
 PLAYER_META_ROWS=None
 PLAYER_META_LOCK=threading.Lock()
-
-def name_key(value):
-    return " ".join(re.sub(r"[^a-z0-9]+"," ",str(value or "").casefold()).split())
 
 def find_id_in_meta(name, rows):
     wanted=name_key(name)
@@ -85,6 +95,30 @@ class StatsTables(HTMLParser):
             table=self.table_stack.pop(); self.row_stack.pop(); self.cell_stack.pop()
             if table: self.tables.append(table)
 
+class PlayerIdentityParser(HTMLParser):
+    """Capture visible title/heading identity before accepting Statsguru rows."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.identity_text=[]
+        self._capture=None
+    def handle_starttag(self,tag,attrs):
+        if tag in ("title","h1"):
+            self._capture=tag
+    def handle_data(self,data):
+        if self._capture:
+            value=" ".join(str(data or "").split())
+            if value:
+                self.identity_text.append(value)
+    def handle_endtag(self,tag):
+        if tag==self._capture:
+            self._capture=None
+
+
+def statsguru_identity_name_matches(identity_value, requested_name):
+    """Use the canonical shared exact ESPN profile identity matcher."""
+    return identity_name_matches(identity_value, requested_name)
+
+
 class PlayerSearchParser(HTMLParser):
     def __init__(self):
         super().__init__(); self.current=None; self.anchors=[]
@@ -101,6 +135,7 @@ class PlayerSearchParser(HTMLParser):
             self.anchors.append(self.current); self.current=None
 
 def fetch(url):
+    """Fetch ESPN directly; do not proxy or circumvent provider access/rate limits."""
     req=urllib.request.Request(url,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept":"text/html,application/xhtml+xml",
@@ -111,20 +146,19 @@ def fetch(url):
         with urllib.request.urlopen(req,timeout=90) as response:
             return response.read().decode("utf-8","replace")
     except urllib.error.HTTPError as exc:
-        if exc.code not in (401,403,429,503): raise
-        # ESPN blocks some cloud-runner IPs. Retry the same public Statsguru
-        # page through Jina Reader, preserving ESPN as the underlying source.
-        target=url.removeprefix("https://").removeprefix("http://")
-        proxy="https://r.jina.ai/http://"+target
-        proxy_req=urllib.request.Request(proxy,headers={
-            "User-Agent":"Mozilla/5.0",
-            "X-Return-Format":"html",
-            "Accept":"text/html",
-        })
-        with urllib.request.urlopen(proxy_req,timeout=90) as response:
-            body=response.read().decode("utf-8","replace")
-        print("Jina Statsguru response preview: "+body[:700].replace("\\n"," "))
-        return body
+        if exc.code == 401:
+            reason="unauthorized"
+        elif exc.code == 403:
+            reason="provider access blocked"
+        elif exc.code == 429:
+            reason="rate limited"
+        elif exc.code == 503:
+            reason="provider unavailable"
+        else:
+            raise
+        raise RuntimeError(
+            f"ESPN Statsguru {reason} (HTTP {exc.code}); direct request stopped without proxy fallback."
+        ) from exc
 
 def stats_guru_name_match(query_name,candidate_name):
     """Match ESPN's abbreviated initials only when the surname and initials align."""
@@ -199,6 +233,10 @@ def resolve_player_id(name):
     if meta_id:
         print("Resolved ESPNcricinfo ID from public metadata registry: "+str(name)+" -> "+meta_id)
         return meta_id
+    registered_id=PLAYER_IDS.get(registry_name_key(name)) or LEGACY_PLAYER_IDS.get(str(name or "").strip())
+    if registered_id:
+        print("Resolved ESPNcricinfo ID from local diagnostic candidate registry: "+str(name)+" -> "+str(registered_id))
+        return str(registered_id)
     print("No exact ESPN metadata name match; attempting public Statsguru search for "+str(name))
     query=urllib.parse.quote(str(name or "").strip())
     url="https://stats.espncricinfo.com/ci/engine/stats/analysis.html?search="+query+";template=analysis"
@@ -262,12 +300,19 @@ def get_rows(html,source_url,kind):
 
 def load_player(player, before_date=None):
     name=player.get("name") or ""
-    pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(name) or "")
+    pid=str(player.get("espncricinfo_id") or PLAYER_IDS.get(registry_name_key(name)) or LEGACY_PLAYER_IDS.get(name) or "")
     if not pid:
         pid=resolve_player_id(name)
     batting_url=stats_url(pid,"batting")
     bowling_url=stats_url(pid,"bowling")
-    batting=get_rows(fetch(batting_url),batting_url,"batting")
+    batting_html=fetch(batting_url)
+    if "this page is under maintenance" in str(batting_html or "").casefold():
+        raise RuntimeError("ESPN Statsguru source returned its maintenance page; player innings rows are unavailable.")
+    identity=PlayerIdentityParser()
+    identity.feed(str(batting_html or ""))
+    if not any(statsguru_identity_name_matches(value,name) for value in identity.identity_text):
+        raise RuntimeError("Statsguru page identity did not verify requested player "+str(name))
+    batting=get_rows(batting_html,batting_url,"batting")
     bowling=get_rows(fetch(bowling_url),bowling_url,"bowling")
     if before_date:
         batting=[row for row in batting if str(row.get("date") or "") < str(before_date)]
@@ -287,27 +332,73 @@ def load_player(player, before_date=None):
         if any(v not in (None,"") for v in row["bowling"].values()): rec["bowling"].update({k:v for k,v in row["bowling"].items() if v not in (None,"")})
     return name,pid,sorted(merged.values(),key=lambda x:x["date"],reverse=True)[:10]
 
+def _provenance_complete_scorecard_records(records):
+    """Return only rows with complete scorecard provenance and both discipline panels."""
+    return [record for record in records
+            if is_complete_history_provenance(record)
+            and str(record.get("opponent") or "").strip()
+            and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))]
+
+
+def store_statsguru_diagnostics(player, rows):
+    """Append Statsguru innings logs without mutating verified history or readiness."""
+    diagnostics = list(player.get("espncricinfo_statsguru_innings_diagnostics") or [])
+    seen = {
+        (str(item.get("date") or ""), " ".join(str(item.get("opponent") or "").casefold().split()))
+        for item in diagnostics if isinstance(item, dict)
+    }
+    added = 0
+    for row in rows:
+        diagnostic = dict(row)
+        diagnostic_url = str(
+            diagnostic.get("diagnostic_url") or diagnostic.get("source_url")
+            or diagnostic.get("source") or ""
+        )
+        for field in (
+            "match_id", "source", "source_url", "source_name", "fetched_at",
+            "retrieved_at", "content_sha256", "sources",
+        ):
+            diagnostic.pop(field, None)
+        if diagnostic_url:
+            diagnostic["diagnostic_url"] = diagnostic_url
+        diagnostic["identity_status"] = "name_match_only_unverified"
+        diagnostic["verification_status"] = "unverified_statsguru_innings_summary"
+        diagnostic["diagnostic_source"] = "ESPNcricinfo Statsguru innings log"
+        diagnostic["diagnostic_reason"] = (
+            "Innings-log summary only; no independent identity corroboration "
+            "or fetched and validated full-scorecard artifact is available."
+        )
+        key = (
+            str(diagnostic.get("date") or ""),
+            " ".join(str(diagnostic.get("opponent") or "").casefold().split()),
+        )
+        if key not in seen:
+            diagnostics.append(diagnostic)
+            seen.add(key)
+            added += 1
+    player["espncricinfo_statsguru_innings_diagnostics"] = diagnostics
+    return added
+
+
 def finalize_history_rows(records, before_date=None):
-    """Fill discipline statuses and count only sourced pre-fixture T20 records."""
-    eligible=[r for r in records if not before_date or str(r.get("date") or "") < str(before_date)]
-    ordered=sorted(eligible,key=lambda x:x.get("date") or "",reverse=True)[:10]
+    """Normalize candidate rows but count only rows accepted by shared provenance."""
+    from scripts.history_provenance import is_complete_history_provenance
+
+    eligible = [row for row in records if not before_date or str(row.get("date") or "") < str(before_date)]
+    ordered = sorted(eligible, key=lambda row: row.get("date") or "", reverse=True)[:10]
     for record in ordered:
-        record.setdefault("gender","male")
-        record.setdefault("format","T20")
-        if not isinstance(record.get("batting"),dict) or not record.get("batting"):
-            record["batting"]={"status":"did_not_bat"}
-        if not isinstance(record.get("bowling"),dict) or not record.get("bowling"):
-            record["bowling"]={"status":"did_not_bowl"}
-        record.setdefault("sources",[])
+        record.setdefault("gender", "male")
+        record.setdefault("format", "T20")
+        if not isinstance(record.get("batting"), dict) or not record.get("batting"):
+            record["batting"] = {"status": "did_not_bat"}
+        if not isinstance(record.get("bowling"), dict) or not record.get("bowling"):
+            record["bowling"] = {"status": "did_not_bowl"}
+        record.setdefault("sources", [])
         if record.get("source") and record["source"] not in record["sources"]:
             record["sources"].append(record["source"])
-    verified=[r for r in ordered if re.fullmatch(r"espn_scorecard:\d+",str(r.get("match_id") or ""))
-              and "full-scorecard" in str(r.get("source") or "").casefold()
-              and isinstance(r.get("batting"),dict) and r["batting"]
-              and isinstance(r.get("bowling"),dict) and r["bowling"]
-              and any(str(u).startswith("https://") for u in
-                      (list(r.get("sources") or [])+[r.get("source")]))]
-    return ordered,len(verified)
+    verified = sum(1 for row in ordered if is_complete_history_provenance(row))
+    return ordered, verified
 
 
 def main():
@@ -321,6 +412,11 @@ def main():
              if unique_history_count(p)<int(p.get("history_required_records",10))]
     if not players:
         print("No mapped player history gaps for direct Statsguru; skipped.")
+        data[STATSGURU_FAILURES_KEY]={}
+        data["espncricinfo_direct_failures"]=build_espn_failure_view(data)
+        data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
+        data["espncricinfo_direct_version"]=14
+        DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         return
     successes=0
     failures={}
@@ -330,60 +426,19 @@ def main():
             player=futures[future]
             try:
                 name,pid,rows=future.result()
-                player["espncricinfo_id"]=pid
-                existing={}
-                def history_key(item):
-                    return "|".join((str(item.get("date") or ""), " ".join(str(item.get("opponent") or "").casefold().split())))
-                def merge_stat(target, incoming):
-                    for key,value in (incoming or {}).items():
-                        if value not in (None,"") and target.get(key) in (None,""):
-                            target[key]=value
-                for item in player.get("recent_matches") or []:
-                    key=history_key(item)
-                    prior=existing.setdefault(key,{})
-                    for field in ("date","opponent","venue","format","competition","source","match_id"):
-                        if item.get(field) and not prior.get(field): prior[field]=item[field]
-                    prior.setdefault("sources",[])
-                    for source in [item.get("source")]+list(item.get("sources") or []):
-                        if source and source not in prior["sources"]: prior["sources"].append(source)
-                    if prior.get("source") and prior["source"] not in prior["sources"]: prior["sources"].append(prior["source"])
-                    prior.setdefault("batting",{}); prior.setdefault("bowling",{})
-                    merge_stat(prior["batting"],item.get("batting"))
-                    merge_stat(prior["bowling"],item.get("bowling"))
-                for item in rows:
-                    key=history_key(item)
-                    prior=existing.setdefault(key,{})
-                    for field in ("date","opponent","venue","format","competition","source","match_id"):
-                        if item.get(field) and not prior.get(field): prior[field]=item[field]
-                    prior.setdefault("sources",[])
-                    for source in [item.get("source")]+list(item.get("sources") or []):
-                        if source and source not in prior["sources"]: prior["sources"].append(source)
-                    if prior.get("source") and prior["source"] not in prior["sources"]: prior["sources"].append(prior["source"])
-                    prior.setdefault("batting",{}); prior.setdefault("bowling",{})
-                    merge_stat(prior["batting"],item.get("batting"))
-                    merge_stat(prior["bowling"],item.get("bowling"))
-                ordered,verified_count=finalize_history_rows(list(existing.values()),str((data.get("target_match") or {}).get("date") or ""))
-                player["recent_matches"]=ordered
-                player["history_required_records"]=10
-                player["history_verified_records"]=verified_count
-                player["history_status"]=("complete_last_10" if verified_count==10 else
-                                          "partial_verified_history" if verified_count else
-                                          "no_verified_records_in_checked_sources")
-                player["history_checked_at"]=datetime.now(timezone.utc).isoformat()
-                checked_sources=list(player.get("history_sources_checked") or [])
-                label="ESPNcricinfo Statsguru direct T20 innings logs"
-                if label not in checked_sources:
-                    checked_sources.append(label)
-                player["history_sources_checked"]=checked_sources
-                player["history_source"]="ESPNcricinfo Statsguru direct T20 innings logs + existing verified sources"
-                player["history_coverage_note"]=f"{verified_count}/10 sourced T20 records after ESPNcricinfo supplementation."
-                successes+=1
-                print(f"Direct Statsguru: {name} ({pid}) supplied {len(rows)} rows; retained {verified_count}/10 verified T20 records.")
+                # Statsguru innings logs are diagnostic research only.
+                store_statsguru_diagnostics(player, rows)
+                successes += 1
+                print(f"Direct Statsguru diagnostics: {name} ({pid}) supplied {len(rows)} innings-log rows; verified history unchanged.")
             except Exception as exc:
                 player_name=str(player.get("name") or "")
-                failures[player_name]=str(exc)
-                print(f"Direct Statsguru unavailable for {player_name}: {exc}",file=sys.stderr)
-    data["espncricinfo_direct_failures"]=failures
+                raw_reason=str(exc)
+                failures[player_name]=raw_reason[:400]
+                print(f"Direct Statsguru unavailable for {player_name}: {failures[player_name]}",file=sys.stderr)
+    # Full replacement clears this collector's stale failures on success;
+    # the aggregate is derived from independently owned collector maps.
+    data[STATSGURU_FAILURES_KEY]=failures
+    data["espncricinfo_direct_failures"]=build_espn_failure_view(data)
     data["espncricinfo_direct_success_count"]=successes
     data["espncricinfo_direct_checked_at"]=datetime.now(timezone.utc).isoformat()
     data["espncricinfo_direct_version"]=14
@@ -393,5 +448,5 @@ def main():
 if __name__=="__main__":
     try: main()
     except Exception as exc:
-        print("Direct Statsguru fallback failed safely: "+str(exc),file=sys.stderr)
+        print("Direct Statsguru collector failed safely: "+str(exc),file=sys.stderr)
         sys.exit(1)

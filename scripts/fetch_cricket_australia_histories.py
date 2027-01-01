@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Supplement T20 player histories from Cricket Australia's official scorecards (no key)."""
-import json,re,urllib.parse,urllib.request
+import json,re,hashlib,urllib.parse,urllib.request
 try:
     from scripts.player_name_aliases import canonical_player_name
 except ImportError:
@@ -12,6 +12,28 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/research.json"
 BASE="https://apiv2.cricket.com.au/web"
+
+# Stable identities from Cricket Australia's own public player profiles. These
+# prevent young/rarely selected squad members from remaining unresolved merely
+# because they have not appeared in enough recent scorecards to expose their IDs.
+KNOWN_CA_PLAYER_IDS = {
+    "matthennig": "22260",
+    "michaelarcher": "21226",
+    "oliverpeake": "14838",
+    "rileykingsell": "15459",
+    "jakescott": "16840",
+    "coreyrocchiccioli": "7110",
+    "brycejackson": "11621",
+}
+KNOWN_CRICBUZZ_PROFILES = {
+    "matthennig": "https://www.cricbuzz.com/profiles/1481312/matt-hennig",
+    "michaelarcher": "https://www.cricbuzz.com/profiles/1468542/michael-archer",
+    "oliverpeake": "https://www.cricbuzz.com/profiles/55281/oliver-peake",
+    "rileykingsell": "https://www.cricbuzz.com/profiles/1431003/riley-kingsell",
+    "jakescott": "https://www.cricbuzz.com/profiles/1464717/jake-scott",
+    "coreyrocchiccioli": "https://www.cricbuzz.com/profiles/18480/corey-rocchiccioli",
+    "brycejackson": "https://www.cricbuzz.com/profiles/55587/bryce-jackson",
+}
 # Official BBL fixture API IDs retained when the public catalogue omits completed series.
 KNOWN_MENS_T20_COMPETITIONS={
     "2407":"KFC Big Bash League 2023-24 (BBL|13)",
@@ -35,6 +57,20 @@ def get(path,params=None):
     with urllib.request.urlopen(req,timeout=40) as r: data=json.loads(r.read().decode("utf-8"))
     if not isinstance(data,dict) or data.get("responseError"): raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:250])
     return data,url
+
+
+def get_with_body(path,params=None):
+    """Fetch an official CA API response while retaining its exact response bytes."""
+    q=dict(params or {}); q.update({"jsconfig":"eccn:true","format":"json"})
+    url=BASE+path+"?"+urllib.parse.urlencode(q)
+    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; NandiCricketResearch/1.0)","Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=40) as response:
+        raw=response.read()
+    body=raw.decode("utf-8")
+    data=json.loads(body)
+    if not isinstance(data,dict) or data.get("responseError"):
+        raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:250])
+    return data,url,body
 
 def is_supported_mens_t20_competition(label):
     """Accept explicitly named men's T20 competitions, not just Australian leagues.
@@ -107,6 +143,25 @@ def player_id(row):
     return str(first(dict(row or {}), ["playerId", "batsmanId", "batterId", "bowlerId", "cricketerId"]) or "")
 
 
+
+def collect_official_player_ids(card,wanted,players,player_ids,conflicts):
+    """Join CA scorecard roster IDs only on exact canonical player names."""
+    for roster_player in card.get("players") or []:
+        pid=str(first(roster_player,["id","playerId","cricketerId"]) or "").strip()
+        pname=str(roster_player.get("displayName") or roster_player.get("name") or "")
+        key=wanted_key(pname,wanted)
+        if (not pid or key not in players or key in conflicts
+                or canonical_player_name(pname)!=canonical_player_name(players[key].get("name"))):
+            continue
+        prior=player_ids.get(key)
+        if prior is None:
+            player_ids[key]=pid
+        elif prior!=pid:
+            player_ids.pop(key,None)
+            conflicts.add(key)
+            players[key]["cricket_australia_player_id_status"]="conflicting_scorecard_ids"
+
+
 def batting(row, player_names):
     row=dict(row or {}); player=player_names.get(player_id(row),"")
     runs=integer(first(row,["runsScored","runs","score"]))
@@ -157,7 +212,7 @@ def parse(f,card,wanted,target_date):
         if not opponent: continue
         if not e["batting"]: e["batting"]={"status":"did_not_bat"}
         if not e["bowling"]: e["bowling"]={"status":"did_not_bowl"}
-        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","gender":"male","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
+        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","gender":"male","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"fetched_at":datetime.now(timezone.utc).isoformat(),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
     return out
 
 def opponent_key(value):
@@ -294,11 +349,19 @@ def main():
             and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
         for team in data.get("teams",[])[:2] for p in team.get("players",[])
     )
+    identity_profile_gaps=any(
+        p.get("cricbuzz_profile_url") and not p.get("cricket_australia_identity_profile")
+        and not (
+            p.get("cricket_australia_player_id_status")=="unresolved_after_identity_scan"
+            and p.get("cricket_australia_identity_scan_target_key")==target_key
+        )
+        for team in data.get("teams",[])[:2] for p in team.get("players",[])
+    )
     if data.get("cricket_australia_player_history_version")==3 and last_key==target_key and last_check:
         try:
             checked=datetime.fromisoformat(str(last_check).replace("Z","+00:00"))
             if checked.tzinfo is None: checked=checked.replace(tzinfo=timezone.utc)
-            if datetime.now(timezone.utc)-checked < timedelta(hours=6) and not history_gaps:
+            if datetime.now(timezone.utc)-checked < timedelta(hours=6) and not history_gaps and not identity_profile_gaps:
                 annotate_coverage(data,last_check)
                 DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
                 print("Cricket Australia player scorecards are complete; six-hour retry cooldown applies.")
@@ -312,7 +375,13 @@ def main():
                 key=canonical_player_name(p["name"])
                 wanted[key]=p["name"]
                 players[key]=p
+                if key in KNOWN_CRICBUZZ_PROFILES and not p.get("cricbuzz_profile_url"):
+                    p["cricbuzz_profile_url"] = KNOWN_CRICBUZZ_PROFILES[key]
     if not wanted: raise SystemExit("No squad players.")
+    identity_target_keys={
+        key for key,p in players.items()
+        if p.get("cricbuzz_profile_url") or key in KNOWN_CA_PLAYER_IDS
+    }
     # The /fixtures?year=... parameter is not a reliable historical filter.
     # Use Cricket Australia's full competition catalogue, then query each
     # discovered men's T20 competition by its official competition ID.
@@ -344,7 +413,19 @@ def main():
         key=lambda f: (date_of(f), str(f.get("id") or "")),
         reverse=True,
     )
-    failures=[]; fixtures_checked=0
+    failures=[]; fixtures_checked=0; fixtures_succeeded=0
+    # Continue beyond history completion long enough to resolve roster IDs for
+    # the full squad, but cap the identity-only scan to protect the public API.
+    identity_scan_limit=32
+    ca_player_ids={
+        key: KNOWN_CA_PLAYER_IDS[key]
+        for key in identity_target_keys
+        if key in KNOWN_CA_PLAYER_IDS
+    }
+    for key, pid in ca_player_ids.items():
+        players[key]["cricket_australia_player_id"] = str(pid)
+        players[key]["cricket_australia_player_id_status"] = "known_official_profile_id"
+    ca_player_id_conflicts=set()
     def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
     for offset in range(0,len(fixtures_ordered),4):
         batch=fixtures_ordered[offset:offset+4]
@@ -354,15 +435,102 @@ def main():
                 fixture=jobs[future]
                 try:
                     f,card=future.result()
-                    fixtures_checked += 1
-                    for k,row in parse(f,card,wanted,target_date).items():
+                    collect_official_player_ids(card,wanted,players,ca_player_ids,ca_player_id_conflicts)
+                    parsed_rows = parse(f,card,wanted,target_date)
+                    for k,row in parsed_rows.items():
                         merge(players[k],[row])
+                    fixtures_succeeded += 1
                 except Exception as exc:
-                    fixtures_checked += 1
                     failures.append(str(fixture.get("id"))+": "+str(exc)[:150])
-        if all(history_coverage_satisfied(player) for player in players.values()):
-            print("Stopped Cricket Australia scan early: all published-squad player histories meet their verified coverage target.")
+                finally:
+                    fixtures_checked += 1
+        histories_complete=all(history_coverage_satisfied(player) for player in players.values())
+        identity_ids_complete=identity_target_keys.issubset(ca_player_ids)
+        if histories_complete and (identity_ids_complete or fixtures_checked>=identity_scan_limit):
+            print(
+                "Stopped Cricket Australia scan: published-squad histories are complete and "
+                + ("all available roster IDs were resolved." if identity_ids_complete
+                   else f"the {identity_scan_limit}-fixture identity lookup cap was reached; unresolved players remain fail-closed.")
+            )
             break
+    # A zero-history conclusion is only eligible after every completed men's
+    # T20 scorecard in the discovered Cricket Australia competition index was
+    # fetched and parsed successfully. This is evidence, not a timeout fallback.
+    scan_complete = (
+        bool(comp_ids)
+        and bool(fixtures_ordered)
+        and fixtures_checked == len(fixtures_ordered)
+        and fixtures_succeeded == len(fixtures_ordered)
+        and not failures
+    )
+    if scan_complete:
+        fixture_index_body = json.dumps({
+            "target_date": target_date,
+            "competition_ids": sorted(comp_ids),
+            "fixture_ids_checked": sorted(str(row.get("id") or "") for row in fixtures_ordered),
+            "fixture_count": len(fixtures_ordered),
+            "scan_complete": True,
+        }, sort_keys=True, separators=(",", ":"))
+        fixture_index_digest = hashlib.sha256(fixture_index_body.encode("utf-8")).hexdigest()
+        official_evidence = {
+            "source_url": BASE + "/fixtures",
+            "source_urls": [
+                BASE + "/fixtures?competitionId=" + urllib.parse.quote(str(comp_id))
+                for comp_id in sorted(comp_ids)
+            ],
+            "source_name": "Cricket Australia complete men's T20 fixture index",
+            "source_role": "official",
+            "content_sha256": fixture_index_digest,
+            "content_excerpt": fixture_index_body,
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "career_t20_appearances": 0,
+            "match_ids": [],
+            "finding": "no senior men's T20 scorecards found for this official player ID in the fully checked Cricket Australia T20 fixture index before the target date",
+        }
+        for key, player in players.items():
+            if (player.get("cricket_australia_player_id")
+                    and not player.get("recent_matches")
+                    and player.get("history_status") != "complete_career_under_10"):
+                player["history_no_appearances_evidence"] = [{
+                    **official_evidence,
+                    "player_name": str(player.get("name") or ""),
+                    "player_id": str(player.get("cricket_australia_player_id") or ""),
+                }]
+                player["history_no_appearances_scan_complete"] = True
+                player["history_no_appearances_fixture_count"] = len(fixtures_ordered)
+
+    # Resolve the official player IDs obtained from exact-name scorecard rosters
+    # into Cricket Australia's own profile records, retaining the exact API body.
+    if ca_player_ids and identity_target_keys and any(key in ca_player_ids for key in identity_target_keys):
+        ids=sorted({ca_player_ids[key] for key in identity_target_keys if key in ca_player_ids})
+        try:
+            profile_payload,profile_url,profile_body=get_with_body("/players",{"playerIds":",".join(ids)})
+            profile_rows=profile_payload.get("players") or []
+            by_id={str(row.get("id") or ""):row for row in profile_rows if isinstance(row,dict)}
+            retrieved=datetime.now(timezone.utc).isoformat()
+            for key,pid in ca_player_ids.items():
+                row=by_id.get(str(pid))
+                if not row:
+                    continue
+                display=str(row.get("displayName") or "").strip()
+                dob=str(row.get("dob") or "").strip()
+                if canonical_player_name(display)!=canonical_player_name(players[key].get("name")) or not dob:
+                    continue
+                players[key]["cricket_australia_player_id"]=str(pid)
+                players[key]["cricket_australia_identity_profile"]={
+                    "player_id":str(pid),"display_name":display,"date_of_birth":dob,
+                    "source_url":profile_url,"response_body":profile_body,
+                    "retrieved_at":retrieved,
+                }
+                players[key]["cricket_australia_player_id_status"]="profile_verified"
+        except Exception as exc:
+            failures.append("CA player-profile batch: "+str(exc)[:180])
+    for key in identity_target_keys:
+        if not players[key].get("cricket_australia_identity_profile"):
+            players[key]["cricket_australia_player_id_status"]="unresolved_after_identity_scan"
+            players[key]["cricket_australia_identity_scan_target_key"]=target_key
+        else:
+            players[key].pop("cricket_australia_identity_scan_target_key",None)
     counts={}
     for k,p in players.items():
         counts[p["name"]]=sum(1 for r in p.get("recent_matches",[]) if r.get("source_name")=="Cricket Australia official scorecard" or any("apiv2.cricket.com.au" in s for s in r.get("sources",[])))

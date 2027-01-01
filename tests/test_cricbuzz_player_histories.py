@@ -21,7 +21,48 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             })
         self.assertEqual(cricbuzz.verified_t20_history_count(rows, "2026-12-30", "female"), 7)
 
+
+    def test_mobile_cricbuzz_squad_urls_are_valid_profile_discovery_sources(self):
+        self.assertTrue(cricbuzz.is_cricbuzz_page_url(
+            "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls"
+        ))
+        self.assertTrue(cricbuzz.is_cricbuzz_page_url(
+            "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls"
+        ))
+        self.assertFalse(cricbuzz.is_cricbuzz_page_url(
+            "http://m.cricbuzz.com/cricket-match-squads/167557"
+        ))
+        self.assertFalse(cricbuzz.is_cricbuzz_page_url(
+            "https://m.cricbuzz.com.attacker.example/cricket-match-squads/167557"
+        ))
+        self.assertFalse(cricbuzz.is_cricbuzz_page_url(
+            "https://user:pass@m.cricbuzz.com/cricket-match-squads/167557"
+        ))
+
+
+
+    def test_fixture_profile_sources_resolves_mobile_squad_and_scorecard(self):
+        match={
+            "cricbuzz_match_url":"https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls",
+            "sources":[
+                "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls",
+                "https://www.cricket.com.au/matches/CA%3A40736/example",
+            ],
+        }
+        self.assertEqual(cricbuzz.fixture_profile_sources(match),[
+            "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls",
+            "https://www.cricbuzz.com/live-cricket-scorecard/167557/ads-vs-mls",
+        ])
+        self.assertEqual(cricbuzz.fixture_profile_sources({
+            "sources":["https://m.cricbuzz.com.attacker.example/cricket-match-squads/167557"]
+        }),[])
+
+
     def test_verified_profiles_include_unresolved_fixture_players(self):
+        # Profile IDs independently checked against exact Cricbuzz player identities.
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["michaelarcher"], ("1468542", "michael-archer"))
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["matthennig"], ("1481312", "matt-hennig"))
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["jakescott"], ("1464717", "jake-scott"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["matthewgilkes"], ("14495", "matthew-gilkes"))
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["elizmarimarx"], ("52467", "eliz-mari-marx"))

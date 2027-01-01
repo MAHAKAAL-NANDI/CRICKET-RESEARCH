@@ -57,6 +57,44 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
 
 
 
+    def test_profile_id_mapping_uses_exact_roster_names_and_rejects_conflicts(self):
+        wanted={"rileykingsell":"Riley Kingsell"}
+        players={"rileykingsell":{"name":"Riley Kingsell"}}
+        ids={}; conflicts=set()
+        CA.collect_official_player_ids(
+            {"players":[
+                {"playerId":42,"displayName":"Riley Kingsell"},
+                {"playerId":43,"displayName":"Riley Kingsell Jr"},
+            ]},wanted,players,ids,conflicts,
+        )
+        self.assertEqual(ids,{"rileykingsell":"42"})
+        self.assertEqual(conflicts,set())
+
+        CA.collect_official_player_ids(
+            {"players":[{"id":99,"displayName":"Riley Kingsell"}]},
+            wanted,players,ids,conflicts,
+        )
+        self.assertEqual(ids,{})
+        self.assertEqual(conflicts,{"rileykingsell"})
+        self.assertEqual(players["rileykingsell"]["cricket_australia_player_id_status"],
+                         "conflicting_scorecard_ids")
+
+    def test_profile_api_retains_exact_response_body_for_hashing(self):
+        import json
+        from unittest.mock import patch
+
+        body=json.dumps({"players":[{"id":42,"displayName":"Riley Kingsell","dob":"2001-02-03"}]})
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self,*args): return False
+            def read(self): return body.encode("utf-8")
+        with patch.object(CA.urllib.request,"urlopen",return_value=Response()):
+            payload,url,raw=CA.get_with_body("/players",{"playerIds":"42"})
+        self.assertEqual(raw,body)
+        self.assertEqual(payload["players"][0]["id"],42)
+        self.assertIn("playerIds=42",url)
+
+
 class CricketAustraliaHistoryMergeIdentityTests(unittest.TestCase):
     def test_same_date_different_opponent_is_kept_as_separate_match(self):
         player = {

@@ -1,3 +1,4 @@
+import re
 import unittest
 
 from scripts.fetch_espn_player_histories import (
@@ -7,9 +8,8 @@ from scripts.fetch_espn_player_histories import (
     rows_from_html,
 )
 
-
 class ESPNPlayerHistoryTests(unittest.TestCase):
-    def test_current_bbl_squad_players_have_verified_profile_ids(self):
+    def test_current_bbl_squad_players_have_candidate_profile_ids(self):
         expected = {
             "hugoburdon": "1292752",
             "matthewgilkes": "1081730",
@@ -43,8 +43,62 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertEqual(record["match_id"], "espn_scorecard:1545498")
         self.assertEqual(record["format"], "T20")
+        self.assertNotIn("fetched_at", record)
+        from scripts.history_provenance import is_complete_history_provenance
+        self.assertFalse(is_complete_history_provenance(record))
         self.assertEqual(record["batting"]["runs"], 31)
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
+
+    def test_profile_collector_does_not_rotate_hosts_after_403(self):
+        import json
+        import tempfile
+        import urllib.error
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import fetch_espn_player_histories as collector
+
+        payload = {
+            "target_match": {"format": "T20", "gender": "male", "date": "2026-12-31"},
+            "teams": [{"players": [{"name": "Hugo Burdon", "recent_matches": []}]}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            data_path = Path(tmp) / "research.json"
+            data_path.write_text(json.dumps(payload), encoding="utf-8")
+            blocked = urllib.error.HTTPError("https://www.espncricinfo.com", 403, "Forbidden", {}, None)
+            with patch.object(collector, "DATA", data_path), patch.object(collector, "fetch", side_effect=blocked) as fetcher:
+                self.assertEqual(collector.main(), 1)
+            self.assertEqual(fetcher.call_count, 1)
+            self.assertIn("BLOCKED_PROVIDER", json.loads(data_path.read_text())["espncricinfo_profile_failures"]["Hugo Burdon"])
+
+    def test_profile_collector_does_not_count_legacy_rows_as_verified(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import fetch_espn_player_histories as collector
+
+        legacy = [{
+            "date": f"2026-12-{day:02d}", "opponent": f"Opponent {day}",
+            "match_id": f"espn_scorecard:{day}",
+            "source": f"https://www.espncricinfo.com/series/example/full-scorecard/{day}",
+            "source_url": f"https://www.espncricinfo.com/series/example/full-scorecard/{day}",
+            "source_name": "ESPNcricinfo scorecard",
+            "fetched_at": "2026-12-20T12:00:00Z",
+            "batting": {"runs": 10}, "bowling": {"wickets": 1},
+        } for day in range(1, 11)]
+        payload = {
+            "target_match": {"format": "T20", "gender": "male", "date": "2026-12-31"},
+            "teams": [{"players": [{"name": "Hugo Burdon", "recent_matches": legacy}]}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            data_path = Path(tmp) / "research.json"
+            data_path.write_text(json.dumps(payload), encoding="utf-8")
+            html = '<table><tr><th>Match</th><th>Bat</th><th>Wkt</th><th>Date</th><th>Ground</th><th>Format</th></tr></table>'
+            with patch.object(collector, "DATA", data_path), patch.object(collector, "fetch", return_value=html):
+                self.assertEqual(collector.main(), 1)
+            saved = json.loads(data_path.read_text())
+            self.assertEqual(saved["teams"][0]["players"][0].get("espn_profile_summary_diagnostics", []), [])
+            self.assertEqual(len(saved["teams"][0]["players"][0]["recent_matches"]), 10)
 
     def test_other_t20_is_normalized_to_mens_t20(self):
         self.assertEqual(FORMAT_ALIASES["OTHERT20"], "T20")
@@ -90,6 +144,49 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["batting"], {"status": "did_not_bat"})
         self.assertEqual(record["bowling"], {"status": "did_not_bowl"})
 
+    def test_synthetic_six_column_player_matches_table_is_parsed(self):
+        from pathlib import Path
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_jake_scott_six_column_synthetic.html"
+        rows = rows_from_html(fixture.read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["format"], "T20")
+        self.assertEqual(rows[0]["date"], "02-Dec-2026")
+        self.assertEqual(rows[0]["bowl"], "--")
+        # example.invalid links deliberately cannot be promoted to evidence.
+        record = to_record(rows[0], "2026-12-31", "Jake Scott", "1512023")
+        self.assertIsNone(record)
+
+    def test_synthetic_five_column_player_matches_table_is_parsed(self):
+        from pathlib import Path
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_harry_dixon_five_column_synthetic.html"
+        rows = rows_from_html(fixture.read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["format"], "T20")
+        self.assertEqual(rows[0]["date"], "01-Dec-2026")
+        self.assertEqual(rows[0]["bowl"], "")
+        # example.invalid links deliberately cannot be promoted to evidence.
+        record = to_record(rows[0], "2026-12-31", "Harry Dixon", "1357423")
+        self.assertIsNone(record)
+
+    def test_synthetic_austin_anlezark_profile_heading_and_match_table_parse(self):
+        from pathlib import Path
+        from scripts.espn_profile_registry import identity_name_matches
+
+        fixture = Path(__file__).parent / "fixtures" / "espn_player_matches_austin_anlezark_synthetic.html"
+        html = fixture.read_text(encoding="utf-8")
+        self.assertIn("<h1", html)
+        self.assertTrue(identity_name_matches("Austin Anlezark HOME", "Austin Anlezark"))
+        rows = rows_from_html(html)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["match"], "Example Team vs Example Opponent")
+        self.assertEqual(rows[0]["date"], "24-Nov-2026")
+        self.assertEqual(rows[0]["ground"], "Example Ground")
+        self.assertEqual(rows[0]["format"], "T20")
+        match_id = re.search(r"-(\d+)/full-scorecard$", rows[0]["scorecard_url"])
+        self.assertIsNotNone(match_id)
+        self.assertEqual(match_id.group(1), "1544878")
 
     def test_womens_t20i_record_uses_verified_target_gender(self):
         row = {

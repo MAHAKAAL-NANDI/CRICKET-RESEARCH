@@ -6,9 +6,9 @@ from pathlib import Path
 
 DATA = Path("data/research.json")
 try:
-    from scripts.history_provenance import is_complete_history_provenance
+    from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance, is_unverified_espn_profile_summary
 except ModuleNotFoundError:
-    from history_provenance import is_complete_history_provenance
+    from history_provenance import canonicalize_history_record, is_complete_history_provenance, is_unverified_espn_profile_summary
 
 
 def fixture_key(data):
@@ -17,24 +17,36 @@ def fixture_key(data):
 
 
 def _record_is_verified(record):
-    if not is_complete_history_provenance(record):
+    normalized = canonicalize_history_record(record)
+    if not is_complete_history_provenance(normalized):
         return False
-    if not str(record.get("opponent") or "").strip():
+    if not str(normalized.get("opponent") or "").strip():
         return False
-    return (isinstance(record.get("batting"), dict) and bool(record.get("batting"))
-            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling")))
+    return (isinstance(normalized.get("batting"), dict) and bool(normalized.get("batting"))
+            and isinstance(normalized.get("bowling"), dict) and bool(normalized.get("bowling")))
 
 
 def _player_failures(data, player):
     name = str(player.get("name") or "")
     failures = {}
+    owned_espn_failures_found = False
     for field, provider in (
         ("google_player_history_failures", "Google discovery"),
-        ("espncricinfo_direct_failures", "ESPNcricinfo"),
+        ("espncricinfo_profile_failures", "ESPNcricinfo profile collector"),
+        ("espncricinfo_statsguru_failures", "ESPNcricinfo Statsguru"),
     ):
         value = data.get(field) or {}
         if isinstance(value, dict) and value.get(name):
             failures[provider] = str(value[name])
+            if field in {"espncricinfo_profile_failures", "espncricinfo_statsguru_failures"}:
+                owned_espn_failures_found = True
+    # Backward compatibility for research snapshots written before collector-owned
+    # maps existed. The legacy aggregate is only consulted when neither owned map
+    # carries this player's failure; it never hides a current collector's details.
+    if not owned_espn_failures_found:
+        legacy = data.get("espncricinfo_direct_failures") or {}
+        if isinstance(legacy, dict) and legacy.get(name):
+            failures["ESPNcricinfo"] = str(legacy[name])
     recovery = player.get("opencricket_history_recovery") or {}
     if recovery.get("last_error"):
         failures["OpenCricket"] = str(recovery["last_error"])
@@ -54,7 +66,15 @@ def _classify(status, failures):
     if status == "COMPLETE" or status == "AUDITED_SHORT_CAREER":
         return status
     messages = " ".join(failures.values()).casefold()
-    if any(term in messages for term in ("http 403", "error 403", "http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
+    if any(term in messages for term in (
+        "provider access blocked", "provider denied access", "access forbidden",
+        "http error 403", "http 403", "error 403", "403: forbidden", "search_blocked_403",
+        "forbidden", "unauthorized", "http error 401", "http 401", "error 401",
+        "401: unauthorized", "search_blocked_401", "search_challenge",
+        "captcha", "recaptcha", "unusual traffic",
+    )):
+        return "BLOCKED_PROVIDER"
+    if any(term in messages for term in ("http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
         return "RETRY_REQUIRED"
     if any(term in messages for term in ("ambiguous", "exact-name", "identity", "profile link not found", "no unique")):
         return "IDENTITY_UNVERIFIED"
@@ -71,14 +91,55 @@ def refresh_player_history_ledger(data, checked_at=None):
     checked_at = checked_at or datetime.now(timezone.utc).isoformat()
     key = fixture_key(data)
     squad_total = 0
-    counts = {name: 0 for name in ("COMPLETE", "AUDITED_SHORT_CAREER", "INCOMPLETE", "RETRY_REQUIRED", "IDENTITY_UNVERIFIED")}
+    counts = {name: 0 for name in ("COMPLETE", "AUDITED_SHORT_CAREER", "INCOMPLETE", "RETRY_REQUIRED", "IDENTITY_UNVERIFIED", "BLOCKED_PROVIDER")}
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             if not isinstance(player, dict) or not str(player.get("name") or "").strip():
                 continue
             squad_total += 1
             records = player.get("recent_matches") or []
-            verified = [row for row in records if _record_is_verified(row)]
+            # Canonicalize provider labels from each record's own source URL,
+            # then retain only full, provenance-complete scorecard records.
+            # This repairs Cricsheet rows whose writer omitted source_name or
+            # inherited a conflicting label from a merged Cricket Australia row.
+            retained_records = []
+            for row in records:
+                if is_unverified_espn_profile_summary(row):
+                    continue
+                normalized = canonicalize_history_record(row)
+                if _record_is_verified(normalized):
+                    retained_records.append(normalized)
+            rows_reconciled = len(retained_records) != len(records) or retained_records != records
+            if rows_reconciled:
+                player["recent_matches"] = retained_records
+            records = retained_records
+            verified = records
+            if rows_reconciled:
+                # Recompute counts from retained scorecard evidence and never
+                # preserve a stale complete status after invalid rows are purged.
+                player["history_verified_records"] = len(verified)
+                if len(verified) < 10 and player.get("history_status") == "complete_last_10":
+                    player["history_status"] = (
+                        "partial_verified_history" if verified
+                        else "no_verified_records_in_checked_sources"
+                    )
+                if player.get("history_status") in {
+                    "complete_career_under_10", "no_prior_appearances_confirmed",
+                }:
+                    player["history_status"] = (
+                        "partial_verified_history" if verified
+                        else "no_verified_records_in_checked_sources"
+                    )
+                    career = player.get("history_career_coverage")
+                    if isinstance(career, dict):
+                        career["coverage_complete"] = False
+                if len(verified) < 10:
+                    player.pop("history_checked_at", None)
+                    player["history_sources_checked"] = []
+                    player["history_coverage_note"] = (
+                        f"{len(verified)}/10 fully sourced scorecard records remain after "
+                        "provenance reconciliation; missing records must be recovered."
+                    )
             # A fully reconciled short T20 career can arrive from the independent
             # career-audit collector with a provisional partial status. Let the
             # strict coverage validator decide whether the evidence is sufficient;
@@ -110,6 +171,8 @@ def refresh_player_history_ledger(data, checked_at=None):
                 next_action = "retry_failed_provider_or_use_another_source"
             elif state == "IDENTITY_UNVERIFIED":
                 next_action = "resolve_exact_player_identity_before_importing_records"
+            elif state == "BLOCKED_PROVIDER":
+                next_action = "use_an_alternative_source_or_request_provider_access"
             else:
                 next_action = "discover_and_verify_additional_scorecards"
             sources = list(dict.fromkeys(
@@ -132,7 +195,7 @@ def refresh_player_history_ledger(data, checked_at=None):
         "target_match_key": key,
         "published_squad_player_count": squad_total,
         "status_counts": counts,
-        "complete": squad_total > 0 and counts["INCOMPLETE"] == 0 and counts["RETRY_REQUIRED"] == 0 and counts["IDENTITY_UNVERIFIED"] == 0,
+        "complete": squad_total > 0 and counts["INCOMPLETE"] == 0 and counts["RETRY_REQUIRED"] == 0 and counts["IDENTITY_UNVERIFIED"] == 0 and counts["BLOCKED_PROVIDER"] == 0,
         "checked_at": checked_at,
     }
     return data
