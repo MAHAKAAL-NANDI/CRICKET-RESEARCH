@@ -8,7 +8,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_team_last_5_cricsheet import norm, team_norm, parse_match
+from fetch_team_last_5_cricsheet import norm, team_norm, parse_match, is_completed_result
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
@@ -81,7 +81,8 @@ def collect_h2h(data, archive_bytes):
             except (UnicodeDecodeError, json.JSONDecodeError):
                 continue
             parsed = parse_match(payload)
-            if not parsed or parsed["date"] >= target_date:
+            if (not parsed or parsed["date"] >= target_date
+                    or not is_completed_result(payload.get("info") or {})):
                 continue
             sides = parsed["teams"]
             actual_a = next((s for s in sides if team_norm(s) == team_norm(team_a)), None)

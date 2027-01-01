@@ -46,9 +46,9 @@ try:
 except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground, target_match_gender
 try:
-    from fetch_team_last_5_cricsheet import team_norm
+    from fetch_team_last_5_cricsheet import team_norm, is_completed_result
 except ModuleNotFoundError:
-    from scripts.fetch_team_last_5_cricsheet import team_norm
+    from scripts.fetch_team_last_5_cricsheet import team_norm, is_completed_result
 def ground_norm(value):
     """Normalize sponsor, short and city-qualified names for grounds."""
     return canonical_ground(value)
@@ -359,7 +359,7 @@ def parse_ground_match(payload, filename, archive_name, target_date, target_venu
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
-    if not date or date >= target_date:
+    if not date or date >= target_date or not is_completed_result(info):
         return None
     venue = str(info.get("venue") or "")
     target_venue_key=ground_norm(target_venue)
@@ -421,7 +421,7 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
     info=payload.get("info") or {}
     dates=info.get("dates") or []
     date=str(dates[0]) if dates else ""
-    if not is_t20_match(info) or not date or date>=target_date: return None
+    if not is_t20_match(info) or not date or date>=target_date or not is_completed_result(info): return None
     teams=info.get("teams") or []
     if len(teams)!=2 or sorted(team_norm(t) for t in teams)!=sorted(team_norm(t) for t in target_teams):
         return None

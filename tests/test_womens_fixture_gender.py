@@ -20,6 +20,12 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         self.assertEqual(target_match_gender(self.TARGET), "female")
         self.assertEqual(fenstats.target_gender(self.TARGET), "female")
 
+    def test_cricsheet_recent_result_filters_reject_dls_and_no_result(self):
+        self.assertTrue(team_form.is_completed_result({"outcome": {"winner": "Wellington"}}))
+        self.assertFalse(team_form.is_completed_result({"outcome": {"result": "no result"}}))
+        self.assertFalse(team_form.is_completed_result({"outcome": {"winner": "Wellington", "method": "D/L"}}))
+        self.assertFalse(team_form.is_completed_result({"outcome": {"winner": "Wellington", "method": "Duckworth-Lewis-Stern"}}))
+
     def test_cricsheet_same_ground_and_h2h_match_franchise_aliases(self):
         row = {
             "date": "2026-01-09", "teams": "Otago Women vs Wellington Women",
