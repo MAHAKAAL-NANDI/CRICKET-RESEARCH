@@ -3706,25 +3706,7 @@
           "role_verified_at": null
         }
       ],
-      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-      "squad_snapshot_loaded_at": "2026-12-31T19:11:00.871553+00:00",
-      "squad_refresh_verified": true,
-      "squad_snapshot_verified": false,
-      "live_evidence": {
-        "provider": "Cricket Australia",
-        "source_url": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-        "page_title": "Adelaide Strikers v Melbourne Stars: match preview | cricket.com.au",
-        "match_id": "40736",
-        "fetched_at": "2026-12-31T19:11:00.869807+00:00",
-        "article_date_text": "Thursday 31 January. Bat flip at 6pm ACST (6:30pm AEDT), first ball at 6:45pm ACST (7:15pm AEDT)",
-        "article_date_conflict": true,
-        "team_counts": {
-          "Adelaide Strikers": 14,
-          "Melbourne Stars": 14
-        },
-        "live_refresh_verified": true,
-        "snapshot_verified": false
-      }
+      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
     },
     {
       "name": "Melbourne Stars",
@@ -7065,25 +7047,7 @@
           "role_verified_at": null
         }
       ],
-      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27",
-      "squad_snapshot_loaded_at": "2026-12-31T19:11:00.871553+00:00",
-      "squad_refresh_verified": true,
-      "squad_snapshot_verified": false,
-      "live_evidence": {
-        "provider": "Cricket Australia",
-        "source_url": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-        "page_title": "Adelaide Strikers v Melbourne Stars: match preview | cricket.com.au",
-        "match_id": "40736",
-        "fetched_at": "2026-12-31T19:11:00.869807+00:00",
-        "article_date_text": "Thursday 31 January. Bat flip at 6pm ACST (6:30pm AEDT), first ball at 6:45pm ACST (7:15pm AEDT)",
-        "article_date_conflict": true,
-        "team_counts": {
-          "Adelaide Strikers": 14,
-          "Melbourne Stars": 14
-        },
-        "live_refresh_verified": true,
-        "snapshot_verified": false
-      }
+      "squad_source": "https://m.cricbuzz.com/cricket-match-squads/167557/ads-vs-mls-18th-match-big-bash-league-2026-27"
     }
   ],
   "cricsheet_history_full_squad": true,
@@ -7233,7 +7197,8 @@
       "live_refresh_verified": true,
       "snapshot_verified": false
     },
-    "note": "Verified official XI applied after full-squad history collection; non-playing squad members removed."
+    "note": "Verified XI for this exact fixture; squad extras removed.",
+    "checked_at": "2027-01-01T00:10:12.976650+00:00"
   },
   "advancecricket_short_career_checked_at": "2026-12-31T19:10:48.171914+00:00",
   "research_refresh": {
@@ -7392,7 +7357,7 @@
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40736&jsconfig=eccn%3Atrue&format=json",
     "source_type": "official_live_scorecard",
     "announced_at": null,
-    "observed_at": "2026-12-31T19:02:51.316546+00:00",
+    "observed_at": "2027-01-01T00:10:16.390678+00:00",
     "teams": {
       "Adelaide Strikers": [
         "Matt Short",
@@ -7621,7 +7586,7 @@
   "cricsheet_history_xi_verified": true,
   "xi_report_dispatch": {
     "target_match_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
-    "last_dispatched_at": "2026-12-31T19:01:55.060586+00:00",
+    "last_dispatched_at": "2027-01-01T00:10:16.505860+00:00",
     "status": "initial_final_xi_send_requested"
   },
   "bigballsdata_player_history_series_failures": [],
