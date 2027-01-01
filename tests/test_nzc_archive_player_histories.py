@@ -5,6 +5,7 @@ from scripts.fetch_nzc_archive_player_histories import (
     parse_match_list_rows,
     parse_scorecard,
     profile_id_from_href,
+    profile_heading_matches,
 )
 from scripts.history_provenance import source_name_for_url
 from scripts.fetch_google_player_histories import competition_search_terms
@@ -57,6 +58,14 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         ))
         self.assertFalse(profile_heading_matches(
             "<html><p>Rebecca Burns appears in the page body only</p></html>",
+            "Rebecca Burns",
+        ))
+        self.assertTrue(profile_heading_matches(
+            "<html><h1>NZC Archive</h1><h2>Rebecca Burns</h2></html>",
+            "Rebecca Burns",
+        ))
+        self.assertFalse(profile_heading_matches(
+            "<html><h1>Rebecca Burns - related profiles</h1></html>",
             "Rebecca Burns",
         ))
 
