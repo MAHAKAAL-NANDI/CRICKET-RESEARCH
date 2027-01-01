@@ -224,11 +224,21 @@ def build_wanted_players(players, people_rows, names_rows):
             existing_player = player_by_key.get(alias_key)
             if existing_player is not None and existing_player is not player:
                 continue
-            wanted[alias_key] = name
             player_by_key[alias_key] = player
+
+        # Keep the established public mapping contract: canonical register key
+        # plus explicit manual scorecard aliases only. All names.csv variants
+        # remain available through player_by_key for archive matching.
+        wanted[key] = name
+        player_by_key[key] = player
+        for alias in manual_aliases:
+            alias_key = norm(alias)
+            if alias_key and (alias_key not in player_by_key or player_by_key[alias_key] is player):
+                wanted[alias_key] = name
+                player_by_key[alias_key] = player
     return wanted, player_by_key, resolved
 
-def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
+def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted, player_by_key=None):
     info = payload.get("info") or {}
     dates = info.get("dates") or []
     date = str(dates[0]) if dates else ""
@@ -258,7 +268,9 @@ def parse_cricsheet_match(payload, filename, archive_name, target_date, wanted):
                             participants.setdefault(norm(name), (name, team_name))
 
     output = {}
-    for wanted_key, wanted_name in wanted.items():
+    lookup_keys = list(player_by_key) if isinstance(player_by_key, dict) else list(wanted)
+    for wanted_key in lookup_keys:
+        wanted_name = wanted.get(wanted_key) or str((player_by_key or {}).get(wanted_key, {}).get("name") or "")
         participant = participants.get(wanted_key)
         if not participant:
             continue
@@ -888,7 +900,7 @@ def main():
                                 and payload["info"] and isinstance(payload.get("innings"), list)):
                             continue
                         matches_read += 1
-                        matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
+                        matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted, player_by_key)
                         for key, record in matches.items():
                             found[key].append(record)
                         ground_record = parse_ground_match(payload, filename, archive_name, target_date, target_venue)
